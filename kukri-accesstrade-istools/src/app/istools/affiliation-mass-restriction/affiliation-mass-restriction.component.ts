@@ -7,8 +7,8 @@ import {
 } from '../../shared/services';
 import {
     restrictionTypes,
-    restrictionTypeDefault,
-    restrictionTypeSite,
+    defaultRestrictionType,
+    siteRestrictionType,
     campaignIdsStates
 } from '../../shared/constants';
 import {
@@ -19,6 +19,7 @@ import {
 import { Observable, forkJoin } from "rxjs";
 
 @Component( {
+    selector: 'app-affiliation-mass-restriction',
     templateUrl: './affiliation-mass-restriction.component.html'
 })
 
@@ -32,8 +33,8 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     conditions = new AffiliationMassRestrictionConditions();
     campaignIdsStates = campaignIdsStates;
     restrictionTypes = restrictionTypes;
-    restrictionTypeDefault = restrictionTypeDefault;
-    restrictionTypeSite = restrictionTypeSite;
+    defaultRestrictionType = defaultRestrictionType;
+    siteRestrictionType = siteRestrictionType;
 
     affiliationMass = new AffiliationMassRestrictionResponse();
     successMessage: string = '';
@@ -71,15 +72,18 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     }
 
     initDefaultCondition(): void {
+        this.conditions.campaignIds = '';
+        this.conditions.publisherIds = '';
+        this.conditions.siteIds = '';
         this.conditions.includeCampaignIdsFlag = true;
-        this.conditions.restrictionType = this.restrictionTypeDefault;
+        this.conditions.restrictionType = this.defaultRestrictionType;
     }
 
     register() {
         this.invalidCampaignIds = this.findInvalidIds( this.conditions.campaignIds );
         this.invalidPublisherIds = this.findInvalidIds( this.conditions.publisherIds );
         this.invalidSiteIds = this.findInvalidIds( this.conditions.siteIds );
-        if ( this.isInvalidPublisherIds() || this.isInvalidSiteIds() ) {
+        if ( this.idsInvalidForInsertion() ) {
             return;
         }
         this.conditions.countryCode = this.selectedCountryCode;
@@ -121,20 +125,15 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.conditions.campaignIds = this.getTrimIds( this.conditions.campaignIds );
     }
 
-    isInvalidPublisherIds() {
-        return this.conditions.restrictionType == this.restrictionTypeDefault
-            && ( !this.conditions.campaignIds || !this.conditions.publisherIds
-                || this.existInvalidIds( this.invalidCampaignIds, this.invalidPublisherIds ) );
-    }
-
-    isInvalidSiteIds() {
-        return this.conditions.restrictionType == this.restrictionTypeSite
-            && ( !this.conditions.campaignIds || !this.conditions.siteIds
-                || this.existInvalidIds( this.invalidCampaignIds, this.invalidSiteIds ) );
-    }
-    
-    existInvalidIds(...ids: string[][]){
-        return ids[0].length > 0 || ids[1].length > 0;
+   idsInvalidForInsertion(): boolean {
+        if ( !this.conditions.campaignIds || this.invalidCampaignIds.length > 0 ) {
+            return true;
+        }
+        if ( this.conditions.restrictionType == this.defaultRestrictionType ) {
+            return !this.conditions.publisherIds || this.invalidPublisherIds.length > 0;
+        } else {
+            return !this.conditions.siteIds || this.invalidSiteIds.length > 0;
+        }
     }
 
     getTrimIds( ids: string ): string {

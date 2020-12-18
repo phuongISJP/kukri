@@ -4,7 +4,7 @@ import { env } from "../../../environments/environment";
 import {
     CountryService,
     AffiliationMassRestrictionConditions,
-    restrictionTypeDefault,
+    defaultRestrictionType,
     AffiliationMassRestrictionService
 } from '../../../app';
 import { HttpResponse } from '@angular/common/http';
@@ -96,15 +96,14 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
 
         // then
         expect( underTest.conditions.includeCampaignIdsFlag ).toBeTruthy();
-        expect( underTest.conditions.restrictionType ).toBe(restrictionTypeDefault);
+        expect( underTest.conditions.restrictionType ).toBe(defaultRestrictionType);
     } );
 
     it( 'Method register SHOULD call processInsertion correctly WHEN not exist invalid ids', () => {
         // given
         underTest.selectedCountryCode = 'ID';
         spyOn( underTest, 'findInvalidIds' ).and.returnValues( [],[],[] );
-        spyOn( underTest, 'isInvalidPublisherIds' ).and.returnValue( false );
-        spyOn( underTest, 'isInvalidSiteIds' ).and.returnValues( false );
+        spyOn( underTest, 'idsInvalidForInsertion' ).and.returnValues( false );
         spyOn( underTest, 'processInsertion' ).and.stub();
 
         // when
@@ -115,28 +114,11 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         expect( underTest.conditions.countryCode).toBe('ID');
     } );
 
-    it( 'Method register SHOULD not call processInsertion WHEN exist invalid and restriction type is publisher', () => {
+    it( 'Method register SHOULD not call processInsertion WHEN exist invalid id', () => {
         // given
         underTest.selectedCountryCode = 'ID';
         spyOn( underTest, 'findInvalidIds' ).and.returnValues( ['aaa'],['aaa'],[] );
-        spyOn( underTest, 'isInvalidPublisherIds' ).and.returnValue( true );
-        spyOn( underTest, 'isInvalidSiteIds' ).and.returnValues( false );
-        spyOn( underTest, 'processInsertion' ).and.stub();
-
-        // when
-        underTest.register();
-
-        // then
-        expect( underTest.processInsertion ).not.toHaveBeenCalled();
-        expect( underTest.conditions.countryCode).not.toBe('ID');
-    } );
-
-    it( 'Method register SHOULD not call processInsertion WHEN exist invalid and restriction type is site', () => {
-        // given
-        underTest.selectedCountryCode = 'ID';
-        spyOn( underTest, 'findInvalidIds' ).and.returnValues( ['aaa'],[],[''] );
-        spyOn( underTest, 'isInvalidPublisherIds' ).and.returnValue( false );
-        spyOn( underTest, 'isInvalidSiteIds' ).and.returnValues( true );
+        spyOn( underTest, 'idsInvalidForInsertion' ).and.returnValue( true );
         spyOn( underTest, 'processInsertion' ).and.stub();
 
         // when

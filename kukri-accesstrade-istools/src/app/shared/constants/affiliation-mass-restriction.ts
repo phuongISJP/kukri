@@ -6,5 +6,5 @@ export const restrictionTypes = [
     { "name": "Restrict by publisher ID", "value": 'PUBLISHER' },
     { "name": "Restrict by publisher site ID", "value": 'SITE' }
 ];
-export const restrictionTypeDefault = 'PUBLISHER';
-export const restrictionTypeSite = 'SITE';
+export const defaultRestrictionType = 'PUBLISHER';
+export const siteRestrictionType = 'SITE';

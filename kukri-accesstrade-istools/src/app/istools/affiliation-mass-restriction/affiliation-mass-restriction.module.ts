@@ -6,6 +6,10 @@ import {
     MultiSelectorModule, 
     SingleAutocompleteModule
 } from '../../shared/modules';
+import {
+    CountryService,
+    AffiliationMassRestrictionService
+} from '../../shared/services';
 import { AffiliationMassRestrictionComponent } from './affiliation-mass-restriction.component';
 @NgModule( {
     imports: [
@@ -14,8 +18,8 @@ import { AffiliationMassRestrictionComponent } from './affiliation-mass-restrict
         MultilineNumberValidatorModule,
         MultiSelectorModule,
         SingleAutocompleteModule],
-    providers: [],
-    declarations: [AffiliationMassRestrictionComponent]
+    providers: [CountryService, AffiliationMassRestrictionService],
+    declarations: [AffiliationMassRestrictionComponent],
+    exports: [AffiliationMassRestrictionComponent]
 } )
-
 export class AffiliationMassRestrictionModule { }

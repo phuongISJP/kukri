@@ -34,7 +34,7 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <div *ngIf="conditions.restrictionType == restrictionTypeDefault">
+                        <div *ngIf="conditions.restrictionType == defaultRestrictionType">
                           <label class="col-md-1 control-label">{{"Publisher ID List" | translate}}</label>
                           <div class="col-md-3 control-label">
                               <textarea name="publisherIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.publisherIds" (change)="formatPublisherIds()" multilineNumberValidator #publisherIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
@@ -44,7 +44,7 @@
                               <p *ngIf="invalidPublisherIds.length > 0" class="text-danger text-right xmedium">{{"Not valid ID: " | translate}}{{invalidPublisherIds[0]}}</p>
                           </div>
                         </div>
-                        <div *ngIf="conditions.restrictionType == restrictionTypeSite">
+                        <div *ngIf="conditions.restrictionType == siteRestrictionType">
                           <label class="col-md-1 control-label">{{"Publisher site ID List" | translate}}</label>
                           <div class="col-md-3 control-label">
                               <textarea name="siteIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.siteIds" (change)="formatSiteIds()" multilineNumberValidator #siteIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
@@ -85,7 +85,7 @@
                     <div class="form-group">
                         <div class="col-md-4 control-label">
                             <button class="btn btn-success" type="button" (click)="register()" 
-                                [disabled]="isInvalidPublisherIds() || isInvalidSiteIds()">
+                                [disabled]="idsInvalidForInsertion()">
                                 {{"Register" | translate}}</button>
                         </div>
                     </div>
