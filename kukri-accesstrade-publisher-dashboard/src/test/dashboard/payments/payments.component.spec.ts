@@ -129,7 +129,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
-    it( 'Method createTargetDates SHOULD return correct payment months WHEN called', () => {
+    it( 'Method createTargetDates SHOULD return correct payment dates WHEN called', () => {
         // given
         const paymentDate1 = '2019-09-05';
         const paymentDate2 = '2019-11-17';
