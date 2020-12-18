@@ -20,8 +20,8 @@
                                   <span>{{"Confirmation Date" | translate}}</span>
                                 </label>
                                 <label class="ui-radio-inline">
-                                    <input type="radio" name="selectedPeriodBase" (click)="changeStatusToApproved()" value="{{periodBase.paidMonth}}" [(ngModel)]="conditions.selectedPeriodBase">
-                                    <span>{{"Paid Month" | translate}}</span>
+                                    <input type="radio" name="selectedPeriodBase" (click)="changeStatusToApproved()" value="{{periodBase.paidDate}}" [(ngModel)]="conditions.selectedPeriodBase">
+                                    <span>{{"Paid Date" | translate}}</span>
                                 </label>
                             </div>
                         </div>
@@ -40,7 +40,7 @@
                         <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
                         <div class="col-md-4 control-label">
                           <div class="ui-radio ui-radio-success text-left">
-                              <label class="ui-radio-inline" *ngIf="periodBase.paidMonth != conditions.selectedPeriodBase" >
+                              <label class="ui-radio-inline" *ngIf="periodBase.paidDate != conditions.selectedPeriodBase" >
                                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
                                   <span>{{"ALL" | translate}}</span>
                               </label>
@@ -52,13 +52,13 @@
                               <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
                               <span>{{"PENDING" | translate}}</span>
                             </label>
-                            <label class="ui-radio-inline" *ngIf="periodBase.paidMonth != conditions.selectedPeriodBase">
+                            <label class="ui-radio-inline" *ngIf="periodBase.paidDate != conditions.selectedPeriodBase">
                               <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
                               <span>{{"REJECTED" | translate}}</span>
                             </label>
                           </div>
                         </div>
-                        <div class="col-xs-12 mt20 no-padding" *ngIf="conditions.selectedPeriodBase == periodBase.paidMonth">
+                        <div class="col-xs-12 mt20 no-padding" *ngIf="conditions.selectedPeriodBase == periodBase.paidDate">
                             <label class="col-md-1 control-label">{{"Invoice Number" | translate}}</label>
                             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                                 <input type="text" autocomplete="off" spellcheck="false" class="form-control" name="invoiceNumber" value="{{conditions.invoiceNumber}}" [(ngModel)]="conditions.invoiceNumber"/>
