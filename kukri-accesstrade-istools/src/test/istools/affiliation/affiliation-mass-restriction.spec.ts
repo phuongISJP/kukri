@@ -34,20 +34,20 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
     const mockAffiliationService = new MockAffiliationMassRestrictionService();
     const localizedString = 'localizedString';
 
-    beforeEach( () => {
+    beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: AffiliationMassRestrictionService, useValue: mockAffiliationService },
             ]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [CountryService, AffiliationMassRestrictionService],
         ( countryService: CountryService,
             affiliationService: AffiliationMassRestrictionService ) => {
             underTest = new AffiliationMassRestrictionComponent( countryService, affiliationService );
-        } ) );
+        }) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
@@ -60,7 +60,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         // then
         expect( underTest.initCountryCode ).toHaveBeenCalled();
         expect( underTest.initDefaultCondition ).toHaveBeenCalled();
-    } );
+    });
 
     it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
@@ -75,7 +75,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         // then
         expect( underTest.selectedCountryCode ).toBe( 'countryCode' );
         expect( underTest.countries ).toEqual( countries );
-    } );
+    });
 
     it( "Method initCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
@@ -88,7 +88,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         // then
         expect( underTest.countries ).toEqual( [] );
         expect( underTest.selectedCountryCode ).toBe( "" );
-    } );
+    });
 
     it( 'Method initDefaultCondition SHOULD set data correctly WHEN called', () => {
         // when
@@ -96,13 +96,13 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
 
         // then
         expect( underTest.conditions.includeCampaignIdsFlag ).toBeTruthy();
-        expect( underTest.conditions.restrictionType ).toBe(defaultRestrictionType);
-    } );
+        expect( underTest.conditions.restrictionType ).toBe( defaultRestrictionType );
+    });
 
     it( 'Method register SHOULD call processInsertion correctly WHEN not exist invalid ids', () => {
         // given
         underTest.selectedCountryCode = 'ID';
-        spyOn( underTest, 'findInvalidIds' ).and.returnValues( [],[],[] );
+        spyOn( underTest, 'findInvalidIds' ).and.returnValues( [], [], [] );
         spyOn( underTest, 'idsInvalidForInsertion' ).and.returnValues( false );
         spyOn( underTest, 'processInsertion' ).and.stub();
 
@@ -111,13 +111,13 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
 
         // then
         expect( underTest.processInsertion ).toHaveBeenCalled();
-        expect( underTest.conditions.countryCode).toBe('ID');
-    } );
+        expect( underTest.conditions.countryCode ).toBe( 'ID' );
+    });
 
     it( 'Method register SHOULD not call processInsertion WHEN exist invalid id', () => {
         // given
         underTest.selectedCountryCode = 'ID';
-        spyOn( underTest, 'findInvalidIds' ).and.returnValues( ['aaa'],['aaa'],[] );
+        spyOn( underTest, 'findInvalidIds' ).and.returnValues( ['aaa'], ['aaa'], [] );
         spyOn( underTest, 'idsInvalidForInsertion' ).and.returnValue( true );
         spyOn( underTest, 'processInsertion' ).and.stub();
 
@@ -126,12 +126,12 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
 
         // then
         expect( underTest.processInsertion ).not.toHaveBeenCalled();
-        expect( underTest.conditions.countryCode).not.toBe('ID');
-    } );
+        expect( underTest.conditions.countryCode ).not.toBe( 'ID' );
+    });
 
     it( 'Method processInsertion SHOULD set correct values for some variables WHEN insertion successfully', () => {
         // given
-        const expected: HttpResponse<any> = new HttpResponse( { body: {'campaignIds': ['1'],'publisherIds': [],'siteIds': []}, status: 200 });
+        const expected: HttpResponse<any> = new HttpResponse( { body: { 'campaignIds': ['1'], 'publisherIds': [], 'siteIds': [] }, status: 200 });
         spyOn( mockAffiliationService, 'insertAffiliationMassRestriction' ).and.returnValue( of( expected ) );
         spyOn( underTest, 'setSuccesMessage' ).and.stub();
 
@@ -140,16 +140,16 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         underTest.processInsertion();
 
         // then
-        expect( underTest.invalidCampaignIds ).toEqual(['1'] );
+        expect( underTest.invalidCampaignIds ).toEqual( ['1'] );
         expect( underTest.invalidPublisherIds ).toEqual( [] );
         expect( underTest.invalidSiteIds ).toEqual( [] );
         expect( underTest.isLoading ).toBeFalsy();
-    } );
+    });
 
     it( 'Method processInsertion SHOULD set correct values for some variables WHEN error occurs', () => {
         // given
         underTest.errorAlertSwitch = false;
-        const expected: HttpResponse<any> = new HttpResponse( { body: {'campaignIds': ['1'],'publisherIds': [],'siteIds': []}, status: 200 });
+        const expected: HttpResponse<any> = new HttpResponse( { body: { 'campaignIds': ['1'], 'publisherIds': [], 'siteIds': [] }, status: 200 });
         spyOn( mockAffiliationService, 'insertAffiliationMassRestriction' ).and.returnValue( throwError( "error" ) );
         spyOn( underTest, 'setSuccesMessage' ).and.stub();
 
@@ -158,8 +158,8 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         underTest.processInsertion();
 
         // then
-        expect( underTest.errorMessage ).toEqual('Failed to restrict affiliation.');
+        expect( underTest.errorMessage ).toEqual( 'Failed to restrict affiliation.' );
         expect( underTest.errorAlertSwitch ).toBeTruthy();
-    } );
+    });
 
-} );
+});

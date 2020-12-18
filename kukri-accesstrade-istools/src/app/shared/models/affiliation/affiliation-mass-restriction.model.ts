@@ -6,8 +6,8 @@ export class AffiliationMassRestriction {
     public readonly restrictionType: string;
     public readonly includeCampaignIdsFlag: boolean;
 
-    constructor(countryCode: string, campaignIds: number[], publisherIds: number[], siteIds: number[],
-            restrictionType: string, includeCampaignIdsFlag: boolean) {
+    constructor( countryCode: string, campaignIds: number[], publisherIds: number[], siteIds: number[],
+        restrictionType: string, includeCampaignIdsFlag: boolean ) {
         this.countryCode = countryCode;
         this.campaignIds = campaignIds;
         this.publisherIds = publisherIds;

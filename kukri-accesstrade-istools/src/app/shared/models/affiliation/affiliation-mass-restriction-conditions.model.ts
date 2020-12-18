@@ -3,6 +3,6 @@ export class AffiliationMassRestrictionConditions {
     public campaignIds: string;
     public publisherIds: string;
     public siteIds: string;
-    public restrictionType : string;
+    public restrictionType: string;
     public includeCampaignIdsFlag: boolean;
 }

@@ -1,9 +1,9 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { 
+import {
     BaseModule,
     MultilineNumberValidatorModule,
-    MultiSelectorModule, 
+    MultiSelectorModule,
     SingleAutocompleteModule
 } from '../../shared/modules';
 import {
@@ -21,5 +21,5 @@ import { AffiliationMassRestrictionComponent } from './affiliation-mass-restrict
     providers: [CountryService, AffiliationMassRestrictionService],
     declarations: [AffiliationMassRestrictionComponent],
     exports: [AffiliationMassRestrictionComponent]
-} )
+})
 export class AffiliationMassRestrictionModule { }

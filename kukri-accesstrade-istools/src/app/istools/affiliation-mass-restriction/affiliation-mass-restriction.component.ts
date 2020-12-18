@@ -46,7 +46,7 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     invalidSiteIds: string[] = [];
 
     constructor(
-            private countryService: CountryService,
+        private countryService: CountryService,
         private affiliationService: AffiliationMassRestrictionService ) { }
 
     ngOnInit(): void {
@@ -125,7 +125,7 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.conditions.campaignIds = this.getTrimIds( this.conditions.campaignIds );
     }
 
-   idsInvalidForInsertion(): boolean {
+    idsInvalidForInsertion(): boolean {
         if ( !this.conditions.campaignIds || this.invalidCampaignIds.length > 0 ) {
             return true;
         }

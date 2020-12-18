@@ -19,17 +19,17 @@ describe( 'AffiliationMassRestrictionService Test', () => {
     let underTest: AffiliationMassRestrictionService;
     const mockApiService = new MockApiService();
 
-    beforeEach( () => {
+    beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [AffiliationMassRestrictionService,
                 { provide: ApiService, useValue: mockApiService }]
-        } );
-    } );
+        });
+    });
 
     beforeEach( inject( [AffiliationMassRestrictionService], (
-            affiliationService: AffiliationMassRestrictionService ) => {
+        affiliationService: AffiliationMassRestrictionService ) => {
         underTest = affiliationService;
-    } ) );
+    }) );
 
     it( 'Method insertAffiliationMassRestriction SHOULD insert affiliation restriction and return correct data WHEN called', () => {
         // given
@@ -47,34 +47,34 @@ describe( 'AffiliationMassRestrictionService Test', () => {
         spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
 
         // when
-        let actual = underTest.insertAffiliationMassRestriction(conditions)
+        let actual = underTest.insertAffiliationMassRestriction( conditions )
 
         // then
         expect( mockApiService.postDataAndExtractData ).toHaveBeenCalledWith( url, insertDetails );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
-        } );
-    } );
+        });
+    });
 
     it( 'Method convertToNumber SHOULD return correct data WHEN input ids is valid', () => {
         // given
         let ids = '1';
 
         // when
-        let actual = underTest.convertToNumber(ids);
+        let actual = underTest.convertToNumber( ids );
 
         // then
         expect( actual ).toEqual( [1] );
-    } );
+    });
 
     it( 'Method convertToNumber SHOULD return correct data WHEN input ids is not valid', () => {
         // given
         let ids = '';
 
         // when
-        let actual = underTest.convertToNumber(ids);
+        let actual = underTest.convertToNumber( ids );
 
         // then
         expect( actual ).toEqual( [] );
-    } );
-} );
+    });
+});

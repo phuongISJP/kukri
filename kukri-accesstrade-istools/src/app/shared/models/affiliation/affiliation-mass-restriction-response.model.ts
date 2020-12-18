@@ -3,6 +3,6 @@ export class AffiliationMassRestrictionResponse {
     public publisherIds: string[];
     public siteIds: string[];
 
-    constructor( ) {
+    constructor() {
     }
 }
