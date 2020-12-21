@@ -131,9 +131,9 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
 
     it( 'Method processInsertion SHOULD set correct values for some variables WHEN insertion successfully', () => {
         // given
-        const expected: HttpResponse<any> = new HttpResponse( { body: { 'campaignIds': ['1'], 'publisherIds': [], 'siteIds': [] }, status: 200 });
+        const expected: HttpResponse<any> = new HttpResponse( { body: { 'invalidCampaignIds': ['1'], 'invalidPublisherIds': [], 'invalidSiteIds': [] }, status: 200 });
         spyOn( mockAffiliationService, 'insertAffiliationMassRestriction' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'setSuccesMessage' ).and.stub();
+        spyOn( underTest, 'showSuccessfulMessage' ).and.stub();
 
 
         // when
@@ -151,7 +151,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         underTest.errorAlertSwitch = false;
         const expected: HttpResponse<any> = new HttpResponse( { body: { 'campaignIds': ['1'], 'publisherIds': [], 'siteIds': [] }, status: 200 });
         spyOn( mockAffiliationService, 'insertAffiliationMassRestriction' ).and.returnValue( throwError( "error" ) );
-        spyOn( underTest, 'setSuccesMessage' ).and.stub();
+        spyOn( underTest, 'showSuccessfulMessage' ).and.stub();
 
 
         // when

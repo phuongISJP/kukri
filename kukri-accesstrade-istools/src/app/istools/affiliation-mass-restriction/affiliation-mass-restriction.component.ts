@@ -96,10 +96,10 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         this.affiliationService.insertAffiliationMassRestriction( this.conditions )
             .subscribe(( response: HttpResponse<any> ) => {
                 this.affiliationMass = response.body;
-                this.invalidCampaignIds = this.affiliationMass.campaignIds;
-                this.invalidPublisherIds = this.affiliationMass.publisherIds;
-                this.invalidSiteIds = this.affiliationMass.siteIds;
-                this.setSuccesMessage();
+                this.invalidCampaignIds = this.affiliationMass.invalidCampaignIds;
+                this.invalidPublisherIds = this.affiliationMass.invalidPublisherIds;
+                this.invalidSiteIds = this.affiliationMass.invalidSiteIds;
+                this.showSuccessfulMessage();
                 this.isLoading = false;
             },
             error => {
@@ -152,7 +152,7 @@ export class AffiliationMassRestrictionComponent implements OnInit {
         return trimValue && Number.isInteger( +trimValue );
     }
 
-    setSuccesMessage() {
+    showSuccessfulMessage(): void {
         if ( this.invalidCampaignIds.length == 0 && this.invalidPublisherIds.length == 0 && this.invalidSiteIds.length == 0 ) {
             this.successMessage = 'Successfully';
             this.successAlertSwitch = !this.successAlertSwitch;
