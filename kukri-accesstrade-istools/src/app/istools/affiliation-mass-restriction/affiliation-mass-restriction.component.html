@@ -7,9 +7,9 @@
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row">
-                    <div class="form-group" *ngIf="isCountrySelectionEnabled">
-                        <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
-                        <div class="col-sm-11 control-label">
+                    <div class="form-group control-label" *ngIf="isCountrySelectionEnabled">
+                        <label class="col-sm-1">{{"Country" | translate}}</label>
+                        <div class="col-sm-11">
                             <div class="col-sm-12 ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline" *ngFor="let country of countries">
                                     <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode">
@@ -20,9 +20,9 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Restriction Type" | translate}}</label>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                    <div class="form-group control-label">
+                        <label class="col-md-1">{{"Restriction Type" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline" *ngFor="let type of restrictionTypes">
                                     <input type="radio" name="restrictionType" value="{{type.value}}" [(ngModel)]="conditions.restrictionType">
@@ -33,10 +33,10 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
+                    <div class="form-group control-label">
                         <div *ngIf="conditions.restrictionType == defaultRestrictionType">
-                          <label class="col-md-1 control-label">{{"Publisher ID List" | translate}}</label>
-                          <div class="col-md-3 control-label">
+                          <label class="col-md-1">{{"Publisher ID List" | translate}}</label>
+                          <div class="col-md-3">
                               <textarea name="publisherIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.publisherIds" (change)="formatPublisherIds()" multilineNumberValidator #publisherIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
                               <p *ngIf="publisherIdsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
                               <div *ngIf="publisherIdsValidation.invalid && (publisherIdsValidation.dirty || publisherIdsValidation.touched)">
@@ -45,8 +45,8 @@
                           </div>
                         </div>
                         <div *ngIf="conditions.restrictionType == siteRestrictionType">
-                          <label class="col-md-1 control-label">{{"Publisher site ID List" | translate}}</label>
-                          <div class="col-md-3 control-label">
+                          <label class="col-md-1">{{"Publisher site ID List" | translate}}</label>
+                          <div class="col-md-3">
                               <textarea name="siteIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.siteIds" (change)="formatSiteIds()" multilineNumberValidator #siteIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
                               <p *ngIf="siteIdsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
                               <div *ngIf="siteIdsValidation.invalid && (siteIdsValidation.dirty || siteIdsValidation.touched)">
@@ -57,8 +57,8 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Campaign ID List" | translate}}</label>
+                    <div class="form-group control-label">
+                        <label class="col-md-1">{{"Campaign ID List" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline" *ngFor="let state of campaignIdsStates">
@@ -70,9 +70,9 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-1 control-label"></label>
-                        <div class="col-md-3 control-label">
+                    <div class="form-group control-label">
+                        <label class="col-md-1"></label>
+                        <div class="col-md-3">
                             <textarea name="campaignIds" class="form-control resize-v overflow-auto" [(ngModel)]="conditions.campaignIds" (change)="formatCampaignIds()" multilineNumberValidator #campaignIdsValidation="ngModel" [required]="true" wrap="hard"></textarea>
                             <p *ngIf="campaignIdsValidation?.errors?.required " class="text-danger text-right xmedium">{{"Required" | translate}}</p> 
                             <div *ngIf="campaignIdsValidation.invalid && (campaignIdsValidation.dirty || campaignIdsValidation.touched)">
@@ -82,8 +82,8 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
-                        <div class="col-md-4 control-label">
+                    <div class="form-group control-label">
+                        <div class="col-md-4">
                             <button class="btn btn-success" type="button" (click)="register()" 
                                 [disabled]="!isValidData()">
                                 {{"Register" | translate}}</button>
