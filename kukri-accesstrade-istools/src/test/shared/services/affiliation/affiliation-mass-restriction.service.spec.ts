@@ -31,7 +31,7 @@ describe( 'AffiliationMassRestrictionService Test', () => {
         underTest = affiliationService;
     }) );
 
-    it( 'Method insertAffiliationMassRestriction SHOULD insert affiliation restriction and return correct data WHEN called', () => {
+    it( 'Method insertAffiliationMassRestriction SHOULD insert affiliation restriction by publisher and return correct data WHEN called', () => {
         // given
         const url: string = '/v1/staff/affiliations/mass-restriction';
         const expected: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
@@ -41,8 +41,33 @@ describe( 'AffiliationMassRestrictionService Test', () => {
         conditions.restrictionType = 'PUBLISHER'
         conditions.campaignIds = '1';
         conditions.publisherIds = '10';
-        conditions.siteIds = '';
+        conditions.siteIds = '5';
         const insertDetails = new AffiliationMassRestriction( 'ID', [1], [10], [], 'PUBLISHER', true );
+
+        spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
+
+        // when
+        let actual = underTest.insertAffiliationMassRestriction( conditions )
+
+        // then
+        expect( mockApiService.postDataAndExtractData ).toHaveBeenCalledWith( url, insertDetails );
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        });
+    });
+
+    it( 'Method insertAffiliationMassRestriction SHOULD insert affiliation restriction by site and return correct data WHEN called', () => {
+        // given
+        const url: string = '/v1/staff/affiliations/mass-restriction';
+        const expected: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const conditions = new AffiliationMassRestrictionConditions();
+        conditions.countryCode = 'ID'
+        conditions.includeCampaignIdsFlag = true;
+        conditions.restrictionType = 'SITE'
+        conditions.campaignIds = '1';
+        conditions.publisherIds = '10';
+        conditions.siteIds = '5';
+        const insertDetails = new AffiliationMassRestriction( 'ID', [1], [], [5], 'SITE', true );
 
         spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
 

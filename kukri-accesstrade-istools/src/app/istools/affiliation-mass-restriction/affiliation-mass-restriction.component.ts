@@ -125,8 +125,8 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     }
 
     isValidData(): boolean {
-        if ( this.conditions.campaignIds && this.invalidCampaignIds.length == 0 ) {
-            return true;
+        if ( !this.conditions.campaignIds || this.invalidCampaignIds.length > 0 ) {
+            return false;
         }
         if ( this.conditions.restrictionType == this.defaultRestrictionType ) {
             return this.conditions.publisherIds && this.invalidPublisherIds.length == 0;
@@ -144,12 +144,11 @@ export class AffiliationMassRestrictionComponent implements OnInit {
     }
 
     findInvalidIds( ids: string ): string[] {
-        return this.getIdsBy( ids ).filter( id => !this.isNumber( id ) );
+        return this.getIdsBy( ids ).filter( id => !( id.trim() == '' || this.isNumber( id ) ) );
     }
 
     isNumber( value: string ): boolean {
-        const trimValue = value.trim();
-        return trimValue && Number.isInteger( +trimValue );
+        return Number.isInteger( +value.trim() );
     }
 
     showSuccessfulMessage(): void {
