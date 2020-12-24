@@ -1,7 +1,9 @@
 import { Item } from "../models/common/item.model";
 
 export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
+export const facebookUrl: string = 'https://facebook.com/';
 export const datePipeMonthFormat: string = 'MMM y';
+export const datePipeDateFormat: string = 'MMM dd, y';
 export const availableLanguages: Item[] = [
     { name: "en", value: "English" },
     { name: "id", value: "Bahasa Indonesia" },
@@ -44,3 +46,4 @@ export const referralInvitationURLByCountryCode: Item[] = [
     { name: "my", value: "https://pub.accesstrade.global" }
 ];
 export const EMPTY: string = '';
+export const otherBank: Item = new Item("Others", -1);

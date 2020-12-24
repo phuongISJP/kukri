@@ -5,7 +5,7 @@ import { BankAccountComponent } from './bank-account.component';
 import { ShowBankAccountModule } from './show-bank-account/show-bank-account.module';
 import { UpdateBankAccountModule } from './update-bank-account/update-bank-account.module';
 
-import { BankAccountService } from '../../../shared/services';
+import { BankAccountService, CurrencyService } from '../../../shared/services';
 
 @NgModule( {
     imports: [
@@ -13,7 +13,7 @@ import { BankAccountService } from '../../../shared/services';
         ShowBankAccountModule,
         UpdateBankAccountModule
     ],
-    providers: [BankAccountService],
+    providers: [BankAccountService, CurrencyService],
     declarations: [BankAccountComponent],
     exports: [BankAccountComponent]
 })

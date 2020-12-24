@@ -1,90 +1,105 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { BankAccount, ItemGroup, Item, ImageFileModel, FileReaderEvent } from '../../../../shared/models';
-import { BankAccountService } from '../../../../shared/services';
-import { bankAccountTypes } from '../../../../shared/constants';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { BankAccount, ItemGroup, Item, ImageFileModel, FileReaderEvent, Currency } from '../../../../shared/models';
+import { BankAccountService, CurrencyService, LocalizationService } from '../../../../shared/services';
+import { bankAccountTypes, otherBank } from '../../../../shared/constants';
 import { env } from '../../../../../environments/environment';
 
 @Component( {
     templateUrl: 'update-bank-account.component.html'
-})
+} )
 
 export class UpdateBankAccountComponent {
     bankAccount: BankAccount = new BankAccount();
-    
-    banks4Selector: ItemGroup[] = [];
+
+    banks: ItemGroup[] = [];
     hasBankChildren: boolean = false;
-    selectedBank: ItemGroup = new ItemGroup();
-    
-    bankAccountTypes4Selector: ItemGroup[] = bankAccountTypes;
-    selectedBankAccountType: ItemGroup = new ItemGroup();
+    selectedBank: ItemGroup;
+    currencies: ItemGroup[] = [];
+    selectedCurrency: ItemGroup;
+
+    bankAccountTypes: ItemGroup[] = bankAccountTypes;
+    selectedBankAccountType: ItemGroup;
     bankPassbookImage: ImageFileModel = new ImageFileModel;
     env = env;
-    
+
     isLoading: boolean = false;
     isFailed: boolean = false;
+    isOtherBank: boolean = false;
 
-    constructor( private router: Router, private bankAccountService: BankAccountService ) { }
+    constructor( private router: Router, private bankAccountService: BankAccountService,
+        private currencyService: CurrencyService,
+        private localizationService: LocalizationService ) { }
 
     ngOnInit() {
         this.isLoading = true;
 
-        this.bankAccountService.getBankAccount()
-            .flatMap(( bankAccount: BankAccount ) => {
-                this.bankAccount = bankAccount;
-                return this.bankAccountService.listBank();
-            })
-            .subscribe(( banks: Item[] ) => {
-                
-                for (let bank of banks) {
-                    let bank4Selector = new ItemGroup(bank.name, bank.value);
-                    this.banks4Selector.push(bank4Selector);
-                    
-                    if (this.bankAccount.bankId == bank4Selector.value) {
-                        this.selectedBank = bank4Selector;
-                    }
-                }
-                
-                for (let bankAccountType4Selector of this.bankAccountTypes4Selector) {
-                    if (this.bankAccount.accountType == bankAccountType4Selector.name) {
-                        this.selectedBankAccountType = bankAccountType4Selector;
-                    }
-                }
-                
-                this.isLoading = false;
-            }, error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
+        forkJoin( [this.bankAccountService.getBankAccount(),
+        this.bankAccountService.listBank(),
+        this.currencyService.getCurrencies()] ).subscribe( data => {
+            this.bankAccount = data[0];
+            const currencies = data[2];
+            this.currencies = currencies .map(currency=> new ItemGroup(`${currency.code} - ${currency.name}`, currency.code ));
+            this.selectedCurrency = this.bankAccount.currency ?
+                this.currencies.find(currency => currency.value == this.bankAccount.currency.code) : new ItemGroup( " ", undefined );
+
+            const banks = data[1];
+            this.banks = banks.map(bank => new ItemGroup(otherBank.name == bank.name ?
+                    this.localizationService.localize( bank.name ) : bank.name, bank.value));
+            this.selectedBank = this.bankAccount.bankId ?
+                    this.banks.find(bank => bank.value == this.bankAccount.bankId) : new ItemGroup( " ", undefined );
+            this.selectedBankAccountType = this.bankAccount.accountType ?
+                    this.bankAccountTypes.find(bankAccountType => bankAccountType.name == this.bankAccount.accountType) : new ItemGroup( " ", undefined );
+
+            this.checkOtherBank();
+
+            this.isLoading = false;
+        }, error => {
+            this.isFailed = true;
+            this.isLoading = false;
+        } );
     }
-    
-    onBankChanged(selectedBank: ItemGroup) {
+
+    onBankChanged( selectedBank: ItemGroup ) {
         this.selectedBank = selectedBank;
+        this.checkOtherBank();
     }
-    
-    onBankAccountTypeChanged(selectedBankAccountType: ItemGroup) {
+
+    onBankAccountTypeChanged( selectedBankAccountType: ItemGroup ) {
         this.selectedBankAccountType = selectedBankAccountType;
     }
-    
+
+    onCurrencyChanged( selectedCurrency: ItemGroup ) {
+        this.selectedCurrency = selectedCurrency;
+        this.bankAccount.currency = new Currency(
+            String( this.selectedCurrency.value ), String( this.selectedCurrency.name ) );
+    }
+
+    checkOtherBank() {
+        this.isOtherBank = ( this.selectedBank.value == otherBank.value );
+    }
+
     update() {
         this.isLoading = true;
         this.isFailed = false;
 
-        this.bankAccount.bankId = Number(this.selectedBank.value);
+        this.bankAccount.bankId = Number( this.selectedBank.value );
+        this.bankAccount.bankName = this.isOtherBank ? this.bankAccount.bankName : this.selectedBank.name;
         this.bankAccount.accountType = this.selectedBankAccountType.name;
 
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
-                if (isBankAccountUpdated) {
-                    this.router.navigate(['/dashboard/account-settings/bank-account/show']);
+                if ( isBankAccountUpdated ) {
+                    this.router.navigate( ['/dashboard/account-settings/bank-account/show'] );
                 } else {
-                    this.isFailed = true; 
+                    this.isFailed = true;
                     this.isLoading = false;
                 }
             },
-            error => { 
-                this.isFailed = true; 
-                this.isLoading = false; 
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
             }
         );
     }
@@ -102,10 +117,10 @@ export class UpdateBankAccountComponent {
     uploadImage( event, imageFile: ImageFileModel ) {
         if ( event.target.files && event.target.files[0] ) {
             let reader = new FileReader();
-            imageFile.imageEncodedData = (<FileReader>event.target).result as string;
+            imageFile.imageEncodedData = ( <FileReader>event.target ).result as string;
             imageFile.fileDetail = event.target.files[0];
             reader.onload = ( event ) => {
-                imageFile.imageEncodedData = (<FileReader>event.target).result as string;
+                imageFile.imageEncodedData = ( <FileReader>event.target ).result as string;
             };
             reader.readAsDataURL( event.target.files[0] );
         }

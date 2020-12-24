@@ -23,6 +23,12 @@
           </li>
         </ul>
         <div class="tab-content">
+          <input type="hidden" name="fullSiteUrl" value="https://www.interspace.ne.jp" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
+          <input type="hidden" name="siteUrl" value="dummy" [(ngModel)]="siteUrl" #siteUrlValidation="ngModel" required>
+          <input type="hidden" name="siteName" value="dummy" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
+          <input type="hidden" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
+          <input type="hidden" name="firstName" value="dummy" [(ngModel)]="firstName" #firstNameValidation="ngModel" required>
+          <input type="hidden" name="lastName" value="dummy" [(ngModel)]="lastName" #lastNameValidation="ngModel" required>
           <div class="tab-pane active" id="tab-vertical-individual">
             <form class="form-horizontal">
               <div *ngIf="isFailed" class="alert alert-danger">
@@ -46,32 +52,67 @@
                     </div>
                   </div>
                 </div>
-                <label class="control-label">{{"Publisher Site URL" | translate}}</label>
-                <div class = "row">
-                  <div class = "col-xs-4 pdb0 pdr0">
-                    <button class="btn btn-pink btn-block form-control no-padding" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
-                      {{siteUrlScheme}}
-                      <span class="caret"></span>
-                    </button>
-                    <ul class="dropdown-menu">
-                      <li>
-                        <a (click)="setSiteUrlScheme(httpUrlScheme)">{{httpUrlScheme}}</a>
-                      </li>
-                      <li>
-                        <a (click)="setSiteUrlScheme(httpsUrlScheme)">{{httpsUrlScheme}}</a>
-                      </li>
-                    </ul>
-                  </div>
-                  <div class = "col-xs-8 pdl0">
-                    <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (change)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors); updateSiteName();" #siteUrlValidation="ngModel" required>
-                    <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
+                <div>
+                  <label class="control-label">{{"Do you have a website or blog?" | translate}}</label>
+                  <div>
+                    <div class="ui-radio ui-radio-success text-left">
+                      <label class="btn-block">
+                        <input type="radio" name="haveSite" value="1" [(ngModel)]="selectedSite">
+                        <span>{{"Yes" | translate}}</span>
+                      </label>
+                      <label class="btn-block">
+                        <input type="radio" name="haveSite" value="0" [(ngModel)]="selectedSite">
+                        <span>{{"No" | translate}}</span>
+                      </label>
+                    </div>
                   </div>
                 </div>
-                <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                <label class="control-label">{{"Publisher Site Name" | translate}}</label>
-                <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
-                <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                <div *ngIf="selectedSite === '1'">
+                  <label class="control-label">{{"Publisher Site URL" | translate}}</label>
+                  <div class = "row">
+                    <div class = "col-xs-4 pdb0 pdr0">
+                      <button class="btn btn-pink btn-block form-control no-padding" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+                        {{siteUrlScheme}}
+                        <span class="caret"></span>
+                      </button>
+                      <ul class="dropdown-menu">
+                        <li>
+                          <a (click)="setSiteUrlScheme(httpUrlScheme)">{{httpUrlScheme}}</a>
+                        </li>
+                        <li>
+                          <a (click)="setSiteUrlScheme(httpsUrlScheme)">{{httpsUrlScheme}}</a>
+                        </li>
+                      </ul>
+                    </div>
+                    <div class = "col-xs-8 pdl0">
+                      <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (change)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors); updateSiteName();" #siteUrlValidation="ngModel" required>
+                      <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
+                    </div>
+                  </div>
+                  <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                  <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                  <label class="control-label">{{"Publisher Site Name" | translate}}</label>
+                  <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
+                  <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+                <div *ngIf="selectedSite === '0'">
+                  <label class="control-label">{{"Facebook Profile URL" | translate}}</label>
+                  <div class="d-flex">
+                    <div class = "fb-url">
+                      {{facebookUrl}}
+                    </div>
+                    <div class="pdl0">
+                      <input type="text" class="form-control p0" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
+                      <p *ngIf="facebookUserNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    </div>
+                  </div>
+                  <label class="control-label">{{"First Name" | translate}}</label>
+                  <input type="text" class="form-control" name="firstName" [(ngModel)]="firstName" #firstNameValidation="ngModel" required>
+                  <p *ngIf="firstNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                  <label class="control-label">{{"Last Name" | translate}}</label>
+                  <input type="text" class="form-control" name="lastName" [(ngModel)]="lastName"  #lastNameValidation="ngModel" required>
+                  <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
                 <label class="control-label">{{"Email" | translate}}</label>
                 <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -92,7 +133,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpIndividual()"
-                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
+                  [disabled]="(selectedSite === '1' && (siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors)) || (selectedSite === '0' && (facebookUserNameValidation.errors || firstNameValidation.errors || lastNameValidation.errors)) || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>
@@ -168,7 +209,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpCorporation()"
-                  [disabled]="corporateNameValidation.errors || siteNameValidation.errors || siteUrlValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
+                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors || corporateNameValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>

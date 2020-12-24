@@ -1,0 +1,25 @@
+<alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+<ng-container *ngIf="settingDetails">
+  <div class="form-group display-only pd20">
+      <label class="col-xs-1 col-md-1 control-label">{{"Integration" | translate}}</label>
+      <div class="col-xs-1 col-md-1">
+        <label class="left">
+          <span *ngIf="settingDetails.state==1" class="badge badge-success">{{"Enabled" | translate}}</span>
+          <span *ngIf="settingDetails.state==0" class="badge badge-danger">{{"Disabled" | translate}}</span>
+        </label>
+      </div>
+  </div>
+  <div class="col-xs-12 pd20 text-bold">
+      <div class="col-xs-1 col-md-1">
+          Brand name
+      </div>
+      <div class="col-xs-1 col-md-1">
+          {{settingDetails.brandName}}
+      </div>
+  </div>
+</ng-container>
+<div class="col-xs-12 pd20" *ngIf="doesCampaignExist && !fieldMappingItems">
+    <button *ngIf="!settingDetails && isCampaignPermissibleToEdit" routerLink="/istools/influencers/settings/new/{{campaignId}}" class="btn btn-success">New</button>
+    <button *ngIf="settingDetails && isCampaignPermissibleToEdit" routerLink="/istools/influencers/settings/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

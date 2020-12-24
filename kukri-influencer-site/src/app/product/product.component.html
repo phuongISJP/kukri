@@ -15,7 +15,13 @@
           </td>
         </tr>
       </table>
-      <h5 *ngIf="productPrice" class="text-danger price">{{productPrice | price: countryCode}}</h5>
+      <h5 class="text-danger price">
+          <span *ngIf="product.price && product.discountedPrice && ((product.price | price: countryCode) != (product.discountedPrice | price: countryCode))">
+            <s>{{product.price | price: countryCode}}</s>
+          </span>
+          <span *ngIf="product.price && !product.discountedPrice">{{product.price | price: countryCode}}</span>
+          <span *ngIf="product.discountedPrice"> {{product.discountedPrice | price: countryCode}}</span>
+      </h5>
       <h6 class="text-secondary text-transform-none" [innerHtml]="product.description"></h6>
     </div>
   </div>

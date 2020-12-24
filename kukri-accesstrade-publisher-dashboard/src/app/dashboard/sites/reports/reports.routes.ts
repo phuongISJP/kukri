@@ -70,7 +70,7 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'conversion/:invoiceNumber/:paymentMonth',
+                path: 'conversion/:invoiceNumber/:paymentDate',
                 component: ConversionReportComponent,
                 pathMatch: 'full'
             },
