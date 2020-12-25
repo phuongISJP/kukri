@@ -26,7 +26,7 @@ export class CustomErrorHandler implements ErrorHandler {
      */
     handleError( error: Error ): void {
 
-        if ( isDevMode() || !error || !error.stack ) {
+        if ( !error || !error.stack ) {
             return;
         }
 
