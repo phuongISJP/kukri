@@ -15,7 +15,9 @@ export class GuardService implements CanActivate {
     canActivate( route: ActivatedRouteSnapshot, state: RouterStateSnapshot ) {
 
         if ( !this.authService.isSignedIn() ) {
-            this.router.navigate( ['/sign-in'], { queryParams: { redirectUrl: state.url }} );
+            this.router.navigate( ['/sign-in'], {
+                queryParams: { redirectUrl: state.url }
+            } );
             return false;
         }
         return true;
