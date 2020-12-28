@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from '@angular/router';
 import { AuthService } from './auth.service';
+import { redirectUrl } from "../../constants/common";
 
 @Injectable()
 export class GuardService implements CanActivate {
@@ -15,9 +16,8 @@ export class GuardService implements CanActivate {
     canActivate( route: ActivatedRouteSnapshot, state: RouterStateSnapshot ) {
 
         if ( !this.authService.isSignedIn() ) {
-            this.router.navigate( ['/sign-in'], {
-                queryParams: { redirectUrl: state.url }
-            } );
+            localStorage.setItem( redirectUrl, state.url );
+            this.router.navigate( ['/sign-in'] );
             return false;
         }
         return true;

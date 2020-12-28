@@ -1,11 +1,15 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
-import { AuthService, JwtService } from '../shared/services';
-import { availableLanguages, localStorageName } from '../shared/constants';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService, JwtService, SiteService } from '../shared/services';
+import {
+    availableLanguages,
+    EMPTY,
+    localStorageName,
+    redirectUrl,
+    siteStatus
+} from '../shared/constants';
 import { SignIn } from '../shared/models';
-import { SiteService } from "../shared/services";
 import { Site } from "../shared/models/account-settings/site.model";
-import { siteStatus } from "../shared/constants/account-settings";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -43,7 +47,7 @@ export class SignInComponent {
             return;
         }
 
-        if (this.isRemembered) {
+        if ( this.isRemembered ) {
             localStorage.setItem( localStorageName.accountName, this.account.name );
         } else {
             localStorage.removeItem( localStorageName.accountName );
@@ -51,6 +55,7 @@ export class SignInComponent {
 
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
+                this.isLoading = false;
                 this.jwtService.loadAuthInfo();
                 this.setCurrentSite();
             },
@@ -67,13 +72,15 @@ export class SignInComponent {
                 const approvedSite = sites.find( site => site.status == siteStatus.approved );
                 if ( approvedSite ) {
                     this.siteService.setCurrentSiteId( approvedSite.id );
-                    const redirectUrl = this.activatedRoute.snapshot.queryParams['redirectUrl'];
-                    this.router.navigate( [redirectUrl ? redirectUrl : '/dashboard'] );
+                    this.redirect();
                 }
-            },
-            error => {
-                console.log( "Can not load site" )
             }
         );
+    }
+
+    redirect() {
+        const targetUrl: string = localStorage.getItem( redirectUrl );
+        localStorage.setItem( redirectUrl, EMPTY );
+        this.router.navigate( [targetUrl ? targetUrl : '/dashboard'] );
     }
 }

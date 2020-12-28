@@ -1,11 +1,14 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
+import { AuthService, JwtService, SignInComponent } from '../../app';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
-    SignInComponent,
-    AuthService,
-    JwtService
-} from '../../app';
-import { Router, ActivatedRoute } from '@angular/router';
-import { localStorageName } from '../../app/shared/constants/';
+    EMPTY,
+    localStorageName,
+    redirectUrl,
+    Site,
+    SiteService,
+    siteStatus
+} from '../../app/shared/';
 import { Observable } from 'rxjs/Observable';
 
 export class MockRouter {
@@ -29,12 +32,21 @@ export class MockJwtService {
     }
 }
 
+export class MockSiteService {
+    listSites() {
+    }
+
+    setCurrentSiteId() {
+    }
+}
+
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter = new MockRouter();
     let mockActivatedRoute = new MockActivatedRoute();
     const mockAuthService = new MockAuthService();
     const mockJwtService = new MockJwtService();
+    const mockSiteService = new MockSiteService();
 
     beforeEach( () => {
         mockRouter = {
@@ -54,15 +66,16 @@ describe( 'SignInComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: JwtService, useValue: mockJwtService }
+                { provide: JwtService, useValue: mockJwtService },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         } );
     });
 
-    beforeEach( inject( [ AuthService, JwtService,Router,ActivatedRoute ],
-            ( authService: AuthService, jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute) => {
-                  underTest = new SignInComponent( authService, jwtService, router, activatedRoute );
-            } ) );
+    beforeEach( inject( [AuthService, JwtService, Router, ActivatedRoute, SiteService],
+        ( authService: AuthService, jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, mockSiteService ) => {
+            underTest = new SignInComponent( authService, jwtService, router, activatedRoute, mockSiteService );
+        } ) );
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", () => {
         // given
@@ -84,6 +97,7 @@ describe( 'SignInComponent Test', () => {
         underTest.isRemembered = true;
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo').and.stub();
+        spyOn( underTest, 'setCurrentSite').and.stub();
 
         // when
         underTest.signIn();
@@ -91,6 +105,76 @@ describe( 'SignInComponent Test', () => {
         // then
         expect( mockAuthService.signIn ).toHaveBeenCalledWith(underTest.account.name, underTest.account.password);
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['testRedirectUrl'] );
+        expect( underTest.setCurrentSite ).toHaveBeenCalled();
+        expect(underTest.isAccountAuthFailed).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
     });
+
+    it( "Method signIn SHOULD not forward URL WHEN authorization failed", () => {
+        // given
+        underTest.account.name = "Publisher1";
+        underTest.account.password = "1134";
+        underTest.isRemembered = true;
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
+
+        // when
+        underTest.signIn();
+
+        // then
+        expect( mockAuthService.signIn ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
+        expect( underTest.isAccountAuthFailed ).toBeTruthy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( "Method setCurrentSite SHOULD call setCurrentSiteId and redirect WHEN can get the listSites", () => {
+        // given
+        let site1: Site = new Site;
+        site1.id = 1;
+        site1.status = siteStatus.reviewing;
+        let site2: Site = new Site;
+        site2.id = 2;
+        site2.status = siteStatus.approved;
+
+        const sites: Site[] = [site1, site2];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'redirect' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( site2.id );
+        expect( underTest.redirect ).toHaveBeenCalled();
+    } );
+
+    it( "Method redirect SHOULD call redirect with correct url WHEN targetUrl is valid", () => {
+        // given
+        const expectedTargetUrl: string = "google.com";
+        localStorage.setItem( redirectUrl, expectedTargetUrl );
+
+        // when
+        underTest.redirect();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( [expectedTargetUrl] );
+        expect( localStorage.getItem( redirectUrl ) ).toEqual( EMPTY );
+    } );
+
+    it( "Method redirect SHOULD call redirect with correct url WHEN targetUrl is empty", () => {
+        // given
+        const expectedTargetUrl: string = "";
+        localStorage.setItem( redirectUrl, expectedTargetUrl );
+
+        // when
+        underTest.redirect();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ["/dashboard"] );
+        expect( localStorage.getItem( redirectUrl ) ).toEqual( EMPTY );
+    } );
 });
