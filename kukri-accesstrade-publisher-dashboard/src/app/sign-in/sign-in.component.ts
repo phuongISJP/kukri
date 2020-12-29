@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService, JwtService } from '../shared/services';
 import { availableLanguages, localStorageName } from '../shared/constants';
 import { SignIn } from '../shared/models';
@@ -18,7 +18,7 @@ export class SignInComponent {
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
-                 private router: Router, private activatedRoute: ActivatedRoute ) {
+                 private router: Router ) {
     }
 
     ngOnInit() {
@@ -49,8 +49,7 @@ export class SignInComponent {
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
-                const redirectUrl = this.activatedRoute.snapshot.queryParams['redirectUrl'];
-                this.router.navigate( [redirectUrl ? redirectUrl : '/dashboard'] );
+                this.router.navigate( ['/dashboard'] );
             },
             error => {
                 this.isAccountAuthFailed = true;
