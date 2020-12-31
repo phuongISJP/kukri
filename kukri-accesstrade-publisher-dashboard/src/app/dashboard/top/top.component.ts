@@ -28,6 +28,7 @@ import {
     defaultPopupOptions,
     localStorageName,
     notificationType,
+    notificationStyle,
     onboardingStatus,
     resendActivationPage,
     siteStatus,
@@ -59,7 +60,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   promotedCampaigns: Campaign[];
   latestCampaigns: Campaign[];
   notifications: Notification[];
+  popUpNotifications: Notification[];
   notificationType: any = notificationType;
+  notificationStyle: any = notificationStyle;
   popupConfiguration: PopupConfiguration;
   emailVerificationPopupConfiguration: PopupConfiguration;
   publisherOnboardingPopupConfiguration: PopupConfiguration;
@@ -113,6 +116,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
         ).flatMap( data => {
             this.notifications = data[0];
+            this.popUpNotifications = data[0];
+            this.popUpNotifications = this.popUpNotifications.filter( notification => {
+                return notification.style != notificationStyle.default_style
+                        && !notification.isViewed;
+            });
+            if (this.popUpNotifications.length > 0) {
+                this.isNotifications = true;
+            }
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
@@ -368,6 +379,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
               this.isAccountActivated();
           }
       );
+  }
+
+  openNotifications() {
+      this.isNotifications = true;
   }
 
   onCloseNotifications() {

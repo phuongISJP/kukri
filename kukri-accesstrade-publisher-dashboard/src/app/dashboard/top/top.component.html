@@ -235,12 +235,19 @@
                     <button *ngIf="notification.type == notificationType.event" type="button" class="btn-xs btn ion btn-icon-circle icon btn-success ion ion-calendar"></button>
                     <button *ngIf="notification.type == notificationType.information" type="button" class="btn-xs btn ion btn-icon-circle icon btn-info ion ion-android-notifications"></button>
                   </div>
-                  <div class="col-md-11">
+                  <div *ngIf="notification.style == notificationStyle.default_style" class="col-md-11">
                     <h4 class="list-group-item-heading">
                       <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
                       {{notification.subject}}
                     </h4>
                     <div class="list-group-item-text" [innerHTML]="notification.description"></div>
+                  </div>
+                  <div *ngIf="notification.style == notificationStyle.popup_every_time
+                              || notification.style == notificationStyle.popup_onece" class="col-md-11">
+                    <h4 class="list-group-item-heading">
+                      <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
+                      <a href="javascript:void(0);" (click)="openNotifications()">{{notification.subject}}</a>
+                    </h4>
                   </div>
                 </div>
               </div>
@@ -287,4 +294,4 @@
   <popup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></popup>
   <loader [isLoaderVisible]="isLoading"></loader>
 </div>
-<notifications *ngIf="isNotifications" (onCloseNotifications)="onCloseNotifications()"></notifications>
+<notifications *ngIf="isNotifications" [notifications]="popUpNotifications" (onCloseNotifications)="onCloseNotifications()"></notifications>

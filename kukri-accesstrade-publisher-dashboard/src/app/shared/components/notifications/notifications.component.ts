@@ -1,23 +1,47 @@
-import { Component, Input, Output, EventEmitter } from "@angular/core";
+import { Component, Input, Output, EventEmitter, ViewEncapsulation  } from "@angular/core";
+import {
+    Notification,
+} from "../../../shared/models";
+import {
+    NotificationService
+} from "../../../shared/services";
+import {
+    notificationStyle,
+} from '../../../shared/constants';
 
 @Component({
     selector: "notifications",
     templateUrl: 'notifications.component.html',
-    styleUrls: ['./notifications.component.css']
+    styleUrls: ['./notifications.component.css'],
+    encapsulation: ViewEncapsulation.None,
+    providers: [NotificationService]
 })
 
 export class NotificationComponent {
     @Output() onCloseNotifications = new EventEmitter<any>();
-    notifications: any[] =
-        [{
-            url: 'https://bit.ly/36humGu',
-            imageUrl: 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/c4015b7f368e6b4871809f49debe0579/112777_1280x720_20201109103305611.png'
-        },{
-            url: 'https://bit.ly/36humGu',
-            imageUrl: 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/c4015b7f368e6b4871809f49debe0579/112777_1280x720_20201109103305611.png'
-        }]
+    @Input() notifications: Notification[];
+    @Input() selectedNotification: number = 0;
+    viewedNotificationIds: number[];
+
+    constructor( private notificationService: NotificationService) {}
 
     closeNotifications() {
-        this.onCloseNotifications.emit(true);
+        this.viewedNotificationIds = this.createViewedNotificationIds();
+        if (this.viewedNotificationIds.length > 0) {
+            this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
+                this.onCloseNotifications.emit(true);
+            })
+        } else {
+            this.onCloseNotifications.emit(true);
+        }
+        
+    }
+
+    createViewedNotificationIds() {
+        return this.notifications.filter(notification => {
+            return !notification.isViewed && notification.style == notificationStyle.popup_onece;
+        }).map(notification => {
+            return notification.id;
+        })
     }
 }
