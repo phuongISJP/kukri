@@ -1,8 +1,13 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, JwtService } from '../shared/services';
-import { availableLanguages, localStorageName } from '../shared/constants';
-import { SignIn } from '../shared/models';
+import { AuthService, JwtService, SiteService } from '../shared/services';
+import {
+    availableLanguages,
+    EMPTY,
+    localStorageName,
+    siteStatus
+} from '../shared/constants';
+import { SignIn, Site } from '../shared/models';
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -18,7 +23,7 @@ export class SignInComponent {
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
-                 private router: Router ) {
+                 private router: Router, private siteService: SiteService ) {
     }
 
     ngOnInit() {
@@ -40,7 +45,7 @@ export class SignInComponent {
             return;
         }
 
-        if (this.isRemembered) {
+        if ( this.isRemembered ) {
             localStorage.setItem( localStorageName.accountName, this.account.name );
         } else {
             localStorage.removeItem( localStorageName.accountName );
@@ -48,13 +53,32 @@ export class SignInComponent {
 
         this.authService.signIn( this.account.name, this.account.password ).subscribe(
             success => {
+                this.isLoading = false;
                 this.jwtService.loadAuthInfo();
-                this.router.navigate( ['/dashboard'] );
+                this.setCurrentSite();
             },
             error => {
                 this.isAccountAuthFailed = true;
                 this.isLoading = false;
             }
         );
+    }
+
+    setCurrentSite() {
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                const approvedSite = sites.find( site => site.status == siteStatus.approved );
+                if ( approvedSite ) {
+                    this.siteService.setCurrentSiteId( approvedSite.id );
+                    this.redirect();
+                }
+            }
+        );
+    }
+
+    redirect() {
+        const initialUrl: string = this.authService.getInitialUrl;
+        this.authService.setInitialUrl = EMPTY;
+        this.router.navigate( [initialUrl ? initialUrl : '/dashboard'] );
     }
 }
