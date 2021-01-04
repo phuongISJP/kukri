@@ -1,17 +1,32 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
-import { mergeMap, map, catchError } from 'rxjs/operators';
-import { localStorageName, apiRequestHeader } from '../../constants';
-import { ActivatedAccount, SignUpIndividual, SignUpCorporation, Email, Recovery } from '../../models';
+import { catchError, map, mergeMap } from 'rxjs/operators';
+import { apiRequestHeader, localStorageName } from '../../constants';
+import {
+    ActivatedAccount,
+    Email,
+    Recovery,
+    SignUpCorporation,
+    SignUpIndividual
+} from '../../models';
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
 
 @Injectable()
 export class AuthService {
+    private initialUrl: string = "";
 
     constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService ) { }
+
+    get getInitialUrl(): string {
+        return this.initialUrl;
+    }
+
+    set setInitialUrl( value: string ) {
+        this.initialUrl = value;
+    }
 
     /**
      * Save user auth info.
