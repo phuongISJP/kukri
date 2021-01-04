@@ -84,6 +84,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
   onboardingProgress: number = 0;
   currentOnboardingStatus: string = '';
+  activePopupNotificationId: number = 0;
 
   constructor(
     private reportService: ReportService,
@@ -123,6 +124,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             });
             if (this.popUpNotifications.length > 0) {
                 this.isNotifications = true;
+                this.activePopupNotificationId = this.popUpNotifications[0].id;
             }
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
@@ -381,7 +383,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       );
   }
 
-  openNotifications() {
+  openNotifications(notificationId: number) {
+      this.popUpNotifications = this.notifications.filter( notification => {
+          return notification.style != notificationStyle.default_style;
+      });
+      this.activePopupNotificationId = notificationId;
       this.isNotifications = true;
   }
 

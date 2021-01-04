@@ -20,7 +20,7 @@ import {
 export class NotificationComponent {
     @Output() onCloseNotifications = new EventEmitter<any>();
     @Input() notifications: Notification[];
-    @Input() selectedNotification: number = 0;
+    @Input() activePopupNotificationId: number = 0;
     viewedNotificationIds: number[];
 
     constructor( private notificationService: NotificationService) {}

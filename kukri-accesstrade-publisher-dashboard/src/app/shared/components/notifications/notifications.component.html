@@ -10,10 +10,10 @@
                 <div class="notification-modal-body modal-body">
                   <div id="notification" class="notifications-carousel carousel slide" data-ride="carousel">
                     <ol class="carousel-indicators">
-                      <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="i == notifications.length - 1"></li>
+                      <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="notification.id == activePopupNotificationId"></li>
                     </ol>
                     <div class="carousel-inner" role="listbox">
-                      <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="i == notifications.length - 1">
+                      <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="notification.id == activePopupNotificationId">
                         <a href="https://shopee.sg/" target="_blank" [innerHtml]="notification.description"></a>
                       </div>
                     </div>

@@ -246,7 +246,7 @@
                               || notification.style == notificationStyle.popup_onece" class="col-md-11">
                     <h4 class="list-group-item-heading">
                       <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
-                      <a href="javascript:void(0);" (click)="openNotifications()">{{notification.subject}}</a>
+                      <a href="javascript:void(0);" (click)="openNotifications(notification.id)">{{notification.subject}}</a>
                     </h4>
                   </div>
                 </div>
@@ -294,4 +294,7 @@
   <popup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></popup>
   <loader [isLoaderVisible]="isLoading"></loader>
 </div>
-<notifications *ngIf="isNotifications" [notifications]="popUpNotifications" (onCloseNotifications)="onCloseNotifications()"></notifications>
+<notifications *ngIf="isNotifications"
+  [notifications]="popUpNotifications"
+  [activePopupNotificationId]="activePopupNotificationId"
+  (onCloseNotifications)="onCloseNotifications()"></notifications>

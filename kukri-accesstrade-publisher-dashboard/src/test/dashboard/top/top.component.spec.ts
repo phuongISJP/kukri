@@ -25,6 +25,7 @@ import {
     defaultPopupOptions,
     localStorageName,
     notificationType,
+    notificationStyle,
     siteStatus,
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
@@ -1188,7 +1189,54 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
     });
+
+    it( "Method openNotifications SHOULD set data for popUpNotifications and set isNotifications to True WHEN called", () => {
+        // given
+        const notificationId = 2;
+        underTest.notifications = createNotifications();
+        const popupNotification = new Notification();
+        popupNotification.style = notificationStyle.popup_onece;
+        popupNotification.id = 2;
+        popupNotification.description = 'description 2';
+        popupNotification.type = notificationType.event;
+        const expectedPopupNotifications = [popupNotification];
+
+        // when
+        underTest.openNotifications(notificationId)
+
+        // then
+        expect( underTest.isNotifications ).toBeTruthy();
+        expect( underTest.activePopupNotificationId ).toEqual( notificationId );
+        expect( underTest.popUpNotifications ).toEqual(expectedPopupNotifications);
+    });
+
+    it( "Method onCloseNotifications SHOULD set isNotifications to false WHEN called", () => {
+        // given
+        underTest.isNotifications = true;
+
+        // when
+        underTest.onCloseNotifications();
+
+        // then
+        expect( underTest.isNotifications ).toBeFalsy();
+    });
 });
+
+function createNotifications(): Notification[] {
+    const notification1 = new Notification();
+    notification1.style = notificationStyle.default_style;
+    notification1.id = 1;
+    notification1.description = 'description 1';
+    notification1.type = notificationType.event;
+
+    const notification2 = new Notification();
+    notification2.style = notificationStyle.popup_onece;
+    notification2.id = 2;
+    notification2.description = 'description 2';
+    notification2.type = notificationType.event;
+
+    return [notification1, notification2];
+}
 
 function createSite( id: number, status: string ): Site {
     let site = new Site();
