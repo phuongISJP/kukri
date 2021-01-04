@@ -47,4 +47,3 @@ export const referralInvitationURLByCountryCode: Item[] = [
 ];
 export const EMPTY: string = '';
 export const otherBank: Item = new Item("Others", -1);
-export const redirectUrl : string = "redirectUrl";

@@ -5,7 +5,6 @@ import {
     availableLanguages,
     EMPTY,
     localStorageName,
-    redirectUrl,
     siteStatus
 } from '../shared/constants';
 import { SignIn } from '../shared/models';
@@ -79,8 +78,8 @@ export class SignInComponent {
     }
 
     redirect() {
-        const targetUrl: string = localStorage.getItem( redirectUrl );
-        localStorage.setItem( redirectUrl, EMPTY );
-        this.router.navigate( [targetUrl ? targetUrl : '/dashboard'] );
+        const initialUrl: string = this.authService.getInitialUrl;
+        this.authService.setInitialUrl = EMPTY;
+        this.router.navigate( [initialUrl ? initialUrl : '/dashboard'] );
     }
 }

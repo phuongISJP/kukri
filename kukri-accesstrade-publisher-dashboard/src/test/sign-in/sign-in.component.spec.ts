@@ -4,7 +4,6 @@ import { ActivatedRoute, Router } from '@angular/router';
 import {
     EMPTY,
     localStorageName,
-    redirectUrl,
     Site,
     SiteService,
     siteStatus
@@ -20,10 +19,20 @@ export class MockActivatedRoute {
 };
 
 export class MockAuthService {
+    initialUrl = "";
+
     signOut(): void {}
 
     signIn( id: string, password: string ): Observable<any> {
         return null;
+    }
+
+    get getInitialUrl(): string {
+        return this.initialUrl;
+    }
+
+    set setInitialUrl( value: string ) {
+        this.initialUrl = value;
     }
 };
 
@@ -155,26 +164,25 @@ describe( 'SignInComponent Test', () => {
     it( "Method redirect SHOULD call redirect with correct url WHEN targetUrl is valid", () => {
         // given
         const expectedTargetUrl: string = "google.com";
-        localStorage.setItem( redirectUrl, expectedTargetUrl );
+        mockAuthService.setInitialUrl = expectedTargetUrl;
 
         // when
         underTest.redirect();
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [expectedTargetUrl] );
-        expect( localStorage.getItem( redirectUrl ) ).toEqual( EMPTY );
+        expect( mockAuthService.getInitialUrl ).toEqual( EMPTY );
     } );
 
     it( "Method redirect SHOULD call redirect with correct url WHEN targetUrl is empty", () => {
         // given
-        const expectedTargetUrl: string = "";
-        localStorage.setItem( redirectUrl, expectedTargetUrl );
+        mockAuthService.setInitialUrl = "";
 
         // when
         underTest.redirect();
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ["/dashboard"] );
-        expect( localStorage.getItem( redirectUrl ) ).toEqual( EMPTY );
+        expect( mockAuthService.getInitialUrl ).toEqual( EMPTY );
     } );
 });
