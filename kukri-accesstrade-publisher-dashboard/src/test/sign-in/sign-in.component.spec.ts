@@ -1,6 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AuthService, JwtService, SignInComponent } from '../../app';
-import { ActivatedRoute, Router } from '@angular/router';
+import { AuthService, JwtService } from '../../app';
+import { Router } from '@angular/router';
 import {
     EMPTY,
     localStorageName,
@@ -9,13 +9,10 @@ import {
     siteStatus
 } from '../../app/shared/';
 import { Observable } from 'rxjs/Observable';
+import { SignInComponent } from "../../app/sign-in/sign-in.component";
 
 export class MockRouter {
     navigate(): void { }
-};
-
-export class MockActivatedRoute {
-
 };
 
 export class MockAuthService {
@@ -52,7 +49,6 @@ export class MockSiteService {
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter = new MockRouter();
-    let mockActivatedRoute = new MockActivatedRoute();
     const mockAuthService = new MockAuthService();
     const mockJwtService = new MockJwtService();
     const mockSiteService = new MockSiteService();
@@ -62,18 +58,9 @@ describe( 'SignInComponent Test', () => {
                 navigate: jasmine.createSpy( 'navigate' ),
             };
 
-        mockActivatedRoute = {
-                snapshot: {
-                    queryParams: {
-                        redirectUrl: 'testRedirectUrl'
-                    }
-                }
-            };
-
         TestBed.configureTestingModule( {
             providers: [
                 { provide: Router, useValue: mockRouter },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: SiteService, useValue: mockSiteService }
@@ -81,9 +68,9 @@ describe( 'SignInComponent Test', () => {
         } );
     });
 
-    beforeEach( inject( [AuthService, JwtService, Router, ActivatedRoute, SiteService],
-        ( authService: AuthService, jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, mockSiteService ) => {
-            underTest = new SignInComponent( authService, jwtService, router, activatedRoute, mockSiteService );
+    beforeEach( inject( [AuthService, JwtService, Router, SiteService],
+        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService ) => {
+            underTest = new SignInComponent( authService, jwtService, router, mockSiteService );
         } ) );
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", () => {

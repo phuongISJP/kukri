@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Router } from '@angular/router';
 import { AuthService, JwtService, SiteService } from '../shared/services';
 import {
     availableLanguages,
@@ -7,8 +7,7 @@ import {
     localStorageName,
     siteStatus
 } from '../shared/constants';
-import { SignIn } from '../shared/models';
-import { Site } from "../shared/models/account-settings/site.model";
+import { SignIn, Site } from '../shared/models';
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -24,7 +23,7 @@ export class SignInComponent {
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
-                 private router: Router, private activatedRoute: ActivatedRoute, private siteService: SiteService ) {
+                 private router: Router, private siteService: SiteService ) {
     }
 
     ngOnInit() {
