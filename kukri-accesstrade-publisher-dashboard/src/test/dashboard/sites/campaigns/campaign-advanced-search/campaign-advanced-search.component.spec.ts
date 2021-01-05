@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Params } from '@angular/router';
 import {
     CampaignAdvancedSearchComponent,
@@ -22,6 +22,10 @@ import {
 import { Observable } from 'rxjs';
 import { TranslateService } from '@ngx-translate/core';
 import { Response, ResponseOptions } from "@angular/http";
+import { BaseModule } from "../../../../../app/shared/modules/base.module";
+import { FormsModule } from "@angular/forms";
+import { PipesModule } from "../../../../../app/shared/modules/pipes.module";
+import { MultiSelectorModule } from "../../../../../app/shared/modules/multi-selector.module";
 
 class MockLocalStorageService {
 }
@@ -97,6 +101,13 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         };
 
         TestBed.configureTestingModule( {
+            imports: [
+                BaseModule ,
+                FormsModule,
+                PipesModule,
+                MultiSelectorModule
+            ],
+            declarations: [CampaignAdvancedSearchComponent],
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
@@ -111,24 +122,12 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
-        } );
+        } ).compileComponents();
     } );
 
-    beforeEach( inject( [ActivatedRoute, CampaignTabService, CampaignService, SiteService, CheckboxService, CheckboxFilterPipe, TranslateService, CountryService, CategoryService, CreativeService, PublisherAccountService],
-        ( activatedRoute: ActivatedRoute,
-            campaignTabService: CampaignTabService,
-            campaignService: CampaignService,
-            siteService: SiteService,
-            checkboxService: CheckboxService,
-            checkboxFilterPipe: CheckboxFilterPipe,
-            translateService: TranslateService,
-            countryService: CountryService,
-            categoryService: CategoryService,
-            creativeService: CreativeService,
-            publisherAccountService: PublisherAccountService,
-            localStorageService: LocalStorageService) => {
-            underTest = new CampaignAdvancedSearchComponent( activatedRoute, campaignTabService, campaignService, siteService, checkboxService, checkboxFilterPipe, translateService, countryService, categoryService, creativeService, publisherAccountService, localStorageService);
-        } ) );
+    beforeEach( () => {
+        underTest = TestBed.createComponent( CampaignAdvancedSearchComponent ).componentInstance;
+    } );
 
     it( 'Method search SHOULD search correct campaigns WHEN API call is successful', () => {
         //given
@@ -280,16 +279,20 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.showCampaignWithTab ).not.toHaveBeenCalled();
     } );
 
-    
     it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error and tab param exist', () => {
         //given
-        beforeEach
-        mockActivatedRoute.params = Observable.from( [{ 'id': 15, 'name': "Test campaign", 'tab': 'banners' }] );
+        const tab = "banners";
+        let route = TestBed.get(ActivatedRoute);
+        route.params = Observable.from( [{
+            'id': 15,
+            'name': "Test campaign",
+            'tab': tab
+        }] );
+
         underTest.campaignTab = campaignTab;
         underTest.isCountrySelectionEnabled = false;
         const category = "category";
         const campaignID = 15;
-        const tab = "banners";
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
