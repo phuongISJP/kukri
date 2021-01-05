@@ -104,9 +104,9 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             selectedAffiliationStatuses,
             selectedCountriesCodes ).subscribe(
             ( response: any ) => {
-                 this.campaigns = response.content;
-                 this.setCurrency();
-                 this.isLoading = false;
+                this.campaigns = response.content;
+                this.setCurrency();
+                this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
