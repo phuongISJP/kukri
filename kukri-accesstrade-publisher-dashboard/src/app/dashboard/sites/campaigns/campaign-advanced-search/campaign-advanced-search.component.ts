@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { ItemGroup, Checkbox, Country } from '../../../../shared/models';
+import { ItemGroup, Checkbox, Country, Campaign, Tab } from '../../../../shared/models';
 import {
     campaignTab,
     hasCategoryChildren,
@@ -17,6 +17,7 @@ import {
     CampaignTabService,
     CategoryService,
     CountryService,
+    CreativeService,
     PublisherAccountService,
     LocalStorageService
 } from '../../../../shared/services';
@@ -25,10 +26,11 @@ import { TranslateService } from '@ngx-translate/core';
 import { Response } from "@angular/http";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
 import { env } from '../../../../../environments/environment';
+import { forkJoin } from 'rxjs';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
-})
+} )
 
 export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationComponent {
     campaignTypes: Checkbox[] = [];
@@ -55,6 +57,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected translate: TranslateService,
         protected countryService: CountryService,
         private categoryService: CategoryService,
+        private creativeService: CreativeService,
         private publisherAccountService: PublisherAccountService,
         protected localStorageService: LocalStorageService) {
         super( siteService, campaignService, campaignTabService, countryService, localStorageService);
@@ -71,10 +74,14 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         this.route.params.subscribe( params => {
             this.keyword = params['name'];
             let campaignId: number = parseInt(params['id']);
-
+            let tab = params['tab'];
             if (campaignId && this.keyword) {
                 this.search();
-                this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
+                if (tab) {
+                    this.showCampaignWithTab( campaignId, tab );
+                } else {
+                    this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
+                }
             }
         });
 
@@ -96,15 +103,15 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             selectedCampaignTypes,
             selectedAffiliationStatuses,
             selectedCountriesCodes ).subscribe(
-            ( response: any ) => {
-                this.campaigns = response.content;
-                this.setCurrency();
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
+                ( response: any ) => {
+                    this.campaigns = response.content;
+                    this.setCurrency();
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
             );
     }
 
@@ -183,4 +190,26 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         )
     }
 
+    showCampaignWithTab( campaignId: number, tab: string ) {
+        let siteId = this.siteService.getCurrentSiteId();
+        forkJoin( [this.creativeService.listCreativeAvailabilities( siteId, campaignId ), this.campaignService.isAffiliated( campaignId, siteId )] ).subscribe( data => {
+            let campaign: Campaign = data[0];
+            let isAffiliated = data[1];
+            let availableTabs = this.generateAvailableTabs( campaign );
+            let searchedTab = availableTabs.find( availableTab => availableTab.name == tab ).value ? tab : this.campaignTab.details;
+            this.showCampaign( campaignId, this.keyword, searchedTab, isAffiliated );
+        } );
+    }
+
+    generateAvailableTabs( campaign: Campaign ): Tab[] {
+        return [
+            { name: campaignTab.details, value: true },
+            { name: campaignTab.banners, value: campaign.imageCreativeGroupAvailable },
+            { name: campaignTab.textLinks, value: campaign.textLinksAvailable },
+            { name: campaignTab.customCreatives, value: campaign.customCreativesAvailable },
+            { name: campaignTab.productFeed, value: campaign.productFeedAvailable },
+            { name: campaignTab.seoContent, value: campaign.seoContentAvailable },
+            { name: campaignTab.quickLink, value: campaign.quickLinkAvailable }
+        ];
+    }
 }

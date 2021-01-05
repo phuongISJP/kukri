@@ -53,6 +53,11 @@ export const CampaignsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
+                path: 'search/:id/:name/:tab',
+                component: CampaignAdvancedSearchComponent,
+                pathMatch: 'full'
+            },
+            {
                 path: 'recommended',
                 component: RecommendedCampaignsComponent,
                 pathMatch: 'full'
