@@ -30,7 +30,7 @@ import { forkJoin } from 'rxjs';
 
 @Component( {
     templateUrl: 'campaign-advanced-search.component.html',
-} )
+})
 
 export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationComponent {
     campaignTypes: Checkbox[] = [];
@@ -103,15 +103,15 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             selectedCampaignTypes,
             selectedAffiliationStatuses,
             selectedCountriesCodes ).subscribe(
-                ( response: any ) => {
-                    this.campaigns = response.content;
-                    this.setCurrency();
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
+            ( response: any ) => {
+                 this.campaigns = response.content;
+                 this.setCurrency();
+                 this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
             );
     }
 
