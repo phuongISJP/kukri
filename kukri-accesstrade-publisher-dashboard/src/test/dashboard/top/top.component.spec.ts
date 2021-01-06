@@ -1192,13 +1192,13 @@ describe( "Test TopComponent: ", () => {
 
     it( "Method openNotifications SHOULD set data for popUpNotifications and set isNotifications to True WHEN called", () => {
         // given
-        const notificationId = 2;
-        underTest.notifications = createNotifications();
-        const popupNotification = new Notification();
-        popupNotification.style = notificationStyle.popup_onece;
-        popupNotification.id = 2;
-        popupNotification.description = 'description 2';
-        popupNotification.type = notificationType.event;
+        const notificationId = 1;
+        underTest.notifications = createNotifications(false);
+        const popupNotification = createNotification( 1,
+                notificationStyle.popup_every_time,
+                'description 1',
+                notificationType.event,
+                false );
         const expectedPopupNotifications = [popupNotification];
 
         // when
@@ -1222,19 +1222,34 @@ describe( "Test TopComponent: ", () => {
     });
 });
 
-function createNotifications(): Notification[] {
-    const notification1 = new Notification();
-    notification1.style = notificationStyle.default_style;
-    notification1.id = 1;
-    notification1.description = 'description 1';
-    notification1.type = notificationType.event;
+function createNotification( id: number,
+        style: string,
+        description: string,
+        type: string,
+        isViewed: boolean ) {
+    const notification = new Notification();
+    notification.style = style;
+    notification.id = id;
+    notification.description = description;
+    notification.type = type;
+    notification.isViewed = isViewed;
+    
+    return notification;
+}
 
-    const notification2 = new Notification();
-    notification2.style = notificationStyle.popup_onece;
-    notification2.id = 2;
-    notification2.description = 'description 2';
-    notification2.type = notificationType.event;
-
+function createNotifications(isViewed: boolean): Notification[] {
+    const notification1 = createNotification( 1,
+            notificationStyle.popup_every_time,
+            'description 1',
+            notificationType.event,
+            isViewed );
+    
+    const notification2 = createNotification( 2,
+            notificationStyle.default_style,
+            'description 2',
+            notificationType.event,
+            isViewed );
+    
     return [notification1, notification2];
 }
 

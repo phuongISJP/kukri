@@ -34,7 +34,7 @@ describe( "NotificationComponent Test", () => {
             underTest = new NotificationComponent( notificationService );
         } ) );
 
-    it( "Method closeNotifications SHOULD call insertViewedNotifications and emit onCloseNotifications with true when called and there are notifications has popup onece style and haven't view before", () => {
+    it( "Method closeNotifications SHOULD call insertViewedNotifications and emit onCloseNotifications with true WHERE there are notifications has popup onece style and haven't view before", () => {
         // given
         underTest.notifications = createNotifications(false);
         const expectedViewedNotificationIds = [2];
@@ -49,7 +49,7 @@ describe( "NotificationComponent Test", () => {
         expect( underTest.onCloseNotifications.emit ).toHaveBeenCalledWith(true);
     } );
 
-    it( "Method closeNotifications SHOULD not call insertViewedNotifications and emit onCloseNotifications with true when called and there are no notifications has popup onece style and haven't view before", () => {
+    it( "Method closeNotifications SHOULD not call insertViewedNotifications and emit onCloseNotifications with true WHEN there are no notifications has popup onece style and haven't view before", () => {
         // given
         underTest.notifications = createNotifications(true);
         const expectedViewedNotificationIds = [];
@@ -65,20 +65,33 @@ describe( "NotificationComponent Test", () => {
         expect( mockNotificationService.insertViewedNotifications ).not.toHaveBeenCalled();
     } );
 
-    function createNotifications(isViewed: boolean): Notification[] {
-        const notification1 = new Notification();
-        notification1.style = notificationStyle.popup_every_time;
-        notification1.id = 1;
-        notification1.description = 'description 1';
-        notification1.type = notificationType.event;
-        notification1.isViewed = false;
+    function createNotification( id: number,
+                style: string,
+                description: string,
+                type: string,
+                isViewed: boolean ) {
+        const notification = new Notification();
+        notification.style = style;
+        notification.id = id;
+        notification.description = description;
+        notification.type = type;
+        notification.isViewed = isViewed;
 
-        const notification2 = new Notification();
-        notification2.style = notificationStyle.popup_onece;
-        notification2.id = 2;
-        notification2.description = 'description 2';
-        notification2.type = notificationType.event;
-        notification2.isViewed = isViewed;
+        return notification;
+    }
+
+    function createNotifications(isViewed: boolean): Notification[] {
+        const notification1 = createNotification( 1,
+                notificationStyle.popup_every_time,
+                'description 1',
+                notificationType.event,
+                isViewed );
+
+        const notification2 = createNotification( 2,
+                notificationStyle.popup_onece,
+                'description 2',
+                notificationType.event,
+                isViewed );
 
         return [notification1, notification2];
     }
