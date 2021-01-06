@@ -80,8 +80,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     signOut() {
-        this.authService.signOut();
-        location.reload();
+        this.router.navigate( ['/sign-in'] );
     }
 
     toggle( event ) {

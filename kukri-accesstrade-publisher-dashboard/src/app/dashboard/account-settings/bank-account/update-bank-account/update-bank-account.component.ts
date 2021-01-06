@@ -15,12 +15,12 @@ export class UpdateBankAccountComponent {
 
     banks: ItemGroup[] = [];
     hasBankChildren: boolean = false;
-    selectedBank: ItemGroup;
+    selectedBank: ItemGroup = new ItemGroup( " ", undefined );
     currencies: ItemGroup[] = [];
-    selectedCurrency: ItemGroup;
+    selectedCurrency: ItemGroup = new ItemGroup( " ", undefined );
 
     bankAccountTypes: ItemGroup[] = bankAccountTypes;
-    selectedBankAccountType: ItemGroup;
+    selectedBankAccountType: ItemGroup = new ItemGroup( " ", undefined );
     bankPassbookImage: ImageFileModel = new ImageFileModel;
     env = env;
 

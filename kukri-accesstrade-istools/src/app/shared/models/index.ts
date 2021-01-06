@@ -5,3 +5,4 @@ export * from './reports';
 export * from './popup';
 export * from './integration';
 export * from './referral';
+export * from './affiliation';
