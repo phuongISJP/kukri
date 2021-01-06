@@ -209,7 +209,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             { name: campaignTab.customCreatives, value: campaign.customCreativesAvailable },
             { name: campaignTab.productFeed, value: campaign.productFeedAvailable },
             { name: campaignTab.seoContent, value: campaign.seoContentAvailable },
-            { name: campaignTab.quickLink, value: campaign.quickLinkAvailable }
+            { name: campaignTab.affiliateLink, value: campaign.quickLinkAvailable }
         ];
     }
 }

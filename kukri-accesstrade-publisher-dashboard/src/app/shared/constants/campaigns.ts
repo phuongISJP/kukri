@@ -48,7 +48,7 @@ export module campaignTab {
     export const customCreatives: string = 'custom-creatives';
     export const productFeed: string = 'product-feed';
     export const seoContent: string = 'seo-content';
-    export const quickLink: string = 'quick-link';
+    export const affiliateLink: string = 'affiliate-link';
 };
 export const campaignTabs: string[] = [
     campaignTab.details,
@@ -57,7 +57,7 @@ export const campaignTabs: string[] = [
     campaignTab.customCreatives,
     campaignTab.productFeed,
     campaignTab.seoContent,
-    campaignTab.quickLink
+    campaignTab.affiliateLink
 ];
 
 /**

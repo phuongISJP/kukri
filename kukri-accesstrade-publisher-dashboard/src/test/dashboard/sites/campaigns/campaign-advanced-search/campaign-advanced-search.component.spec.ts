@@ -365,49 +365,49 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
 
     it( 'Method showCampaignWithTab SHOULD call showCampaign with correct variable WHEN given tab is available', () => {
         //given
-        const campaignID = 15;
-        const siteID = 123;
+        const campaignId = 15;
+        const siteId = 123;
         const campaignName = "Test campaign";
         underTest.keyword = campaignName;
         const tab = "banners";
-        const campaign: Campaign = new Campaign( campaignID, campaignName );
+        const campaign: Campaign = new Campaign( campaignId, campaignName );
         const availableTabs: Tab[] = [{ name: campaignTab.banners, value: true }, { name: campaignTab.productFeed, value: false }]
 
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteID );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'generateAvailableTabs' ).and.returnValue( availableTabs );
         spyOn( underTest, 'showCampaign' ).and.stub();
 
         // when
-        underTest.showCampaignWithTab( campaignID, tab );
+        underTest.showCampaignWithTab( campaignId, tab );
 
         // then
         expect( underTest.generateAvailableTabs ).toHaveBeenCalledWith( campaign );
-        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, tab, true );
+        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignId, campaignName, tab, true );
     } );
 
     it( 'Method showCampaignWithTab SHOULD call showCampaign with correct variable WHEN given tab is not available', () => {
         //given
-        const campaignID = 15;
-        const siteID = 123;
+        const campaignId = 15;
+        const siteId = 123;
         const campaignName = "Test campaign";
         underTest.keyword = campaignName;
         const tab = "banners";
-        const campaign: Campaign = new Campaign( campaignID, campaignName );
+        const campaign: Campaign = new Campaign( campaignId, campaignName );
         const availableTabs: Tab[] = [{ name: campaignTab.banners, value: false }, { name: campaignTab.productFeed, value: false }]
 
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteID );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'generateAvailableTabs' ).and.returnValue( availableTabs );
         spyOn( underTest, 'showCampaign' ).and.stub();
 
         // when
-        underTest.showCampaignWithTab( campaignID, tab );
+        underTest.showCampaignWithTab( campaignId, tab );
 
         // then
         expect( underTest.generateAvailableTabs ).toHaveBeenCalledWith( campaign );
-        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details, false );
+        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignId, campaignName, campaignTab.details, false );
     } );
 } );
