@@ -84,7 +84,7 @@
       </thead>
       <tbody>
         <tr *ngFor="let customCreative of customCreatives" role="row">
-          <td colspan="2"><a href="javascript:;" (click)="showModal(customCreative)" >{{customCreative.name}}</a></td>
+          <td colspan="2"><a href="javascript:;" (click)="showCreativeLinks(customCreative)" >{{customCreative.name}}</a></td>
         </tr>
         <tr *ngIf="customCreatives.length == 0" role="row">
           <td colspan="2">{{"You don't have any custom creatives at the moment." | translate}}</td>
@@ -93,78 +93,5 @@
     </table>
   </div>
 </div>
-<div tabindex="-1" role="dialog" class="modal" [class.center-block]="isModalVisible">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      <div *ngIf="selectedCustomCreative" class="modal-style">
-        <div class="modal-header d-flex h0">
-          <h4 class="mb5 left ml1 w100">{{selectedCustomCreative.name}}</h4>
-          <h4 class="right z-index-1-xs visible-xs">
-            <div class="btn-danger text-center pd5"><i class=ion-close (click)="closeModal()"></i></div>
-          </h4>
-        </div>
-        <div class="modal-body">
-          <hr>
-          <div class="row">
-            <div class="col-xs-12">
-              <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch" messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
-              <alert [alertClassName]="'alert-warning'"  [alertSwitch]="alertWarningSwitch" messages="{{'The creatives below will be available in 3 minutes.' | translate}}"></alert>
-              <alert [alertClassName]="'alert-success'" [alertSwitch]="alertAffiliateCopiedSuccessSwitch" messages="{{'Affiliate link is copied.' | translate}}"></alert>
-              <alert [alertClassName]="'alert-success'" [alertSwitch]="alertTextLinkCopiedSuccessSwitch" messages="{{'Text link code is copied.' | translate}}"></alert>
-              <alert [alertClassName]="'alert-success'" [alertSwitch]="alertBannerCopiedSuccessSwitch" messages="{{'Banner link code is copied.' | translate}}"></alert>
-            </div>
-          </div>
-          <div *ngIf="selectedCustomCreative.affiliateLink" class="row form-group">
-            <div class="form-group display-only">
-              <label class="col-md-2 control-label">{{"Affiliate Link" | translate}}</label>
-              <div class="col-md-9 control-label text-left">
-                <pre class="text-left"><code>{{selectedCustomCreative.affiliateLink}}</code></pre>
-              </div>
-              <label class="col-md-1 control-label hidden-xs">
-                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.affiliateLink" (onClip)="onCopy($event, selectedCustomCreative.affiliateLink)">{{"Copy" | translate}}</button>
-              </label>
-            </div>
-          </div>
-          <div *ngIf="selectedCustomCreative.textLink" class="row form-group">
-            <div class="form-group display-only">
-              <label class="col-md-2 control-label">{{"Text Link Code" | translate}}</label>
-              <div class="col-md-9 control-label text-left">
-                <pre class="text-left"><code>{{selectedCustomCreative.textLink}}</code></pre>
-              </div>
-              <label class="col-md-1 control-label hidden-xs">
-                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.textLink" (onClip)="onCopy($event, selectedCustomCreative.textLink)">{{"Copy" | translate}}</button>
-              </label>
-            </div>
-          </div>
-          <div *ngIf="selectedCustomCreative.imageLink" class="row form-group">
-            <div class="form-group display-only">
-              <label class="col-md-2 control-label">{{"Banner Link Code" | translate}}</label>
-              <div class="col-md-9 control-label text-left">
-                <pre class="text-left"><code>{{selectedCustomCreative.imageLink}}</code></pre>
-              </div>
-              <label class="col-md-1 control-label hidden-xs">
-                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="selectedCustomCreative.imageLink" (onClip)="onCopy($event, selectedCustomCreative.imageLink)">{{"Copy" | translate}}</button>
-              </label>
-            </div>
-          </div>
-          <div class="row form-group hidden-xs">
-            <div class="col-md-12 text-center">
-              <button class="btn btn-primary" (click)="closeModal()">{{"Close" | translate}}</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="modal-backdrop in" [hidden]="!isModalVisible"></div>
 <loader [isLoaderVisible]="isLoading"></loader>
+<creative-links [creativeLink]="creativeLinks" (closeCreativeLinks)="closeCreativeLinks()" [isVisible]="isCreativeLinksDisplay" [isAlertWarningSwitch]="isAlertWarningSwitch" ></creative-links>

@@ -11,6 +11,8 @@ export class CustomCreative {
     textLink: string;
     imageLink: string;
     subIds: Item[] = [];
+    trackingTemplate: string;
+    finalUrl: string;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '' ) {
         this.landingUrl = landingUrl;

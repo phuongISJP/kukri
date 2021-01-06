@@ -6,6 +6,8 @@ export class Banner {
     landingUrl: string;
     imageUrl: string;
     imageLink: string;
+    trackingTemplate: string;
+    finalUrl: string;
 
     constructor() { }
 }

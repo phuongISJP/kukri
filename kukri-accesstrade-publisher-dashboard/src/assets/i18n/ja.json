@@ -374,6 +374,9 @@
   "Custom Creatives": "カスタムクリエイティブ",
   "Text Links": "テキストリンク",
   "Banners": "バナー",
+  "(Google Ads)": "（Google広告）",
+  "Final URL": "最終ページURL",
+  "Tracking Template": "トラッキングテンプレート",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "テキストリンクの参照またはコピーに失敗しました。",

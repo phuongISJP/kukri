@@ -1,5 +1,4 @@
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the text links.' | translate}} {{'Please try again.' | translate}}"></alert>
-<alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSwitch" messages="{{'list_text_link_alert_copied_success' | translate:{list_text_link_copied_text:copiedTextLink.text, list_text_link_copied_id: copiedTextLink.id} }}"></alert>
 <table class="table table-hover table-condensed table-fixed-header table-fixed-header-xs table-margin-3-xs">
   <thead class="thead-sm">
     <tr>
@@ -15,12 +14,12 @@
         <td class="col-md-2 col-sm-2 border-top-0-md hidden-xs">{{textLink.id}}</td>
         <td class="col-md-7 col-sm-7 col-xs-12 border-top-0-md">{{textLink.text}}</td>
         <td class="col-md-3 col-sm-3 border-top-0-md hidden-xs">
-            <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )"></button>
+            <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" (click)="showCreativeLinks( $event, textLink )"></button>
             <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
         </td>
       </tr>
       <tr class="col-xs-12 border-top-0-xs visible-xs">
-          <button class="btn btn-primary mr5 left" [class.w47-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" [clip]="textLink.textLink" (onClip)="onCopy( $event, textLink )">{{"Copy" | translate}}</button>
+          <button class="btn btn-primary mr5 left" [class.w47-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" (click)="showCreativeLinks( $event, textLink )">{{"Copy" | translate}}</button>
           <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w47-xs padding-left-right-3 ml5 right" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"customize" | translate}}</button>
       </tr> 
     </ng-container>
@@ -30,3 +29,4 @@
   </tbody>
 </table>
 <loader [isLoaderVisible]="isLoading"></loader>
+<creative-links [creativeLink]="creativeLinks" (closeCreativeLinks)="closeCreativeLinks()" [isVisible]="isCreativeLinksDisplay" ></creative-links>

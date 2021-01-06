@@ -4,7 +4,8 @@ import {
     AcceptedUrls,
     CustomCreative,
     SubId,
-    SubIdGroup
+    SubIdGroup,
+    CreativeLinks
 } from '../../../../../shared/models';
 import {
     defaultAcceptedLandingUrlsPattern,
@@ -18,12 +19,7 @@ import {
 export class ListCustomCreativesComponent {
     isLoading: boolean = false;
     alertFailSwitch: boolean;
-    alertWarningSwitch: boolean;
-    alertCopiedFailedSwitch: boolean;
-    alertAffiliateCopiedSuccessSwitch: boolean;
-    alertTextLinkCopiedSuccessSwitch: boolean;
-    alertBannerCopiedSuccessSwitch: boolean;
-    isModalVisible: boolean = false;
+    isAlertWarningSwitch: boolean;
     hasInvalidSubId = false;
     campaignId: number;
     siteId: number;
@@ -35,12 +31,16 @@ export class ListCustomCreativesComponent {
     acceptedUrls: AcceptedUrls;
     acceptedLandingUrlsPattern: string;
     acceptedImageUrlsPattern: string;
+    creativeLinks: CreativeLinks;
+    isCreativeLinksDisplay: boolean;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService ) {
     }
 
     ngOnInit() {
         this.isLoading = true;
+        this.isCreativeLinksDisplay = false;
+        this.creativeLinks = new CreativeLinks();
         this.siteId = this.siteService.getCurrentSiteId();
 
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
@@ -93,28 +93,13 @@ export class ListCustomCreativesComponent {
         this.validateSubIds();
     }
 
-    showModal( customCreative: CustomCreative ) {
+    showCreativeLinks( customCreative: CustomCreative ) {
         this.selectedCustomCreative = customCreative;
-        this.isModalVisible = true;
-    }
-
-    closeModal() {
-        this.isModalVisible = false;
-    }
-
-    onCopy( isCopied: boolean, copiedLink: string ) {
-
-        if ( isCopied ) {
-            this.copiedLink = copiedLink;
-            this.showCopiedSuccessAlert();
-        } else {
-            this.showCopiedFailedAlert();
-        }
+        this.showCreativeLinksModal();
     }
 
     generate() {
         this.isLoading = true;
-        this.isModalVisible = false;
         this.newCustomCreative.subIds = [];
 
         for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
@@ -126,14 +111,12 @@ export class ListCustomCreativesComponent {
         this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
             .flatMap( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.selectedCustomCreative = response.data;
-                if ( !response.isStatusOk ) {
-                    this.showWarningAlert();
-                }
-                this.isModalVisible = true;
+                this.showCreativeLinksModal();
                 return this.creativeService.listCustomCreatives( this.siteId, this.campaignId );
             } ).subscribe( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
                 this.isLoading = false;
+                this.showWarningAlert();
             },
             error => {
                 this.showFailedAlert();
@@ -161,27 +144,23 @@ export class ListCustomCreativesComponent {
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
-    private showCopiedSuccessAlert() {
-        switch ( this.copiedLink ) {
-            case this.selectedCustomCreative.affiliateLink:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-                break;
-            case this.selectedCustomCreative.textLink:
-                this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
-                break;
-            case this.selectedCustomCreative.imageLink:
-                this.alertBannerCopiedSuccessSwitch = !this.alertBannerCopiedSuccessSwitch;
-                break;
-            default:
-                break;
-        }
-    }
-
-    private showCopiedFailedAlert() {
-        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
-    }
-
     private showWarningAlert() {
-        this.alertWarningSwitch = !this.alertWarningSwitch;
+        this.isAlertWarningSwitch = !this.isAlertWarningSwitch;
+    }
+
+    private closeCreativeLinks() {
+        this.isCreativeLinksDisplay = false;
+        
+    }
+
+    private showCreativeLinksModal() {
+        this.creativeLinks = new CreativeLinks();
+        this.creativeLinks.title = this.selectedCustomCreative.name;
+        this.creativeLinks.affiliateLink = this.selectedCustomCreative.affiliateLink;
+        this.creativeLinks.imageLink = this.selectedCustomCreative.imageLink;
+        this.creativeLinks.textLink = this.selectedCustomCreative.textLink;
+        this.creativeLinks.trackingTemplate = this.selectedCustomCreative.trackingTemplate;
+        this.creativeLinks.finalUrl = this.selectedCustomCreative.finalUrl;
+        this.isCreativeLinksDisplay = true;
     }
 }
