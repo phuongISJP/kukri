@@ -35,6 +35,9 @@ class MockCampaignService {
 }
 
 class MockDateRangePickerService {
+
+    generateMonthRangePickerOptions() {
+    }
 }
 
 class MockMomentService {
@@ -182,6 +185,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
+        spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.stub();
         spyOn( underTest, 'initDateRangePicker' ).and.stub();
 
         // when
@@ -189,6 +193,7 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( underTest.initDateRangePicker ).toHaveBeenCalled();
+        expect( mockDateRangePickerService.generateMonthRangePickerOptions ).not.toHaveBeenCalled();
     } );
 
     it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {

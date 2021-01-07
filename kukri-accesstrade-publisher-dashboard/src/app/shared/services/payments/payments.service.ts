@@ -33,7 +33,7 @@ export class PaymentsService {
     }
 
     /**
-     * Download invoice with chosen date periods
+     * Download invoice with chosen month periods
      * @param {string[]} targetDates - download target dates
      * @returns {Observable<any>}
      */
