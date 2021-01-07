@@ -1,0 +1,26 @@
+<div class="page page-dashboard ng-scope">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default panel-hovered panel-stacked mb20">
+                <div class="panel-body">
+                  <h3>{{"Ai Optimizer" | translate}}</h3>
+                  <hr>
+                  <form role="form" class="form-horizontal ng-pristine ng-valid">
+                    <div class="form-group">
+                      <label class="col-md-1 control-label">{{"Period" | translate}}</label>
+                      <div class="col-md-3">
+                        <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
+                      </div>
+                    </div>
+                    <div class="row">
+                      <div class="visible-xs center">
+                        <button class="col-xs-12 btn btn-success" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <loader [isLoaderVisible]="isLoading"></loader> -->

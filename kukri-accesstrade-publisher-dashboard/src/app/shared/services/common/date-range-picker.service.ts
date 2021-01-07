@@ -121,4 +121,40 @@ export class DateRangePickerService {
             date: date
         };
     }
+    /**
+     * Generate the date time range in minute picker options.
+     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @return {any} Date range picker settings
+     */
+    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string ): any {
+        let momentDateToday: any = this.momentService.getMoment();
+
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate( reportMinDate ),
+                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                dateLimit: {
+                    days: dailyReportMaxDays
+                },
+                ranges: {
+                    "Last 12 months": [this.momentService.getMomentStartDateOfLatestMonths( 11 ), momentDateToday],
+                    "This Year": [this.momentService.getMomentStartDateOfThisYear(), momentDateToday],
+                    "Last Year": [this.momentService.getMomentStartDateOfLatestYears( 1 ), this.momentService.getMomentEndDateOfLatestYears( 1 )],
+                },
+                opens: "center",
+                buttonClasses: ["btn"],
+                format: this.momentService.dateTimeInMinuteFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.dateTimeInMinuteFormat
+                },
+                alwaysShowCalendars: true
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.dateTimeInMinuteFormat )
+        };
+    }
 }

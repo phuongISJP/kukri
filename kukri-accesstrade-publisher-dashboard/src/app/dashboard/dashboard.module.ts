@@ -23,6 +23,7 @@ import { BaseModule, LanguageSwitchModule } from '../shared/modules';
 import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 import { ReferralModule } from './referral/referral.module';
+import { AiOptimizerModule } from './ai-optimizer/ai-optimizer.module';
 
 @NgModule({
     imports: [
@@ -37,7 +38,8 @@ import { ReferralModule } from './referral/referral.module';
         LanguageSwitchModule,
         WelcomeMessagesModule,
         QuickQuestionsModule,
-        ReferralModule
+        ReferralModule,
+        AiOptimizerModule
     ],
     providers: [ GuardService, ApiService, MomentService, JwtService, AuthService, NumberService, DateRangePickerService, FileService, CategoryService ],
     declarations: [DashboardComponent],

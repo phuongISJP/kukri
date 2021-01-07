@@ -12,6 +12,7 @@ import { AboutUsRoutes } from './about-us/about-us.routes';
 import { WelcomeMessagesRoutes } from './welcome-messages/welcome-messages.routes';
 import { QuickQuestionsRoutes } from './quick-questions/quick-questions.routes';
 import { ReferralRoutes } from './referral/referral.routes';
+import { AiOptimizerRoutes } from './ai-optimizer/ai-optimizer.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -27,7 +28,8 @@ export const DashboardRoutes: Route[] = [
             ...AboutUsRoutes,
             ...WelcomeMessagesRoutes,
             ...QuickQuestionsRoutes,
-            ...ReferralRoutes
+            ...ReferralRoutes,
+            ...AiOptimizerRoutes
         ],
         canActivate: [GuardService]
     }
