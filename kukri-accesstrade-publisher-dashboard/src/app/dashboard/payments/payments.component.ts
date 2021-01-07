@@ -7,13 +7,12 @@ import {
     LocalizationService,
     CountryService
 } from '../../shared/services';
-import { Payment, Month, MinimumPaymentDetails, Date } from '../../shared/models';
+import { Payment, Month, MinimumPaymentDetails } from '../../shared/models';
 import { ThousandsSeparatorPipe } from '../../shared/pipes';
 import {
     PaymentStatus,
     monthlyReportDefaultFromMonthsBefore,
     datePipeMonthFormat,
-    datePipeDateFormat,
     PaymentLocalizationNames,
     PaymentLocalizationParameterNames
 } from '../../shared/constants'
@@ -33,8 +32,7 @@ export class PaymentsComponent {
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
-    datePipeDateFormat: string = datePipeDateFormat;
-    checkOptions:  { [date: string]: boolean; } = {};
+    checkOptions:  { [month: string]: boolean; } = {};
     errorMessage: string;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
@@ -107,13 +105,13 @@ export class PaymentsComponent {
 
     confirmPaymentConfirmationRequest( payment: Payment ) {
         let parametersLocalization: { [key: string]: string } = {};
-        parametersLocalization[ PaymentLocalizationParameterNames.paymentDate ] = payment.paymentDate;
+        parametersLocalization[ PaymentLocalizationParameterNames.paymentMonth ] = payment.paymentMonth;
 
         this.localizationService.localizeWithParameters( PaymentLocalizationNames.confirmPayment, parametersLocalization ).subscribe(
             localizedContent => {
                 let result = confirm( localizedContent );
                 if ( result ) {
-                    this.requestPaymentConfirmation( payment.paymentDate );
+                    this.requestPaymentConfirmation( payment.paymentMonth );
                 }
             }
         );
@@ -150,12 +148,12 @@ export class PaymentsComponent {
         );
     }
     
-    private requestPaymentConfirmation( paidDate ) {
+    private requestPaymentConfirmation( paidMonth ) {
         this.isLoading = true;
         this.resetMessages();
         
-        let date = new Date( paidDate );
-        this.paymentsService.requestConfirm( date ).subscribe(
+        let month = new Month( paidMonth );
+        this.paymentsService.requestConfirm( month ).subscribe(
                 success => {
                     this.isPaymentConfirmed = true;
                     this.searchPayments();
@@ -199,9 +197,9 @@ export class PaymentsComponent {
                     }
                     break;
                 case PaymentStatus.paid:
-                    if ( paidMonths.lastIndexOf( payments[i].paymentDate ) < 0 ) {
+                    if ( paidMonths.lastIndexOf( payments[i].paymentMonth ) < 0 ) {
                         payments[i].isLastPaid = true;
-                        paidMonths.push( payments[i].paymentDate );
+                        paidMonths.push( payments[i].paymentMonth );
                     }
                     break;
                 case PaymentStatus.problemReported:
@@ -212,15 +210,15 @@ export class PaymentsComponent {
         }
     }
 
-    toggleCheckItem( targetDate: string, event: any ): void {
+    toggleCheckItem( targetMonth: string, event: any ): void {
         this.isDownloadAllow = false;
-        this.checkOptions[targetDate] = event.target.checked;
+        this.checkOptions[targetMonth] = event.target.checked;
         if ( event.target.checked ) {
             this.isDownloadAllow = true;
             return;
         }
         for ( let payment of this.payments ) {
-            if ( this.checkOptions[payment.paymentDate] ) {
+            if ( this.checkOptions[payment.paymentMonth] ) {
                 this.isDownloadAllow = true;
                 return;
             }
@@ -229,8 +227,8 @@ export class PaymentsComponent {
 
     download(): void {
         this.isLoading = true;
-        let targetDates: string[] = this.createTargetDates();
-        this.paymentsService.downloadInvoice( targetDates ).subscribe(
+        let targetMonths: string[] = this.createTargetMonths();
+        this.paymentsService.downloadInvoice( targetMonths ).subscribe(
             result => {
                 this.errorMessage = '';
                 this.isLoading = false;
@@ -242,15 +240,15 @@ export class PaymentsComponent {
         );
     }
 
-    createTargetDates(): string[] {
-        let targetDates: string[] = [];
+    createTargetMonths(): string[] {
+        let targetMonths: string[] = [];
         for ( let payment of this.payments ) {
-            if ( this.checkOptions[payment.paymentDate]
-                && targetDates.indexOf( payment.paymentDate ) === -1 ) {
-                targetDates.push( payment.paymentDate );
+            if ( this.checkOptions[payment.paymentMonth]
+                && targetMonths.indexOf( payment.paymentMonth ) === -1 ) {
+                targetMonths.push( payment.paymentMonth );
             }
         }
-        return targetDates;
+        return targetMonths;
     }
 
     private resetMessages() {

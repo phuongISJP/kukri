@@ -68,39 +68,39 @@ describe( "PaymentsService Test", () => {
         underTest = new PaymentsService(apiService, localStorageService, momentService);
     }) );
 
-    it( "Method downloadInvoice SHOULD return correct response WHEN target date size is greater than one", () => {
+    it( "Method downloadInvoice SHOULD return correct response WHEN target month size is greater than one", () => {
         // given
-        const targetDates: string[] = ['2019-10-05', '2019-11-12'];
+        const targetMonths: string[] = ['2019-10', '2019-11'];
         const zipFileName = 'createZipFileName';
         spyOn( underTest, 'createZipFileName' ).and.returnValue( zipFileName );
         spyOn( underTest, 'createExcelFileName' ).and.stub();
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        const actual = underTest.downloadInvoice( targetDates );
+        const actual = underTest.downloadInvoice( targetMonths );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-                '/v1/publishers/me/payment/invoice?targetDates=2019-10-05|2019-11-12',
+                '/v1/publishers/me/payment/invoice?targetMonths=2019-10|2019-11',
                 zipFileName, zipFileMIMEType);
         expect( underTest.createZipFileName ).toHaveBeenCalled();
         expect( underTest.createExcelFileName ).not.toHaveBeenCalled();
     });
 
-    it( "Method downloadInvoice SHOULD return correct response WHEN target date size is one", () => {
+    it( "Method downloadInvoice SHOULD return correct response WHEN target month size is one", () => {
         // given
-        const targetDates: string[] = ['2019-11-12'];
+        const targetMonths: string[] = ['2019-11'];
         const excelFileName = 'excelFileName';
         spyOn( underTest, 'createZipFileName' ).and.stub();
         spyOn( underTest, 'createExcelFileName' ).and.returnValue( excelFileName );
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        const actual = underTest.downloadInvoice( targetDates );
+        const actual = underTest.downloadInvoice( targetMonths );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-                '/v1/publishers/me/payment/invoice?targetDates=2019-11-12',
+                '/v1/publishers/me/payment/invoice?targetMonths=2019-11',
                 excelFileName, excelFileMIMEType);
         expect( underTest.createExcelFileName ).toHaveBeenCalled();
         expect( underTest.createZipFileName ).not.toHaveBeenCalled();

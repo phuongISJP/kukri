@@ -53,7 +53,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     currencyCode: string = '';
     pickerRangeSwitch: boolean = false;
     refreshPickerRangeCharacter: string = ' ';
-    paymentDate: string = '';
+    paymentMonth: string = '';
     paramValue: string = '';
 
     constructor(
@@ -80,7 +80,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.loadCampaigns();
         this.loadZoneId();
         this.setCurrency();
-        this.findReportByInvoiceAndPaymentDate();
+        this.findReportByInvoiceAndPaymentMonth();
     }
 
     initConditions() {
@@ -195,13 +195,27 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     setRangePicker() {
-        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        if ( this.isPaidMonthSelected() ) {
+            this.dateRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.conditions.fromDate, this.conditions.toDate );
+        } else {
+            this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        }
     }
 
     onDateRangeSelected( momentRange: any ) {
-        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
-        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+        if ( this.isPaidMonthSelected() ) {
+            this.conditions.fromDate = this.momentService.formatMonth( momentRange.start );
+            this.conditions.toDate = this.momentService.formatMonth( momentRange.end );
+        } else {
+            this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+            this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+        }
+
         this.setRangePicker();
+    }
+
+    isPaidMonthSelected(): boolean {
+        return this.conditions.selectedPeriodBase == periodBase.paidMonth
     }
 
     /**
@@ -247,27 +261,27 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.setPage( event.currentPage );
     };
 
-    getInvoiceNumberAndPaymentDate() {
+    getInvoiceNumberAndPaymentMonth() {
         this.route.params.subscribe( params => {
             this.conditions.invoiceNumber = params['invoiceNumber'];
-            this.paymentDate = params['paymentDate'];
+            this.paymentMonth = params['paymentMonth'];
         });
     }
 
-    setSelectedPeriodBaseToPaidDate(): void {
-        this.conditions.selectedPeriodBase = periodBase.paidDate;
+    setSelectedPeriodBaseToPaidMonth(): void {
+        this.conditions.selectedPeriodBase = periodBase.paidMonth;
     }
 
-    setRangePickerByPaymentDate() {
-        this.conditions.fromDate = this.paymentDate;
-        this.conditions.toDate = this.paymentDate;
+    setRangePickerByPaymentMonth() {
+        this.conditions.fromDate = this.momentService.getStartDateOfMonth( this.paymentMonth );
+        this.conditions.toDate = this.momentService.getEndDateOfMonthByGivenDate( this.paymentMonth );
     }
 
-    findReportByInvoiceAndPaymentDate() {
-        this.getInvoiceNumberAndPaymentDate();
-        if ( this.conditions.invoiceNumber && this.paymentDate ) {
-            this.setRangePickerByPaymentDate();
-            this.setSelectedPeriodBaseToPaidDate();
+    findReportByInvoiceAndPaymentMonth() {
+        this.getInvoiceNumberAndPaymentMonth();
+        if ( this.conditions.invoiceNumber && this.paymentMonth ) {
+            this.setRangePickerByPaymentMonth();
+            this.setSelectedPeriodBaseToPaidMonth();
             this.changeStatusToApproved();
             this.setRangePicker();
             this.showReport();
