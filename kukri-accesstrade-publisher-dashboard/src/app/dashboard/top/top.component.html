@@ -246,6 +246,8 @@
                               || notification.style == notificationStyle.popup_onece" class="col-md-11">
                     <h4 class="list-group-item-heading">
                       <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
+                      <br class="visible-sm visible-xs">
+                      <br class="visible-sm visible-xs">
                       <a href="javascript:void(0);" (click)="openNotifications(notification.id)">{{notification.subject}}</a>
                     </h4>
                   </div>
