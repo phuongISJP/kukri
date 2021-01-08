@@ -71,6 +71,8 @@ export class SignInComponent {
                 if ( approvedSite ) {
                     this.siteService.setCurrentSiteId( approvedSite.id );
                     this.redirect();
+                } else {
+                    this.router.navigate( ['/dashboard'] );
                 }
             }
         );
