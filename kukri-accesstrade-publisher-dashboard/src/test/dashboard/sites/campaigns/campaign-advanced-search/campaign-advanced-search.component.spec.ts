@@ -237,13 +237,14 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         underTest.isCountrySelectionEnabled = true;
         const category = "category";
         const campaignID = 15;
-        const campaignName = "Test campaign";
+        const siteId = 123;
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
         spyOn( underTest, 'checkGlobalPublisher' ).and.stub();
         spyOn( underTest, 'search' ).and.stub();
-        spyOn( underTest, 'showCampaign' ).and.stub();
+        spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
         underTest.ngOnInit();
@@ -251,7 +252,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         // then
         expect( underTest.checkGlobalPublisher ).toHaveBeenCalled();
         expect( underTest.search ).toHaveBeenCalled();
-        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details );
+        expect( underTest.showCampaignWithDefaultTab ).toHaveBeenCalledWith( campaignID, siteId );
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error and isCountrySelectionEnabled is false and tab param does not exist', () => {
@@ -260,14 +261,15 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         underTest.isCountrySelectionEnabled = false;
         const category = "category";
         const campaignID = 15;
-        const campaignName = "Test campaign";
+        const siteId = 123;
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
         spyOn( underTest, 'checkGlobalPublisher' ).and.stub();
         spyOn( underTest, 'search' ).and.stub();
-        spyOn( underTest, 'showCampaign' ).and.stub();
+        spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();
         spyOn( underTest, 'showCampaignWithTab' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
         underTest.ngOnInit();
@@ -275,7 +277,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         // then
         expect( underTest.checkGlobalPublisher ).not.toHaveBeenCalled();
         expect( underTest.search ).toHaveBeenCalled();
-        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignID, campaignName, campaignTab.details );
+        expect( underTest.showCampaignWithDefaultTab ).toHaveBeenCalledWith( campaignID, siteId );
         expect( underTest.showCampaignWithTab ).not.toHaveBeenCalled();
     } );
 
@@ -293,13 +295,15 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         underTest.isCountrySelectionEnabled = false;
         const category = "category";
         const campaignID = 15;
+        const siteId = 123;
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
         spyOn( underTest, 'checkGlobalPublisher' ).and.stub();
         spyOn( underTest, 'search' ).and.stub();
-        spyOn( underTest, 'showCampaign' ).and.stub();
+        spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();
         spyOn( underTest, 'showCampaignWithTab' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
         underTest.ngOnInit();
@@ -307,8 +311,8 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         // then
         expect( underTest.checkGlobalPublisher ).not.toHaveBeenCalled();
         expect( underTest.search ).toHaveBeenCalled();
-        expect( underTest.showCampaignWithTab ).toHaveBeenCalledWith( campaignID, tab);
-        expect( underTest.showCampaign ).not.toHaveBeenCalled();
+        expect( underTest.showCampaignWithTab ).toHaveBeenCalledWith( campaignID, tab, siteId);
+        expect( underTest.showCampaignWithDefaultTab ).not.toHaveBeenCalled();
     } );
 
     it( 'Method checkGlobalPublisher SHOULD call setCountries WHEN isGlobalPublisher is true', () => {
@@ -373,14 +377,13 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const campaign: Campaign = new Campaign( campaignId, campaignName );
         const availableTabs: Tab[] = [{ name: campaignTab.banners, value: true }, { name: campaignTab.productFeed, value: false }]
 
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'generateAvailableTabs' ).and.returnValue( availableTabs );
         spyOn( underTest, 'showCampaign' ).and.stub();
 
         // when
-        underTest.showCampaignWithTab( campaignId, tab );
+        underTest.showCampaignWithTab( campaignId, tab, siteId );
 
         // then
         expect( underTest.generateAvailableTabs ).toHaveBeenCalledWith( campaign );
@@ -397,17 +400,33 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const campaign: Campaign = new Campaign( campaignId, campaignName );
         const availableTabs: Tab[] = [{ name: campaignTab.banners, value: false }, { name: campaignTab.productFeed, value: false }]
 
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockCreativeService, 'listCreativeAvailabilities' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'generateAvailableTabs' ).and.returnValue( availableTabs );
         spyOn( underTest, 'showCampaign' ).and.stub();
 
         // when
-        underTest.showCampaignWithTab( campaignId, tab );
+        underTest.showCampaignWithTab( campaignId, tab, siteId );
 
         // then
         expect( underTest.generateAvailableTabs ).toHaveBeenCalledWith( campaign );
         expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignId, campaignName, campaignTab.details, false );
+    } );
+
+    it( 'Method showCampaignWithDefaultTab SHOULD call showCampaign with correct variable WHEN called', () => {
+        //given
+        const campaignId = 15;
+        const siteId = 123;
+        const campaignName = "Test campaign";
+        underTest.keyword = campaignName;
+
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'showCampaign' ).and.stub();
+
+        // when
+        underTest.showCampaignWithDefaultTab( campaignId, siteId );
+
+        // then
+        expect( underTest.showCampaign ).toHaveBeenCalledWith( campaignId, campaignName, campaignTab.details, true );
     } );
 } );

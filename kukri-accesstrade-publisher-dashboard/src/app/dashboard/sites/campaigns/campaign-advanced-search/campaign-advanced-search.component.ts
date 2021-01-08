@@ -77,10 +77,11 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             let tab = params['tab'];
             if (campaignId && this.keyword) {
                 this.search();
+                let siteId = this.siteService.getCurrentSiteId();
                 if (tab) {
-                    this.showCampaignWithTab( campaignId, tab );
+                    this.showCampaignWithTab(campaignId, tab, siteId);
                 } else {
-                    this.showCampaign(campaignId, this.keyword, this.campaignTab.details);
+                    this.showCampaignWithDefaultTab(campaignId, siteId);
                 }
             }
         });
@@ -190,8 +191,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         )
     }
 
-    showCampaignWithTab( campaignId: number, tab: string ) {
-        let siteId = this.siteService.getCurrentSiteId();
+    showCampaignWithTab( campaignId: number, tab: string , siteId: number) {
         forkJoin( [this.creativeService.listCreativeAvailabilities( siteId, campaignId ), this.campaignService.isAffiliated( campaignId, siteId )] ).subscribe( data => {
             let campaign: Campaign = data[0];
             let isAffiliated = data[1];
@@ -199,6 +199,12 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
             let searchedTab = availableTabs.find( availableTab => availableTab.name == tab ).value ? tab : this.campaignTab.details;
             this.showCampaign( campaignId, this.keyword, searchedTab, isAffiliated );
         } );
+    }
+
+    showCampaignWithDefaultTab( campaignId: number, siteId: number) {
+        this.campaignService.isAffiliated( campaignId, siteId ).subscribe( (isAffiliated: boolean) => {
+            this.showCampaign( campaignId, this.keyword, this.campaignTab.details, isAffiliated );
+        });
     }
 
     generateAvailableTabs( campaign: Campaign ): Tab[] {
