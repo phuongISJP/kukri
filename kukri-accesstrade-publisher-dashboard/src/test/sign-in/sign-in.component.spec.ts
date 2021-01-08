@@ -148,6 +148,29 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.redirect ).toHaveBeenCalled();
     } );
 
+    it( "Method setCurrentSite SHOULD not call setCurrentSiteId and redirect to dashboard WHEN has no active site of the listSites", () => {
+        // given
+        let site1: Site = new Site;
+        site1.id = 1;
+        site1.status = siteStatus.reviewing;
+        let site2: Site = new Site;
+        site2.id = 2;
+        site2.status = siteStatus.reviewing;
+
+        const sites: Site[] = [site1, site2];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        spyOn( underTest, 'redirect' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
+        expect( underTest.redirect ).not.toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+    } );
+
     it( "Method redirect SHOULD call redirect with correct url WHEN targetUrl is valid", () => {
         // given
         const expectedTargetUrl: string = "google.com";
