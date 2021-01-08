@@ -8,7 +8,7 @@ export class Payment {
     public unpaidAmount: number;
     public paidAmount: number;
     public status: string;
-    public paymentDate: string;
+    public paymentMonth: string;
     public isLastUnpaid: boolean;
     public isLastPaid: boolean;
     public invoiceNumber: string;
@@ -21,7 +21,7 @@ export class Payment {
             unpaidAmount: number,
             paidAmount: number,
             status: string,
-            paymentDate: string,
+            paymentMonth: string,
             isLastUnpaid: boolean,
             isLastPaid: boolean,
             invoiceNumber: string) {
@@ -32,7 +32,7 @@ export class Payment {
         this.unpaidAmount = unpaidAmount;
         this.paidAmount = paidAmount;
         this.status = status;
-        this.paymentDate = paymentDate;
+        this.paymentMonth = paymentMonth;
         this.isLastUnpaid = isLastUnpaid;
         this.isLastPaid = isLastPaid;
         this.invoiceNumber = invoiceNumber;
