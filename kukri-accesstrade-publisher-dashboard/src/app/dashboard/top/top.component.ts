@@ -122,7 +122,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                 return notification.style != notificationStyle.default_style
                         && !notification.isViewed;
             });
-            if (this.popUpNotifications.length > 0) {
+            if ( this.popUpNotifications.length > 0 ) {
                 this.isNotifications = true;
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
             }
@@ -383,7 +383,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       );
   }
 
-  openNotifications(notificationId: number) {
+  openNotifications( notificationId: number ) {
       this.popUpNotifications = this.notifications.filter( notification => {
           return notification.style != notificationStyle.default_style;
       });

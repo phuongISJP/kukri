@@ -23,25 +23,24 @@ export class NotificationComponent {
     @Input() activePopupNotificationId: number = 0;
     viewedNotificationIds: number[];
 
-    constructor( private notificationService: NotificationService) {}
+    constructor( private notificationService: NotificationService ) {}
 
     closeNotifications() {
         this.viewedNotificationIds = this.createViewedNotificationIds();
-        if (this.viewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
-                this.onCloseNotifications.emit(true);
-            })
+        if ( this.viewedNotificationIds.length > 0 ) {
+            this.notificationService.insertViewedNotifications( this.viewedNotificationIds ).subscribe( res => {
+                this.onCloseNotifications.emit( true );
+            } )
         } else {
-            this.onCloseNotifications.emit(true);
+            this.onCloseNotifications.emit( true );
         }
-        
     }
 
     createViewedNotificationIds() {
-        return this.notifications.filter(notification => {
+        return this.notifications.filter( notification => {
             return !notification.isViewed && notification.style == notificationStyle.popup_onece;
-        }).map(notification => {
+        } ).map( notification => {
             return notification.id;
-        })
+        } )
     }
 }

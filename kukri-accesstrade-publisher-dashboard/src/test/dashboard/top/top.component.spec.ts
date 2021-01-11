@@ -709,13 +709,16 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
     }) );
 
-    it( "Method ngOnInit SHOULD set all data WHEN no occurred problem", fakeAsync(() => {
+    it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is default", fakeAsync(() => {
         // given
-        const notifications = [new Notification()];
+        const notification = createNotification( 1, notificationStyle.default_style, 'description', notificationType.event, false );
+        const notifications = [notification];
+        const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
         underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -742,6 +745,90 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toEqual( popupNotifications );
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
+    }) );
+
+    it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup and not viewed before", fakeAsync(() => {
+        // given
+        const notification = createNotification( 1, notificationStyle.popup_onece, 'description', notificationType.event, false );
+        const notifications = [notification];
+        const latestCampaigns = [new Campaign( 0, "" )];
+        const promotedCampaigns = [new Campaign( 1, "" )];
+        const zoneId = "Asia/Jakarta";
+        const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 1;
+        underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "initDateRangePicker" ).and.stub();
+        spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
+        spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
+        expect( underTest.zoneId ).toBe( zoneId );
+        expect( underTest.summaryReports ).toBe( summaryReports );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toEqual( notifications );
+        expect( underTest.isNotifications ).toBeTruthy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
+    }) );
+
+    it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup and viewed before", fakeAsync(() => {
+        // given
+        const notification = createNotification( 1, notificationStyle.popup_onece, 'description', notificationType.event, true );
+        const notifications = [notification];
+        const popupNotifications = [];
+        const latestCampaigns = [new Campaign( 0, "" )];
+        const promotedCampaigns = [new Campaign( 1, "" )];
+        const zoneId = "Asia/Jakarta";
+        const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
+        underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "initDateRangePicker" ).and.stub();
+        spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "checkAccount" ).and.stub();
+        spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
+        expect( underTest.zoneId ).toBe( zoneId );
+        expect( underTest.summaryReports ).toBe( summaryReports );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toEqual( popupNotifications );
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get notifications", fakeAsync(() => {
@@ -751,6 +838,7 @@ describe( "Test TopComponent: ", () => {
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
         underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -777,6 +865,9 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toBeUndefined();
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
@@ -786,6 +877,7 @@ describe( "Test TopComponent: ", () => {
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
         underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -812,6 +904,9 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toBeUndefined();
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get promoted campaigns", fakeAsync(() => {
@@ -821,6 +916,7 @@ describe( "Test TopComponent: ", () => {
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
         underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -847,6 +943,9 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toBeUndefined();
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get zone ID", fakeAsync(() => {
@@ -856,6 +955,7 @@ describe( "Test TopComponent: ", () => {
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
         underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -882,15 +982,21 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toBeUndefined();
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
     it( "Method ngOnInit SHOULD set data without summary reports WHEN occurred problem to get summary report data", fakeAsync(() => {
         // given
-        const notifications = [new Notification()];
+        const notification = createNotification( 1, notificationStyle.default_style, 'description', notificationType.event, false );
+        const notifications = [notification];
+        const popupNotifications = [];
         const latestCampaigns = [new Campaign( 0, "" )];
         const promotedCampaigns = [new Campaign( 1, "" )];
         const zoneId = "Asia/Jakarta";
         const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
         underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -917,6 +1023,9 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.setCurrency ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toEqual( popupNotifications );
+        expect( underTest.isNotifications ).toBeFalsy();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
     it( "Method setDateKeyToLocalStorage SHOULD set correct local storage data WHEN given date is same range", fakeAsync(() => {
@@ -1233,7 +1342,7 @@ function createNotification( id: number,
     notification.description = description;
     notification.type = type;
     notification.isViewed = isViewed;
-    
+
     return notification;
 }
 
