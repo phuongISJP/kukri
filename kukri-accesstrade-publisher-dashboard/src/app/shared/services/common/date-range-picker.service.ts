@@ -5,6 +5,7 @@ import {
     monthlyReportMaxDays,
     maximumNumberOfFutureMonths
 } from '../../constants';
+import { aiOptimizerMinDate } from '../../constants/ai-optimizer-conditions';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -129,16 +130,16 @@ export class DateRangePickerService {
      */
     generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string ): any {
         let momentDateToday: any = this.momentService.getMoment();
-
+        let minDate = this.momentService.getPeriodOfDays(aiOptimizerMinDate, this.momentService.formatDate(momentDateToday)) > 31 ? this.momentService.getMomentDateDaysBefore(31) : this.momentService.getMomentDate(aiOptimizerMinDate) ;
         return {
             options: {
                 autoApply: true,
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
-                minDate: this.momentService.getMomentDate( reportMinDate ),
-                maxDate: this.momentService.getMomentOfAfterMonths( maximumNumberOfFutureMonths ),
+                minDate: minDate,
+                maxDate: this.momentService.getMomentDateDaysBefore( 1 ),
                 dateLimit: {
-                    days: dailyReportMaxDays
+                    days: 31
                 },
                 ranges: {
                     "Last 12 months": [this.momentService.getMomentStartDateOfLatestMonths( 11 ), momentDateToday],
@@ -147,12 +148,14 @@ export class DateRangePickerService {
                 },
                 opens: "center",
                 buttonClasses: ["btn"],
-                format: this.momentService.dateTimeInMinuteFormat,
+                format: this.momentService.defaultDateTimeFormat,
                 separator: this.momentService.dateRangeSeparator,
                 locale: {
                     format: this.momentService.dateTimeInMinuteFormat
                 },
-                alwaysShowCalendars: true
+                alwaysShowCalendars: true,
+                timePicker: true,
+                timePicker24Hour: true
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.dateTimeInMinuteFormat )
         };
