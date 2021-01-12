@@ -349,7 +349,7 @@ export class MomentService {
     }
 
     /**
-     * Format the date time by default format.
+     * Format the date time by date time in minute format.
      * @param {any} Date with type 'moment'.
      */
     formatDateTimeInMinute( momentDate: any): string {
@@ -365,7 +365,7 @@ export class MomentService {
     }
     /**
      * Get the date time in minute datetime format.
-     * @return {any} Date of today in default format.
+     * @return {any} Date of today in date time in minute format.
      */
     getDateTimeInMinute(): string {
         return this.formatDate( this.getMoment(), this.dateTimeInMinuteFormat );

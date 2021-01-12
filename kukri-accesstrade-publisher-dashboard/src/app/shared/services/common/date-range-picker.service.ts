@@ -5,7 +5,7 @@ import {
     monthlyReportMaxDays,
     maximumNumberOfFutureMonths
 } from '../../constants';
-import { aiOptimizerMinDate } from '../../constants/ai-optimizer-conditions';
+import { aiOptimizerMinDate } from '../../constants/ai-optimizer/ai-optimizer-conditions';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -126,11 +126,12 @@ export class DateRangePickerService {
      * Generate the date time range in minute picker options.
      * @param {string} Start date in format 'YYYY-MM-DD'. 
      * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param {number} periodFrom period day from
      * @return {any} Date range picker settings
      */
-    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string ): any {
+    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number ): any {
         let momentDateToday: any = this.momentService.getMoment();
-        let minDate = this.momentService.getPeriodOfDays(aiOptimizerMinDate, this.momentService.formatDate(momentDateToday)) > 31 ? this.momentService.getMomentDateDaysBefore(31) : this.momentService.getMomentDate(aiOptimizerMinDate) ;
+        let minDate = this.momentService.getPeriodOfDays(aiOptimizerMinDate, this.momentService.formatDate(momentDateToday)) > periodFrom ? this.momentService.getMomentDateDaysBefore(periodFrom) : this.momentService.getMomentDate(aiOptimizerMinDate) ;
         return {
             options: {
                 autoApply: true,
@@ -139,12 +140,7 @@ export class DateRangePickerService {
                 minDate: minDate,
                 maxDate: this.momentService.getMomentDateDaysBefore( 1 ),
                 dateLimit: {
-                    days: 31
-                },
-                ranges: {
-                    "Last 12 months": [this.momentService.getMomentStartDateOfLatestMonths( 11 ), momentDateToday],
-                    "This Year": [this.momentService.getMomentStartDateOfThisYear(), momentDateToday],
-                    "Last Year": [this.momentService.getMomentStartDateOfLatestYears( 1 ), this.momentService.getMomentEndDateOfLatestYears( 1 )],
+                    days: periodFrom
                 },
                 opens: "center",
                 buttonClasses: ["btn"],

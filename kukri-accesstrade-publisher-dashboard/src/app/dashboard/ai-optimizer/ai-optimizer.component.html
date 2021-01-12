@@ -21,26 +21,11 @@
                       <label class="col-md-1 control-label">{{"KPI" | translate}}</label>
                       <div class="col-md-6 control-label">
                         <div class="ui-radio ui-radio-success text-left">
-                          <label class="ui-radio-inline">
-                            <input type="radio" name="selectedKpiBase" value="{{kpiBase.cvr}}" [(ngModel)]="conditions.selectedKpiBase">
-                            <span>{{"CVR" | translate}}</span>
+                          <label class="ui-radio-inline"  *ngFor="let type of kpiTypes">
+                            <input type="radio" name="selectedKpiBase" value="{{type.name}}" [(ngModel)]="conditions.selectedKpiBase">
+                            <span>{{type.value | translate}}</span>
                           </label>
-                          <label class="ui-radio-inline">
-                            <input type="radio" name="selectedKpiBase" value="{{kpiBase.transactionAmount}}" [(ngModel)]="conditions.selectedKpiBase">
-                            <span>{{"Transaction Amount" | translate}}</span>
-                          </label>
-                          <label class="ui-radio-inline">
-                            <input type="radio" name="selectedKpiBase" value="{{kpiBase.epc}}" [(ngModel)]="conditions.selectedKpiBase">
-                            <span>{{"EPC" | translate}}</span>
-                          </label>
-                          <label class="ui-radio-inline">
-                            <input type="radio" name="selectedKpiBase" value="{{kpiBase.approvalRate}}" [(ngModel)]="conditions.selectedKpiBase">
-                            <span>{{"Approval Rate" | translate}}</span>
-                          </label>
-                          <label class="ui-radio-inline">
-                            <input type="radio" name="selectedKpiBase" value="{{kpiBase.approvedEpc}}" [(ngModel)]="conditions.selectedKpiBase">
-                            <span>{{"Approved EPC" | translate}}</span>
-                          </label>
+                          
                         </div>
                       </div>
                     </div>

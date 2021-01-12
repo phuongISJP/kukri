@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import { CommonService } from './common.service';
 import { GoogleChartConstants } from './google-chart-constants';
 
-
 declare var google: any;
 declare var require: any
 
@@ -38,9 +37,6 @@ export class GoogleChartService {
                 chartWrapper: _this.wrapperPromise
             } );
         } );
-
-
-
     }
 
     getGoogle() {
@@ -54,9 +50,10 @@ export class GoogleChartService {
     getChartWrapper() {
         return this.wrapperPromise;
     }
-    loadGoogleChartLibrary() {
 
+    loadGoogleChartLibrary() {
     }
+
     loadLibrary() {
         return this.googleServicePromise;
     }

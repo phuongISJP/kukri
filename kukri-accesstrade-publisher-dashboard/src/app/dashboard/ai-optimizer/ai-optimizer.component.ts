@@ -1,10 +1,11 @@
+import { kpiTypes, periodFrom } from './../../shared/constants/ai-optimizer/ai-optimizer-conditions';
 import { AiOptimizerConditions } from './../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
 import { CampaignService, CreativeService, DateRangePickerService, MomentService, SiteService, CountryService } from 'src/app/shared/services';
-import { kpiBase } from 'src/app/shared/constants/ai-optimizer-conditions';
+import { kpiBase } from 'src/app/shared/constants/ai-optimizer/ai-optimizer-conditions';
 
 @Component( {
     selector: 'app-ai-optimizer',
@@ -24,9 +25,9 @@ export class AiOptimizerComponent implements OnInit {
     conditions: any;
     zoneId: string;
     creativesForSelector: ItemGroup[] = [];
-    kpiBase = kpiBase;
     dataMap: any;
     isAnalyzeClicked: boolean = false;
+    kpiTypes = kpiTypes;
 
     constructor(
         private siteService: SiteService,
@@ -74,9 +75,11 @@ export class AiOptimizerComponent implements OnInit {
         this.toDateTime = this.momentService.getDateTimeToday();
         this.conditions = new AiOptimizerConditions( this.fromDateTime, this.toDateTime );
     }
+
     initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate );
+        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate,  periodFrom);
     }
+
     onDateRangeSelected( momentRange: any ) {
         this.fromDateTime = this.momentService.formatDateTime( momentRange.start );
         this.toDateTime = this.momentService.formatDateTime( momentRange.end );
