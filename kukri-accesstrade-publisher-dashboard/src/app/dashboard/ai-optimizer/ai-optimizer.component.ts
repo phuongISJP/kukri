@@ -40,31 +40,21 @@ export class AiOptimizerComponent implements OnInit {
                 resolve( _data );
             } );
         }
-        let WORDTREE_DATA = [['Phrases'],
-        ['cats are better than dogs'],
-        ['cats eat kibble'],
-        ['cats are better than hamsters'],
-        ['cats are awesome'],
-        ['cats are people too'],
-        ['cats eat mice'],
-        ['cats meowing'],
-        ['cats in the cradle'],
-        ['cats eat mice'],
-        ['cats in the cradle lyrics'],
-        ['cats eat kibble'],
-        ['cats for adoption'],
-        ['cats are family'],
-        ['cats eat mice'],
-        ['cats are better than kittens'],
-        ['cats are evil'],
-        ['cats are weird'],
-        ['cats eat mice'],
-        ];
+        let WORDTREE_DATA = [ ['Phrases'],
+        ['Traffic target_age=20-30 hour=20 (CVR=5%)'],
+        ['Traffic target_age=20-30 utm_source=facebook hour=16 (CVR=0.5%)'],
+        ['Traffic target_age=20-30 utm_source=facebook_ad hour=17 (CVR=0.6%)'],
+        ['Traffic target_age=20-30 utm_source=facebook_ad hour=18 (CVR=0.7%)'],
+        ['Traffic target_age=20-30 utm_source=adwords_ad hour=16 (CVR=0.8%)'],
+        ['Traffic target_age=20-30 utm_source=adwords_ad hour=18 (CVR=1.5%)'],
+        ['Traffic target_age=30-40 (CVR=2%)'],
+        ['Traffic target_age=40-50 (CVR=1%)'],
+      ];
 
         let WORDTREE_OPTIONS = {
             wordtree: {
-                format: 'implicit',
-                word: 'cats'
+                format: 'implicit ',
+                word: 'Traffic'
             }
         };
 
