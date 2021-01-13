@@ -34,7 +34,7 @@ describe( "NotificationComponent Test", () => {
             underTest = new NotificationComponent( notificationService );
         } ) );
 
-    it( "Method closeNotifications SHOULD call insertViewedNotifications and emit onCloseNotifications with true WHEN there are notifications has popup onece style and haven't view before", () => {
+    it( "Method closeNotifications SHOULD call insertViewedNotifications and emit onCloseNotifications with true WHEN there are notifications has popup once style and haven't view before", () => {
         // given
         underTest.notifications = createNotifications( false );
         const expectedViewedNotificationIds = [2];
