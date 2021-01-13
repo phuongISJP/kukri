@@ -96,7 +96,7 @@
             </td>
             <td class="col-sm-1 hidden-xs">
               <h3 *ngIf="campaign.quickLinkAvailable">
-                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.quickLink, campaign.affiliationStatus == affiliationStatus.approved)"></button>
+                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.affiliateLink, campaign.affiliationStatus == affiliationStatus.approved)"></button>
               </h3>
             </td>
             <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
