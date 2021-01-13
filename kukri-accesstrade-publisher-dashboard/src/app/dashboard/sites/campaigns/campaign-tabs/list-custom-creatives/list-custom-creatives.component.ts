@@ -272,9 +272,11 @@ export class ListCustomCreativesComponent {
                 this.errorMessageSubIds.add(message);
             }
         }
-        if (creativeNameValidation.required) {
-            message = `${this.localizeTextBy(this.creativeName)} > ${requiredErrorMessage}`;
-            this.errorMessageSubIds.add(message);
+        if(creativeNameValidation) {
+            if (creativeNameValidation.required) {
+                message = `${this.localizeTextBy(this.creativeName)} > ${requiredErrorMessage}`;
+                this.errorMessageSubIds.add(message);
+            }
         }
         if (imageUrlValidation) {
             if (imageUrlValidation.required) {
