@@ -379,6 +379,9 @@
   "Custom Creatives": "แบนเนอร์ที่กำหนดเอง",
   "Text Links": "ลิงค์ข้อความ",
   "Banners": "แบนเนอร์",
+  "Clear Sub IDs": "ล้างค่า Sub IDs",
+  "Length should be less than 64 chars": "ความยาวไม่น้อยกว่า 64 ตัวอักษร",
+  "Only A~Z, a~z, 0~9, +, -, _ are allowed": "ให้ใช้ A~Z, a~z, 0~9, +, -, _ เท่านั้น",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "การแสดง/คัดลอกลิงค์ข้อความล้มเหลว",

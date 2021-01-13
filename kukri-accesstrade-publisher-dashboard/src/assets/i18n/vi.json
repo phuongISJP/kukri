@@ -379,6 +379,9 @@
   "Text Links": "Đường dẫn",
   "Banners": "Banners",
   "Size": "Kích cỡ",
+  "Clear Sub IDs": "Xóa Sub IDs",
+  "Length should be less than 64 chars": "Độ dài nên ít hơn 64 ký tự",
+  "Only A~Z, a~z, 0~9, +, -, _ are allowed": "Chỉ những kí tự A~Z, a~z, 0~9, +, -, _ được cho phép",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Phát sinh lỗi khi hiển thị/sao chép đường dẫn",

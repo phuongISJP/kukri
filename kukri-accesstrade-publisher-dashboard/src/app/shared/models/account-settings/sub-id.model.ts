@@ -1,6 +1,7 @@
 import { siteSubIdLimit } from '../../constants';
 
 export class SubId {
+    public label: string = '';
     public value: string = '';
     public name: string = '';
 

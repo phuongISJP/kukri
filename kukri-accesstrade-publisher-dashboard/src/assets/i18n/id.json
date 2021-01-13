@@ -378,6 +378,9 @@
   "Custom Creatives": "Kreativitas Sendiri",
   "Text Links": "Link Teks",
   "Banners": "Banner",
+  "Clear Sub IDs": "Kosongkan semua Sub ID",
+  "Length should be less than 64 chars": "Batas panjang 64 huruf",
+  "Only A~Z, a~z, 0~9, +, -, _ are allowed": "Hanya bisa pakai A~Z, a~z, 0~9, +, -, _",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Menampilkan/copy link teks tidak berhasil",

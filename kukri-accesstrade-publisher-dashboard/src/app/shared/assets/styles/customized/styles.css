@@ -786,3 +786,26 @@ p .pr5 {
   padding-bottom: 0 !important;
   font-size: 15px;
 }
+
+.mat-tab-group-sub-creative-id {
+  min-height:430px;
+}
+
+.mat-tab-group-sub-creative-id .mat-tab-label {
+  font-size: 13px !important;
+  min-width: 55px !important;
+  padding: 10px;
+}
+
+.mat-tab-group-sub-creative-id .mat-tab-header-pagination.mat-tab-header-pagination-disabled {
+  display: none !important;
+}
+
+.mat-tab-group-sub-creative-id .mat-tab-label.mat-tab-label-active {
+  background-color: transparent;
+  color:#3f51b5;
+}
+.btn-clear-sub-id {
+  background-color: white;
+  border: 1px solid;
+}

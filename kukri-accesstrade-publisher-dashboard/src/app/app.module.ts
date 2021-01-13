@@ -22,6 +22,7 @@ import {
     ScrollService
 } from './shared/services';
 import { AccountActivationModule } from './account-activation/account-activation.module';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
     imports: [
@@ -38,7 +39,8 @@ import { AccountActivationModule } from './account-activation/account-activation
                 useFactory: (http: HttpClient) => new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
                 deps: [HttpClient]
             }
-        })
+        }),
+        BrowserAnimationsModule
     ],
     declarations: [
         AppComponent

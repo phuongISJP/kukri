@@ -378,6 +378,9 @@
   "Custom Creatives": "カスタムクリエイティブ",
   "Text Links": "テキストリンク",
   "Banners": "バナー",
+  "Clear Sub IDs": "サブIDをクリア",
+  "Length should be less than 64 chars": "64文字以下でご入力ください",
+  "Only A~Z, a~z, 0~9, +, -, _ are allowed": "A~Z, a~z, 0~9, +, -, _のみが入力できる",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "テキストリンクの参照またはコピーに失敗しました。",
