@@ -267,7 +267,7 @@ export class ListCustomCreativesComponent {
             } else if (landingUrlValidation.url) {
                 message = `${this.localizeTextBy(this.landingUrl)} > ${urlNotCorrectErrorMessage}`;
                 this.errorMessageSubIds.add(message);
-            } else if (landingUrlValidation.url && landingUrlValidation.pattern) {
+            } else if (!landingUrlValidation.url && landingUrlValidation.pattern) {
                 message = `${this.localizeTextBy(this.landingUrl)} > ${urlNotAcceptedFormatsErrorMessage}`;
                 this.errorMessageSubIds.add(message);
             }
@@ -283,7 +283,7 @@ export class ListCustomCreativesComponent {
             } else if (imageUrlValidation.url) {
                 message = `${this.localizeTextBy(this.imgUrl)} > ${urlNotCorrectErrorMessage}`;
                 this.errorMessageSubIds.add(message);
-            } else if (imageUrlValidation.url && imageUrlValidation.pattern) {
+            } else if (!imageUrlValidation.url && imageUrlValidation.pattern) {
                 message = `${this.localizeTextBy(this.imgUrl)} > ${urlNotAcceptedFormatsErrorMessage}`;
                 this.errorMessageSubIds.add(message);
             }
