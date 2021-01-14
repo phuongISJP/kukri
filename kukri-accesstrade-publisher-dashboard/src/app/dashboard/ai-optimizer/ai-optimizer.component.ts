@@ -28,7 +28,7 @@ export class AiOptimizerComponent implements OnInit {
     isAnalyzeClicked: boolean = false;
     kpiTypes = kpiTypes;
     windowWidth: number = window.innerWidth;
-    fontSize: number = (this.windowWidth - 200) / 40 > 0 ? (this.windowWidth - 200) / 40 : 0.5;
+    fontSize: number = (this.windowWidth - 240) / 40 > 0 ? (this.windowWidth - 240) / 40 : 0.5;
     WORDTREE_OPTIONS: any;
 
     constructor(
@@ -58,7 +58,6 @@ export class AiOptimizerComponent implements OnInit {
                 format: 'implicit ',
                 word: 'Traffic'
             },
-            width: this.windowWidth,
             maxFontSize: this.fontSize
         };
         this.dataMap['WORDTREE_DATA'] = loadData( WORDTREE_DATA );
