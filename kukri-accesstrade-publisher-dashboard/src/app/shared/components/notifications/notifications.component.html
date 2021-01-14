@@ -8,19 +8,19 @@
                     </div>
                 </div>
                 <div class="notification-modal-body modal-body">
-                  <div id="notification" class="notifications-carousel carousel slide" data-ride="carousel">
+                  <div id="notification" class="notifications-carousel carousel slide" data-ride="carousel" data-interval="false">
                     <ol class="carousel-indicators">
                       <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="notification.id == activePopupNotificationId"></li>
                     </ol>
-                    <div class="carousel-inner" role="listbox">
+                    <div class="carousel-inner">
                       <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="notification.id == activePopupNotificationId">
                         <div style="text-align: center;" [innerHtml]="notification.description"></div>
                       </div>
                     </div>
                     <a class="left carousel-control" href="#notification" role="button" data-slide="next">
-                      <span class="glyphicon-chevron-left ion-ios-arrow-back" aria-hidden="true"></span>
+                      <span id="nextButton" class="glyphicon-chevron-left ion-ios-arrow-back" aria-hidden="true"></span>
                     </a>
-                    <a class="right carousel-control" href="#notification" role="button" data-slide="prev">
+                    <a  class="right carousel-control" href="#notification" role="button" data-slide="prev">
                       <span class="glyphicon-chevron-right ion-ios-arrow-forward" aria-hidden="true"></span>
                     </a>
                   </div>
