@@ -63,6 +63,7 @@ export class ListCustomCreativesComponent {
     requiredErrorMessage: string = 'Required';
     urlNotCorrectErrorMessage: string = 'URL is not correct';
     urlNotAcceptedFormatsErrorMessage: string = 'URL is not in accepted URL formats';
+    enableClearSubIdButton: boolean = false;
 
     
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
@@ -229,6 +230,11 @@ export class ListCustomCreativesComponent {
     
     tabChanged(tabChangeEvent: MatTabChangeEvent): void {
         this.subIdTabSelected = tabChangeEvent.index;
+        if(tabChangeEvent.index === 0) {
+            this.enableClearSubIdButton = false;
+        } else {
+            this.enableClearSubIdButton = true;
+        }
     }
 
     cleanUpSubIdFields(): void {
@@ -237,13 +243,16 @@ export class ListCustomCreativesComponent {
                 this.utms = utms.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
                 break;
             case 1:
-                this.targets = targets.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
+                this.utms = utms.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
                 break;
             case 2:
-                this.opts = opts.map(item => new SubIdAdditional(item.label, defaultValue, defaultValue));
+                this.targets = targets.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
                 break;
             case 3:
-                this.subIds = this.subIds.map(items => new SubId());
+                this.opts = opts.map(item => new SubIdAdditional(item.label, defaultValue, defaultValue));
+                break;
+            case 4:
+                this.subIds = this.subIds.map(item => new SubId());
                 this.setDefaultLabelCustomSubIds();
                 break;
             default:

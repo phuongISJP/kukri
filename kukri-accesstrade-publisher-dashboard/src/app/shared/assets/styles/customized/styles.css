@@ -788,7 +788,7 @@ p .pr5 {
 }
 
 .mat-tab-group-sub-creative-id {
-  min-height:430px;
+  min-height:480px;
 }
 
 .mat-tab-group-sub-creative-id .mat-tab-label {
@@ -808,4 +808,17 @@ p .pr5 {
 .btn-clear-sub-id {
   background-color: white;
   border: 1px solid;
+  align-content: flex-end
+}
+.mat-tab-group-sub-creative-id .mat-tab-content {
+  padding-top: 5px;
+}
+.common-button-area {
+  display: flex;
+  justify-content: space-around;
+  height: 3rem;
+}
+.btn-generate {
+  width: 120px;
+  align-content: flex-end
 }
