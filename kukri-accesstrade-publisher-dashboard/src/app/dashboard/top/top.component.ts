@@ -119,8 +119,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             this.notifications = data[0];
             this.popUpNotifications = data[0];
             this.popUpNotifications = this.popUpNotifications.filter( notification => {
-                return notification.style != notificationStyle.default_style
-                        && !notification.isViewed;
+                return ( notification.style == notificationStyle.popup_onece
+                    && !notification.isViewed ) ||
+                    ( notification.style == notificationStyle.popup_every_time
+                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
             });
             if ( this.popUpNotifications.length > 0 ) {
                 this.isNotifications = true;

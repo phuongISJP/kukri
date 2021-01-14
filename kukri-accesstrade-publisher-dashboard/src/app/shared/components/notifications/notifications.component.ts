@@ -1,12 +1,12 @@
-import { Component, Input, Output, EventEmitter, ViewEncapsulation  } from "@angular/core";
+import { Component, Input, Output, EventEmitter, ViewEncapsulation } from "@angular/core";
 import {
     Notification,
 } from "../../../shared/models";
 import {
-    NotificationService
+    NotificationService, LocalStorageService
 } from "../../../shared/services";
 import {
-    notificationStyle,
+    notificationStyle, localStorageName
 } from '../../../shared/constants';
 
 @Component({
@@ -14,18 +14,21 @@ import {
     templateUrl: 'notifications.component.html',
     styleUrls: ['./notifications.component.css'],
     encapsulation: ViewEncapsulation.None,
-    providers: [NotificationService]
+    providers: [NotificationService, LocalStorageService]
 })
 
-export class NotificationComponent {
+export class NotificationComponent{
     @Output() onCloseNotifications = new EventEmitter<any>();
     @Input() notifications: Notification[];
     @Input() activePopupNotificationId: number = 0;
     viewedNotificationIds: number[];
 
-    constructor( private notificationService: NotificationService ) {}
+    constructor( private notificationService: NotificationService,
+        private localStorageService: LocalStorageService ) {
+    }
 
     closeNotifications() {
+        this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
         this.viewedNotificationIds = this.createViewedNotificationIds();
         if ( this.viewedNotificationIds.length > 0 ) {
             this.notificationService.insertViewedNotifications( this.viewedNotificationIds ).subscribe( res => {

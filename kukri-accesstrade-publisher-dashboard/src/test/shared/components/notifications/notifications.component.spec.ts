@@ -1,12 +1,12 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { NotificationComponent } from "../../../../app/shared/components/";
 import {
-    NotificationService
+    NotificationService, LocalStorageService
 } from "../../../../app/shared/services";
 import {
     Notification
 } from "../../../../app/shared/models";
-import { notificationStyle, notificationType } from "../../../../app/shared/constants/";
+import { notificationStyle, notificationType, localStorageName } from "../../../../app/shared/constants/";
 import { Observable } from "rxjs/Observable";
 
 class MockNotificationService {
@@ -16,22 +16,31 @@ class MockNotificationService {
     }
 }
 
+class MockLocalStorageService {
+
+    setBooleanItem(key, value){
+    }
+}
+
 describe( "NotificationComponent Test", () => {
 
     let underTest: NotificationComponent;
-    const mockNotificationService = new MockNotificationService
+    const mockNotificationService = new MockNotificationService;
+    const mockLocalStorageService = new MockLocalStorageService;
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: NotificationService, useValue: mockNotificationService }
+                { provide: NotificationService, useValue: mockNotificationService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ NotificationService ],
-        ( notificationService: NotificationService ) => {
-            underTest = new NotificationComponent( notificationService );
+    beforeEach( inject( [ NotificationService, LocalStorageService ],
+        ( notificationService: NotificationService,
+            localStorageService: LocalStorageService) => {
+            underTest = new NotificationComponent( notificationService, localStorageService );
         } ) );
 
     it( "Method closeNotifications SHOULD call insertViewedNotifications and emit onCloseNotifications with true WHEN there are notifications has popup once style and haven't view before", () => {
@@ -40,11 +49,13 @@ describe( "NotificationComponent Test", () => {
         const expectedViewedNotificationIds = [2];
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.returnValue( Observable.of( 1 ) );
         spyOn( underTest.onCloseNotifications, 'emit' );
+        spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
 
         // when
         underTest.closeNotifications();
 
         // then
+        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
         expect( underTest.viewedNotificationIds ).toEqual( expectedViewedNotificationIds );
         expect( underTest.onCloseNotifications.emit ).toHaveBeenCalledWith( true ) ;
     } );
@@ -55,11 +66,14 @@ describe( "NotificationComponent Test", () => {
         const expectedViewedNotificationIds = [];
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.stub();
         spyOn( underTest.onCloseNotifications, 'emit' );
+        spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
 
         // when
         underTest.closeNotifications();
 
         // then
+        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
+        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalled();
         expect( underTest.viewedNotificationIds ).toEqual( expectedViewedNotificationIds );
         expect( underTest.onCloseNotifications.emit ).toHaveBeenCalledWith( true );
         expect( mockNotificationService.insertViewedNotifications ).not.toHaveBeenCalled();
