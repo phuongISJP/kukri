@@ -15,52 +15,58 @@
             <div class="col-md-4"> 
               <mat-tab label="Creative">
                 <div class="form-group"></div>
-                <label class="col-md-2 control-label">
-                  {{"Landing URL" | translate}}<br>
-                  <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
-                    ( {{"Accepted URL Formats" | translate}}
-                    <span class="help-tip">
-                      <a class="help-tip-icon">?</a>
-                      <span>
-                        <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
-                      </span>
-                    </span>)
-                  </span>
-                </label>
-                <div class="col-md-10 control-label">
-                  <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
-                  <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                  <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                  <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern"
-                    class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
+                <div class="col-md-12">
+                  <label class="col-md-2 control-label">
+                    {{"Landing URL" | translate}}<br>
+                    <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
+                      ( {{"Accepted URL Formats" | translate}}
+                      <span class="help-tip">
+                        <a class="help-tip-icon">?</a>
+                        <span>
+                          <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
+                        </span>
+                      </span>)
+                    </span>
+                  </label>
+                  <div class="col-md-10 control-label">
+                    <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
+                    <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                    <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                    <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern"
+                      class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
+                  </div>
                 </div>
-                <label class="col-md-2 control-label">{{"Creative Name" | translate}}</label>
-                <div class="col-md-10 control-label">
-                  <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"
-                    #creativeNameValidation="ngModel" required>
-                  <p *ngIf="creativeNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                <div class="col-md-12">
+                  <label class="col-md-2 control-label">{{"Creative Name" | translate}}</label>
+                  <div class="col-md-10 control-label">
+                    <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"
+                      #creativeNameValidation="ngModel" required>
+                    <p *ngIf="creativeNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                  </div>
+                  <label class="col-md-2 control-label">
+                    {{"Image URL" | translate}}<br>
+                    <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
+                      ( {{"Accepted URL Formats" | translate}}
+                      <span class="help-tip">
+                        <a class="help-tip-icon">?</a>
+                        <span>
+                          <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
+                        </span>
+                      </span>)
+                    </span>
+                  </label>
+                  <div class="col-md-10 control-label">
+                    <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
+                    <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                    <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"
+                      class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
+                  </div>
                 </div>
-                <label class="col-md-2 control-label">
-                  {{"Image URL" | translate}}<br>
-                  <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
-                    ( {{"Accepted URL Formats" | translate}}
-                    <span class="help-tip">
-                      <a class="help-tip-icon">?</a>
-                      <span>
-                        <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
-                      </span>
-                    </span>)
-                  </span>
-                </label>
-                <div class="col-md-10 control-label">
-                  <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
-                  <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                  <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"
-                    class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
-                </div>
-                <label class="col-md-2 control-label">{{"Anchor Text" | translate}}</label>
-                <div class="col-md-10 control-label">
-                  <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
+                <div class="col-md-12">
+                  <label class="col-md-2 control-label">{{"Anchor Text" | translate}}</label>
+                  <div class="col-md-10 control-label">
+                    <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
+                  </div>
                 </div>
               </mat-tab>
             </div>
