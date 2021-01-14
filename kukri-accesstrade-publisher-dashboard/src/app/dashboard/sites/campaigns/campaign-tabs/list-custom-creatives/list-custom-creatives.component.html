@@ -1,7 +1,7 @@
 <div class="row">
   <div class="col-md-10">
-    <div class="alert-danger" *ngIf="errorMessageSummary" >
-      <ul style="list-style-type:none;">
+    <div class="custom-creatives-error-message alert-danger" *ngIf="errorMessageSummary" >
+      <ul>
         <li *ngFor="let error of errorMessageSubIds;">
           {{error  | translate}}
         </li>
@@ -10,153 +10,141 @@
     <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
       <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show the custom creatives.' | translate}} {{'Please try again.' | translate}}"></alert>
       <div class="form-group">
-        <div class="col-md-8 col-sm-8 col-md-push-1">
+        <div class="col-md-10 col-sm-10 col-md-push-1 group-tab">
           <mat-tab-group class="mat-tab-group-sub-creative-id" animationDuration="0ms" (selectedTabChange)="tabChanged($event)">
-            <div class="col-md-4"> 
-              <mat-tab label="Creative">
-                <div class="form-group"></div>
-                <div class="col-md-12">
-                  <label class="col-md-2 control-label">
-                    {{"Landing URL" | translate}}<br>
-                    <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
-                      ( {{"Accepted URL Formats" | translate}}
-                      <span class="help-tip">
-                        <a class="help-tip-icon">?</a>
-                        <span>
-                          <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
-                        </span>
-                      </span>)
-                    </span>
-                  </label>
-                  <div class="col-md-10 control-label">
-                    <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
-                    <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                    <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern"
-                      class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
-                  </div>
+            <mat-tab class="font-weight-700" label="{{'Creative' | translate}}">
+              <div class="col-md-12 mat-tab-content">
+                <label class="col-md-2 control-label">
+                  {{"Landing URL" | translate}}<br>
+                  <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
+                    ( {{"Accepted URL Formats" | translate}}
+                    <span class="help-tip">
+                      <a class="help-tip-icon">?</a>
+                      <span>
+                        <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
+                      </span>
+                    </span>)
+                  </span>
+                </label>
+                <div class="col-md-10 control-label">
+                  <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
+                  <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                  <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                  <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern"
+                    class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
                 </div>
-                <div class="col-md-12">
-                  <label class="col-md-2 control-label">{{"Creative Name" | translate}}</label>
-                  <div class="col-md-10 control-label">
-                    <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"
-                      #creativeNameValidation="ngModel" required>
-                    <p *ngIf="creativeNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                  </div>
-                  <label class="col-md-2 control-label">
-                    {{"Image URL" | translate}}<br>
-                    <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
-                      ( {{"Accepted URL Formats" | translate}}
-                      <span class="help-tip">
-                        <a class="help-tip-icon">?</a>
-                        <span>
-                          <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
-                        </span>
-                      </span>)
-                    </span>
-                  </label>
-                  <div class="col-md-10 control-label">
-                    <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
-                    <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
-                    <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"
-                      class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
-                  </div>
+              </div>
+              <div class="col-md-12 mat-tab-content">
+                <label class="col-md-2 control-label">{{"Creative Name" | translate}}</label>
+                <div class="col-md-10 control-label">
+                  <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name"
+                    #creativeNameValidation="ngModel" required>
+                  <p *ngIf="creativeNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 </div>
-                <div class="col-md-12">
-                  <label class="col-md-2 control-label">{{"Anchor Text" | translate}}</label>
-                  <div class="col-md-10 control-label">
-                    <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
-                  </div>
+                <label class="col-md-2 control-label">
+                  {{"Image URL" | translate}}<br>
+                  <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
+                    ( {{"Accepted URL Formats" | translate}}
+                    <span class="help-tip">
+                      <a class="help-tip-icon">?</a>
+                      <span>
+                        <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
+                      </span>
+                    </span>)
+                  </span>
+                </label>
+                <div class="col-md-10 control-label">
+                  <input type="url" class="form-control" name="imageUrl" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
+                  <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                  <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern"
+                    class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
                 </div>
-              </mat-tab>
-            </div>
-            <div class="col-md-4">
-              <mat-tab label="UTM">
-                <div class="col-md-12 mat-tab-content" *ngFor="let utm of utms; let i = index;">
-                  <div class="form-group"></div>
-                  <label class="col-md-2 control-label">{{utm.label}}</label>
-                  <div class="col-md-6">
-                    <input type="text" placeholder={{utm.placeHolder}} class="form-control"
-                      [class.ng-invalid]="validatorMaxlengthOfSubId(utms[i].value) || validatorCharacterOfSubId(utms[i].value)" [name]="'utm' + i" [(ngModel)]="utms[i].value">
-                  </div>
-                  <div class="col-md-3">
-                    <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                    <span *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                  </div>
+              </div>
+              <div class="col-md-12 mat-tab-content">
+                <label class="col-md-2 control-label">{{"Anchor Text" | translate}}</label>
+                <div class="col-md-10 control-label">
+                  <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
                 </div>
-              </mat-tab>
-            </div>
-            <div class="col-md-4">
-              <mat-tab label="Target">
-                <div class="col-md-12 mat-tab-content" *ngFor="let target of targets; let i = index;">
-                  <label class="col-md-3 control-label">{{target.label}}</label>
-                  <div class="col-md-6">
-                    <input type="text" placeholder={{target.placeHolder}} class="form-control"
-                      [class.ng-invalid]="validatorMaxlengthOfSubId(targets[i].value) || validatorCharacterOfSubId(targets[i].value)" [name]="'target' + i" [(ngModel)]="targets[i].value">
-                  </div>
-                  <div class="col-md-3">
-                    <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)"
-                      class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                    <span *ngIf="validatorCharacterOfSubId(targets[i].value)"
-                      class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                  </div>
+              </div>
+            </mat-tab>
+            <mat-tab class="font-weight-700" label="UTM Sub ID">
+              <div class="col-md-12 mat-tab-content" *ngFor="let utm of utms; let i = index;">
+                <label class="col-md-2 control-label">{{utm.label}}</label>
+                <div class="col-md-6">
+                  <input type="text" placeholder={{utm.placeHolder}} class="form-control"
+                    [class.ng-invalid]="validatorMaxlengthOfSubId(utms[i].value) || validatorCharacterOfSubId(utms[i].value)" [name]="'utm' + i" [(ngModel)]="utms[i].value">
                 </div>
-              </mat-tab>
-            </div>
-            <div class="col-md-4">
-              <mat-tab label="OPT">
-                <div class="col-md-12 mat-tab-content" *ngFor="let opt of opts; let i = index;">
-                  <label class="col-md-1 control-label">{{opt.label}}</label>
-                  <div class="col-md-6">
-                    <input type="text" class="form-control"
-                      [class.ng-invalid]="validatorMaxlengthOfSubId(opts[i].value) || validatorCharacterOfSubId(opts[i].value)"
-                      [name]="'opt' + i" [(ngModel)]="opts[i].value">
-                  </div>
-                  <div class="col-md-3">
-                    <span *ngIf="validatorMaxlengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                    <span *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                  </div>
+                <div class="col-md-3">
+                  <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                  <span *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
-              </mat-tab>
-            </div>
-            <div class="col-md-4">
-              <mat-tab label="CUSTOM">
-                <div class="col-md-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
-                  <label class="col-md-3 control-label">{{subIds[i].label}}</label>
-                  <div class="col-md-3">
-                    <input type="text" placeholder="name" class="form-control"
-                      [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
-                      [name]="'name' + i" [(ngModel)]="subIds[i].name">
-                  </div>
-                  <div class="col-md-3">
-                    <input type="text" placeholder="value" class="form-control"
-                      [class.ng-invalid]="(subIds[i].name && !subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].value) || validatorCharacterOfSubId(subIds[i].value)"
-                      [name]="'value' + i" [(ngModel)]="subIds[i].value">
-                  </div>
-                  <div class="col-md-3">
-                    <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name) || validatorMaxlengthOfSubId(subIds[i].value)"
-                      class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                    <span *ngIf="validatorCharacterOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].value)"
-                      class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                    <span *ngIf="!validatorCharacterOfSubId(subIds[i].name) && !validatorMaxlengthOfSubId(subIds[i].name) && subIds[i].name && !subIds[i].value"
-                      class="text-danger medium">{{"Value is required" | translate}}</span>
-                    <span *ngIf="!subIds[i].name && subIds[i].value && !validatorCharacterOfSubId(subIds[i].value) && !validatorMaxlengthOfSubId(subIds[i].value)"
-                      class="text-danger medium">{{"Name is required" | translate}}</span>
-                  </div>
+              </div>
+            </mat-tab>
+            <mat-tab class="font-weight-700" label="Target Sub ID">
+              <div class="col-md-6 mat-tab-content" *ngFor="let target of targets; let i = index;">
+                <label class="col-md-4 control-label">{{target.label}}</label>
+                <div class="col-md-5">
+                  <input type="text" placeholder={{target.placeHolder}} class="form-control"
+                    [class.ng-invalid]="validatorMaxlengthOfSubId(targets[i].value) || validatorCharacterOfSubId(targets[i].value)" [name]="'target' + i" [(ngModel)]="targets[i].value">
                 </div>
-              </mat-tab>
-            </div>
+                <div class="col-md-3">
+                  <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)"
+                    class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                  <span *ngIf="validatorCharacterOfSubId(targets[i].value)"
+                    class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab class="font-weight-700" label="OPT Sub ID">
+              <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let opt of opts; let i = index;">
+                <label class="col-md-2 col-sm-2 control-label">{{opt.label}}</label>
+                <div class="col-md-6 col-sm-6">
+                  <input type="text" class="form-control"
+                    [class.ng-invalid]="validatorMaxlengthOfSubId(opts[i].value) || validatorCharacterOfSubId(opts[i].value)"
+                    [name]="'opt' + i" [(ngModel)]="opts[i].value">
+                </div>
+                <div class="col-md-4 col-sm-4">
+                  <span *ngIf="validatorMaxlengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                  <span *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                </div>
+              </div>
+            </mat-tab>
+            <mat-tab class="font-weight-700" label="CUSTOM Sub ID">
+              <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
+                <label class="col-md-4 control-label">{{subIds[i].label}}</label>
+                <div class="col-md-3">
+                  <input type="text" placeholder="name" class="form-control"
+                    [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
+                    [name]="'name' + i" [(ngModel)]="subIds[i].name">
+                </div>
+                <div class="col-md-3">
+                  <input type="text" placeholder="value" class="form-control"
+                    [class.ng-invalid]="(subIds[i].name && !subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].value) || validatorCharacterOfSubId(subIds[i].value)"
+                    [name]="'value' + i" [(ngModel)]="subIds[i].value">
+                </div>
+                <div class="col-md-2">
+                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name) || validatorMaxlengthOfSubId(subIds[i].value)"
+                    class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                  <span *ngIf="validatorCharacterOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].value)"
+                    class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                  <span *ngIf="!validatorCharacterOfSubId(subIds[i].name) && !validatorMaxlengthOfSubId(subIds[i].name) && subIds[i].name && !subIds[i].value"
+                    class="text-danger medium">{{"Value is required" | translate}}</span>
+                  <span *ngIf="!subIds[i].name && subIds[i].value && !validatorCharacterOfSubId(subIds[i].value) && !validatorMaxlengthOfSubId(subIds[i].value)"
+                    class="text-danger medium">{{"Name is required" | translate}}</span>
+                </div>
+              </div>
+            </mat-tab>
           </mat-tab-group>
         </div>
       </div>
       <div class="form-group">
         <div class="container">
-          <div class="col-md-12 col-sm-8 col-md-push-1">
+          <div class="col-md-10 col-sm-10 col-md-push-1">
             <div class="common-button-area">
               <div class="col-md-6 col-sm-6 col-xs-6 d-inline-xs">
                 <button *ngIf="enableClearSubIdButton" class="btn btn-light btn-clear-sub-id text-left" type="button" (click)="cleanUpSubIdFields()">{{"Clear Sub IDs" | translate}}</button>
               </div>
-              <div class="col-md-6 col-sm-6 col-xs-6 d-inline-xs">
+              <div class="col-md-6 col-md-push-4 col-sm-push-4 col-sm-6 col-xs-6 d-inline-xs">
                   <button class="btn btn-success text-right btn-generate" type="button"  (click)="generate(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)">{{"Generate" | translate}}</button>
               </div>
             </div>

@@ -26,7 +26,8 @@ import {
 import { SubIdAdditional } from './../../../../../shared/models/campaigns/creatives/sub-id-additional.model';
 import { map } from 'rxjs/operators';
 @Component( {
-    templateUrl: 'list-custom-creatives.component.html'
+    templateUrl: 'list-custom-creatives.component.html',
+    styleUrls: ['list-custom-creatives.component.css']
 } )
 
 export class ListCustomCreativesComponent {
