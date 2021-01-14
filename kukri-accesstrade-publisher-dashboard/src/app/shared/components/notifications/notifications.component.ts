@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, ViewEncapsulation, AfterViewInit  } from "@angular/core";
+import { Component, Input, Output, EventEmitter, ViewEncapsulation  } from "@angular/core";
 import {
     Notification,
 } from "../../../shared/models";
@@ -8,7 +8,6 @@ import {
 import {
     notificationStyle,
 } from '../../../shared/constants';
-import * as $ from "jquery";
 
 @Component({
     selector: "notifications",
@@ -18,7 +17,7 @@ import * as $ from "jquery";
     providers: [NotificationService]
 })
 
-export class NotificationComponent implements AfterViewInit {
+export class NotificationComponent {
     @Output() onCloseNotifications = new EventEmitter<any>();
     @Input() notifications: Notification[];
     @Input() activePopupNotificationId: number = 0;
@@ -43,11 +42,5 @@ export class NotificationComponent implements AfterViewInit {
         } ).map( notification => {
             return notification.id;
         } )
-    }
-
-    ngAfterViewInit() {
-        window.setInterval(function() {
-            $("#nextButton").last().click()
-        }, 5000)
     }
 }
