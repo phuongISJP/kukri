@@ -1,5 +1,6 @@
 export const aiOptimizerMinDate: string = '2021-01-01';
 export const periodFrom: number = 31;
+export const periodTo: number = 1;
 
 export module kpiBase {
     export const cvr: string = 'CVR';

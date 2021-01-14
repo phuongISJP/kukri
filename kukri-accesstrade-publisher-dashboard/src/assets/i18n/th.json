@@ -673,5 +673,12 @@
   "Traffic": "ทราฟฟิค",
   "Lead Generation": "การสร้างยอด",
 
-  "TOOLS": "เครื่องมือ"
+  "TOOLS": "เครื่องมือ",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "Click Period",
+  "Approved EPC": "Approved EPC",
+  "Analyze": "ทำการวิเคราะห์",
+  "Approval Rate": "อัตราการได้รับอนุมัติ",
+  "Transaction Amount": "ยอดขาย"
 }

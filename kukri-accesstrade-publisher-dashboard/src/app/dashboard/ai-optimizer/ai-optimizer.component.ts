@@ -1,11 +1,10 @@
-import { kpiTypes, periodFrom } from './../../shared/constants/ai-optimizer/ai-optimizer-conditions';
+import { kpiTypes, periodFrom, periodTo } from './../../shared/constants/ai-optimizer/ai-optimizer-conditions';
 import { AiOptimizerConditions } from './../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { CampaignService, CreativeService, DateRangePickerService, MomentService, SiteService, CountryService } from 'src/app/shared/services';
-import { kpiBase } from 'src/app/shared/constants/ai-optimizer/ai-optimizer-conditions';
+import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
 
 @Component( {
     selector: 'app-ai-optimizer',
@@ -28,6 +27,9 @@ export class AiOptimizerComponent implements OnInit {
     dataMap: any;
     isAnalyzeClicked: boolean = false;
     kpiTypes = kpiTypes;
+    windowWidth: number = window.innerWidth;
+    fontSize: number = (this.windowWidth - 200) / 40 > 0 ? (this.windowWidth - 200) / 40 : 0.5;
+    WORDTREE_OPTIONS: any;
 
     constructor(
         private siteService: SiteService,
@@ -51,16 +53,16 @@ export class AiOptimizerComponent implements OnInit {
         ['Traffic target_age=30-40 (CVR=2%)'],
         ['Traffic target_age=40-50 (CVR=1%)'],
       ];
-
-        let WORDTREE_OPTIONS = {
+        this.WORDTREE_OPTIONS = {
             wordtree: {
                 format: 'implicit ',
                 word: 'Traffic'
-            }
+            },
+            width: this.windowWidth,
+            maxFontSize: this.fontSize
         };
-
         this.dataMap['WORDTREE_DATA'] = loadData( WORDTREE_DATA );
-        this.dataMap['WORDTREE_OPTIONS'] = WORDTREE_OPTIONS;
+        this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
     }
 
     ngOnInit() {
@@ -77,7 +79,7 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate,  periodFrom);
+        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate,  periodFrom, periodTo);
     }
 
     onDateRangeSelected( momentRange: any ) {
@@ -144,5 +146,13 @@ export class AiOptimizerComponent implements OnInit {
 
     isCampaignSelected() {
         return this.conditions.selectedCampaignId != null;
+    }
+
+    resize() {
+        this.windowWidth = document.getElementById("wordTree").offsetWidth;
+        this.fontSize = (this.windowWidth - 240) / 40 > 0 ? (this.windowWidth - 240) / 40 : 0.5;
+        this.WORDTREE_OPTIONS.maxFontSize = this.fontSize;
+        this.WORDTREE_OPTIONS.width = null;
+        this.WORDTREE_OPTIONS.heigh = null;
     }
 }

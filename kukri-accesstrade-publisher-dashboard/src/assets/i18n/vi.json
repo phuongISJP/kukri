@@ -673,5 +673,12 @@
   "Traffic": "Lưu lượng truy cập",
   "Lead Generation": "Loại hình thu hút",
 
-  "TOOLS": "CÔNG CỤ"
+  "TOOLS": "CÔNG CỤ",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "Khoảng thời gian Click",
+  "Approved EPC": "EPC được chấp nhận",
+  "Analyze": "Phân tích",
+  "Approval Rate": "Tỉ lệ xét duyệt",
+  "Transaction Amount": "Tiền giao dịch"
 }

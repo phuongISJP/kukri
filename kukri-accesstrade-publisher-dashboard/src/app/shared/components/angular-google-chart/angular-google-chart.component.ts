@@ -37,7 +37,6 @@ export class GoogleChartComponent {
     wrapper: any;
 
     constructor( googleChartService: GoogleChartService ) {
-
         this.isLoading = true;
         this.message = GoogleChartConstants.GOOGLE_CHART_STATE_INIT;
         this.columns = [];
@@ -106,8 +105,6 @@ export class GoogleChartComponent {
             } );
             _this.drawChart( _this.dataPromise );
         } );
-
-
     }
 
     drawChart( _dataPromise ) {
@@ -121,11 +118,8 @@ export class GoogleChartComponent {
             } else {
                 _this.wrapper.setDataTable( google.visualization.arrayToDataTable( _data ) );
             }
-
             _this.wrapper.draw();
-
         } );
-
     }
 
     ngOnChanges( changes: SimpleChanges ) {

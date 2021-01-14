@@ -127,9 +127,10 @@ export class DateRangePickerService {
      * @param {string} Start date in format 'YYYY-MM-DD'. 
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @param {number} periodFrom period day from
+     * @param {number} periodTo period day to
      * @return {any} Date range picker settings
      */
-    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number ): any {
+    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
         let momentDateToday: any = this.momentService.getMoment();
         let minDate = this.momentService.getPeriodOfDays(aiOptimizerMinDate, this.momentService.formatDate(momentDateToday)) > periodFrom ? this.momentService.getMomentDateDaysBefore(periodFrom) : this.momentService.getMomentDate(aiOptimizerMinDate) ;
         return {
@@ -138,7 +139,7 @@ export class DateRangePickerService {
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
                 minDate: minDate,
-                maxDate: this.momentService.getMomentDateDaysBefore( 1 ),
+                maxDate: this.momentService.getMomentDateDaysBefore( periodTo ),
                 dateLimit: {
                     days: periodFrom
                 },

@@ -1,4 +1,2 @@
-<div>
-	<div id="{{id}}"></div>
-	<loader [isLoaderVisible]="isLoading"></loader>
-</div>
+<div id="{{id}}" (window:resize)="drawChart(dataPromise)"></div>
+<loader [isLoaderVisible]="isLoading"></loader>
