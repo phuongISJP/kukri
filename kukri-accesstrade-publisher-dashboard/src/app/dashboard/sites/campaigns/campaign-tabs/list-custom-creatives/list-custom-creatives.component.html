@@ -10,7 +10,7 @@
     <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
       <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show the custom creatives.' | translate}} {{'Please try again.' | translate}}"></alert>
       <div class="form-group">
-        <div class="col-md-10 col-sm-10 col-md-push-1 group-tab">
+        <div class="col-md-10 col-sm-10 group-tab">
           <mat-tab-group class="mat-tab-group-sub-creative-id" animationDuration="0ms" (selectedTabChange)="tabChanged($event)">
             <mat-tab class="font-weight-700" label="{{'Creative' | translate}}">
               <div class="col-md-12 mat-tab-content">
@@ -70,67 +70,54 @@
             <mat-tab class="font-weight-700" label="UTM Sub ID">
               <div class="col-md-12 mat-tab-content" *ngFor="let utm of utms; let i = index;">
                 <label class="col-md-2 control-label">{{utm.label}}</label>
-                <div class="col-md-6">
+                <div class="col-md-10 control-label">
                   <input type="text" placeholder={{utm.placeHolder}} class="form-control"
                     [class.ng-invalid]="validatorMaxlengthOfSubId(utms[i].value) || validatorCharacterOfSubId(utms[i].value)" [name]="'utm' + i" [(ngModel)]="utms[i].value">
-                </div>
-                <div class="col-md-3">
-                  <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                  <span *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                    <p *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</p>
+                    <p *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</p>
                 </div>
               </div>
             </mat-tab>
             <mat-tab class="font-weight-700" label="Target Sub ID">
               <div class="col-md-6 mat-tab-content" *ngFor="let target of targets; let i = index;">
                 <label class="col-md-4 control-label">{{target.label}}</label>
-                <div class="col-md-5">
+                <div class="col-md-8 control-label">
                   <input type="text" placeholder={{target.placeHolder}} class="form-control"
                     [class.ng-invalid]="validatorMaxlengthOfSubId(targets[i].value) || validatorCharacterOfSubId(targets[i].value)" [name]="'target' + i" [(ngModel)]="targets[i].value">
-                </div>
-                <div class="col-md-3">
-                  <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)"
-                    class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                  <span *ngIf="validatorCharacterOfSubId(targets[i].value)"
-                    class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                    <p *ngIf="validatorMaxlengthOfSubId(targets[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</p>
+                    <p *ngIf="validatorCharacterOfSubId(targets[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</p>
                 </div>
               </div>
             </mat-tab>
             <mat-tab class="font-weight-700" label="OPT Sub ID">
               <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let opt of opts; let i = index;">
                 <label class="col-md-2 col-sm-2 control-label">{{opt.label}}</label>
-                <div class="col-md-6 col-sm-6">
+                <div class="col-md-10 col-sm-6 control-label">
                   <input type="text" class="form-control"
-                    [class.ng-invalid]="validatorMaxlengthOfSubId(opts[i].value) || validatorCharacterOfSubId(opts[i].value)"
-                    [name]="'opt' + i" [(ngModel)]="opts[i].value">
-                </div>
-                <div class="col-md-4 col-sm-4">
-                  <span *ngIf="validatorMaxlengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                  <span *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                    [class.ng-invalid]="validatorMaxlengthOfSubId(opts[i].value) || validatorCharacterOfSubId(opts[i].value)" [name]="'opt' + i" [(ngModel)]="opts[i].value">
+                    <p *ngIf="validatorMaxlengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</p>
+                    <p *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</p>
                 </div>
               </div>
             </mat-tab>
             <mat-tab class="font-weight-700" label="CUSTOM Sub ID">
               <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
                 <label class="col-md-4 control-label">{{subIds[i].label}}</label>
-                <div class="col-md-3">
+                <div class="col-md-4 control-label">
                   <input type="text" placeholder="name" class="form-control"
                     [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
                     [name]="'name' + i" [(ngModel)]="subIds[i].name">
+                  <p *ngIf="!subIds[i].name && subIds[i].value && !validatorCharacterOfSubId(subIds[i].value) && !validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{"Name is required" | translate}}</p>
+                  <p *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</p>
+                  <p *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</p>
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-4 control-label">
                   <input type="text" placeholder="value" class="form-control"
                     [class.ng-invalid]="(subIds[i].name && !subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].value) || validatorCharacterOfSubId(subIds[i].value)"
                     [name]="'value' + i" [(ngModel)]="subIds[i].value">
-                </div>
-                <div class="col-md-2">
-                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name) || validatorMaxlengthOfSubId(subIds[i].value)"
-                    class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
-                  <span *ngIf="validatorCharacterOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].value)"
-                    class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                  <span *ngIf="!validatorCharacterOfSubId(subIds[i].name) && !validatorMaxlengthOfSubId(subIds[i].name) && subIds[i].name && !subIds[i].value"
-                    class="text-danger medium">{{"Value is required" | translate}}</span>
-                  <span *ngIf="!subIds[i].name && subIds[i].value && !validatorCharacterOfSubId(subIds[i].value) && !validatorMaxlengthOfSubId(subIds[i].value)"
-                    class="text-danger medium">{{"Name is required" | translate}}</span>
+                  <p *ngIf="!validatorCharacterOfSubId(subIds[i].name) && !validatorMaxlengthOfSubId(subIds[i].name) && subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</p>
+                  <p *ngIf="validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</p>
+                  <p *ngIf="validatorCharacterOfSubId(subIds[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</p>
                 </div>
               </div>
             </mat-tab>
@@ -139,7 +126,7 @@
       </div>
       <div class="form-group">
         <div class="container">
-          <div class="col-md-10 col-sm-10 col-md-push-1">
+          <div class="col-md-10 col-sm-10">
             <div class="common-button-area">
               <div class="col-md-6 col-sm-6 col-xs-6 d-inline-xs">
                 <button *ngIf="enableClearSubIdButton" class="btn btn-light btn-clear-sub-id text-left" type="button" (click)="cleanUpSubIdFields()">{{"Clear Sub IDs" | translate}}</button>
