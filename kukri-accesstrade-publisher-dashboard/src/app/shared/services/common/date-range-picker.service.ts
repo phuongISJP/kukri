@@ -1,3 +1,4 @@
+import { minutesIncrement } from './../../constants/ai-optimizer/ai-optimizer';
 import { Injectable } from '@angular/core';
 import {
     reportMinDate,
@@ -5,7 +6,7 @@ import {
     monthlyReportMaxDays,
     maximumNumberOfFutureMonths
 } from '../../constants';
-import { aiOptimizerMinDate } from '../../constants/ai-optimizer/ai-optimizer-conditions';
+import { aiOptimizerMinDate } from '../../constants/ai-optimizer/ai-optimizer';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -152,7 +153,8 @@ export class DateRangePickerService {
                 },
                 alwaysShowCalendars: true,
                 timePicker: true,
-                timePicker24Hour: true
+                timePicker24Hour: true,
+                timePickerIncrement: minutesIncrement
             },
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.dateTimeInMinuteFormat )
         };

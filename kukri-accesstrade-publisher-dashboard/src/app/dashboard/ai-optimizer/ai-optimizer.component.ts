@@ -1,4 +1,5 @@
-import { kpiTypes, periodFrom, periodTo } from './../../shared/constants/ai-optimizer/ai-optimizer-conditions';
+import { widthWordTree, maxFontSizeWordTree } from './../../shared/constants/ai-optimizer/ai-optimizer';
+import { kpiTypes, periodFrom, periodTo } from '../../shared/constants/ai-optimizer/ai-optimizer';
 import { AiOptimizerConditions } from './../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -52,12 +53,12 @@ export class AiOptimizerComponent implements OnInit {
       ];
         this.WORDTREE_OPTIONS = {
             wordtree: {
-                format: 'implicit ',
-                word: 'Traffic'
+                format: 'implicit '
             },
-            maxFontSize: 25,
-            width: 1250
+            maxFontSize: maxFontSizeWordTree,
+            width: widthWordTree
         };
+        this.WORDTREE_OPTIONS.wordtree.word = 'Traffic';
         this.dataMap['WORDTREE_DATA'] = loadData( WORDTREE_DATA );
         this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
     }

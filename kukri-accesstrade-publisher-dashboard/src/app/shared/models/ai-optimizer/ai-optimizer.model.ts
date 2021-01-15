@@ -1,4 +1,4 @@
-import { kpiBase } from "../../constants/ai-optimizer/ai-optimizer-conditions";
+import { kpiBase } from "../../constants/ai-optimizer/ai-optimizer";
 
 /**
  * Created by anhcao on 2021/01/08

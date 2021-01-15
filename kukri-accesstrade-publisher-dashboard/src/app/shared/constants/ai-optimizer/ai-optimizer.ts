@@ -1,6 +1,9 @@
 export const aiOptimizerMinDate: string = '2021-01-01';
 export const periodFrom: number = 31;
 export const periodTo: number = 1;
+export const maxFontSizeWordTree: number = 25;
+export const widthWordTree: number = 1250;
+export const minutesIncrement: number = 60;
 
 export module kpiBase {
     export const cvr: string = 'CVR';
