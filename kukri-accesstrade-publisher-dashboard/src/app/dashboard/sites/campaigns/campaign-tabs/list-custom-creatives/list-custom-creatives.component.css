@@ -4,24 +4,34 @@
   border: 1px solid;
   align-content: flex-end
 }
+
 .mat-tab-group-sub-creative-id .mat-tab-content {
-  padding-top: 20px;
+  min-height: 82px;
 }
+
+.mat-tab-group-sub-creative-id .mat-tab-content label{
+  padding-top:15px;
+}
+
 .common-button-area {
   display: flex;
   justify-content: space-around;
   height: 3rem;
 }
+
 .btn-generate {
   width: 120px;
   align-content: flex-end
 }
+
 .custom-creatives-error-message li:first-child {
 padding-top: 10px;
 }
+
 .custom-creatives-error-message li:last-child {
   padding-bottom: 10px;
 }
+
 .custom-creatives-error-message ul {
   list-style-type:none;
 }
