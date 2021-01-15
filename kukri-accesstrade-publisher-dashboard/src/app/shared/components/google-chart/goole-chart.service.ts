@@ -13,7 +13,7 @@ export class GoogleChartService {
     wrapperPromise: any;
 
     constructor( private commonService: CommonService ) {
-        let config = require( './angular-google-chart.config.json' );
+        let config = require( './google-chart.config.json' );
 
         let _this = this;
         let loaderPromise = commonService.loadFile( GoogleChartConstants.GOOGLE_CHART_LOADER_URL );

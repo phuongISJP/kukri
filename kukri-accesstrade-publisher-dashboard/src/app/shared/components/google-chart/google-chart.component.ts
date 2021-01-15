@@ -7,8 +7,7 @@ declare var google: any;
 
 @Component( {
     selector: 'google-chart-api',
-    templateUrl: 'angular-google-chart.component.html',
-    styleUrls: ['angular-google-chart.component.css']
+    templateUrl: 'google-chart.component.html'
 } )
 export class GoogleChartComponent {
     @Input() public dataPromise: any;

@@ -1,11 +1,11 @@
-import { LoaderModule } from './../../modules/loader.module';
+import { LoaderModule } from '../../modules/loader.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { CommonService } from './common.service';
 import { GoogleChartService } from './goole-chart.service';
 
-import { GoogleChartComponent } from './angular-google-chart.component';
+import { GoogleChartComponent } from './google-chart.component';
 
 @NgModule( {
     imports: [

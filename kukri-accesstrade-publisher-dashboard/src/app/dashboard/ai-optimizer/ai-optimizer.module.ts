@@ -1,4 +1,4 @@
-import { GoogleChartModule } from './../../shared/components/angular-google-chart/google-chart.module';
+import { GoogleChartModule } from '../../shared/components/google-chart/google-chart.module';
 import { AiOptimizerComponent } from './ai-optimizer.component';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';

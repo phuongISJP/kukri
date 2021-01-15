@@ -8,8 +8,7 @@ import { CampaignService, DateRangePickerService, MomentService, SiteService } f
 
 @Component( {
     selector: 'app-ai-optimizer',
-    templateUrl: './ai-optimizer.component.html',
-    styleUrls: ['./ai-optimizer.component.css']
+    templateUrl: './ai-optimizer.component.html'
 } )
 export class AiOptimizerComponent implements OnInit {
 
@@ -27,8 +26,6 @@ export class AiOptimizerComponent implements OnInit {
     dataMap: any;
     isAnalyzeClicked: boolean = false;
     kpiTypes = kpiTypes;
-    windowWidth: number = window.innerWidth;
-    fontSize: number = (this.windowWidth - 240) / 40 > 0 ? (this.windowWidth - 240) / 40 : 0.5;
     WORDTREE_OPTIONS: any;
 
     constructor(
@@ -58,7 +55,8 @@ export class AiOptimizerComponent implements OnInit {
                 format: 'implicit ',
                 word: 'Traffic'
             },
-            maxFontSize: this.fontSize
+            maxFontSize: 25,
+            width: 1250
         };
         this.dataMap['WORDTREE_DATA'] = loadData( WORDTREE_DATA );
         this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
@@ -144,14 +142,6 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     isCampaignSelected() {
-        return this.conditions.selectedCampaignId != null;
-    }
-
-    resize() {
-        this.windowWidth = document.getElementById("wordTree").offsetWidth;
-        this.fontSize = (this.windowWidth - 240) / 40 > 0 ? (this.windowWidth - 240) / 40 : 0.5;
-        this.WORDTREE_OPTIONS.maxFontSize = this.fontSize;
-        this.WORDTREE_OPTIONS.width = null;
-        this.WORDTREE_OPTIONS.heigh = null;
+        return this.conditions.selectedCampaignId != null ;
     }
 }
