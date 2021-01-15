@@ -23,7 +23,7 @@ import { BaseModule, LanguageSwitchModule } from '../shared/modules';
 import { WelcomeMessagesModule } from './welcome-messages/welcome-messages.module';
 import { QuickQuestionsModule } from './quick-questions/quick-questions.module';
 import { ReferralModule } from './referral/referral.module';
-import { AiOptimizerModule } from './ai-optimizer/ai-optimizer.module';
+import { AiOptimizerModule } from './sites/ai-optimizer/ai-optimizer.module';
 
 @NgModule({
     imports: [

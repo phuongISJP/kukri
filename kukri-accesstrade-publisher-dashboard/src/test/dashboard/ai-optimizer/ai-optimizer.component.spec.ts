@@ -4,7 +4,7 @@ import { Observable, of } from 'rxjs';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
 import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
 
-import { AiOptimizerComponent } from '../../../app/dashboard/ai-optimizer/ai-optimizer.component';
+import { AiOptimizerComponent } from '../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
 
 class MockCampaignService {
 

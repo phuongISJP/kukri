@@ -1,6 +1,6 @@
-import { widthWordTree, maxFontSizeWordTree } from './../../shared/constants/ai-optimizer/ai-optimizer';
-import { kpiTypes, periodFrom, periodTo } from '../../shared/constants/ai-optimizer/ai-optimizer';
-import { AiOptimizerConditions } from './../../shared/models/ai-optimizer/ai-optimizer.model';
+import { widthWordTree, maxFontSizeWordTree } from '../../../shared/constants/ai-optimizer/ai-optimizer';
+import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
+import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
 import { Observable } from 'rxjs';
 import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
