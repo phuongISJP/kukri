@@ -10,11 +10,11 @@
                 <div class="notification-modal-body modal-body">
                   <div id="notification" class="notifications-carousel carousel slide" data-ride="carousel">
                     <ol class="carousel-indicators">
-                      <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="i == notifications.length - 1"></li>
+                      <li *ngFor="let notification of notifications let i = index;" data-target="#notification" [attr.data-slide-to]="i" [class.active]="notification.id == activePopupNotificationId"></li>
                     </ol>
                     <div class="carousel-inner" role="listbox">
-                      <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="i == notifications.length - 1">
-                        <a href="{{notification.url}}" target="_blank"><img src="{{notification.imageUrl}}" ></a>
+                      <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="notification.id == activePopupNotificationId">
+                        <div style="text-align: center;" [innerHtml]="notification.description"></div>
                       </div>
                     </div>
                     <a class="left carousel-control" href="#notification" role="button" data-slide="next">

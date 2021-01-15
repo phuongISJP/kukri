@@ -21,4 +21,5 @@ export module localStorageName {
 
     export const canShowNoActiveSitePopup: string = 'canShowNoActiveSitePopup';
     export const isAppRunning: string = 'isAppRunning';
+    export const isReloaded: string = 'isReloaded';
 };
