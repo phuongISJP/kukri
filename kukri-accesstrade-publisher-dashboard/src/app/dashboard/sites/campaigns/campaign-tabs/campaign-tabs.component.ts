@@ -84,7 +84,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
             case this.campaignTab.seoContent:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowSeoContentComponent );
                 break;
-            case this.campaignTab.quickLink:
+            case this.campaignTab.affiliateLink:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowQuickLinkComponent );
                 break;
             default:

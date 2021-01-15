@@ -23,4 +23,5 @@ export module localStorageName {
     export const isAppRunning: string = 'isAppRunning';
 
     export const aiOptimizer: string = 'aiOptimizer';
+    export const isReloaded: string = 'isReloaded';
 };
