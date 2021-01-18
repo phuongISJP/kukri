@@ -24,7 +24,6 @@ import {
     CUSTOM_SUB_ID_REGEX
 } from './../../../../../shared/constants/sub-id-additional';
 import { SubIdAdditional } from './../../../../../shared/models/campaigns/creatives/sub-id-additional.model';
-import { map } from 'rxjs/operators';
 @Component( {
     templateUrl: 'list-custom-creatives.component.html',
     styleUrls: ['list-custom-creatives.component.css']
@@ -65,6 +64,10 @@ export class ListCustomCreativesComponent {
     urlNotCorrectErrorMessage: string = 'URL is not correct';
     urlNotAcceptedFormatsErrorMessage: string = 'URL is not in accepted URL formats';
     enableClearSubIdButton: boolean = false;
+    umtsTabLabel = UTM_SUB_ID_LABEL;
+    targetTabLabel = TARGET_SUB_ID_LABEL;
+    optTabLabel = OPT_SUB_ID_LABEL;
+    customTabLabel = CUSTOM_SUB_ID_LABEL;
     
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
     }
@@ -239,9 +242,6 @@ export class ListCustomCreativesComponent {
 
     cleanUpSubIdFields(): void {
         switch (this.subIdTabSelected) {
-            case 0:
-                this.utms = utms.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
-                break;
             case 1:
                 this.utms = utms.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
                 break;
@@ -289,10 +289,7 @@ export class ListCustomCreativesComponent {
             }
         }
         if (imageUrlValidation) {
-            if (imageUrlValidation.required) {
-                message = `${this.localizeTextBy(this.imgUrl)} > ${requiredErrorMessage}`;
-                errorMessageSubIds.add(message);
-            } else if (imageUrlValidation.url) {
+            if (imageUrlValidation.url) {
                 message = `${this.localizeTextBy(this.imgUrl)} > ${urlNotCorrectErrorMessage}`;
                 errorMessageSubIds.add(message);
             } else if (!imageUrlValidation.url && imageUrlValidation.pattern) {
@@ -330,21 +327,20 @@ export class ListCustomCreativesComponent {
         for (let subId of this.subIds) {
             tabName = CUSTOM_SUB_ID_LABEL;
             fieldLabel = subId.label;
-            
-            if (subId.name && !subId.value) {
-                validationMessage = this.localizeTextBy('Value is required');
-                message = `${tabName} > ${fieldLabel} > value: ${validationMessage}`;
-                errorMessageSubIds.add(message);
-            }
             if (!subId.name && subId.value) {
                 validationMessage = this.localizeTextBy('Name is required');
                 message = `${tabName} > ${fieldLabel} > name: ${validationMessage}`;
                 errorMessageSubIds.add(message);
             }
             validationMessage = this.getErrorMessageBy(subId.name);
-            validationMessageForValue = this.getErrorMessageBy(subId.value);
             if (validationMessage.length != 0) {
                 message = `${tabName} > ${fieldLabel} > name: ${validationMessage}`;
+                errorMessageSubIds.add(message);
+            }
+            validationMessageForValue = this.getErrorMessageBy(subId.value);
+            if (subId.name && !subId.value) {
+                validationMessage = this.localizeTextBy('Value is required');
+                message = `${tabName} > ${fieldLabel} > value: ${validationMessage}`;
                 errorMessageSubIds.add(message);
             }
             if (validationMessageForValue.length != 0) {

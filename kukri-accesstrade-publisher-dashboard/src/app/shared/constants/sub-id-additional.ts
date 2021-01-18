@@ -35,8 +35,8 @@ export const opts = [
 
 export const defaultValue = '';
 
-export const UTM_SUB_ID_LABEL = 'UTM';
-export const TARGET_SUB_ID_LABEL = 'TARGET';
-export const OPT_SUB_ID_LABEL = 'OPT';
-export const CUSTOM_SUB_ID_LABEL = 'CUSTOM';
+export const UTM_SUB_ID_LABEL = 'UTM Sub ID';
+export const TARGET_SUB_ID_LABEL = 'Target Sub ID';
+export const OPT_SUB_ID_LABEL = 'Opt Sub ID';
+export const CUSTOM_SUB_ID_LABEL = 'Custom Sub ID';
 export const CUSTOM_SUB_ID_REGEX = /^[a-zA-Z 0-9\_\+\-]*$/;

@@ -3,7 +3,7 @@
     <div class="custom-creatives-error-message alert-danger" *ngIf="errorMessageSummary" >
       <ul>
         <li *ngFor="let error of errorMessageSubIds;">
-          {{error  | translate}}
+          {{error}}
         </li>
       </ul>
     </div>
@@ -67,7 +67,7 @@
                 </div>
               </div>
             </mat-tab>
-            <mat-tab class="font-weight-700" label="UTM Sub ID">
+            <mat-tab class="font-weight-700" label="{{umtsTabLabel}}">
               <div class="col-md-12 mat-tab-content" *ngFor="let utm of utms; let i = index;">
                 <label class="col-md-2 control-label">{{utm.label}}</label>
                 <div class="col-md-10 control-label">
@@ -78,7 +78,7 @@
                 </div>
               </div>
             </mat-tab>
-            <mat-tab class="font-weight-700" label="Target Sub ID">
+            <mat-tab class="font-weight-700" label="{{targetTabLabel}}">
               <div class="col-md-6 mat-tab-content" *ngFor="let target of targets; let i = index;">
                 <label class="col-md-4 control-label">{{target.label}}</label>
                 <div class="col-md-8 control-label">
@@ -89,7 +89,7 @@
                 </div>
               </div>
             </mat-tab>
-            <mat-tab class="font-weight-700" label="OPT Sub ID">
+            <mat-tab class="font-weight-700" label="{{optTabLabel}}">
               <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let opt of opts; let i = index;">
                   <label class="col-md-2 col-sm-2 control-label">{{opt.label}}</label>
                   <div class="col-md-10 col-sm-10 control-label">
@@ -100,14 +100,14 @@
                 </div>
               </div>
             </mat-tab>
-            <mat-tab class="font-weight-700" label="CUSTOM Sub ID">
+            <mat-tab class="font-weight-700" label="{{customTabLabel}}">
               <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
                 <label class="col-md-4 control-label">{{subIds[i].label}}</label>
                 <div class="col-md-4 control-label">
                   <input type="text" placeholder="name" class="form-control"
                     [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
                     [name]="'name' + i" [(ngModel)]="subIds[i].name">
-                  <span *ngIf="!subIds[i].name && subIds[i].value && !validatorCharacterOfSubId(subIds[i].value) && !validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{"Name is required" | translate}}</span>
+                  <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
                   <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
@@ -115,7 +115,7 @@
                   <input type="text" placeholder="value" class="form-control"
                     [class.ng-invalid]="(subIds[i].name && !subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].value) || validatorCharacterOfSubId(subIds[i].value)"
                     [name]="'value' + i" [(ngModel)]="subIds[i].value">
-                  <span *ngIf="!validatorCharacterOfSubId(subIds[i].name) && !validatorMaxlengthOfSubId(subIds[i].name) && subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span>
+                  <span *ngIf="subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span>
                   <span *ngIf="validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
