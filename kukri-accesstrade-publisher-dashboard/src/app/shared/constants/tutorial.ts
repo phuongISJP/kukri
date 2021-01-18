@@ -8,5 +8,6 @@ export enum tutorialStep {
     tapEnd,
     tapAffiliated,
     tapQuickLink,
-    tapCopy
+    tapCopy,
+    tapGetCode
 }

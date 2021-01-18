@@ -28,10 +28,16 @@
                 <pre class="text-left"><code>{{creativeLink.affiliateLink}}</code></pre>
               </div>
               <label class="col-md-1 control-label hidden-xs">
-                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink)"></button>
+                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink); goToStep(tutorialStep[tutorialStep.tapYes])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"></button>
+                <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]" [message]="'Click Copy button.'" [additionalClass]="'tooltip-lg'"></tutorial-tooltip>
+                <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
               </label>
               <label class="col-xs-12 control-label d-inline-xs visible-xs">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink)">{{"Copy" | translate}}</button>
+                <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink); goToStep(tutorialStep[tutorialStep.tapYes]) " [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])">{{"Copy" | translate}}</button>
+                <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
+                    [message]="'Tap Copy button.'">
+                </tutorial-tooltip>
+                <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
               </label>
             </div>
           </div>
@@ -102,3 +108,4 @@
   </div>
 </div>
 <div class="modal-backdrop in" [hidden]="!isVisible"></div>
+<popup [popupConfiguration]="firstAffiliateLinkPopupConfiguration" (confirmPopup)="handleGetAnAffiliateLinkPopupResult($event)" [isVisible]="isGetAnAffiliateLinkPopupAllowed" [isPopupOk]="isGetAnAffiliateLinkPopupAllowed" ></popup>
