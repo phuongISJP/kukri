@@ -89,22 +89,20 @@ describe( 'AiOptimizerComponent Test', () => {
         expect ( conditions).not.toBeNull;
         expect( fromDate ).toBe( conditions.fromDate );
         expect( toDate ).toBe( conditions.toDate );
-        expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
-        expect( mockMomentService.getDateTimeToday ).toHaveBeenCalled();
-        expect( mockMomentService.formatDateTime).toHaveBeenCalledWith(startDateOfThisMonth);
     } );
 
     it( 'Method initDateRangePicker SHOULD work correctly WHEN called', () => {
         // given
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
-        spyOn( mockDateRangePickerService, 'generateDateTimeInMinuteRangePickerOptions' ).and.stub();
+        spyOn( mockDateRangePickerService, 'generateDateTimeInMinuteRangePickerOptions' ).withArgs( fromDate, toDate, periodFrom, periodTo ).and.returnValue( 1 );
 
         // when
         underTest.initDateRangePicker( fromDate, toDate );
 
         // then
         expect( mockDateRangePickerService.generateDateTimeInMinuteRangePickerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
+        expect( underTest.dateRangePicker ).toBe( 1 );
     } );
 
     it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDateTime method WHEN called', () => {
