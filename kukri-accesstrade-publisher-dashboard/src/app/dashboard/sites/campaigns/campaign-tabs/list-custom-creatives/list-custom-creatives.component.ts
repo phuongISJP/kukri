@@ -65,7 +65,6 @@ export class ListCustomCreativesComponent {
     urlNotCorrectErrorMessage: string = 'URL is not correct';
     urlNotAcceptedFormatsErrorMessage: string = 'URL is not in accepted URL formats';
     enableClearSubIdButton: boolean = false;
-
     
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
     }
@@ -150,7 +149,7 @@ export class ListCustomCreativesComponent {
     }
     
     generate( landingUrlValidation: boolean, creativeNameValidation: boolean, imageUrlValidation: boolean ) {
-        if( !this.validateErrorMessage( landingUrlValidation, creativeNameValidation, imageUrlValidation ) ){
+        if( !this.validate( landingUrlValidation, creativeNameValidation, imageUrlValidation ) ){
             this.isLoading = true;
             this.isModalVisible = false;
             this.newCustomCreative.subIds = [];
@@ -222,7 +221,7 @@ export class ListCustomCreativesComponent {
         this.alertWarningSwitch = !this.alertWarningSwitch;
     }
 
-    generateSubIdAdditional(): void {
+    private generateSubIdAdditional(): void {
         this.utms = utms.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
         this.targets = targets.map(item => new SubIdAdditional(item.label, item.placeHolder, defaultValue));
         this.opts = opts.map(item => new SubIdAdditional(item.label, defaultValue, defaultValue));
@@ -261,7 +260,7 @@ export class ListCustomCreativesComponent {
         }
     }
 
-    validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): void {
+    validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): Set<string> {
         let tabName = '';
         let fieldLabel = '';
         let validationMessage = '';
@@ -270,61 +269,62 @@ export class ListCustomCreativesComponent {
         let requiredErrorMessage = this.localizeTextBy(this.requiredErrorMessage);
         let urlNotCorrectErrorMessage = this.localizeTextBy(this.urlNotCorrectErrorMessage);
         let urlNotAcceptedFormatsErrorMessage = this.localizeTextBy(this.urlNotAcceptedFormatsErrorMessage);
+        let errorMessageSubIds = new Set<string>();
         if (landingUrlValidation) {
             if (landingUrlValidation.required) {
                 message = `${this.localizeTextBy(this.landingUrl)} > ${requiredErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             } else if (landingUrlValidation.url) {
                 message = `${this.localizeTextBy(this.landingUrl)} > ${urlNotCorrectErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             } else if (!landingUrlValidation.url && landingUrlValidation.pattern) {
                 message = `${this.localizeTextBy(this.landingUrl)} > ${urlNotAcceptedFormatsErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
         if(creativeNameValidation) {
             if (creativeNameValidation.required) {
                 message = `${this.localizeTextBy(this.creativeName)} > ${requiredErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
         if (imageUrlValidation) {
             if (imageUrlValidation.required) {
                 message = `${this.localizeTextBy(this.imgUrl)} > ${requiredErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             } else if (imageUrlValidation.url) {
                 message = `${this.localizeTextBy(this.imgUrl)} > ${urlNotCorrectErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             } else if (!imageUrlValidation.url && imageUrlValidation.pattern) {
                 message = `${this.localizeTextBy(this.imgUrl)} > ${urlNotAcceptedFormatsErrorMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
         for (let utm of this.utms) {
             tabName = UTM_SUB_ID_LABEL;
             fieldLabel = utm.label;
-            validationMessage = this.validatorFieldOfSubId(utm.value);
+            validationMessage = this.getErrorMessageBy(utm.value);
             if (validationMessage.length != 0) {
                 message = `${tabName} > ${fieldLabel}: ${validationMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
         for (let target of this.targets) {
             tabName = TARGET_SUB_ID_LABEL;
             fieldLabel = target.label;
-            validationMessage = this.validatorFieldOfSubId(target.value);
+            validationMessage = this.getErrorMessageBy(target.value);
             if (validationMessage.length != 0) {
                 message = `${tabName} > ${fieldLabel}: ${validationMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
         for (let opt of this.opts) {
             tabName = OPT_SUB_ID_LABEL;
             fieldLabel = opt.label;
-            validationMessage = this.validatorFieldOfSubId(opt.value);
+            validationMessage = this.getErrorMessageBy(opt.value);
             if (validationMessage.length != 0) {
                 message = `${tabName} > ${fieldLabel}: ${validationMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
         for (let subId of this.subIds) {
@@ -334,46 +334,46 @@ export class ListCustomCreativesComponent {
             if (subId.name && !subId.value) {
                 validationMessage = this.localizeTextBy('Value is required');
                 message = `${tabName} > ${fieldLabel} > value: ${validationMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
             if (!subId.name && subId.value) {
                 validationMessage = this.localizeTextBy('Name is required');
                 message = `${tabName} > ${fieldLabel} > name: ${validationMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
-            validationMessage = this.validatorFieldOfSubId(subId.name);
-            validationMessageForValue = this.validatorFieldOfSubId(subId.value);
+            validationMessage = this.getErrorMessageBy(subId.name);
+            validationMessageForValue = this.getErrorMessageBy(subId.value);
             if (validationMessage.length != 0) {
                 message = `${tabName} > ${fieldLabel} > name: ${validationMessage}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
             if (validationMessageForValue.length != 0) {
                 message = `${tabName} > ${fieldLabel} > value: ${validationMessageForValue}`;
-                this.errorMessageSubIds.add(message);
+                errorMessageSubIds.add(message);
             }
         }
+        return errorMessageSubIds;
     }
 
-    validatorFieldOfSubId(value: string): string {
-        if (this.validatorCharacterOfSubId(value)) {
-            return this.localizeTextBy(this.characterErrorMessage)
-        } else if (this.validatorMaxlengthOfSubId(value)) {
+    getErrorMessageBy(text: string): string {
+        if (this.validatorCharacterOfSubId(text)) {
+            return this.localizeTextBy(this.characterErrorMessage);
+        } else if (this.validatorMaxlengthOfSubId(text)) {
             return this.localizeTextBy(this.maxLegthErrorMessage);
         }
         return '';
     }
 
-    validatorMaxlengthOfSubId(value: string): boolean {
-        return value.length > 64;
+    validatorMaxlengthOfSubId(text: string): boolean {
+        return text.length > 64;
     }
 
     validatorCharacterOfSubId(text: string): boolean {
         return !CUSTOM_SUB_ID_REGEX.test(text);
     }
 
-    validateErrorMessage(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
-        this.errorMessageSubIds = new Set();
-        this.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
+    validate(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
+        this.errorMessageSubIds = this.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
         if (this.errorMessageSubIds.size > 0) {
             this.errorMessageSummary = true;
             return true;
