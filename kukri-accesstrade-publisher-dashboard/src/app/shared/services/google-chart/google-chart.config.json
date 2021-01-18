@@ -1,5 +1,4 @@
 {
 	"useGeoMap" : false,
-	"packages" : ["corechart","line","calendar","gantt","gauge","geochart","map","orgchart","sankey","table","timeline","treemap","wordtree"],
-	"mapsApiKey" : "AIzaSyDldwCvMFNo2S0zbMyZSGxaiQDCL14ZUYI"
+	"packages" : ["corechart","line","calendar","gantt","gauge","geochart","map","orgchart","sankey","table","timeline","treemap","wordtree"]
 }

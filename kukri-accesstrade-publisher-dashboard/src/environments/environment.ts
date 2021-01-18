@@ -17,4 +17,5 @@ export module env {
     export const isProductionGlobalDashboard: boolean = false;
     export const superPointPageLink = '';
     export const googleTagManagerId = '';
+    export const googleChartApiKey = '';
 }

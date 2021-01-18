@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { GoogleChartConstants } from './google-chart-constants';
 import { CommonService } from './common.service';
+import { env } from 'src/environments/environment';
 
 declare var google: any;
 declare var require: any
@@ -14,14 +15,13 @@ export class GoogleChartService {
 
     constructor( private commonService: CommonService ) {
         let config = require( './google-chart.config.json' );
-
         let loaderPromise = commonService.loadFile( GoogleChartConstants.GOOGLE_CHART_LOADER_URL );
         loaderPromise.then( () => {
             google.charts.load( 'current', {
                 callback: () => {
                 },
                 packages: config.packages,
-                "mapsApiKey": config.mapsApiKey
+                "mapsApiKey": env.googleChartApiKey
             } );
         } );
         this.googleServicePromise = new Promise( resolve => {
