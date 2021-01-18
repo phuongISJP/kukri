@@ -6,22 +6,20 @@ export class CommonService {
     }
 
     isLoaded( component, interval ) {
-        let _this = this;
         if ( !interval ) {
-            //Defualt Check = 1 second
             interval = 1000;
         }
-        return new Promise( function( resolve, reject ) {
-            let _val = _this.checkLoad( component );
+        return new Promise( resolve => {
+            let isLoaded = this.checkLoad( component );
 
-            if ( _val ) {
-                resolve( _val );
+            if ( isLoaded ) {
+                resolve( isLoaded );
             } else {
-                let checkIntervalId = setInterval( function() {
-                    _val = _this.checkLoad( component );
-                    if ( _val ) {
+                let checkIntervalId = setInterval( () => {
+                    isLoaded = this.checkLoad( component );
+                    if ( isLoaded ) {
                         clearInterval( checkIntervalId );
-                        resolve( _val );
+                        resolve( isLoaded );
                     }
                 }, interval );
             }
@@ -29,32 +27,27 @@ export class CommonService {
     }
 
     checkLoad( component ) {
-        let _val;
+        let isValidComponent;
         try {
-            _val = eval( component );
-            return _val;
-        } catch ( e ) {
-            //If Not Defined
+            isValidComponent = eval( component );
+            return isValidComponent;
+        } catch ( exception ) {
         }
         return undefined;
     }
 
     loadFile( filePath ) {
-        return new Promise<void>( function( resolve, reject ) {
+        return new Promise<void>( resolve => {
             var head = document.getElementsByTagName( 'head' )[0];
             var script = document.createElement( 'script' );
             script.type = 'text/javascript';
             script.src = filePath;
 
-            // then bind the event to the callback function 
-            // there are several events for cross browser compatibility
             function onComplete() {
                 resolve();
             }
-            //script.onreadystatechange = onComplete;
             script.onload = onComplete;
 
-            // fire the loading
             head.appendChild( script );
         } );
 

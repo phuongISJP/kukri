@@ -5,6 +5,7 @@ import { Item, ItemGroup } from 'src/app/shared/models/common';
 import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
 
 import { AiOptimizerComponent } from '../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
+import { periodFrom, periodTo } from 'src/app/shared/constants/ai-optimizer/ai-optimizer';
 
 class MockCampaignService {
 
@@ -75,18 +76,22 @@ describe( 'AiOptimizerComponent Test', () => {
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
         spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
-        spyOn( mockMomentService, 'formatDateTime' ).and.returnValue( fromDate );
+        spyOn( mockMomentService, 'formatDateTime' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate );
         spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( toDate );
 
         // when
         underTest.initConditions();
 
         // then
-        expect( fromDate ).toBe( underTest.conditions.fromDate );
-        expect( toDate ).toBe( underTest.conditions.toDate );
-
+        expect( fromDate ).toBe( underTest.fromDateTime );
+        expect( toDate ).toBe( underTest.toDateTime );
+        const conditions = underTest.conditions;
+        expect ( conditions).not.toBeNull;
+        expect( fromDate ).toBe( conditions.fromDate );
+        expect( toDate ).toBe( conditions.toDate );
         expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
         expect( mockMomentService.getDateTimeToday ).toHaveBeenCalled();
+        expect( mockMomentService.formatDateTime).toHaveBeenCalledWith(startDateOfThisMonth);
     } );
 
     it( 'Method initDateRangePicker SHOULD work correctly WHEN called', () => {
@@ -99,7 +104,7 @@ describe( 'AiOptimizerComponent Test', () => {
         underTest.initDateRangePicker( fromDate, toDate );
 
         // then
-        expect( mockDateRangePickerService.generateDateTimeInMinuteRangePickerOptions ).toHaveBeenCalled();
+        expect( mockDateRangePickerService.generateDateTimeInMinuteRangePickerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
     } );
 
     it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDateTime method WHEN called', () => {
@@ -123,6 +128,8 @@ describe( 'AiOptimizerComponent Test', () => {
         underTest.onDateRangeSelected( momentRange );
 
         // then
+        expect( momentRange.start ).toBe( underTest.fromDateTime );
+        expect( momentRange.end ).toBe( underTest.toDateTime );
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
         expect( mockMomentService.formatDateTime ).toHaveBeenCalledTimes( 2 );

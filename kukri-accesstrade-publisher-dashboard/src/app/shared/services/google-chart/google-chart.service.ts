@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { CommonService } from './common.service';
 import { GoogleChartConstants } from './google-chart-constants';
+import { CommonService } from './common.service';
 
 declare var google: any;
 declare var require: any
@@ -15,26 +15,23 @@ export class GoogleChartService {
     constructor( private commonService: CommonService ) {
         let config = require( './google-chart.config.json' );
 
-        let _this = this;
         let loaderPromise = commonService.loadFile( GoogleChartConstants.GOOGLE_CHART_LOADER_URL );
-        loaderPromise.then( function() {
+        loaderPromise.then( () => {
             google.charts.load( 'current', {
-                callback: function() {
+                callback: () => {
                 },
                 packages: config.packages,
                 "mapsApiKey": config.mapsApiKey
             } );
         } );
-        _this.googleServicePromise = new Promise( function( resolve, reject ) {
-            _this.googlePromise = commonService.isLoaded( 'google', undefined );
-            _this.googlePromise.then( function() {
-            } );
-            _this.visualizePromise = commonService.isLoaded( 'google.visualization', undefined );
-            _this.wrapperPromise = commonService.isLoaded( 'google.visualization.ChartWrapper', undefined );
+        this.googleServicePromise = new Promise( resolve => {
+            this.googlePromise = commonService.isLoaded( 'google', undefined );
+            this.visualizePromise = commonService.isLoaded( 'google.visualization', undefined );
+            this.wrapperPromise = commonService.isLoaded( 'google.visualization.ChartWrapper', undefined );
             resolve( {
-                google: _this.googlePromise,
-                visualization: _this.visualizePromise,
-                chartWrapper: _this.wrapperPromise
+                google: this.googlePromise,
+                visualization: this.visualizePromise,
+                chartWrapper: this.wrapperPromise
             } );
         } );
     }
@@ -49,12 +46,5 @@ export class GoogleChartService {
 
     getChartWrapper() {
         return this.wrapperPromise;
-    }
-
-    loadGoogleChartLibrary() {
-    }
-
-    loadLibrary() {
-        return this.googleServicePromise;
     }
 }

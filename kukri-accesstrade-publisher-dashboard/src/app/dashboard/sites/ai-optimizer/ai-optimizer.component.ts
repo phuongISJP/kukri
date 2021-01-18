@@ -89,17 +89,8 @@ export class AiOptimizerComponent implements OnInit {
 
     loadCampaigns() {
         this.isLoading = true;
-        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).flatMap(
-            ( campaigns: ItemGroup[] ) => {
+        this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(( campaigns: ItemGroup[] ) => {
                 this.campaignsForSelector = campaigns;
-                let selectedCampaignId: number = Number( this.conditions.selectedCampaignId );
-                if ( selectedCampaignId > 0 ) {
-                    return Observable.of( selectedCampaignId );
-                } else {
-                    return Observable.of( undefined );
-                }
-            } )
-            .subscribe(( ) => {
                 this.isLoading = false;
             },
             error => {
