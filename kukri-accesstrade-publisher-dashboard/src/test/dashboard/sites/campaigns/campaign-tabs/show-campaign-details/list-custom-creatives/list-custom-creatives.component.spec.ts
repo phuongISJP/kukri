@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import {
-    CreativeService, CustomCreative, LocalizationService, SiteService, SubIdGroup, ListCustomCreativesComponent, SubId, AcceptedUrls, ADDITIONAL_SUB_ID
+    CreativeService, CustomCreative, LocalizationService, SiteService, SubIdGroup, ListCustomCreativesComponent, SubId, AcceptedUrls, ADDITIONAL_SUB_ID, SubIdErrorMessage, AdditionalSubId
 } from '../../../../../../../app';
 
 import { Assert } from '../../../../../../assert';
@@ -145,15 +145,16 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const landingUrlValidation = true;
         const creativeNameValidation = true;
         const imageUrlValidation = true;
-        const errorMessage = new Set().add( "error1" ).add( "error2" );
-        spyOn( underTest, 'validatorAllFieldSubIdTabs' ).and.returnValue( errorMessage );
+        const errorMessages = new Set<SubIdErrorMessage>( ).add( new SubIdErrorMessage('', '', '') ).add( new SubIdErrorMessage('', '', '') );
+        underTest.errorMessages = errorMessages;
+        spyOn( underTest, 'validatorAllFieldSubIdTabs' ).withArgs( landingUrlValidation, creativeNameValidation, imageUrlValidation ).and.stub();
 
         // when
         const actual = underTest.validate( landingUrlValidation, creativeNameValidation, imageUrlValidation );
 
         // then
         expect( actual ).toBeTruthy();
-        expect( underTest.showErrorMessage ).toBeTruthy();
+        expect( underTest.validatorAllFieldSubIdTabs ).toHaveBeenCalledWith( landingUrlValidation, creativeNameValidation, imageUrlValidation );
     } );
 
     it('Method validate SHOULD return false WHEN does not have any param invalid', () => {
@@ -161,24 +162,24 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const landingUrlValidation = true;
         const creativeNameValidation = true;
         const imageUrlValidation = true;
-        const errorMessage = new Set();
-        spyOn( underTest, 'validatorAllFieldSubIdTabs' ).and.returnValue( errorMessage );
-
+        const errorMessages = new Set<SubIdErrorMessage>();
+        underTest.errorMessages = errorMessages;
+        spyOn( underTest, 'validatorAllFieldSubIdTabs' ).withArgs( landingUrlValidation, creativeNameValidation, imageUrlValidation ).and.returnValue( errorMessages );
+        
         // when
         const actual = underTest.validate( landingUrlValidation, creativeNameValidation, imageUrlValidation );
 
         // then
         expect( actual ).toBeFalsy();
-        expect( underTest.showErrorMessage ).toBeFalsy();
+        expect( underTest.validatorAllFieldSubIdTabs ).toHaveBeenCalledWith( landingUrlValidation, creativeNameValidation, imageUrlValidation );
     } );
 
     it('Method tabChanged SHOULD update the tab selected and update enable clear subid button WHEN tab selected is equals zero', () => {
         // given
-        const matTabChangeEvent = new MatTabChangeEvent();
         underTest.subIdTabSelected = 0;
 
         // when
-        underTest.tabChanged( );
+        underTest.changeTab( );
 
         // then
         expect( underTest.enableClearSubIdButton ).toBeFalsy();
@@ -186,11 +187,10 @@ describe( 'ListCustomCreativesComponent Test', () => {
 
     it('Method tabChanged SHOULD update the tab selected and update enable clear subid button WHEN tab selected is not equals zero', () => {
         // given
-        const matTabChangeEvent = new MatTabChangeEvent();
         underTest.subIdTabSelected = 1;
 
         // when
-        underTest.tabChanged( );
+        underTest.changeTab( );
 
         // then
         expect( underTest.enableClearSubIdButton ).toBeTruthy();
@@ -264,7 +264,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
     it('Method validateSubIds SHOULD return false WHEN all name and value of list is not empty ', () => {
         // given
         underTest.subIds = initSubIds();
-
         // when 
         underTest.validateSubIds();
 
@@ -287,39 +286,41 @@ describe( 'ListCustomCreativesComponent Test', () => {
         // given
         let utms = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
             { "label": "label2", "placeHolder": "placeHolder2", "value": "value2" });
-        underTest.utms = utms;
         underTest.subIdTabSelected = 1;
+        spyOn( underTest, 'initAdditionalSubId' ).withArgs( ADDITIONAL_SUB_ID.UTMS ).and.returnValue( utms );
 
         // when
         underTest.cleanUpSubIdFields();
 
         // then
         expect( underTest.utms ).not.toBeNull();
-        expect( underTest.utms[0].value ).toEqual('');
-        expect( underTest.utms[1].value ).toEqual('');
+        expect( underTest.utms[0].value ).toEqual('value1');
+        expect( underTest.utms[1].value ).toEqual('value2');
+        expect( underTest.initAdditionalSubId ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.UTMS );
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for targets tab WHEN Clear Sub IDs button is clicked', () => {
         // given
         let targets = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
             { "label": "label2", "placeHolder": "placeHolder2", "value": "value2" });
-        underTest.utms = targets;
         underTest.subIdTabSelected = 2;
+        spyOn( underTest, 'initAdditionalSubId' ).withArgs( ADDITIONAL_SUB_ID.TARGETS ).and.returnValue( targets );
 
         // when
         underTest.cleanUpSubIdFields();
 
         // then
         expect( underTest.targets ).not.toBeNull();
-        expect( underTest.targets[0].value ).toEqual('');
-        expect( underTest.targets[1].value ).toEqual('');
+        expect( underTest.targets[0].value ).toEqual('value1');
+        expect( underTest.targets[1].value ).toEqual('value2');
+        expect( underTest.initAdditionalSubId ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.TARGETS );
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for opts tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        let opts = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
-            { "label": "label2", "placeHolder": "placeHolder2", "value": "value2" });
-        underTest.utms = opts;
+        let opts = Array({ "label": "label1", "placeHolder": "", "value": "value1" },
+            { "label": "label2", "placeHolder": "", "value": "value2" });
+        spyOn( underTest, 'initAdditionalSubId' ).withArgs( ADDITIONAL_SUB_ID.OPTS ).and.returnValue( opts );
         underTest.subIdTabSelected = 3;
 
         // when
@@ -327,10 +328,11 @@ describe( 'ListCustomCreativesComponent Test', () => {
 
         // then
         expect( underTest.opts ).not.toBeNull();
-        expect( underTest.opts[0].value ).toEqual('');
-        expect( underTest.opts[1].value ).toEqual('');
+        expect( underTest.opts[0].value ).toEqual('value1');
+        expect( underTest.opts[1].value ).toEqual('value2');
         expect( underTest.opts[0].placeHolder ).toEqual('');
         expect( underTest.opts[1].placeHolder ).toEqual('');
+        expect( underTest.initAdditionalSubId ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.OPTS );
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for custom tab WHEN Clear Sub IDs button is clicked', () => {
@@ -405,365 +407,193 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.setDefaultLabelCustomSubIds ).not.toHaveBeenCalled();
     } );
 
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN landing url is invalid partern', () => {
-    //     // given
-    //     const landingUrlValidation = {'required': false, 'url': true, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const landingUrl = 'Landing URL';
-    //     const message = `${landingUrl} > ${urlNotCorrectErrorMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.landingUrl).and.returnValue(landingUrl);
+    it('Method addCreativeMessage SHOULD add correct error message WHEN field validate is empty', () => {
+        // given
+        const fieldValidate = {'required': true, 'url': false, 'pattern': false};
+        const labelName = 'labelname';
+        const requiredErrorMessage = 'requiredErrorMessage';
+        const localizeTextBySpyOn = spyOn( underTest, 'localizeTextBy' );
+        localizeTextBySpyOn.withArgs( labelName ).and.returnValue( labelName );
+        localizeTextBySpyOn.withArgs( ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE ).and.returnValue( requiredErrorMessage );
+        localizeTextBySpyOn.withArgs( ).and.stub();
+
+        // when
+        underTest.addCreativeMessage( fieldValidate, labelName );
+
+        // then
+        expect( underTest.errorMessages.size ).toEqual( 1 );
+        expect ( underTest.localizeTextBy ).toHaveBeenCalledWith( labelName );
+        expect ( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE );
+        expect ( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.URL_NOT_CORRECT_ERROR_MESSAGE );
+        expect ( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.URL_NOT_ACCEPTED_FORMATS_ERROR_MESSAGE );
+    } );
+
+    it('Method addCreativeMessage SHOULD add correct error message WHEN field validate has url invalid', () => {
+        // given
+        const fieldValidate = {'required': false, 'url': true, 'pattern': false};
+        const labelName = 'labelname';
+        const urlErrorMessage = 'urlErrorMessage';
+        const localizeTextBySpyOn = spyOn( underTest, 'localizeTextBy' );
+        localizeTextBySpyOn.withArgs( labelName ).and.returnValue( labelName );
+        localizeTextBySpyOn.withArgs( ADDITIONAL_SUB_ID.URL_NOT_CORRECT_ERROR_MESSAGE ).and.returnValue( urlErrorMessage );
+        localizeTextBySpyOn.withArgs( ).and.stub();
+
+        // when
+        underTest.addCreativeMessage( fieldValidate, labelName );
+
+        // then
+        expect( underTest.errorMessages.size ).toEqual( 1 );
+        expect ( underTest.localizeTextBy ).toHaveBeenCalledWith( labelName );
+        expect ( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.URL_NOT_CORRECT_ERROR_MESSAGE );
+        expect ( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE );
+        expect ( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.URL_NOT_ACCEPTED_FORMATS_ERROR_MESSAGE );
+    } );
+
+    it('Method addCreativeMessage SHOULD add correct error message WHEN field validate has url valid but not accepted formats', () => {
+        // given
+        const fieldValidate = {'required': false, 'url': false, 'pattern': true};
+        const labelName = 'labelname';
+        const urlNotAcceptedErrorMessage = 'urlNotAcceptedErrorMessage';
+        const localizeTextBySpyOn = spyOn( underTest, 'localizeTextBy' );
+        localizeTextBySpyOn.withArgs( labelName ).and.returnValue( labelName );
+        localizeTextBySpyOn.withArgs( ADDITIONAL_SUB_ID.URL_NOT_ACCEPTED_FORMATS_ERROR_MESSAGE ).and.returnValue( urlNotAcceptedErrorMessage );
+        localizeTextBySpyOn.withArgs( ).and.stub( );
+
+        // when
+        underTest.addCreativeMessage( fieldValidate, labelName );
+
+        // then
+        expect( underTest.errorMessages.size ).toEqual( 1 );
+        expect ( underTest.localizeTextBy ).toHaveBeenCalledWith( labelName );
+        expect ( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.URL_NOT_ACCEPTED_FORMATS_ERROR_MESSAGE );
+        expect ( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE );
+        expect ( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.URL_NOT_CORRECT_ERROR_MESSAGE );
+    } );
+
+    it('Method addAdditionalSubIdsMessage SHOULD work correctly WHEN called', () => {
+        // given
+        const errorMessage = 'errorMessage';
+        let additionalSubIds: AdditionalSubId[] = Array( {"label": "label5", "placeHolder": "placeHolder5", "value": ".มเปญที่ได้รับ"} );
+        const tabName = 'tabName';
+        spyOn( underTest, 'getErrorMessageBy' ).withArgs( '.มเปญที่ได้รับ' ).and.returnValue( errorMessage );
+        spyOn( underTest, 'addSubIdErrorMessage' ).withArgs( tabName, 'label5', errorMessage).and.stub( );
+
+        // when
+        underTest.addAdditionalSubIdsMessage( additionalSubIds, tabName );
+
+        // then
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith( '.มเปญที่ได้รับ' );
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label5', errorMessage );
+    } );
+
+    it('Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has name is empty and value has a character not allowed', () => {
+        // given
+        underTest.subIds = [{"label": "label1", "name": "", "value": "มเปญที่ได้รับ"}];
+        const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
+        const requiredErrorMessage = 'requiredError';
+        const characterErrorMessage = 'characterErrorMessage';
+        const localizeSpyOn = spyOn( underTest, 'localizeTextBy' );
+        localizeSpyOn.withArgs('Name is required').and.returnValue(requiredErrorMessage);
+        const getErrorMessageBySpyOn = spyOn( underTest, 'getErrorMessageBy' );
+        getErrorMessageBySpyOn.withArgs('').and.returnValue('');
+        getErrorMessageBySpyOn.withArgs('มเปญที่ได้รับ').and.returnValue(characterErrorMessage);
+        const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
+        addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `name: ${requiredErrorMessage}`).and.stub();
+        addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `value: ${characterErrorMessage}`).and.stub();
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
+        //  when
+        underTest.addCustomSubIdsMessage();
 
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN landing url is valid and but not accepted the formats', () => {
-    //     // given
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': true};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const landingUrl = 'Landing URL';
-    //     const message = `${landingUrl} > ${urlNotAcceptedFormatsErrorMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.landingUrl).and.returnValue(landingUrl);
+        // then
+        expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith('Value is required');
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('');
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('มเปญที่ได้รับ');
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `name: ${requiredErrorMessage}`);
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `value: ${characterErrorMessage}`);
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
+    } );
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
-
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN landing url is empty', () => {
-    //     // given
-    //     const landingUrlValidation = {'required': true, 'url': false, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const landingUrl = 'Landing URL';
-    //     const message = `${landingUrl} > ${requiredErrorMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.landingUrl).and.returnValue(landingUrl);
+    it('Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has name is a character not allowed and value has empty', () => {
+        // given
+        underTest.subIds = [{"label": "label1", "name": "มเปญที่ได้รับ", "value": ""}];
+        const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
+        const requiredErrorMessage = 'requiredError';
+        const characterErrorMessage = 'characterErrorMessage';
+        const localizeSpyOn = spyOn( underTest, 'localizeTextBy' );
+        localizeSpyOn.withArgs('Value is required').and.returnValue(requiredErrorMessage);
+        const getErrorMessageBySpyOn = spyOn( underTest, 'getErrorMessageBy' );
+        getErrorMessageBySpyOn.withArgs('').and.returnValue('');
+        getErrorMessageBySpyOn.withArgs('มเปญที่ได้รับ').and.returnValue(characterErrorMessage);
+        const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
+        addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `value: ${requiredErrorMessage}`).and.stub();
+        addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `name: ${characterErrorMessage}`).and.stub();
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
+        //  when
+        underTest.addCustomSubIdsMessage();
 
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN creative name is empty', () => {
-    //     // given
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': false};
-    //     const creativeNameValidation  = {'required': true};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const creativeName = 'Creative Name';
-    //     const message = `${creativeName} > ${requiredErrorMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.creativeName).and.returnValue(creativeName);
+        // then
+        expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith('Name is required');
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('');
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('มเปญที่ได้รับ');
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `value: ${requiredErrorMessage}`);
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `name: ${characterErrorMessage}`);
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
+    } );
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.landingUrl);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
-
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN image url is invalid partern', () => {
-    //     // given
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': true, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const imgUrl = 'Image URL';
-    //     const message = `${imgUrl} > ${urlNotCorrectErrorMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.imgUrl).and.returnValue(imgUrl);
+    it('Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has name is valid and value is valid', () => {
+        // given
+        underTest.subIds = [{"label": "label1", "name": "name1", "value": "value1"}];
+        const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
+        spyOn( underTest, 'localizeTextBy' ).and.stub();
+        const getErrorMessageBySpyOn = spyOn( underTest, 'getErrorMessageBy' );
+        getErrorMessageBySpyOn.withArgs('name1').and.returnValue('');
+        getErrorMessageBySpyOn.withArgs('value1').and.returnValue('');
+        spyOn( underTest, 'addSubIdErrorMessage' ).and.stub();
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.landingUrl);
-    // });
+        //  when
+        underTest.addCustomSubIdsMessage();
 
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN image url is valid and but not accepted the formats', () => {
-    //     // given
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': true};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const imgUrl = 'Image URL';
-    //     const message = `${imgUrl} > ${urlNotAcceptedFormatsErrorMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.imgUrl).and.returnValue(imgUrl);
+        // then
+        expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith('Name is required');
+        expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith('Value is required');
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('name1');
+        expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('value1');
+        expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
+        expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
+    } );
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.landingUrl);
-    // });
-
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN tab utm has values is a character not allowed and has image url not accepted format', () => {
-    //     // given
-    //     let utms = Array( {"label": "label5", "placeHolder": "placeHolder5", "value": ".มเปญที่ได้รับ"} );
-    //     underTest.utms = utms;
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': true};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const imgUrl = 'Image URL';
-    //     const imageUrlMessage = `${imgUrl} > ${urlNotAcceptedFormatsErrorMessage}`;
-    //     const tabName = underTest.umtsTabLabel;
-    //     const fieldLabel = 'label5';
-    //     const validationMessage = 'The value contain a character not allowed';
-    //     const utmsErrorMessage = `${tabName} > ${fieldLabel}: ${validationMessage}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.imgUrl).and.returnValue(imgUrl);
-    //     spyOn( underTest, 'getErrorMessageBy' ).withArgs('.มเปญที่ได้รับ').and.returnValue(validationMessage);
+    it('Method validatorAllFieldSubIdTabs SHOULD work correctly WHEN called', () => {
+        // given
+        const landingUrlValidation = true;
+        const creativeNameValidation = true;
+        const imageUrlValidation = true;
+        const addCreativeMessageSpyOn = spyOn( underTest, 'addCreativeMessage' );
+        const addAdditionalSubIdsMessageSpyOn = spyOn( underTest, 'addAdditionalSubIdsMessage' );
+        addCreativeMessageSpyOn.withArgs( landingUrlValidation, ADDITIONAL_SUB_ID.LANDING_URL ).and.stub( );
+        addCreativeMessageSpyOn.withArgs( creativeNameValidation, ADDITIONAL_SUB_ID.CREATIVE_NAME ).and.stub( );
+        addCreativeMessageSpyOn.withArgs( imageUrlValidation, ADDITIONAL_SUB_ID.IMG_URL ).and.stub( );
+        addAdditionalSubIdsMessageSpyOn.withArgs( underTest.utms, ADDITIONAL_SUB_ID.UTM_SUB_ID_LABEL ).and.stub( );
+        addAdditionalSubIdsMessageSpyOn.withArgs( underTest.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL ).and.stub( );
+        addAdditionalSubIdsMessageSpyOn.withArgs( underTest.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL ).and.stub( );
+        spyOn( underTest, 'addCustomSubIdsMessage' ).and.stub( );
         
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
 
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(imageUrlMessage) ).toBeTruthy();
-    //     expect( actual.has(utmsErrorMessage) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.landingUrl);
-    // });
+        // when
+        underTest.validatorAllFieldSubIdTabs( landingUrlValidation, creativeNameValidation, imageUrlValidation );
 
-    
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN creative name is empty and tab target has an values is character not allowed and has an values is over max size allowed', () => {
-    //     // given
-    //     let utms = Array({ "label": "label5", "placeHolder": "placeHolder5", "value": ".มเปญที่ได้รับ" },
-    //         { "label": "label6", "placeHolder": "placeHolder6", "value": "overMaxlength" });
-    //     underTest.utms = utms;
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': false};
-    //     const creativeNameValidation  = {'required': true};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const creativeName = 'Creative Name';
-    //     const message = `${creativeName} > ${requiredErrorMessage}`;
-    //     const tabName = underTest.umtsTabLabel;
-    //     const fieldLabel = 'label5';
-    //     const validationMessage = 'The value contain a character not allowed';
-    //     const fieldLabel2 = 'label6';
-    //     const validationMessage2 = 'The value is over max length allowed';
-    //     const targetsErrorMessage = `${tabName} > ${fieldLabel}: ${validationMessage}`;
-    //     const targetsErrorMessage2 = `${tabName} > ${fieldLabel2}: ${validationMessage2}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.creativeName).and.returnValue(creativeName);
-    //     const getErrorMessageSpyOn = spyOn( underTest, 'getErrorMessageBy' );
-    //     getErrorMessageSpyOn.withArgs('.มเปญที่ได้รับ').and.returnValue(validationMessage);
-    //     getErrorMessageSpyOn.withArgs('overMaxlength').and.returnValue(validationMessage2);
-        
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
-
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( actual.has(targetsErrorMessage) ).toBeTruthy();
-    //     expect( actual.has(targetsErrorMessage2) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.landingUrl);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
-
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN landing url is valid and but not accepted the formats and tab opt has an values is character not allowed and has an values is over max size allowed', () => {
-    //     // given
-    //     let opts = Array({ "label": "label5", "placeHolder": "placeHolder5", "value": ".มเปญที่ได้รับ" },
-    //         { "label": "label6", "placeHolder": "placeHolder6", "value": "overMaxlength" });
-    //     underTest.opts = opts;
-    //     const landingUrlValidation = {'required': false, 'url': false, 'pattern': true};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const landingUrl = 'Landing URL';
-    //     const message = `${landingUrl} > ${urlNotAcceptedFormatsErrorMessage}`;
-    //     const tabName = underTest.optTabLabel;
-    //     const fieldLabel = 'label5';
-    //     const validationMessage = 'The value contain a character not allowed';
-    //     const fieldLabel2 = 'label6';
-    //     const validationMessage2 = 'The value is over max length allowed';
-    //     const optsErrorMessage = `${tabName} > ${fieldLabel}: ${validationMessage}`;
-    //     const optsErrorMessage2 = `${tabName} > ${fieldLabel2}: ${validationMessage2}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.landingUrl).and.returnValue(landingUrl);
-    //     const getErrorMessageSpyOn = spyOn( underTest, 'getErrorMessageBy' );
-    //     getErrorMessageSpyOn.withArgs('.มเปญที่ได้รับ').and.returnValue(validationMessage);
-    //     getErrorMessageSpyOn.withArgs('overMaxlength').and.returnValue(validationMessage2);
-        
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
-
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( actual.has(optsErrorMessage) ).toBeTruthy();
-    //     expect( actual.has(optsErrorMessage2) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
-
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN landing url is invalid partern and and tab custom id has an name is over max size allowed and has an values is character not allowed ', () => {
-    //     // given
-    //     let opts = Array({ "label": "label5", "name": "placeHolder5", "value": ".มเปญที่ได้รับ" },
-    //         { "label": "label6", "name": "overMaxlength", "value": "value6" });
-    //     underTest.subIds = opts;
-    //     const landingUrlValidation = {'required': false, 'url': true, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const landingUrl = 'Landing URL';
-    //     const message = `${landingUrl} > ${urlNotCorrectErrorMessage}`;
-    //     const tabName = underTest.customTabLabel;
-    //     const fieldLabel = 'label5';
-    //     const validationMessage = 'The value contain a character not allowed';
-    //     const fieldLabel2 = 'label6';
-    //     const validationMessage2 = 'The value is over max length allowed';
-    //     const customErrorMessage = `${tabName} > ${fieldLabel} > value: ${validationMessage}`;
-    //     const customErrorMessage2 = `${tabName} > ${fieldLabel2} > name: ${validationMessage2}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.landingUrl).and.returnValue(landingUrl);
-    //     const getErrorMessageSpyOn = spyOn( underTest, 'getErrorMessageBy' );
-    //     getErrorMessageSpyOn.withArgs('.มเปญที่ได้รับ').and.returnValue(validationMessage);
-    //     getErrorMessageSpyOn.withArgs('overMaxlength').and.returnValue(validationMessage2);
-    //     getErrorMessageSpyOn.withArgs('placeHolder5').and.returnValue('');
-    //     getErrorMessageSpyOn.withArgs('value6').and.returnValue('');
-        
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
-
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( actual.has(customErrorMessage) ).toBeTruthy();
-    //     expect( actual.has(customErrorMessage2) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
-
-    // it('Method validatorAllFieldSubIdTabs SHOULD return correct message WHEN landing url is invalid partern and and tab custom id has an name is empty and has an values is character not allowed', () => {
-    //     // given
-    //     let opts = Array({ "label": "label5", "name": "placeHolder5", "value": ".มเปญที่ได้รับ" },
-    //         { "label": "label6", "name": "", "value": "value6" });
-    //     underTest.subIds = opts;
-    //     const landingUrlValidation = {'required': false, 'url': true, 'pattern': false};
-    //     const creativeNameValidation  = {'required': false};
-    //     const imageUrlValidation  = {'url': false, 'pattern': false};
-    //     const requiredErrorMessage = 'requiredErrorMessage';
-    //     const urlNotCorrectErrorMessage = 'urlNotCorrectErrorMessage';
-    //     const urlNotAcceptedFormatsErrorMessage = 'urlNotAcceptedFormatsErrorMessage';
-    //     const landingUrl = 'Landing URL';
-    //     const message = `${landingUrl} > ${urlNotCorrectErrorMessage}`;
-    //     const tabName = underTest.customTabLabel;
-    //     const fieldLabel = 'label5';
-    //     const validationMessage = 'The value contain a character not allowed';
-    //     const fieldLabel2 = 'label6';
-    //     const validationMessage2 = 'This field is required';
-    //     const customErrorMessage = `${tabName} > ${fieldLabel} > value: ${validationMessage}`;
-    //     const customErrorMessage2 = `${tabName} > ${fieldLabel2} > name: ${validationMessage2}`;
-    //     const spyOnLocalizeTextBy = spyOn( underTest, 'localizeTextBy' );
-    //     spyOnLocalizeTextBy.withArgs(underTest.requiredErrorMessage).and.returnValue(requiredErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotCorrectErrorMessage).and.returnValue(urlNotCorrectErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.urlNotAcceptedFormatsErrorMessage).and.returnValue(urlNotAcceptedFormatsErrorMessage);
-    //     spyOnLocalizeTextBy.withArgs(underTest.landingUrl).and.returnValue(landingUrl);
-    //     spyOnLocalizeTextBy.withArgs('Name is required').and.returnValue(validationMessage2);
-    //     const getErrorMessageSpyOn = spyOn( underTest, 'getErrorMessageBy' );
-    //     getErrorMessageSpyOn.withArgs('.มเปญที่ได้รับ').and.returnValue(validationMessage);
-    //     getErrorMessageSpyOn.withArgs('').and.returnValue('');
-    //     getErrorMessageSpyOn.withArgs('placeHolder5').and.returnValue('');
-    //     getErrorMessageSpyOn.withArgs('value6').and.returnValue('');
-        
-    //     // when
-    //     const actual = underTest.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
-
-    //     // then
-    //     expect( actual ).not.toBeNull();
-    //     expect( actual.has(message) ).toBeTruthy();
-    //     expect( actual.has(customErrorMessage) ).toBeTruthy();
-    //     expect( actual.has(customErrorMessage2) ).toBeTruthy();
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.creativeName);
-    //     expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith(underTest.imgUrl);
-    // });
+        // then
+        expect( underTest.addCreativeMessage ).toHaveBeenCalledWith( landingUrlValidation, ADDITIONAL_SUB_ID.LANDING_URL );
+        expect( underTest.addCreativeMessage ).toHaveBeenCalledWith( creativeNameValidation, ADDITIONAL_SUB_ID.CREATIVE_NAME );
+        expect( underTest.addCreativeMessage ).toHaveBeenCalledWith( imageUrlValidation, ADDITIONAL_SUB_ID.IMG_URL );
+        expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.utms, ADDITIONAL_SUB_ID.UTM_SUB_ID_LABEL );
+        expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL );
+        expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL );
+        expect( underTest.addCustomSubIdsMessage ).toHaveBeenCalled( );
+    } );
 
     function initSubIds(): Array<SubId> {
         const subIds: Array<SubId> = Array(
