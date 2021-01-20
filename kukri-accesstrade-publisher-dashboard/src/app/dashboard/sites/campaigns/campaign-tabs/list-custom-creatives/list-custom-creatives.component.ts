@@ -51,8 +51,8 @@ export class ListCustomCreativesComponent {
     optTabLabel = ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL;
     customTabLabel = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
     selectedIndex: number = 0;
-    maxLegthErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
-    characterErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
+    maxLegthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
+    characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     errorMessages = new Set<SubIdErrorMessage>();
     
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
