@@ -3,9 +3,8 @@ export class AdditionalSubId {
     public placeHolder: string = '';
     public value: string = '';
 
-    constructor(name: string, placeHolder: string, value: string) {
+    constructor(name: string, placeHolder: string) {
         this.label = name;
         this.placeHolder = placeHolder;
-        this.value = value;
      }
 }

@@ -4,7 +4,7 @@ import { SubIdErrorMessage } from 'src/app/shared/models/campaigns/creatives/sub
  * Show sub id error messages.
  */
 @Pipe( {
-    name: 'subIdsErrors'
+    name: 'displayCustomCreativeError'
 })
 @Injectable()
 export class SubIdErrorMessagesPipe implements PipeTransform {

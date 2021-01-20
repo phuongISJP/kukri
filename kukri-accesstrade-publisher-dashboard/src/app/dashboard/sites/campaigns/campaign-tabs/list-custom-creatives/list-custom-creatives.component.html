@@ -1,9 +1,9 @@
 <div class="row">
   <div class="col-md-10">
-    <div class="custom-creatives-error-message alert-danger" *ngIf="showErrorMessage" >
+    <div class="custom-creatives-error-message alert-danger" *ngIf="errorMessages.size > 0" >
       <ul>
-        <li *ngFor="let error of errorMessageSubIds;">
-          {{ error | subIdsErrors }}
+        <li *ngFor="let error of errorMessages;">
+          {{ error | displayCustomCreativeError }}
         </li>
       </ul>
     </div>
@@ -11,7 +11,7 @@
       <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show the custom creatives.' | translate}} {{'Please try again.' | translate}}"></alert>
       <div class="form-group">
         <div class="col-md-10 col-sm-10 group-tab">
-          <mat-tab-group class="mat-tab-group-sub-creative-id" animationDuration="0ms" [(selectedIndex)]="subIdTabSelected" (selectedTabChange)="tabChanged()">
+          <mat-tab-group class="mat-tab-group-sub-creative-id" animationDuration="0ms" [(selectedIndex)]="subIdTabSelected" (selectedTabChange)="changeTab()">
             <mat-tab class="font-weight-700" label="{{'Creative' | translate}}">
               <div class="col-md-12 mat-tab-content">
                 <label class="col-md-2 control-label">

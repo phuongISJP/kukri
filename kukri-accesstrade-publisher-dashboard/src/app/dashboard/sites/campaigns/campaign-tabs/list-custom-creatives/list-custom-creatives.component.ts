@@ -43,7 +43,6 @@ export class ListCustomCreativesComponent {
     utms : AdditionalSubId[] = [];
     targets : AdditionalSubId[] = [];
     opts : AdditionalSubId[] = [];
-    errorMessageSubIds = new Set();
     showErrorMessage: boolean = false;
     enableClearSubIdButton: boolean = false;
     umtsTabLabel = ADDITIONAL_SUB_ID.UTM_SUB_ID_LABEL;
@@ -182,7 +181,7 @@ export class ListCustomCreativesComponent {
         this.hasInvalidSubId = false;
     }
 
-    tabChanged(): void {
+    changeTab(): void {
         if(this.subIdTabSelected === 0) {
             this.enableClearSubIdButton = false;
         } else {
@@ -211,7 +210,7 @@ export class ListCustomCreativesComponent {
     }
 
     initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
-        return additionalSubIds.map(item => new AdditionalSubId(item.label, item.placeHolder, ADDITIONAL_SUB_ID.DEFAULT_VALUE));
+        return additionalSubIds.map(item => new AdditionalSubId(item.label, item.placeHolder));
     }
 
     addSubIdErrorMessage(tabName: string, label: string, message: string) {
@@ -264,7 +263,7 @@ export class ListCustomCreativesComponent {
         }
     }
 
-    validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): Set<SubIdErrorMessage> {
+    validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any) {
         this.errorMessages = new Set();
         this.addCreativeMessage(landingUrlValidation, ADDITIONAL_SUB_ID.LANDING_URL);
         this.addCreativeMessage(creativeNameValidation, ADDITIONAL_SUB_ID.CREATIVE_NAME);
@@ -273,7 +272,6 @@ export class ListCustomCreativesComponent {
         this.addAdditionalSubIdsMessage(this.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL)
         this.addAdditionalSubIdsMessage(this.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL)
         this.addCustomSubIdsMessage();
-        return this.errorMessages;
     }
 
     getErrorMessageBy(text: string): string {
@@ -286,21 +284,16 @@ export class ListCustomCreativesComponent {
     }
 
     validatorMaxlengthOfSubId(text: string): boolean {
-        return text.length > 64;
+        return text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
     }
 
     validatorCharacterOfSubId(text: string): boolean {
-        return !/^[a-zA-Z 0-9\_\+\-]*$/.test(text);
+        return !ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_REGEX.test(text);
     }
 
     validate(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
-        this.errorMessageSubIds = this.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
-        if (this.errorMessageSubIds.size > 0) {
-            this.showErrorMessage = true;
-            return true;
-        }
-        this.showErrorMessage = false;
-        return false;
+        this.validatorAllFieldSubIdTabs(landingUrlValidation, creativeNameValidation, imageUrlValidation);
+        return this.errorMessages.size > 0;
     }
 
     localizeTextBy(text: string): string {
