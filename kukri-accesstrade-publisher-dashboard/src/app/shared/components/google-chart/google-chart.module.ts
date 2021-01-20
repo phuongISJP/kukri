@@ -2,7 +2,6 @@ import { LoaderModule } from '../../modules/loader.module';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
-import { CommonService } from '../../services/google-chart/common.service';
 import { GoogleChartService } from '../../services/google-chart/google-chart.service';
 
 import { GoogleChartComponent } from './google-chart.component';
@@ -15,7 +14,7 @@ import { GoogleChartComponent } from './google-chart.component';
     declarations: [
         GoogleChartComponent
     ],
-    providers: [CommonService, GoogleChartService],
-    exports: [GoogleChartComponent]
+    providers: [ GoogleChartService ],
+    exports: [ GoogleChartComponent ]
 } )
 export class GoogleChartModule {}

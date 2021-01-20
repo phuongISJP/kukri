@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { GoogleChartConstants } from './google-chart-constants';
-import { CommonService } from './common.service';
 import { env } from 'src/environments/environment';
 
 declare var google: any;
@@ -9,39 +8,66 @@ declare var require: any
 @Injectable()
 export class GoogleChartService {
     googleServicePromise: any;
-    googlePromise: any;
-    visualizePromise: any;
     wrapperPromise: any;
 
-    constructor( private commonService: CommonService ) {
+    constructor( ) {
         let config = require( './google-chart.config.json' );
-        let loaderPromise = commonService.loadFile( GoogleChartConstants.GOOGLE_CHART_LOADER_URL );
-        loaderPromise.then( () => {
+        this.loadUrl( GoogleChartConstants.GOOGLE_CHART_LOADER_URL, () => {
             google.charts.load( 'current', {
-                callback: () => {
-                },
                 packages: config.packages,
                 "mapsApiKey": env.googleChartApiKey
             } );
         } );
         this.googleServicePromise = new Promise( resolve => {
-            this.googlePromise = commonService.isLoaded( 'google', undefined );
-            this.visualizePromise = commonService.isLoaded( 'google.visualization', undefined );
-            this.wrapperPromise = commonService.isLoaded( 'google.visualization.ChartWrapper', undefined );
+            this.wrapperPromise = this.isLoaded( 'google.visualization.ChartWrapper', undefined );
             resolve( {
-                google: this.googlePromise,
-                visualization: this.visualizePromise,
                 chartWrapper: this.wrapperPromise
             } );
         } );
     }
 
-    getGoogle() {
-        return this.googlePromise;
+    isLoaded( component, interval ) {
+        if ( !interval ) {
+            interval = 1000;
+        }
+        return new Promise( resolve => {
+            let isLoaded = this.checkLoad( component );
+
+            if ( isLoaded ) {
+                resolve( isLoaded );
+            } else {
+                let checkIntervalId = setInterval( () => {
+                    isLoaded = this.checkLoad( component );
+                    if ( isLoaded ) {
+                        clearInterval( checkIntervalId );
+                        resolve( isLoaded );
+                    }
+                }, interval );
+            }
+        } );
     }
 
-    getVisualization() {
-        return this.visualizePromise;
+    checkLoad( component ) {
+        let isValidComponent;
+        try {
+            isValidComponent = eval( component );
+            return isValidComponent;
+        } catch ( exception ) {
+        }
+        return undefined;
+    }
+
+    loadUrl( filePath, next ) {
+        let head = document.getElementsByTagName( 'head' )[0];
+        let script = document.createElement( 'script' );
+        script.type = 'text/javascript';
+        script.src = filePath;
+
+        function onComplete() {
+            next();
+        }
+        script.onload = onComplete;
+        head.appendChild( script );
     }
 
     getChartWrapper() {

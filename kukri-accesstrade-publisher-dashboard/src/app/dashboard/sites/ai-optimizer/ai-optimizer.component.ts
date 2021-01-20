@@ -36,11 +36,6 @@ export class AiOptimizerComponent implements OnInit {
         private momentService: MomentService,
     ) {
         this.dataMap = {};
-        let loadData = function( _data ) {
-            return new Promise( function( resolve, reject ) {
-                resolve( _data );
-            } );
-        }
         let WORDTREE_DATA = [ ['Phrases'],
         ['Traffic target_age=20-30 hour=20 (CVR=5%)'],
         ['Traffic target_age=20-30 utm_source=facebook hour=16 (CVR=0.5%)'],
@@ -59,7 +54,7 @@ export class AiOptimizerComponent implements OnInit {
             width: widthWordTree
         };
         this.WORDTREE_OPTIONS.wordtree.word = 'Traffic';
-        this.dataMap['WORDTREE_DATA'] = loadData( WORDTREE_DATA );
+        this.dataMap['WORDTREE_DATA'] = WORDTREE_DATA;
         this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
     }
 
