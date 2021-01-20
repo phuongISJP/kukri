@@ -3,7 +3,7 @@
     <div class="custom-creatives-error-message alert-danger" *ngIf="showErrorMessage" >
       <ul>
         <li *ngFor="let error of errorMessageSubIds;">
-          {{error}}
+          {{ error | subIdsErrors }}
         </li>
       </ul>
     </div>

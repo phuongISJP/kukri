@@ -4,18 +4,16 @@ import {
     AcceptedUrls,
     CustomCreative,
     SubId,
-    SubIdGroup
+    SubIdGroup,
+    AdditionalSubId,
+    SubIdErrorMessage
 } from '../../../../../shared/models';
 import {
     defaultAcceptedLandingUrlsPattern,
-    siteSubIdLimit
+    siteSubIdLimit,
+    ADDITIONAL_SUB_ID
     
 } from '../../../../../shared/constants';
-import {
-    ADDITIONAL_SUB_ID
-} from '../../../../../shared/constants/additional-sub-id';
-import { AdditionalSubId } from '../../../../../shared/models/campaigns/creatives/additional-sub-id.model';
-import { SubIdErrorMessage } from 'src/app/shared/models/campaigns/creatives/sub-id-error-message.model';
 @Component( {
     templateUrl: 'list-custom-creatives.component.html',
     styleUrls: ['list-custom-creatives.component.css']
@@ -53,6 +51,8 @@ export class ListCustomCreativesComponent {
     optTabLabel = ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL;
     customTabLabel = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
     selectedIndex: number = 0;
+    maxLegthErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
+    characterErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     errorMessages = new Set<SubIdErrorMessage>();
     
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
@@ -182,41 +182,6 @@ export class ListCustomCreativesComponent {
         this.hasInvalidSubId = false;
     }
 
-    private showFailedAlert() {
-        this.alertFailSwitch = !this.alertFailSwitch;
-    }
-
-    private showCopiedSuccessAlert() {
-        switch ( this.copiedLink ) {
-            case this.selectedCustomCreative.affiliateLink:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-                break;
-            case this.selectedCustomCreative.textLink:
-                this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
-                break;
-            case this.selectedCustomCreative.imageLink:
-                this.alertBannerCopiedSuccessSwitch = !this.alertBannerCopiedSuccessSwitch;
-                break;
-            default:
-                break;
-        }
-    }
-
-    private showCopiedFailedAlert() {
-        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
-    }
-
-    private showWarningAlert() {
-        this.alertWarningSwitch = !this.alertWarningSwitch;
-    }
-
-    private generateSubIdAdditional(): void {
-        this.utms = ADDITIONAL_SUB_ID.UTMS;
-        this.utms = ADDITIONAL_SUB_ID.TARGETS;
-        this.utms = ADDITIONAL_SUB_ID.OPTS;
-    }
-
-    
     tabChanged(): void {
         if(this.subIdTabSelected === 0) {
             this.enableClearSubIdButton = false;
@@ -228,13 +193,13 @@ export class ListCustomCreativesComponent {
     cleanUpSubIdFields(): void {
         switch (this.subIdTabSelected) {
             case 1:
-                this.utms = ADDITIONAL_SUB_ID.UTMS;
+                this.utms = this.initAdditionalSubId(ADDITIONAL_SUB_ID.UTMS);
                 break;
             case 2:
-                this.targets = ADDITIONAL_SUB_ID.TARGETS;
+                this.targets = this.initAdditionalSubId(ADDITIONAL_SUB_ID.TARGETS);
                 break;
             case 3:
-                this.opts = ADDITIONAL_SUB_ID.OPTS;
+                this.opts = this.initAdditionalSubId(ADDITIONAL_SUB_ID.OPTS);
                 break;
             case 4:
                 this.subIds = this.subIds.map(item => new SubId());
@@ -243,6 +208,10 @@ export class ListCustomCreativesComponent {
             default:
                 break;
         }
+    }
+
+    initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
+        return additionalSubIds.map(item => new AdditionalSubId(item.label, item.placeHolder, ADDITIONAL_SUB_ID.DEFAULT_VALUE));
     }
 
     addSubIdErrorMessage(tabName: string, label: string, message: string) {
@@ -296,7 +265,6 @@ export class ListCustomCreativesComponent {
     }
 
     validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): Set<SubIdErrorMessage> {
-        
         this.errorMessages = new Set();
         this.addCreativeMessage(landingUrlValidation, ADDITIONAL_SUB_ID.LANDING_URL);
         this.addCreativeMessage(creativeNameValidation, ADDITIONAL_SUB_ID.CREATIVE_NAME);
@@ -318,11 +286,11 @@ export class ListCustomCreativesComponent {
     }
 
     validatorMaxlengthOfSubId(text: string): boolean {
-        return text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
+        return text.length > 64;
     }
 
     validatorCharacterOfSubId(text: string): boolean {
-        return !ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_REGEX.test(text);
+        return !/^[a-zA-Z 0-9\_\+\-]*$/.test(text);
     }
 
     validate(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
@@ -337,5 +305,39 @@ export class ListCustomCreativesComponent {
 
     localizeTextBy(text: string): string {
         return this.localizationService.localize(text);
+    }
+
+    private showFailedAlert() {
+        this.alertFailSwitch = !this.alertFailSwitch;
+    }
+
+    private showCopiedSuccessAlert() {
+        switch ( this.copiedLink ) {
+            case this.selectedCustomCreative.affiliateLink:
+                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+                break;
+            case this.selectedCustomCreative.textLink:
+                this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
+                break;
+            case this.selectedCustomCreative.imageLink:
+                this.alertBannerCopiedSuccessSwitch = !this.alertBannerCopiedSuccessSwitch;
+                break;
+            default:
+                break;
+        }
+    }
+
+    private showCopiedFailedAlert() {
+        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
+    }
+
+    private showWarningAlert() {
+        this.alertWarningSwitch = !this.alertWarningSwitch;
+    }
+
+    private generateSubIdAdditional(): void {
+        this.utms = this.initAdditionalSubId(ADDITIONAL_SUB_ID.UTMS);
+        this.targets = this.initAdditionalSubId(ADDITIONAL_SUB_ID.TARGETS);
+        this.opts = this.initAdditionalSubId(ADDITIONAL_SUB_ID.OPTS);
     }
 }
