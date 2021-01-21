@@ -235,9 +235,9 @@ export class ListCustomCreativesComponent {
 
     addAdditionalSubIdsMessage( additionalSubIds: AdditionalSubId[], tabName: string ): void {
         for ( let subId of additionalSubIds ) {
-            const message = this.getErrorMessageBy(subId.value);
-            if ( message.length != 0 ) {
-                this.addSubIdErrorMessage( tabName, subId.label, message );
+            const messages = this.getErrorMessageBy(subId.value);
+            if ( messages.length != 0 ) {
+                messages.map(message => this.addSubIdErrorMessage( tabName, subId.label, message ));
             }
         }
     }
@@ -274,13 +274,14 @@ export class ListCustomCreativesComponent {
         this.addCustomSubIdsMessage();
     }
 
-    getErrorMessageBy(text: string): string {
+    getErrorMessageBy(text: string): string[] {
+        let errorMessages: string[] = [];
         if (this.validatorCharacterOfSubId(text)) {
-            return this.localizeTextBy(ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE);
-        } else if (this.validatorMaxlengthOfSubId(text)) {
-            return this.localizeTextBy(ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE);
+            errorMessages.push(this.localizeTextBy(ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE));
+        } if (this.validatorMaxlengthOfSubId(text)) {
+            errorMessages.push(this.localizeTextBy(ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE));
         }
-        return '';
+        return errorMessages;
     }
 
     validatorMaxlengthOfSubId(text: string): boolean {

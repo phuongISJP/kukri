@@ -84,7 +84,7 @@
                 <div class="col-md-8 control-label">
                   <input type="text" placeholder={{target.placeHolder}} class="form-control"
                     [class.ng-invalid]="validatorMaxlengthOfSubId(targets[i].value) || validatorCharacterOfSubId(targets[i].value)" [name]="'target' + i" [(ngModel)]="targets[i].value">
-                    <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                    <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
                     <span *ngIf="validatorCharacterOfSubId(targets[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>
@@ -108,7 +108,7 @@
                     [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
                     [name]="'name' + i" [(ngModel)]="subIds[i].name">
                   <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
-                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
                 <div class="col-md-4 control-label">
@@ -116,7 +116,7 @@
                     [class.ng-invalid]="(subIds[i].name && !subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].value) || validatorCharacterOfSubId(subIds[i].value)"
                     [name]="'value' + i" [(ngModel)]="subIds[i].value">
                   <span *ngIf="subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span>
-                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>
@@ -125,15 +125,13 @@
         </div>
       </div>
       <div class="form-group">
-        <div class="container">
-          <div class="col-md-10 col-sm-10">
-            <div class="common-button-area">
-              <div class="col-md-6 col-sm-6 col-xs-6 d-inline-xs">
-                <button *ngIf="enableClearSubIdButton" class="btn btn-light btn-clear-sub-id text-left" type="button" (click)="cleanUpSubIdFields()">{{"Clear Sub IDs" | translate}}</button>
-              </div>
-              <div class="col-md-6 col-md-push-4 col-sm-push-4 col-sm-6 col-xs-6 d-inline-xs">
-                  <button class="btn btn-success text-right btn-generate" type="button"  (click)="generate(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)">{{"Generate" | translate}}</button>
-              </div>
+        <div class="col-md-10 col-sm-10">
+          <div class="common-button-area">
+            <div class="col-md-6 col-sm-6 col-xs-6 d-inline-xs">
+              <button *ngIf="enableClearSubIdButton" class="btn btn-light btn-clear-sub-id text-left" type="button" (click)="cleanUpSubIdFields()">{{"Clear Sub IDs" | translate}}</button>
+            </div>
+            <div class="col-md-6 col-md-push-4 col-sm-push-4 col-sm-6 col-xs-6 d-inline-xs">
+                <button class="btn btn-success text-right btn-generate" type="button"  (click)="generate(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)">{{"Generate" | translate}}</button>
             </div>
           </div>
         </div>

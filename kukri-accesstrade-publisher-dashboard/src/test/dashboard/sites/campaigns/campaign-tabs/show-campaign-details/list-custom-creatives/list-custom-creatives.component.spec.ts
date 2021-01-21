@@ -93,40 +93,47 @@ describe( 'ListCustomCreativesComponent Test', () => {
     it('Method getErrorMessageBy SHOULD return character error message WHEN have a chacter is not valid', () => {
         // given
         const text = 'text';
-        const expected = 'expected';
+        const expectedCharacter = 'expectedCharacter';
+        const expecteds: string[] = ['expectedCharacter'];
         spyOn( underTest, 'validatorCharacterOfSubId' ).and.returnValue( true );
-        spyOn( underTest, 'localizeTextBy' ).and.returnValue( expected );
-        spyOn( underTest, 'validatorMaxlengthOfSubId' ).and.stub();
+        spyOn( underTest, 'validatorMaxlengthOfSubId' ).and.returnValue( false );
+        spyOn( underTest, 'localizeTextBy' ).and.returnValue( expectedCharacter );
 
         // when
         const actual = underTest.getErrorMessageBy(text);
 
         // then
-        Assert.assertSame( expected, actual );
-        expect( underTest.validatorMaxlengthOfSubId ).not.toHaveBeenCalled( );
+        expect( actual ).toEqual( expecteds );
+        expect( underTest.validatorCharacterOfSubId ).toHaveBeenCalledWith( text );
+        expect( underTest.validatorMaxlengthOfSubId ).toHaveBeenCalledWith( text );
         expect( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE );
+        expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE );
     } );
 
     it('Method getErrorMessageBy SHOULD return max length error message WHEN have the length of text is over size', () => {
         // given
         const text = 'text';
-        const expected = 'expected';
+        const expectedCharacter = 'expectedCharacter';
+        const expecteds: string[] = ['expectedCharacter'];
         spyOn( underTest, 'validatorCharacterOfSubId' ).and.returnValue( false );
         spyOn( underTest, 'validatorMaxlengthOfSubId' ).and.returnValue( true );
-        spyOn( underTest, 'localizeTextBy' ).and.returnValue( expected );
+        spyOn( underTest, 'localizeTextBy' ).and.returnValue( expectedCharacter );
 
         // when
         const actual = underTest.getErrorMessageBy( text );
 
         // then
-        Assert.assertSame( expected, actual );
+        expect( actual ).toEqual( expecteds );
+        expect( underTest.validatorCharacterOfSubId ).toHaveBeenCalledWith( text );
+        expect( underTest.validatorMaxlengthOfSubId ).toHaveBeenCalledWith( text );
         expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE );
+        expect( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE );
     } );
 
     it('Method getErrorMessageBy SHOULD return empty error message WHEN have the length of text is not over size AND the text do not have character invalid', () => {
         // given
         const text = 'text';
-        const expected = '';
+        const expecteds: string[] = [];
         spyOn( underTest, 'validatorCharacterOfSubId' ).and.returnValue( false );
         spyOn( underTest, 'validatorMaxlengthOfSubId' ).and.returnValue( false );
         spyOn( underTest, 'localizeTextBy' ).and.stub();
@@ -135,9 +142,33 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const actual = underTest.getErrorMessageBy(text);
 
         // then
-        Assert.assertSame( expected, actual );
+        expect( actual ).toEqual( expecteds );
+        expect( underTest.validatorCharacterOfSubId ).toHaveBeenCalledWith( text );
+        expect( underTest.validatorMaxlengthOfSubId ).toHaveBeenCalledWith( text );
         expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE );
         expect( underTest.localizeTextBy ).not.toHaveBeenCalledWith( ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE );
+    } );
+
+    it('Method getErrorMessageBy SHOULD return max length and invalid character error message WHEN have the length of text is over size and contain the character invalid', () => {
+        // given
+        const text = 'text';
+        const expectedCharacter = 'expectedCharacter';
+        const expecteds: string[] = ['expectedCharacter', 'expectedCharacter'];
+        spyOn( underTest, 'validatorCharacterOfSubId' ).and.returnValue( true );
+        spyOn( underTest, 'validatorMaxlengthOfSubId' ).and.returnValue( true );
+        const localizeTextBySpyOn = spyOn( underTest, 'localizeTextBy' );
+        localizeTextBySpyOn.withArgs( ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE ).and.returnValue( expectedCharacter );
+        localizeTextBySpyOn.withArgs( ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE ).and.returnValue( expectedCharacter );
+
+        // when
+        const actual = underTest.getErrorMessageBy( text );
+
+        // then
+        expect( actual ).toEqual( expecteds );
+        expect( underTest.validatorCharacterOfSubId ).toHaveBeenCalledWith( text );
+        expect( underTest.validatorMaxlengthOfSubId ).toHaveBeenCalledWith( text );
+        expect( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE );
+        expect( underTest.localizeTextBy ).toHaveBeenCalledWith( ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE );
     } );
 
     it('Method validate SHOULD return true WHEN have any param invalid', () => {
@@ -472,18 +503,18 @@ describe( 'ListCustomCreativesComponent Test', () => {
 
     it('Method addAdditionalSubIdsMessage SHOULD work correctly WHEN called', () => {
         // given
-        const errorMessage = 'errorMessage';
+        const errorMessage: string[] = ['errorMessage'];
         let additionalSubIds: AdditionalSubId[] = Array( {"label": "label5", "placeHolder": "placeHolder5", "value": ".มเปญที่ได้รับ"} );
         const tabName = 'tabName';
         spyOn( underTest, 'getErrorMessageBy' ).withArgs( '.มเปญที่ได้รับ' ).and.returnValue( errorMessage );
-        spyOn( underTest, 'addSubIdErrorMessage' ).withArgs( tabName, 'label5', errorMessage).and.stub( );
+        spyOn( underTest, 'addSubIdErrorMessage' ).withArgs( tabName, 'label5', 'errorMessage').and.stub( );
 
         // when
         underTest.addAdditionalSubIdsMessage( additionalSubIds, tabName );
 
         // then
         expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith( '.มเปญที่ได้รับ' );
-        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label5', errorMessage );
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label5', 'errorMessage' );
     } );
 
     it('Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has name is empty and value has a character not allowed', () => {

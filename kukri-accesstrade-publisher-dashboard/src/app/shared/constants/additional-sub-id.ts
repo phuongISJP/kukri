@@ -3,7 +3,7 @@ export module ADDITIONAL_SUB_ID {
 
     export const UTMS = [
         new AdditionalSubId('utm_source', 'newsletter1 / myblog2 / facebookpage3'),
-        new AdditionalSubId('utm_medium', 'newsletter1 / myblog2 / facebookpage3'),
+        new AdditionalSubId('utm_medium', 'email / website / social'),
         new AdditionalSubId('utm_content', 'BuyNow / ShopNow / TopBanner'),
         new AdditionalSubId('utm_campaign', '11-11 / black-friday / new-customer-10-percent-off'),
         new AdditionalSubId('utm_term', 'credit_card_free_annual_fee / shoes_coupon / best_headphone')
@@ -41,7 +41,7 @@ export module ADDITIONAL_SUB_ID {
     export const TARGET_SUB_ID_LABEL = 'Target Sub ID';
     export const OPT_SUB_ID_LABEL = 'Opt Sub ID';
     export const CUSTOM_SUB_ID_LABEL = 'Custom Sub ID';
-    export const CUSTOM_SUB_ID_REGEX = /^[a-zA-Z 0-9\_\+\-]*$/;
+    export const CUSTOM_SUB_ID_REGEX = /^[a-zA-Z0-9\_\+\-]*$/;
     export const MAX_LENGTH_ERROR_MESSAGE = 'Length should be less than 64 chars';
     export const CHARACTER_ERROR_MESSAGE = 'Only A~Z, a~z, 0~9, +, -, _ are allowed';
     export const LANDING_URL = 'Landing URL';

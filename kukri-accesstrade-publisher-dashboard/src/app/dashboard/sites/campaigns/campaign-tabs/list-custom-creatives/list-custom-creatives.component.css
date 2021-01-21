@@ -2,7 +2,6 @@
 .btn-clear-sub-id {
   background-color: white;
   border: 1px solid;
-  align-content: flex-end
 }
 
 .mat-tab-group-sub-creative-id .mat-tab-content {
@@ -21,7 +20,6 @@
 
 .btn-generate {
   width: 120px;
-  align-content: flex-end
 }
 
 .custom-creatives-error-message li:first-child {
