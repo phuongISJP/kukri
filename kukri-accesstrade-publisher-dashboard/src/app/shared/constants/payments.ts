@@ -23,5 +23,5 @@ export module PaymentLocalizationNames{
 export module PaymentLocalizationParameterNames{
     export const unpaidAmount: string = "unpaidAmount";
     export const rewardApprovedMonth: string = "rewardApprovedMonth";
-    export const paymentMonth: string = "paymentMonth";
+    export const paymentDate: string = "paymentDate";
 }
