@@ -17,7 +17,7 @@ export module deviceType {
 export module periodBase {
     export const conversionDate: string = 'CONVERSION_DATE';
     export const confirmationDate: string = 'CONFIRMATION_DATE';
-    export const paidMonth: string = 'PAID_MONTH';
+    export const paidDate: string = 'PAID_DATE';
 }
 
 export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
