@@ -73,7 +73,7 @@
                 <div class="col-md-10 control-label">
                   <input type="text" placeholder={{utm.placeHolder}} class="form-control"
                     [class.ng-invalid]="validatorMaxlengthOfSubId(utms[i].value) || validatorCharacterOfSubId(utms[i].value)" [name]="'utm' + i" [(ngModel)]="utms[i].value">
-                    <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
+                    <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                     <span *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>
@@ -84,7 +84,7 @@
                 <div class="col-md-8 control-label">
                   <input type="text" placeholder={{target.placeHolder}} class="form-control"
                     [class.ng-invalid]="validatorMaxlengthOfSubId(targets[i].value) || validatorCharacterOfSubId(targets[i].value)" [name]="'target' + i" [(ngModel)]="targets[i].value">
-                    <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
+                    <span *ngIf="validatorMaxlengthOfSubId(targets[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                     <span *ngIf="validatorCharacterOfSubId(targets[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>
@@ -95,7 +95,7 @@
                   <div class="col-md-10 col-sm-10 control-label">
                     <input type="text" class="form-control"
                       [class.ng-invalid]="validatorMaxlengthOfSubId(opts[i].value) || validatorCharacterOfSubId(opts[i].value)" [name]="'opt' + i" [(ngModel)]="opts[i].value">
-                    <span *ngIf="validatorMaxlengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
+                    <span *ngIf="validatorMaxlengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                     <span *ngIf="validatorCharacterOfSubId(opts[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>
@@ -108,7 +108,7 @@
                     [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
                     [name]="'name' + i" [(ngModel)]="subIds[i].name">
                   <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
-                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
+                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
                 <div class="col-md-4 control-label">
@@ -116,7 +116,7 @@
                     [class.ng-invalid]="(subIds[i].name && !subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].value) || validatorCharacterOfSubId(subIds[i].value)"
                     [name]="'value' + i" [(ngModel)]="subIds[i].value">
                   <span *ngIf="subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span>
-                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
+                  <span *ngIf="validatorMaxlengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>
