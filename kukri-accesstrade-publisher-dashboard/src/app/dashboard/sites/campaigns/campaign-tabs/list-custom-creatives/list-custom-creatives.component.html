@@ -73,7 +73,7 @@
                 <div class="col-md-10 control-label">
                   <input type="text" placeholder={{utm.placeHolder}} class="form-control"
                     [class.ng-invalid]="validatorMaxlengthOfSubId(utms[i].value) || validatorCharacterOfSubId(utms[i].value)" [name]="'utm' + i" [(ngModel)]="utms[i].value">
-                    <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span>
+                    <span *ngIf="validatorMaxlengthOfSubId(utms[i].value)" class="text-danger medium">{{maxLegthErrorMessage | translate}}</span><br>
                     <span *ngIf="validatorCharacterOfSubId(utms[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
                 </div>
               </div>

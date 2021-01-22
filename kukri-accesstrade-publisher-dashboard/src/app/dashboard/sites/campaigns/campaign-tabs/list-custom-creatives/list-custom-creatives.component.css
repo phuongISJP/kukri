@@ -32,4 +32,5 @@ padding-top: 10px;
 
 .custom-creatives-error-message ul {
   list-style-type:none;
+  padding-inline-start: 10px;
 }
