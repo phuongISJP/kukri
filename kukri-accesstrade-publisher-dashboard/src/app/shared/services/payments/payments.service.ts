@@ -24,8 +24,8 @@ export class PaymentsService {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/request', rewardMonth)
     }
     
-    requestConfirm(paidDate: Date): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', paidDate);
+    requestConfirm(invoiceNumber: string): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', {invoiceNumber: invoiceNumber});
     }
     
     requestReportProblem(rewardMonth: Month): Observable<boolean> {

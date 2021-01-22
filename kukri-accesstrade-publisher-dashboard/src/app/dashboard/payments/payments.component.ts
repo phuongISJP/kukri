@@ -113,7 +113,7 @@ export class PaymentsComponent {
             localizedContent => {
                 let result = confirm( localizedContent );
                 if ( result ) {
-                    this.requestPaymentConfirmation( payment.paymentDate );
+                    this.requestPaymentConfirmation( payment.invoiceNumber );
                 }
             }
         );
@@ -150,12 +150,11 @@ export class PaymentsComponent {
         );
     }
     
-    private requestPaymentConfirmation( paidDate ) {
+    private requestPaymentConfirmation( invoiceNumber ) {
         this.isLoading = true;
         this.resetMessages();
         
-        let date = new Date( paidDate );
-        this.paymentsService.requestConfirm( date ).subscribe(
+        this.paymentsService.requestConfirm( invoiceNumber ).subscribe(
                 success => {
                     this.isPaymentConfirmed = true;
                     this.searchPayments();
