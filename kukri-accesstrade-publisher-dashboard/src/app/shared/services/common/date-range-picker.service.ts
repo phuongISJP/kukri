@@ -132,14 +132,12 @@ export class DateRangePickerService {
      * @return {any} Date range picker settings
      */
     generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
-        let momentDateToday: any = this.momentService.getMoment();
-        let minDate = this.momentService.getPeriodOfDays(aiOptimizerMinDate, this.momentService.formatDate(momentDateToday)) > periodFrom ? this.momentService.getMomentDateDaysBefore(periodFrom) : this.momentService.getMomentDate(aiOptimizerMinDate) ;
         return {
             options: {
                 autoApply: true,
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
-                minDate: minDate,
+                minDate: this.momentService.getMomentDate(aiOptimizerMinDate),
                 maxDate: this.momentService.getMomentDateDaysBefore( periodTo ),
                 dateLimit: {
                     days: periodFrom
