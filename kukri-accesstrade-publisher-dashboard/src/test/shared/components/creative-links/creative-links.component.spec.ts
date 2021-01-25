@@ -96,7 +96,7 @@ describe( "CreativeLinksComponent Test", () => {
     });
 
 
-    it( "Method showCopiedSuccessAlert SHOULD set alertTextLinkCopiedSuccessSwitch alert WHEN textlink is copied", () => {
+    it( "Method showCopiedSuccessAlert SHOULD set alertTextLinkCopiedSuccessSwitch alert WHEN text link is copied", () => {
         // given
         const isCopied = false;
         const expectedCopiedLink = 'textLink';
@@ -116,7 +116,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
     });
 
-    it( "Method showCopiedSuccessAlert SHOULD call executeTutorialSteps alert WHEN affiliateLink is copied and tutorial is activated", () => {
+    it( "Method showCopiedSuccessAlert SHOULD call executeTutorialSteps alert WHEN affiliate link is copied and tutorial is activated", () => {
         // given
         underTest.alertAffiliateCopiedSuccessSwitch = false;
         const expected: boolean = true;
@@ -142,7 +142,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
     });
 
-    it( "Method showCopiedSuccessAlert SHOULD not call executeTutorialSteps alert WHEN affiliateLink is copied and tutorial is not active", () => {
+    it( "Method showCopiedSuccessAlert SHOULD not call executeTutorialSteps alert WHEN affiliate link is copied and tutorial is not active", () => {
         // given
         underTest.alertAffiliateCopiedSuccessSwitch = false;
         const expected: boolean = false;
@@ -168,7 +168,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
     });
 
-    it( "Method showCopiedSuccessAlert SHOULD set alertBannerCopiedSuccessSwitch alert WHEN imageLink is copied", () => {
+    it( "Method showCopiedSuccessAlert SHOULD set alertBannerCopiedSuccessSwitch alert WHEN image link is copied", () => {
         // given
         const isCopied = false;
         const expectedCopiedLink = 'imageLink';
@@ -188,7 +188,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
     });
 
-    it( "Method showCopiedSuccessAlert SHOULD set alertTrackingTemplateCopiedSuccessSwitch alert WHEN trackingTemplate is copied", () => {
+    it( "Method showCopiedSuccessAlert SHOULD set alertTrackingTemplateCopiedSuccessSwitch alert WHEN tracking template is copied", () => {
         // given
         const isCopied = false;
         const expectedCopiedLink = 'trackingTemplate';
@@ -208,7 +208,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
     });
 
-    it( "Method showCopiedSuccessAlert SHOULD set alertFinalUrlCopiedSuccessSwitch alert WHEN finalUrl is copied", () => {
+    it( "Method showCopiedSuccessAlert SHOULD set alertFinalUrlCopiedSuccessSwitch alert WHEN final url is copied", () => {
         // given
         const isCopied = false;
         const expectedCopiedLink = 'finalUrl';
@@ -228,7 +228,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertTrackingTemplateCopiedSuccessSwitch ).toBeFalsy();
     });
 
-    it( "Method executeTutorialSteps SHOULD call endCampaignTutorial WHEN currentOnboardingStatus status is affiliateLinkRetrieved", () => {
+    it( "Method executeTutorialSteps SHOULD call endCampaignTutorial WHEN currentOnboardingStatus status is affiliate link retrieved", () => {
         // given
         underTest.alertAffiliateCopiedSuccessSwitch = false;
         const expectedOnboardingStatus = onboardingStatus.affiliateLinkRetrieved;
@@ -247,7 +247,7 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.alertAffiliateCopiedSuccessSwitch ).toBeTruthy();
     });
 
-    it( "Method executeTutorialSteps SHOULD call updateOnboardingStatus WHEN currentOnboardingStatus status is not affiliateLinkRetrieved", () => {
+    it( "Method executeTutorialSteps SHOULD call updateOnboardingStatus WHEN currentOnboardingStatus status is not affiliate link retrieved", () => {
         // given
         const expectedOnboardingStatus = onboardingStatus.getAffiliateLink;
         spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );

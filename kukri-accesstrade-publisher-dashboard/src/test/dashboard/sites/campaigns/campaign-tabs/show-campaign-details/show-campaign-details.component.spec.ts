@@ -120,7 +120,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
         expect( underTest.campaign ).not.toBeNull();
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
-
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
         Assert.assertSame( underTest.campaign.displayDescription, displayDescription );
     } );
 
@@ -142,6 +142,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
 
     it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved and quick link is active', () => {
@@ -167,6 +168,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCreativeService.getQuickLink ).toHaveBeenCalledWith(siteId, underTest.campaignId );
         expect( underTest.quickLinkUrl ).toBe(expectedQuickLinkUrl);
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
 
     it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is not approved', () => {
@@ -188,6 +190,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
         expect( underTest.quickLinkUrl ).toBeUndefined();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
     
     it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is approved and quick link is not active', () => {
@@ -210,6 +213,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
         expect( underTest.quickLinkUrl ).toBeUndefined();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
 
     it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
@@ -327,7 +331,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
 
-    it( 'Method showCreativeLinks SHOULD call correct method WHEN called', () => {
+    it( 'Method showCreativeLinks SHOULD call correct method WHEN isSelected is true', () => {
         //given
         const isSelected: boolean = true;
         const translatedTitle = 'translatedTitle';
@@ -351,6 +355,19 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.creativeLinks.trackingTemplate ).toBe(trackingTemplate);
         expect( underTest.creativeLinks.finalUrl ).toBe(finalUrl);
     } );
+
+    it( 'Method showCreativeLinks SHOULD call correct method WHEN isSelected is false', () => {
+        //given
+        const isSelected: boolean = false;
+        spyOn( underTest, 'showFailedAlert' ).and.stub();
+
+        // when
+        underTest.showCreativeLinks( isSelected );
+
+        // then
+        expect( underTest.showFailedAlert ).toHaveBeenCalled();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
+    });
 
     it( 'Method showFailedAlert SHOULD set correct alertFailSwitch WHEN called', () => {
         //given
