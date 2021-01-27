@@ -51,7 +51,7 @@ export class DecisionTreeService {
             isValidComponent = eval( component );
             return isValidComponent;
         } catch ( exception ) {
-            console.log( 'Decision Tree Service check load failed: ' + exception );
+            //Skip error when load file
         }
         return undefined;
     }
