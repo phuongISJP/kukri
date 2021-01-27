@@ -1,18 +1,18 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { GoogleChartService } from 'src/app/shared/services/google-chart/google-chart.service';
+import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
 import { resolve } from 'url';
 
-describe( 'GoogleChartService Test', () => {
-    let underTest: GoogleChartService;
+describe( 'DecisionTreeService Test', () => {
+    let underTest: DecisionTreeService;
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
-            providers: [ GoogleChartService ]
+            providers: [ DecisionTreeService ]
         } );
     } );
 
-    beforeEach( inject( [ GoogleChartService ], ( googleChartService: GoogleChartService ) => {
-        underTest = googleChartService;
+    beforeEach( inject( [ DecisionTreeService ], ( DecisionTreeService: DecisionTreeService ) => {
+        underTest = DecisionTreeService;
     } ) );
 
     it( 'Method checkLoad SHOULD check component is loaded WHEN called', () => {

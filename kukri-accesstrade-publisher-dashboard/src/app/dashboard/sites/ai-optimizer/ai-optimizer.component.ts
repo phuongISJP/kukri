@@ -2,7 +2,6 @@ import { widthWordTree, maxFontSizeWordTree } from '../../../shared/constants/ai
 import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs';
 import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
 import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';

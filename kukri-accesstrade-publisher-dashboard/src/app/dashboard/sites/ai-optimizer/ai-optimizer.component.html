@@ -35,7 +35,7 @@
       </form>
     </div>
     <div class="panel-body table-responsive scroll-y-auto-xs" id="wordTree" *ngIf="isAnalyzeClicked">
-      <google-chart-api [chartType]="'WordTree'" [data]="dataMap['WORDTREE_DATA']" [options] ="dataMap['WORDTREE_OPTIONS']" ></google-chart-api>
+      <decision-tree [chartType]="'WordTree'" [data]="dataMap['WORDTREE_DATA']" [options] ="dataMap['WORDTREE_OPTIONS']" ></decision-tree>
     </div>
   </div>
 </div>

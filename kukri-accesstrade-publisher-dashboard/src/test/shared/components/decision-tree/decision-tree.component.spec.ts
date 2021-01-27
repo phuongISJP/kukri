@@ -1,10 +1,10 @@
-import { GoogleChartService } from './../../../../app/shared/services/google-chart/google-chart.service';
-import { GoogleChartComponent } from './../../../../app/shared/components/google-chart/google-chart.component';
+import { DecisionTreeService } from '../../../../app/shared/services/common/decision-tree.service';
+import { DecisionTreeComponent } from '../../../../app/shared/components/decision-tree/decision-tree.component';
 import { async, inject, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Observable } from "rxjs/Observable";
 import { resolve } from 'url';
 
-class MockGoogleChartService {
+class MockDecisionTreeService {
 
     getChartWrapper() {
         return new Promise((resolve) => {
@@ -14,22 +14,22 @@ class MockGoogleChartService {
 }
 
 
-describe( "GoogleChartComponent Test", () => {
+describe( "DecisionTreeComponent Test", () => {
 
-    let underTest: GoogleChartComponent;
-    const mockGoogleChartService = new MockGoogleChartService();
+    let underTest: DecisionTreeComponent;
+    const mockDecisionTreeService = new MockDecisionTreeService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: GoogleChartService, useValue: mockGoogleChartService }
+                { provide: DecisionTreeService, useValue: mockDecisionTreeService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ GoogleChartService ],
-        ( googleChartService: GoogleChartService ) => {
-            underTest = new GoogleChartComponent( googleChartService );
+    beforeEach( inject( [ DecisionTreeService ],
+        ( DecisionTreeService: DecisionTreeService ) => {
+            underTest = new DecisionTreeComponent( DecisionTreeService );
         } ) );
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", fakeAsync(() => {

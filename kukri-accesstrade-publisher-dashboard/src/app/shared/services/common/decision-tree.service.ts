@@ -1,20 +1,18 @@
 import { Injectable } from '@angular/core';
-import { GoogleChartConstants } from './google-chart-constants';
 import { env } from 'src/environments/environment';
+import { DecisionTreeConstants } from '../../constants/google-charts/decision-tree';
 
 declare var google: any;
-declare var require: any
 
 @Injectable()
-export class GoogleChartService {
+export class DecisionTreeService {
     googleServicePromise: any;
     wrapperPromise: any;
 
     constructor( ) {
-        let config = require( './google-chart.config.json' );
-        this.loadUrl( GoogleChartConstants.GOOGLE_CHART_LOADER_URL, () => {
+        this.loadUrl( DecisionTreeConstants.GOOGLE_CHART_LOADER_URL, () => {
             google.charts.load( 'current', {
-                packages: config.packages,
+                packages: ["wordtree"],
                 "mapsApiKey": env.googleChartApiKey
             } );
         } );
@@ -53,6 +51,7 @@ export class GoogleChartService {
             isValidComponent = eval( component );
             return isValidComponent;
         } catch ( exception ) {
+            console.log( 'Decision Tree Service check load failed: ' + exception );
         }
         return undefined;
     }

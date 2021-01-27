@@ -1,13 +1,13 @@
-import { Component, Input, SimpleChanges } from '@angular/core';
-import { GoogleChartService } from '../../services/google-chart/google-chart.service';
+import { Component, Input } from '@angular/core';
+import { DecisionTreeService } from '../../services/common/decision-tree.service';
 
 declare var google: any;
 
 @Component( {
-    selector: 'google-chart-api',
-    templateUrl: 'google-chart.component.html'
+    selector: 'decision-tree',
+    templateUrl: 'decision-tree.component.html'
 } )
-export class GoogleChartComponent {
+export class DecisionTreeComponent {
     @Input() data: any;
     @Input() chartType: string;
     @Input() options: any;
@@ -18,10 +18,10 @@ export class GoogleChartComponent {
     chartWrapperPromise: any;
     wrapper: any;
 
-    constructor( googleChartService: GoogleChartService ) {
+    constructor( decisionTreeService: DecisionTreeService ) {
         this.isLoading = true;
         this.id = 'google_chart_' + parseInt(( Math.random() * 1000 ) + '' );
-        this.chartWrapperPromise = googleChartService.getChartWrapper();
+        this.chartWrapperPromise = decisionTreeService.getChartWrapper();
     }
 
     ngOnInit() {
