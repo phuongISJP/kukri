@@ -24,7 +24,10 @@
               <single-selector name="postbackParameterType" [hasChildren]="hasParameterTypeChildren" [selectedItem]="selectedParameterType" [itemGroups]="parameterTypesForSelector"
                 (onItemChanged)="onPostbackParameterTypeChanged($event)"></single-selector>
             </div>
-            <div class="col-md-2">
+            <div *ngIf="isSubIdCustomSelected" class="col-md-5 text-info">
+              {{ customSubIdMessage | translate }}
+            </div>
+            <div *ngIf="!isSubIdCustomSelected" class="col-md-2">
               <input type="text" placeholder="name" class="form-control" name="name" [(ngModel)]="postbackParameter.name" #name="ngModel" required>
               <p *ngIf="!postbackParameter.name" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
             </div>
@@ -39,7 +42,7 @@
               <single-selector name="postbackConversionDataType" [hasChildren]="hasConversionDataTypeChildren" [selectedItem]="selectedConversionDataType" [itemGroups]="conversionDataTypesForSelector"
                 (onItemChanged)="onPostbackConversionDataTypeChanged($event)"></single-selector>
             </div>
-            <div class="col-md-1">
+            <div *ngIf="!isSubIdCustomSelected" class="col-md-1">
               <button type="button" class="btn btn-primary fa fa-plus icon small" title="Add" [disabled]="!postbackParameter.name || isParameterTypeFixedSelected && !postbackParameter.value" (click)="upsertPostbackParameter()"></button>
             </div>
           </div>

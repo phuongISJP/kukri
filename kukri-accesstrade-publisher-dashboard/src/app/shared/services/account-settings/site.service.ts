@@ -3,7 +3,7 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService, LocalizationService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item } from '../../models';
+import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item, PostbackSubId } from '../../models';
 import { localStorageName } from '../../constants';
 import {
     postbackParameterTypeName,
@@ -47,6 +47,10 @@ export class SiteService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/subids` );
     }
 
+    listPostbackSubIds(): Observable<PostbackSubId> {
+        return this.apiService.getData( `/v1/postback/subids/parameters` );
+    }
+
     updateSubIds( siteId: number, subIdGroup: SubIdGroup ): Observable<boolean> {
         return this.apiService.putDataAndExtractResult( `/v1/publishers/me/sites/${siteId}/subids`, subIdGroup );
     }
@@ -68,7 +72,7 @@ export class SiteService {
         for ( let i: number = 0; i < postbackParameters.length; i++ ) {
             if ( postbackParameters[i].name && postbackParameters[i].value ) {
                 let postbackParameterValue: string = postbackParameters[i].value;
-                if ( postbackParameterTypeName.conversionData == postbackParameters[i].type ) {
+                if ( postbackParameterTypeName.fixed != postbackParameters[i].type ) {
                     postbackParameterValue = `{${this.localizationService.localize( postbackParameterValue )}}`;
                 }
                 postbackUrl = this.updateQueryStringParameter( postbackUrl, postbackParameters[i].name, postbackParameterValue );
