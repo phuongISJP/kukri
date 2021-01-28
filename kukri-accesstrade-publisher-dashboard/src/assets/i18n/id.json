@@ -378,6 +378,9 @@
   "Custom Creatives": "Kreativitas Sendiri",
   "Text Links": "Link Teks",
   "Banners": "Banner",
+  "(Google Ads)": "(Iklan Google)",
+  "Final URL": "URL Final",
+  "Tracking Template": "Template Pelacakan",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Menampilkan/copy link teks tidak berhasil",

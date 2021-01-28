@@ -7,3 +7,4 @@ export * from './accepted-url.model';
 export * from './accepted-urls.model';
 export * from './product-feed.model';
 export * from './quick-link.model';
+export * from './creative-links.model';

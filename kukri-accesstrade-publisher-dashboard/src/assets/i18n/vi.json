@@ -379,6 +379,9 @@
   "Text Links": "Đường dẫn",
   "Banners": "Banners",
   "Size": "Kích cỡ",
+  "(Google Ads)": "(Google Ads)",
+  "Final URL": "URL sau khi hoàn thiện",
+  "Tracking Template": "URL mẫu",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Phát sinh lỗi khi hiển thị/sao chép đường dẫn",

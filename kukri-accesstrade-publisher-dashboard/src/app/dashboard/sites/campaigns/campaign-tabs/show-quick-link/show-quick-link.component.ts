@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { QuickLink, PopupConfiguration } from '../../../../../shared/models';
+import { QuickLink, PopupConfiguration, CreativeLinks } from '../../../../../shared/models';
 import { CreativeService, SiteService, LocalStorageService, PublisherAccountService } from '../../../../../shared/services';
 import { TutorialContainingPageBaseComponent } from "../../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { defaultPopupOptions, defaultPopupActionsButtonName, onboardingStatus } from "../../../../../shared/constants/";
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'show-quick-link.component.html'
@@ -12,16 +13,18 @@ import { defaultPopupOptions, defaultPopupActionsButtonName, onboardingStatus } 
 export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent {
     isLoading: boolean = false;
     alertFailSwitch: boolean;
-    alertCopiedSwitch: boolean;
     campaignId: number;
     quickLinkUrl: string;
     isGetAnAffiliateLinkPopupAllowed: boolean = false;
     firstAffiliateLinkPopupConfiguration: PopupConfiguration;
     onboardingStatus: string = '';
+    creativeLinks: CreativeLinks;
+    isCreativeLinksDisplay: boolean;
+    quickLink: QuickLink;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService,
                  protected localStorageService: LocalStorageService,
-                 private publisherAccountService: PublisherAccountService, private router: Router) {
+                 private publisherAccountService: PublisherAccountService, private router: Router, private translate: TranslateService) {
         super(localStorageService);
     }
 
@@ -29,8 +32,11 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         this.isLoading = true;
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
+        this.isCreativeLinksDisplay = false;
+        this.creativeLinks = new CreativeLinks();
         this.creativeService.getQuickLink(this.siteService.getCurrentSiteId(), Number( this.campaignId ))
             .subscribe(( quickLink: QuickLink ) => {
+                this.quickLink = quickLink;
                 this.quickLinkUrl = quickLink.affiliateLink;
                 this.isLoading = false;
             }, error => {
@@ -39,9 +45,9 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
             });
     }
     
-    onCopy( isCopied: boolean ) {
-        if ( isCopied ) {
-            this.showCopiedAlert();
+    showCreativeLinks( isSelected: boolean ) {
+        if ( isSelected ) {
+            this.showCreativeLinksModal();
             if ( this.isTutorialActivated() ) {
                 this.publisherAccountService.getOnboardingStatus().subscribe(
                     ( currentOnboardingStatus ) => {
@@ -66,10 +72,6 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
-    private showCopiedAlert(){
-        this.alertCopiedSwitch = !this.alertCopiedSwitch;
-    }
-    
     showFirstAffiliateLinkMessage(): void {
         if (this.isTutorialActivated()) {
             this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
@@ -100,5 +102,20 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
                 this.isLoading = false;
             }
         );
+    }
+
+    private closeCreativeLinks() {
+        this.isCreativeLinksDisplay = false;
+    }
+
+    private showCreativeLinksModal() {
+        this.creativeLinks = new CreativeLinks();
+        this.translate.get( 'Affiliate Link' ).subscribe(( translatedTitle: string ) => {
+            this.creativeLinks.title = translatedTitle;
+            this.creativeLinks.affiliateLink = this.quickLink.affiliateLink;
+            this.creativeLinks.trackingTemplate = this.quickLink.trackingTemplate;
+            this.creativeLinks.finalUrl = this.quickLink.finalUrl;
+            this.isCreativeLinksDisplay = true;
+        });
     }
 }
