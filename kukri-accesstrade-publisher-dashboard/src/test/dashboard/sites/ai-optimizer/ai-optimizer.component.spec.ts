@@ -1,0 +1,198 @@
+import { AiOptimizerConditions } from '../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
+import { async, inject, TestBed } from '@angular/core/testing';
+import { Observable, of } from 'rxjs';
+import { Item, ItemGroup } from 'src/app/shared/models/common';
+import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
+
+import { AiOptimizerComponent } from '../../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
+import { periodFrom, periodTo } from 'src/app/shared/constants/ai-optimizer/ai-optimizer';
+
+class MockCampaignService {
+
+    listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
+        return null;
+    }
+}
+
+class MockDateRangePickerService {
+    generateDateTimeInMinuteRangePickerOptions(): void { }
+}
+
+class MockMomentService {
+
+    getMomentStartDateOfThisMonth(): string {
+        return '';
+    }
+    getDateToday(): string {
+        return '';
+    }
+    getDateTimeToday(): string {
+        return '';
+    }
+    formatDateTime( momentDate: any ) {
+        return '';
+    }
+}
+
+class MockSiteService {
+
+    getCurrentSiteId() {
+    }
+}
+
+describe( 'AiOptimizerComponent Test', () => {
+    let underTest: AiOptimizerComponent;
+    let mockCampaignService: MockCampaignService = new MockCampaignService();
+    let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
+    let mockMomentService: MockMomentService = new MockMomentService();
+    let mockSiteService: MockSiteService = new MockSiteService();
+
+    beforeEach( async(() => {
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
+                { provide: MomentService, useValue: mockMomentService },
+            ]
+        } )
+            .compileComponents();
+    } ) );
+
+    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService], ( siteService: SiteService,
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+    ) => {
+        underTest = new AiOptimizerComponent( siteService,
+            campaignService,
+            dateRangePickerService,
+            momentService )
+    } ) );
+
+    it( 'Method initConditions SHOULD work correctly WHEN called', () => {
+        // given
+        const startDateOfThisMonth = '1538319600000';
+        const fromDate = '2018-10-01';
+        const toDate = '2018-10-17';
+        spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
+        spyOn( mockMomentService, 'formatDateTime' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate );
+        spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( toDate );
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect( fromDate ).toBe( underTest.fromDateTime );
+        expect( toDate ).toBe( underTest.toDateTime );
+        const conditions = underTest.conditions;
+        expect ( conditions).not.toBeNull;
+        expect( fromDate ).toBe( conditions.fromDate );
+        expect( toDate ).toBe( conditions.toDate );
+    } );
+
+    it( 'Method initDateRangePicker SHOULD work correctly WHEN called', () => {
+        // given
+        const fromDate = '2018-10-01';
+        const toDate = '2018-10-17';
+        spyOn( mockDateRangePickerService, 'generateDateTimeInMinuteRangePickerOptions' ).withArgs( fromDate, toDate, periodFrom, periodTo ).and.returnValue( 1 );
+
+        // when
+        underTest.initDateRangePicker( fromDate, toDate );
+
+        // then
+        expect( mockDateRangePickerService.generateDateTimeInMinuteRangePickerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
+        expect( underTest.dateRangePicker ).toBe( 1 );
+    } );
+
+    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDateTime method WHEN called', () => {
+        // given
+        underTest.conditions = new AiOptimizerConditions( '', '' );
+        let momentRange: any = {};
+        momentRange.start = '2019-05-01';
+        momentRange.end = '2019-06-01';
+        let expectedFromDate: string = '2019-05-01';
+        let expectedToDate: string = '2019-06-01';
+
+        spyOn( mockMomentService, 'formatDateTime' ).and.callFake(( time: string ) => {
+            if ( time == momentRange.start ) {
+                return expectedFromDate;
+            } else if ( time == momentRange.end ) {
+                return expectedToDate;
+            }
+        } );
+
+        // when
+        underTest.onDateRangeSelected( momentRange );
+
+        // then
+        expect( momentRange.start ).toBe( underTest.fromDateTime );
+        expect( momentRange.end ).toBe( underTest.toDateTime );
+        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
+        expect( underTest.conditions.toDate ).toBe( expectedToDate );
+        expect( mockMomentService.formatDateTime ).toHaveBeenCalledTimes( 2 );
+    } );
+
+    it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN API call is successful', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        underTest.conditions = new AiOptimizerConditions( '', '' );
+        const currentSiteId: number = 2;
+        spyOn( mockCampaignService, 'listAffiliatedCampaignsName' ).and.returnValue( of( campaigns ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( of( currentSiteId ) );
+
+        // when
+        underTest.loadCampaigns();
+
+        // then
+        expect( mockCampaignService.listAffiliatedCampaignsName ).toHaveBeenCalled();
+        expect( underTest.campaignsForSelector ).toBe( campaigns );
+        expect( underTest.isFailed ).toBeFalsy();
+    } );
+
+    it( 'Method onCampaignChanged SHOULD set correct selectedCampaign WHEN selectedCampaign is not null', () => {
+        // given
+        const selectedCampaign: Item = new Item( 'test', 1 );
+        underTest.conditions = new AiOptimizerConditions( '', '' );
+        underTest.isAnalyzeClicked = true;
+
+        // when
+        underTest.onCampaignChanged( selectedCampaign );
+
+        // then
+        expect( underTest.selectedCampaign ).toBe( selectedCampaign );
+        expect( underTest.conditions.selectedCampaignId ).toBe( 1 );
+        expect( underTest.conditions.selectedCampaignName ).toBe( 'test' );
+        expect( underTest.isAnalyzeClicked ).toBeFalsy();
+
+    } );
+
+    it( 'Method onCampaignChanged SHOULD set null WHEN selectedCampaign is null', () => {
+        // given
+        const selectedCampaign = null;
+        underTest.conditions = new AiOptimizerConditions( '', '' );
+        underTest.isAnalyzeClicked = true;
+
+        // when
+        underTest.onCampaignChanged( selectedCampaign );
+
+        // then
+        expect( underTest.selectedCampaign ).toBeNull();
+        expect( underTest.conditions.selectedCampaignId ).toBeNull();
+        expect( underTest.conditions.selectedCampaignName ).toBeNull();
+        expect( underTest.isAnalyzeClicked ).toBeFalsy();
+    } );
+
+    it( 'Method analyze SHOULD work correctly WHEN called', () => {
+        // given
+        spyOn( underTest, 'saveConditions' ).and.stub();
+        underTest.isAnalyzeClicked = false;
+
+        // when
+        underTest.analyze();
+
+        // then
+        expect( underTest.saveConditions ).toHaveBeenCalled();
+        expect( underTest.isAnalyzeClicked ).toBeTruthy();
+    } );
+} );

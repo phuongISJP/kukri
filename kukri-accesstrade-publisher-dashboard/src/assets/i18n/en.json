@@ -672,5 +672,12 @@
   "Traffic": "Traffic",
   "Lead Generation": "Lead Generation",
 
-  "TOOLS": "TOOLS"
+  "TOOLS": "TOOLS",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "Click Period",
+  "Approved EPC": "Approved EPC",
+  "Analyze": "Analyze",
+  "Approval Rate": "Approval Rate",
+  "Transaction Amount": "Transaction Amount"
 }

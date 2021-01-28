@@ -671,5 +671,12 @@
   "Traffic": "トラフィック",
   "Lead Generation": "リードジェネレーション",
 
-  "TOOLS": "ツール"
+  "TOOLS": "ツール",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "クリック期間",
+  "Approved EPC": "承認済EPC",
+  "Analyze": "分析",
+  "Approval Rate": "承認率",
+  "Transaction Amount": "売上"
 }

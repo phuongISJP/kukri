@@ -671,5 +671,12 @@
   "Traffic": "Trafik",
   "Lead Generation": "Lead Generation",
 
-  "TOOLS": "APLIKASI"
+  "TOOLS": "APLIKASI",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "Periode klik",
+  "Approved EPC": "EPC yang diterima",
+  "Analyze": "Analisis",
+  "Approval Rate": "Persentase persetujuan",
+  "Transaction Amount": "Jumlah transaksi"
 }

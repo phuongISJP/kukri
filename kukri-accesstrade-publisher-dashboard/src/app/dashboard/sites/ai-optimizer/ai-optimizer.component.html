@@ -1,0 +1,42 @@
+<div class="col-md-12">
+  <div class="panel background mb20 table-responsive">
+    <div class="panel-heading">
+      <h4>{{"Ai Optimizer" | translate}}</h4>
+    </div>
+    <div class="panel-body">
+      <form role="form" class="form-horizontal ng-pristine ng-valid">
+        <div class="form-group">
+          <label class="col-md-1 control-label">{{"Click Period" | translate}}</label>
+          <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
+            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
+          </div>
+          <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
+          <div class="col-md-3">
+            <single-autocomplete required name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
+            <p *ngIf="!selectedCampaign" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+          </div>
+        </div>
+        <div class="row">
+          <label class="col-md-1 control-label">{{"KPI" | translate}}</label>
+          <div class="col-md-6 control-label">
+            <div class="ui-radio ui-radio-success text-left">
+              <label class="ui-radio-inline"  *ngFor="let type of kpiTypes">
+                <input type="radio" name="selectedKpiBase" value="{{type.name}}" [(ngModel)]="conditions.selectedKpiBase">
+                <span>{{type.value | translate}}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-xs-12 col-md-8 control-label mt20-xs text-right">
+            <button class="btn btn-success w100-xs" type="button" (click)="analyze()" [disabled]="!isCampaignSelected()">{{"Analyze" | translate}}</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="panel-body table-responsive scroll-y-auto-xs" id="wordTree" *ngIf="isAnalyzeClicked">
+      <decision-tree [chartType]="'WordTree'" [data]="dataMap['WORDTREE_DATA']" [options] ="dataMap['WORDTREE_OPTIONS']" ></decision-tree>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

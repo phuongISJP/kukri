@@ -1,3 +1,4 @@
+import { minutesIncrement } from './../../constants/ai-optimizer/ai-optimizer';
 import { Injectable } from '@angular/core';
 import {
     reportMinDate,
@@ -5,6 +6,7 @@ import {
     monthlyReportMaxDays,
     maximumNumberOfFutureMonths
 } from '../../constants';
+import { aiOptimizerMinDate } from '../../constants/ai-optimizer/ai-optimizer';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -119,6 +121,40 @@ export class DateRangePickerService {
                 }
             },
             date: date
+        };
+    }
+    /**
+     * Generate the date time range in minute picker options.
+     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param {number} periodFrom period day from
+     * @param {number} periodTo period day to
+     * @return {any} Date range picker settings
+     */
+    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate( startDate ),
+                endDate: this.momentService.getMomentDate( endDate ),
+                minDate: this.momentService.getMomentDate(aiOptimizerMinDate),
+                maxDate: this.momentService.getMomentDateDaysBefore( periodTo ),
+                dateLimit: {
+                    days: periodFrom
+                },
+                opens: "center",
+                buttonClasses: ["btn"],
+                format: this.momentService.defaultDateTimeFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.dateTimeInMinuteFormat
+                },
+                alwaysShowCalendars: true,
+                timePicker: true,
+                timePicker24Hour: true,
+                timePickerIncrement: minutesIncrement
+            },
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.dateTimeInMinuteFormat )
         };
     }
 }
