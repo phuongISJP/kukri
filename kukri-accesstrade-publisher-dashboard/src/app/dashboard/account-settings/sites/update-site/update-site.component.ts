@@ -5,6 +5,7 @@ import {
     siteCategoryLimit,
     siteTypes,
     hasSiteTypeChildren,
+    facebookUrl,
     traffics,
     hasTrafficChildren,
     leadGenerations,
@@ -38,6 +39,7 @@ export class UpdateSiteComponent {
     site: Site = new Site();
     isLoading: boolean = false;
     isFailed: boolean = false;
+    isFailedAccessUrl = false;
 
     constructor(
         private router: Router,
@@ -134,5 +136,28 @@ export class UpdateSiteComponent {
 
     onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
         this.selectedLeadGeneration = selectedLeadGeneration;
+    }
+
+    validateSiteUrl() {
+        if ( this.isFacebookUrl() ) {
+            this.update();
+        } else {
+            this.siteService.isAvailableUrl( this.site.url ).subscribe(
+                ( isAccessableUrl: boolean ) => {
+                    if ( isAccessableUrl ) {
+                        this.update();
+                    } else {
+                        this.isFailedAccessUrl = true;
+                    }
+                } );
+        }
+    }
+
+    onSiteUrlChanged(){
+        this.isFailedAccessUrl = false;
+    }
+
+    isFacebookUrl(): boolean {
+        return this.site.url.startsWith(facebookUrl);
     }
 }

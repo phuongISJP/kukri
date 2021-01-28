@@ -8,7 +8,8 @@ import {
     traffics,
     hasTrafficChildren,
     leadGenerations,
-    hasLeadGenerationChildren
+    hasLeadGenerationChildren,
+    facebookUrl
 } from '../../../../shared/constants';
 import { Item, ItemGroup, Site } from '../../../../shared/models';
 import { CategoryService, SiteService } from '../../../../shared/services';
@@ -22,7 +23,7 @@ export class CreateSiteComponent {
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
     siteCategoryLimit: number = siteCategoryLimit;
-    
+
     siteTypeGroups: ItemGroup[] = siteTypes;
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     selectedType: ItemGroup = siteTypes[0];
@@ -38,6 +39,7 @@ export class CreateSiteComponent {
     site: Site = new Site();
     isLoading: boolean = false;
     isFailed: boolean = false;
+    isFailedAccessUrl = false;
 
     constructor(
         private router: Router,
@@ -58,7 +60,7 @@ export class CreateSiteComponent {
     onCategoryChanged(selectedCategories: ItemGroup[]) {
         this.selectedCategories = selectedCategories;
     }
-    
+
     create() {
         this.isLoading = true;
         this.isFailed = false;
@@ -94,5 +96,28 @@ export class CreateSiteComponent {
 
     onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
         this.selectedLeadGeneration = selectedLeadGeneration;
+    }
+
+    validateSiteUrl() {
+        if ( this.isFacebookUrl() ) {
+            this.create();
+        } else {
+            this.siteService.isAvailableUrl( this.site.url ).subscribe(
+                ( isAccessableUrl: boolean ) => {
+                    if ( isAccessableUrl ) {
+                        this.create();
+                    } else {
+                        this.isFailedAccessUrl = true;
+                    }
+                } );
+        }
+    }
+
+    onSiteUrlChanged() {
+        this.isFailedAccessUrl = false;
+    }
+
+    isFacebookUrl(): boolean {
+        return this.site.url.startsWith( facebookUrl );
     }
 }

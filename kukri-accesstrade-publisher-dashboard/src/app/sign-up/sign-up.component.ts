@@ -26,6 +26,7 @@ import {
     JwtService,
     LocalizationService,
     LocalStorageService,
+    SiteService,
     StringService,
 } from '../shared/services';
 import { env } from '../../environments/environment';
@@ -65,6 +66,7 @@ export class SignUpComponent {
     lastName: string = ''
     isDisplay: boolean = true;
     facebookUrl: string = facebookUrl;
+    isFailedAccessUrl: boolean = false;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -72,6 +74,7 @@ export class SignUpComponent {
                  private authService: AuthService,
                  private countryService: CountryService,
                  private campaignService: CampaignService,
+                 private siteService: SiteService,
                  private localStorageService: LocalStorageService,
                  private localizationService: LocalizationService,
                  private jwtService: JwtService,
@@ -137,15 +140,15 @@ export class SignUpComponent {
 
         this.executeGrecaptcha().then(token => {
             let account: SignUpIndividual = this.createSignUpIndividual( token );
-            this.authService.signUpIndividual( account ).subscribe(
-                ( isSignedUp: boolean ) => {
-                    this.signIn( account.email, this.password );
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
+                this.authService.signUpIndividual( account ).subscribe(
+                    ( isSignedUp: boolean ) => {
+                        this.signIn( account.email, this.password );
+                    },
+                    error => {
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    }
+                );
         });
     }
 
@@ -207,6 +210,7 @@ export class SignUpComponent {
     }
 
     updateSiteUrl() {
+        this.isFailedAccessUrl = false;
         const indexOfProtocol = this.siteUrl.indexOf( '://' );
         if ( indexOfProtocol > 0 ) {
             const protocolUrl = this.siteUrl.substring( 0, indexOfProtocol );
@@ -334,5 +338,31 @@ export class SignUpComponent {
             account.siteName = this.siteName;
         }
         return account;
+    }
+
+    validateCorporationSiteUrl() {
+        this.siteService.isAvailableUrl( this.fullSiteUrl ).subscribe(
+            ( isAccessableUrl: boolean ) => {
+                if ( isAccessableUrl ) {
+                    this.signUpCorporation();
+                } else {
+                    this.isFailedAccessUrl = true;
+                }
+            } );
+    }
+
+    validateIndividualSiteUrl() {
+        if ( this.selectedSite == '0' ) {
+            this.signUpIndividual();
+        } else {
+            this.siteService.isAvailableUrl( this.fullSiteUrl ).subscribe(
+                ( isAccessableUrl: boolean ) => {
+                    if ( isAccessableUrl ) {
+                        this.signUpIndividual();
+                    }else{
+                        this.isFailedAccessUrl = true;
+                    }
+                } );
+        }
     }
 }

@@ -6,6 +6,7 @@ import {
     CampaignService,
     CountryService,
     Country,
+    SiteService,
     SignUpIndividual,
     SignUpCorporation,
     TrackingDetails,
@@ -60,6 +61,12 @@ class MockCampaignService {
     }
 }
 
+class MockSiteService {
+    isAvailableUrl(siteUrl: string){
+        return null;
+    }
+}
+
 class MockLocalizationService {
     init(){
     }
@@ -95,6 +102,7 @@ describe( 'SignUpComponent Test', () => {
     const mockAuthService = new MockAuthService();
     const mockCountryService = new MockCountryService();
     const mockCampaignService = new MockCampaignService();
+    const mockSiteService = new MockSiteService();
     const mockLocalizationService = new MockLocalizationService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockJwtService = new MockJwtService();
@@ -141,6 +149,7 @@ describe( 'SignUpComponent Test', () => {
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: SiteService, useValue: mockSiteService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: JwtService, useValue: mockJwtService },
@@ -150,13 +159,13 @@ describe( 'SignUpComponent Test', () => {
         });
     });
 
-    beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
+    beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, SiteService, LocalStorageService,
             LocalizationService, JwtService, Renderer2, CryptoService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
-          authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
+          authService: AuthService, countryService: CountryService, campaignService: CampaignService, siteService:SiteService, localStorageService: LocalStorageService,
           localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2, cryptoService: CryptoService ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2, cryptoService );
+                authService, countryService, campaignService, siteService, localStorageService, localizationService, jwtService, renderer2, cryptoService );
         } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
@@ -462,6 +471,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     });
 
     it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN site scheme is https', () => {
@@ -484,6 +494,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     });
 
     it( 'Method updateSiteUrl SHOULD set correct values to siteUrl, siteUrlScheme, and fullSiteUrl WHEN protocol has case sensitive', () => {
@@ -502,6 +513,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.siteUrlScheme ).toEqual( expectedSiteUrlScheme );
         expect( underTest.siteUrl ).toEqual( expectedSiteUrl );
         expect( underTest.fullSiteUrl ).toEqual( expectedFullSiteUrl );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
     it( 'Method updateSiteName SHOULD not set site name WHEN site name is not empty and full site url is valid', () => {
@@ -724,6 +736,80 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.lastName ).toBe( lastName );
         expect( actual.siteUrl ).toBe( 'https://facebook.com/facebookUserName' );
         expect( actual.siteName ).toBe( 'firstName lastName' );
+    } );
+
+    it( 'Method validateCorporationSiteUrl SHOULD not call signUpCorporation WHEN site url is not accessible', () => {
+        // given
+        underTest.fullSiteUrl = fullSiteUrl;
+        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( false )  );
+        spyOn( underTest, 'signUpCorporation' ).and.stub();
+
+        // when
+        const actual = underTest.validateCorporationSiteUrl();
+
+        // then
+        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( underTest.signUpCorporation ).not.toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+    } );
+
+    it( 'Method validateCorporationSiteUrl SHOULD call signUpCorporation WHEN site url is accessible', () => {
+        // given
+        underTest.fullSiteUrl = fullSiteUrl;
+        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'signUpCorporation' ).and.stub();
+
+        // when
+        const actual = underTest.validateCorporationSiteUrl();
+
+        // then
+        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( underTest.signUpCorporation ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
+    } );
+
+    it( 'Method validateCorporationSiteUrl SHOULD call signUpIndividual WHEN selected site is zero', () => {
+        // given
+        underTest.selectedSite = '0';
+        spyOn( underTest, 'signUpIndividual' ).and.stub();
+
+        // when
+        const actual = underTest.validateIndividualSiteUrl();
+
+        // then
+        expect( underTest.signUpIndividual ).toHaveBeenCalled();
+    } );
+
+    it( 'Method validateCorporationSiteUrl SHOULD not call signUpIndividual WHEN site url is not accessible', () => {
+        // given
+        underTest.selectedSite = '1';
+        underTest.fullSiteUrl = fullSiteUrl;
+        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, 'signUpIndividual' ).and.stub();
+
+        // when
+        const actual = underTest.validateIndividualSiteUrl();
+
+        // then
+        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( underTest.signUpIndividual ).not.toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+    } );
+
+    it( 'Method validateCorporationSiteUrl SHOULD call signUpIndividual WHEN site url is accessible', () => {
+        // given
+        underTest.selectedSite = '1';
+        underTest.fullSiteUrl = fullSiteUrl;
+        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'signUpIndividual' ).and.stub();
+
+        // when
+        const actual = underTest.validateIndividualSiteUrl();
+
+        // then
+        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( underTest.signUpIndividual ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
     function setUpSignUpCorporation() {

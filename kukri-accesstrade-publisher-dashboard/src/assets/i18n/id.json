@@ -25,6 +25,7 @@
   "Required": "Diharuskan",
   "Email is not correct": "Alamat email salah",
   "URL is not correct": "URL salah",
+  "URL is not accessible": "URL tidak dapat diakses",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Tanggal",
