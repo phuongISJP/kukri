@@ -28,7 +28,7 @@ export class UpdatePostbackComponent {
     postbackUrl: string;
     postbackParameter: PostbackParameter = new PostbackParameter();
     postbackParameters: PostbackParameter[];
-    private customSubIdMessage: string;
+    customSubIdMessage: string;
 
     // Parameter types selector
     parameterTypesForSelector: ItemGroup[] = [];
