@@ -107,7 +107,7 @@ export class PaymentsComponent {
 
     confirmPaymentConfirmationRequest( payment: Payment ) {
         let parametersLocalization: { [key: string]: string } = {};
-        parametersLocalization[ PaymentLocalizationParameterNames.paymentDate ] = payment.paymentDate;
+        parametersLocalization[ PaymentLocalizationParameterNames.paymentDate ] = payment.invoiceNumber;
 
         this.localizationService.localizeWithParameters( PaymentLocalizationNames.confirmPayment, parametersLocalization ).subscribe(
             localizedContent => {
@@ -228,8 +228,8 @@ export class PaymentsComponent {
 
     download(): void {
         this.isLoading = true;
-        let targetDates: string[] = this.createTargetDates();
-        this.paymentsService.downloadInvoice( targetDates ).subscribe(
+        let targetInvoiceNumbers: string[] = this.createTargetInvoiceNumbers();
+        this.paymentsService.downloadInvoice( targetInvoiceNumbers ).subscribe(
             result => {
                 this.errorMessage = '';
                 this.isLoading = false;
@@ -241,15 +241,14 @@ export class PaymentsComponent {
         );
     }
 
-    createTargetDates(): string[] {
-        let targetDates: string[] = [];
+    createTargetInvoiceNumbers(): string[] {
+        let targetInvoiceNumbers: string[] = [];
         for ( let payment of this.payments ) {
-            if ( this.checkOptions[payment.paymentDate]
-                && targetDates.indexOf( payment.paymentDate ) === -1 ) {
-                targetDates.push( payment.paymentDate );
+            if ( targetInvoiceNumbers.indexOf( payment.invoiceNumber ) === -1 ) {
+                targetInvoiceNumbers.push( payment.invoiceNumber );
             }
         }
-        return targetDates;
+        return targetInvoiceNumbers;
     }
 
     private resetMessages() {
