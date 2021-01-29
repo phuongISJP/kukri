@@ -16,28 +16,27 @@
       </td>
       <td class="hidden-xs position-abs">
         <h3 *ngIf="quickLinkUrl" class="mb0 mt0">
-          <button class="btn btn-info fa fa-copy icon" title='{{"Copy" | translate}}' type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapYes])"
-              [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"></button>
+          <button class="btn btn-info fa fa-link icon" title='{{"Get Code" | translate}}' type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapCopy])"
+              [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapGetCode])"></button>
         </h3>
-        <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
-            [message]="'Click Copy button.'" [additionalClass]="'tooltip-lg'"></tutorial-tooltip>
-        <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
+        <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapGetCode]"
+            [message]="'Click Get Code button.'" [additionalClass]="'tooltip-lg'"></tutorial-tooltip>
+        <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapGetCode]" [switchStatus]="switchTutorial"></tutorial-overlay>
       </td>
     </tr>
     <tr class="visible-xs">
       <td class="border-top-0-xs">
         <div class="text-center">
-          <button class="btn btn-primary w100-xs" type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapYes])"
-              [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])">{{"Copy" | translate}}</button>
-          <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
-            [message]="'Tap Copy button.'">
+          <button class="btn btn-primary w100-xs" type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapCopy])"
+              [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapGetCode])">{{"Get Code" | translate}}</button>
+          <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapGetCode]"
+            [message]="'Tap Get Code button.'">
           </tutorial-tooltip>
-          <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
+          <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapGetCode]" [switchStatus]="switchTutorial"></tutorial-overlay>
         </div>
       </td>
     </tr>
   </tbody>
 </table>
 <loader [isLoaderVisible]="isLoading"></loader>
-<popup [popupConfiguration]="firstAffiliateLinkPopupConfiguration" (confirmPopup)="handleGetAnAffiliateLinkPopupResult($event)" [isVisible]="isGetAnAffiliateLinkPopupAllowed" [isPopupOk]="isGetAnAffiliateLinkPopupAllowed" ></popup>
 <creative-links [creativeLink]="creativeLinks" (closeCreativeLinks)="closeCreativeLinks()" [isVisible]="isCreativeLinksDisplay" ></creative-links>

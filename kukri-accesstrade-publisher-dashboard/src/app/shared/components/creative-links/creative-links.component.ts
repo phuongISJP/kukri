@@ -1,13 +1,17 @@
 import {Component, Input, EventEmitter, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { CreativeLinks } from "../../models/campaigns/creatives/creative-links.model";
+import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial-containing-page-base/tutorial-containing-page-base.component";
+import { LocalStorageService, PublisherAccountService } from "../../services/";
+import { onboardingStatus, defaultPopupActionsButtonName, defaultPopupOptions } from "../../constants";
+import { PopupConfiguration, CreativeLinks } from '../../models';
+import { Router } from '@angular/router';
 
 @Component( {
     selector: 'creative-links',
     templateUrl: './creative-links.component.html'
 } )
 
-export class CreativeLinksComponent {
+export class CreativeLinksComponent extends TutorialContainingPageBaseComponent {
     isVisible: boolean = false;
     copiedLink: string;
     alertAffiliateCopiedSuccessSwitch: boolean;
@@ -17,6 +21,9 @@ export class CreativeLinksComponent {
     alertTrackingTemplateCopiedSuccessSwitch: boolean;
     alertFinalUrlCopiedSuccessSwitch: boolean;
     isAlertWarningSwitch: boolean;
+    isLoading: boolean = false;
+    firstAffiliateLinkPopupConfiguration: PopupConfiguration;
+    isGetAnAffiliateLinkPopupAllowed: boolean = false
     @Input() creativeLink: CreativeLinks;
 
     @Input( 'isVisible' )
@@ -31,8 +38,17 @@ export class CreativeLinksComponent {
 
     @Output() closeCreativeLinks = new EventEmitter<boolean>();
 
-    constructor( private translate: TranslateService ) {
+    constructor( private translate: TranslateService,
+        protected localStorageService: LocalStorageService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router ) {
+        super( localStorageService );
     }
+
+    ngOnInit() {
+        this.isGetAnAffiliateLinkPopupAllowed = false;
+        this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
+    }       
 
     onCopy( isCopied: boolean, copiedLink: string ) {
         if ( isCopied ) {
@@ -46,7 +62,14 @@ export class CreativeLinksComponent {
     showCopiedSuccessAlert() {
         switch ( this.copiedLink ) {
             case this.creativeLink.affiliateLink:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+                this.isLoading = true;
+                if ( this.isTutorialActivated() ) {
+                    this.executeTutorialSteps();
+                }
+                else {
+                    this.isLoading = false;
+                    this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+                }
                 break;
             case this.creativeLink.textLink:
                 this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
@@ -71,5 +94,52 @@ export class CreativeLinksComponent {
 
     closeModal() {
         this.closeCreativeLinks.emit( true );
+    }
+
+    executeTutorialSteps() {
+        this.publisherAccountService.getOnboardingStatus().subscribe(
+            ( currentOnboardingStatus ) => {
+                if ( currentOnboardingStatus == onboardingStatus.affiliateLinkRetrieved ) {
+                    this.endApplyCampaignTutorial();
+                    this.isLoading = false;
+                    this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+                } else {
+                    this.updateOnboardingStatus( onboardingStatus.affiliateLinkRetrieved );
+                }
+            }, error => {
+                this.isLoading = false;
+                this.showCopiedFailedAlert();
+            }
+        );
+    }
+
+    updateOnboardingStatus( status: string ) {
+        this.publisherAccountService.updateOnboardingStatus( status ).subscribe(
+            () => {
+                this.isLoading = false;
+                this.showFirstAffiliateLinkMessage();
+                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+            },
+            error => {
+                this.isLoading = false;
+                this.showCopiedFailedAlert();
+            }
+        );
+    }
+
+    showFirstAffiliateLinkMessage(): void {
+        this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
+        this.firstAffiliateLinkPopupConfiguration.title = "Congratulations!";
+        this.firstAffiliateLinkPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        const messages = ['You got the affiliate link to promote the campaign on your website.', 'Please add it to your site and lead site visitors to click and purchase on merchant site.']
+        this.firstAffiliateLinkPopupConfiguration.messgaes = messages;
+        this.firstAffiliateLinkPopupConfiguration.actionConfirmationButtonClass = '';
+        this.isGetAnAffiliateLinkPopupAllowed = true;
+    }
+
+    handleGetAnAffiliateLinkPopupResult( isConfirmed: boolean ): void {
+        this.isGetAnAffiliateLinkPopupAllowed = false;
+        this.endApplyCampaignTutorial();
+        this.router.navigate( ['/dashboard'] );
     }
 }
