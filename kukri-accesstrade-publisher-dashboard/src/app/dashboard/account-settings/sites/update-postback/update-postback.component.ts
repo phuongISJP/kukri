@@ -230,12 +230,12 @@ export class UpdatePostbackComponent {
 
     onPostbackSubIdDataChanged( selectedSubIdData: ItemGroup ): void {
         this.selectedSubIdData = selectedSubIdData;
-        this.postbackParameter.value = this.selectedSubIdData.name;
+        this.postbackParameter.value = this.selectedSubIdData.value.toString();
     }
 
     onPostbackConversionDataTypeChanged( selectedConversionDataType: ItemGroup ): void {
         this.selectedConversionDataType = selectedConversionDataType;
-        this.postbackParameter.value = this.selectedConversionDataType.name;
+        this.postbackParameter.value = this.selectedConversionDataType.value.toString();
     }
 
     generatePostbackUrl(): void {
@@ -281,7 +281,7 @@ export class UpdatePostbackComponent {
         }
     }
 
-    translatePostbackParameter(parameters: ItemGroup[]) {
+    translatePostbackParameter( parameters: ItemGroup[] ) {
         let index = 0;
         for ( let parameter of parameters ) {
             let newParameter = Object.create( parameter );
@@ -291,10 +291,10 @@ export class UpdatePostbackComponent {
     }
 
     translatePostbackParameterSelectorName() {
-        this.translatePostbackParameter(this.conversionDataTypesForSelector);
-        this.translatePostbackParameter(this.utmSubIds);
-        this.translatePostbackParameter(this.targetSubIds);
-        this.translatePostbackParameter(this.optSubIds);
+        this.translatePostbackParameter( this.conversionDataTypesForSelector );
+        this.translatePostbackParameter( this.utmSubIds );
+        this.translatePostbackParameter( this.targetSubIds );
+        this.translatePostbackParameter( this.optSubIds );
     }
 
     sortCore: any = function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
@@ -311,10 +311,10 @@ export class UpdatePostbackComponent {
 
     sortPostbackParameterSelector() {
         this.translatePostbackParameterSelectorName();
-        this.conversionDataTypesForSelector.sort(this.sortCore);
-        this.utmSubIds.sort(this.sortCore);
-        this.targetSubIds.sort(this.sortCore);
-        this.optSubIds.sort(this.sortWithEmbeddedNumber);
+        this.conversionDataTypesForSelector.sort( this.sortCore );
+        this.utmSubIds.sort( this.sortCore );
+        this.targetSubIds.sort( this.sortCore );
+        this.optSubIds.sort( this.sortWithEmbeddedNumber );
     }
 
     sortWithEmbeddedNumber: any = function( itemGroupA: ItemGroup, itemGroupB: ItemGroup ) {

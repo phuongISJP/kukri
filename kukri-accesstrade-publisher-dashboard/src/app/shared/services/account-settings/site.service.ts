@@ -48,7 +48,7 @@ export class SiteService {
     }
 
     listPostbackSubIds(): Observable<PostbackSubId> {
-        return this.apiService.getData( `/v1/postback/subids` );
+        return this.apiService.getData( `/v1/postback/sub-ids` );
     }
 
     updateSubIds( siteId: number, subIdGroup: SubIdGroup ): Observable<boolean> {
