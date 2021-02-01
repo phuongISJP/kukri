@@ -49,6 +49,7 @@
   "change": "Change",
   "rate of change": "Rate of change",
   "refereeId": "Referee ID",
+  "refereeStatus": "Status",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Resend Activation Link",
@@ -523,7 +524,9 @@
   "Failed to show/copy the invitation URL": "Failed to show/copy the invitation URL.",
   "Referee Performance": "Referee Performance",
   "Referee Registration Date": "Referee Registration Date",
-
+  "activated": "activated",
+  "not activated": "not activated",
+	
   "Support": "Support",
   "Inquiry": "Inquiry",
   "Message": "Message",
