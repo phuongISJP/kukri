@@ -70,18 +70,18 @@ describe( "PaymentsService Test", () => {
 
     it( "Method downloadInvoice SHOULD return correct response WHEN target date size is greater than one", () => {
         // given
-        const targetDates: string[] = ['2019-10-05', '2019-11-12'];
+        const targetInvoiceNumbers: string[] = ['Invoice1', 'Invoice2'];
         const zipFileName = 'createZipFileName';
         spyOn( underTest, 'createZipFileName' ).and.returnValue( zipFileName );
         spyOn( underTest, 'createExcelFileName' ).and.stub();
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        const actual = underTest.downloadInvoice( targetDates );
+        const actual = underTest.downloadInvoice( targetInvoiceNumbers );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-                '/v1/publishers/me/payment/invoice?targetDates=2019-10-05|2019-11-12',
+                '/v1/publishers/me/payment/invoice?targetInvoiceNumbers=Invoice1|Invoice2',
                 zipFileName, zipFileMIMEType);
         expect( underTest.createZipFileName ).toHaveBeenCalled();
         expect( underTest.createExcelFileName ).not.toHaveBeenCalled();
@@ -89,18 +89,18 @@ describe( "PaymentsService Test", () => {
 
     it( "Method downloadInvoice SHOULD return correct response WHEN target date size is one", () => {
         // given
-        const targetDates: string[] = ['2019-11-12'];
+        const targetInvoiceNumbers: string[] = ['Invoice1'];
         const excelFileName = 'excelFileName';
         spyOn( underTest, 'createZipFileName' ).and.stub();
         spyOn( underTest, 'createExcelFileName' ).and.returnValue( excelFileName );
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        const actual = underTest.downloadInvoice( targetDates );
+        const actual = underTest.downloadInvoice( targetInvoiceNumbers );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-                '/v1/publishers/me/payment/invoice?targetDates=2019-11-12',
+                '/v1/publishers/me/payment/invoice?targetInvoiceNumbers=Invoice1',
                 excelFileName, excelFileMIMEType);
         expect( underTest.createExcelFileName ).toHaveBeenCalled();
         expect( underTest.createZipFileName ).not.toHaveBeenCalled();
