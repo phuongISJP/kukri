@@ -49,7 +49,7 @@ export class ShowPostbackComponent {
     private localizeConversionData() {
         for ( let index in this.postback.postbackParameters ) {
             this.localizedPostbankParameters[ index ] = JSON.parse( JSON.stringify( this.postback.postbackParameters[ index ] ) );
-            if ( this.localizedPostbankParameters[ index ].type == postbackParameterTypeName.conversionData ) {
+            if ( this.localizedPostbankParameters[ index ].type != postbackParameterTypeName.fixed ) {
                 this.localizedPostbankParameters[ index ].value = this.localizationService.localize( this.localizedPostbankParameters[ index ].value );
             }
             this.localizedPostbankParameters[ index ].type = this.localizationService.localize( this.localizedPostbankParameters[ index ].type );

@@ -14,3 +14,11 @@ export class SubIdGroup {
 
     constructor() { }
 }
+
+export class PostbackSubId {
+    public utmSubIds: string[] = [];
+    public targetSubIds: string[] = [];
+    public optSubIds: string[] = [];
+
+    constructor() { }
+}
