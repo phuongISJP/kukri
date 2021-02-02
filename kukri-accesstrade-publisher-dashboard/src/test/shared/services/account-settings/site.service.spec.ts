@@ -7,7 +7,7 @@ import { Assert } from 'src/test/assert';
 import { Http } from '@angular/http';
 
 export class MockApiService {
-    postDataAndExtractDataWithoutJwt(): Observable<any> {
+    getDataAndExtractDataWithoutJwt(): Observable<any> {
         return of( null );
     }
 }
@@ -37,22 +37,22 @@ describe( 'PublisherAccountService Test', () => {
         underTest = siteService;
     } ) );
 
-    it( 'Method isAvailableUrl SHOULD return correct value WHEN called', () => {
+    it( 'Method isAccessibleUrl SHOULD return correct value WHEN called', () => {
         // given
-        const url: string = '/validate/site/url';
-        const expected = true;
+        const url: string = '/accessible/site/url?siteUrl=';
         const siteUrl = "www.test.com";
-        spyOn( mockApiService, 'postDataAndExtractDataWithoutJwt' ).and.returnValue( of( expected ) );
+        const expected = true;
+        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.isAvailableUrl(siteUrl);
+        const actual = underTest.isAccessibleUrl( siteUrl );
 
         // then
-        expect( mockApiService.postDataAndExtractDataWithoutJwt ).toHaveBeenCalledWith( url, {
-            "siteUrl": siteUrl
-        } );
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
-        } );
+        expect( mockApiService.getDataAndExtractDataWithoutJwt ).toHaveBeenCalledWith( url + siteUrl );
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
     } );
 } );

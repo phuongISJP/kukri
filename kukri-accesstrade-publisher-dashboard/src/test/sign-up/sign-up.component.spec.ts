@@ -62,7 +62,7 @@ class MockCampaignService {
 }
 
 class MockSiteService {
-    isAvailableUrl(siteUrl: string){
+    isAccessibleUrl( siteUrl: string ) {
         return null;
     }
 }
@@ -741,14 +741,14 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method validateCorporationSiteUrl SHOULD not call signUpCorporation WHEN site url is not accessible', () => {
         // given
         underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( false )  );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false )  );
         spyOn( underTest, 'signUpCorporation' ).and.stub();
 
         // when
         const actual = underTest.validateCorporationSiteUrl();
 
         // then
-        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
         expect( underTest.signUpCorporation ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
@@ -756,14 +756,14 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method validateCorporationSiteUrl SHOULD call signUpCorporation WHEN site url is accessible', () => {
         // given
         underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signUpCorporation' ).and.stub();
 
         // when
         const actual = underTest.validateCorporationSiteUrl();
 
         // then
-        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
         expect( underTest.signUpCorporation ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
@@ -784,14 +784,14 @@ describe( 'SignUpComponent Test', () => {
         // given
         underTest.selectedSite = '1';
         underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'signUpIndividual' ).and.stub();
 
         // when
         const actual = underTest.validateIndividualSiteUrl();
 
         // then
-        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
         expect( underTest.signUpIndividual ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
@@ -800,14 +800,14 @@ describe( 'SignUpComponent Test', () => {
         // given
         underTest.selectedSite = '1';
         underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAvailableUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signUpIndividual' ).and.stub();
 
         // when
         const actual = underTest.validateIndividualSiteUrl();
 
         // then
-        expect( mockSiteService.isAvailableUrl ).toHaveBeenCalledWith( fullSiteUrl );
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
         expect( underTest.signUpIndividual ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );

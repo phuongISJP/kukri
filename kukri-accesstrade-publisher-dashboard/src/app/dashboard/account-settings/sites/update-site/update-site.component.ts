@@ -142,7 +142,7 @@ export class UpdateSiteComponent {
         if ( this.isFacebookUrl() ) {
             this.update();
         } else {
-            this.siteService.isAvailableUrl( this.site.url ).subscribe(
+            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
                 ( isAccessableUrl: boolean ) => {
                     if ( isAccessableUrl ) {
                         this.update();

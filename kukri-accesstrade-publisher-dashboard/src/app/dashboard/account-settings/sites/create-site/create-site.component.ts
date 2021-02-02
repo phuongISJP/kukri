@@ -102,7 +102,7 @@ export class CreateSiteComponent {
         if ( this.isFacebookUrl() ) {
             this.create();
         } else {
-            this.siteService.isAvailableUrl( this.site.url ).subscribe(
+            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
                 ( isAccessableUrl: boolean ) => {
                     if ( isAccessableUrl ) {
                         this.create();

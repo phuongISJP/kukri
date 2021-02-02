@@ -63,10 +63,8 @@ export class SiteService {
         return this.apiService.getData( `/v1/postback/conversiondata/types` );
     }
 
-    isAvailableUrl( siteUrl: string ): Observable<boolean> {
-        return this.apiService.postDataAndExtractDataWithoutJwt('/validate/site/url', {
-            "siteUrl": siteUrl
-        } );
+    isAccessibleUrl( siteUrl: string ): Observable<boolean> {
+        return this.apiService.getDataAndExtractDataWithoutJwt(`/accessible/site/url?siteUrl=${siteUrl}`);
     }
 
     generatePostbackUrl( postbackParameters: PostbackParameter[], basePostbackUrl: string ): string {

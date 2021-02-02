@@ -341,7 +341,7 @@ export class SignUpComponent {
     }
 
     validateCorporationSiteUrl() {
-        this.siteService.isAvailableUrl( this.fullSiteUrl ).subscribe(
+        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
             ( isAccessableUrl: boolean ) => {
                 if ( isAccessableUrl ) {
                     this.signUpCorporation();
@@ -355,7 +355,7 @@ export class SignUpComponent {
         if ( this.selectedSite == '0' ) {
             this.signUpIndividual();
         } else {
-            this.siteService.isAvailableUrl( this.fullSiteUrl ).subscribe(
+            this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
                 ( isAccessableUrl: boolean ) => {
                     if ( isAccessableUrl ) {
                         this.signUpIndividual();
