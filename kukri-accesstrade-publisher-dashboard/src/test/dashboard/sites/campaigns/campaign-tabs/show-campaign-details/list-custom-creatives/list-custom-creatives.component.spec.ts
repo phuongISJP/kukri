@@ -234,12 +234,16 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const imageUrlValidation = true;
         spyOn( underTest, 'validate' ).and.returnValue( true )
         spyOn( mockcreativeService, 'generateCustomCreative' ).and.stub( );
+        spyOn( underTest, 'setAdditionalSubIdsItem' ).and.stub();
 
         // when
         underTest.generate( landingUrlValidation, creativeNameValidation, imageUrlValidation );
 
         // then
         expect( mockcreativeService.generateCustomCreative ).not.toHaveBeenCalled( );
+        expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.utms );
+        expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.targets );
+        expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.opts );
     } );
 
     it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
@@ -252,6 +256,10 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const customCreatives: CustomCreative[] = [];
         spyOn( mockcreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
         spyOn( mockcreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
+        const setAdditionalSubIdsItemSpyOn = spyOn( underTest, 'setAdditionalSubIdsItem' );
+        setAdditionalSubIdsItemSpyOn.withArgs( underTest.utms ).and.stub();
+        setAdditionalSubIdsItemSpyOn.withArgs( underTest.targets ).and.stub();
+        setAdditionalSubIdsItemSpyOn.withArgs( underTest.opts ).and.stub();
 
         // when
         underTest.generate(landingUrlValidation, creativeNameValidation, imageUrlValidation);
@@ -261,6 +269,9 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.selectedCustomCreative ).not.toBeNull();
         expect( underTest.customCreatives ).not.toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.utms );
+        expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.targets );
+        expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.opts );
     } );
 
     it('Method validateSubIds SHOULD return true WHEN list subId have a item have value and a name is empty ', () => {
@@ -623,6 +634,21 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL );
         expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL );
         expect( underTest.addCustomSubIdsMessage ).toHaveBeenCalled( );
+    } );
+
+    it('Method setAdditionalSubIdsItem SHOULD work correctly WHEN called', () => {
+        // given
+        underTest.newCustomCreative.subIds = [];
+        const additionalSubIds: AdditionalSubId[] = Array(
+            {"label": "opt1", "placeHolder": "placeHolder1", "value": "value1"},
+            {"label": "opt2", "placeHolder": "placeHolder2", "value": ""},
+            {"label": "opt3", "placeHolder": "placeHolder3", "value": "value3"});
+
+        // when
+        underTest.setAdditionalSubIdsItem( additionalSubIds );
+
+        // then
+        expect( underTest.newCustomCreative.subIds.length ).toEqual( 2 );
     } );
 
     function initSubIds(): Array<SubId> {
