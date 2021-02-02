@@ -352,6 +352,7 @@
   "list_banners_alert_success": "ลิงค์โค้ด Html ของแบนเนอร์ {{list_banner_name}} ({{list_banner_width}} x {{list_banner_height}}) ได้ถูกคัดลอกแล้ว",
   "Html Link Code": "โค้ดลิงค์ Html ",
   "There are no banners available at the moment.": "ไม่พบแบนเนอร์ที่พร้อมใช้ในขณะนี้",
+  "Get Code": "คัดลอกลิงก์",
   "Copy": "คัดลอก",
   "Size": "ขนาด",
   "customize": "customize",
@@ -373,6 +374,8 @@
   "Affiliate link is copied.": "คัดลอกลิงค์แอฟฟิลิเอทแล้ว",
   "Text link code is copied.": "คัดลอกลิ้งค์ตัวอักษรแล้ว",
   "Banner link code is copied.": "คัดลอกลิงค์แบนเนอร์แล้ว",
+  "Tracking Template is copied.": "คัดลอกเทมเพลตการติดตามแล้ว",
+  "Final URL is copied.": "คัดลอกลิงก์ไฟนอลแล้ว",
   "Affiliate Link": "ลิงค์แอฟฟิลิเอท",
   "Text Link Code": "โค้ดลิงค์ตัวอักษร",
   "Banner Link Code": "โค้ดลิงค์แบนเนอร์",
@@ -382,6 +385,9 @@
   "Clear Sub IDs": "ล้างค่า Sub IDs",
   "Length should be less than 64 chars": "ความยาวไม่น้อยกว่า 64 ตัวอักษร",
   "Only A~Z, a~z, 0~9, +, -, _ are allowed": "ให้ใช้ A~Z, a~z, 0~9, +, -, _ เท่านั้น",
+  "(Google Ads)": "(กูเกิล แอด)",
+  "Final URL": "ลิงก์ไฟนอล",
+  "Tracking Template": "เทมเพลตการติดตาม",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "การแสดง/คัดลอกลิงค์ข้อความล้มเหลว",
@@ -653,6 +659,7 @@
   "Tap Affiliated Campaign.":"กด \"แคมเปญที่ได้รับการอนุมัติ\".",
   "Tap the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
   "Tap Quick Link icon.": "กดไอคอน 'ลิ้งค์ด่วน'",
+  "Tap Get Code button.":"กดไอคอน \"คัดลอกลิงก์\"",
   "Tap Copy button.": "กดไอคอน 'คัดลอก'",
   "Confirm campaign details and tap the button to apply": "ยืนยันรายละเอียดแคมเปญและกดปุ่มเพื่อสมัคร",
   "Tap yes if you have read and accepted all promotion conditions": "คลิก \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
@@ -663,6 +670,7 @@
   "Click Affiliated Campaign.":"คลิก 'แคมเปญแนะนำ'.",
   "Click the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
   "Click Quick Link icon.": "คลิกที่ไอคอน 'ลิ้งค์ด่วน'",
+  "Click Get Code button.":"คลิกที่ไอคอน\"คัดลอกลิงก์\"",
   "Click Copy button.": "คลิกที่ไอคอน 'คัดลอก'",
   "Confirm campaign details and Click the button to apply": "ยืนยันรายละเอียดแคมเปญและคลิกปุ่มเพื่อสมัคร",
   "Click yes if you have read and accepted all promotion conditions": "กด \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
@@ -676,5 +684,12 @@
   "Traffic": "ทราฟฟิค",
   "Lead Generation": "การสร้างยอด",
 
-  "TOOLS": "เครื่องมือ"
+  "TOOLS": "เครื่องมือ",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "Click Period",
+  "Approved EPC": "Approved EPC",
+  "Analyze": "ทำการวิเคราะห์",
+  "Approval Rate": "อัตราการได้รับอนุมัติ",
+  "Transaction Amount": "ยอดขาย"
 }

@@ -4,7 +4,7 @@ import {
     CreativeService,
     SiteService
 } from '../../../../../shared/services';
-import { Banner, BannerGroup } from '../../../../../shared/models';
+import { Banner, BannerGroup, CreativeLinks } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
 
 @Component( {
@@ -19,8 +19,9 @@ export class ListBannersComponent {
     bannerGroups: BannerGroup[];
     selectedBanners: Banner[];
     isCustomCreativeAvailable: boolean = false;
-    alertCopiedSwitch: boolean;
     alertFailSwitch: boolean;
+    creativeLinks: CreativeLinks;
+    isCreativeLinksDisplay: boolean;
 
     constructor(
         private creativeService: CreativeService,
@@ -29,6 +30,8 @@ export class ListBannersComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.isCreativeLinksDisplay = false;
+        this.creativeLinks = new CreativeLinks();
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( bannerGroups: BannerGroup[] ) => {
                 this.bannerGroups = bannerGroups;
@@ -40,13 +43,14 @@ export class ListBannersComponent {
             });
     }
 
-    onCopy( isCopied: boolean, copiedBanner: Banner, copiedBannerGroup: BannerGroup ) {
-
-        if ( isCopied ) {
-            this.copiedBanner.name = copiedBannerGroup.name;
-            this.copiedBanner.width = copiedBanner.width;
-            this.copiedBanner.height = copiedBanner.height;
-            this.showCopiedAlert();
+    showCreativeLinks( isSelected: boolean, selectedBanner: Banner, selectedBannerGroup: BannerGroup ) {
+        if ( isSelected ) {
+            this.creativeLinks = new CreativeLinks();
+            this.creativeLinks.title = selectedBannerGroup.name;
+            this.creativeLinks.imageLink = selectedBanner.imageLink;
+            this.creativeLinks.trackingTemplate = selectedBanner.trackingTemplate;
+            this.creativeLinks.finalUrl = selectedBanner.finalUrl;
+            this.isCreativeLinksDisplay = true;
         } else {
             this.showFailedAlert();
         }
@@ -61,7 +65,7 @@ export class ListBannersComponent {
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
-    private showCopiedAlert(){
-        this.alertCopiedSwitch = !this.alertCopiedSwitch;
+    private closeCreativeLinks() {
+        this.isCreativeLinksDisplay = false;
     }
 }

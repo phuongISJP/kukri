@@ -353,6 +353,7 @@
   "Html Link Code": "Html Link Code",
   "There are no banners available at the moment.": "There are no banners available at the moment.",
   "Copy": "Copy",
+  "Get Code": "Get Code",
   "Size": "Size",
   "customize": "customize",
 
@@ -373,6 +374,8 @@
   "Affiliate link is copied.": "Affiliate link is copied.",
   "Text link code is copied.": "Text link code is copied.",
   "Banner link code is copied.": "Banner link code is copied.",
+  "Tracking Template is copied.": "Tracking Template is copied.",
+  "Final URL is copied.": "Final URL is copied.",
   "Affiliate Link": "Affiliate Link",
   "Text Link Code": "Text Link Code",
   "Banner Link Code": "Banner Link Code",
@@ -382,6 +385,9 @@
   "Clear Sub IDs": "Clear Sub IDs",
   "Length should be less than 64 chars": "Length should be less than 64 chars",
   "Only A~Z, a~z, 0~9, +, -, _ are allowed": "Only A~Z, a~z, 0~9, +, -, _ are allowed",
+  "(Google Ads)": "(Google Ads)",
+  "Final URL": "Final URL",
+  "Tracking Template": "Tracking Template",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Failed to show/copy the text links.",
@@ -652,6 +658,7 @@
   "Tap Affiliated Campaign.":"Tap \"Affiliated Campaign\".",
   "Tap the logo of the affiliated campaign.":"Tap the logo of the affiliated campaign.",
   "Tap Quick Link icon.":"Tap \"Quick Link\" icon.",
+  "Tap Get Code button.":"Tap \"Get Code\" button.",
   "Tap Copy button.":"Tap \"Copy\" button.",
   "Confirm campaign details and tap the button to apply": "Confirm campaign details and tap the button to apply",
   "Tap yes if you have read and accepted all promotion conditions": "Tap \"yes\" if you have read and accepted all promotion conditions",
@@ -662,6 +669,7 @@
   "Click Affiliated Campaign.":"Click \"Affiliated Campaign\".",
   "Click the logo of the affiliated campaign.":"Click the logo of the affiliated campaign.",
   "Click Quick Link icon.":"Click \"Quick Link\" icon.",
+  "Click Get Code button.":"Click \"Get Code\" button.",
   "Click Copy button.":"Click \"Copy\" button.",
   "Confirm campaign details and Click the button to apply": "Confirm campaign details and Click the button to apply",
   "Click yes if you have read and accepted all promotion conditions": "Click \"yes\" if you have read and accepted all promotion conditions",
@@ -675,5 +683,12 @@
   "Traffic": "Traffic",
   "Lead Generation": "Lead Generation",
 
-  "TOOLS": "TOOLS"
+  "TOOLS": "TOOLS",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "Click Period",
+  "Approved EPC": "Approved EPC",
+  "Analyze": "Analyze",
+  "Approval Rate": "Approval Rate",
+  "Transaction Amount": "Transaction Amount"
 }

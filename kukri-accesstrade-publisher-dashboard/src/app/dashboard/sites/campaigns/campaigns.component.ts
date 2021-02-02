@@ -28,6 +28,9 @@ export class CampaignsComponent {
     }
 
     showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string ) {
+        if ( this.viewContainerRef.get( 0 ) ) {
+            this.closeCampaignTabs();
+        }
         let componentFactory: ComponentFactory<any> = this.componentFactoryResolver.resolveComponentFactory( CampaignTabsComponent );
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).campaignId = id;

@@ -24,8 +24,8 @@ export class PaymentsService {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/request', rewardMonth)
     }
     
-    requestConfirm(paidDate: Date): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', paidDate);
+    requestConfirm(invoiceNumber: string): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', {invoiceNumber: invoiceNumber});
     }
     
     requestReportProblem(rewardMonth: Month): Observable<boolean> {
@@ -37,17 +37,17 @@ export class PaymentsService {
      * @param {string[]} targetDates - download target dates
      * @returns {Observable<any>}
      */
-    downloadInvoice( targetDates: string[] ): Observable<any> {
+    downloadInvoice( targetInvoiceNumbers: string[] ): Observable<any> {
         let fileName: string = '';
         let fileMIMEType: string = '';
-        if ( targetDates.length > 1 ) {
+        if ( targetInvoiceNumbers.length > 1 ) {
             fileName = this.createZipFileName();
             fileMIMEType = zipFileMIMEType;
         } else {
-            fileName = this.createExcelFileName( targetDates[0] );
+            fileName = this.createExcelFileName( targetInvoiceNumbers[0] );
             fileMIMEType = excelFileMIMEType;
         }
-        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetDates=${targetDates.join("|")}`, fileName, fileMIMEType);
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/payment/invoice?targetInvoiceNumbers=${targetInvoiceNumbers.join("|")}`, fileName, fileMIMEType);
     }
 
     /**

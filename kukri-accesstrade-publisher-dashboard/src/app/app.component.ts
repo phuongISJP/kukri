@@ -53,6 +53,7 @@ export class AppComponent {
             new PureChat();
         }
         this.googleTagManagerUrlSafe = this.sanitizer.bypassSecurityTrustResourceUrl( this.googleTagManagerUrl );
+        this.localStorageService.setBooleanItem( localStorageName.isReloaded, true );
     }
 
     ngAfterContentInit() {

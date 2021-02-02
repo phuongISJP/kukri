@@ -260,7 +260,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
        
         expect( underTest.selectedCustomCreative ).not.toBeNull();
         expect( underTest.customCreatives ).not.toBeNull();
-        expect( underTest.isModalVisible ).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
     } );
 

@@ -352,6 +352,7 @@
   "Html Link Code": "Htmlリンクコード",
   "There are no banners available at the moment.": "利用可能なバナーはありません。",
   "Copy": "コピー",
+  "Get Code": "コード取得",
   "Size": "サイズ",
   "customize": "カスタマイズ",
 
@@ -381,6 +382,9 @@
   "Clear Sub IDs": "サブIDをクリア",
   "Length should be less than 64 chars": "64文字以下でご入力ください",
   "Only A~Z, a~z, 0~9, +, -, _ are allowed": "A~Z, a~z, 0~9, +, -, _のみが入力できる",
+  "(Google Ads)": "（Google広告）",
+  "Final URL": "最終ページURL",
+  "Tracking Template": "トラッキングテンプレート",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "テキストリンクの参照またはコピーに失敗しました。",
@@ -651,6 +655,7 @@
   "Tap Affiliated Campaign.":"をタップして下さい \"提携済み\"。",
   "Tap the logo of the affiliated campaign.":"キャンペーンのロゴをタップして下さい",
   "Tap Quick Link icon.":"\"Quick Link\"をタップして下さい。",
+  "Tap Get Code button.":"\"コード取得\"ボタンをタップして下さい。",
   "Tap Copy button.":"\"Copy\"ボタンをタップして下さい。",
   "Confirm campaign details and tap the button to apply": "キャンペーンの詳細を確認し、申請のボタンをタップして下さい",
   "Tap yes if you have read and accepted all promotion conditions": "ロモーション条件を読み、了承する場合は、\"yes\"をタップして下さい",
@@ -661,6 +666,7 @@
   "Click Affiliated Campaign.":"をクリックして下さい \"提携済み\"。",
   "Click the logo of the affiliated campaign.":"キャンペーンのロゴをクリックして下さい",
   "Click Quick Link icon.":"\"Quick Link\"をクリックして下さい。",
+  "Click Get Code button.":"\"コード取得\"ボタンをクリックして下さい。",
   "Click Copy button.":"\"Copy\"ボタンをクリックして下さい。",
   "Confirm campaign details and Click the button to apply": "キャンペーンの詳細を確認し、申請のボタンをクリックして下さい",
   "Click yes if you have read and accepted all promotion conditions": "プロモーション条件を読み、了承する場合は、\"yes\"をクリックして下さい",
@@ -674,5 +680,12 @@
   "Traffic": "トラフィック",
   "Lead Generation": "リードジェネレーション",
 
-  "TOOLS": "ツール"
+  "TOOLS": "ツール",
+
+  "__AI_OPTIMIZER__": "ai-optimizer.component.html",
+  "Click Period": "クリック期間",
+  "Approved EPC": "承認済EPC",
+  "Analyze": "分析",
+  "Approval Rate": "承認率",
+  "Transaction Amount": "売上"
 }

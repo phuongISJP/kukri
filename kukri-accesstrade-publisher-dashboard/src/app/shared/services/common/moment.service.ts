@@ -19,6 +19,7 @@ export class MomentService {
     readonly dateFormat: string = 'YYYYMMDD';
     readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
+    readonly dateTimeInMinuteFormat: string = 'HH:00, MMM DD';
 
     /**
      * Generate a number of unix time in seconds.
@@ -345,5 +346,28 @@ export class MomentService {
      */
     getDateTimeWithTimezone( zoneId: string ): moment.Moment {
         return this.getMoment().tz( zoneId );
+    }
+
+    /**
+     * Format the date time by date time in minute format.
+     * @param {any} Date with type 'moment'.
+     */
+    formatDateTimeInMinute( momentDate: any): string {
+        return momentDate.format( this.dateTimeInMinuteFormat );
+    }
+
+    /**
+     * Format the date time by default format.
+     * @param {any} Date with type 'moment'.
+     */
+    formatDateTime( momentDate: any): string {
+        return momentDate.format( this.defaultDateTimeFormat);
+    }
+    /**
+     * Get the date time in minute datetime format.
+     * @return {any} Date of today in date time in minute format.
+     */
+    getDateTimeInMinute(): string {
+        return this.formatDate( this.getMoment(), this.dateTimeInMinuteFormat );
     }
 }

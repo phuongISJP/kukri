@@ -3,6 +3,8 @@ export class TextLink {
     text: string;
     textLink: string;
     landingUrl: string;
+    trackingTemplate: string;
+    finalUrl: string;
 
     constructor() { }
 }

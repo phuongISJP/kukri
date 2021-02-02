@@ -2,8 +2,9 @@ import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { env } from '../../../../../../environments/environment';
 import { localStorageName, defaultPopupOptions, defaultPopupActionsButtonName } from "../../../../../shared/constants/";
-import { Campaign, PopupConfiguration, QuickLink } from '../../../../../shared/models';
+import { Campaign, PopupConfiguration, QuickLink, CreativeLinks } from '../../../../../shared/models';
 import { CampaignService, SiteService, LocalStorageService, CountryService, CreativeService } from '../../../../../shared/services';
+import { TranslateService } from '@ngx-translate/core';
 import {
     affiliationStatus,
     budgetType,
@@ -33,17 +34,19 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     currencyCode: string;
     quickLinkUrl: string;
     alertFailSwitch: boolean;
-    alertCopiedSwitch: boolean;
     firstCampaignAffiliationPopupConfiguration: PopupConfiguration;
     isfirstCampaignAffiliationPopupAllowed: boolean;
     isFirstCampaign: boolean = false;
     isQuickLinkAvailable: boolean = false;
+    creativeLinks: CreativeLinks;
+    isCreativeLinksDisplay: boolean;
+    quickLink: QuickLink;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             protected localStorageService: LocalStorageService, 
             private countryService: CountryService,
             private creativeService: CreativeService, 
-            private router: Router) {
+            private router: Router, private translate: TranslateService) {
         super(localStorageService);
     }
 
@@ -53,6 +56,8 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
         this.isfirstCampaignAffiliationPopupAllowed = false;
         this.applicationConfirmationPopupConfiguration = new PopupConfiguration();
         this.firstCampaignAffiliationPopupConfiguration = new PopupConfiguration();
+        this.isCreativeLinksDisplay = false;
+        this.creativeLinks = new CreativeLinks();
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
@@ -65,6 +70,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
                     this.isLoading = true;
                     this.creativeService.getQuickLink( this.siteService.getCurrentSiteId(), this.campaignId )
                         .subscribe(( quickLink: QuickLink ) => {
+                            this.quickLink = quickLink;
                             this.quickLinkUrl = quickLink.affiliateLink;
                             this.isLoading = false;
                         }, error => {
@@ -170,9 +176,17 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
         );
     }
 
-    onCopy( isCopied: boolean ) {
-        if ( isCopied ) {
-            this.showCopiedAlert();
+    showCreativeLinks( isSelected: boolean ) {
+        if ( isSelected ) {
+            this.creativeLinks = new CreativeLinks();
+            this.translate.get( 'Affiliate Link' ).subscribe(( translatedTitle: string ) => {
+                this.creativeLinks.title = translatedTitle;
+                this.creativeLinks.affiliateLink = this.quickLink.affiliateLink;
+                this.creativeLinks.trackingTemplate = this.quickLink.trackingTemplate;
+                this.creativeLinks.finalUrl = this.quickLink.finalUrl;
+                this.isCreativeLinksDisplay = true;
+            });
+        
         } else {
             this.showFailedAlert();
         }
@@ -180,10 +194,6 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     
     showFailedAlert(){
         this.alertFailSwitch = !this.alertFailSwitch;
-    }
-
-    showCopiedAlert(){
-        this.alertCopiedSwitch = !this.alertCopiedSwitch;
     }
 
     endTutorial(isApplied: boolean) {
@@ -217,5 +227,9 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     reloadPage() {
         location.href += '?alertAffiliatedSwitch';
         location.reload();
+    }
+
+    private closeCreativeLinks() {
+        this.isCreativeLinksDisplay = false;
     }
 }
