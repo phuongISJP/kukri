@@ -342,10 +342,9 @@ export class SignUpComponent {
 
     validateCorporationSiteUrl() {
         this.isLoading = true;
-        this.siteService.isAccesableUrl( this.fullSiteUrl ).subscribe(
-            ( isAccessableUrl: boolean ) => {
-                if ( isAccessableUrl ) {
-                    this.isLoading = false;
+        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+            ( isAccessibleUrl: boolean ) => {
+                if ( isAccessibleUrl ) {
                     this.signUpCorporation();
                 } else {
                     this.isFailedAccessUrl = true;
@@ -359,10 +358,9 @@ export class SignUpComponent {
             this.signUpIndividual();
         } else {
             this.isLoading = true;
-            this.siteService.isAccesableUrl( this.fullSiteUrl ).subscribe(
-                ( isAccessableUrl: boolean ) => {
-                    if ( isAccessableUrl ) {
-                        this.isLoading = false;
+            this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+                ( isAccessibleUrl: boolean ) => {
+                    if ( isAccessibleUrl ) {
                         this.signUpIndividual();
                     }else{
                         this.isFailedAccessUrl = true;

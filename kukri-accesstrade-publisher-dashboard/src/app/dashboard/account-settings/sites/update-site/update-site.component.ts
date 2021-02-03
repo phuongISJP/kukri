@@ -143,10 +143,9 @@ export class UpdateSiteComponent {
             this.update();
         } else {
             this.isLoading = true;
-            this.siteService.isAccesableUrl( this.site.url ).subscribe(
-                ( isAccessableUrl: boolean ) => {
-                    if ( isAccessableUrl ) {
-                        this.isLoading = false;
+            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+                ( isAccessibleUrl: boolean ) => {
+                    if ( isAccessibleUrl ) {
                         this.update();
                     } else {
                         this.isFailedAccessUrl = true;

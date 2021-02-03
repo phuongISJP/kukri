@@ -8,7 +8,7 @@ class MockRouter {
 }
 
 class MockSiteService {
-    isAccesableUrl() { };
+    isAccessibleUrl() { };
 }
 
 class MockCategoryService {
@@ -39,14 +39,14 @@ describe( 'CreateSiteComponent Test', () => {
         // given
         spyOn( underTest, 'isFacebookUrl' ).and.returnValue( true );
         spyOn( underTest, 'create' ).and.stub();
-        spyOn( mockSiteService, 'isAccesableUrl' ).and.stub();
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.stub();
 
         // when
         underTest.validateSiteUrl();
 
         // then
         expect( underTest.create ).toHaveBeenCalled();
-        expect( mockSiteService.isAccesableUrl ).not.toHaveBeenCalled();
+        expect( mockSiteService.isAccessibleUrl ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy;
     } );
 
@@ -55,14 +55,14 @@ describe( 'CreateSiteComponent Test', () => {
         const siteURL = "www.site.test";
         underTest.site.url = siteURL;
         spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
-        spyOn( mockSiteService, 'isAccesableUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'create' ).and.stub();
 
         // when
         underTest.validateSiteUrl();
 
         // then
-        expect( mockSiteService.isAccesableUrl ).toHaveBeenCalledWith( siteURL );
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
         expect( underTest.create ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
@@ -73,14 +73,14 @@ describe( 'CreateSiteComponent Test', () => {
         const siteURL = "www.site.test";
         underTest.site.url = siteURL;
         spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
-        spyOn( mockSiteService, 'isAccesableUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'create' ).and.stub();
 
         // when
         underTest.validateSiteUrl();
 
         // then
-        expect( mockSiteService.isAccesableUrl ).toHaveBeenCalledWith( siteURL );
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
         expect( underTest.create ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy;
         expect( underTest.isLoading ).toBeFalsy;
