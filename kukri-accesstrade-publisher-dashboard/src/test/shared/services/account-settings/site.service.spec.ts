@@ -37,7 +37,7 @@ describe( 'PublisherAccountService Test', () => {
         underTest = siteService;
     } ) );
 
-    it( 'Method isAccessibleUrl SHOULD return correct value WHEN called', () => {
+    it( 'Method isAccesableUrl SHOULD return correct value WHEN called', () => {
         // given
         const url: string = '/accessible/site/url?siteUrl=';
         const siteUrl = "www.test.com";
@@ -45,7 +45,7 @@ describe( 'PublisherAccountService Test', () => {
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.isAccessibleUrl( siteUrl );
+        const actual = underTest.isAccesableUrl( siteUrl );
 
         // then
         expect( mockApiService.getDataAndExtractDataWithoutJwt ).toHaveBeenCalledWith( url + siteUrl );

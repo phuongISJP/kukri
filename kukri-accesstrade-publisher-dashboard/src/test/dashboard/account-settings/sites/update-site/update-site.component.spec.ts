@@ -11,7 +11,7 @@ class MockActivatedRoute {
 }
 
 class MockSiteService {
-    isAccessibleUrl() { };
+    isAccesableUrl() { };
 }
 
 class MockCategoryService {
@@ -44,14 +44,15 @@ describe( 'UpdateSiteComponent Test', () => {
         // given
         spyOn( underTest, 'isFacebookUrl' ).and.returnValue( true );
         spyOn( underTest, 'update' ).and.stub();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.stub();
+        spyOn( mockSiteService, 'isAccesableUrl' ).and.stub();
 
         // when
         underTest.validateSiteUrl();
 
         // then
         expect( underTest.update ).toHaveBeenCalled();
-        expect( mockSiteService.isAccessibleUrl ).not.toHaveBeenCalled();
+        expect( mockSiteService.isAccesableUrl ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy;
     } );
 
     it( 'Method validateSiteUrl SHOULD call update method WHEN isFacebookUrl return false and url is accessable', () => {
@@ -59,16 +60,17 @@ describe( 'UpdateSiteComponent Test', () => {
         const siteURL = "www.site.test";
         underTest.site.url = siteURL;
         spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'isAccesableUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'update' ).and.stub();
 
         // when
         underTest.validateSiteUrl();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
+        expect( mockSiteService.isAccesableUrl ).toHaveBeenCalledWith( siteURL );
         expect( underTest.update ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
+        expect( underTest.isLoading ).toBeFalsy;
     } );
 
     it( 'Method validateSiteUrl SHOULD not call update method WHEN isFacebookUrl return false and url is not accessable', () => {
@@ -76,16 +78,17 @@ describe( 'UpdateSiteComponent Test', () => {
         const siteURL = "www.site.test";
         underTest.site.url = siteURL;
         spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockSiteService, 'isAccesableUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'update' ).and.stub();
 
         // when
         underTest.validateSiteUrl();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
+        expect( mockSiteService.isAccesableUrl ).toHaveBeenCalledWith( siteURL );
         expect( underTest.update ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy;
+        expect( underTest.isLoading ).toBeFalsy;
     } );
 
     it( 'Method isFacebookUrl SHOULD return true WHEN site url start with facebook url', () => {

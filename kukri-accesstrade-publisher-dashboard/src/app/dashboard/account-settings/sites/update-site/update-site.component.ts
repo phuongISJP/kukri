@@ -142,12 +142,15 @@ export class UpdateSiteComponent {
         if ( this.isFacebookUrl() ) {
             this.update();
         } else {
-            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+            this.isLoading = true;
+            this.siteService.isAccesableUrl( this.site.url ).subscribe(
                 ( isAccessableUrl: boolean ) => {
                     if ( isAccessableUrl ) {
+                        this.isLoading = false;
                         this.update();
                     } else {
                         this.isFailedAccessUrl = true;
+                        this.isLoading = false;
                     }
                 } );
         }

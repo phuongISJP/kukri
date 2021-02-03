@@ -341,12 +341,15 @@ export class SignUpComponent {
     }
 
     validateCorporationSiteUrl() {
-        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+        this.isLoading = true;
+        this.siteService.isAccesableUrl( this.fullSiteUrl ).subscribe(
             ( isAccessableUrl: boolean ) => {
                 if ( isAccessableUrl ) {
+                    this.isLoading = false;
                     this.signUpCorporation();
                 } else {
                     this.isFailedAccessUrl = true;
+                    this.isLoading = false;
                 }
             } );
     }
@@ -355,12 +358,15 @@ export class SignUpComponent {
         if ( this.selectedSite == '0' ) {
             this.signUpIndividual();
         } else {
-            this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+            this.isLoading = true;
+            this.siteService.isAccesableUrl( this.fullSiteUrl ).subscribe(
                 ( isAccessableUrl: boolean ) => {
                     if ( isAccessableUrl ) {
+                        this.isLoading = false;
                         this.signUpIndividual();
                     }else{
                         this.isFailedAccessUrl = true;
+                        this.isLoading = false;
                     }
                 } );
         }

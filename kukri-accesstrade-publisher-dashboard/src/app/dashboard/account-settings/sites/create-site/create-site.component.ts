@@ -102,12 +102,15 @@ export class CreateSiteComponent {
         if ( this.isFacebookUrl() ) {
             this.create();
         } else {
-            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+            this.isLoading = true;
+            this.siteService.isAccesableUrl( this.site.url ).subscribe(
                 ( isAccessableUrl: boolean ) => {
                     if ( isAccessableUrl ) {
+                        this.isLoading = false; 
                         this.create();
                     } else {
                         this.isFailedAccessUrl = true;
+                        this.isLoading = false; 
                     }
                 } );
         }
