@@ -136,7 +136,6 @@ export class ListCustomCreativesComponent {
                     this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
                 }
             }
-            this.encodeValueItems(this.newCustomCreative.subIds);
             this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
                 .flatMap( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                     this.selectedCustomCreative = response.data;
@@ -274,7 +273,7 @@ export class ListCustomCreativesComponent {
     }
 
     validatorMaxlengthOfSubId(text: string): boolean {
-        return  typeof text != 'undefined' && text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
+        return  text && text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
     }
 
     validatorCharacterOfSubId(text: string): boolean {
@@ -324,15 +323,5 @@ export class ListCustomCreativesComponent {
         this.utms = this.initAdditionalSubId(ADDITIONAL_SUB_ID.UTMS);
         this.targets = this.initAdditionalSubId(ADDITIONAL_SUB_ID.TARGETS);
         this.opts = this.initAdditionalSubId(ADDITIONAL_SUB_ID.OPTS);
-    }
-
-    private encodeURIComponent( str: number | string ) {
-        return encodeURIComponent( str ).replace( /-_+/g, function ( c ) {
-            return '%' + c.charCodeAt( 0 ).toString( 16 );
-        } );
-    }
-
-    private encodeValueItems( items : Item[] ) : void {
-        items.forEach(item => item.value = this.encodeURIComponent(item.value));
     }
 }
