@@ -133,9 +133,10 @@ export class ListCustomCreativesComponent {
             this.setAdditionalSubIdsItem( this.opts );
             for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
                 if ( this.subIds[ i ] && this.subIds[ i ].name && this.subIds[ i ].value ) {
-                    this.newCustomCreative.subIds.push( this.subIds[ i ] );
+                    this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
                 }
             }
+            this.encodeValueItems(this.newCustomCreative.subIds);
             this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
                 .flatMap( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                     this.selectedCustomCreative = response.data;
@@ -273,7 +274,7 @@ export class ListCustomCreativesComponent {
     }
 
     validatorMaxlengthOfSubId(text: string): boolean {
-        return text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
+        return  typeof text != 'undefined' && text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
     }
 
     validatorCharacterOfSubId(text: string): boolean {
@@ -323,5 +324,15 @@ export class ListCustomCreativesComponent {
         this.utms = this.initAdditionalSubId(ADDITIONAL_SUB_ID.UTMS);
         this.targets = this.initAdditionalSubId(ADDITIONAL_SUB_ID.TARGETS);
         this.opts = this.initAdditionalSubId(ADDITIONAL_SUB_ID.OPTS);
+    }
+
+    private encodeURIComponent( str: number | string ) {
+        return encodeURIComponent( str ).replace( /-_+/g, function ( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        } );
+    }
+
+    private encodeValueItems( items : Item[] ) : void {
+        items.forEach(item => item.value = this.encodeURIComponent(item.value));
     }
 }
