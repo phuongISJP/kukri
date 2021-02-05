@@ -7,7 +7,8 @@ import {
     SubIdGroup,
     CreativeLinks,
     AdditionalSubId,
-    SubIdErrorMessage
+    SubIdErrorMessage,
+    Item
 } from '../../../../../shared/models';
 import {
     defaultAcceptedLandingUrlsPattern,
@@ -127,9 +128,12 @@ export class ListCustomCreativesComponent {
         if( !this.validate( landingUrlValidation, creativeNameValidation, imageUrlValidation ) ){
             this.isLoading = true;
             this.newCustomCreative.subIds = [];
+            this.setAdditionalSubIdsItem( this.utms );
+            this.setAdditionalSubIdsItem( this.targets );
+            this.setAdditionalSubIdsItem( this.opts );
             for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
                 if ( this.subIds[ i ] && this.subIds[ i ].name && this.subIds[ i ].value ) {
-                    this.newCustomCreative.subIds.push( this.subIds[ i ] );
+                    this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
                 }
             }
             this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
@@ -269,7 +273,7 @@ export class ListCustomCreativesComponent {
     }
 
     validatorMaxlengthOfSubId(text: string): boolean {
-        return text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
+        return  text && text.length > ADDITIONAL_SUB_ID.INPUT_MAX_LENGTH;
     }
 
     validatorCharacterOfSubId(text: string): boolean {
@@ -283,6 +287,12 @@ export class ListCustomCreativesComponent {
 
     localizeTextBy(text: string): string {
         return this.localizationService.localize(text);
+    }
+
+    setAdditionalSubIdsItem( additionalSubIds: AdditionalSubId[] ) {
+        additionalSubIds.filter(subId => subId.value).forEach(subId => {
+            this.newCustomCreative.subIds.push(new Item(subId.label, subId.value));
+        } );
     }
 
     private showFailedAlert() {
