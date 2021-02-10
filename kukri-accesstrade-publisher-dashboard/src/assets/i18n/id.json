@@ -521,8 +521,8 @@
   "Failed to show/copy the invitation URL": "URL referfal gagal di copy/di tampilkan.",
   "Referee Performance": "Kinerja Anggota",
   "Referee Registration Date": "Tanggal Registrasi Anggota",
-  "activated": "aktif",
-  "not activated": "tidak aktif",
+  "ACTIVATED": "aktif",
+  "NOT_ACTIVATED": "tidak aktif",
 
   "Support": "Support",
   "Inquiry": "Permintaan",

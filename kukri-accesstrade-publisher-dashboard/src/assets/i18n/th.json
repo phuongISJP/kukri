@@ -49,7 +49,7 @@
   "change": "เปลี่ยน",
   "rate of change": "อัตราการเปลี่ยนแปลง",
   "refereeId": "ลำดับที่",
-  "refereeStatus": "Status",
+  "refereeStatus": "สถานะ",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "ส่งลิงค์ใหม่อีกครั้ง",
@@ -525,8 +525,8 @@
   "Referee Performance": "ผลงานเพื่อนที่เข้าร่วม",
   "Referee Registration Date": "วันที่ลงทะเบียน",
   "Conversion Report": "รายงานคอนเวอร์ชั่น",
-  "activated": "เปิดใช้งานแล้ว",
-  "not activated": "ไม่เปิดใช้งาน",
+  "ACTIVATED": "เปิดใช้งานแล้ว",
+  "NOT_ACTIVATED": "ไม่เปิดใช้งาน",
 
   "Support": "ติดต่อเรา",
   "Inquiry": "หัวข้อ",

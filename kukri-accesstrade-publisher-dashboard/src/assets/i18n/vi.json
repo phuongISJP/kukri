@@ -49,7 +49,7 @@
   "change": "Thay đổi",
   "rate of change": "Tỉ lệ thay đổi",
   "refereeId": "Mã tuyến dưới",
-  "refereeStatus": "Status",
+  "refereeStatus": "Trạng thái",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Gửi lại link kích hoạt",
@@ -522,8 +522,8 @@
   "Failed to show/copy the invitation URL": "Không thể sao chép/ hiển thị link giới thiệu.",
   "Referee Performance": "Năng suất của tuyến dưới",
   "Referee Registration Date": "Ngày đăng ký của tuyến dưới",
-  "activated": "Đã kích hoạt",
-  "not activated": "Chưa kích hoạt",
+  "ACTIVATED": "Đã kích hoạt",
+  "NOT_ACTIVATED": "Chưa kích hoạt",
 
   "Support": "Hỗ trợ",
   "Inquiry": "Tiêu đề",
