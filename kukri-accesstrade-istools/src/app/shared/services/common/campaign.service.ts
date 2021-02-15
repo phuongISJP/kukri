@@ -1,12 +1,14 @@
 import { Injectable } from "@angular/core";
 import {
     apiParamSeparator,
+    campaignInfluencersIntegrationSettingPath,
     campaignNamePath,
     campaignPath,
     campaignReferralSettingPath,
     campaignResultIdsPath,
     campaignStatusesPath,
     campaignTypesPath,
+    updateInfluencersIntegrationSettingPath,
     upsertCampaignReferralSettingPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
@@ -15,7 +17,8 @@ import { ApiService } from "./api.service";
 import {
     CampaignResultDetailModel,
     Item,
-    ReferralCampaignSettingModel
+    ReferralCampaignSettingModel,
+    SettingsDetails
 } from '../../models';
 
 /**
@@ -97,6 +100,31 @@ export class CampaignService {
      */
     getCampaignStatuses(): Observable<Item[]> {
         return this.apiService.getData( campaignStatusesPath );
+    }
+
+    /**
+     * Gets the campaign influencers integration setting from Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @returns {Observable<SettingsDetails>}
+     */
+    getInfluencersIntegrationSetting( campaignId: number ): Observable<SettingsDetails>{
+        return this.apiService.getData( `${campaignInfluencersIntegrationSettingPath}/${campaignId}` );
+    }
+
+    /**
+     * Updates the campaign influencers integration setting.
+     * @param campaignId
+     *          the ID of the given campaign
+     * @param brandName
+     *          the given brand name
+     * @param state
+     *          the given state
+     * @returns the number of updated count
+     */
+    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number ) {
+        return this.apiService.putDataAndExtractResult( updateInfluencersIntegrationSettingPath, 
+                { campaignId: campaignId, brandName: brandName, state: state } );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

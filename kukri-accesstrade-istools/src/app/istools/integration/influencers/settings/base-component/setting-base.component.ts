@@ -25,33 +25,56 @@ export class SettingBaseComponent {
         );
     }
 
-    loadCampaignDetails() {
+    loadCampaignParameter() {
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
                 this.campaignId = parameter.campaignId;
-
-                this.campaignService.getCampaignName( this.campaignId )
-                    .subscribe( ( campaignName: string ) => {
-                            this.campaignName = campaignName;
-                        },
-                        error => {
-                            this.handleError( error );
-                        } )
             }
-        )
+        );
     }
 
-    loadSettings() {
+    loadCampaignDetails( campaignId: number ) {
+        this.campaignService.getCampaignName( campaignId ).subscribe(
+            ( campaignName: string ) => {
+                this.campaignName = campaignName;
+            },
+            error => {
+                this.handleError( error );
+            });
+    }
+
+    loadSettings( campaignId: number ) {
         this.settingDetails = new SettingsDetails('1', 'Shopee');
+
+        this.campaignService.getInfluencersIntegrationSetting( this.campaignId ).subscribe(
+            ( settingsDetails: SettingsDetails ) => {
+                this.settingDetails = settingsDetails;
+            },
+            error => {
+                this.handleError( error );
+            });
+
     }
 
     moveToDetailPage() {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
     }
 
-    submit() {
-        this.moveToDetailPage();
+    updateSetting() {
+        this.isLoading = true;
+        this.campaignService.updateInfluencersIntegrationSetting(
+                this.campaignId,
+                this.settingDetails.brandName,
+                Number.parseInt( this.settingDetails.state ) ).subscribe(
+                    () => {
+                        this.isLoading = false;
+                        this.moveToDetailPage();
+                },
+                error => {
+                    this.handleError(error);
+                }
+            );
     }
 
     protected resetAll(): void {
