@@ -49,6 +49,7 @@
   "change": "Perubahan",
   "rate of change": "Nilai perubahan",
   "refereeId": "ID Anggota",
+  "refereeStatus": "Status",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Mengirim ulang link aktivasi",
@@ -562,6 +563,8 @@
   "Failed to show/copy the invitation URL": "URL referfal gagal di copy/di tampilkan.",
   "Referee Performance": "Kinerja Anggota",
   "Referee Registration Date": "Tanggal Registrasi Anggota",
+  "ACTIVATED": "aktif",
+  "NOT_ACTIVATED": "tidak aktif",
 
   "Support": "Support",
   "Inquiry": "Permintaan",
