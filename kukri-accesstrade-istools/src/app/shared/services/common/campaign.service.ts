@@ -108,7 +108,7 @@ export class CampaignService {
      *          the ID of the given campaign
      * @returns {Observable<SettingsDetails>}
      */
-    getInfluencersIntegrationSetting( campaignId: number ): Observable<SettingsDetails>{
+    getInfluencersIntegrationSetting( campaignId: number ) : Observable<SettingsDetails> {
         return this.apiService.getData( `${campaignInfluencersIntegrationSettingPath}/${campaignId}` );
     }
 
@@ -122,7 +122,7 @@ export class CampaignService {
      *          the given state
      * @returns the number of updated count
      */
-    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number ) {
+    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number ) : Observable<any> {
         return this.apiService.putDataAndExtractResult( updateInfluencersIntegrationSettingPath, 
                 { campaignId: campaignId, brandName: brandName, state: state } );
     }

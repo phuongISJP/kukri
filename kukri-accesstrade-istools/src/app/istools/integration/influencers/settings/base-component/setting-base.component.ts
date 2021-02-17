@@ -45,9 +45,9 @@ export class SettingBaseComponent {
     }
 
     loadSettings( campaignId: number ) {
-        this.settingDetails = new SettingsDetails('1', 'Shopee');
+        // this.settingDetails = new SettingsDetails('1', 'Shopee');
 
-        this.campaignService.getInfluencersIntegrationSetting( this.campaignId ).subscribe(
+        this.campaignService.getInfluencersIntegrationSetting( campaignId ).subscribe(
             ( settingsDetails: SettingsDetails ) => {
                 this.settingDetails = settingsDetails;
             },
@@ -72,14 +72,14 @@ export class SettingBaseComponent {
                         this.moveToDetailPage();
                 },
                 error => {
-                    this.handleError(error);
+                    this.handleError( error );
                 }
             );
     }
 
     protected resetAll(): void {
         this.doesCampaignExist = true;
-        this.errorMessage = "";
+        this.errorMessage = '';
     }
 
     handleError( error: Response, errorMessage: string = "" ): void {
