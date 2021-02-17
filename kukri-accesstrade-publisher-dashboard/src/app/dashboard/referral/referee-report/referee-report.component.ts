@@ -117,7 +117,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         if ( this.conditions.periodBase == this.periodBase.conversionDate ) {
             this.refereeReportTableColumnNames = refereeReportTableColumnNames;
         } else {
-            this.refereeReportTableColumnNames =    refereeReportTableColumnNamesByConfirmationDate;
+            this.refereeReportTableColumnNames = refereeReportTableColumnNamesByConfirmationDate;
         }
     }
 
@@ -185,6 +185,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     setIdToString(refereeReportItems: RefereeReport[]) {
         for (let refereeReportItem of refereeReportItems) {
             refereeReportItem.refereeId = refereeReportItem.refereeId.toString();
+            refereeReportItem.refereeStatus = this.localizationService.localize( refereeReportItem.refereeStatus );
         }
     }
 }

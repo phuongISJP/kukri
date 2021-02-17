@@ -49,6 +49,7 @@
   "change": "増減",
   "rate of change": "増減率",
   "refereeId": "招待された方のID",
+  "refereeStatus": "ステータス",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "アクティベーションリンクの再発行",
@@ -562,6 +563,8 @@
   "Failed to show/copy the invitation URL": "招待URLの参照またはコピーができませんでした。",
   "Referee Performance": "招待された方の進捗状況",
   "Referee Registration Date": "招待された方の登録日",
+  "ACTIVATED": "認証済み",
+  "NOT_ACTIVATED": "認証待ち",
 
   "Support": "サポート",
   "Inquiry": "お問い合わせ内容",
