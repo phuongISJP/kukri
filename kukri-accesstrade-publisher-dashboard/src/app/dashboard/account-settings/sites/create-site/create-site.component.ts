@@ -64,30 +64,35 @@ export class CreateSiteComponent {
     create() {
         this.isLoading = true;
         this.isFailed = false;
-
-        this.site.type = this.selectedType.name;
-        this.site.traffic = this.selectedTraffic.name;
-        this.site.leadGeneration = this.selectedLeadGeneration.name;
-        this.site.categories = [];
-        for (let i:number = 0; i < this.selectedCategories.length; i++) {
-            let item: Item = new Item(this.selectedCategories[i].name, this.selectedCategories[i].value);
-            this.site.categories.push(item);
-        }
-
-        this.siteService.createSite(this.site).subscribe(
-                (createdSite: Site) => {
-                    if (createdSite && createdSite.id > 0) {
-                        this.router.navigate(['/dashboard/account-settings/sites/show', createdSite.id]);
-                    } else {
-                        this.isFailed = true;
-                        this.isLoading = false;
+        this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+            ( isAccessible: boolean ) => {
+                if ( isAccessible ) {
+                    this.site.type = this.selectedType.name;
+                    this.site.traffic = this.selectedTraffic.name;
+                    this.site.leadGeneration = this.selectedLeadGeneration.name;
+                    this.site.categories = [];
+                    for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
+                        let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
+                        this.site.categories.push( item );
                     }
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false; 
+                    this.siteService.createSite( this.site ).subscribe(
+                        ( createdSite: Site ) => {
+                            if ( createdSite && createdSite.id > 0 ) {
+                                this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
+                            } else {
+                                this.isFailed = true;
+                                this.isLoading = false;
+                            }
+                        },
+                        error => {
+                            this.isFailed = true;
+                            this.isLoading = false;
+                        }
+                    );
                 }
-        );
+                this.isFailedAccessUrl = true;
+                this.isLoading = false;
+            } );
     }
 
     onTrafficChanged( selectedTraffic: ItemGroup ) {
@@ -98,28 +103,7 @@ export class CreateSiteComponent {
         this.selectedLeadGeneration = selectedLeadGeneration;
     }
 
-    validateSiteUrl() {
-        if ( this.isFacebookUrl() ) {
-            this.create();
-        } else {
-            this.isLoading = true;
-            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
-                ( isAccessibleUrl: boolean ) => {
-                    if ( isAccessibleUrl ) {
-                        this.create();
-                    } else {
-                        this.isFailedAccessUrl = true;
-                        this.isLoading = false;
-                    }
-                } );
-        }
-    }
-
     onSiteUrlChanged() {
         this.isFailedAccessUrl = false;
-    }
-
-    isFacebookUrl(): boolean {
-        return this.site.url.startsWith( facebookUrl );
     }
 }

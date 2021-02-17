@@ -104,30 +104,37 @@ export class UpdateSiteComponent {
     update() {
         this.isLoading = true;
         this.isFailed = false;
-        
-        this.site.type = this.selectedType.name;
-        this.site.traffic = this.selectedTraffic.name;
-        this.site.leadGeneration = this.selectedLeadGeneration.name;
-        this.site.categories = [];
-        for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
-            let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
-            this.site.categories.push( item );
-        }
 
-        this.siteService.updateSite( this.site ).subscribe(
-            ( updatedSite: Site ) => {
-                if (updatedSite && updatedSite.id > 0) {
-                    this.router.navigate(['/dashboard/account-settings/sites/show', updatedSite.id]);
+        this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+            ( isAccessible: boolean ) => {
+                if ( isAccessible ) {
+                    this.site.type = this.selectedType.name;
+                    this.site.traffic = this.selectedTraffic.name;
+                    this.site.leadGeneration = this.selectedLeadGeneration.name;
+                    this.site.categories = [];
+                    for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
+                        let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
+                        this.site.categories.push( item );
+                    }
+                    this.siteService.updateSite( this.site ).subscribe(
+                        ( updatedSite: Site ) => {
+                            if ( updatedSite && updatedSite.id > 0 ) {
+                                this.router.navigate( ['/dashboard/account-settings/sites/show', updatedSite.id] );
+                            } else {
+                                this.isFailed = true;
+                                this.isLoading = false;
+                            }
+                        },
+                        error => {
+                            this.isFailed = true;
+                            this.isLoading = false;
+                        }
+                    );
                 } else {
-                    this.isFailed = true; 
+                    this.isFailedAccessUrl = true;
                     this.isLoading = false;
                 }
-            },
-            error => { 
-                this.isFailed = true; 
-                this.isLoading = false; 
-            }
-        );
+            } );
     }
 
     onTrafficChanged( selectedTraffic: ItemGroup ) {
@@ -138,28 +145,7 @@ export class UpdateSiteComponent {
         this.selectedLeadGeneration = selectedLeadGeneration;
     }
 
-    validateSiteUrl() {
-        if ( this.isFacebookUrl() ) {
-            this.update();
-        } else {
-            this.isLoading = true;
-            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
-                ( isAccessibleUrl: boolean ) => {
-                    if ( isAccessibleUrl ) {
-                        this.update();
-                    } else {
-                        this.isFailedAccessUrl = true;
-                        this.isLoading = false;
-                    }
-                } );
-        }
-    }
-
     onSiteUrlChanged(){
         this.isFailedAccessUrl = false;
-    }
-
-    isFacebookUrl(): boolean {
-        return this.site.url.startsWith(facebookUrl);
     }
 }

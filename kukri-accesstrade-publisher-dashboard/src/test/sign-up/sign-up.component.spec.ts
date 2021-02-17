@@ -234,9 +234,28 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
-    it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
+    it( 'Method signUpCorporation SHOULD not execute signUp corporation WHEN url is not accessible', () => {
+        // given
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'executeGrecaptcha' ).and.stub();
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+
+        // when
+        underTest.signUpCorporation();
+
+        // then
+        expect( underTest.executeGrecaptcha ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+    } );
+
+    it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully and url is accessible', () => {
         // given
         setUpSignUpCorporation();
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.isFailedAccessUrl = false;
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
@@ -264,11 +283,15 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
         expect( mockAuthService.signUpCorporation ).toHaveBeenCalledWith( account );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     });
 
-    it( 'Method signUpCorporation SHOULD not execute signUp corporation and should not redirect WHEN sign up fail', () => {
+    it( 'Method signUpCorporation SHOULD not execute signUp corporation and should not redirect WHEN sign up fail url is accessible', () => {
         // given
         setUpSignUpCorporation();
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.isFailedAccessUrl = false;
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
@@ -299,8 +322,27 @@ describe( 'SignUpComponent Test', () => {
         expect( mockAuthService.signUpCorporation ).toHaveBeenCalledWith(account);
     });
 
-    it( 'Method signUpIndividual SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully', () => {
+    it( 'Method signUpIndividual SHOULD not execute signUp Individual WHEN url is not accessible', () => {
         // given
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'executeGrecaptcha' ).and.stub();
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+
+        // when
+        underTest.signUpIndividual();
+
+        // then
+        expect( underTest.executeGrecaptcha ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+    } );
+
+    it( 'Method signUpIndividual SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully and url is accessible', () => {
+        // given
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.isFailedAccessUrl = false;
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
@@ -321,10 +363,14 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isFailed ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
         expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith( account );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     });
 
-    it( 'Method signUpIndividual SHOULD not execute signUp Individual and should not redirect  WHEN sign up fail', () => {
+    it( 'Method signUpIndividual SHOULD not execute signUp Individual and should not redirect WHEN sign up fail and url is accessible ', () => {
         // given
+        underTest.fullSiteUrl = fullSiteUrl;
+        underTest.isFailedAccessUrl = false;
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
         spyOn( underTest, 'executeGrecaptcha' ).and.callFake(() => {
@@ -346,6 +392,8 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.executeGrecaptcha ).toHaveBeenCalled();
         expect( mockAuthService.signUpIndividual ).toHaveBeenCalledWith( account );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     });
 
     it( 'Method setCountryCodeByParameter SHOULD set parameter country code in signup page radio button and track publisher registration campaign and set isShowAllCoutries false WHEN country parameter included in url and in active countries', () => {
@@ -736,84 +784,6 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.lastName ).toBe( lastName );
         expect( actual.siteUrl ).toBe( 'https://facebook.com/facebookUserName' );
         expect( actual.siteName ).toBe( 'firstName lastName' );
-    } );
-
-    it( 'Method validateCorporationSiteUrl SHOULD not call signUpCorporation WHEN site url is not accessible', () => {
-        // given
-        underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false )  );
-        spyOn( underTest, 'signUpCorporation' ).and.stub();
-
-        // when
-       underTest.validateCorporationSiteUrl();
-
-        // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
-        expect( underTest.signUpCorporation ).not.toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeTruthy();
-        expect( underTest.isLoading ).toBeFalsy;
-    } );
-
-    it( 'Method validateCorporationSiteUrl SHOULD call signUpCorporation WHEN site url is accessible', () => {
-        // given
-        underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'signUpCorporation' ).and.stub();
-
-        // when
-        underTest.validateCorporationSiteUrl();
-
-        // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
-        expect( underTest.signUpCorporation ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy;
-    } );
-
-    it( 'Method validateIndividualSiteUrl SHOULD call signUpIndividual WHEN selected site is zero', () => {
-        // given
-        underTest.selectedSite = '0';
-        spyOn( underTest, 'signUpIndividual' ).and.stub();
-
-        // when
-        underTest.validateIndividualSiteUrl();
-
-        // then
-        expect( underTest.signUpIndividual ).toHaveBeenCalled();
-    } );
-
-    it( 'Method validateIndividualSiteUrl SHOULD not call signUpIndividual WHEN site url is not accessible', () => {
-        // given
-        underTest.selectedSite = '1';
-        underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
-        spyOn( underTest, 'signUpIndividual' ).and.stub();
-
-        // when
-       underTest.validateIndividualSiteUrl();
-
-        // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
-        expect( underTest.signUpIndividual ).not.toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeTruthy();
-        expect( underTest.isLoading ).toBeFalsy;
-    } );
-
-    it( 'Method validateIndividualSiteUrl SHOULD call signUpIndividual WHEN site url is accessible', () => {
-        // given
-        underTest.selectedSite = '1';
-        underTest.fullSiteUrl = fullSiteUrl;
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'signUpIndividual' ).and.stub();
-
-        // when
-        underTest.validateIndividualSiteUrl();
-
-        // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( fullSiteUrl );
-        expect( underTest.signUpIndividual ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy;
     } );
 
     function setUpSignUpCorporation() {

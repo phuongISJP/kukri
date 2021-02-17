@@ -108,48 +108,62 @@ export class SignUpComponent {
     signUpCorporation() {
         this.isLoading = true;
         this.isFailed = false;
+        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+            ( isAccessible: boolean ) => {
+                if ( isAccessible ) {
+                    this.executeGrecaptcha().then( token => {
+                        let account: SignUpCorporation = new SignUpCorporation();
+                        account.corporateName = this.corporateName;
+                        account.email = this.email;
+                        account.password = this.stringService.hashMd5( this.password );
+                        account.agencyId = this.getAgencyId();
+                        account.countryCode = this.selectedCountryCode;
+                        account.token = token;
+                        account.utmSource = this.getUtmSource();
+                        account.referralId = this.getReferralId();
+                        account.siteUrl = this.fullSiteUrl;
+                        account.siteName = this.siteName;
 
-        this.executeGrecaptcha().then( token => {
-            let account: SignUpCorporation = new SignUpCorporation();
-            account.corporateName = this.corporateName;
-            account.email = this.email;
-            account.password = this.stringService.hashMd5( this.password );
-            account.agencyId = this.getAgencyId();
-            account.countryCode = this.selectedCountryCode;
-            account.token = token;
-            account.utmSource = this.getUtmSource();
-            account.referralId = this.getReferralId();
-            account.siteUrl = this.fullSiteUrl;
-            account.siteName = this.siteName;
-
-            this.authService.signUpCorporation( account ).subscribe(
-                ( isSignedUp: boolean ) => {
-                    this.signIn( account.email, this.password );
-                },
-                error => {
-                    this.isFailed = true;
+                        this.authService.signUpCorporation( account ).subscribe(
+                            ( isSignedUp: boolean ) => {
+                                this.signIn( account.email, this.password );
+                            },
+                            error => {
+                                this.isFailed = true;
+                                this.isLoading = false;
+                            }
+                        );
+                    } );
+                } else {
                     this.isLoading = false;
+                    this.isFailedAccessUrl = true;
                 }
-            );
-        });
+            } );
     }
 
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
-
-        this.executeGrecaptcha().then(token => {
-            let account: SignUpIndividual = this.createSignUpIndividual( token );
-                this.authService.signUpIndividual( account ).subscribe(
-                    ( isSignedUp: boolean ) => {
-                        this.signIn( account.email, this.password );
-                    },
-                    error => {
-                        this.isFailed = true;
-                        this.isLoading = false;
-                    }
-                );
-        });
+        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+            ( isAccessible: boolean ) => {
+                if ( isAccessible ) {
+                    this.executeGrecaptcha().then( token => {
+                        let account: SignUpIndividual = this.createSignUpIndividual( token );
+                        this.authService.signUpIndividual( account ).subscribe(
+                            ( isSignedUp: boolean ) => {
+                                this.signIn( account.email, this.password );
+                            },
+                            error => {
+                                this.isFailed = true;
+                                this.isLoading = false;
+                            }
+                        );
+                    } );
+                } else {
+                    this.isLoading = false;
+                    this.isFailedAccessUrl = true;
+                }
+            } );
     }
 
     getAgencyId(): string {
@@ -338,35 +352,5 @@ export class SignUpComponent {
             account.siteName = this.siteName;
         }
         return account;
-    }
-
-    validateCorporationSiteUrl() {
-        this.isLoading = true;
-        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
-            ( isAccessibleUrl: boolean ) => {
-                if ( isAccessibleUrl ) {
-                    this.signUpCorporation();
-                } else {
-                    this.isFailedAccessUrl = true;
-                    this.isLoading = false;
-                }
-            } );
-    }
-
-    validateIndividualSiteUrl() {
-        if ( this.selectedSite == '0' ) {
-            this.signUpIndividual();
-        } else {
-            this.isLoading = true;
-            this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
-                ( isAccessibleUrl: boolean ) => {
-                    if ( isAccessibleUrl ) {
-                        this.signUpIndividual();
-                    }else{
-                        this.isFailedAccessUrl = true;
-                        this.isLoading = false;
-                    }
-                } );
-        }
     }
 }
