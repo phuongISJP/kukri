@@ -2,6 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
+import { SettingsDetails } from "../../../../app/shared/models/";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -10,6 +11,10 @@ export class MockApiService {
 
     getPlainText(): Observable<any> {
         return of( null );
+    }
+
+    putDataAndExtractResult( path: string, data: any ): Observable<any> {
+        return null;
     }
 }
 
@@ -149,4 +154,42 @@ describe('CampaignService Test', () => {
           expect(value.toString()).toBe(expected);
       });
   });
+
+  it('Method getInfluencersIntegrationSetting SHOULD return correct data WHEN called', () => {
+      // given
+      const campaignId : number = 123;
+      const url : string = '/v1/staff/campaign/influencers-integration-setting/123';
+      const expected : SettingsDetails = new SettingsDetails( '1', 'brandName' );
+
+      spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+      // when
+      const actual = underTest.getInfluencersIntegrationSetting( campaignId );
+
+      // then
+      expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+      actual.subscribe(value => {
+          expect( value ).toBe( expected );
+      });
+  });
+
+  it( 'Method updateInfluencersIntegrationSetting SHOULD send correct conditions and return correct data WHEN called', () => {
+      // given
+      const campaignId : number = 123;
+      const brandName : string = 'brandName';
+      const state : number = 0;
+      const url : string = '/v1/staff/campaign/influencers-integration-setting/update';
+      const expected : number = 1;
+
+      spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+      // when
+      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state );
+
+      // then
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state } );
+      actual.subscribe( value => {
+          expect( value ).toBe( expected );
+      } );
+  } );
 });

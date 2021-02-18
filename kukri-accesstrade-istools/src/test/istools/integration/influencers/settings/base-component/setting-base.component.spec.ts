@@ -42,6 +42,7 @@ describe( 'Component: SettingBaseComponent test', () => {
 
     const campaignId : number = 123;
     const error = 'error';
+    const settingsDetails : SettingsDetails = new SettingsDetails( '1', 'brandName' );
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -108,7 +109,6 @@ describe( 'Component: SettingBaseComponent test', () => {
 
     it( 'Method loadSettings SHOULD set correct setting details WHEN setting details is found', () => {
         // given
-        const settingsDetails : SettingsDetails = new SettingsDetails( '1', 'brandName' );
         spyOn( mockCampaignService, 'getInfluencersIntegrationSetting' ).and.returnValue( of( settingsDetails ) );
 
         // when
@@ -133,7 +133,7 @@ describe( 'Component: SettingBaseComponent test', () => {
     it( 'Method updateSetting SHOULD set false to isLoading and call moveToDetailPage method WHEN update is successful', () => {
         // given
         underTest.campaignId = campaignId;
-        underTest.settingDetails = new SettingsDetails( '1', 'brandName' );;
+        underTest.settingDetails = settingsDetails;
         const updateCount : number = 1;
         spyOn( mockCampaignService, 'updateInfluencersIntegrationSetting' ).and.returnValue( of( updateCount ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
@@ -149,7 +149,7 @@ describe( 'Component: SettingBaseComponent test', () => {
     it( 'Method updateSetting SHOULD call handleError method WHEN error occurred', () => {
         // given
         underTest.campaignId = campaignId;
-        underTest.settingDetails = new SettingsDetails( '1', 'brandName' );;
+        underTest.settingDetails = settingsDetails;
         const updateCount : number = 1;
         spyOn( mockCampaignService, 'updateInfluencersIntegrationSetting' ).and.returnValue( throwError( error ) );
         spyOn( underTest, 'handleError' ).and.stub();

@@ -1,6 +1,10 @@
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Permissions } from "../../../../../shared/constants";
+import { 
+    Permissions,
+    states,
+    statusValues
+} from "../../../../../shared/constants";
 import { SettingsDetails } from "../../../../../shared/models/";
 import { CampaignService, PermissionService } from "../../../../../shared/services/";
 
@@ -12,11 +16,8 @@ export class SettingBaseComponent {
     isLoading: boolean = false;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
-    settingDetails: SettingsDetails;
-    states = [
-                {"name": "Enable", "value": "1"},
-                {"name": "Disable", "value": "0"}
-             ];
+    settingDetails: SettingsDetails = new SettingsDetails(statusValues.disable, '');
+    states = states;
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
@@ -45,8 +46,6 @@ export class SettingBaseComponent {
     }
 
     loadSettings( campaignId: number ) {
-        // this.settingDetails = new SettingsDetails('1', 'Shopee');
-
         this.campaignService.getInfluencersIntegrationSetting( campaignId ).subscribe(
             ( settingsDetails: SettingsDetails ) => {
                 this.settingDetails = settingsDetails;
@@ -54,7 +53,6 @@ export class SettingBaseComponent {
             error => {
                 this.handleError( error );
             });
-
     }
 
     moveToDetailPage() {
