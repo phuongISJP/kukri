@@ -13,6 +13,11 @@ import {
 } from '../../../../../../app';
 import { Assert } from '../../../../../assert';
 import { Router } from '@angular/router';
+import { TranslateService } from '@ngx-translate/core';
+
+class MockTranslateService {
+    get: Observable<any> = null;
+}
 
 class MockRouter {
     navigate(): void { }
@@ -54,6 +59,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockCreativeService = new MockCreativeService();
     const mockRouter = new MockRouter();
+    const mockTranslateService = new MockTranslateService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -64,25 +70,28 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: Router, useValue: mockRouter },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: TranslateService, useValue: mockTranslateService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService , CreativeService , Router],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService , CreativeService , Router, TranslateService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             localStorageService: LocalStorageService,
             countryService: CountryService,
             creativeService: CreativeService,
-            router: Router) => {
+            router: Router,
+            translateService: TranslateService) => {
             underTest = new ShowCampaignDetailsComponent(
                     campaignService,
                     siteService,
                     localStorageService,
                     countryService,
                     creativeService,
-                    router);
+                    router,
+                    translateService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {
@@ -111,7 +120,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
         expect( underTest.campaign ).not.toBeNull();
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
-
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
         Assert.assertSame( underTest.campaign.displayDescription, displayDescription );
     } );
 
@@ -133,6 +142,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isApplicationConfirmationPopupAllowed ).toBe( false );
         expect( underTest.applicationConfirmationPopupConfiguration ).not.toBeNull();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
 
     it( 'Method ngOnInit SHOULD set quick link url WHEN campaign status is approved and quick link is active', () => {
@@ -158,6 +168,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCreativeService.getQuickLink ).toHaveBeenCalledWith(siteId, underTest.campaignId );
         expect( underTest.quickLinkUrl ).toBe(expectedQuickLinkUrl);
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
 
     it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is not approved', () => {
@@ -179,6 +190,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
         expect( underTest.quickLinkUrl ).toBeUndefined();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
     
     it( 'Method ngOnInit SHOULD not set quick link url WHEN campaign status is approved and quick link is not active', () => {
@@ -201,6 +213,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         // then
         expect( mockCreativeService.getQuickLink ).not.toHaveBeenCalled();
         expect( underTest.quickLinkUrl ).toBeUndefined();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
     } );
 
     it( 'Method getDisplayDescription SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
@@ -318,19 +331,43 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
 
-    it( 'Method onCopy SHOULD call correct method WHEN called', () => {
+    it( 'Method showCreativeLinks SHOULD call correct method WHEN isSelected is true', () => {
         //given
-        const isCopied: boolean = true;
-        spyOn( underTest, 'showCopiedAlert' ).and.stub();
+        const isSelected: boolean = true;
+        const translatedTitle = 'translatedTitle';
+        const affiliateLink = 'affiliateLink';
+        const trackingTemplate = 'trackingTemplate';
+        const finalUrl = 'finalUrl';
+        const quickLink: QuickLink = new QuickLink( affiliateLink, trackingTemplate, finalUrl );
+        underTest.isCreativeLinksDisplay = false;
+        underTest.quickLink = quickLink;
         spyOn( underTest, 'showFailedAlert' ).and.stub();
+        spyOn( mockTranslateService, 'get' ).and.returnValue( Observable.of( translatedTitle ) );
         
         // when
-        underTest.onCopy(isCopied);
+        underTest.showCreativeLinks(isSelected);
 
         // then
-        expect( underTest.showCopiedAlert ).toHaveBeenCalled();
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
+        expect( mockTranslateService.get ).toHaveBeenCalledWith('Affiliate Link');
+        expect( underTest.isCreativeLinksDisplay ).toBeTruthy();
+        expect( underTest.creativeLinks.affiliateLink ).toBe(affiliateLink);
+        expect( underTest.creativeLinks.trackingTemplate ).toBe(trackingTemplate);
+        expect( underTest.creativeLinks.finalUrl ).toBe(finalUrl);
     } );
+
+    it( 'Method showCreativeLinks SHOULD call correct method WHEN isSelected is false', () => {
+        //given
+        const isSelected: boolean = false;
+        spyOn( underTest, 'showFailedAlert' ).and.stub();
+
+        // when
+        underTest.showCreativeLinks( isSelected );
+
+        // then
+        expect( underTest.showFailedAlert ).toHaveBeenCalled();
+        expect( underTest.isCreativeLinksDisplay ).toBeFalsy();
+    });
 
     it( 'Method showFailedAlert SHOULD set correct alertFailSwitch WHEN called', () => {
         //given
@@ -343,19 +380,6 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
 
         // then
         expect( underTest.alertFailSwitch ).toBe(expectedAlertFailSwitch);
-    } );
-
-    it( 'Method showCopiedAlert SHOULD set correct alertCopiedSwitch WHEN called', () => {
-        //given
-        const alertCopiedSwitch: boolean = false;
-        underTest.alertCopiedSwitch = alertCopiedSwitch;
-        const expectedShowCopiedAlert: boolean = true;
-
-        // when
-        underTest.showCopiedAlert();
-
-        // then
-        expect( underTest.alertCopiedSwitch ).toBe(expectedShowCopiedAlert);
     } );
 
     it( 'Method apply SHOULD call setMessageAfterApplyCampaign only WHEN occurred error', () => {

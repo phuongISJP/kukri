@@ -4,7 +4,7 @@ import {
     CreativeService,
     SiteService
 } from '../../../../../shared/services';
-import { TextLink } from '../../../../../shared/models';
+import { TextLink, CreativeLinks } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
 
 @Component( {
@@ -14,12 +14,12 @@ import { campaignTab } from '../../../../../shared/constants';
 export class ListTextLinksComponent {
     isLoading: boolean = false;
     alertFailSwitch: boolean;
-    alertCopiedSwitch: boolean;
-    copiedTextLink: TextLink = new TextLink();
     campaignId: number;
     campaignName: string;
     textLinks: TextLink[];
     isCustomCreativeAvailable: boolean = false;
+    creativeLinks: CreativeLinks;
+    isCreativeLinksDisplay: boolean;
 
     constructor( private creativeService: CreativeService,
                  private siteService: SiteService,
@@ -28,7 +28,8 @@ export class ListTextLinksComponent {
 
     ngOnInit() {
         this.isLoading = true;
-
+        this.isCreativeLinksDisplay = false;
+        this.creativeLinks = new CreativeLinks();
         this.creativeService.listTextLinks( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( textLinks: TextLink[] ) => {
                 this.textLinks = textLinks;
@@ -39,11 +40,14 @@ export class ListTextLinksComponent {
             });
     }
 
-    onCopy( isCopied: boolean, copiedTextLink: TextLink ) {
-
-        if ( isCopied ) {
-            this.copiedTextLink = copiedTextLink;
-            this.showCopiedAlert();
+    showCreativeLinks( isSelected: boolean, selectedTextLink: TextLink ) {
+        if ( isSelected ) {
+            this.creativeLinks = new CreativeLinks();
+            this.creativeLinks.title = selectedTextLink.text;
+            this.creativeLinks.textLink = selectedTextLink.textLink;
+            this.creativeLinks.trackingTemplate = selectedTextLink.trackingTemplate;
+            this.creativeLinks.finalUrl = selectedTextLink.finalUrl;
+            this.isCreativeLinksDisplay = true;
         } else {
             this.showFailedAlert();
         }
@@ -58,7 +62,7 @@ export class ListTextLinksComponent {
         this.alertFailSwitch = !this.alertFailSwitch;
     }
 
-    private showCopiedAlert(){
-        this.alertCopiedSwitch = !this.alertCopiedSwitch;
+    private closeCreativeLinks() {
+        this.isCreativeLinksDisplay = false;
     }
 }

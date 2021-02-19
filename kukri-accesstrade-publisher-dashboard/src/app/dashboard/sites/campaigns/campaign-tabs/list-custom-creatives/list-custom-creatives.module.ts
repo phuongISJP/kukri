@@ -5,6 +5,8 @@ import { CustomFormsModule } from 'ng2-validation';
 import { BaseModule  } from '../../../../../shared/modules';
 
 import { ListCustomCreativesComponent } from './list-custom-creatives.component';
+import { MatTabsModule } from '@angular/material/tabs';
+import { PipesModule } from "../../../../../shared/modules/";
 
 @NgModule( {
     imports: [
@@ -12,9 +14,11 @@ import { ListCustomCreativesComponent } from './list-custom-creatives.component'
         ClipModule,
         FormsModule,
         CustomFormsModule,
+        MatTabsModule,
+        PipesModule
     ],
     declarations: [ListCustomCreativesComponent],
-    exports: [ListCustomCreativesComponent]
+    exports: [ListCustomCreativesComponent, MatTabsModule]
 })
 
 export class ListCustomCreativesModule { }

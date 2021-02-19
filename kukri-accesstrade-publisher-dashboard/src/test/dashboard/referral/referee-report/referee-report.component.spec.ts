@@ -69,7 +69,11 @@ class MockReportService {
     }
 }
 
-class MockLocalizationService {}
+class MockLocalizationService {
+    localize( message: string ) {
+        return null;
+    }
+}
 
 class MockFileService {}
 
@@ -418,6 +422,23 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect ( 0 ).toBe( underTest.totalReward );
     });
 
+    it( 'Method setIdToString SHOULD set correct value WHEN called', () => {
+        // given
+        const refereeId = '111';
+        const refereeStatus = 'aktif';
+        const refereeReport1 : RefereeReport = new RefereeReport();
+        refereeReport1.refereeId = refereeId
+        refereeReport1.refereeStatus = 'activated';
+        const reportItems: RefereeReport[] = [ refereeReport1 ];
+        spyOn( mockLocalizationService, 'localize' ).and.returnValue( refereeStatus );
+
+        // when
+        underTest.setIdToString(reportItems);
+
+        // then
+        expect( refereeId ).toBe( refereeReport1.refereeId );
+        expect( refereeStatus ).toBe( refereeReport1.refereeStatus );
+    });
 
     function createRefereeReportDetails( reportItems: RefereeReport[] ) {
         return new RefereeReportDetails( reportItems, totalClicksCount, totalConversionsCount, totalReward );

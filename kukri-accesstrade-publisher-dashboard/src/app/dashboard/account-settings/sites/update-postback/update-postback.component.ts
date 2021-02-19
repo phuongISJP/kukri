@@ -5,7 +5,9 @@ import {
     PostbackParameter,
     ItemGroup,
     Item,
-    SubIdGroup
+    SubIdGroup,
+    PostbackSubId,
+    SubId
 } from '../../../../shared/models';
 import { SiteService } from '../../../../shared/services';
 import {
@@ -14,7 +16,7 @@ import {
 } from '../../../../shared/constants';
 import { TranslateService } from '@ngx-translate/core';
 import { LocalizationService } from '../../../../shared/services/common/localization.service';
-import { postbackParameterTypeName } from '../../../../shared/constants/account-settings';
+import { postbackParameterTypeName, customSubIdMessage } from '../../../../shared/constants/account-settings';
 
 @Component( {
     templateUrl: 'update-postback.component.html'
@@ -26,6 +28,7 @@ export class UpdatePostbackComponent {
     postbackUrl: string;
     postbackParameter: PostbackParameter = new PostbackParameter();
     postbackParameters: PostbackParameter[];
+    customSubIdMessage: string;
 
     // Parameter types selector
     parameterTypesForSelector: ItemGroup[] = [];
@@ -34,6 +37,7 @@ export class UpdatePostbackComponent {
     isParameterTypeFixedSelected: boolean = false;
     isParameterTypeSubIdDataSelected: boolean = false;
     isParameterTypeConversionDataSelected: boolean = false;
+    isSubIdCustomSelected: boolean = false;
 
     // Conversion data types selector
     conversionDataTypesForSelector: ItemGroup[] = [];
@@ -41,7 +45,11 @@ export class UpdatePostbackComponent {
     hasConversionDataTypeChildren: boolean = false;
 
     // SubId data selector
+    postbackSubId: PostbackSubId;
     subIdDataListForSelector: ItemGroup[] = [];
+    utmSubIds: ItemGroup[] = [];
+    targetSubIds: ItemGroup[] = [];
+    optSubIds: ItemGroup[] = [];
     selectedSubIdData: ItemGroup = new ItemGroup();
     hasSubIdDataChildren: boolean = false;
 
@@ -56,6 +64,7 @@ export class UpdatePostbackComponent {
 
         this.route.params.subscribe( params => {
             this.siteId = parseInt( params['siteId'] );
+            this.customSubIdMessage = customSubIdMessage;
 
             this.siteService.listPostbackConversionDataTypes()
                 .flatMap( ( postbackConversionDataTypes: Item[] ) => {
@@ -64,38 +73,31 @@ export class UpdatePostbackComponent {
                         let conversionDataTypeForSelector = new ItemGroup( conversionDataType.value.toString(), conversionDataType.value);
                         this.conversionDataTypesForSelector.push( conversionDataTypeForSelector );
                     }
-                    this.sortPostbackParameterSelector();
                     this.selectedConversionDataType = this.conversionDataTypesForSelector[0];
-                    return this.siteService.listSubIds( this.siteId );
-                } )
-                .flatMap( ( subIdGroup: SubIdGroup ) => {
-
-                    // SubId data selector
-                    for ( let subId of subIdGroup.subIds ) {
-                        if ( !subId.value ) {
-                            continue;
-                        }
-
-                        let subIdDataForSelector = new ItemGroup( subId.value );
-                        this.subIdDataListForSelector.push( subIdDataForSelector );
-                    }
-
-                    if ( this.subIdDataListForSelector.length > 0 ) {
-                        this.selectedSubIdData = this.subIdDataListForSelector[0];
-                    }
 
                     // Parameter types selector
                     for ( let parameterType of postbackParameterTypes ) {
-                        if ( this.subIdDataListForSelector.length == 0
-                            && parameterType.value == postbackParameterTypeValue.subIdData ) {
-                            continue;
-                        }
-
                         let parameterTypeForSelector = new ItemGroup( parameterType.name, parameterType.value );
                         this.parameterTypesForSelector.push( parameterTypeForSelector );
                     }
                     this.selectedParameterType = this.parameterTypesForSelector[0];
                     this.isParameterTypeFixedSelected = true;
+
+                    return this.siteService.listPostbackSubIds();
+                } )
+                .flatMap( ( postbackSubId: PostbackSubId ) => {
+                    for ( let subId of postbackSubId.utmSubIds ) {
+                        this.utmSubIds.push( new ItemGroup( subId, subId ) );
+                    }
+
+                    for ( let subId of postbackSubId.targetSubIds ) {
+                        this.targetSubIds.push( new ItemGroup( subId, subId ) );
+                    }
+
+                    for ( let subId of postbackSubId.optSubIds ) {
+                        this.optSubIds.push( new ItemGroup( subId, subId ) );
+                    }
+                    this.sortPostbackParameterSelector();
 
                     return this.siteService.getPostback( this.siteId );
                 } )
@@ -174,31 +176,61 @@ export class UpdatePostbackComponent {
     onPostbackParameterTypeChanged( selectedParameterType: ItemGroup ): void {
         this.selectedParameterType = selectedParameterType;
 
-        switch ( this.selectedParameterType.value ) {
-            case postbackParameterTypeValue.subIdData:
+        switch ( this.selectedParameterType.name ) {
+            case postbackParameterTypeName.utm:
+                this.selectedSubIdData = this.utmSubIds[0];
                 this.postbackParameter.value = this.selectedSubIdData.value.toString();
                 this.isParameterTypeFixedSelected = false;
                 this.isParameterTypeSubIdDataSelected = true;
                 this.isParameterTypeConversionDataSelected = false;
+                this.isSubIdCustomSelected = false;
+                this.subIdDataListForSelector = this.utmSubIds;
                 break;
-            case postbackParameterTypeValue.conversionData:
+            case postbackParameterTypeName.target:
+                this.selectedSubIdData = this.targetSubIds[0];
+                this.postbackParameter.value = this.selectedSubIdData.value.toString();
+                this.isParameterTypeFixedSelected = false;
+                this.isParameterTypeSubIdDataSelected = true;
+                this.isParameterTypeConversionDataSelected = false;
+                this.isSubIdCustomSelected = false;
+                this.subIdDataListForSelector = this.targetSubIds;
+                break;
+            case postbackParameterTypeName.opt:
+                this.selectedSubIdData = this.optSubIds[0];
+                this.postbackParameter.value = this.selectedSubIdData.value.toString();
+                this.isParameterTypeFixedSelected = false;
+                this.isParameterTypeSubIdDataSelected = true;
+                this.isParameterTypeConversionDataSelected = false;
+                this.isSubIdCustomSelected = false;
+                this.subIdDataListForSelector = this.optSubIds;
+                break;
+            case postbackParameterTypeName.custom:
+                this.isParameterTypeFixedSelected = false;
+                this.isParameterTypeSubIdDataSelected = false;
+                this.isParameterTypeConversionDataSelected = false;
+                this.isSubIdCustomSelected = true;
+                this.subIdDataListForSelector = this.optSubIds;
+                break;
+            case postbackParameterTypeName.conversionData:
                 this.postbackParameter.value = this.selectedConversionDataType.value.toString();
                 this.isParameterTypeFixedSelected = false;
                 this.isParameterTypeSubIdDataSelected = false;
                 this.isParameterTypeConversionDataSelected = true;
+                this.isSubIdCustomSelected = false;
                 break;
             default:
                 this.postbackParameter.value = '';
                 this.isParameterTypeFixedSelected = true;
                 this.isParameterTypeSubIdDataSelected = false;
                 this.isParameterTypeConversionDataSelected = false;
+                this.isSubIdCustomSelected = false;
                 break;
         }
     }
 
     onPostbackSubIdDataChanged( selectedSubIdData: ItemGroup ): void {
         this.selectedSubIdData = selectedSubIdData;
-        this.postbackParameter.value = selectedSubIdData.name;
+        this.postbackParameter.value = this.selectedSubIdData.value.toString();
     }
 
     onPostbackConversionDataTypeChanged( selectedConversionDataType: ItemGroup ): void {
@@ -241,7 +273,7 @@ export class UpdatePostbackComponent {
         let index: number = 0;
         for ( let parameter of this.postback.postbackParameters ) {
             this.postbackParameters[index] = Object.assign( {}, parameter );
-            if ( parameter.type == postbackParameterTypeName.conversionData ) {
+            if ( parameter.type != postbackParameterTypeName.fixed ) {
                 this.postbackParameters[index].value = this.localizationService.localize( parameter.value );
             }
             this.postbackParameters[index].type = this.localizationService.localize( parameter.type );
@@ -249,14 +281,20 @@ export class UpdatePostbackComponent {
         }
     }
 
-    translatePostbackParameterSelectorName() {
+    translatePostbackParameter( parameters: ItemGroup[] ) {
         let index = 0;
-        for ( let parameter of this.conversionDataTypesForSelector ) {
+        for ( let parameter of parameters ) {
             let newParameter = Object.create( parameter );
-            this.conversionDataTypesForSelector[ index ].name =
-                this.localizationService.localize( newParameter.value.toString() );
+            parameters[ index ].name = this.localizationService.localize( newParameter.value.toString() );
             index++;
         }
+    }
+
+    translatePostbackParameterSelectorName() {
+        this.translatePostbackParameter( this.conversionDataTypesForSelector );
+        this.translatePostbackParameter( this.utmSubIds );
+        this.translatePostbackParameter( this.targetSubIds );
+        this.translatePostbackParameter( this.optSubIds );
     }
 
     sortCore: any = function(itemGroupA: ItemGroup, itemGroupB: ItemGroup) {
@@ -273,7 +311,16 @@ export class UpdatePostbackComponent {
 
     sortPostbackParameterSelector() {
         this.translatePostbackParameterSelectorName();
-        this.conversionDataTypesForSelector.sort(this.sortCore);
+        this.conversionDataTypesForSelector.sort( this.sortCore );
+        this.utmSubIds.sort( this.sortCore );
+        this.targetSubIds.sort( this.sortCore );
+        this.optSubIds.sort( this.sortWithEmbeddedNumber );
+    }
+
+    sortWithEmbeddedNumber: any = function( itemGroupA: ItemGroup, itemGroupB: ItemGroup ) {
+        let nameA: string = itemGroupA.name.toUpperCase();
+        let nameB: string = itemGroupB.name.toUpperCase();
+        return (nameA.localeCompare( nameB, undefined, { numeric: true } ) );
     }
 
 }

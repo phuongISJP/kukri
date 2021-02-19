@@ -91,6 +91,10 @@ export const siteSubIdLimit: number = 8;
 export module postbackParameterTypeName {
     export const fixed: string  = "FIXED";
     export const conversionData: string  = "CONVERSION_DATA";
+    export const utm: string = "SUB_ID_UTM";
+    export const target: string = "SUB_ID_TARGET";
+    export const opt: string = "SUB_ID_OPT";
+    export const custom: string = "SUB_ID_CUSTOME";
 }
 
 export const enum postbackParameterTypeValue {
@@ -107,6 +111,22 @@ export const postbackParameterTypes: Item[] = [
     {
         name: postbackParameterTypeName.conversionData,
         value: postbackParameterTypeValue.conversionData
+    },
+    {
+        name: postbackParameterTypeName.utm,
+        value: postbackParameterTypeValue.subIdData
+    },
+    {
+        name: postbackParameterTypeName.target,
+        value: postbackParameterTypeValue.subIdData
+    },
+    {
+        name: postbackParameterTypeName.opt,
+        value: postbackParameterTypeValue.subIdData
+    },
+    {
+        name: postbackParameterTypeName.custom,
+        value: postbackParameterTypeValue.subIdData
     }
 ];
 
@@ -303,3 +323,5 @@ export module onboardingStatus {
     export const affiliateLinkRetrieved : string = 'AFFILIATE_LINK_RETRIEVED';
     export const taskCompleted: string = 'TASK_COMPLETED';
 };
+
+export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'
