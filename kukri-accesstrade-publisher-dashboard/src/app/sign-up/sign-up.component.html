@@ -102,7 +102,7 @@
                       {{facebookUrl}}
                     </div>
                     <div class="pdl0">
-                      <input type="text" class="form-control p0" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
+                      <input type="text" (paste)="onPasteFacebookProfile($event)" class="form-control p0" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
                       <p *ngIf="facebookUserNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                   </div>

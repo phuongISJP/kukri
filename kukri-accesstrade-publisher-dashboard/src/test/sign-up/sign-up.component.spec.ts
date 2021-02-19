@@ -726,6 +726,84 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.siteName ).toBe( 'firstName lastName' );
     } );
 
+    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is http://www.facebook.com', () => {
+        // given
+        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
+        pasteEvent.clipboardData.items.add('http://www.facebook.com/test/', 'text/plain');
+        const expected = 'test/';
+
+        // when
+        underTest.onPasteFacebookProfile(pasteEvent);
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is https://www.facebook.com', () => {
+        // given
+        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
+        pasteEvent.clipboardData.items.add('https://www.facebook.com/test/', 'text/plain');
+        const expected = 'test/';
+
+        // when
+        underTest.onPasteFacebookProfile(pasteEvent);
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is facebook.com', () => {
+        // given
+        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
+        pasteEvent.clipboardData.items.add('facebook.com/test/', 'text/plain');
+        const expected = 'test/';
+
+        // when
+        underTest.onPasteFacebookProfile(pasteEvent);
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is www.facebook.com', () => {
+        // given
+        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
+        pasteEvent.clipboardData.items.add('www.facebook.com/test/', 'text/plain');
+        const expected = 'test/';
+
+        // when
+        underTest.onPasteFacebookProfile(pasteEvent);
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is https://facebook.com', () => {
+        // given
+        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
+        pasteEvent.clipboardData.items.add('https://facebook.com/test/', 'text/plain');
+        const expected = 'test/';
+
+        // when
+        underTest.onPasteFacebookProfile(pasteEvent);
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is http://facebook.com', () => {
+        // given
+        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
+        pasteEvent.clipboardData.items.add('http://facebook.com/test/', 'text/plain');
+        const expected = 'test/';
+
+        // when
+        underTest.onPasteFacebookProfile(pasteEvent);
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
     function setUpSignUpCorporation() {
         underTest.corporateName = corporateName;
         underTest.siteName = siteName;
