@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { UpdateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/update-site/update-site.component';
-import { SiteService, CategoryService, Site } from '../../../../../app';
+import { SiteService, CategoryService, Site, ItemGroup } from '../../../../../app';
 import { Observable } from 'rxjs';
 
 class MockRouter {
@@ -26,11 +26,13 @@ describe( 'UpdateSiteComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
 
-    const siteURL = "www.site.test";
-    const type = "type";
-    const traffic = "traffic";
-    const leadGeneration = "leadGeneration";
     const id = 123;
+    const itemName = "Beauty&Health";
+    const itemValue = 1;
+    const leadGeneration = "leadGeneration";
+    const siteURL = "www.site.test";
+    const traffic = "traffic";
+    const type = "type";
 
     beforeEach( () => {
         mockRouter = {
@@ -85,6 +87,9 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/show', id] );
+        expect( underTest.site.categories.length ).toBe(1);
+        expect( underTest.site.categories[0].name ).toBe(itemName);
+        expect( underTest.site.categories[0].value ).toBe(itemValue);
     } );
 
     it( 'Method update SHOULD not redirect to account setting WHEN url is accessable but failed to update site', () => {
@@ -129,5 +134,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.selectedType.name = type;
         underTest.selectedTraffic.name = traffic;
         underTest.selectedLeadGeneration.name = leadGeneration;
+        const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
+        underTest.selectedCategories = categories;
     }
 } );

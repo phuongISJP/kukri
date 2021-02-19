@@ -71,10 +71,7 @@ export class CreateSiteComponent {
                     this.site.traffic = this.selectedTraffic.name;
                     this.site.leadGeneration = this.selectedLeadGeneration.name;
                     this.site.categories = [];
-                    for ( let i: number = 0; i < this.selectedCategories.length; i++ ) {
-                        let item: Item = new Item( this.selectedCategories[i].name, this.selectedCategories[i].value );
-                        this.site.categories.push( item );
-                    }
+                    this.site.categories = this.selectedCategories.map( item => new Item( item.name, item.value ) );
                     this.siteService.createSite( this.site ).subscribe(
                         ( createdSite: Site ) => {
                             if ( createdSite && createdSite.id > 0 ) {
