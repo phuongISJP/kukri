@@ -86,9 +86,10 @@ export class CreateSiteComponent {
                             this.isLoading = false;
                         }
                     );
+                } else {
+                    this.isFailedAccessUrl = true;
+                    this.isLoading = false;
                 }
-                this.isFailedAccessUrl = true;
-                this.isLoading = false;
             } );
     }
 
