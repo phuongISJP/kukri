@@ -338,12 +338,10 @@ export class SignUpComponent {
         return account;
     }
 
-    onPasteFacebookProfile(event: ClipboardEvent) {
-        let profileUrl = event.clipboardData.getData('text');
+    onKeyUpFacebookProfile() {
         this.facebookDomains.forEach(facebookDomain => {
-            if (profileUrl.startsWith(facebookDomain)) {
-                this.facebookUserName = profileUrl.replace(facebookDomain, '');
-                event.preventDefault();
+            if (this.facebookUserName.startsWith(facebookDomain)) {
+                this.facebookUserName = this.facebookUserName.replace(facebookDomain, '');
                 return;
             }
         });

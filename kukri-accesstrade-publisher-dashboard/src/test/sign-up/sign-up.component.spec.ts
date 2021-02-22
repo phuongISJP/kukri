@@ -726,79 +726,73 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.siteName ).toBe( 'firstName lastName' );
     } );
 
-    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is http://www.facebook.com', () => {
+    it( 'Method onKeyUpFacebookProfile SHOULD set test/ to facebookUserName WHEN url containing http://www.facebook.com is pasted or inputed into facebookUserName', () => {
         // given
-        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
-        pasteEvent.clipboardData.items.add('http://www.facebook.com/test/', 'text/plain');
+        underTest.facebookUserName = 'http://www.facebook.com/test/';
         const expected = 'test/';
 
         // when
-        underTest.onPasteFacebookProfile(pasteEvent);
+        underTest.onKeyUpFacebookProfile();
 
         // then
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
-    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is https://www.facebook.com', () => {
+    it( 'Method onKeyUpFacebookProfile SHOULD set test/ to facebookUserName WHEN url containing https://www.facebook.com is pasted or inputed into facebookUserName', () => {
         // given
-        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
-        pasteEvent.clipboardData.items.add('https://www.facebook.com/test/', 'text/plain');
+        underTest.facebookUserName = 'https://www.facebook.com/test/';
         const expected = 'test/';
 
         // when
-        underTest.onPasteFacebookProfile(pasteEvent);
+        underTest.onKeyUpFacebookProfile();
 
         // then
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
-    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is facebook.com', () => {
+    it( 'Method onKeyUpFacebookProfile SHOULD set test/ to facebookUserName WHEN url containing facebook.com is pasted or inputed into facebookUserName', () => {
         // given
-        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
-        pasteEvent.clipboardData.items.add('facebook.com/test/', 'text/plain');
+        underTest.facebookUserName = 'facebook.com/test/';
         const expected = 'test/';
 
         // when
-        underTest.onPasteFacebookProfile(pasteEvent);
+        underTest.onKeyUpFacebookProfile();
 
         // then
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
-    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is www.facebook.com', () => {
+    it( 'Method onKeyUpFacebookProfile SHOULD set test/ to facebookUserName WHEN url containing www.facebook.com is pasted or inputed into facebookUserName', () => {
         // given
-        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
-        pasteEvent.clipboardData.items.add('www.facebook.com/test/', 'text/plain');
+        underTest.facebookUserName = 'www.facebook.com/test/';
         const expected = 'test/';
 
         // when
-        underTest.onPasteFacebookProfile(pasteEvent);
+        underTest.onKeyUpFacebookProfile();
 
         // then
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
-    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is https://facebook.com', () => {
+    it( 'Method onKeyUpFacebookProfile SHOULD set test/ to facebookUserName WHEN url containing https://facebook.com is pasted or inputed into facebookUserName', () => {
         // given
-        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
-        pasteEvent.clipboardData.items.add('https://facebook.com/test/', 'text/plain');
+        underTest.facebookUserName = 'https://facebook.com/test/';
         const expected = 'test/';
 
         // when
-        underTest.onPasteFacebookProfile(pasteEvent);
+        underTest.onKeyUpFacebookProfile();
 
         // then
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
-    it( 'Method onPasteFacebookProfile SHOULD set expected to facebookUserName WHEN facebook domain is http://facebook.com', () => {
+    it( 'Method onKeyUpFacebookProfile SHOULD set test/ to facebookUserName WHEN url containing http://facebook.com is pasted or inputed into facebookUserName', () => {
         // given
-        var pasteEvent = new ClipboardEvent('paste',{clipboardData:new DataTransfer()});
-        pasteEvent.clipboardData.items.add('http://facebook.com/test/', 'text/plain');
+        underTest.facebookUserName = 'http://facebook.com/test/';
         const expected = 'test/';
 
         // when
-        underTest.onPasteFacebookProfile(pasteEvent);
+        underTest.onKeyUpFacebookProfile();
 
         // then
         expect( underTest.facebookUserName ).toBe( expected );
