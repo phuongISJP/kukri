@@ -159,7 +159,7 @@ describe('CampaignService Test', () => {
       // given
       const campaignId : number = 123;
       const url : string = '/v1/staff/campaign/influencers-integration-setting/123';
-      const expected : SettingsDetails = new SettingsDetails( '1', 'brandName' );
+      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 

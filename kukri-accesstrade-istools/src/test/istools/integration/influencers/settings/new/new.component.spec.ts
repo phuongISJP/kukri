@@ -45,16 +45,14 @@ describe( 'Component: NewComponent test', () => {
         // given
         const campaignId : number = 11;
         underTest.campaignId = campaignId;
-       spyOn( underTest, 'loadCampaignParameter' ).and.stub();
-       spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+        spyOn( underTest, 'loadCampaignParameter' ).and.stub();
+        spyOn( underTest, 'loadSettings' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.loadCampaignParameter ).toHaveBeenCalled();
-        expect( underTest.loadCampaignDetails ).toHaveBeenCalledWith( campaignId );
-        expect( underTest.settingDetails.state ).toBe( '0' );
-        expect( underTest.settingDetails.brandName ).toBe( '' );
+        expect( underTest.loadSettings ).toHaveBeenCalledWith( campaignId );
     } );
 } );

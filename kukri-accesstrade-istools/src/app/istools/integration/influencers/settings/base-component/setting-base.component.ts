@@ -16,7 +16,7 @@ export class SettingBaseComponent {
     isLoading: boolean = false;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
-    settingDetails: SettingsDetails = new SettingsDetails(statusValues.disable, '');
+    settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
     states = states;
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
@@ -35,19 +35,10 @@ export class SettingBaseComponent {
         );
     }
 
-    loadCampaignDetails( campaignId: number ) {
-        this.campaignService.getCampaignName( campaignId ).subscribe(
-            ( campaignName: string ) => {
-                this.campaignName = campaignName;
-            },
-            error => {
-                this.handleError( error );
-            });
-    }
-
     loadSettings( campaignId: number ) {
         this.campaignService.getInfluencersIntegrationSetting( campaignId ).subscribe(
             ( settingsDetails: SettingsDetails ) => {
+                this.campaignName = settingsDetails.campaignName;
                 this.settingDetails = settingsDetails;
             },
             error => {
@@ -71,8 +62,7 @@ export class SettingBaseComponent {
                 },
                 error => {
                     this.handleError( error );
-                }
-            );
+                });
     }
 
     protected resetAll(): void {
@@ -81,7 +71,8 @@ export class SettingBaseComponent {
     }
 
     handleError( error: Response, errorMessage: string = "" ): void {
-        this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
+        const errors : any = error;
+        this.errorMessage = `${errorMessage} Please try again. <br><br>${errors.message}`;
         this.isLoading = false;
     }
 }

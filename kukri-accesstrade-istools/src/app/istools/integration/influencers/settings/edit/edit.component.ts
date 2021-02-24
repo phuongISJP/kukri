@@ -19,7 +19,6 @@ export class EditComponent extends SettingBaseComponent {
 
     ngOnInit() {
         this.loadCampaignParameter();
-        this.loadCampaignDetails( this.campaignId );
         this.loadSettings( this.campaignId );
     }
 }
