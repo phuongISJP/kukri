@@ -1,6 +1,6 @@
 <div tabindex="-1" role="dialog" class="modal" [class.center-block]="isVisible">
   <div class="modal-dialog modal-lg">
-    <div class="modal-content">
+    <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])">
       <div class="modal-style">
         <div class="modal-header d-flex h0">
           <h4 class="mb5 left ml1 w100">{{creativeLink.title}}</h4>
@@ -27,18 +27,21 @@
               <div class="col-md-9 control-label text-left">
                 <pre class="text-left"><code>{{creativeLink.affiliateLink}}</code></pre>
               </div>
-              <label class="col-md-1 control-label hidden-xs">
-                <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink); goToStep(tutorialStep[tutorialStep.tapYes])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"></button>
-                <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]" [message]="'Click Copy button.'" [additionalClass]="'tooltip-lg'"></tutorial-tooltip>
-                <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
-                <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink); goToStep(tutorialStep[tutorialStep.tapYes]) " [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])">{{"Copy" | translate}}</button>
-                <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
-                    [message]="'Tap Copy button.'">
-                </tutorial-tooltip>
-                <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
-              </label>
+              <div class="hidden-xs col-md-1 ">
+	              <div class="text-center">
+			          <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink); goToStep(tutorialStep[tutorialStep.tapYes])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"></button>
+			          <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]" [message]="'Click Copy button.'"></tutorial-tooltip>
+	              </div>
+              </div>
+	          <div class="visible-xs col-md-1 ">
+		          <div class="text-center">
+			          <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink); goToStep(tutorialStep[tutorialStep.tapYes]) " [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])">{{"Copy" | translate}}</button>
+			          <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"
+			          [message]="'Tap Copy button.'">
+			          </tutorial-tooltip>
+			      </div>
+              </div>
+              <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapCopy]" [switchStatus]="switchTutorial"></tutorial-overlay>
             </div>
           </div>
           <div *ngIf="creativeLink.textLink" class="row form-group">
@@ -47,12 +50,12 @@
               <div class="col-md-9 control-label text-left">
                 <pre class="text-left"><code>{{creativeLink.textLink}}</code></pre>
               </div>
-              <label class="col-md-1 control-label hidden-xs">
+              <div class="text-center hidden-xs">>
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.textLink" (onClip)="onCopy($event, creativeLink.textLink)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
+              </div>
+              <div class="text-center visible-xs">
                 <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.textLink" (onClip)="onCopy($event, creativeLink.textLink)">{{"Copy" | translate}}</button>
-              </label>
+              </div>
             </div>
           </div>
           <div *ngIf="creativeLink.imageLink" class="row form-group">
@@ -61,12 +64,12 @@
               <div class="col-md-9 control-label text-left">
                 <pre class="text-left"><code>{{creativeLink.imageLink}}</code></pre>
               </div>
-              <label class="col-md-1 control-label hidden-xs">
+              <div class="text-center hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.imageLink" (onClip)="onCopy($event, creativeLink.imageLink)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
+              </div>
+              <div class="text-center visible-xs">
                 <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.imageLink" (onClip)="onCopy($event, creativeLink.imageLink)">{{"Copy" | translate}}</button>
-              </label>
+              </div>
             </div>
           </div>
           <div *ngIf="creativeLink.trackingTemplate" class="row form-group">
@@ -75,12 +78,12 @@
               <div class="col-md-9 control-label text-left">
                 <pre class="text-left"><code>{{creativeLink.trackingTemplate}}</code></pre>
               </div>
-              <label class="col-md-1 control-label hidden-xs">
+              <div class="text-center hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.trackingTemplate" (onClip)="onCopy($event, creativeLink.trackingTemplate)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
+              </div>
+              <div class="text-center visible-xs">
                 <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.trackingTemplate" (onClip)="onCopy($event, creativeLink.trackingTemplate)">{{"Copy" | translate}}</button>
-              </label>
+              </div>
             </div>
           </div>
           <div *ngIf="creativeLink.finalUrl" class="row form-group">
@@ -89,12 +92,12 @@
               <div class="col-md-9 control-label text-left">
                 <pre class="text-left"><code>{{creativeLink.finalUrl}}</code></pre>
               </div>
-              <label class="col-md-1 control-label hidden-xs">
+              <div class="text-center hidden-xs">
                 <button class="btn btn-info fa fa-copy icon" title="Copy" type="button" [clip]="creativeLink.finalUrl" (onClip)="onCopy($event, creativeLink.finalUrl)"></button>
-              </label>
-              <label class="col-xs-12 control-label d-inline-xs visible-xs">
+              </div>
+              <div class="text-center visible-xs">
                 <button class="btn btn-primary w100-xs" type="button" [clip]="creativeLink.finalUrl" (onClip)="onCopy($event, creativeLink.finalUrl)">{{"Copy" | translate}}</button>
-              </label>
+              </div>
             </div>
           </div>
           <div class="row form-group hidden-xs">
