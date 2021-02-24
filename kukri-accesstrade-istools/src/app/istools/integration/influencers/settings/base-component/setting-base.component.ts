@@ -22,7 +22,7 @@ export class SettingBaseComponent {
     isLoading: boolean = false;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
-    settingDetails: SettingsDetails = new SettingsDetails(statusValues.disable, '');
+    settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
     states = states;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router ) {
@@ -42,19 +42,10 @@ export class SettingBaseComponent {
         );
     }
 
-    loadCampaignDetails( campaignId: number ) {
-        this.campaignService.getCampaignName( campaignId ).subscribe(
-            ( campaignName: string ) => {
-                this.campaignName = campaignName;
-            },
-            error => {
-                this.handleError( error );
-            });
-    }
-
     loadSettings( campaignId: number ) {
         this.campaignService.getInfluencersIntegrationSetting( campaignId ).subscribe(
             ( settingsDetails: SettingsDetails ) => {
+                this.campaignName = settingsDetails.campaignName;
                 this.settingDetails = settingsDetails;
                 if ( this.settingDetails.brandName == undefined ) {
                     this.settingDetails.brandName = '';
@@ -94,8 +85,7 @@ export class SettingBaseComponent {
                 },
                 error => {
                     this.handleError( error );
-                }
-            );
+                });
     }
 
     protected resetAll(): void {

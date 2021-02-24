@@ -52,8 +52,9 @@ describe( 'Component: SettingBaseComponent test', () => {
     const mockRouter = new MockRouter();
 
     const campaignId : number = 123;
-    const error = 'error';
-    const settingsDetails : SettingsDetails = new SettingsDetails( '1', 'brandName' );
+    const error : string = 'error';
+    const campaignName : string = 'canpaignName';
+    const settingsDetails : SettingsDetails = new SettingsDetails( campaignName, '1', 'brandName' );
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -92,35 +93,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         expect( underTest.errorMessage ).toBe( '' );
     } );
 
-    it( 'Method loadCampaignDetails SHOULD set correct campaign name WHEN campaign name is found', () => {
-        // given
-        const campaignName : string = 'campaignName';
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( campaignName ) );
-        
-
-        // when
-        underTest.loadCampaignDetails( campaignId );
-
-        // then
-        expect( underTest.campaignName ).toBe( campaignName );
-    } );
-
-    it( 'Method loadCampaignDetails SHOULD call handleError method WHEN error occurred', () => {
-        // given
-        const campaignName : string = '';
-        underTest.campaignName = campaignName;
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( error ) );
-        spyOn( underTest, 'handleError' ).and.stub();
-
-        // when
-        underTest.loadCampaignDetails( campaignId );
-
-        // then
-        expect( underTest.campaignName ).toBe( campaignName );
-        expect( underTest.handleError ).toHaveBeenCalledWith( error );
-    } );
-
-    it( 'Method loadSettings SHOULD set correct setting details WHEN setting details is found', () => {
+    it( 'Method loadSettings SHOULD set campaign name and setting details WHEN setting details is found', () => {
         // given
         spyOn( mockCampaignService, 'getInfluencersIntegrationSetting' ).and.returnValue( of( settingsDetails ) );
 
@@ -128,6 +101,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         underTest.loadSettings( campaignId );
 
         // then
+        expect( underTest.campaignName ).toBe( campaignName );
         expect( underTest.settingDetails ).toBe( settingsDetails );
     } );
 
@@ -228,13 +202,13 @@ describe( 'Component: SettingBaseComponent test', () => {
 
     it( 'Method handleError SHOULD set error message in error and set false to isLoading method WHEN error is not null', () => {
         // given
-        const error: any = { message : 'errorMessage' };
+        const error: any = { message : 'error message' };
 
         // when
         underTest.handleError( error );
 
         // then
-        expect( underTest.errorMessage ).toBe( ' Please try again. <br><br>errorMessage' );
+        expect( underTest.errorMessage ).toBe( ' Please try again. <br><br>error message' );
         expect( underTest.isLoading ).toBe( false );
     } );
 } );

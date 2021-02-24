@@ -55,7 +55,6 @@ describe( 'Component: EditComponent test', () => {
         const campaignId : number = 11;
         underTest.campaignId = campaignId;
         spyOn( underTest, 'loadCampaignParameter' ).and.stub();
-        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
         spyOn( underTest, 'loadSettings' ).and.stub();
 
         // when
@@ -63,7 +62,6 @@ describe( 'Component: EditComponent test', () => {
 
         // then
         expect( underTest.loadCampaignParameter ).toHaveBeenCalled();
-        expect( underTest.loadCampaignDetails ).toHaveBeenCalledWith( campaignId );
         expect( underTest.loadSettings ).toHaveBeenCalledWith( campaignId );
     } );
 } );

@@ -22,7 +22,6 @@ export class NewComponent extends SettingBaseComponent {
 
     ngOnInit() {
         this.loadCampaignParameter();
-        this.loadCampaignDetails( this.campaignId );
-        this.settingDetails = new SettingsDetails( statusValues.disable, '');
+        this.loadSettings( this.campaignId );
     }
 }
