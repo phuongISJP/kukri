@@ -4,7 +4,11 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from "rxjs";
 import { SettingBaseComponent } from "../../../../../../app/istools/integration/influencers/settings/base-component";
 import { SettingsDetails } from "../../../../../../app/shared/models/";
-import { CampaignService, PermissionService } from "../../../../../../app/shared/services/";
+import {
+    CampaignService,
+    CreativeService,
+    PermissionService
+} from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
     params: Observable<any> = null;
@@ -24,6 +28,12 @@ class MockCampaignService {
     }
 }
 
+class MockCreativeService {
+    getEnabledProductFeedCreativeId( campaignId: number ) : Observable<number> {
+        return null;
+    }
+}
+
 class MockPermissionService {
     hasPermission() : Observable<any> {
         return of( null );
@@ -37,6 +47,7 @@ describe( 'Component: SettingBaseComponent test', () => {
     let underTest: SettingBaseComponent;
     const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
+    const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
 
@@ -49,19 +60,21 @@ describe( 'Component: SettingBaseComponent test', () => {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute, CampaignService, PermissionService, Router ],
+    beforeEach( inject( [ ActivatedRoute, CampaignService, CreativeService, PermissionService, Router ],
         (
             activatedRoute: ActivatedRoute,
             campaignService: CampaignService,
+            creativeService: CreativeService,
             permissionService: PermissionService,
             router: Router) => {
-                underTest = new SettingBaseComponent( activatedRoute, campaignService, permissionService, router );
+                underTest = new SettingBaseComponent( activatedRoute, campaignService, creativeService, permissionService, router );
             }
     ) );
 
@@ -130,6 +143,44 @@ describe( 'Component: SettingBaseComponent test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( error );
     } );
 
+    it( 'Method loadCampaignProductFeedCrativeId SHOULD do nothing WHEN creative ID is not zero', () => {
+        // given
+        const creativeId : number = 1234;
+        spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( of( creativeId ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.loadCampaignProductFeedCrativeId( campaignId );
+
+        // then
+        expect( underTest.handleError ).not.toHaveBeenCalledWith( error );
+    } );
+
+    it( 'Method loadCampaignProductFeedCrativeId SHOULD call handleError method WHEN creative ID is zero', () => {
+        // given
+        const creativeId : number = 0;
+        spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( of( creativeId ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.loadCampaignProductFeedCrativeId( campaignId );
+
+        // then
+        expect( underTest.handleError ).toHaveBeenCalledWith( null, 'Please prepare and enable the product feed first before integrating the campaign with ACCESSTRADE influencers.' );
+    } );
+
+    it( 'Method loadCampaignProductFeedCrativeId SHOULD call handleError method WHEN error occurred', () => {
+        // given
+        spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.loadCampaignProductFeedCrativeId( campaignId );
+
+        // then
+        expect( underTest.handleError ).toHaveBeenCalledWith( error );
+    } );
+
     it( 'Method updateSetting SHOULD set false to isLoading and call moveToDetailPage method WHEN update is successful', () => {
         // given
         underTest.campaignId = campaignId;
@@ -162,16 +213,28 @@ describe( 'Component: SettingBaseComponent test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( error );
     } );
 
-    it( 'Method handleError SHOULD set error message and set false to isLoading method WHEN called', () => {
+    it( 'Method handleError SHOULD set given error message and set false to isLoading method WHEN error is null', () => {
         // given
         const errorMessage = 'errorMessage';
-        const error: any = new Response( new ResponseOptions( { body : 'text' } ) );
+        const error: any = null;
 
         // when
         underTest.handleError( error, errorMessage );
 
         // then
-        expect( underTest.errorMessage ).toBe( 'errorMessage Please try again. <br><br>text' );
+        expect( underTest.errorMessage ).toBe( 'errorMessage Please try again.' );
+        expect( underTest.isLoading ).toBe( false );
+    } );
+
+    it( 'Method handleError SHOULD set error message in error and set false to isLoading method WHEN error is not null', () => {
+        // given
+        const error: any = { message : 'errorMessage' };
+
+        // when
+        underTest.handleError( error );
+
+        // then
+        expect( underTest.errorMessage ).toBe( ' Please try again. <br><br>errorMessage' );
         expect( underTest.isLoading ).toBe( false );
     } );
 } );

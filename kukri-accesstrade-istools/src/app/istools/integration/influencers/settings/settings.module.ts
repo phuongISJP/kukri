@@ -5,6 +5,7 @@ import { FormsModule } from "@angular/forms";
 import { BaseModule } from "../../../../shared/modules/base.module";
 import {
     CampaignService,
+    CreativeService,
     FieldMappingService,
     PermissionService
 } from "../../../../shared/services/";
@@ -12,6 +13,7 @@ import {
 @NgModule( {
     providers: [
         CampaignService,
+        CreativeService,
         FieldMappingService,
         PermissionService
     ],
