@@ -117,7 +117,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( error );
     } );
 
-    it( 'Method loadCampaignProductFeedCrativeId SHOULD do nothing WHEN creative ID is not zero', () => {
+    it( 'Method loadCampaignProductFeedCrativeId SHOULD set creative ID WHEN creative ID is not zero', () => {
         // given
         const creativeId : number = 1234;
         spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( of( creativeId ) );
@@ -127,6 +127,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         underTest.loadCampaignProductFeedCrativeId( campaignId );
 
         // then
+        expect( underTest.productfeedCreativeId ).toBe( creativeId );
         expect( underTest.handleError ).not.toHaveBeenCalledWith( error );
     } );
 
@@ -140,6 +141,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         underTest.loadCampaignProductFeedCrativeId( campaignId );
 
         // then
+        expect( underTest.productfeedCreativeId ).toBe( creativeId );
         expect( underTest.handleError ).toHaveBeenCalledWith( null, 'Please prepare and enable the product feed first before integrating the campaign with ACCESSTRADE influencers.' );
     } );
 
