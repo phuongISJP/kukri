@@ -11,10 +11,6 @@ class MockActivatedRoute {
 }
 
 class MockCampaignService {
-    getCampaignName( campaignId: number ) : Observable<string> {
-        return null;
-    }
-
     getInfluencersIntegrationSetting( campaignId: number  ) : Observable<SettingsDetails> {
         return null;
     }
@@ -66,7 +62,7 @@ describe( 'Component: SettingBaseComponent test', () => {
             }
     ) );
 
-    it( 'Method loadCampaignParameter SHOULD set correct values WHEN url parameter has campaign ID is a number', () => {
+    it( 'Method loadCampaignParameter SHOULD set correct value WHEN called', () => {
         // given
         const urlParameters = { 'campaignId': campaignId };
         mockActivatedRoute.params = of( urlParameters );
