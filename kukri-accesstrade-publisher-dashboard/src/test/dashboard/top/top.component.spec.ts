@@ -75,9 +75,6 @@ class MockSiteService {
 };
 
 class MockCountryService {
-    getCurrency(): Observable<string> {
-        return Observable.of( null );
-    }
     getZoneId(): Observable<String> {
         return Observable.of( null );
     }
@@ -143,6 +140,10 @@ class MockPublisherAccountService {
 
     getOnboardingTaskProgress(): Observable<any> {
         return Observable.of( "" );
+    }
+
+    getCurrency(): Observable<string> {
+        return Observable.of( null );
     }
 }
 
@@ -667,7 +668,7 @@ describe( "Test TopComponent: ", () => {
     it( "Method setCurrency SHOULD set correct currency code WHEN called", fakeAsync(() => {
         // given
         const currencyCode = "IDR";
-        spyOn( mockCountryService, "getCurrency" ).and.returnValue( Observable.of( currencyCode ) );
+        spyOn( mockPublisherAccountService, "getCurrency" ).and.returnValue( Observable.of( currencyCode ) );
 
         // when
         underTest.setCurrency();

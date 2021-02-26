@@ -60,4 +60,8 @@ export class PublisherAccountService {
     isGlobalPublisher(): Observable<boolean> {
         return this.apiService.getData('/v1/publishers/me/account/is-global-publisher');
     }
+
+    getCurrency(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/currency' );
+    }
 }
