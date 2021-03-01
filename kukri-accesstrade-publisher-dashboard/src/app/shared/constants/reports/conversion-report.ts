@@ -100,7 +100,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'utm_medium': exportConversionHeaderKeys[exportConversionHeaderKeys.utmMedium],
     'utm_content': exportConversionHeaderKeys[exportConversionHeaderKeys.utmContent],
     'utm_campaign': exportConversionHeaderKeys[exportConversionHeaderKeys.utmCampaign],
-    'utm_Term': exportConversionHeaderKeys[exportConversionHeaderKeys.utmTerm],
+    'utm_term': exportConversionHeaderKeys[exportConversionHeaderKeys.utmTerm],
     'target_age': exportConversionHeaderKeys[exportConversionHeaderKeys.targetAge],
     'target_gender': exportConversionHeaderKeys[exportConversionHeaderKeys.targetGender],
     'target_interest': exportConversionHeaderKeys[exportConversionHeaderKeys.targetInterest],
