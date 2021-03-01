@@ -27,7 +27,8 @@ import {
     LocalizationService,
     MomentService,
     ReportService,
-    SiteService
+    SiteService,
+    PublisherAccountService
 } from '../../../shared/services';
 
 import { DateBasedReportComponent } from '../../sites/reports/date-based-report.component';
@@ -66,7 +67,8 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
         protected fileService: FileService,
-        protected countryService: CountryService ) {
+        protected countryService: CountryService,
+        protected publisherAccountService: PublisherAccountService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
     }
 
@@ -106,7 +108,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     }
 
     setCurrency() {
-        this.countryService.getCurrency().subscribe(
+        this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }
