@@ -100,7 +100,6 @@ class MockPublisherAccountService {
     }
 }
 
-
 describe( 'Test RefereeReportComponent: ', () => {
     let underTest: RefereeReportComponent;
 
