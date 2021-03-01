@@ -31,6 +31,7 @@ import {
     MomentService,
     ReportService,
     SiteService,
+    PublisherAccountService,
 } from "../../../../app/shared/services";
 
 class MockCreativeService {}
@@ -93,6 +94,13 @@ class MockTranslateService {
     onLangChange: Observable<any> = null;
 }
 
+class MockPublisherAccountService {
+    getCurrency(): Observable<string> {
+        return null;
+    }
+}
+
+
 describe( 'Test RefereeReportComponent: ', () => {
     let underTest: RefereeReportComponent;
 
@@ -108,6 +116,7 @@ describe( 'Test RefereeReportComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockActivatedRoute = new MockActivatedRoute();
     let mockTranslateService = new MockTranslateService();
+    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
 
     const totalClicksCount: number = 11;
     const totalConversionsCount: number = 22;
@@ -130,11 +139,12 @@ describe( 'Test RefereeReportComponent: ', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: TranslateService, useValue: mockTranslateService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService, PublisherAccountService],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -146,7 +156,8 @@ describe( 'Test RefereeReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           activatedRoute: ActivatedRoute,
-          translateService: TranslateService) => {
+          translateService: TranslateService,
+          publisherAccountService: PublisherAccountService) => {
             underTest = new RefereeReportComponent(
                 dateRangePickerService,
                 momentService,
@@ -158,7 +169,8 @@ describe( 'Test RefereeReportComponent: ', () => {
                 reportService,
                 localizationService,
                 fileService,
-                countryService );
+                countryService,
+                publisherAccountService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -317,7 +329,7 @@ describe( 'Test RefereeReportComponent: ', () => {
     it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {
         // given
         const countryCode: string = 'SG';
-        spyOn( mockCountryService, 'getCurrency' ).and.returnValue( of( countryCode ) );
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( countryCode ) );
 
         // when
         underTest.setCurrency();
