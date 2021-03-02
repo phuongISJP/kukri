@@ -1,6 +1,10 @@
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Permissions } from "../../../../../shared/constants";
+import { 
+    Permissions,
+    states,
+    statusValues
+} from "../../../../../shared/constants";
 import { SettingsDetails } from "../../../../../shared/models/";
 import { CampaignService, PermissionService } from "../../../../../shared/services/";
 
@@ -12,11 +16,8 @@ export class SettingBaseComponent {
     isLoading: boolean = false;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
-    settingDetails: SettingsDetails;
-    states = [
-                {"name": "Enable", "value": "1"},
-                {"name": "Disable", "value": "0"}
-             ];
+    settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
+    states = states;
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
@@ -25,42 +26,53 @@ export class SettingBaseComponent {
         );
     }
 
-    loadCampaignDetails() {
+    loadCampaignParameter() {
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
                 this.campaignId = parameter.campaignId;
-
-                this.campaignService.getCampaignName( this.campaignId )
-                    .subscribe( ( campaignName: string ) => {
-                            this.campaignName = campaignName;
-                        },
-                        error => {
-                            this.handleError( error );
-                        } )
             }
-        )
+        );
     }
 
-    loadSettings() {
-        this.settingDetails = new SettingsDetails('1', 'Shopee');
+    loadSettings( campaignId: number ) {
+        this.campaignService.getInfluencersIntegrationSetting( campaignId ).subscribe(
+            ( settingsDetails: SettingsDetails ) => {
+                this.campaignName = settingsDetails.campaignName;
+                this.settingDetails = settingsDetails;
+            },
+            error => {
+                this.handleError( error );
+            });
     }
 
     moveToDetailPage() {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
     }
 
-    submit() {
-        this.moveToDetailPage();
+    updateSetting() {
+        this.isLoading = true;
+        this.campaignService.updateInfluencersIntegrationSetting(
+                this.campaignId,
+                this.settingDetails.brandName,
+                Number.parseInt( this.settingDetails.state ) ).subscribe(
+                    () => {
+                        this.isLoading = false;
+                        this.moveToDetailPage();
+                },
+                error => {
+                    this.handleError( error );
+                });
     }
 
     protected resetAll(): void {
         this.doesCampaignExist = true;
-        this.errorMessage = "";
+        this.errorMessage = '';
     }
 
     handleError( error: Response, errorMessage: string = "" ): void {
-        this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
+        const errors : any = error;
+        this.errorMessage = `${errorMessage} Please try again. <br><br>${errors.message}`;
         this.isLoading = false;
     }
 }

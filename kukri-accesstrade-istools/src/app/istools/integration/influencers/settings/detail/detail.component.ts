@@ -16,7 +16,7 @@ export class DetailComponent extends SettingBaseComponent{
     }
 
     ngOnInit() {
-        this.loadCampaignDetails();
-        this.loadSettings();
+        this.loadCampaignParameter();
+        this.loadSettings( this.campaignId );
     }
 }

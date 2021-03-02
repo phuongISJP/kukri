@@ -20,3 +20,4 @@ export * from './field-mapping';
 export * from './email-template/';
 export * from './conversion/';
 export * from './affiliation-mass-restriction';
+export * from './influencer-integration-setting';

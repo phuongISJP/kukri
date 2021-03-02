@@ -1,0 +1,147 @@
+import { Response, ResponseOptions } from "@angular/http";
+import { ActivatedRoute, Router } from "@angular/router";
+import { inject, TestBed } from '@angular/core/testing';
+import { Observable, of, throwError } from "rxjs";
+import { SettingBaseComponent } from "../../../../../../app/istools/integration/influencers/settings/base-component";
+import { SettingsDetails } from "../../../../../../app/shared/models/";
+import { CampaignService, PermissionService } from "../../../../../../app/shared/services/";
+
+class MockActivatedRoute {
+    params: Observable<any> = null;
+}
+
+class MockCampaignService {
+    getInfluencersIntegrationSetting( campaignId: number  ) : Observable<SettingsDetails> {
+        return null;
+    }
+
+    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number ) : Observable<any> {
+        return null;
+    }
+}
+
+class MockPermissionService {
+    hasPermission() : Observable<any> {
+        return of( null );
+    }
+}
+
+class MockRouter {
+}
+
+describe( 'Component: SettingBaseComponent test', () => {
+    let underTest: SettingBaseComponent;
+    const mockActivatedRoute = new MockActivatedRoute();
+    const mockCampaignService = new MockCampaignService();
+    const mockPermissionService = new MockPermissionService();
+    const mockRouter = new MockRouter();
+
+    const campaignId : number = 123;
+    const error : string = 'error';
+    const campaignName : string = 'canpaignName';
+    const settingsDetails : SettingsDetails = new SettingsDetails( campaignName, '1', 'brandName' );
+
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: PermissionService, useValue: mockPermissionService },
+                { provide: Router, useValue: mockRouter }
+            ]
+        } );
+    } );
+
+    beforeEach( inject( [ ActivatedRoute, CampaignService, PermissionService, Router ],
+        (
+            activatedRoute: ActivatedRoute,
+            campaignService: CampaignService,
+            permissionService: PermissionService,
+            router: Router) => {
+                underTest = new SettingBaseComponent( activatedRoute, campaignService, permissionService, router );
+            }
+    ) );
+
+    it( 'Method loadCampaignParameter SHOULD set correct value WHEN called', () => {
+        // given
+        const urlParameters = { 'campaignId': campaignId };
+        mockActivatedRoute.params = of( urlParameters );
+
+        // when
+        underTest.loadCampaignParameter();
+
+        // then
+        expect( underTest.campaignId ).toBe( campaignId );
+        expect( underTest.doesCampaignExist ).toBe( true );
+        expect( underTest.errorMessage ).toBe( '' );
+    } );
+
+    it( 'Method loadSettings SHOULD set campaign name and setting details WHEN setting details is found', () => {
+        // given
+        spyOn( mockCampaignService, 'getInfluencersIntegrationSetting' ).and.returnValue( of( settingsDetails ) );
+
+        // when
+        underTest.loadSettings( campaignId );
+
+        // then
+        expect( underTest.campaignName ).toBe( campaignName );
+        expect( underTest.settingDetails ).toBe( settingsDetails );
+    } );
+
+    it( 'Method loadSettings SHOULD call handleError method WHEN error occurred', () => {
+        // given
+        spyOn( mockCampaignService, 'getInfluencersIntegrationSetting' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.loadSettings( campaignId );
+
+        // then
+        expect( underTest.handleError ).toHaveBeenCalledWith( error );
+    } );
+
+    it( 'Method updateSetting SHOULD set false to isLoading and call moveToDetailPage method WHEN update is successful', () => {
+        // given
+        underTest.campaignId = campaignId;
+        underTest.settingDetails = settingsDetails;
+        const updateCount : number = 1;
+        spyOn( mockCampaignService, 'updateInfluencersIntegrationSetting' ).and.returnValue( of( updateCount ) );
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+
+        // when
+        underTest.updateSetting();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+    } );
+
+    it( 'Method updateSetting SHOULD call handleError method WHEN error occurred', () => {
+        // given
+        underTest.campaignId = campaignId;
+        underTest.settingDetails = settingsDetails;
+        const updateCount : number = 1;
+        spyOn( mockCampaignService, 'updateInfluencersIntegrationSetting' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.updateSetting();
+
+        // then
+        expect( underTest.isLoading ).toBe( true );
+        expect( underTest.handleError ).toHaveBeenCalledWith( error );
+    } );
+
+    it( 'Method handleError SHOULD set error message and set false to isLoading method WHEN called', () => {
+        // given
+        const errorMessage = 'errorMessage';
+        const error: any = { message : 'error message' }
+
+        // when
+        underTest.handleError( error, errorMessage );
+
+        // then
+        expect( underTest.errorMessage ).toBe( 'errorMessage Please try again. <br><br>error message' );
+        expect( underTest.isLoading ).toBe( false );
+    } );
+} );
