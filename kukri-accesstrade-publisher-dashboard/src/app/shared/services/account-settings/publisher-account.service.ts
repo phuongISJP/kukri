@@ -62,6 +62,6 @@ export class PublisherAccountService {
     }
 
     getCurrency(): Observable<string> {
-        return this.apiService.getPlainText( '/v1/publishers/me/account/currency' );
+        return this.apiService.getPlainText( '/v1/publishers/me/currency' );
     }
 }
