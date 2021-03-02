@@ -126,9 +126,10 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/summary?${parameters.join( apiParamSeparator )}` );
     }
 
-    getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReportDetails> {
+    getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string, currency: string ): Observable<ConversionReportDetails> {
         let parameters: string[] = [
             `siteId=${siteId}`,
+            `currency=${currency}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];

@@ -26,6 +26,7 @@ import {
     GoogleChartsService,
     LocalizationService,
     MomentService,
+    PublisherAccountService,
     ReferralService,
     ReportService,
     SiteService
@@ -68,6 +69,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             localizationService: LocalizationService,
             fileService: FileService,
             countryService: CountryService,
+            private publisherAccountService: PublisherAccountService,
             private route: ActivatedRoute
             ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
@@ -93,7 +95,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isLoading = true;
         this.isFailed = false;
 
-        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currencyCode ).subscribe(
             ( conversionReportDetails: ConversionReportDetails ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReportDetails.conversionReportItems;
@@ -236,7 +238,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     setCurrency() {
-        this.countryService.getCurrency().subscribe(
+        this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }
