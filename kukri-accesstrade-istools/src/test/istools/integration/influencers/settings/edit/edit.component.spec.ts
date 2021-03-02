@@ -2,12 +2,19 @@ import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from "rxjs";
 import { EditComponent } from "../../../../../../app/istools/integration/influencers/";
-import { CampaignService, PermissionService } from "../../../../../../app/shared/services/";
+import {
+    CampaignService,
+    CreativeService,
+    PermissionService
+} from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
 }
 
 class MockCampaignService {
+}
+
+class MockCreativeService {
 }
 
 class MockPermissionService {
@@ -23,6 +30,7 @@ describe( 'Component: EditComponent test', () => {
     let underTest: EditComponent;
     const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
+    const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
 
@@ -31,6 +39,7 @@ describe( 'Component: EditComponent test', () => {
             providers: [ EditComponent,
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter }
             ]
