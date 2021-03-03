@@ -121,7 +121,7 @@ describe( 'ReportService Test', () => {
         const currency = 'USD';
         const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
 
-        const conversionReportItems = [new ConversionReport()];
+        const conversionReportItems: ConversionReport[] = [];
         const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2 );
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );

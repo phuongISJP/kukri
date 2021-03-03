@@ -96,7 +96,8 @@ class MockActivatedRoute {
 }
 
 class MockPublisherAccountService{
-    getCurrency(){
+    getCurrency(): Observable<string> {
+        return null;
     }
 }
 
@@ -449,7 +450,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.setCurrency();
 
         // then
-        expect( countryCode ).toBe( underTest.currencyCode );
+        expect( underTest.currencyCode ).toBe( countryCode );
     });
 
     function createConversion( reward: number ): ConversionReport {
