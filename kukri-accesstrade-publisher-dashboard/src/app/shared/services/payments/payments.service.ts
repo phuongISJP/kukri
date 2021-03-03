@@ -6,7 +6,7 @@ import {
     LocalStorageService,
     MomentService
 } from '../common';
-import { Payment, Month, Date } from '../../models';
+import { Payment } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 
 @Injectable()
@@ -18,18 +18,6 @@ export class PaymentsService {
 
     getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
         return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
-    }
-    
-    requestPayments(rewardMonth: Month): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/request', rewardMonth)
-    }
-    
-    requestConfirm(invoiceNumber: string): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/confirm', {invoiceNumber: invoiceNumber});
-    }
-    
-    requestReportProblem(rewardMonth: Month): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/payment/reportproblem', rewardMonth);
     }
 
     /**
