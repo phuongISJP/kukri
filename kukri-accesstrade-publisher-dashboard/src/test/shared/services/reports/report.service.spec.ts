@@ -119,16 +119,16 @@ describe( 'ReportService Test', () => {
         const siteId = 123;
         const campaignId = 1;
         const currency = 'USD';
-        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo);
+        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
 
         const conversionReportItems = [new ConversionReport()];
-        const expected: ConversionReportDetails  = new ConversionReportDetails( conversionReportItems, 100, 2 );
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2 );
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getConversionReport(siteId, conditions, zoneId, currency );
+        const actual = underTest.getConversionReport( siteId, conditions, zoneId, currency );
 
         // then
         actual.subscribe( value => {
