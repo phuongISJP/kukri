@@ -46,7 +46,6 @@
                           <th class="text-right">{{"Paid Amount" | translate}}</th>
                           <th class="text-right">{{"Paid Date" | translate}}</th>
                           <th class="text-right">{{"Status" | translate}}</th>
-                          <th class="text-right">{{"Actions" | translate}}</th>
                         </tr>
                       </thead>
                       <tbody>
@@ -71,11 +70,6 @@
                           </td>
                           <td align="right">
                             <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
-                          </td>
-                          <td align="right">
-                            <button type="button" class="btn btn-primary fa fa-usd icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.unpaid && payment.unpaidAmount >= minimumPaymentDetails.minimumAmount && payment.isLastUnpaid" title="{{'Request Payment' | translate}}" (click)="confirmPaymentsRequest(payment)"></button>
-                            <button type="button" class="btn btn-success fa fa-check icon" *ngIf="!hasReportedProblem && payment.status == paymentStatus.paid && payment.isLastPaid" title="{{'Confirm Payment' | translate}}" (click)="confirmPaymentConfirmationRequest(payment)"></button>
-                            <button type="button" class="btn btn-warning fa fa-question icon ml5" *ngIf="!hasReportedProblem && payment.status != paymentStatus.problemReported" title="{{'Report Problem' | translate}}" (click)="confirmProblemReport(payment)"></button>
                           </td>
                         </tr>
                         </tbody>
