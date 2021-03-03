@@ -25,6 +25,7 @@
   "Required": "ต้องการ",
   "Email is not correct": "อีเมล์ไม่ถูกต้อง",
   "URL is not correct": "URL ไม่ถูกต้อง",
+  "URL is not accessible": "URL นี้ไม่สามารถเข้าถึงได้",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "วัน",
@@ -49,6 +50,7 @@
   "change": "เปลี่ยน",
   "rate of change": "อัตราการเปลี่ยนแปลง",
   "refereeId": "ลำดับที่",
+  "refereeStatus": "สถานะ",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "ส่งลิงค์ใหม่อีกครั้ง",
@@ -507,6 +509,14 @@
   "Product ID": "ไอดีของผลิตภัณฑ์",
   "Quantity": "ปริมาณ",
   "Unit Price": "ราคาต่อหน่วย",
+  "IP Address": "หมายเลขไอพี",
+  "User Agent": "User Agent",
+  "Device Type": "ประเภทอุปกรณ์",
+  "Device Brand": "ยี่ห้ออุปกรณ์",
+  "Browser": "เบราว์เซอร์",
+  "Language": "ภาษา",
+  "Referral Domain": "โดเมนอ้างอิง",
+  "Referral Url": "URL อ้างอิง",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "รายงาน creative",
@@ -566,6 +576,8 @@
   "Referee Performance": "ผลงานเพื่อนที่เข้าร่วม",
   "Referee Registration Date": "วันที่ลงทะเบียน",
   "Conversion Report": "รายงานคอนเวอร์ชั่น",
+  "ACTIVATED": "เปิดใช้งานแล้ว",
+  "NOT_ACTIVATED": "ไม่เปิดใช้งาน",
 
   "Support": "ติดต่อเรา",
   "Inquiry": "หัวข้อ",

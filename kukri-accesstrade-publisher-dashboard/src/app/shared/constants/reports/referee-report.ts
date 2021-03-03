@@ -9,8 +9,10 @@ export const dateLimit: number = 35000;
 
 export const refereeReportTableColumnNames: string[] = ( [
     reportColumnName[reportColumnName.refereeId],
+    reportColumnName[reportColumnName.refereeStatus],
 ] ).concat( reportTableColumnNames );
 
 export const refereeReportTableColumnNamesByConfirmationDate: string[] = ( [
     reportColumnName[reportColumnName.refereeId],
+    reportColumnName[reportColumnName.refereeStatus],
 ] ).concat( reportChartSeriesByConfirmationDate );

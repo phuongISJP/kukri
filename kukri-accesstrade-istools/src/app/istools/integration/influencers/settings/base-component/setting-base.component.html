@@ -1,7 +1,7 @@
 <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <div class="col-xs-12 pd20">
     <div class="row">
-        <form (ngSubmit)="submit()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
+        <form (ngSubmit)="updateSetting()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
             <div class="col-xs-12 form-group">
               <label class="col-xs-3 col-md-2">{{"Integration" | translate}}</label>
               <div class="col-xs-3 col-md-2">

@@ -8,7 +8,8 @@ import {
     traffics,
     hasTrafficChildren,
     leadGenerations,
-    hasLeadGenerationChildren
+    hasLeadGenerationChildren,
+    facebookUrl
 } from '../../../../shared/constants';
 import { Item, ItemGroup, Site } from '../../../../shared/models';
 import { CategoryService, SiteService } from '../../../../shared/services';
@@ -22,7 +23,7 @@ export class CreateSiteComponent {
     hasCategoryChildren: boolean = hasCategoryChildren;
     selectedCategories: ItemGroup[] = [];
     siteCategoryLimit: number = siteCategoryLimit;
-    
+
     siteTypeGroups: ItemGroup[] = siteTypes;
     hasSiteTypeChildren: boolean = hasSiteTypeChildren;
     selectedType: ItemGroup = siteTypes[0];
@@ -38,6 +39,7 @@ export class CreateSiteComponent {
     site: Site = new Site();
     isLoading: boolean = false;
     isFailed: boolean = false;
+    isFailedAccessUrl = false;
 
     constructor(
         private router: Router,
@@ -58,34 +60,37 @@ export class CreateSiteComponent {
     onCategoryChanged(selectedCategories: ItemGroup[]) {
         this.selectedCategories = selectedCategories;
     }
-    
+
     create() {
         this.isLoading = true;
         this.isFailed = false;
-
-        this.site.type = this.selectedType.name;
-        this.site.traffic = this.selectedTraffic.name;
-        this.site.leadGeneration = this.selectedLeadGeneration.name;
-        this.site.categories = [];
-        for (let i:number = 0; i < this.selectedCategories.length; i++) {
-            let item: Item = new Item(this.selectedCategories[i].name, this.selectedCategories[i].value);
-            this.site.categories.push(item);
-        }
-
-        this.siteService.createSite(this.site).subscribe(
-                (createdSite: Site) => {
-                    if (createdSite && createdSite.id > 0) {
-                        this.router.navigate(['/dashboard/account-settings/sites/show', createdSite.id]);
-                    } else {
-                        this.isFailed = true;
-                        this.isLoading = false;
-                    }
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false; 
+        this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+            ( isAccessible: boolean ) => {
+                if ( isAccessible ) {
+                    this.site.type = this.selectedType.name;
+                    this.site.traffic = this.selectedTraffic.name;
+                    this.site.leadGeneration = this.selectedLeadGeneration.name;
+                    this.site.categories = [];
+                    this.site.categories = this.selectedCategories.map( item => new Item( item.name, item.value ) );
+                    this.siteService.createSite( this.site ).subscribe(
+                        ( createdSite: Site ) => {
+                            if ( createdSite && createdSite.id > 0 ) {
+                                this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
+                            } else {
+                                this.isFailed = true;
+                                this.isLoading = false;
+                            }
+                        },
+                        error => {
+                            this.isFailed = true;
+                            this.isLoading = false;
+                        }
+                    );
+                } else {
+                    this.isFailedAccessUrl = true;
+                    this.isLoading = false;
                 }
-        );
+            } );
     }
 
     onTrafficChanged( selectedTraffic: ItemGroup ) {
@@ -94,5 +99,9 @@ export class CreateSiteComponent {
 
     onLeadGenerationChanged( selectedLeadGeneration: ItemGroup ) {
         this.selectedLeadGeneration = selectedLeadGeneration;
+    }
+
+    onSiteUrlChanged() {
+        this.isFailedAccessUrl = false;
     }
 }

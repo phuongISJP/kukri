@@ -25,6 +25,7 @@
   "Required": "Required",
   "Email is not correct": "Email is not correct",
   "URL is not correct": "URL is not correct",
+  "URL is not accessible": "URL is not accessible",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Date",
@@ -49,6 +50,7 @@
   "change": "Change",
   "rate of change": "Rate of change",
   "refereeId": "Referee ID",
+  "refereeStatus": "Status",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Resend Activation Link",
@@ -507,6 +509,14 @@
   "Product ID": "Product ID",
   "Quantity": "Quantity",
   "Unit Price": "Unit Price",
+  "IP Address": "IP Address",
+  "User Agent": "User Agent",
+  "Device Type": "Device Type",
+  "Device Brand": "Device Brand",
+  "Browser": "Browser",
+  "Language": "Language",
+  "Referral Domain": "Referral Domain",
+  "Referral Url": "Referral URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Creative Report",
@@ -565,7 +575,9 @@
   "Failed to show/copy the invitation URL": "Failed to show/copy the invitation URL.",
   "Referee Performance": "Referee Performance",
   "Referee Registration Date": "Referee Registration Date",
-
+  "ACTIVATED": "activated",
+  "NOT_ACTIVATED": "not activated",
+	
   "Support": "Support",
   "Inquiry": "Inquiry",
   "Message": "Message",

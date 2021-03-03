@@ -1,5 +1,5 @@
 <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
-<ng-container *ngIf="settingDetails">
+<ng-container *ngIf="settingDetails.brandName.length > 0 && productfeedCreativeId != 0">
   <div class="form-group display-only pd20">
       <label class="col-xs-1 col-md-1 control-label">{{"Integration" | translate}}</label>
       <div class="col-xs-1 col-md-1">
@@ -18,8 +18,8 @@
       </div>
   </div>
 </ng-container>
-<div class="col-xs-12 pd20" *ngIf="doesCampaignExist && !fieldMappingItems">
-    <button *ngIf="!settingDetails && isCampaignPermissibleToEdit" routerLink="/istools/influencers/settings/new/{{campaignId}}" class="btn btn-success">New</button>
-    <button *ngIf="settingDetails && isCampaignPermissibleToEdit" routerLink="/istools/influencers/settings/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+<div class="col-xs-12 pd20" *ngIf="doesCampaignExist">
+    <button *ngIf="settingDetails.brandName.length == 0 && isCampaignPermissibleToEdit && productfeedCreativeId != 0" routerLink="/istools/influencers/settings/new/{{campaignId}}" class="btn btn-success">New</button>
+    <button *ngIf="settingDetails.brandName.length > 0 && isCampaignPermissibleToEdit && productfeedCreativeId != 0" routerLink="/istools/influencers/settings/edit/{{campaignId}}" class="btn btn-success">Edit</button>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>

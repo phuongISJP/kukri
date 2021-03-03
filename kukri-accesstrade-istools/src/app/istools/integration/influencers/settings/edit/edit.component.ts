@@ -1,7 +1,10 @@
 import { Component } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
+import { statusValues } from "../../../../../shared/constants";
+import { SettingsDetails } from "../../../../../shared/models/";
 import {
     CampaignService,
+    CreativeService,
     PermissionService
 } from "../../../../../shared/services/";
 import { SettingBaseComponent } from "../base-component/setting-base.component";
@@ -13,12 +16,12 @@ import { SettingBaseComponent } from "../base-component/setting-base.component";
 export class EditComponent extends SettingBaseComponent {
     buttonName: string = 'Update';
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
-        super( route, campaignService, permissionService, router );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router ) {
+        super( route, campaignService, creativeService, permissionService, router );
     }
 
     ngOnInit() {
-        this.loadCampaignDetails();
-        this.loadSettings();
+        this.loadCampaignParameter();
+        this.loadSettings( this.campaignId );
     }
 }
