@@ -1,3 +1,4 @@
+import { AiOptimizerService } from 'src/app/shared/services';
 import { AiOptimizerComponent } from './ai-optimizer.component';
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -14,6 +15,7 @@ import { DecisionTreeModule } from 'src/app/shared/components/decision-tree/deci
         SingleAutocompleteModule,
         DecisionTreeModule
     ],
+    providers: [ AiOptimizerService ],
     declarations: [AiOptimizerComponent],
     exports: [AiOptimizerComponent]
 } )

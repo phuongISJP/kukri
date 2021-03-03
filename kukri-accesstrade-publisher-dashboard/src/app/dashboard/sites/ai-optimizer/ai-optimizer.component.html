@@ -21,7 +21,7 @@
           <div class="col-md-6 control-label">
             <div class="ui-radio ui-radio-success text-left">
               <label class="ui-radio-inline"  *ngFor="let type of kpiTypes">
-                <input type="radio" name="selectedKpiBase" value="{{type.name}}" [(ngModel)]="conditions.selectedKpiBase">
+                <input type="radio" name="selectedKpiBase" value="{{type.name}}"  (change)="changeType()" [(ngModel)]="conditions.selectedKpiBase">
                 <span>{{type.value | translate}}</span>
               </label>
             </div>

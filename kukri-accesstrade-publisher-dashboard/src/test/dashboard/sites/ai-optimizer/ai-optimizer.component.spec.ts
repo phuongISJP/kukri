@@ -2,7 +2,7 @@ import { AiOptimizerConditions } from '../../../../app/shared/models/ai-optimize
 import { async, inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
+import { AiOptimizerService, CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
 
 import { AiOptimizerComponent } from '../../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
 import { periodFrom, periodTo } from 'src/app/shared/constants/ai-optimizer/ai-optimizer';
@@ -40,12 +40,18 @@ class MockSiteService {
     }
 }
 
+class MockAiOptimizerService {
+
+    getWordTreeData() {
+    }
+}
 describe( 'AiOptimizerComponent Test', () => {
     let underTest: AiOptimizerComponent;
     let mockCampaignService: MockCampaignService = new MockCampaignService();
     let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
     let mockMomentService: MockMomentService = new MockMomentService();
     let mockSiteService: MockSiteService = new MockSiteService();
+    let mockAiOptimizerService: MockAiOptimizerService = new MockAiOptimizerService();
 
     beforeEach( async(() => {
         TestBed.configureTestingModule( {
@@ -54,20 +60,24 @@ describe( 'AiOptimizerComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
+                { provide: AiOptimizerService, useValue: mockAiOptimizerService }
             ]
         } )
             .compileComponents();
     } ) );
 
-    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService], ( siteService: SiteService,
+    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService, AiOptimizerService], ( siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
+        aiOptimizerService: AiOptimizerService
     ) => {
         underTest = new AiOptimizerComponent( siteService,
             campaignService,
             dateRangePickerService,
-            momentService )
+            momentService,
+            aiOptimizerService
+            )
     } ) );
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
@@ -185,13 +195,17 @@ describe( 'AiOptimizerComponent Test', () => {
 
     it( 'Method analyze SHOULD work correctly WHEN called', () => {
         // given
+        const currentSiteId: number = 2;
         spyOn( underTest, 'saveConditions' ).and.stub();
         underTest.isAnalyzeClicked = false;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( of( currentSiteId ) );
+        spyOn( mockAiOptimizerService, 'getWordTreeData' ).and.returnValue( of( [] ));
 
         // when
         underTest.analyze();
 
         // then
+        expect( mockAiOptimizerService.getWordTreeData ).toHaveBeenCalled();
         expect( underTest.saveConditions ).toHaveBeenCalled();
         expect( underTest.isAnalyzeClicked ).toBeTruthy();
     } );

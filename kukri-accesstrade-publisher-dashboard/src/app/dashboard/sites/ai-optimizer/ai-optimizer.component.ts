@@ -4,7 +4,7 @@ import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-op
 import { Component, OnInit } from '@angular/core';
 import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
+import { CampaignService, DateRangePickerService, MomentService, SiteService, AiOptimizerService } from 'src/app/shared/services';
 
 @Component( {
     selector: 'app-ai-optimizer',
@@ -33,28 +33,9 @@ export class AiOptimizerComponent implements OnInit {
         private campaignService: CampaignService,
         private dateRangePickerService: DateRangePickerService,
         private momentService: MomentService,
+        private aiOptimizerService: AiOptimizerService
     ) {
-        this.dataMap = {};
-        let WORDTREE_DATA = [ ['Phrases'],
-        ['Traffic target_age=20-30 hour=20 (CVR=5%)'],
-        ['Traffic target_age=20-30 utm_source=facebook hour=16 (CVR=0.5%)'],
-        ['Traffic target_age=20-30 utm_source=facebook_ad hour=17 (CVR=0.6%)'],
-        ['Traffic target_age=20-30 utm_source=facebook_ad hour=18 (CVR=0.7%)'],
-        ['Traffic target_age=20-30 utm_source=adwords_ad hour=16 (CVR=0.8%)'],
-        ['Traffic target_age=20-30 utm_source=adwords_ad hour=18 (CVR=1.5%)'],
-        ['Traffic target_age=30-40 (CVR=2%)'],
-        ['Traffic target_age=40-50 (CVR=1%)'],
-      ];
-        this.WORDTREE_OPTIONS = {
-            wordtree: {
-                format: 'implicit '
-            },
-            maxFontSize: maxFontSizeWordTree,
-            width: widthWordTree
-        };
-        this.WORDTREE_OPTIONS.wordtree.word = 'Traffic';
-        this.dataMap['WORDTREE_DATA'] = WORDTREE_DATA;
-        this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
+        
     }
 
     ngOnInit() {
@@ -123,11 +104,37 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     analyze() {
-        this.saveConditions( localStorageName.aiOptimizer );
-        this.isAnalyzeClicked = true;
+        this.aiOptimizerService.getWordTreeData( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+            ( wordTreeDaTa: any[] ) => {
+                this.initWordTreeData();
+                wordTreeDaTa.forEach( wordTreeDaTaItem => {
+                    this.dataMap['WORDTREE_DATA'].push( wordTreeDaTaItem );
+                } );
+                this.saveConditions( localStorageName.aiOptimizer );
+                this.isAnalyzeClicked = true;
+            }
+        )
     }
 
     isCampaignSelected() {
         return this.conditions.selectedCampaignId != null ;
+    }
+
+    changeType() {
+        this.isAnalyzeClicked = false;
+    }
+
+    initWordTreeData() {
+        this.dataMap = {};
+        let WORDTREE_DATA = [['id', 'childLabel', 'parent', 'size']];
+        this.WORDTREE_OPTIONS = {
+            wordtree: {
+                format: 'explicit '
+            },
+            maxFontSize: maxFontSizeWordTree,
+            width: widthWordTree
+        };
+        this.dataMap['WORDTREE_DATA'] = WORDTREE_DATA;
+        this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
     }
 }
