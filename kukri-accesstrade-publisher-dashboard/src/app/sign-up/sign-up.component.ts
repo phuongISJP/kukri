@@ -108,7 +108,7 @@ export class SignUpComponent {
     signUpCorporation() {
         this.isLoading = true;
         this.isFailed = false;
-        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+        this.siteService.isAccessibleUrl( this.getFullSiteUrl() ).subscribe(
             ( isAccessible: boolean ) => {
                 if ( isAccessible ) {
                     this.executeGrecaptcha().then( token => {
@@ -144,7 +144,7 @@ export class SignUpComponent {
     signUpIndividual() {
         this.isLoading = true;
         this.isFailed = false;
-        this.siteService.isAccessibleUrl( this.fullSiteUrl ).subscribe(
+        this.siteService.isAccessibleUrl( this.getFullSiteUrl() ).subscribe(
             ( isAccessible: boolean ) => {
                 if ( isAccessible ) {
                     this.executeGrecaptcha().then( token => {
@@ -352,5 +352,13 @@ export class SignUpComponent {
             account.siteName = this.siteName;
         }
         return account;
+    }
+
+    getFullSiteUrl() {
+        if ( this.selectedSite == '0' ) {
+            return facebookUrl + this.facebookUserName;
+        } else {
+            return this.siteUrlScheme + this.siteUrl;
+        }
     }
 }
