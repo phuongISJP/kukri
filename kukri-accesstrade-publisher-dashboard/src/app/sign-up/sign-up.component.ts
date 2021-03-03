@@ -339,9 +339,12 @@ export class SignUpComponent {
     }
 
     onKeyUpFacebookProfile() {
+        const lowerCaseFacebookUserName = this.facebookUserName.toLocaleLowerCase();
         this.facebookDomains.forEach(facebookDomain => {
-            if (this.facebookUserName.startsWith(facebookDomain)) {
-                this.facebookUserName = this.facebookUserName.replace(facebookDomain, '');
+            if (lowerCaseFacebookUserName.startsWith(facebookDomain)) {
+                this.facebookUserName = this.facebookUserName
+                                                .substring( facebookDomain.length,
+                                                            this.facebookUserName.length );
                 return;
             }
         });
