@@ -236,8 +236,8 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method signUpCorporation SHOULD not execute signUp corporation WHEN url is not accessible', () => {
         // given
-        underTest.fullSiteUrl = fullSiteUrl;
         underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
         spyOn( underTest, 'executeGrecaptcha' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
 
@@ -253,8 +253,8 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method signUpCorporation SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully and url is accessible', () => {
         // given
         setUpSignUpCorporation();
-        underTest.fullSiteUrl = fullSiteUrl;
         underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
@@ -289,8 +289,8 @@ describe( 'SignUpComponent Test', () => {
     it( 'Method signUpCorporation SHOULD not execute signUp corporation and should not redirect WHEN sign up fail url is accessible', () => {
         // given
         setUpSignUpCorporation();
-        underTest.fullSiteUrl = fullSiteUrl;
         underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpCorporation' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
@@ -324,9 +324,9 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method signUpIndividual SHOULD not execute signUp Individual WHEN url is not accessible', () => {
         // given
-        underTest.fullSiteUrl = fullSiteUrl;
         underTest.isFailedAccessUrl = false;
         spyOn( underTest, 'executeGrecaptcha' ).and.stub();
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
 
         // when
@@ -340,8 +340,8 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method signUpIndividual SHOULD execute signUp Individual and redirect correctly WHEN sign up successfully and url is accessible', () => {
         // given
-        underTest.fullSiteUrl = fullSiteUrl;
         underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'signIn' ).and.stub();
@@ -368,8 +368,8 @@ describe( 'SignUpComponent Test', () => {
 
     it( 'Method signUpIndividual SHOULD not execute signUp Individual and should not redirect WHEN sign up fail and url is accessible ', () => {
         // given
-        underTest.fullSiteUrl = fullSiteUrl;
         underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( fullSiteUrl );
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockAuthService, 'signUpIndividual' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'signIn' ).and.stub();
