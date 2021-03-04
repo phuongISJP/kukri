@@ -95,7 +95,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isLoading = true;
         this.isFailed = false;
 
-        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currencyCode ).subscribe(
+        this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId).subscribe(
             ( conversionReportDetails: ConversionReportDetails ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReportDetails.conversionReportItems;

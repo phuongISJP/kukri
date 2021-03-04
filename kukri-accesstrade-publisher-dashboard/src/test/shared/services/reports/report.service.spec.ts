@@ -118,9 +118,7 @@ describe( 'ReportService Test', () => {
         const invoiceNo = 'InvoiceNo';
         const siteId = 123;
         const campaignId = 1;
-        const currency = 'USD';
         const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
-
         const conversionReportItems: ConversionReport[] = [];
         const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2 );
 
@@ -128,13 +126,13 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getConversionReport( siteId, conditions, zoneId, currency );
+        const actual = underTest.getConversionReport( siteId, conditions, zoneId );
 
         // then
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion?siteId=123&currency=USD&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&campaignId=1&invoiceNumber=InvoiceNo' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&campaignId=1&invoiceNumber=InvoiceNo' );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
     });
