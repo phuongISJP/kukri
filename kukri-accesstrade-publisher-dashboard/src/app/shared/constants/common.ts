@@ -48,3 +48,11 @@ export const referralInvitationURLByCountryCode: Item[] = [
 export const EMPTY: string = '';
 export const otherBank: Item = new Item("Others", -1);
 export const hasCampaignChildren: boolean = false;
+export const facebookDomains: string[] = [
+    'http://facebook.com/',
+    'https://facebook.com/',
+    'facebook.com/',
+    'https://www.facebook.com/',
+    'http://www.facebook.com/',
+    'www.facebook.com/'
+]

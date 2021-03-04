@@ -11,6 +11,7 @@ import {
     SCHEME_HTTPS,
     termsOfServiceUrl,
     utmSource,
+    facebookDomains,
 } from '../shared/constants';
 import {
     Country,
@@ -67,6 +68,7 @@ export class SignUpComponent {
     isDisplay: boolean = true;
     facebookUrl: string = facebookUrl;
     isFailedAccessUrl: boolean = false;
+    facebookDomains: string[] = facebookDomains;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -360,5 +362,17 @@ export class SignUpComponent {
         } else {
             return this.siteUrlScheme + this.siteUrl;
         }
+    }
+
+    onKeyUpFacebookProfile() {
+        const lowerCaseFacebookUserName = this.facebookUserName.toLocaleLowerCase();
+        this.facebookDomains.forEach(facebookDomain => {
+            if (lowerCaseFacebookUserName.startsWith(facebookDomain)) {
+                this.facebookUserName = this.facebookUserName
+                                                .substring( facebookDomain.length,
+                                                            this.facebookUserName.length );
+                return;
+            }
+        });
     }
 }

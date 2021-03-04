@@ -786,6 +786,90 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.siteName ).toBe( 'firstName lastName' );
     } );
 
+    it( 'Method onKeyUpFacebookProfile SHOULD set test and slash to facebookUserName WHEN url containing http://www.facebook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'http://www.facebook.com/test/';
+        const expected = 'test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onKeyUpFacebookProfile SHOULD set test and slash to facebookUserName WHEN url containing https://www.facebook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'https://www.facebook.com/test/';
+        const expected = 'test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onKeyUpFacebookProfile SHOULD set test and slash to facebookUserName WHEN url containing facebook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'facebook.com/test/';
+        const expected = 'test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onKeyUpFacebookProfile SHOULD set test and slash to facebookUserName WHEN url containing www.facebook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'www.facebook.com/test/';
+        const expected = 'test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onKeyUpFacebookProfile SHOULD set test and slash to facebookUserName WHEN url containing https://facebook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'https://facebook.com/test/';
+        const expected = 'test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onKeyUpFacebookProfile SHOULD set test and slash to facebookUserName WHEN url containing http://facebook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'http://facebook.com/test/';
+        const expected = 'test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
+    it( 'Method onKeyUpFacebookProfile SHOULD set Test and slash to facebookUserName WHEN url containing HTTP://FaceBook.com is pasted or inputed into facebookUserName', () => {
+        // given
+        underTest.facebookUserName = 'HTTP://FaceBook.com/Test/';
+        const expected = 'Test/';
+
+        // when
+        underTest.onKeyUpFacebookProfile();
+
+        // then
+        expect( underTest.facebookUserName ).toBe( expected );
+    } );
+
     function setUpSignUpCorporation() {
         underTest.corporateName = corporateName;
         underTest.siteName = siteName;
