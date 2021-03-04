@@ -104,8 +104,11 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     analyze() {
+        this.isLoading = true;
+
         this.aiOptimizerService.getWordTreeData( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( wordTreeDaTa: any[] ) => {
+                this.isLoading = false;
                 this.initWordTreeData();
                 wordTreeDaTa.forEach( wordTreeDaTaItem => {
                     this.dataMap['WORDTREE_DATA'].push( wordTreeDaTaItem );
