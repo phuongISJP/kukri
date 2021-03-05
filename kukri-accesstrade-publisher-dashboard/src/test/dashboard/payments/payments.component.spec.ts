@@ -66,9 +66,7 @@ describe( 'PaymentsComponent Test', () => {
             thousandsSeparatorPipe: ThousandsSeparatorPipe) => {
             underTest = new PaymentsComponent(
                 paymentsService,
-                thousandsSeparatorPipe,
                 momentService,
-                localizationService,
                 dateRangePickerService,
                 countryService );
         } ) );

@@ -4,18 +4,14 @@ import {
     PaymentsService,
     MomentService,
     DateRangePickerService,
-    LocalizationService,
     CountryService
 } from '../../shared/services';
-import { Payment, Month, MinimumPaymentDetails, Date } from '../../shared/models';
-import { ThousandsSeparatorPipe } from '../../shared/pipes';
+import { Payment, MinimumPaymentDetails } from '../../shared/models';
 import {
     PaymentStatus,
     monthlyReportDefaultFromMonthsBefore,
     datePipeMonthFormat,
     datePipeDateFormat,
-    PaymentLocalizationNames,
-    PaymentLocalizationParameterNames
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
 
@@ -27,9 +23,6 @@ export class PaymentsComponent {
 
     payments: Payment[];
     paymentStatus = PaymentStatus;
-    isProblemReported: boolean;
-    isPaymentRequested: boolean;
-    isPaymentConfirmed: boolean;
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
@@ -47,9 +40,7 @@ export class PaymentsComponent {
     invoiceNumber: string = "";
     constructor(
         private paymentsService: PaymentsService,
-        private thousandsSeparatorPipe: ThousandsSeparatorPipe,
         private momentService: MomentService,
-        private localizationService: LocalizationService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService ) {
     }
@@ -87,100 +78,6 @@ export class PaymentsComponent {
                 this.isLoading = false;
             }
         )
-    }
-
-    confirmPaymentsRequest( payment: Payment ) {
-        let unpaidAmount = this.thousandsSeparatorPipe.transform( payment.unpaidAmount );
-        let parametersLocalization: { [key: string]: string } = {};
-        parametersLocalization[ PaymentLocalizationParameterNames.unpaidAmount ] = unpaidAmount;
-        parametersLocalization[ PaymentLocalizationParameterNames.rewardApprovedMonth ] = payment.rewardApprovedMonth;
-
-        this.localizationService.localizeWithParameters( PaymentLocalizationNames.paymentRequest, parametersLocalization ).subscribe(
-            localizedContent => {
-                let result = confirm( localizedContent );
-                if ( result ) {
-                    this.requestPayments( payment.rewardApprovedMonth );
-                }
-            }
-        );
-    }
-
-    confirmPaymentConfirmationRequest( payment: Payment ) {
-        let parametersLocalization: { [key: string]: string } = {};
-        parametersLocalization[ PaymentLocalizationParameterNames.paymentDate ] = payment.invoiceNumber;
-
-        this.localizationService.localizeWithParameters( PaymentLocalizationNames.confirmPayment, parametersLocalization ).subscribe(
-            localizedContent => {
-                let result = confirm( localizedContent );
-                if ( result ) {
-                    this.requestPaymentConfirmation( payment.invoiceNumber );
-                }
-            }
-        );
-    }
-
-    confirmProblemReport( payment: Payment ) {
-        let parametersLocalization: { [key: string]: string } = {};
-        parametersLocalization[ PaymentLocalizationParameterNames.rewardApprovedMonth ] = payment.rewardApprovedMonth;
-
-        this.localizationService.localizeWithParameters( PaymentLocalizationNames.problemReport, parametersLocalization ).subscribe(
-            localizedContent => {
-                let result = confirm( localizedContent );
-                if ( result ) {
-                    this.reportProblem( payment.rewardApprovedMonth );
-                }
-            }
-        );
-    }
-    
-    private requestPayments( rewardMonth ) {
-        this.isLoading = true;
-        this.resetMessages();
-
-        let month = new Month( rewardMonth );
-        this.paymentsService.requestPayments( month ).subscribe(
-            success => {
-                this.isPaymentRequested= true;
-                this.searchPayments();
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
-    }
-    
-    private requestPaymentConfirmation( invoiceNumber ) {
-        this.isLoading = true;
-        this.resetMessages();
-        
-        this.paymentsService.requestConfirm( invoiceNumber ).subscribe(
-                success => {
-                    this.isPaymentConfirmed = true;
-                    this.searchPayments();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-        );
-    }
-    
-    private reportProblem( rewardMonth ) {
-        this.isLoading = true;
-        this.resetMessages();
-        
-        let month = new Month( rewardMonth );
-        this.paymentsService.requestReportProblem( month ).subscribe(
-                success => {
-                    this.isProblemReported = true;
-                    this.searchPayments();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-        );
     }
     
     private setPaymentFlags( payments: Payment[] ): void {
@@ -249,14 +146,6 @@ export class PaymentsComponent {
             }
         }
         return targetInvoiceNumbers;
-    }
-
-    private resetMessages() {
-        this.isFailed = false;
-        this.isProblemReported = false;
-        this.isPaymentRequested= false;
-        this.isPaymentConfirmed = false;
-        this.errorMessage = "";
     }
 
     initMonthRangePicker() {
