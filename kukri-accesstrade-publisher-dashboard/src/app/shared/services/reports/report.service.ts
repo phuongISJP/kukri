@@ -126,7 +126,7 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/summary?${parameters.join( apiParamSeparator )}` );
     }
 
-    getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string): Observable<ConversionReportDetails> {
+    getConversionReport( siteId: number, conditions: ConversionReportConditions, zoneId: string ): Observable<ConversionReportDetails> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
