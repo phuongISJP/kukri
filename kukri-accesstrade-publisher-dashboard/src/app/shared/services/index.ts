@@ -7,4 +7,3 @@ export * from './notification.service';
 export * from './support';
 export * from './logs';
 export * from './referral';
-export * from './ai-optimizer';

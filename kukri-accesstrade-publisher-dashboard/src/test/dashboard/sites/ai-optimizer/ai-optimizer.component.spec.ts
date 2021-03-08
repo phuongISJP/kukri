@@ -1,8 +1,9 @@
+import { DecisionTreeService } from './../../../../app/shared/services/common/decision-tree.service';
 import { AiOptimizerConditions } from '../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
 import { async, inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { AiOptimizerService, CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
+import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
 
 import { AiOptimizerComponent } from '../../../../app/dashboard/sites/ai-optimizer/ai-optimizer.component';
 import { periodFrom, periodTo } from 'src/app/shared/constants/ai-optimizer/ai-optimizer';
@@ -40,7 +41,7 @@ class MockSiteService {
     }
 }
 
-class MockAiOptimizerService {
+class MockDecisionTreeService {
 
     getWordTreeData() {
     }
@@ -51,7 +52,7 @@ describe( 'AiOptimizerComponent Test', () => {
     let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
     let mockMomentService: MockMomentService = new MockMomentService();
     let mockSiteService: MockSiteService = new MockSiteService();
-    let mockAiOptimizerService: MockAiOptimizerService = new MockAiOptimizerService();
+    let mockDecisionTreeService: MockDecisionTreeService = new MockDecisionTreeService();
 
     beforeEach( async(() => {
         TestBed.configureTestingModule( {
@@ -60,23 +61,23 @@ describe( 'AiOptimizerComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: AiOptimizerService, useValue: mockAiOptimizerService }
+                { provide: DecisionTreeService, useValue: mockDecisionTreeService }
             ]
         } )
             .compileComponents();
     } ) );
 
-    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService, AiOptimizerService], ( siteService: SiteService,
+    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService, DecisionTreeService], ( siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
-        aiOptimizerService: AiOptimizerService
+        decisionTreeService: DecisionTreeService
     ) => {
         underTest = new AiOptimizerComponent( siteService,
             campaignService,
             dateRangePickerService,
             momentService,
-            aiOptimizerService
+            decisionTreeService
             )
     } ) );
 
@@ -199,13 +200,13 @@ describe( 'AiOptimizerComponent Test', () => {
         spyOn( underTest, 'saveConditions' ).and.stub();
         underTest.isAnalyzeClicked = false;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( of( currentSiteId ) );
-        spyOn( mockAiOptimizerService, 'getWordTreeData' ).and.returnValue( of( [] ));
+        spyOn( mockDecisionTreeService, 'getWordTreeData' ).and.returnValue( of( [] ));
 
         // when
         underTest.analyze();
 
         // then
-        expect( mockAiOptimizerService.getWordTreeData ).toHaveBeenCalled();
+        expect( mockDecisionTreeService.getWordTreeData ).toHaveBeenCalled();
         expect( underTest.saveConditions ).toHaveBeenCalled();
         expect( underTest.isAnalyzeClicked ).toBeTruthy();
     } );

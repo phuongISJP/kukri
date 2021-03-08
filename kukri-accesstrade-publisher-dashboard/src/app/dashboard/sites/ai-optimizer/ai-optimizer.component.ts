@@ -1,10 +1,11 @@
+import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
 import { widthWordTree, maxFontSizeWordTree } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
 import { hasCampaignChildren, localStorageName } from 'src/app/shared/constants';
 import { Item, ItemGroup } from 'src/app/shared/models/common';
-import { CampaignService, DateRangePickerService, MomentService, SiteService, AiOptimizerService } from 'src/app/shared/services';
+import { CampaignService, DateRangePickerService, MomentService, SiteService } from 'src/app/shared/services';
 
 @Component( {
     selector: 'app-ai-optimizer',
@@ -33,7 +34,7 @@ export class AiOptimizerComponent implements OnInit {
         private campaignService: CampaignService,
         private dateRangePickerService: DateRangePickerService,
         private momentService: MomentService,
-        private aiOptimizerService: AiOptimizerService
+        private decisionTreeService: DecisionTreeService
     ) {
         
     }
@@ -60,6 +61,7 @@ export class AiOptimizerComponent implements OnInit {
         this.toDateTime = this.momentService.formatDateTime( momentRange.end );
         this.conditions.fromDate = this.fromDateTime;
         this.conditions.toDate = this.toDateTime;
+        this.isAnalyzeClicked = false;
     }
 
     loadCampaigns() {
@@ -106,7 +108,7 @@ export class AiOptimizerComponent implements OnInit {
     analyze() {
         this.isLoading = true;
 
-        this.aiOptimizerService.getWordTreeData( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+        this.decisionTreeService.getWordTreeData( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( wordTreeDaTa: any[] ) => {
                 this.isLoading = false;
                 this.initWordTreeData();
