@@ -1,5 +1,5 @@
+import { decisionTreeMaxFontSize, decisionTreeOptions, decisionTreeWidth } from './../../../shared/constants/ai-optimizer/ai-optimizer';
 import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
-import { widthWordTree, maxFontSizeWordTree } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
@@ -24,10 +24,10 @@ export class AiOptimizerComponent implements OnInit {
     conditions: any;
     zoneId: string;
     creativesForSelector: ItemGroup[] = [];
-    dataMap: any;
-    isAnalyzeClicked: boolean = false;
+    decisionTreeData: any[];
+    isDecisionTreeDisplayed: boolean = false;
     kpiTypes = kpiTypes;
-    WORDTREE_OPTIONS: any;
+    decisionTreeOptions = decisionTreeOptions;
 
     constructor(
         private siteService: SiteService,
@@ -61,7 +61,7 @@ export class AiOptimizerComponent implements OnInit {
         this.toDateTime = this.momentService.formatDateTime( momentRange.end );
         this.conditions.fromDate = this.fromDateTime;
         this.conditions.toDate = this.toDateTime;
-        this.isAnalyzeClicked = false;
+        this.isDecisionTreeDisplayed = false;
     }
 
     loadCampaigns() {
@@ -102,21 +102,19 @@ export class AiOptimizerComponent implements OnInit {
             this.conditions.selectedCampaignId = null;
             this.conditions.selectedCampaignName = null;
         }
-        this.isAnalyzeClicked = false;
+        this.isDecisionTreeDisplayed = false;
     }
 
     analyze() {
         this.isLoading = true;
 
-        this.decisionTreeService.getWordTreeData( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
-            ( wordTreeDaTa: any[] ) => {
+        this.decisionTreeService.get( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+            ( decisionTreeData: any[] ) => {
                 this.isLoading = false;
                 this.initWordTreeData();
-                wordTreeDaTa.forEach( wordTreeDaTaItem => {
-                    this.dataMap['WORDTREE_DATA'].push( wordTreeDaTaItem );
-                } );
+                this.decisionTreeData = this.decisionTreeData.concat( decisionTreeData );
                 this.saveConditions( localStorageName.aiOptimizer );
-                this.isAnalyzeClicked = true;
+                this.isDecisionTreeDisplayed = true;
             }
         )
     }
@@ -126,20 +124,11 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     changeType() {
-        this.isAnalyzeClicked = false;
+        this.isDecisionTreeDisplayed = false;
     }
 
     initWordTreeData() {
-        this.dataMap = {};
-        let WORDTREE_DATA = [['id', 'childLabel', 'parent', 'size']];
-        this.WORDTREE_OPTIONS = {
-            wordtree: {
-                format: 'explicit '
-            },
-            maxFontSize: maxFontSizeWordTree,
-            width: widthWordTree
-        };
-        this.dataMap['WORDTREE_DATA'] = WORDTREE_DATA;
-        this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
+        let decisionTreeHeader = [['id', 'childLabel', 'parent', 'size']];
+        this.decisionTreeData = decisionTreeHeader;
     }
 }

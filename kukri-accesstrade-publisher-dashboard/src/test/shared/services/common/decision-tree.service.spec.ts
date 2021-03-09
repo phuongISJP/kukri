@@ -80,7 +80,7 @@ describe( 'DecisionTreeService Test', () => {
         expect( underTest.loadUrl ).toHaveBeenCalled();
     } );
 
-    it( 'Method getWordTreeData SHOULD call correct API request and return correct data WHEN include all condition', () => {
+    it( 'Method get SHOULD call correct API request and return correct data WHEN include all condition', () => {
         // given
         const fromDate = 'fromDate';
         const toDate = 'toDate';
@@ -92,13 +92,13 @@ describe( 'DecisionTreeService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getWordTreeData( siteId, conditions, zoneId );
+        const actual = underTest.get( siteId, conditions, zoneId );
 
         // then
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         } );
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/ai-optimizer?siteId=1&fromDate=2020-01-19&toDate=2020-01-19&kpiType=CVR&campaignId=11' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/decision-tree?siteId=1&fromDate=2020-01-19&toDate=2020-01-19&kpiType=CVR&campaignId=11' );
 
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );

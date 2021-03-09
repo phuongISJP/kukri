@@ -43,7 +43,7 @@ class MockSiteService {
 
 class MockDecisionTreeService {
 
-    getWordTreeData() {
+    get() {
     }
 }
 describe( 'AiOptimizerComponent Test', () => {
@@ -165,7 +165,7 @@ describe( 'AiOptimizerComponent Test', () => {
         // given
         const selectedCampaign: Item = new Item( 'test', 1 );
         underTest.conditions = new AiOptimizerConditions( '', '' );
-        underTest.isAnalyzeClicked = true;
+        underTest.isDecisionTreeDisplayed = true;
 
         // when
         underTest.onCampaignChanged( selectedCampaign );
@@ -174,7 +174,7 @@ describe( 'AiOptimizerComponent Test', () => {
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
         expect( underTest.conditions.selectedCampaignId ).toBe( 1 );
         expect( underTest.conditions.selectedCampaignName ).toBe( 'test' );
-        expect( underTest.isAnalyzeClicked ).toBeFalsy();
+        expect( underTest.isDecisionTreeDisplayed ).toBeFalsy();
 
     } );
 
@@ -182,7 +182,7 @@ describe( 'AiOptimizerComponent Test', () => {
         // given
         const selectedCampaign = null;
         underTest.conditions = new AiOptimizerConditions( '', '' );
-        underTest.isAnalyzeClicked = true;
+        underTest.isDecisionTreeDisplayed = true;
 
         // when
         underTest.onCampaignChanged( selectedCampaign );
@@ -191,23 +191,23 @@ describe( 'AiOptimizerComponent Test', () => {
         expect( underTest.selectedCampaign ).toBeNull();
         expect( underTest.conditions.selectedCampaignId ).toBeNull();
         expect( underTest.conditions.selectedCampaignName ).toBeNull();
-        expect( underTest.isAnalyzeClicked ).toBeFalsy();
+        expect( underTest.isDecisionTreeDisplayed ).toBeFalsy();
     } );
 
     it( 'Method analyze SHOULD work correctly WHEN called', () => {
         // given
         const currentSiteId: number = 2;
         spyOn( underTest, 'saveConditions' ).and.stub();
-        underTest.isAnalyzeClicked = false;
+        underTest.isDecisionTreeDisplayed = false;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( of( currentSiteId ) );
-        spyOn( mockDecisionTreeService, 'getWordTreeData' ).and.returnValue( of( [] ));
+        spyOn( mockDecisionTreeService, 'get' ).and.returnValue( of( [] ));
 
         // when
         underTest.analyze();
 
         // then
-        expect( mockDecisionTreeService.getWordTreeData ).toHaveBeenCalled();
+        expect( mockDecisionTreeService.get ).toHaveBeenCalled();
         expect( underTest.saveConditions ).toHaveBeenCalled();
-        expect( underTest.isAnalyzeClicked ).toBeTruthy();
+        expect( underTest.isDecisionTreeDisplayed ).toBeTruthy();
     } );
 } );

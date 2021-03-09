@@ -1,8 +1,8 @@
 export const aiOptimizerMinDate: string = '2021-01-01';
 export const periodFrom: number = 31;
 export const periodTo: number = 1;
-export const maxFontSizeWordTree: number = 20;
-export const widthWordTree: number = 1450;
+export const decisionTreeMaxFontSize: number = 20;
+export const decisionTreeWidth: number = 1450;
 export const minutesIncrement: number = 60;
 
 export module kpiBase {
@@ -20,3 +20,11 @@ export const kpiTypes = [
     { "name": kpiBase.approvalRate, "value": 'Approval Rate' },
     { "name": kpiBase.approvedEpc, "value": 'Approved EPC' }
 ];
+
+export const decisionTreeOptions = {
+    wordtree: {
+        format: 'explicit '
+    },
+    maxFontSize: decisionTreeMaxFontSize,
+    width: decisionTreeWidth
+};

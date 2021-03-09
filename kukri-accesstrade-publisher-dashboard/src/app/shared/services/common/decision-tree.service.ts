@@ -82,7 +82,7 @@ export class DecisionTreeService {
         return this.wrapperPromise;
     }
 
-    getWordTreeData( siteId: number, conditions: AiOptimizerConditions, zoneId: string ): Observable<any> {
+    get( siteId: number, conditions: AiOptimizerConditions, zoneId: string ): Observable<any> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
@@ -93,7 +93,7 @@ export class DecisionTreeService {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
-        return this.apiService.getData( `/v1/publishers/me/sites/ai-optimizer?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `/v1/publishers/me/sites/decision-tree?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
