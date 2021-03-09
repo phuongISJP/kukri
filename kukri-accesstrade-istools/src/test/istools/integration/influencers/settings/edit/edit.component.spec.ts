@@ -5,7 +5,8 @@ import { EditComponent } from "../../../../../../app/istools/integration/influen
 import {
     CampaignService,
     CreativeService,
-    PermissionService
+    PermissionService,
+    JenkinsService
 } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
@@ -26,6 +27,10 @@ class MockPermissionService {
 class MockRouter {
 }
 
+
+class MockJenkinsService {
+}
+
 describe( 'Component: EditComponent test', () => {
     let underTest: EditComponent;
     const mockActivatedRoute = new MockActivatedRoute();
@@ -33,6 +38,7 @@ describe( 'Component: EditComponent test', () => {
     const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+    const mockJenkinsService = new MockJenkinsService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -41,7 +47,8 @@ describe( 'Component: EditComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: JenkinsService, useValue: mockJenkinsService }
             ]
         } );
     } );

@@ -10,7 +10,8 @@ import { SettingsDetails } from "../../../../../shared/models/";
 import {
     CampaignService,
     CreativeService,
-    PermissionService
+    PermissionService,
+    JenkinsService
 } from "../../../../../shared/services/";
 
 export class SettingBaseComponent {
@@ -25,7 +26,7 @@ export class SettingBaseComponent {
     settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
     states = states;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService: CreativeService, protected permissionService: PermissionService, protected router: Router, protected jenkinsService: JenkinsService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -82,6 +83,7 @@ export class SettingBaseComponent {
                     () => {
                         this.isLoading = false;
                         this.moveToDetailPage();
+                        this.buildJenkisJob();
                 },
                 error => {
                     this.handleError( error );
@@ -101,5 +103,14 @@ export class SettingBaseComponent {
         }
         this.errorMessage = `${errorMessage} Please try again.${errorDetail}`;
         this.isLoading = false;
+    }
+
+    buildJenkisJob() {
+        this.jenkinsService.buildJenkinsJob( this.campaignId ).subscribe(
+            () => {
+            },
+            error => {
+                this.handleError( error );
+            });
     }
 }

@@ -27,3 +27,4 @@ export * from './external-file-reader.service';
 export * from './monthly-closure.service';
 export * from './staff-account.service';
 export * from './creative.service';
+export * from './jenkins.service';

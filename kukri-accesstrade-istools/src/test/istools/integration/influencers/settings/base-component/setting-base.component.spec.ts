@@ -7,7 +7,8 @@ import { SettingsDetails } from "../../../../../../app/shared/models/";
 import {
     CampaignService,
     CreativeService,
-    PermissionService
+    PermissionService,
+    JenkinsService
 } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
@@ -36,6 +37,9 @@ class MockPermissionService {
     }
 }
 
+class MockJenkinsService {
+}
+
 class MockRouter {
 }
 
@@ -46,6 +50,7 @@ describe( 'Component: SettingBaseComponent test', () => {
     const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
+    const mockJenkinsService = new MockJenkinsService();
 
     const campaignId : number = 123;
     const error : string = 'error';
@@ -59,19 +64,21 @@ describe( 'Component: SettingBaseComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: JenkinsService, useValue: mockJenkinsService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute, CampaignService, CreativeService, PermissionService, Router ],
+    beforeEach( inject( [ ActivatedRoute, CampaignService, CreativeService, PermissionService, Router, JenkinsService ],
         (
             activatedRoute: ActivatedRoute,
             campaignService: CampaignService,
             creativeService: CreativeService,
             permissionService: PermissionService,
-            router: Router) => {
-                underTest = new SettingBaseComponent( activatedRoute, campaignService, creativeService, permissionService, router );
+            router: Router,
+            jenkinsService: JenkinsService) => {
+                underTest = new SettingBaseComponent( activatedRoute, campaignService, creativeService, permissionService, router, jenkinsService );
             }
     ) );
 
@@ -160,6 +167,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         const updateCount : number = 1;
         spyOn( mockCampaignService, 'updateInfluencersIntegrationSetting' ).and.returnValue( of( updateCount ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
+        spyOn( underTest, 'buildJenkisJob' ).and.stub();
 
         // when
         underTest.updateSetting();

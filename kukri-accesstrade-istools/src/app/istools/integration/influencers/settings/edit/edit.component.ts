@@ -5,7 +5,8 @@ import { SettingsDetails } from "../../../../../shared/models/";
 import {
     CampaignService,
     CreativeService,
-    PermissionService
+    PermissionService,
+    JenkinsService
 } from "../../../../../shared/services/";
 import { SettingBaseComponent } from "../base-component/setting-base.component";
 
@@ -16,8 +17,8 @@ import { SettingBaseComponent } from "../base-component/setting-base.component";
 export class EditComponent extends SettingBaseComponent {
     buttonName: string = 'Update';
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router ) {
-        super( route, campaignService, creativeService, permissionService, router );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router, protected jenkinsService: JenkinsService ) {
+        super( route, campaignService, creativeService, permissionService, router, jenkinsService );
     }
 
     ngOnInit() {
