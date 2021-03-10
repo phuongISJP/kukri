@@ -36,7 +36,7 @@ export class AiOptimizerComponent implements OnInit {
         private momentService: MomentService,
         private decisionTreeService: DecisionTreeService
     ) {
-        
+
     }
 
     ngOnInit() {
@@ -47,13 +47,13 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     initConditions() {
-        this.fromDateTime = this.momentService.formatDateTime(this.momentService.getMomentStartDateOfThisMonth());
+        this.fromDateTime = this.momentService.formatDateTime( this.momentService.getMomentStartDateOfThisMonth() );
         this.toDateTime = this.momentService.getDateTimeToday();
         this.conditions = new AiOptimizerConditions( this.fromDateTime, this.toDateTime );
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate,  periodFrom, periodTo);
+        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate, periodFrom, periodTo );
     }
 
     onDateRangeSelected( momentRange: any ) {
@@ -67,9 +67,9 @@ export class AiOptimizerComponent implements OnInit {
     loadCampaigns() {
         this.isLoading = true;
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(( campaigns: ItemGroup[] ) => {
-                this.campaignsForSelector = campaigns;
-                this.isLoading = false;
-            },
+            this.campaignsForSelector = campaigns;
+            this.isLoading = false;
+        },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -108,10 +108,10 @@ export class AiOptimizerComponent implements OnInit {
     analyze() {
         this.isLoading = true;
 
-        this.decisionTreeService.get( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+        this.decisionTreeService.get( Number(localStorage.getItem( localStorageName.accountId )), this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( decisionTreeData: any[] ) => {
                 this.isLoading = false;
-                this.initWordTreeData();
+                this.initializeDecisionTreeData();
                 this.decisionTreeData = this.decisionTreeData.concat( decisionTreeData );
                 this.saveConditions( localStorageName.aiOptimizer );
                 this.isDecisionTreeDisplayed = true;
@@ -120,14 +120,14 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     isCampaignSelected() {
-        return this.conditions.selectedCampaignId != null ;
+        return this.conditions.selectedCampaignId != null;
     }
 
     changeType() {
         this.isDecisionTreeDisplayed = false;
     }
 
-    initWordTreeData() {
+    initializeDecisionTreeData() {
         let decisionTreeHeader = [['id', 'childLabel', 'parent', 'size']];
         this.decisionTreeData = decisionTreeHeader;
     }

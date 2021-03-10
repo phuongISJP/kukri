@@ -86,19 +86,20 @@ describe( 'DecisionTreeService Test', () => {
         const toDate = 'toDate';
         const conditions: AiOptimizerConditions = createAiOptimizerConditions( fromDate, toDate, '11' );
         const siteId = 1;
+        const publisherId = 1;
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
 
-        const expected: any = createWordTreeData();
+        const expected: any = createDecisionTreeData();
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.get( siteId, conditions, zoneId );
+        const actual = underTest.get( publisherId, siteId, conditions, zoneId );
 
         // then
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         } );
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/decision-tree?siteId=1&fromDate=2020-01-19&toDate=2020-01-19&kpiType=CVR&campaignId=11' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/decision-tree?publisherId=1&siteId=1&fromDate=2020-01-19&toDate=2020-01-19&kpiType=CVR&campaignId=11' );
 
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
@@ -112,7 +113,7 @@ describe( 'DecisionTreeService Test', () => {
         return conditions;
     }
 
-    function createWordTreeData() {
+    function createDecisionTreeData() {
         return [];
     }
 } );
