@@ -236,7 +236,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   setCurrency(){
-      this.countryService.getCurrency().subscribe(
+      this.publisherAccountService.getCurrency().subscribe(
           ( currency: string ) => {
               this.currencyCode = currency;
           }
