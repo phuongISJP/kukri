@@ -11,7 +11,7 @@ import {
     CampaignService,
     CreativeService,
     PermissionService,
-    JenkinsService
+    ProductFeedSynchronizationService
 } from "../../../../../shared/services/";
 
 export class SettingBaseComponent {
@@ -26,7 +26,7 @@ export class SettingBaseComponent {
     settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
     states = states;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService: CreativeService, protected permissionService: PermissionService, protected router: Router, protected jenkinsService: JenkinsService ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService: CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -83,7 +83,7 @@ export class SettingBaseComponent {
                     () => {
                         this.isLoading = false;
                         this.moveToDetailPage();
-                        this.buildJenkisJob();
+                        this.synchronizeProductFeed();
                 },
                 error => {
                     this.handleError( error );
@@ -105,8 +105,8 @@ export class SettingBaseComponent {
         this.isLoading = false;
     }
 
-    buildJenkisJob() {
-        this.jenkinsService.buildJenkinsJob( this.campaignId ).subscribe(
+    synchronizeProductFeed() {
+        this.productFeedSynchronizationService.synchronizeProductFeed( this.campaignId ).subscribe(
             () => {
             },
             error => {

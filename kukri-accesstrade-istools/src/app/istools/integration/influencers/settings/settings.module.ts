@@ -8,7 +8,7 @@ import {
     CreativeService,
     FieldMappingService,
     PermissionService,
-    JenkinsService
+    ProductFeedSynchronizationService
 } from "../../../../shared/services/";
 
 @NgModule( {
@@ -17,7 +17,7 @@ import {
         CreativeService,
         FieldMappingService,
         PermissionService,
-        JenkinsService
+        ProductFeedSynchronizationService
     ],
     imports: [
         BaseModule,

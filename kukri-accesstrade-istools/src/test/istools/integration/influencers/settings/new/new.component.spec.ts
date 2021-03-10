@@ -6,7 +6,7 @@ import {
     CampaignService,
     CreativeService,
     PermissionService,
-    JenkinsService
+    ProductFeedSynchronizationService
 } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
@@ -27,7 +27,7 @@ class MockPermissionService {
 class MockRouter {
 }
 
-class MockJenkinsService {
+class MockProductFeedSynchronizationService {
 }
 
 describe( 'Component: NewComponent test', () => {
@@ -37,7 +37,7 @@ describe( 'Component: NewComponent test', () => {
     const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
-    const mockJenkinsService = new MockJenkinsService();
+    const mockProductFeedSynchronizationService = new MockProductFeedSynchronizationService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -47,7 +47,7 @@ describe( 'Component: NewComponent test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: JenkinsService, useValue: mockJenkinsService }
+                { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService }
             ]
         } );
     } );

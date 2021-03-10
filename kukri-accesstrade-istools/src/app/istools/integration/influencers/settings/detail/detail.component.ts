@@ -5,7 +5,7 @@ import {
     CampaignService,
     CreativeService,
     PermissionService,
-    JenkinsService
+    ProductFeedSynchronizationService
 } from "../../../../../shared/services/";
 import { SettingBaseComponent } from "../base-component/setting-base.component";
 @Component( {
@@ -13,8 +13,8 @@ import { SettingBaseComponent } from "../base-component/setting-base.component";
 } )
 export class DetailComponent extends SettingBaseComponent{
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router, protected jenkinsService: JenkinsService ) {
-        super( route, campaignService, creativeService , permissionService, router, jenkinsService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
+        super( route, campaignService, creativeService , permissionService, router, productFeedSynchronizationService );
     }
 
     ngOnInit() {

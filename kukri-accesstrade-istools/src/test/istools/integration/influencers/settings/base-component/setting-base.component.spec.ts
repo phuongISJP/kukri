@@ -8,7 +8,7 @@ import {
     CampaignService,
     CreativeService,
     PermissionService,
-    JenkinsService
+    ProductFeedSynchronizationService
 } from "../../../../../../app/shared/services/";
 
 class MockActivatedRoute {
@@ -37,7 +37,7 @@ class MockPermissionService {
     }
 }
 
-class MockJenkinsService {
+class MockProductFeedSynchronizationService {
 }
 
 class MockRouter {
@@ -50,7 +50,7 @@ describe( 'Component: SettingBaseComponent test', () => {
     const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
-    const mockJenkinsService = new MockJenkinsService();
+    const mockProductFeedSynchronizationService = new MockProductFeedSynchronizationService();
 
     const campaignId : number = 123;
     const error : string = 'error';
@@ -65,20 +65,20 @@ describe( 'Component: SettingBaseComponent test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: JenkinsService, useValue: mockJenkinsService }
+                { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute, CampaignService, CreativeService, PermissionService, Router, JenkinsService ],
+    beforeEach( inject( [ ActivatedRoute, CampaignService, CreativeService, PermissionService, Router, ProductFeedSynchronizationService ],
         (
             activatedRoute: ActivatedRoute,
             campaignService: CampaignService,
             creativeService: CreativeService,
             permissionService: PermissionService,
             router: Router,
-            jenkinsService: JenkinsService) => {
-                underTest = new SettingBaseComponent( activatedRoute, campaignService, creativeService, permissionService, router, jenkinsService );
+            productFeedSynchronizationService: ProductFeedSynchronizationService) => {
+                underTest = new SettingBaseComponent( activatedRoute, campaignService, creativeService, permissionService, router, productFeedSynchronizationService );
             }
     ) );
 
@@ -167,7 +167,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         const updateCount : number = 1;
         spyOn( mockCampaignService, 'updateInfluencersIntegrationSetting' ).and.returnValue( of( updateCount ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
-        spyOn( underTest, 'buildJenkisJob' ).and.stub();
+        spyOn( underTest, 'synchronizeProductFeed' ).and.stub();
 
         // when
         underTest.updateSetting();
