@@ -107,6 +107,7 @@ export class AiOptimizerComponent implements OnInit {
 
     analyze() {
         this.isLoading = true;
+        this.isDecisionTreeDisplayed = false;
 
         this.decisionTreeService.get( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( decisionTreeData: any[] ) => {
