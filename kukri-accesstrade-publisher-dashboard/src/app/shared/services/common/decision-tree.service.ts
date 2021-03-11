@@ -82,9 +82,8 @@ export class DecisionTreeService {
         return this.wrapperPromise;
     }
 
-    get( publisherId: number, siteId: number, conditions: AiOptimizerConditions, zoneId: string ): Observable<any> {
+    get( siteId: number, conditions: AiOptimizerConditions, zoneId: string ): Observable<any> {
         let parameters: string[] = [
-            `publisherId=${publisherId}`,
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
