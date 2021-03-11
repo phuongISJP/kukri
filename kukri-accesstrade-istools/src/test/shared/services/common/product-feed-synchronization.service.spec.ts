@@ -30,7 +30,7 @@ describe('ProductFeedSynchronizationService Test', () => {
       // given
       const expected = 200;
       const campaignId = 10;
-      const api = '/v1/staff/jenkins/build';
+      const api = '/v1/staff/product-feed-synchronization';
       spyOn( mockApiService, 'postDataAndExtractResult' ).and.returnValue( expected );
       const productFeedSynchronizationRequest: ProductFeedSynchronizationRequest = new ProductFeedSynchronizationRequest( campaignId );
 
