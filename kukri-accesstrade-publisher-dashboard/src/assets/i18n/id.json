@@ -117,10 +117,10 @@
   "Your account is activated!": "Akun anda telah diaktivasi",
 
   "__TOP__": "top.component.html",
-  "Earnings": "Pendapatan",
+  "Earnings": "Pendapatan (terjadi)",
   "Clicks": "Klik",
-  "Conversions": "Konversi",
-  "Earnings Per Click": "Pendapatan per klik",
+  "Conversions": "Konversi (terjadi)",
+  "Earnings Per Click": "Pendapatan per klik (terjadi)",
   "change from last month": "Perubahan dari bulan lalu",
   "Notifications": "Notifikasi",
   "No notifications are available at the moment.": "Saat ini tidak ada notifikasi",

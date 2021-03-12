@@ -117,10 +117,10 @@
   "Your account is activated!": "アカウントが有効になりました。",
 
   "__TOP__": "top.component.html",
-  "Earnings": "報酬",
+  "Earnings": "報酬 (発生)",
   "Clicks": "クリック",
-  "Conversions": "成果",
-  "Earnings Per Click": "EPC",
+  "Conversions": "成果 (発生)",
+  "Earnings Per Click": "EPC (発生)",
   "change from last month": "前月比",
   "Notifications": "お知らせ",
   "No notifications are available at the moment.": "お知らせはありません。",

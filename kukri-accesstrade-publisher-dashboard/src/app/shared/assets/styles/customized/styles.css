@@ -801,3 +801,7 @@ p .pr5 {
   background-color: transparent;
   color:#3f51b5;
 }
+
+.absolute-position {
+  position: absolute;
+}
