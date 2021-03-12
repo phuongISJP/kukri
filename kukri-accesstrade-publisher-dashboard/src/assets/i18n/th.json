@@ -422,6 +422,7 @@
   "(Google Ads)": "(กูเกิล แอด)",
   "Final URL": "ลิงก์ไฟนอล",
   "Tracking Template": "เทมเพลตการติดตาม",
+  "For Google Ads only": "สำหรับ Google Ads เท่านั้น",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "การแสดง/คัดลอกลิงค์ข้อความล้มเหลว",

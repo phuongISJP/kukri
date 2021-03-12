@@ -809,3 +809,11 @@ p .pr5 {
 .absolute-position {
   position: absolute;
 }
+
+.font-weight-700 {
+  font-weight: 700;
+}
+
+.font-size-12 {
+  font-size: 12px;
+}
