@@ -123,7 +123,7 @@
         <div class="panel panel-default mb20 mini-box panel-hovered">
           <div class="panel-body">
             <div class="clearfix">
-              <div class="info left">
+              <div class="info left absolute-position">
                 <h4 class="mt0 text-primary text-bold">
                   {{summaryReports.earnings.current | number: summaryReportDecimalFormat | currency: currencyCode }}
                 </h4>
@@ -144,7 +144,7 @@
         <div class="panel panel-default mb20 mini-box panel-hovered">
           <div class="panel-body">
             <div class="clearfix">
-              <div class="info left">
+              <div class="info left absolute-position">
                 <h4 class="mt0 text-info text-bold">{{summaryReports.clicks.current}}</h4>
                 <h5 class="text-light mb0">{{"Clicks" | translate}}</h5>
               </div>
@@ -163,7 +163,7 @@
         <div class="panel panel-default mb20 mini-box panel-hovered">
           <div class="panel-body">
             <div class="clearfix">
-              <div class="info left">
+              <div class="info left absolute-position">
                 <h4 class="mt0 text-success text-bold">{{summaryReports.conversions.current}}</h4>
                 <h5 class="text-light mb0">{{"Conversions" | translate}}</h5>
               </div>
@@ -182,7 +182,7 @@
         <div class="panel panel-default mb20 mini-box panel-hovered">
           <div class="panel-body">
             <div class="clearfix">
-              <div class="info left">
+              <div class="info left absolute-position">
                 <h4 class="mt0 text-pink text-bold">
                   {{summaryReports.earningsPerClick.current | number: summaryReportDecimalFormat | currency: currencyCode }}
                 </h4>

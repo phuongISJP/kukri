@@ -805,3 +805,7 @@ p .pr5 {
     width: 141px;
     height: 52.5px;
 }
+
+.absolute-position {
+  position: absolute;
+}
