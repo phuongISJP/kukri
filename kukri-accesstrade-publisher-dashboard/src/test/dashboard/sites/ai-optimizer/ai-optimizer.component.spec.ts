@@ -1,3 +1,4 @@
+import { DecisionTreeService } from './../../../../app/shared/services/common/decision-tree.service';
 import { AiOptimizerConditions } from '../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
 import { async, inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
@@ -40,12 +41,18 @@ class MockSiteService {
     }
 }
 
+class MockDecisionTreeService {
+
+    get() {
+    }
+}
 describe( 'AiOptimizerComponent Test', () => {
     let underTest: AiOptimizerComponent;
     let mockCampaignService: MockCampaignService = new MockCampaignService();
     let mockDateRangePickerService: MockDateRangePickerService = new MockDateRangePickerService();
     let mockMomentService: MockMomentService = new MockMomentService();
     let mockSiteService: MockSiteService = new MockSiteService();
+    let mockDecisionTreeService: MockDecisionTreeService = new MockDecisionTreeService();
 
     beforeEach( async(() => {
         TestBed.configureTestingModule( {
@@ -54,20 +61,24 @@ describe( 'AiOptimizerComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
+                { provide: DecisionTreeService, useValue: mockDecisionTreeService }
             ]
         } )
             .compileComponents();
     } ) );
 
-    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService], ( siteService: SiteService,
+    beforeEach( inject( [SiteService, CampaignService, DateRangePickerService, MomentService, DecisionTreeService], ( siteService: SiteService,
         campaignService: CampaignService,
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
+        decisionTreeService: DecisionTreeService
     ) => {
         underTest = new AiOptimizerComponent( siteService,
             campaignService,
             dateRangePickerService,
-            momentService )
+            momentService,
+            decisionTreeService
+            )
     } ) );
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
@@ -154,7 +165,7 @@ describe( 'AiOptimizerComponent Test', () => {
         // given
         const selectedCampaign: Item = new Item( 'test', 1 );
         underTest.conditions = new AiOptimizerConditions( '', '' );
-        underTest.isAnalyzeClicked = true;
+        underTest.isDecisionTreeDisplayed = true;
 
         // when
         underTest.onCampaignChanged( selectedCampaign );
@@ -163,7 +174,7 @@ describe( 'AiOptimizerComponent Test', () => {
         expect( underTest.selectedCampaign ).toBe( selectedCampaign );
         expect( underTest.conditions.selectedCampaignId ).toBe( 1 );
         expect( underTest.conditions.selectedCampaignName ).toBe( 'test' );
-        expect( underTest.isAnalyzeClicked ).toBeFalsy();
+        expect( underTest.isDecisionTreeDisplayed ).toBeFalsy();
 
     } );
 
@@ -171,7 +182,7 @@ describe( 'AiOptimizerComponent Test', () => {
         // given
         const selectedCampaign = null;
         underTest.conditions = new AiOptimizerConditions( '', '' );
-        underTest.isAnalyzeClicked = true;
+        underTest.isDecisionTreeDisplayed = true;
 
         // when
         underTest.onCampaignChanged( selectedCampaign );
@@ -180,19 +191,23 @@ describe( 'AiOptimizerComponent Test', () => {
         expect( underTest.selectedCampaign ).toBeNull();
         expect( underTest.conditions.selectedCampaignId ).toBeNull();
         expect( underTest.conditions.selectedCampaignName ).toBeNull();
-        expect( underTest.isAnalyzeClicked ).toBeFalsy();
+        expect( underTest.isDecisionTreeDisplayed ).toBeFalsy();
     } );
 
     it( 'Method analyze SHOULD work correctly WHEN called', () => {
         // given
+        const currentSiteId: number = 2;
         spyOn( underTest, 'saveConditions' ).and.stub();
-        underTest.isAnalyzeClicked = false;
+        underTest.isDecisionTreeDisplayed = false;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( of( currentSiteId ) );
+        spyOn( mockDecisionTreeService, 'get' ).and.returnValue( of( [] ));
 
         // when
         underTest.analyze();
 
         // then
+        expect( mockDecisionTreeService.get ).toHaveBeenCalled();
         expect( underTest.saveConditions ).toHaveBeenCalled();
-        expect( underTest.isAnalyzeClicked ).toBeTruthy();
+        expect( underTest.isDecisionTreeDisplayed ).toBeTruthy();
     } );
 } );
