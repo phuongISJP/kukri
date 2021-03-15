@@ -1,4 +1,5 @@
-import { widthWordTree, maxFontSizeWordTree } from '../../../shared/constants/ai-optimizer/ai-optimizer';
+import { decisionTreeMaxFontSize, decisionTreeOptions, decisionTreeWidth } from './../../../shared/constants/ai-optimizer/ai-optimizer';
+import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
 import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
 import { Component, OnInit } from '@angular/core';
@@ -23,38 +24,19 @@ export class AiOptimizerComponent implements OnInit {
     conditions: any;
     zoneId: string;
     creativesForSelector: ItemGroup[] = [];
-    dataMap: any;
-    isAnalyzeClicked: boolean = false;
+    decisionTreeData: any[];
+    isDecisionTreeDisplayed: boolean = false;
     kpiTypes = kpiTypes;
-    WORDTREE_OPTIONS: any;
+    decisionTreeOptions = decisionTreeOptions;
 
     constructor(
         private siteService: SiteService,
         private campaignService: CampaignService,
         private dateRangePickerService: DateRangePickerService,
         private momentService: MomentService,
+        private decisionTreeService: DecisionTreeService
     ) {
-        this.dataMap = {};
-        let WORDTREE_DATA = [ ['Phrases'],
-        ['Traffic target_age=20-30 hour=20 (CVR=5%)'],
-        ['Traffic target_age=20-30 utm_source=facebook hour=16 (CVR=0.5%)'],
-        ['Traffic target_age=20-30 utm_source=facebook_ad hour=17 (CVR=0.6%)'],
-        ['Traffic target_age=20-30 utm_source=facebook_ad hour=18 (CVR=0.7%)'],
-        ['Traffic target_age=20-30 utm_source=adwords_ad hour=16 (CVR=0.8%)'],
-        ['Traffic target_age=20-30 utm_source=adwords_ad hour=18 (CVR=1.5%)'],
-        ['Traffic target_age=30-40 (CVR=2%)'],
-        ['Traffic target_age=40-50 (CVR=1%)'],
-      ];
-        this.WORDTREE_OPTIONS = {
-            wordtree: {
-                format: 'implicit '
-            },
-            maxFontSize: maxFontSizeWordTree,
-            width: widthWordTree
-        };
-        this.WORDTREE_OPTIONS.wordtree.word = 'Traffic';
-        this.dataMap['WORDTREE_DATA'] = WORDTREE_DATA;
-        this.dataMap['WORDTREE_OPTIONS'] = this.WORDTREE_OPTIONS;
+
     }
 
     ngOnInit() {
@@ -65,13 +47,13 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     initConditions() {
-        this.fromDateTime = this.momentService.formatDateTime(this.momentService.getMomentStartDateOfThisMonth());
+        this.fromDateTime = this.momentService.formatDateTime( this.momentService.getMomentStartDateOfThisMonth() );
         this.toDateTime = this.momentService.getDateTimeToday();
         this.conditions = new AiOptimizerConditions( this.fromDateTime, this.toDateTime );
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate,  periodFrom, periodTo);
+        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate, periodFrom, periodTo );
     }
 
     onDateRangeSelected( momentRange: any ) {
@@ -79,14 +61,15 @@ export class AiOptimizerComponent implements OnInit {
         this.toDateTime = this.momentService.formatDateTime( momentRange.end );
         this.conditions.fromDate = this.fromDateTime;
         this.conditions.toDate = this.toDateTime;
+        this.isDecisionTreeDisplayed = false;
     }
 
     loadCampaigns() {
         this.isLoading = true;
         this.campaignService.listAffiliatedCampaignsName( this.siteService.getCurrentSiteId() ).subscribe(( campaigns: ItemGroup[] ) => {
-                this.campaignsForSelector = campaigns;
-                this.isLoading = false;
-            },
+            this.campaignsForSelector = campaigns;
+            this.isLoading = false;
+        },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -119,15 +102,34 @@ export class AiOptimizerComponent implements OnInit {
             this.conditions.selectedCampaignId = null;
             this.conditions.selectedCampaignName = null;
         }
-        this.isAnalyzeClicked = false;
+        this.isDecisionTreeDisplayed = false;
     }
 
     analyze() {
-        this.saveConditions( localStorageName.aiOptimizer );
-        this.isAnalyzeClicked = true;
+        this.isLoading = true;
+        this.isDecisionTreeDisplayed = false;
+
+        this.decisionTreeService.get( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+            ( decisionTreeData: any[] ) => {
+                this.isLoading = false;
+                this.initializeDecisionTreeData();
+                this.decisionTreeData = this.decisionTreeData.concat( decisionTreeData );
+                this.saveConditions( localStorageName.aiOptimizer );
+                this.isDecisionTreeDisplayed = true;
+            }
+        )
     }
 
     isCampaignSelected() {
-        return this.conditions.selectedCampaignId != null ;
+        return this.conditions.selectedCampaignId != null;
+    }
+
+    changeType() {
+        this.isDecisionTreeDisplayed = false;
+    }
+
+    initializeDecisionTreeData() {
+        let decisionTreeHeader = [['id', 'childLabel', 'parent', 'size']];
+        this.decisionTreeData = decisionTreeHeader;
     }
 }

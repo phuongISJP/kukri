@@ -420,6 +420,7 @@
   "(Google Ads)": "(Iklan Google)",
   "Final URL": "URL Final",
   "Tracking Template": "Template Pelacakan",
+  "For Google Ads only": "Hanya untuk Iklan Google",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Menampilkan/copy link teks tidak berhasil",

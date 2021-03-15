@@ -423,6 +423,7 @@
   "(Google Ads)": "(Google Ads)",
   "Final URL": "Final URL",
   "Tracking Template": "Tracking Template",
+  "For Google Ads only": "For Google Ads only",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Failed to show/copy the text links.",
