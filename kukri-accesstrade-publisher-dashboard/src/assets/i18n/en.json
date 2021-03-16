@@ -116,10 +116,10 @@
   "Your account is activated!": "Your account is activated!",
 
   "__TOP__": "top.component.html",
-  "Earnings": "Earnings",
+  "Earnings": "Earnings (occurred)",
   "Clicks": "Clicks",
-  "Conversions": "Conversions",
-  "Earnings Per Click": "Earnings Per Click",
+  "Conversions": "Conversions (occurred)",
+  "Earnings Per Click": "Earnings Per Click (occurred)",
   "change from last month": "change from last month",
   "Notifications": "Notifications",
   "No notifications are available at the moment.": "No notifications are available at the moment.",
@@ -422,6 +422,7 @@
   "(Google Ads)": "(Google Ads)",
   "Final URL": "Final URL",
   "Tracking Template": "Tracking Template",
+  "For Google Ads only": "For Google Ads only",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Failed to show/copy the text links.",

@@ -116,10 +116,10 @@
   "Your account is activated!": "Akun anda telah diaktivasi",
 
   "__TOP__": "top.component.html",
-  "Earnings": "Pendapatan",
+  "Earnings": "Pendapatan (terjadi)",
   "Clicks": "Klik",
-  "Conversions": "Konversi",
-  "Earnings Per Click": "Pendapatan per klik",
+  "Conversions": "Konversi (terjadi)",
+  "Earnings Per Click": "Pendapatan per klik (terjadi)",
   "change from last month": "Perubahan dari bulan lalu",
   "Notifications": "Notifikasi",
   "No notifications are available at the moment.": "Saat ini tidak ada notifikasi",
@@ -419,6 +419,7 @@
   "(Google Ads)": "(Iklan Google)",
   "Final URL": "URL Final",
   "Tracking Template": "Template Pelacakan",
+  "For Google Ads only": "Hanya untuk Iklan Google",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Menampilkan/copy link teks tidak berhasil",

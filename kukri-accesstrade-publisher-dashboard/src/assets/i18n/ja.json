@@ -116,10 +116,10 @@
   "Your account is activated!": "アカウントが有効になりました。",
 
   "__TOP__": "top.component.html",
-  "Earnings": "報酬",
+  "Earnings": "報酬 (発生)",
   "Clicks": "クリック",
-  "Conversions": "成果",
-  "Earnings Per Click": "EPC",
+  "Conversions": "成果 (発生)",
+  "Earnings Per Click": "EPC (発生)",
   "change from last month": "前月比",
   "Notifications": "お知らせ",
   "No notifications are available at the moment.": "お知らせはありません。",
@@ -419,6 +419,7 @@
   "(Google Ads)": "（Google広告）",
   "Final URL": "最終ページURL",
   "Tracking Template": "トラッキングテンプレート",
+  "For Google Ads only": "Google広告専用",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "テキストリンクの参照またはコピーに失敗しました。",

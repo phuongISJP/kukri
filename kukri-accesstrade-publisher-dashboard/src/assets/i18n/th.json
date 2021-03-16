@@ -116,10 +116,10 @@
   "Your account is activated!": "บัญชีของคุณพร้อมใช้งานแล้ว",
 
   "__TOP__": "top.component.html",
-  "Earnings": "รายได้",
+  "Earnings": "รายได้ (ที่เกิดขึ้น)",
   "Clicks": "จำนวนคลิก",
-  "Conversions": "จำนวน conversion",
-  "Earnings Per Click": "รายได้ต่อคลิก",
+  "Conversions": "จำนวน conversion (ที่เกิดขึ้น)",
+  "Earnings Per Click": "รายได้ต่อคลิก (ที่เกิดขึ้น)",
   "change from last month": "การเปลี่ยนแปลงจากเดือนที่แล้ว",
   "Notifications": "การแจ้งเตือน",
   "No notifications are available at the moment.": "ไม่มีการแจ้งเตือนในขณะนี้",
@@ -422,6 +422,7 @@
   "(Google Ads)": "(กูเกิล แอด)",
   "Final URL": "ลิงก์ไฟนอล",
   "Tracking Template": "เทมเพลตการติดตาม",
+  "For Google Ads only": "สำหรับ Google Ads เท่านั้น",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "การแสดง/คัดลอกลิงค์ข้อความล้มเหลว",
