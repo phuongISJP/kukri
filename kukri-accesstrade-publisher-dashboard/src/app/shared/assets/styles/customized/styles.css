@@ -801,6 +801,10 @@ p .pr5 {
   color:#3f51b5;
 }
 
+.absolute-position {
+  position: absolute;
+}
+
 .logo-image {
     width: 141px;
     height: 52.5px;

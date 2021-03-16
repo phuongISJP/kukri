@@ -117,10 +117,10 @@
   "Your account is activated!": "บัญชีของคุณพร้อมใช้งานแล้ว",
 
   "__TOP__": "top.component.html",
-  "Earnings": "รายได้",
+  "Earnings": "รายได้ (ที่เกิดขึ้น)",
   "Clicks": "จำนวนคลิก",
-  "Conversions": "จำนวน conversion",
-  "Earnings Per Click": "รายได้ต่อคลิก",
+  "Conversions": "จำนวน conversion (ที่เกิดขึ้น)",
+  "Earnings Per Click": "รายได้ต่อคลิก (ที่เกิดขึ้น)",
   "change from last month": "การเปลี่ยนแปลงจากเดือนที่แล้ว",
   "Notifications": "การแจ้งเตือน",
   "No notifications are available at the moment.": "ไม่มีการแจ้งเตือนในขณะนี้",
