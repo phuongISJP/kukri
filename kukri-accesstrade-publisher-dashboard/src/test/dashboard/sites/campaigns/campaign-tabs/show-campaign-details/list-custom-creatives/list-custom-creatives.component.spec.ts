@@ -651,6 +651,28 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.newCustomCreative.subIds.length ).toEqual( 2 );
     } );
 
+    it('Method validatorCharacterOfSubId SHOULD return false WHEN the input has the character is allowed by the regex partern ', () => {
+        // given
+        let input = '{}_++_{}-[]()[]()'
+
+        // when 
+        let actual = underTest.validatorCharacterOfSubId(input);
+        console.log(actual);
+        // then
+        expect(actual).toBeFalsy();
+    } );
+
+    it('Method validatorCharacterOfSubId SHOULD return true WHEN the input has the character is not allowed by the regex partern ', () => {
+        // given
+        let input = 'ký tự không phải english'
+
+        // when 
+        let actual = underTest.validatorCharacterOfSubId(input);
+        
+        // then
+        expect(actual).toBeTruthy();
+    } );
+
     function initSubIds(): Array<SubId> {
         const subIds: Array<SubId> = Array(
             {"label": "", "name": "name1", "value": "value1"},
