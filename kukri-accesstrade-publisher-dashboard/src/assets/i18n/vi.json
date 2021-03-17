@@ -416,7 +416,7 @@
   "Size": "Kích cỡ",
   "Clear Sub IDs": "Xóa Sub IDs",
   "Length should be less than 64 chars": "Độ dài nên ít hơn 64 ký tự",
-  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "Chỉ những kí tự A~Z, a~z, 0~9, +, -, _ được cho phép",
+  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "Chỉ những kí tự A~Z, a~z, 0~9, +, -, _,{},[],() được cho phép",
   "(Google Ads)": "(Google Ads)",
   "Final URL": "URL sau khi hoàn thiện",
   "Tracking Template": "URL mẫu",
