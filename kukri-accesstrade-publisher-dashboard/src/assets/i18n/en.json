@@ -419,7 +419,7 @@
   "Banners": "Banners",
   "Clear Sub IDs": "Clear Sub IDs",
   "Length should be less than 64 chars": "Length should be less than 64 chars",
-  "Only A~Z, a~z, 0~9, +, -, _ are allowed": "Only A~Z, a~z, 0~9, +, -, _ are allowed",
+  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed",
   "(Google Ads)": "(Google Ads)",
   "Final URL": "Final URL",
   "Tracking Template": "Tracking Template",
