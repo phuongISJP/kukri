@@ -419,7 +419,7 @@
   "Banners": "แบนเนอร์",
   "Clear Sub IDs": "ล้างค่า Sub IDs",
   "Length should be less than 64 chars": "ความยาวไม่น้อยกว่า 64 ตัวอักษร",
-  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "ให้ใช้ A~Z, a~z, 0~9, +, -, _ เท่านั้น",
+  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "ให้ใช้ A~Z, a~z, 0~9, +, -, _,{},[],() เท่านั้น",
   "(Google Ads)": "(Google Ads)",
   "Final URL": "ลิงก์ไฟนอล",
   "Tracking Template": "เทมเพลตการติดตาม",
