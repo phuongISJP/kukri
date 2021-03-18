@@ -3,9 +3,9 @@ import { ActivatedRoute } from '@angular/router';
 import {
     CampaignService,
     CampaignTabService,
-    CountryService,
     SiteService,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
 
@@ -25,10 +25,10 @@ export class AvailableCampaignsComponent extends MultiCampaignApplicationCompone
         protected campaignService: CampaignService,
         protected siteService: SiteService,
         protected campaignTabService: CampaignTabService,
-        protected countryService: CountryService,
         private translate: TranslateService,
-        protected localStorageService: LocalStorageService) {
-        super(siteService, campaignService, campaignTabService, countryService, localStorageService);
+        protected localStorageService: LocalStorageService,
+        protected publisherAccountService: PublisherAccountService) {
+        super(siteService, campaignService, campaignTabService, localStorageService, publisherAccountService);
     }
 
     ngOnInit() {

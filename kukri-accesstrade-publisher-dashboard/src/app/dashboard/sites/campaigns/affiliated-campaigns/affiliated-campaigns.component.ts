@@ -3,9 +3,9 @@ import { Campaign } from '../../../../shared/models';
 import {
     CampaignService,
     CampaignTabService,
-    CountryService,
     SiteService,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../shared/services';
 import { campaignTab } from '../../../../shared/constants';
 import { CampaignSearchBaseComponent } from "../campaign-base";
@@ -24,9 +24,9 @@ export class AffiliatedCampaignsComponent extends CampaignSearchBaseComponent {
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             protected campaignTabService: CampaignTabService, 
-            protected countryService: CountryService, 
-            protected localStorageService: LocalStorageService) {
-        super( campaignTabService, countryService , localStorageService);
+            protected localStorageService: LocalStorageService,
+            protected publisherAccountService: PublisherAccountService ) {
+        super( campaignTabService , localStorageService, publisherAccountService);
     }
 
     ngOnInit() {

@@ -4,8 +4,8 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
-    CountryService,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../../app';
 import { Observable } from 'rxjs/Observable';
 
@@ -16,43 +16,43 @@ class MockCampaignTabService {
     selectCampaign(): void { };
 };
 
-class MockCountryService {
+class MockPublisherAccountService {
     getCurrency(): Observable<String> { return null };
 };
 
 describe( 'CampaignSearchBaseComponent Test', () => {
     let underTest: CampaignSearchBaseComponent;
     const mockCampaignTabService = new MockCampaignTabService();
-    const mockCountryService = new MockCountryService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignTabService, CountryService],
+    beforeEach( inject( [CampaignTabService, LocalStorageService, PublisherAccountService],
         ( campaignTabService: CampaignTabService,
-            countryService: CountryService,
-            localStorageService: LocalStorageService) => {
-            underTest = new CampaignSearchBaseComponent( campaignTabService, countryService , localStorageService);
+            localStorageService: LocalStorageService,
+            publisherAccountService: PublisherAccountService) => {
+            underTest = new CampaignSearchBaseComponent( campaignTabService, localStorageService, publisherAccountService);
         } ) );
 
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
         //given
         const expectedCurrencyCode = "THB";
-        spyOn( mockCountryService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
 
         // when
         underTest.setCurrency();
 
         // then
-        expect( mockCountryService.getCurrency ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.getCurrency ).toHaveBeenCalled();
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
 
