@@ -36,8 +36,12 @@ import {
     summaryReportPercentageFormat,
     supportPage
 } from '../../shared/constants';
+import {
+    NotificationComponent
+} from '../../shared/components';
 import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -52,7 +56,6 @@ declare let $: any;
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
   isLoading: boolean;
-  isNotifications: boolean;
   isFailed: boolean;
   summaryReports: SummaryReports;
   summaryReportDecimalFormat: string = summaryReportDecimalFormat;
@@ -97,14 +100,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private dateRangePickerService: DateRangePickerService,
     private localizationService: LocalizationService,
     private publisherAccountService: PublisherAccountService,
-    protected localStorageService: LocalStorageService) {
+    protected localStorageService: LocalStorageService,
+    public dialog: MatDialog) {
       super(localStorageService);
   }
 
   ngOnInit() {
     this.isFailed = false;
     this.isLoading = true;
-    this.isNotifications = false;
     this.popupConfiguration = new PopupConfiguration();
     this.emailVerificationPopupConfiguration = new PopupConfiguration();
     this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
@@ -125,8 +128,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                         && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
             });
             if ( this.popUpNotifications.length > 0 ) {
-                this.isNotifications = true;
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
+                this.openDialog();
             }
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
@@ -390,10 +393,35 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           return notification.style != notificationStyle.default_style;
       });
       this.activePopupNotificationId = notificationId;
-      this.isNotifications = true;
+      this.openDialog();
   }
 
-  onCloseNotifications() {
-      this.isNotifications = false;
+  openDialog() {
+      const dialogRef = this.dialog.open(NotificationComponent, {
+          backdropClass: 'backdropBackground',
+          data: {notifications: this.notifications,
+              activePopupNotificationId: this.activePopupNotificationId 
+          }
+        });
+
+      dialogRef.afterClosed().subscribe(result => {
+          this.closeNotifications();
+      });
+  }
+
+  closeNotifications() {
+      this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
+      const viewedNotificationIds = this.createViewedNotificationIds();
+      if ( viewedNotificationIds.length > 0 ) {
+          this.notificationService.insertViewedNotifications( viewedNotificationIds ).subscribe();
+      }
+  }
+
+  createViewedNotificationIds() {
+      return this.notifications.filter( notification => {
+          return !notification.isViewed && notification.style == notificationStyle.popup_onece;
+      } ).map( notification => {
+          return notification.id;
+      } )
   }
 }

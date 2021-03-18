@@ -9,7 +9,6 @@ import { PaginationModule } from './pagination.module';
 import { AlertModule } from './alert.module';
 import { TutorialOverlayModule } from "./tutorial-overlay.module";
 import { TutorialTooltipModule } from "./tutorial-tooltip.module";
-import { NotificationsModule } from './notifications.module';
 import { CreativeLinksModule } from './creative-links.module';
 
 @NgModule({
@@ -24,7 +23,6 @@ import { CreativeLinksModule } from './creative-links.module';
         AlertModule,
         TutorialOverlayModule,
         TutorialTooltipModule,
-        NotificationsModule,
         CreativeLinksModule
     ]
 })
