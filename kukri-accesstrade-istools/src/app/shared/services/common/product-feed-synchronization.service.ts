@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "./api.service";
-import { ProductFeedSynchronizationRequest, CustomError } from '../../models';
+import { ProductFeedSynchronizationRequest } from '../../models';
 
 /**
  * Created by Pachpind Mayur.

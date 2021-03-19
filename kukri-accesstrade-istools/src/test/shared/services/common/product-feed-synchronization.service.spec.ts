@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ProductFeedSynchronizationService, ProductFeedSynchronizationRequest } from '../../../../app';
 import { ApiService } from "../../../../app/shared/services/common/api.service";
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { Assert } from "../../../assert";
 
 export class MockApiService {

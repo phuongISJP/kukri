@@ -175,6 +175,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+        expect( underTest.synchronizeProductFeed ).toHaveBeenCalled();
     } );
 
     it( 'Method updateSetting SHOULD call handleError method WHEN error occurred', () => {
