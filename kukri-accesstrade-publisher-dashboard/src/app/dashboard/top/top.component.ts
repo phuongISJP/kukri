@@ -41,7 +41,7 @@ import {
 } from '../../shared/components';
 import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -100,8 +100,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private dateRangePickerService: DateRangePickerService,
     private localizationService: LocalizationService,
     private publisherAccountService: PublisherAccountService,
-    protected localStorageService: LocalStorageService,
-    public dialog: MatDialog) {
+    public localStorageService: LocalStorageService,
+    private dialog: MatDialog) {
       super(localStorageService);
   }
 
@@ -129,7 +129,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             });
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
-                this.openDialog();
+                this.openNotificationDialog();
             }
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
@@ -393,23 +393,23 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           return notification.style != notificationStyle.default_style;
       });
       this.activePopupNotificationId = notificationId;
-      this.openDialog();
+      this.openNotificationDialog();
   }
 
-  openDialog() {
+  openNotificationDialog() {
       const dialogRef = this.dialog.open(NotificationComponent, {
-          backdropClass: 'backdropBackground',
-          data: {notifications: this.notifications,
+          data: {
+              notifications: this.notifications,
               activePopupNotificationId: this.activePopupNotificationId 
           }
         });
 
       dialogRef.afterClosed().subscribe(result => {
-          this.closeNotifications();
+          this.onCloseNotifications();
       });
   }
 
-  closeNotifications() {
+  onCloseNotifications() {
       this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
       const viewedNotificationIds = this.createViewedNotificationIds();
       if ( viewedNotificationIds.length > 0 ) {

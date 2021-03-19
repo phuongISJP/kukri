@@ -29,20 +29,4 @@ export class NotificationComponent{
         this.notifications = data.notifications;
         this.activePopupNotificationId = data.activePopupNotificationId;
     }
-
-    closeNotifications() {
-        this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
-        this.viewedNotificationIds = this.createViewedNotificationIds();
-        if ( this.viewedNotificationIds.length > 0 ) {
-            this.notificationService.insertViewedNotifications( this.viewedNotificationIds );
-        }
-    }
-
-    createViewedNotificationIds() {
-        return this.notifications.filter( notification => {
-            return !notification.isViewed && notification.style == notificationStyle.popup_onece;
-        } ).map( notification => {
-            return notification.id;
-        } )
-    }
 }
