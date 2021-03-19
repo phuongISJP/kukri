@@ -10,7 +10,8 @@ import { SettingsDetails } from "../../../../../shared/models/";
 import {
     CampaignService,
     CreativeService,
-    PermissionService
+    PermissionService,
+    ProductFeedSynchronizationService
 } from "../../../../../shared/services/";
 
 export class SettingBaseComponent {
@@ -25,7 +26,7 @@ export class SettingBaseComponent {
     settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
     states = states;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService: CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -82,6 +83,7 @@ export class SettingBaseComponent {
                     () => {
                         this.isLoading = false;
                         this.moveToDetailPage();
+                        this.synchronizeProductFeed();
                 },
                 error => {
                     this.handleError( error );
@@ -101,5 +103,14 @@ export class SettingBaseComponent {
         }
         this.errorMessage = `${errorMessage} Please try again.${errorDetail}`;
         this.isLoading = false;
+    }
+
+    synchronizeProductFeed() {
+        this.productFeedSynchronizationService.synchronizeProductFeed( this.campaignId ).subscribe(
+            () => {
+            },
+            error => {
+                this.handleError( error );
+            });
     }
 }

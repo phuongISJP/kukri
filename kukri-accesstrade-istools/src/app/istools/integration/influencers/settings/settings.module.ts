@@ -7,7 +7,8 @@ import {
     CampaignService,
     CreativeService,
     FieldMappingService,
-    PermissionService
+    PermissionService,
+    ProductFeedSynchronizationService
 } from "../../../../shared/services/";
 
 @NgModule( {
@@ -15,7 +16,8 @@ import {
         CampaignService,
         CreativeService,
         FieldMappingService,
-        PermissionService
+        PermissionService,
+        ProductFeedSynchronizationService
     ],
     imports: [
         BaseModule,

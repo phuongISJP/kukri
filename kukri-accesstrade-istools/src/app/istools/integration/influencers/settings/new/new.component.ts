@@ -6,7 +6,8 @@ import { SettingsDetails } from "../../../../../shared/models/";
 import {
     CampaignService,
     CreativeService,
-    PermissionService
+    PermissionService,
+    ProductFeedSynchronizationService
 } from "../../../../../shared/services/";
 @Component( {
     templateUrl: '../base-component/setting-base.component.html'
@@ -16,8 +17,8 @@ export class NewComponent extends SettingBaseComponent {
     buttonName: string = 'Create';
     isNew: boolean = true;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router ) {
-        super( route, campaignService, creativeService, permissionService, router );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
+        super( route, campaignService, creativeService, permissionService, router, productFeedSynchronizationService );
     }
 
     ngOnInit() {
