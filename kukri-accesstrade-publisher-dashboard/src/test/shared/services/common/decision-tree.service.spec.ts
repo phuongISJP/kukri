@@ -1,18 +1,33 @@
 import { TestBed, inject } from '@angular/core/testing';
+import { Observable, of } from 'rxjs';
 import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
-import { resolve } from 'url';
+import { ApiService, MomentService } from '../../../../app/shared/services';
+import { kpiTypes } from './../../../../app/shared/constants/ai-optimizer/ai-optimizer';
+import { AiOptimizerConditions } from './../../../../app/shared/models/ai-optimizer/ai-optimizer.model';
+
+export class MockApiService {
+    getData( path: string ): Observable<any> {
+        return null;
+    }
+}
 
 describe( 'DecisionTreeService Test', () => {
     let underTest: DecisionTreeService;
 
+    const mockApiService = new MockApiService();
+
+    const zoneId: string = "Asia/Kuala_Lumpur";
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
-            providers: [ DecisionTreeService ]
+            providers: [ 
+                { provide: ApiService, useValue: mockApiService },
+                { provide: MomentService, useValue: MomentService } ]
         } );
     } );
 
-    beforeEach( inject( [ DecisionTreeService ], ( DecisionTreeService: DecisionTreeService ) => {
-        underTest = DecisionTreeService;
+    beforeEach( inject( [ ApiService, MomentService ], ( apiService: ApiService, momentService: MomentService ) => {
+        underTest = new DecisionTreeService( apiService, momentService );
     } ) );
 
     it( 'Method checkLoad SHOULD check component is loaded WHEN called', () => {
@@ -64,4 +79,40 @@ describe( 'DecisionTreeService Test', () => {
         // then
         expect( underTest.loadUrl ).toHaveBeenCalled();
     } );
+
+    it( 'Method get SHOULD call correct API request and return correct data WHEN include all condition', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const conditions: AiOptimizerConditions = createAiOptimizerConditions( fromDate, toDate, '11' );
+        const siteId = 1;
+        spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
+
+        const expected: any = createDecisionTreeData();
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.get( siteId, conditions, zoneId );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        } );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/decision-tree?siteId=1&fromDate=2020-01-19&toDate=2020-01-19&kpiType=CVR&campaignId=11' );
+
+        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
+        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+    } );
+
+    function createAiOptimizerConditions( fromDate: string, toDate: string, campaignId: string ): AiOptimizerConditions {
+        const conditions: AiOptimizerConditions = new AiOptimizerConditions( fromDate, toDate );
+        conditions.selectedCampaignId = campaignId;
+        conditions.selectedCampaignName = 'selectedCampaign';
+        conditions.selectedKpiBase = kpiTypes[0].name;
+        return conditions;
+    }
+
+    function createDecisionTreeData() {
+        return [];
+    }
 } );

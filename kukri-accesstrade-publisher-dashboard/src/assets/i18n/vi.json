@@ -25,6 +25,7 @@
   "Required": "Bắt buộc",
   "Email is not correct": "Email không chính xác",
   "URL is not correct": "URL không chính xác",
+  "URL is not accessible": "URL นี้ไม่สามารถเข้าถึงได้",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Ngày",
@@ -501,6 +502,14 @@
   "Product ID": "Mã sản phẩm",
   "Quantity": "Số lượng",
   "Unit Price": "Đơn giá",
+  "IP Address": "Địa chỉ IP",
+  "User Agent": "User Agent",
+  "Device Type": "Loại thiết bị",
+  "Device Brand": "Thương hiệu thiết bị",
+  "Browser": "Trình duyệt",
+  "Language": "Ngôn ngữ",
+  "Referral Domain": "Tên miền giới thiệu",
+  "Referral Url": "URL giới thiệu",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Tạo báo cáo",

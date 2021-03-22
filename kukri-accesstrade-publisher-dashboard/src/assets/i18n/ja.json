@@ -25,6 +25,7 @@
   "Required": "必須",
   "Email is not correct": "Eメールアドレスが正しくありません。",
   "URL is not correct": "URLが正しくありません。",
+  "URL is not accessible": "URLはアクセスできません。",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "日",
@@ -500,6 +501,14 @@
   "Product ID": "商品 ID",
   "Quantity": "数量",
   "Unit Price": "価格",
+  "IP Address": "IPアドレス",
+  "User Agent": "ユーザーエージェント",
+  "Device Type": "デバイスタイプ",
+  "Device Brand": "デバイスメーカー",
+  "Browser": "ブラウザ",
+  "Language": "言語",
+  "Referral Domain": "リファラドメイン",
+  "Referral Url": "リファラURL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "クリエイティブレポート",

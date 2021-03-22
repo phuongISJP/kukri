@@ -87,6 +87,7 @@
                     <div class = "col-xs-8 pdl0">
                       <input type="text" [class.ng-invalid]="siteUrlValidation.errors?.required || fullSiteUrlValidation.errors?.url" class="form-control" name="siteUrl" [(ngModel)]="siteUrl" (keyup)="updateSiteUrl()" (change)="updateSiteUrl()" (blur)="setValidFullSiteUrl(!fullSiteUrlValidation.errors); updateSiteName();" #siteUrlValidation="ngModel" required>
                       <input type="url" class="hidden form-control" name="fullSiteUrl" [(ngModel)]="fullSiteUrl" #fullSiteUrlValidation="ngModel" url required>
+                      <p *ngIf="isFailedAccessUrl" class="text-danger text-right xmedium">{{"URL is not accessible" | translate}}</p>
                     </div>
                   </div>
                   <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -102,7 +103,7 @@
                       {{facebookUrl}}
                     </div>
                     <div class="pdl0">
-                      <input type="text" class="form-control p0" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
+                      <input type="text" (keyup)="onKeyUpFacebookProfile()" class="form-control p0" name="facebookUserName" [(ngModel)]="facebookUserName" #facebookUserNameValidation="ngModel" required>
                       <p *ngIf="facebookUserNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                   </div>
@@ -133,7 +134,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpIndividual()"
-                  [disabled]="(selectedSite === '1' && (siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors)) || (selectedSite === '0' && (facebookUserNameValidation.errors || firstNameValidation.errors || lastNameValidation.errors)) || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
+                  [disabled]="(selectedSite === '1' && (siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors)) || (selectedSite === '0' && (facebookUserNameValidation.errors || firstNameValidation.errors || lastNameValidation.errors)) || emailValidation.errors || passwordValidation.errors || !isAgreed || isFailedAccessUrl">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>
@@ -186,6 +187,7 @@
                 </div>
                 <p *ngIf="siteUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <p *ngIf="!siteUrlValidation.errors?.required && fullSiteUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                <p *ngIf="isFailedAccessUrl" class="text-danger text-right xmedium">{{"URL is not accessible" | translate}}</p>
                 <label class="control-label">{{"Publisher Site Name" | translate}}</label>
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
@@ -209,7 +211,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpCorporation()"
-                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors || corporateNameValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed">{{"Sign Up" | translate}}</button>
+                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors || corporateNameValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed || isFailedAccessUrl">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>

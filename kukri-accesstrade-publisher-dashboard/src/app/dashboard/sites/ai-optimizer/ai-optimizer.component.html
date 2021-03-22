@@ -21,7 +21,7 @@
           <div class="col-md-6 control-label">
             <div class="ui-radio ui-radio-success text-left">
               <label class="ui-radio-inline"  *ngFor="let type of kpiTypes">
-                <input type="radio" name="selectedKpiBase" value="{{type.name}}" [(ngModel)]="conditions.selectedKpiBase">
+                <input type="radio" name="selectedKpiBase" value="{{type.name}}"  (change)="changeType()" [(ngModel)]="conditions.selectedKpiBase">
                 <span>{{type.value | translate}}</span>
               </label>
             </div>
@@ -34,8 +34,9 @@
         </div>
       </form>
     </div>
-    <div class="panel-body table-responsive scroll-y-auto-xs" id="wordTree" *ngIf="isAnalyzeClicked">
-      <decision-tree [chartType]="'WordTree'" [data]="dataMap['WORDTREE_DATA']" [options] ="dataMap['WORDTREE_OPTIONS']" ></decision-tree>
+    <div *ngIf="decisionTreeData && decisionTreeData.length == 1" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div class="panel-body table-responsive scroll-y-auto-xs" id="wordTree" *ngIf="isDecisionTreeDisplayed && decisionTreeData && decisionTreeData.length > 1">
+      <decision-tree [chartType]="'WordTree'" [data]="decisionTreeData" [options] ="decisionTreeOptions" ></decision-tree>
     </div>
   </div>
 </div>

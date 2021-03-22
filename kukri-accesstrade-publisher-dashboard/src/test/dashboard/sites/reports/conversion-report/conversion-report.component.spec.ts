@@ -12,6 +12,7 @@ import {
     GoogleChartsService,
     LocalizationService,
     MomentService,
+    PublisherAccountService,
     ReferralService,
     ReportService,
     SiteService
@@ -94,6 +95,12 @@ class MockActivatedRoute {
 
 }
 
+class MockPublisherAccountService{
+    getCurrency(): Observable<string> {
+        return null;
+    }
+}
+
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -107,6 +114,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockFileService: MockFileService = new MockFileService();
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
+    let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -122,12 +130,13 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }}
+                { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }},
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -139,6 +148,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           localizationService: LocalizationService,
           fileService: FileService,
           countryService: CountryService,
+          publisherAccountService: PublisherAccountService,
           activatedRoute: ActivatedRoute
           ) => {
             underTest = new ConversionReportComponent( creativeService,
@@ -152,6 +162,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
+                publisherAccountService,
                 activatedRoute );
         } ) );
 
@@ -428,6 +439,18 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( undefined );
+    });
+
+    it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {
+        // given
+        const countryCode: string = 'USD';
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( countryCode ) );
+
+        // when
+        underTest.setCurrency();
+
+        // then
+        expect( underTest.currencyCode ).toBe( countryCode );
     });
 
     function createConversion( reward: number ): ConversionReport {

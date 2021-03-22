@@ -25,6 +25,7 @@
   "Required": "Diharuskan",
   "Email is not correct": "Alamat email salah",
   "URL is not correct": "URL salah",
+  "URL is not accessible": "URL tidak dapat diakses",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Tanggal",
@@ -500,6 +501,14 @@
   "Product ID": "Product ID",
   "Quantity": "Jumlah",
   "Unit Price": "Harga/unit",
+  "IP Address": "Alamat IP",
+  "User Agent": "Agen Pengguna",
+  "Device Type": "Tipe Peraga",
+  "Device Brand": "Merek Peraga",
+  "Browser": "Browser",
+  "Language": "Bahasa",
+  "Referral Domain": "Domain Rujukan",
+  "Referral Url": "URL Rujukan",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",

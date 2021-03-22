@@ -25,6 +25,7 @@
   "Required": "Required",
   "Email is not correct": "Email is not correct",
   "URL is not correct": "URL is not correct",
+  "URL is not accessible": "URL is not accessible",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Date",
@@ -503,6 +504,14 @@
   "Product ID": "Product ID",
   "Quantity": "Quantity",
   "Unit Price": "Unit Price",
+  "IP Address": "IP Address",
+  "User Agent": "User Agent",
+  "Device Type": "Device Type",
+  "Device Brand": "Device Brand",
+  "Browser": "Browser",
+  "Language": "Language",
+  "Referral Domain": "Referral Domain",
+  "Referral Url": "Referral URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Creative Report",

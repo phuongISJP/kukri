@@ -1,6 +1,9 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { conversionStatus, periodBase } from '../../../../app/shared/constants';
 import {
+    ConversionReport,
+    ConversionReportConditions,
+    ConversionReportDetails,
     RefereeReport,
     RefereeReportConditions,
     RefereeReportDetails
@@ -108,6 +111,32 @@ describe( 'ReportService Test', () => {
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( refereeRegistrationToDate, zoneId, 1 );
     });
 
+    it( 'Method getConversionReport SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = 1;
+        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
+        const conversionReportItems: ConversionReport[] = [];
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2 );
+
+        spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getConversionReport( siteId, conditions, zoneId );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&campaignId=1&invoiceNumber=InvoiceNo' );
+        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
+        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+    });
+
     function createRefereeReportConditions( fromDate: string, toDate: string, periodBase: string, conversionStatus: string, campaignId: string ): RefereeReportConditions {
         const conditions: RefereeReportConditions = new RefereeReportConditions( fromDate, toDate );
         conditions.periodBase = periodBase;
@@ -120,5 +149,12 @@ describe( 'ReportService Test', () => {
 
     function createRefereeReportDetails() {
         return new RefereeReportDetails( [], 1, 2, 3 );
+    }
+
+    function createConversionReportConditions( fromDate: string, toDate: string, campaignId: number, invoiceNumber: string ): ConversionReportConditions {
+        const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
+        conditions.selectedCampaignId = campaignId;
+        conditions.invoiceNumber = invoiceNumber;
+        return conditions;
     }
 });
