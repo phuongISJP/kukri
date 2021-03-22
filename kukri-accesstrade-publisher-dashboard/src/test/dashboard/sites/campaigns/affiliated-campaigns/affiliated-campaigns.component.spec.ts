@@ -4,9 +4,9 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
-    CountryService,
     Campaign,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../../app';
 import { Observable } from 'rxjs';
 import { Response, ResponseOptions } from "@angular/http";
@@ -24,7 +24,7 @@ class MockSiteService {
 
 class MockCampaignTabService { };
 
-class MockCountryService {
+class MockPublisherAccountService {
     getCurrency(): Observable<String> { return null };
 };
 
@@ -33,8 +33,8 @@ describe( 'AffiliatedCampaignsComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockCampaignTabService = new MockCampaignTabService();
-    const mockCountryService = new MockCountryService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -42,19 +42,19 @@ describe( 'AffiliatedCampaignsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, CampaignTabService, CountryService],
+    beforeEach( inject( [CampaignService, SiteService, CampaignTabService, PublisherAccountService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             campaignTabService: CampaignTabService,
-            countryService: CountryService,
-            localStorageService: LocalStorageService) => {
-            underTest = new AffiliatedCampaignsComponent( campaignService, siteService, campaignTabService, countryService, localStorageService );
+            localStorageService: LocalStorageService,
+            publisherAccountService: PublisherAccountService) => {
+            underTest = new AffiliatedCampaignsComponent( campaignService, siteService, campaignTabService, localStorageService, publisherAccountService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct affiliated campaigns WHEN API call is successful', () => {

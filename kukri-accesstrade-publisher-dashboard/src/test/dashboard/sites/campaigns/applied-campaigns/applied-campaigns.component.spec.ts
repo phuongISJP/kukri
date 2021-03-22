@@ -4,9 +4,9 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
-    CountryService,
     Campaign,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
@@ -27,7 +27,7 @@ class MockSiteService {
 
 class MockTranslateService { };
 
-class MockCountryService {
+class MockPublisherAccountService {
     getCurrency(): Observable<String> { return null };
 };
 
@@ -37,8 +37,8 @@ describe( 'AppliedCampaignsComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockTranslateService = new MockTranslateService();
-    const mockCountryService = new MockCountryService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -47,21 +47,21 @@ describe( 'AppliedCampaignsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignTabService, CampaignService, SiteService, TranslateService, CountryService],
+    beforeEach( inject( [CampaignTabService, CampaignService, SiteService, TranslateService, PublisherAccountService],
         ( campaignTabService: CampaignTabService,
             campaignService: CampaignService,
             siteService: SiteService,
             translateService: TranslateService,
-            countryService: CountryService,
-            localStorageService: LocalStorageService
+            localStorageService: LocalStorageService,
+            publisherAccountService: PublisherAccountService
         ) => {
-            underTest = new AppliedCampaignsComponent( campaignTabService, campaignService, siteService, translateService, countryService, localStorageService);
+            underTest = new AppliedCampaignsComponent( campaignTabService, campaignService, siteService, translateService, localStorageService, publisherAccountService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct applied campaigns WHEN API call is successful', () => {

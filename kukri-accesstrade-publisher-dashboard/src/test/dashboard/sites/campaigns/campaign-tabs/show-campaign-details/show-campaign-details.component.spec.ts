@@ -6,10 +6,10 @@ import {
     LocalStorageService,
     ShowCampaignDetailsComponent,
     SiteService,
-    CountryService,
     CreativeService,
     QuickLink,
-    affiliationStatus
+    affiliationStatus,
+    PublisherAccountService
 } from '../../../../../../app';
 import { Assert } from '../../../../../assert';
 import { Router } from '@angular/router';
@@ -43,7 +43,7 @@ class MockSiteService {
     }
 }
 
-class MockCountryService {
+class MockPublisherAccountService {
     getCurrency(): Observable<String> { return null };
 };
 
@@ -56,10 +56,10 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockSiteService = new MockSiteService();
-    const mockCountryService = new MockCountryService();
     const mockCreativeService = new MockCreativeService();
     const mockRouter = new MockRouter();
     const mockTranslateService = new MockTranslateService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -67,28 +67,28 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: CountryService, useValue: mockCountryService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: Router, useValue: mockRouter },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: TranslateService, useValue: mockTranslateService }
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService, CountryService , CreativeService , Router, TranslateService],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService , CreativeService , Router, TranslateService, PublisherAccountService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             localStorageService: LocalStorageService,
-            countryService: CountryService,
             creativeService: CreativeService,
             router: Router,
-            translateService: TranslateService) => {
+            translateService: TranslateService,
+            publisherAccountService: PublisherAccountService) => {
             underTest = new ShowCampaignDetailsComponent(
                     campaignService,
                     siteService,
                     localStorageService,
-                    countryService,
+                    publisherAccountService,
                     creativeService,
                     router,
                     translateService);
@@ -321,13 +321,13 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
         //given
         const expectedCurrencyCode = "THB";
-        spyOn( mockCountryService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
 
         // when
         underTest.setCurrency();
 
         // then
-        expect( mockCountryService.getCurrency ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.getCurrency ).toHaveBeenCalled();
         expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
     } );
 
