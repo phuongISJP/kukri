@@ -296,7 +296,3 @@
   <popup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></popup>
   <loader [isLoaderVisible]="isLoading"></loader>
 </div>
-<notifications *ngIf="isNotifications"
-  [notifications]="popUpNotifications"
-  [activePopupNotificationId]="activePopupNotificationId"
-  (onCloseNotifications)="onCloseNotifications()"></notifications>
