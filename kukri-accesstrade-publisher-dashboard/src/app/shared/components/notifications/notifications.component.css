@@ -1,5 +1,5 @@
-.cdk-overlay-container{
-  background: rgba(0, 0, 0 , 0.8) !important; 
+.cdk-overlay-container {
+  background: rgba(0, 0, 0, 0.8) !important; 
   z-index: 9999 !important;
 }
 
@@ -13,7 +13,7 @@
 
 #notificationModal {
   margin: unset;
-  background: rgba(0, 0,0 , 0.8) !important; 
+  background: rgba(0, 0, 0, 0.8) !important; 
 }
 
 .top-right {
@@ -22,6 +22,6 @@
   right: 1rem;
 }
 
-.carousel-inner{
+.carousel-inner {
   text-align: center;
 }
