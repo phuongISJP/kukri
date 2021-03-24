@@ -4,7 +4,7 @@
         <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
             <div class="modal-style">
                 <div class="modal-header clearfix">
-                    <div class="right clickable" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
+                    <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
                     <h4 class="modal-title">{{popupConfiguration.title | translate }}</h4>
                 </div>
                 <div class="modal-body">
@@ -49,7 +49,7 @@
         <div class="modal-content center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
             <div class="modal-style">
                 <div class="modal-header clearfix">
-                    <div class="right clickable" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
+                    <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
                     <h4 class="modal-title text-center">{{popupConfiguration.title | translate }}</h4>
                 </div>
                 <div class="modal-body">
