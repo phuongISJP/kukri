@@ -1,7 +1,7 @@
 import {
     CampaignTabService,
-    CountryService,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../shared/services';
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
@@ -10,8 +10,8 @@ export class CampaignSearchBaseComponent extends TutorialContainingPageBaseCompo
     noImagePath = 'assets/images/no-image.png';
 
     constructor( protected campaignTabService: CampaignTabService, 
-            protected countryService: CountryService , 
-            protected localStorageService: LocalStorageService) {
+            protected localStorageService: LocalStorageService,
+            protected publisherAccountService: PublisherAccountService ) {
         super(localStorageService);
     }
 
@@ -22,7 +22,7 @@ export class CampaignSearchBaseComponent extends TutorialContainingPageBaseCompo
     }
 
     setCurrency(): void {
-        this.countryService.getCurrency().subscribe(
+        this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }

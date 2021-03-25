@@ -94,7 +94,7 @@
     </div>
     <label class="col-md-2 control-label">{{"Budget Cap" | translate}}</label>
     <div class="col-md-3 control-label">
-      <p *ngIf="campaign.budgetType == budgetType.salesReward || campaign.budgetType == budgetType.clickReward" class="text-left">{{campaign.budget | currency }}</p>
+      <p *ngIf="campaign.budgetType == budgetType.salesReward || campaign.budgetType == budgetType.clickReward" class="text-left">{{campaign.budget | currency:currencyCode }}</p>
       <p *ngIf="campaign.budgetType != budgetType.salesReward && campaign.budgetType != budgetType.clickReward" class="text-left">{{campaign.budget ? campaign.budget : '-' }}</p>
     </div>
   </div>

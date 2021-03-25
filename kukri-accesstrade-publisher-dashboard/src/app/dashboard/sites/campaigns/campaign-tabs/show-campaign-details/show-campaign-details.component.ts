@@ -3,7 +3,7 @@ import { Response } from "@angular/http";
 import { env } from '../../../../../../environments/environment';
 import { localStorageName, defaultPopupOptions, defaultPopupActionsButtonName } from "../../../../../shared/constants/";
 import { Campaign, PopupConfiguration, QuickLink, CreativeLinks } from '../../../../../shared/models';
-import { CampaignService, SiteService, LocalStorageService, CountryService, CreativeService } from '../../../../../shared/services';
+import { CampaignService, SiteService, LocalStorageService, PublisherAccountService, CreativeService } from '../../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
 import {
     affiliationStatus,
@@ -44,7 +44,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             protected localStorageService: LocalStorageService, 
-            private countryService: CountryService,
+            private publisherAccountService: PublisherAccountService,
             private creativeService: CreativeService, 
             private router: Router, private translate: TranslateService) {
         super(localStorageService);
@@ -169,7 +169,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     }
 
     setCurrency(): void {
-        this.countryService.getCurrency().subscribe(
+        this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
             }

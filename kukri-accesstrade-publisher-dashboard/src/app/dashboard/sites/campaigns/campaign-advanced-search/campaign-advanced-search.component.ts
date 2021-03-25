@@ -58,9 +58,9 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         protected countryService: CountryService,
         private categoryService: CategoryService,
         private creativeService: CreativeService,
-        private publisherAccountService: PublisherAccountService,
+        protected publisherAccountService: PublisherAccountService,
         protected localStorageService: LocalStorageService) {
-        super( siteService, campaignService, campaignTabService, countryService, localStorageService);
+        super( siteService, campaignService, campaignTabService, localStorageService, publisherAccountService);
     }
 
     ngOnInit() {

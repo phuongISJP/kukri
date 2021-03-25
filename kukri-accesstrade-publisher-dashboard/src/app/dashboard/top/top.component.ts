@@ -100,7 +100,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private dateRangePickerService: DateRangePickerService,
     private localizationService: LocalizationService,
     private publisherAccountService: PublisherAccountService,
-    public localStorageService: LocalStorageService,
+    protected localStorageService: LocalStorageService,
     private dialog: MatDialog) {
       super(localStorageService);
   }
