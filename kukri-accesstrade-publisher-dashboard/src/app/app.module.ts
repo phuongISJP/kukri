@@ -21,8 +21,12 @@ import {
     LocalStorageService,
     ScrollService
 } from './shared/services';
+import {
+    NotificationComponent
+} from './shared/components';
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MatDialogModule } from '@angular/material';
 
 @NgModule({
     imports: [
@@ -40,11 +44,14 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
                 deps: [HttpClient]
             }
         }),
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        MatDialogModule
     ],
     declarations: [
-        AppComponent
+        AppComponent,
+        NotificationComponent
     ],
+    entryComponents: [NotificationComponent],
     exports: [AppComponent],
     providers: [
         {
