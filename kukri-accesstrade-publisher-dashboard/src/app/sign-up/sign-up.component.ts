@@ -375,4 +375,13 @@ export class SignUpComponent {
             }
         });
     }
+
+    validateSignUpIndividual( siteNameError:boolean, siteUrlError:boolean, fullSiteUrlError:boolean, facebookUserNameError:boolean, firstNameError:boolean, lastNameError:boolean, emailError:boolean, passwordError:boolean ) {
+        var commonValidation =  emailError || passwordError || !this.isAgreed ;
+        if ( this.selectedSite == '1' ) {
+            return siteNameError || siteUrlError || fullSiteUrlError || this.isFailedAccessUrl || commonValidation;
+        } else {
+            return facebookUserNameError || firstNameError || lastNameError|| commonValidation;
+        }
+    }
 }
