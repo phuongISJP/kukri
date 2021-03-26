@@ -134,7 +134,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpIndividual()"
-                  [disabled]="validateSignUpIndividual(siteNameValidation.errors, siteUrlValidation.errors, fullSiteUrlValidation.errors, facebookUserNameValidation.errors, firstNameValidation.errors, lastNameValidation.errors, emailValidation.errors, passwordValidation.errors)">{{"Sign Up" | translate}}</button>
+                  [disabled]="IsInvalidSignUpIndividual(siteNameValidation.errors, siteUrlValidation.errors, fullSiteUrlValidation.errors, facebookUserNameValidation.errors, firstNameValidation.errors, lastNameValidation.errors, emailValidation.errors, passwordValidation.errors)">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>

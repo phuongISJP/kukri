@@ -376,12 +376,14 @@ export class SignUpComponent {
         });
     }
 
-    validateSignUpIndividual( siteNameError:boolean, siteUrlError:boolean, fullSiteUrlError:boolean, facebookUserNameError:boolean, firstNameError:boolean, lastNameError:boolean, emailError:boolean, passwordError:boolean ) {
-        var commonValidation =  emailError || passwordError || !this.isAgreed ;
+    IsInvalidSignUpIndividual( siteNameError: boolean, siteUrlError: boolean, fullSiteUrlError: boolean, facebookUserNameError: boolean, firstNameError: boolean, lastNameError: boolean, emailError: boolean, passwordError: boolean ) {
+        if ( emailError || passwordError || !this.isAgreed ) {
+            return true;
+        }
         if ( this.selectedSite == '1' ) {
-            return siteNameError || siteUrlError || fullSiteUrlError || this.isFailedAccessUrl || commonValidation;
+            return siteNameError || siteUrlError || fullSiteUrlError || this.isFailedAccessUrl;
         } else {
-            return facebookUserNameError || firstNameError || lastNameError|| commonValidation;
+            return facebookUserNameError || firstNameError || lastNameError;
         }
     }
 }
