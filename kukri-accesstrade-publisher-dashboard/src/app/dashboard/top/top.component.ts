@@ -399,7 +399,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   openNotificationDialog() {
       const dialogRef = this.dialog.open(NotificationComponent, {
           data: {
-              notifications: this.notifications,
+              notifications: this.popUpNotifications,
               activePopupNotificationId: this.activePopupNotificationId 
           }
         });
