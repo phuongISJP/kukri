@@ -870,6 +870,280 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is one and siteNameError is true', () => {
+        // given
+        const siteNameError = true;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is one and siteUrlError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = true;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is one and fullSiteUrlError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = true;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return false WHEN selectedSite is zero and siteNameError and siteUrlError and fullSiteUrlError is true', () => {
+        // given
+        const siteNameError = true;
+        const siteUrlError = true;
+        const fullSiteUrlError = true;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '0';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is zero and facebookUserNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = true;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '0';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is zero and firstNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = true;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '0';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is zero and lastNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = true;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '0';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+
+    it( 'Method validateSignUpIndividual SHOULD return fasle WHEN selectedSite is one and facebookUserNameError and firstNameError andlastNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = true;
+        const firstNameError = true;
+        const lastNameError = true;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN emailError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = true;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN passwordError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = true;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN isAgreed is false', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = false;
+        underTest.selectedSite = '0';
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return true WHEN selectedSite is one and isFailedAccessUrl is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '1';
+        underTest.isFailedAccessUrl = true;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method validateSignUpIndividual SHOULD return false WHEN selectedSite is zero and isFailedAccessUrl is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.selectedSite = '0';
+        underTest.isFailedAccessUrl = true;
+
+        // when
+        const actual = underTest.validateSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
     function setUpSignUpCorporation() {
         underTest.corporateName = corporateName;
         underTest.siteName = siteName;
