@@ -387,7 +387,7 @@ export class SignUpComponent {
         }
     }
 
-    hasWebsiteOrBlog() {
+    hasWebsiteOrBlog(): boolean {
         if ( this.selectedSite == '1' ) {
             return true;
         } else {
