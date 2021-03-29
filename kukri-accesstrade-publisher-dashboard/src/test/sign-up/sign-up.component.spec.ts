@@ -933,7 +933,7 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeTruthy();
     } );
 
-    it( 'Method IsInvalidSignUpIndividual SHOULD return false WHEN selectedSite is zero and siteNameError and siteUrlError and fullSiteUrlError is true', () => {
+    it( 'Method IsInvalidSignUpIndividual SHOULD return false WHEN selectedSite is zero and facebookUserNameError, firstNameError, lastNameError is false', () => {
         // given
         const siteNameError = true;
         const siteUrlError = true;
@@ -1017,7 +1017,7 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeTruthy();
     } );
 
-    it( 'Method IsInvalidSignUpIndividual SHOULD return fasle WHEN selectedSite is one and facebookUserNameError and firstNameError and lastNameError is true', () => {
+    it( 'Method IsInvalidSignUpIndividual SHOULD return false WHEN selectedSite is one and siteNameError, siteUrlError, fullSiteUrlError and isFailedAccessUrl is false', () => {
         // given
         const siteNameError = false;
         const siteUrlError = false;
