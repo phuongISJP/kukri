@@ -422,6 +422,7 @@
   "Final URL": "URL sau khi hoàn thiện",
   "Tracking Template": "URL mẫu",
   "For Google Ads only": "Chỉ dành cho Google Ads",
+  "NOTICE: Please set both Tracking Template and Final URL to Google Ads. Only setting Final URL in Google Ads will not work.": "CHÚ Ý: Nên cấu hình cả \"URL mẫu\" và \"URL sau khi hoàn thiện\" vào trong Google Ads, nếu không Google Ads sẽ không hoạt động đúng.",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Phát sinh lỗi khi hiển thị/sao chép đường dẫn",
