@@ -240,7 +240,7 @@
                       <span class="badge left visible-sm visible-xs" [class.badge-info]="notification.type == notificationType.information" [class.badge-success]="notification.type == notificationType.event">{{notification.type}}</span>
                       {{notification.subject}}
                     </h4>
-                    <div class="list-group-item-text" [innerHTML]="notification.description"></div>
+                    <div class="list-group-item-text" [innerHTML]="notification.description | safeHtml"></div>
                   </div>
                   <div *ngIf="notification.style == notificationStyle.popup_every_time
                               || notification.style == notificationStyle.popup_onece" class="col-md-11">

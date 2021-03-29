@@ -15,7 +15,8 @@ import {
     PaymentStatusIconClassPipe,
     ThousandsSeparatorPipe,
     ConversionStatusIconClassPipe,
-    SubIdErrorMessagesPipe
+    SubIdErrorMessagesPipe,
+    SafeHtmlPipe
 } from '../pipes';
 
 @NgModule( {
@@ -34,7 +35,8 @@ import {
         PaymentStatusIconClassPipe,
         ThousandsSeparatorPipe,
         ConversionStatusIconClassPipe,
-        SubIdErrorMessagesPipe],
+        SubIdErrorMessagesPipe,
+        SafeHtmlPipe],
     exports: [
         RewardsPipe,
         CurrencyPipe,
@@ -50,7 +52,8 @@ import {
         PaymentStatusIconClassPipe,
         ThousandsSeparatorPipe,
         ConversionStatusIconClassPipe,
-        SubIdErrorMessagesPipe]
+        SubIdErrorMessagesPipe,
+        SafeHtmlPipe]
 })
 
 export class PipesModule { }

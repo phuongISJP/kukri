@@ -1,7 +1,7 @@
   <div class="right" [mat-dialog-close]="true">
       <div class="btn-danger text-center pd5 top-right clickable"><i class="ion-close"></i></div>
   </div>
-<div id="notificationModal" class="carousel slide" data-ride="carousel">
+<div id="notificationModal" class="carousel slide" data-ride="carousel" [attr.data-interval]="dataInterval">
     <!-- Indicators -->
     <ol class="carousel-indicators">
       <li *ngFor="let notification of notifications let i = index;" data-target="#notificationModal"
@@ -12,7 +12,7 @@
     <!-- Wrapper for slides -->
     <div class="carousel-inner">
       <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="notification.id == activePopupNotificationId">
-        <div [innerHtml]="notification.description"></div>
+        <div [innerHtml]="notification.description | safeHtml"></div>
       </div>
     </div>
 

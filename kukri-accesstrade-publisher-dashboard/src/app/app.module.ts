@@ -49,7 +49,6 @@ import { MatDialogModule } from '@angular/material';
     ],
     declarations: [
         AppComponent,
-        NotificationComponent
     ],
     entryComponents: [NotificationComponent],
     exports: [AppComponent],
