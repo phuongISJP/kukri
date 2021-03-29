@@ -657,7 +657,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
 
         // when 
         let actual = underTest.validatorCharacterOfSubId(input);
-        console.log(actual);
+
         // then
         expect(actual).toBeFalsy();
     } );
