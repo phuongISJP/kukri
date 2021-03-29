@@ -388,10 +388,6 @@ export class SignUpComponent {
     }
 
     hasWebsiteOrBlog(): boolean {
-        if ( this.selectedSite == '1' ) {
-            return true;
-        } else {
-            return false;
-        }
+       return this.selectedSite == '1';
     }
 }
