@@ -344,7 +344,7 @@ export class SignUpComponent {
         account.token = token;
         account.utmSource = this.getUtmSource();
         account.referralId = this.getReferralId();
-        if ( this.selectedSite == '0' ) {
+        if ( !this.hasWebsiteOrBlog() ) {
             account.firstName = this.firstName;
             account.lastName = this.lastName;
             account.siteUrl = facebookUrl + this.facebookUserName;
@@ -357,7 +357,7 @@ export class SignUpComponent {
     }
 
     getFullSiteUrl() {
-        if ( this.selectedSite == '0' ) {
+        if ( !this.hasWebsiteOrBlog() ) {
             return facebookUrl + this.facebookUserName;
         } else {
             return this.siteUrlScheme + this.siteUrl;
@@ -376,14 +376,22 @@ export class SignUpComponent {
         });
     }
 
-    IsInvalidSignUpIndividual( siteNameError: boolean, siteUrlError: boolean, fullSiteUrlError: boolean, facebookUserNameError: boolean, firstNameError: boolean, lastNameError: boolean, emailError: boolean, passwordError: boolean ) {
+    isInvalidSignUpIndividual( siteNameError: boolean, siteUrlError: boolean, fullSiteUrlError: boolean, facebookUserNameError: boolean, firstNameError: boolean, lastNameError: boolean, emailError: boolean, passwordError: boolean ) {
         if ( emailError || passwordError || !this.isAgreed ) {
             return true;
         }
-        if ( this.selectedSite == '1' ) {
+        if ( this.hasWebsiteOrBlog() ) {
             return siteNameError || siteUrlError || fullSiteUrlError || this.isFailedAccessUrl;
         } else {
             return facebookUserNameError || firstNameError || lastNameError;
+        }
+    }
+
+    hasWebsiteOrBlog() {
+        if ( this.selectedSite == '1' ) {
+            return true;
+        } else {
+            return false;
         }
     }
 }
