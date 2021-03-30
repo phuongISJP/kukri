@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { CampaignService, ProductService, SiteService } from '../../shared/services';
-import { ProductDetails } from '../../shared/models';
+import { ProductDetails, RewardDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
@@ -96,5 +96,13 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     navigatePageNotFound() {
         this.router.navigate( ['/dashboard/404'] );
+    }
+
+    getRewardTypeAmountSold( rewards: RewardDetails[] ): RewardDetails[] {
+        return rewards.filter( reward => reward.rate != null );
+    }
+
+    getRewardTypeFixedAmount( rewards: RewardDetails[] ): RewardDetails[] {
+        return rewards.filter( reward => reward.rate == null );
     }
 }

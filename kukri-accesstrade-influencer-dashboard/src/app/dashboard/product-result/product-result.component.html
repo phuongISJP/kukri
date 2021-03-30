@@ -64,7 +64,8 @@
           </div>
           <div class="text-danger product-price-reward">
             <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
-              <span >{{product.rewards | rewardBoundary:product.countryCode:"Reward" | translate}}</span>
+              <span *ngIf="getRewardTypeAmountSold(product.rewards)">{{getRewardTypeAmountSold(product.rewards) | rewardBoundary:product.countryCode:"Reward" | translate}} </span>
+              <span *ngIf="getRewardTypeFixedAmount(product.rewards)">{{getRewardTypeFixedAmount(product.rewards) | rewardBoundary:product.countryCode:"Reward" | translate}}</span>
             </a>
           </div>
         </div>
