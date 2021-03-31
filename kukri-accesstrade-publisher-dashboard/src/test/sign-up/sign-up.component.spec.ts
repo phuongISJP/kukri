@@ -879,6 +879,278 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.facebookUserName ).toBe( expected );
     } );
 
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has website or blog and siteNameError is true', () => {
+        // given
+        const siteNameError = true;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(true);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has website or blog and siteUrlError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = true;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(true);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has website or blog and fullSiteUrlError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = true;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(true);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return false WHEN it has not website or blog and facebookUserNameError, firstNameError, lastNameError is false', () => {
+        // given
+        const siteNameError = true;
+        const siteUrlError = true;
+        const fullSiteUrlError = true;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(false);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has not website or blog and facebookUserNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = true;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(false);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has not website or blog and firstNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = true;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(false);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has not website or blog and lastNameError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = true;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(false);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return false WHEN it has website or blog and siteNameError, siteUrlError, fullSiteUrlError and isFailedAccessUrl is false', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = true;
+        const firstNameError = true;
+        const lastNameError = true;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(true);
+
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN emailError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = true;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN passwordError is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = true;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN isAgreed is false', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = false;
+        underTest.isFailedAccessUrl = false;
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method isInvalidSignUpIndividual SHOULD return true WHEN it has website or blog and isFailedAccessUrl is true', () => {
+        // given
+        const siteNameError = false;
+        const siteUrlError = false;
+        const fullSiteUrlError = false;
+        const facebookUserNameError = false;
+        const firstNameError = false;
+        const lastNameError = false;
+        const emailError = false;
+        const passwordError = false;
+        underTest.isAgreed = true;
+        underTest.isFailedAccessUrl = true;
+        spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(true);
+
+        // when
+        const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method hasWebsiteOrBlog SHOULD return true WHEN selectedSite is one', () => {
+        // given
+        underTest.selectedSite = '1';
+
+        // when
+        const actual = underTest.hasWebsiteOrBlog( );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    it( 'Method hasWebsiteOrBlog SHOULD return false WHEN selectedSite is zero', () => {
+        // given
+        underTest.selectedSite = '0';
+
+        // when
+        const actual = underTest.hasWebsiteOrBlog( );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
     function setUpSignUpCorporation() {
         underTest.corporateName = corporateName;
         underTest.siteName = siteName;
