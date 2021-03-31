@@ -85,6 +85,7 @@ export class SignUpComponent {
     }
 
     ngOnInit() {
+        this.setReferralUrl();
         this.setLanguageByCountryCode();
         if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
@@ -125,6 +126,7 @@ export class SignUpComponent {
                         account.referralId = this.getReferralId();
                         account.siteUrl = this.fullSiteUrl;
                         account.siteName = this.siteName;
+                        account.referralUrl = this.localStorageService.getStringItem( localStorageName.referralUrl );
 
                         this.authService.signUpCorporation( account ).subscribe(
                             ( isSignedUp: boolean ) => {
@@ -270,6 +272,10 @@ export class SignUpComponent {
         return this.route.snapshot.queryParams[parameterName];
     }
 
+    setReferralUrl() {
+        this.localStorageService.setItem( localStorageName.referralUrl, document.referrer );
+    }
+
     setLanguageByCountryCode() {
         const countryCode: string = this.getParameter( 'country' );
         const defaultLanguageItem: Item = defaultLanguageByCountryCode.find( item => item.name === countryCode );
@@ -315,7 +321,7 @@ export class SignUpComponent {
             this.renderer2.appendChild(document.body, s);
         }
     }
-    
+
     getUtmSource(): string {
         return this.route.snapshot.queryParams[ utmSource ];
     }
@@ -344,6 +350,7 @@ export class SignUpComponent {
         account.token = token;
         account.utmSource = this.getUtmSource();
         account.referralId = this.getReferralId();
+        account.referralUrl = this.localStorageService.getStringItem( localStorageName.referralUrl );
         if ( this.selectedSite == '0' ) {
             account.firstName = this.firstName;
             account.lastName = this.lastName;
