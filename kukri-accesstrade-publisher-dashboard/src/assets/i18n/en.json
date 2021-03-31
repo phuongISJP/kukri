@@ -25,7 +25,7 @@
   "Required": "Required",
   "Email is not correct": "Email is not correct",
   "URL is not correct": "URL is not correct",
-  "URL is not accessible": "URL is not accessible",
+  "URL is not accessible.": "URL is not accessible.",
 
   "__REPORT TABLE HEADER NAME__": "",
   "date": "Date",
