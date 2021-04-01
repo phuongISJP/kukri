@@ -10,6 +10,7 @@ import {
 } from '../../../../app';
 import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
 import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
+import { HttpResponse } from '@angular/common/http';
 
 class MockCountryService {
 };
@@ -171,8 +172,8 @@ describe( 'DetailsComponent test', () => {
         const successMessage: string = 'A testing email has been sent to support-sg@accesstrade.global successfully.';
         underTest.selectedCountryCode = countryCode;
         underTest.selectedOnboardingType = publisherOnboardingWelcome;
-        const testingEmail: TestingEmail = new TestingEmail('support-sg@accesstrade.global');
-        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( of( testingEmail ) );
+        const httpResponse: HttpResponse<any> = new HttpResponse({ body: { emailAddress:'support-sg@accesstrade.global' } } );
+        spyOn( mockEmailTemplateService, 'sendTestingEmail' ).and.returnValue( of( httpResponse ) );
         spyOn( underTest, 'setSuccessMessage' ).and.stub();
         spyOn( underTest, 'setErrorMessage' ).and.stub();
 
