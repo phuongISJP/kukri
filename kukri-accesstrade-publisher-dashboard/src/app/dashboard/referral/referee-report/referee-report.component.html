@@ -8,8 +8,29 @@
      <form role="form" class="form-horizontal ng-pristine ng-valid">
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">{{"Date Type" | translate}}</label>
+            <label class="col-md-2 control-label">{{"Performance by" | translate}}</label>
             <div class="col-md-3 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                  <input type="radio" name="performanceBy" value="{{performanceBy.referee}}" [(ngModel)]="conditions.performanceBy">
+                  <span>{{"Referee" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="performanceBy"value="{{performanceBy.campaign}}" [(ngModel)]="conditions.performanceBy">
+                  <span>{{"Campaign" | translate}}</span>
+                </label>
+              </div>
+            </div>
+            <label class="col-md-2 control-label">{{"Referee Registration Date" | translate}}</label>
+            <div class="col-md-3">
+              <input daterangepicker name="refereeRegistrationDateRangePicker" class="form-control" [options]="refereeRegistrationDateRangePicker.options" [ngModel]="refereeRegistrationDateRangePicker.range" (selected)="onRefereeRegistrationDateRangeSelected($event)" readonly="readonly" />
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="form-group">
+            <label class="col-md-2 control-label">{{"Date Type" | translate}}</label>
+            <div class="col-md-4 control-label">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
                   <input type="radio" name="periodBase" value="{{periodBase.conversionDate}}" [(ngModel)]="conditions.periodBase">
@@ -21,7 +42,7 @@
                 </label>
               </div>
             </div>
-            <label class="col-md-2 control-label">{{"Period" | translate}}</label>
+            <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3">
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
             </div>
@@ -29,12 +50,8 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
-            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" [showId] ="true" (onItemChanged)="onCampaignChanged($event)"> </single-autocomplete>
-            </div>
             <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
-            <div class="col-md-3 control-label">
+            <div class="col-md-4 control-label">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
@@ -54,15 +71,7 @@
                 </label>
               </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-1 control-label">{{"Referee Registration Date" | translate}}</label>
-            <div class="col-md-3">
-              <input daterangepicker name="refereeRegistrationDateRangePicker" class="form-control" [options]="refereeRegistrationDateRangePicker.options" [ngModel]="refereeRegistrationDateRangePicker.range" (selected)="onRefereeRegistrationDateRangeSelected($event)" readonly="readonly" />
-            </div>
-            <div class="col-md-5"></div>
+            <div class="col-md-3"></div>
             <div class="col-md-1 control-label mt20-xs">
               <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
             </div>
@@ -111,28 +120,85 @@
         </div>
      </form>
     </div>
-    <div *ngIf="report && report.length == 0" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
-    <div *ngIf="report && report.length > 0" class="report-controller-container">
-      <div class="page-size-controller">
-        <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-          <li  class="floating-sidebar dropdown">
-            <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-              {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-            </button>
-            <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-              <li>
-                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-              </li>
-            </ul>
-          </li>
-        </ul>
+    <div *ngIf="(report && report.length == 0) || (campaignReport && campaignReport.length == 0)" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div *ngIf="report && report.length > 0 && conditions.performanceBy == performanceBy.referee">
+      <div class="report-controller-container">
+        <div class="page-size-controller">
+          <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+            <li  class="floating-sidebar dropdown">
+              <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
+                {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+              </button>
+              <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
+                <li>
+                  <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setRefereeTablePageSize(size)">{{size}}</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="download-btn-container">
+          <button class="btn" type="button" (click)="exportTableToCSV(report, refereeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.refereeReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+        </div>
       </div>
-      <div class="download-btn-container">
-        <button class="btn" type="button" (click)="exportTableToCSV(report, refereeReportTableColumnNames, conditions.fromDate, conditions.toDate, exportFileLocalizationNames.refereeReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+      <div class="panel-body">
+        <google-chart [data]="tableOptions"></google-chart>
       </div>
     </div>
-    <div *ngIf="report && report.length > 0" class="panel-body">
-      <google-chart [data]="tableOptions"></google-chart>
+    <div *ngIf="campaignReport && campaignReport.length > 0  && conditions.performanceBy == performanceBy.campaign" >
+      <div class="panel-body table-responsive scroll-y-auto-xs">
+        <label class="control-label dropdown dropdown-legend">
+          <div *ngIf="chartOptions && barNumberOption">
+            <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+              {{isFullChartShown ? barNumberOption.all : barNumberOption.top}}
+              <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+              <li><a href="javascript:;" (click)="showTopChart()">{{barNumberOption.top}}</a></li>
+              <li><a href="javascript:;" (click)="showFullChart()">{{barNumberOption.all | translate}}</a></li>
+            </ul>
+          </div>
+        </label>
+        <label *ngIf="chartOptions && !isInDateRangeComparison" class="ml5 mr5">{{"campaigns sorted by" | translate}}</label>
+        <label class="control-label dropdown dropdown-legend">
+          <div *ngIf="chartOptions && chartSeriesNames">
+            <button *ngIf="chartSeriesName" class="btn btn-legend btn-danger" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+              {{chartSeriesName | translate}}
+              <span class="caret"></span>
+            </button>
+            <ul class="dropdown-menu">
+              <li *ngFor="let name of chartSeriesNames">
+                <a href="javascript:;" (click)="onChartSeriesChanged(name)">{{name | translate}}</a>
+              </li>
+            </ul>
+          </div>
+        </label>
+        <div class="w700px-xs">
+          <google-chart *ngIf="chartOptions" [data]="chartOptions" (window:resize)="drawBarChart()"></google-chart>
+        </div>
+      </div>
+      <div class="report-controller-container" *ngIf="tableOptions">
+        <div class="page-size-controller">
+          <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+            <li  class="floating-sidebar dropdown">
+              <button title="Change language" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
+                {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentTablePageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+              </button>
+              <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
+                <li>
+                  <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setCampaignTablePageSize(size)">{{size}}</a>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+        <div class="download-btn-container">
+          <button class="btn" type="button" (click)="exportTableToCSV(campaignReport, campaignReportTableColumnNames, campaignReportConditions.fromDate, campaignReportConditions.toDate, exportFileLocalizationNames.campaignReport)">{{"Download" | translate}} <i class="fa fa-download" aria-hidden="true"></i></button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+      </div>
     </div>
   </div>
 </div>

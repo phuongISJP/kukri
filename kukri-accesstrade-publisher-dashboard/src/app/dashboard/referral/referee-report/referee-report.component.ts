@@ -7,14 +7,24 @@ import {
     periodBase,
     refereeReportTableColumnNames,
     refereeReportTableColumnNamesByConfirmationDate,
-    reportMaxDate
+    reportMaxDate,
+    performanceBy,
+    campaignReportTableColumnNames,
+    campaignReportChartSeriesNames,
+    campaignReportTableColumnNamesByConfirmationDate,
+    reportChartSeriesByConfirmationDate,
+    reportColumnName,
+    reportColumnType,
+    googleChartsBarChart
 } from '../../../shared/constants';
 
 import {
     GoogleTableOptions,
     RefereeReport,
     RefereeReportDetails,
-    RefereeReportConditions
+    RefereeReportConditions,
+    CampaignReport,
+    CampaignReportConditions
 } from '../../../shared/models';
 
 import {
@@ -41,6 +51,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class RefereeReportComponent extends DateBasedReportComponent {
     conditions: RefereeReportConditions;
+    campaignReportConditions: CampaignReportConditions;
     periodBase = periodBase;
     refereeRegistrationDateRangePicker: any;
     report: RefereeReport[];
@@ -48,6 +59,18 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     refereeReportTableColumnNames: string[] = [];
+    campaignReportTableColumnNames: string[] = [];
+    chartSeriesNames: string[];
+    chartSeriesName: string;
+    campaignReport: CampaignReport[];
+    isFullChartShown: boolean = false;
+    chartOptions: any;
+    maxCharsCanBeDisplayed: number = 20;
+    numberOfCharsToBeDisplayed: number = 17;
+    chartMajorAxis: string;
+    barNumberOption: any = googleChartsBarChart.barNumberOption;
+
+    performanceBy = performanceBy;
 
     isLoading: boolean = false;
 
@@ -55,6 +78,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     totalConversionsCount: number = 0;
     totalReward: number = 0;
     currencyCode: string = '';
+    selectAllCampaigns: string = "0";
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -70,11 +94,15 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         protected countryService: CountryService,
         protected publisherAccountService: PublisherAccountService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
+    
+        this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
+        this.chartSeriesName = reportColumnName[reportColumnName.conversions];
     }
 
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.refereeReport );
+        this.conditions.selectedCampaignId = this.selectAllCampaigns;
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initRefereeRegistrationDateRangePicker( this.conditions.refereeRegistrationFromDate, this.conditions.refereeRegistrationToDate );
         this.updateReportTableAndChartOnLanguageChange();
@@ -86,25 +114,12 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new RefereeReportConditions( fromDate, toDate );
-        this.loadRunningCampaigns();
     }
 
     initRefereeRegistrationDateRangePicker( fromDate: string, toDate: string ) {
         this.refereeRegistrationDateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
         this.refereeRegistrationDateRangePicker.options.dateLimit.days = dateLimit;
         this.refereeRegistrationDateRangePicker.options.maxDate = this.momentService.getMomentDate( reportMaxDate );
-    }
-
-    loadRunningCampaigns() {
-        this.isLoading = true;
-        this.campaignService.listRunningCampaignsName().subscribe(
-            campaigns => {
-                this.campaignsForSelector = campaigns;
-                this.isLoading = false;
-            },
-            error => {
-                this.isLoading = false;
-            });
     }
 
     setCurrency() {
@@ -125,8 +140,48 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        if (this.conditions.performanceBy == performanceBy.referee) {
+            this.getRefereeReport();
+        } else {
+            this.getCampaignReport();
+        }
+    }
+
+    getCampaignReport() {
+        this.campaignReportConditions = new CampaignReportConditions( this.conditions.fromDate, this.conditions.toDate );
+        this.campaignReportConditions.selectedPeriodBase = this.conditions.periodBase;
+        if ( this.campaignReportConditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+            this.campaignReportTableColumnNames = campaignReportTableColumnNames;
+            this.chartSeriesNames = campaignReportChartSeriesNames;
+        } else {
+            this.campaignReportTableColumnNames = campaignReportTableColumnNamesByConfirmationDate;
+            this.chartSeriesNames = reportChartSeriesByConfirmationDate;
+            this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        }
+        this.reportService.getCampaignReport( this.siteService.getCurrentSiteId(), this.campaignReportConditions, this.zoneId ).subscribe(
+            ( campaignReports: CampaignReport[] ) => {
+                this.campaignReport = campaignReports;
+                this.setCampaignNamesForReport( this.campaignReport );
+                this.saveConditions( localStorageName.refereeReport );
+                if ( !this.campaignReport || this.campaignReport.length == 0 ) {
+                    this.isLoading = false;
+                    return;
+                }
+                this.drawCampaignTable();
+                this.drawBarChart();
+
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    getRefereeReport() {
         this.reportService.getRefereeReport( this.conditions, this.zoneId ).subscribe(
-            (refereeReportDetails: RefereeReportDetails) => {
+            ( refereeReportDetails: RefereeReportDetails ) => {
                 this.report = refereeReportDetails.refereeReportItems;
                 this.setIdToString( this.report );
                 this.resetSummaryData();
@@ -141,30 +196,40 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
                 this.saveConditions( localStorageName.refereeReport );
                 this.setReportTableColumnNames();
-                this.drawTable();
+                this.drawRefereeTable();
                 this.isLoading = false;
             },
             error => {
                 this.isLoading = false;
-            });
+            } );
     }
 
-    drawTable() {
+    drawRefereeTable() {
         this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.refereeReportTableColumnNames );
         this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    setTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
-        this.drawTable();
+    drawCampaignTable() {
+        this.tableOptions = this.googleChartsService.getTableOptions( this.campaignReport, this.campaignReportTableColumnNames );
+        this.currentTablePageSize = this.tableOptions.options.pageSize;
     }
 
-    updateReportTableAndChartOnLanguageChange(){
+    setRefereeTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawRefereeTable();
+    }
+
+    setCampaignTablePageSize( size: number ): void {
+        this.tableOptions.options.pageSize = size;
+        this.drawCampaignTable();
+    }
+
+    updateReportTableAndChartOnLanguageChange() {
         this.translateService.onLangChange.subscribe(() => {
-            if(this.tableOptions){
-                this.drawTable();
+            if ( this.tableOptions ) {
+                this.drawRefereeTable();
             }
-        });
+        } );
     }
 
     changePendingStatusToAll() {
@@ -188,6 +253,47 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         for (let refereeReportItem of refereeReportItems) {
             refereeReportItem.refereeId = refereeReportItem.refereeId.toString();
             refereeReportItem.refereeStatus = this.localizationService.localize( refereeReportItem.refereeStatus );
+        }
+    }
+
+    drawBarChart() {
+        let isColumnPercentageType: boolean = reportColumnType.percentage.indexOf( this.chartSeriesName ) >= 0;
+
+        let maxBarNumber = Math.min( googleChartsBarChart.defaultBarNumber, this.campaignReport.length );
+        if ( this.isFullChartShown ) {
+            maxBarNumber = this.campaignReport.length;
+        }
+        this.campaignReport.forEach( campaign =>
+            campaign.campaignDisplayedName = campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
+                campaign.campaignName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
+                campaign.campaignName );
+        this.chartOptions = this.googleChartsService.getBarChartOptions( this.campaignReport, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
+    }
+
+    showFullChart() {
+        this.isFullChartShown = true;
+        this.drawBarChart();
+    }
+
+    showTopChart() {
+        this.isFullChartShown = false;
+        this.drawBarChart();
+    }
+
+    onChartSeriesChanged( selectedChartSeriesName: string ) {
+        this.chartSeriesName = selectedChartSeriesName;
+        this.drawBarChart();
+    }
+
+    private setCampaignNamesForReport( campaignReports: CampaignReport[] ) {
+        if ( !campaignReports ) {
+            return;
+        }
+
+        for ( let i = 0; i < campaignReports.length; i++ ) {
+            if ( !campaignReports[i].campaignName || campaignReports[i].campaignName.length == 0 ) {
+                campaignReports[i].campaignName = campaignReports[i].campaignId.toString();
+            }
         }
     }
 }
