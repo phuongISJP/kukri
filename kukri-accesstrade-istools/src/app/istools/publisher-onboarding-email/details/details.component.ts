@@ -5,6 +5,7 @@ import { CountryService, EmailTemplateService, PermissionService } from "../../.
 import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
 import { TestingEmail } from '../../../shared/models';
 import { SanitizeHtmlPipe } from "../../../shared/pipes/common/sanitize-html.pipe";
+import { HttpResponse } from '@angular/common/http';
 
 @Component( {
     templateUrl: 'details.component.html',
@@ -53,8 +54,8 @@ export class DetailsComponent extends BasePublisherOnboardingEmailComponent {
         this.isLoading = true;
         this.emailTemplateService.sendTestingEmail(
             this.selectedCountryCode, EmailType[ this.selectedOnboardingType.toString() ])
-                .subscribe( ( testingEmail: TestingEmail ) => {
-                    const emailAddress = testingEmail.emailAddress;
+                .subscribe( ( response: HttpResponse<any> ) => {
+                    const emailAddress = response.body.emailAddress;
                     this.setSuccessMessage( `A testing email has been sent to ${emailAddress} successfully.` );
                 },
                 error => {
