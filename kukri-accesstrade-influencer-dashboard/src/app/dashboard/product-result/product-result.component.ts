@@ -78,12 +78,4 @@ export class ProductResultComponent implements OnInit {
             }
         }
     }
-
-    getRewardTypeAmountSold( rewards: RewardDetails[] ): RewardDetails[] {
-        return rewards.filter( reward => reward.rate != null );
-    }
-
-    getRewardTypeFixedAmount( rewards: RewardDetails[] ): RewardDetails[] {
-        return rewards.filter( reward => reward.rate == null );
-    }
 }

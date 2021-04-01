@@ -97,12 +97,4 @@ export class ProductComponent extends BaseComponent implements OnInit {
     navigatePageNotFound() {
         this.router.navigate( ['/dashboard/404'] );
     }
-
-    getRewardTypeAmountSold( rewards: RewardDetails[] ): RewardDetails[] {
-        return rewards.filter( reward => reward.rate != null );
-    }
-
-    getRewardTypeFixedAmount( rewards: RewardDetails[] ): RewardDetails[] {
-        return rewards.filter( reward => reward.rate == null );
-    }
 }
