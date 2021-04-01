@@ -28,7 +28,7 @@ export class EmailTemplateService {
         return this.apiService.putDataAndExtractResult( '/v1/staff/email-template/template', emailTemplateContent );
     }
 
-    sendTestingEmail ( countryCode: string, type: EmailType ): Observable<TestingEmail> {
+    sendTestingEmail ( countryCode: string, type: EmailType ): Observable<any> {
         const testingEmailContent: TestingEmailContent = new TestingEmailContent( countryCode, type );
         return this.apiService.postDataAndExtractData( '/v1/staff/email-test/send', testingEmailContent );
     }
