@@ -14,7 +14,8 @@ import {
     refereeReportTableColumnNames,
     reportMaxDate,
     performanceBy,
-    campaignReportTableColumnNames
+    campaignReportTableColumnNames,
+    reportColumnName
 } from '../../../../app/shared/constants';
 import {
     RefereeReport,
@@ -64,6 +65,10 @@ class MockMomentService {
 
 class MockGoogleChartsService {
     getTableOptions( report: any[], columnNames: string[], isPeriodComparison: boolean = false ): GoogleTableOptions {
+        return null;
+    }
+
+    getBarChartOptions( report: any[], chartMajorAxis: string, chartSeriesName: string, isColumnPercentageType: boolean, maxBarNumber: number ) {
         return null;
     }
 }
@@ -238,7 +243,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         // then
         expect( underTest.getRefereeReport ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method showReport SHOULD get campaign report WHEN performance by campaign', () => {
         // given
@@ -251,7 +256,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         // then
         expect( underTest.getCampaignReport ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method getRefereeReport SHOULD set report and report count and call some methods WHEN API call is successful and report size is not 0', () => {
         // given
@@ -259,7 +264,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.zoneId = zoneId;
 
         const refereeReport: RefereeReport = new RefereeReport();
-        const reportItems: RefereeReport[] = [ refereeReport ];
+        const reportItems: RefereeReport[] = [refereeReport];
         const refereeReportDetails: RefereeReportDetails = createRefereeReportDetails( reportItems );
         spyOn( mockReportService, 'getRefereeReport' ).and.returnValue( of( refereeReportDetails ) );
 
@@ -267,25 +272,25 @@ describe( 'Test RefereeReportComponent: ', () => {
         spyOn( underTest, 'saveConditions' ).and.stub();
         spyOn( underTest, 'drawRefereeTable' ).and.stub();
         spyOn( underTest, 'resetSummaryData' ).and.stub();
-        spyOn( underTest, 'setIdToString').and.stub();
+        spyOn( underTest, 'setIdToString' ).and.stub();
 
         // when
         underTest.getRefereeReport();
 
         // then
-        expect ( false ).toBe( underTest.isLoading );
+        expect( false ).toBe( underTest.isLoading );
 
-        expect ( reportItems ).toBe( underTest.report );
-        expect ( totalClicksCount  ).toBe( underTest.totalClicksCount );
-        expect ( totalConversionsCount  ).toBe( underTest.totalConversionsCount );
-        expect ( totalReward  ).toBe( underTest.totalReward );
+        expect( reportItems ).toBe( underTest.report );
+        expect( totalClicksCount ).toBe( underTest.totalClicksCount );
+        expect( totalConversionsCount ).toBe( underTest.totalConversionsCount );
+        expect( totalReward ).toBe( underTest.totalReward );
 
         expect( mockReportService.getRefereeReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.setReportTableColumnNames ).toHaveBeenCalled();
         expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawRefereeTable ).toHaveBeenCalled();
         expect( underTest.resetSummaryData ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method getRefereeReport SHOULD not set report and report count and not call some methods WHEN API call is successful and report size is 0', () => {
         // given
@@ -302,14 +307,14 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.getRefereeReport();
 
         // then
-        expect ( false ).toBe( underTest.isLoading );
-        expect ( 0 ).toBe( underTest.totalClicksCount );
-        expect ( 0 ).toBe( underTest.totalConversionsCount );
-        expect ( 0 ).toBe( underTest.totalReward );
+        expect( false ).toBe( underTest.isLoading );
+        expect( 0 ).toBe( underTest.totalClicksCount );
+        expect( 0 ).toBe( underTest.totalConversionsCount );
+        expect( 0 ).toBe( underTest.totalReward );
 
         expect( mockReportService.getRefereeReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.resetSummaryData ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method getRefereeReport SHOULD not set report and report count and not call some methods WHEN error occurred and error instance is error', () => {
         // given
@@ -323,13 +328,13 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.getRefereeReport();
 
         // then
-        expect ( false ).toBe( underTest.isLoading );
-        expect ( 0 ).toBe( underTest.totalClicksCount );
-        expect ( 0 ).toBe( underTest.totalConversionsCount );
-        expect ( 0 ).toBe( underTest.totalReward );
+        expect( false ).toBe( underTest.isLoading );
+        expect( 0 ).toBe( underTest.totalClicksCount );
+        expect( 0 ).toBe( underTest.totalConversionsCount );
+        expect( 0 ).toBe( underTest.totalReward );
 
         expect( mockReportService.getRefereeReport ).toHaveBeenCalledWith( conditions, zoneId );
-    });
+    } );
 
     it( 'Method getCampaignReport SHOULD set report and call some methods WHEN API call is successful', () => {
         // given
@@ -339,7 +344,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         const siteId = 1;
         const campaignReport: CampaignReport = createCampaignReportData();
-        const reportItems: CampaignReport[] = [ campaignReport ];
+        const reportItems: CampaignReport[] = [campaignReport];
         spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( reportItems ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'saveConditions' ).and.stub();
@@ -351,15 +356,15 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.getCampaignReport();
 
         // then
-        expect ( false ).toBe( underTest.isLoading );
+        expect( false ).toBe( underTest.isLoading );
 
-        expect ( reportItems ).toBe( underTest.campaignReport );
+        expect( reportItems ).toBe( underTest.campaignReport );
 
         expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( siteId, campaignConditions, zoneId );
         expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawCampaignTable ).toHaveBeenCalled();
         expect( underTest.drawBarChart ).toHaveBeenCalled();
-    });
+    } );
 
     it( 'Method getCampaignReport SHOULD not set report and not call some methods WHEN error occurred and error instance is error', () => {
         // given
@@ -376,11 +381,11 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.getCampaignReport();
 
         // then
-        expect ( false ).toBe( underTest.isLoading );
-        expect ( true ).toBe( underTest.isFailed );
+        expect( false ).toBe( underTest.isLoading );
+        expect( true ).toBe( underTest.isFailed );
 
         expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( siteId, campaignConditions, zoneId );
-    });
+    } );
 
     it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {
         // given
@@ -541,6 +546,138 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( refereeStatus ).toBe( refereeReport1.refereeStatus );
     });
 
+    it( 'Method drawBarChart SHOULD draw bar chart WHEN campaign report less than default bar number and full chart is false', () => {
+        // given
+        underTest.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        underTest.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
+
+        const campaignReport: CampaignReport = createCampaignReportData();
+        const reportItems: CampaignReport[] = [campaignReport];
+        underTest.campaignReport = reportItems;
+        underTest.isFullChartShown = false;
+        spyOn( mockGoogleChartsService, 'getBarChartOptions' ).and.stub();
+        spyOn( underTest, 'getCampaignDisplayedName' ).and.returnValue( 'campaignName' );
+        // when
+        underTest.drawBarChart();
+
+        // then
+        expect( mockGoogleChartsService.getBarChartOptions ).toHaveBeenCalledWith( reportItems, underTest.chartMajorAxis, underTest.chartSeriesName, false, 1 );
+    } );
+
+    it( 'Method drawBarChart SHOULD draw bar chart WHEN campaign report less than default bar number and full chart is true', () => {
+        // given
+        underTest.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        underTest.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
+
+        const campaignReport: CampaignReport = createCampaignReportData();
+        const reportItems: CampaignReport[] = [campaignReport];
+        underTest.campaignReport = reportItems;
+        underTest.isFullChartShown = true;
+        spyOn( mockGoogleChartsService, 'getBarChartOptions' ).and.stub();
+        spyOn( underTest, 'getCampaignDisplayedName' ).and.returnValue( 'campaignName' );
+        // when
+        underTest.drawBarChart();
+
+        // then
+        expect( mockGoogleChartsService.getBarChartOptions ).toHaveBeenCalledWith( reportItems, underTest.chartMajorAxis, underTest.chartSeriesName, false, 1 );
+    } );
+
+    it( 'Method drawBarChart SHOULD draw bar chart WHEN campaign report greater than default bar number and full chart is false', () => {
+        // given
+        underTest.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        underTest.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
+
+        const reportItems: CampaignReport[] = createCampaignReportDataList();
+        underTest.campaignReport = reportItems;
+        underTest.isFullChartShown = false;
+        spyOn( mockGoogleChartsService, 'getBarChartOptions' ).and.stub();
+
+        // when
+        underTest.drawBarChart();
+
+        // then
+        expect( mockGoogleChartsService.getBarChartOptions ).toHaveBeenCalledWith( reportItems, underTest.chartMajorAxis, underTest.chartSeriesName, false, 10 );
+    } );
+
+    it( 'Method drawBarChart SHOULD draw bar chart WHEN campaign report greater than default bar number and full chart is true', () => {
+        // given
+        underTest.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        underTest.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
+
+        const reportItems: CampaignReport[] = createCampaignReportDataList();
+        underTest.campaignReport = reportItems;
+        underTest.isFullChartShown = true;
+        spyOn( mockGoogleChartsService, 'getBarChartOptions' ).and.stub();
+
+        // when
+        underTest.drawBarChart();
+
+        // then
+        expect( mockGoogleChartsService.getBarChartOptions ).toHaveBeenCalledWith( reportItems, underTest.chartMajorAxis, underTest.chartSeriesName, false, 12 );
+    } );
+
+    it( 'Method getCampaignDisplayedName SHOULD return campaign name WHEN campaign name length less than max chars can be displayed', () => {
+        // given
+        const campaignReport: CampaignReport = createCampaignReportData();
+
+        // when
+        let actual = underTest.getCampaignDisplayedName( campaignReport );
+
+        // then
+        expect( actual ).toBe( campaignReport.campaignName );
+    } );
+
+    it( 'Method getCampaignDisplayedName SHOULD return campaign name WHEN campaign name length greater than max chars can be displayed', () => {
+        // given
+        let campaignReport: CampaignReport = new CampaignReport();
+        campaignReport.campaignName = 'campaignNameDisplayedFull';
+
+        // when
+        let actual = underTest.getCampaignDisplayedName( campaignReport );
+
+        // then
+        expect( actual ).toBe( 'campaignNameDispl...' );
+    } );
+
+    it( 'Method showFullChart SHOULD work correctly WHEN called', () => {
+        // given
+        underTest.isFullChartShown = false;
+        spyOn( underTest, 'drawBarChart' ).and.stub();
+
+        // when
+        underTest.showFullChart();
+
+        // then
+        expect( underTest.isFullChartShown ).toBeTruthy();
+        expect( underTest.drawBarChart ).toHaveBeenCalled();
+    } );
+
+    it( 'Method showTopChart SHOULD work correctly WHEN called', () => {
+        // given
+        underTest.isFullChartShown = true;
+        spyOn( underTest, 'drawBarChart' ).and.stub();
+
+        // when
+        underTest.showTopChart();
+
+        // then
+        expect( underTest.isFullChartShown ).toBeFalsy();
+        expect( underTest.drawBarChart ).toHaveBeenCalled();
+    } );
+
+    it( 'Method onChartSeriesChanged SHOULD work correctly WHEN called', () => {
+        // given
+        const selectedChartSeriesName = 'conversion';
+        spyOn( underTest, 'drawBarChart' ).and.stub();
+
+        // when
+        underTest.onChartSeriesChanged( selectedChartSeriesName );
+
+        // then
+        expect( underTest.chartSeriesName ).toBe( selectedChartSeriesName )
+        expect( underTest.drawBarChart ).toHaveBeenCalled();
+    } );
+
     function createRefereeReportDetails( reportItems: RefereeReport[] ) {
         return new RefereeReportDetails( reportItems, totalClicksCount, totalConversionsCount, totalReward );
     }
@@ -551,5 +688,17 @@ describe( 'Test RefereeReportComponent: ', () => {
         campaignReport.campaignName = "campaignName";
         campaignReport.campaignDisplayedName = "campaignDisplayedName";
         return campaignReport;
+    }
+
+    function createCampaignReportDataList() {
+        let reportItems: CampaignReport[] = [];
+        let campaignReport = new CampaignReport();
+        campaignReport.campaignId = "1";
+        campaignReport.campaignName = "campaignName";
+        campaignReport.campaignDisplayedName = "campaignDisplayedName";
+        for ( let index = 0; index < 12; index++ ) {
+            reportItems.push( campaignReport );
+        }
+        return reportItems;
     }
 });

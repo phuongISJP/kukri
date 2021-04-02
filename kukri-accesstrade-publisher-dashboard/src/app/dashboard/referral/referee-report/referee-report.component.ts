@@ -94,7 +94,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         protected countryService: CountryService,
         protected publisherAccountService: PublisherAccountService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
-    
+
         this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
     }
@@ -140,7 +140,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
-        if (this.conditions.performanceBy == performanceBy.referee) {
+        if ( this.conditions.performanceBy == performanceBy.referee ) {
             this.getRefereeReport();
         } else {
             this.getCampaignReport();
@@ -249,8 +249,8 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         this.totalReward = 0;
     }
 
-    setIdToString(refereeReportItems: RefereeReport[]) {
-        for (let refereeReportItem of refereeReportItems) {
+    setIdToString( refereeReportItems: RefereeReport[] ) {
+        for ( let refereeReportItem of refereeReportItems ) {
             refereeReportItem.refereeId = refereeReportItem.refereeId.toString();
             refereeReportItem.refereeStatus = this.localizationService.localize( refereeReportItem.refereeStatus );
         }
@@ -264,10 +264,14 @@ export class RefereeReportComponent extends DateBasedReportComponent {
             maxBarNumber = this.campaignReport.length;
         }
         this.campaignReport.forEach( campaign =>
-            campaign.campaignDisplayedName = campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
-                campaign.campaignName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
-                campaign.campaignName );
+            campaign.campaignDisplayedName = this.getCampaignDisplayedName( campaign ) );
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.campaignReport, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
+    }
+
+    getCampaignDisplayedName( campaign: CampaignReport ): string {
+        return campaign.campaignName.length > this.maxCharsCanBeDisplayed ?
+            campaign.campaignName.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' :
+            campaign.campaignName;
     }
 
     showFullChart() {
