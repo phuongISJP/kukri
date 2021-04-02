@@ -16,7 +16,7 @@ import {
     ThousandsSeparatorPipe,
     ConversionStatusIconClassPipe,
     SubIdErrorMessagesPipe,
-    DecodeMessagePipe
+    DecodeStringPipe
 
 } from '../pipes';
 
@@ -37,7 +37,7 @@ import {
         ThousandsSeparatorPipe,
         ConversionStatusIconClassPipe,
         SubIdErrorMessagesPipe,
-        DecodeMessagePipe],
+        DecodeStringPipe],
 
     exports: [
         RewardsPipe,
@@ -55,7 +55,7 @@ import {
         ThousandsSeparatorPipe,
         ConversionStatusIconClassPipe,
         SubIdErrorMessagesPipe,
-        DecodeMessagePipe]
+        DecodeStringPipe]
 
 })
 
