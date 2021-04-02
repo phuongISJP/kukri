@@ -7,3 +7,4 @@ export * from './checkbox-names.pipe';
 export * from './checkbox-filter.pipe';
 export * from './thousands-separator.pipe';
 export * from './safe-html.pipe'
+export * from './decode-message.pipe';

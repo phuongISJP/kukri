@@ -16,7 +16,7 @@ import { ListCustomCreativesComponent } from './list-custom-creatives/list-custo
 import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.component';
 import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
 import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.component';
-
+import { PipesModule } from './../../../../shared/modules/pipes.module';
 
 @NgModule({
     imports: [
@@ -27,7 +27,8 @@ import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.compon
         ListCustomCreativesModule,
         ShowProductFeedModule,
         ShowSeoContentModule,
-        ShowQuickLinkModule
+        ShowQuickLinkModule,
+        PipesModule
     ],
     declarations: [CampaignTabsComponent],
     exports: [CampaignTabsComponent],
