@@ -14,8 +14,7 @@ export class DecodeStringPipe implements PipeTransform {
         try {
             return decodeURIComponent(encodeString);
         } catch (error) {
-            console.error( 'Error occurs while decode string : ' + error );
+            return encodeString;
         }
-        return encodeString;
     }
 }
