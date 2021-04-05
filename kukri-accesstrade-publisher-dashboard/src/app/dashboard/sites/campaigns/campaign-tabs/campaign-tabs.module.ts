@@ -8,7 +8,7 @@ import { ListCustomCreativesModule } from './list-custom-creatives/list-custom-c
 import { ShowProductFeedModule } from './show-product-feed/show-product-feed.module';
 import { ShowSeoContentModule } from './show-seo-content/show-seo-content.module';
 import { ShowQuickLinkModule } from './show-quick-link/show-quick-link.module';
-import { BaseModule  } from '../../../../shared/modules';
+import { BaseModule, PipesModule } from '../../../../shared/modules';
 import { ShowCampaignDetailsComponent } from './show-campaign-details/show-campaign-details.component';
 import { ListBannersComponent } from './list-banners/list-banners.component';
 import { ListTextLinksComponent } from './list-text-links/list-text-links.component';
@@ -16,7 +16,6 @@ import { ListCustomCreativesComponent } from './list-custom-creatives/list-custo
 import { ShowProductFeedComponent } from './show-product-feed/show-product-feed.component';
 import { ShowSeoContentComponent } from './show-seo-content/show-seo-content.component';
 import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.component';
-
 
 @NgModule({
     imports: [
@@ -27,7 +26,8 @@ import { ShowQuickLinkComponent } from './show-quick-link/show-quick-link.compon
         ListCustomCreativesModule,
         ShowProductFeedModule,
         ShowSeoContentModule,
-        ShowQuickLinkModule
+        ShowQuickLinkModule,
+        PipesModule
     ],
     declarations: [CampaignTabsComponent],
     exports: [CampaignTabsComponent],
