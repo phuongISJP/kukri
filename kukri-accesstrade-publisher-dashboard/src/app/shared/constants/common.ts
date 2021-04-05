@@ -56,3 +56,5 @@ export const facebookDomains: string[] = [
     'http://www.facebook.com/',
     'www.facebook.com/'
 ]
+export const intermediaryCurrency: string = 'USD';
+export const paymentMinimumAmountForUsd: string = '500';
