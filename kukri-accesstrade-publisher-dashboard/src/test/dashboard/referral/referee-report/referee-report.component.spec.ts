@@ -236,6 +236,8 @@ describe( 'Test RefereeReportComponent: ', () => {
         // given
         underTest.conditions = conditions;
         underTest.conditions.performanceBy = performanceBy.referee;
+        underTest.isRefereeReportShowing = false;
+
         spyOn( underTest, 'getRefereeReport' ).and.stub();
 
         // when
@@ -243,12 +245,15 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         // then
         expect( underTest.getRefereeReport ).toHaveBeenCalled();
+        expect( underTest.isRefereeReportShowing ).toBeTruthy();
     } );
 
     it( 'Method showReport SHOULD get campaign report WHEN performance by campaign', () => {
         // given
         underTest.conditions = conditions;
         underTest.conditions.performanceBy = performanceBy.campaign;
+        underTest.isRefereeReportShowing = true;
+
         spyOn( underTest, 'getCampaignReport' ).and.stub();
 
         // when
@@ -256,6 +261,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         // then
         expect( underTest.getCampaignReport ).toHaveBeenCalled();
+        expect( underTest.isRefereeReportShowing ).toBeFalsy();
     } );
 
     it( 'Method getRefereeReport SHOULD set report and report count and call some methods WHEN API call is successful and report size is not 0', () => {
@@ -412,7 +418,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.drawRefereeTable();
 
         // then
-        expect( googleTableOptions ).toBe( underTest.tableOptions );
+        expect( googleTableOptions ).toBe( underTest.tableRefereeOptions );
         expect( googleChartsTable.options.pageSize ).toBe( underTest.currentTablePageSize );
         expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( underTest.report, underTest.refereeReportTableColumnNames );
     });
@@ -430,7 +436,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.drawCampaignTable();
 
         // then
-        expect( googleTableOptions ).toBe( underTest.tableOptions );
+        expect( googleTableOptions ).toBe( underTest.tableCampaignOptions );
         expect( googleChartsTable.options.pageSize ).toBe( underTest.currentTablePageSize );
         expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( underTest.campaignReport, underTest.campaignReportTableColumnNames );
     });
@@ -438,37 +444,37 @@ describe( 'Test RefereeReportComponent: ', () => {
     it( 'Method setRefereeTablePageSize SHOULD set current table page size and call drawTable method WHEN called', () => {
         // given
         const size: number = 100;
-        underTest.tableOptions = new GoogleTableOptions();
-        underTest.tableOptions.options = googleChartsTable.options;
+        underTest.tableRefereeOptions = new GoogleTableOptions();
+        underTest.tableRefereeOptions.options = googleChartsTable.options;
         spyOn( underTest, 'drawRefereeTable' ).and.stub();
 
         // when
         underTest.setRefereeTablePageSize( size );
 
         // then
-        expect( size ).toBe( underTest.tableOptions.options.pageSize );
+        expect( size ).toBe( underTest.tableRefereeOptions.options.pageSize );
         expect( underTest.drawRefereeTable ).toHaveBeenCalled();
     });
 
     it( 'Method setCampaignTablePageSize SHOULD set current table page size and call drawTable method WHEN called', () => {
         // given
         const size: number = 100;
-        underTest.tableOptions = new GoogleTableOptions();
-        underTest.tableOptions.options = googleChartsTable.options;
+        underTest.tableCampaignOptions = new GoogleTableOptions();
+        underTest.tableCampaignOptions.options = googleChartsTable.options;
         spyOn( underTest, 'drawCampaignTable' ).and.stub();
 
         // when
         underTest.setCampaignTablePageSize( size );
 
         // then
-        expect( size ).toBe( underTest.tableOptions.options.pageSize );
+        expect( size ).toBe( underTest.tableCampaignOptions.options.pageSize );
         expect( underTest.drawCampaignTable ).toHaveBeenCalled();
     });
 
     it( 'Method updateReportTableAndChartOnLanguageChange SHOULD set call drawTable method WHEN table option is found', () => {
         // given
         mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
-        underTest.tableOptions = new GoogleTableOptions();
+        underTest.tableRefereeOptions = new GoogleTableOptions();
         spyOn( underTest, 'drawRefereeTable' ).and.stub();
 
         // when

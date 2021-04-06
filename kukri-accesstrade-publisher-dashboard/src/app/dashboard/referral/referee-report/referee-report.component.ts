@@ -55,7 +55,8 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     refereeRegistrationDateRangePicker: any;
     report: RefereeReport[];
-    tableOptions: GoogleTableOptions;
+    tableRefereeOptions: GoogleTableOptions;
+    tableCampaignOptions: GoogleTableOptions;
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     refereeReportTableColumnNames: string[] = [];
@@ -73,6 +74,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     performanceBy = performanceBy;
 
     isLoading: boolean = false;
+    isRefereeReportShowing: boolean = false;
 
     totalClicksCount: number = 0;
     totalConversionsCount: number = 0;
@@ -142,8 +144,10 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         this.isLoading = true;
         if ( this.conditions.performanceBy == performanceBy.referee ) {
             this.getRefereeReport();
+            this.isRefereeReportShowing = true;
         } else {
             this.getCampaignReport();
+            this.isRefereeReportShowing = false;
         }
     }
 
@@ -205,28 +209,28 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     }
 
     drawRefereeTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.report, this.refereeReportTableColumnNames );
-        this.currentTablePageSize = this.tableOptions.options.pageSize;
+        this.tableRefereeOptions = this.googleChartsService.getTableOptions( this.report, this.refereeReportTableColumnNames );
+        this.currentTablePageSize = this.tableRefereeOptions.options.pageSize;
     }
 
     drawCampaignTable() {
-        this.tableOptions = this.googleChartsService.getTableOptions( this.campaignReport, this.campaignReportTableColumnNames );
-        this.currentTablePageSize = this.tableOptions.options.pageSize;
+        this.tableCampaignOptions = this.googleChartsService.getTableOptions( this.campaignReport, this.campaignReportTableColumnNames );
+        this.currentTablePageSize = this.tableCampaignOptions.options.pageSize;
     }
 
     setRefereeTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
+        this.tableRefereeOptions.options.pageSize = size;
         this.drawRefereeTable();
     }
 
     setCampaignTablePageSize( size: number ): void {
-        this.tableOptions.options.pageSize = size;
+        this.tableCampaignOptions.options.pageSize = size;
         this.drawCampaignTable();
     }
 
     updateReportTableAndChartOnLanguageChange() {
         this.translateService.onLangChange.subscribe(() => {
-            if ( this.tableOptions ) {
+            if ( this.tableRefereeOptions ) {
                 this.drawRefereeTable();
             }
         } );
