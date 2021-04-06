@@ -25,7 +25,8 @@ export class RewardBoundaryPipe implements PipeTransform {
         const amountSold: RewardDetails[] = rewards.filter( reward => reward.rate != null );
         const fixAmount: RewardDetails[] = rewards.filter( reward => reward.rate == null );
         if ( amountSold.length > 0 && fixAmount.length > 0 ) {
-            return `${this.formatRewardPrice( fixAmount, countryCode, currency, rewardDisplayKey )}${this.formatRewardRate( fixAmount )} ${this.formatRewardPrice( amountSold, countryCode, currency, rewardDisplayKey )}${this.formatRewardRate( amountSold )}`;
+            return `${this.formatRewardPrice( fixAmount, countryCode, currency, rewardDisplayKey )}`
+            +`<br>${this.formatRewardPrice( amountSold, countryCode, currency, rewardDisplayKey )}${this.formatRewardRate( amountSold )}`;
         };
         return `${this.formatRewardPrice( rewards, countryCode, currency, rewardDisplayKey )}${this.formatRewardRate( rewards )}`;
     }
@@ -52,7 +53,7 @@ export class RewardBoundaryPipe implements PipeTransform {
     }
 
     formatAmount( amount: number, countryCode: string ): string {
-        if ( !amount ) {
+        if ( amount < 0 ) {
             return '';
         }
         const roundedAmount: string = this.roundAmount( amount, countryCode );

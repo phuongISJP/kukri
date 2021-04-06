@@ -58,7 +58,7 @@ describe( 'RewardBoundaryPipe', () => {
         const currency = 'Rp';
         const expectedRewardPrice = 'Rp600 ~ 720 Reward';
         const expectedRewardRate = ' (5~6%)';
-        const expected = 'Rp600 ~ 720 Reward Rp600 ~ 720 Reward (5~6%)';
+        const expected = 'Rp600 ~ 720 Reward<br>Rp600 ~ 720 Reward (5~6%)';
         spyOn( underTest, 'formatRewardPrice' ).withArgs( fixAmount, countryCode, currency, rewardDisplayKey ).and.returnValue( expectedRewardPrice )
             .withArgs( amountSold, countryCode, currency, rewardDisplayKey ).and.returnValue( expectedRewardPrice );
         spyOn( underTest, 'formatRewardRate' ).withArgs( amountSold ).and.returnValue( expectedRewardRate )
@@ -151,7 +151,7 @@ describe( 'RewardBoundaryPipe', () => {
         expect( expected ).toEqual( actual );
     });
 
-    it( 'Method formatAmount SHOULD return correct data WHEN called', () => {
+    it( 'Method formatAmount SHOULD return correct data WHEN amount is greater than zero', () => {
         // given
         const amount = 1024.01;
         const curency = 'Rp';
@@ -165,9 +165,22 @@ describe( 'RewardBoundaryPipe', () => {
         expect( expected ).toEqual( actual );
     });
 
-    it( 'Method formatAmount SHOULD return empty string WHEN amount is null', () => {
+    it( 'Method formatAmount SHOULD return empty string WHEN amount is equal zero', () => {
         // given
-        const amount = null;
+        const amount = 0;
+        const curency = 'Rp';
+        const expected = '0';
+
+        // when
+        const actual = underTest.formatAmount( amount, curency );
+
+        // then
+        expect( expected ).toEqual( actual );
+    });
+
+    it( 'Method formatAmount SHOULD return empty string WHEN amount is less than zero', () => {
+        // given
+        const amount = -1;
         const curency = 'Rp';
         const expected = '';
 
