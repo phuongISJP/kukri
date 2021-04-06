@@ -51,6 +51,7 @@ describe( 'PaymentsComponent Test', () => {
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
     const invoiceNumber: string = 'testInvoiceNumber';
+    const currency = 'USD';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -88,7 +89,7 @@ describe( 'PaymentsComponent Test', () => {
                 countryService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'searchPayments' ).and.stub();
@@ -101,7 +102,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.searchPayments ).toHaveBeenCalled();
     });
 
-    it( 'Method searchPayments SHOULD set payments and to local WHEN payments is found', () => {
+    it( 'Method searchPayments SHOULD set payments WHEN payments is found', () => {
         // given
         underTest.fromMonth = fromMonth;
         underTest.toMonth = toMonth;
@@ -157,26 +158,26 @@ describe( 'PaymentsComponent Test', () => {
 
     it( 'Method getCurrencyFrom SHOULD return correct currency WHEN payments is not empty', () => {
         // given
-        const payment: Payment = new Payment( '', 0, 0, 0, 0, 0, 0, '', '', false, false, '', 'USD' );
+        const payment: Payment = new Payment( '', 0, 0, 0, 0, 0, 0, '', '', false, false, '', currency );
         const payments : Payment[] = [ payment ];
 
         // when
         const actual = underTest.getCurrencyFrom( payments );
 
         // then
-        expect( actual ).toBe( 'USD' );
+        expect( actual ).toBe( currency );
     });
 
-    it( 'Method getMinimumPaymentDetails SHOULD set correct currency and minimum acount WHEN currency is USD', () => {
+    it( 'Method getMinimumPaymentDetails SHOULD set correct usd ofcurrency and minimum acount WHEN currency is usd', () => {
         // when
-        underTest.getMinimumPaymentDetails( 'USD' );
+        underTest.getMinimumPaymentDetails( currency );
 
         // then
-        expect( underTest.publisherCurrency ).toBe( 'USD' );
+        expect( underTest.publisherCurrency ).toBe( currency );
         expect( underTest.payment_minimum_amount ).toBe( '500' );
     });
 
-    it( 'Method getMinimumPaymentDetails SHOULD set correct currency and minimum acount WHEN currency is not USD and minimum payment details is found', () => {
+    it( 'Method getMinimumPaymentDetails SHOULD set correct currency and minimum acount WHEN currency is not usd and minimum payment details is found', () => {
         // given
         const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
         const currency: string = 'SGD';
@@ -193,7 +194,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.payment_minimum_amount ).toBe( minimumAmount );
     });
 
-    it( 'Method getMinimumPaymentDetails SHOULD not set currency and minimum amount WHEN currency is not USD and  occurred error', () => {
+    it( 'Method getMinimumPaymentDetails SHOULD not set currency and minimum amount WHEN currency is not usd and occurred error', () => {
         // given
         spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( throwError( new Error() ) );
 
