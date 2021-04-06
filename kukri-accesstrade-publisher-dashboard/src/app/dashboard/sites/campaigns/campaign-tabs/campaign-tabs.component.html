@@ -2,7 +2,7 @@
   <div class="panel table-responsive modal-xs no-overflow">
     <div class="panel-heading d-flex pb0">
       <div class="left w100 pt5 word-wrap-break">
-        <h4 class="w95 mt0 mb0">{{campaignName}}</h4>
+        <h4 class="w95 mt0 mb0">{{campaignName | decodeString}}</h4>
       </div>
       <h4 class="right mt0 mb0">
         <div class="btn-danger text-center pd5 clickable" (click)="close()"><i class=ion-close></i></div>
