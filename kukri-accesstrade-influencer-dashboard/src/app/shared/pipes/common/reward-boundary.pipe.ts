@@ -53,8 +53,8 @@ export class RewardBoundaryPipe implements PipeTransform {
     }
 
     formatAmount( amount: number, countryCode: string ): string {
-        if ( amount < 0 ) {
-            return '';
+        if ( amount <= 0 ) {
+            return '0';
         }
         const roundedAmount: string = this.roundAmount( amount, countryCode );
         return `${roundedAmount.replace( /\B(?=(\d{3})+(?!\d))/g, this.numberSeparators[countryCode] )}`;

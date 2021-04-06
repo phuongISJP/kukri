@@ -182,7 +182,7 @@ describe( 'RewardBoundaryPipe', () => {
         // given
         const amount = -1;
         const curency = 'Rp';
-        const expected = '';
+        const expected = '0';
 
         // when
         const actual = underTest.formatAmount( amount, curency );
