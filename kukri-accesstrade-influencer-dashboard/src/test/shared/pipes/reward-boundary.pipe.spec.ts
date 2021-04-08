@@ -151,7 +151,7 @@ describe( 'RewardBoundaryPipe', () => {
         expect( expected ).toEqual( actual );
     });
 
-    it( 'Method formatAmount SHOULD return correct data WHEN amount is greater than zero', () => {
+    it( 'Method formatAmount SHOULD return correct data WHEN amount is not null', () => {
         // given
         const amount = 1024.01;
         const curency = 'Rp';
@@ -165,24 +165,11 @@ describe( 'RewardBoundaryPipe', () => {
         expect( expected ).toEqual( actual );
     });
 
-    it( 'Method formatAmount SHOULD return empty string WHEN amount is equal zero', () => {
+    it( 'Method formatAmount SHOULD return empty string WHEN amount is null', () => {
         // given
-        const amount = 0;
+        const amount = null;
         const curency = 'Rp';
-        const expected = '0';
-
-        // when
-        const actual = underTest.formatAmount( amount, curency );
-
-        // then
-        expect( expected ).toEqual( actual );
-    });
-
-    it( 'Method formatAmount SHOULD return empty string WHEN amount is less than zero', () => {
-        // given
-        const amount = -1;
-        const curency = 'Rp';
-        const expected = '0';
+        const expected = '';
 
         // when
         const actual = underTest.formatAmount( amount, curency );
