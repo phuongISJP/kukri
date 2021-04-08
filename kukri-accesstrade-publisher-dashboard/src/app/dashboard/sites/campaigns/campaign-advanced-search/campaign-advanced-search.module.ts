@@ -6,7 +6,7 @@ import { CampaignAdvancedSearchComponent } from './campaign-advanced-search.comp
 import { DecodeStringPipe } from '../../../../shared/pipes';
 @NgModule( {
     imports: [
-    BaseModule ,
+        BaseModule ,
         FormsModule,
         PipesModule,
         MultiSelectorModule
