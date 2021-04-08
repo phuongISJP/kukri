@@ -78,7 +78,7 @@ class MockReportService {
         return null;
     }
 
-    getCampaignReport( siteId: number, conditions: CampaignReportConditions, zoneId: string ): Observable<CampaignReport[]> {
+    getRefereeCampaignReport( siteId: number, conditions: CampaignReportConditions, zoneId: string ): Observable<CampaignReport[]> {
         return null;
     }
 }
@@ -254,13 +254,13 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.conditions.performanceBy = performanceBy.campaign;
         underTest.isRefereeReportShowing = true;
 
-        spyOn( underTest, 'getCampaignReport' ).and.stub();
+        spyOn( underTest, 'getRefereeCampaignReport' ).and.stub();
 
         // when
         underTest.showReport();
 
         // then
-        expect( underTest.getCampaignReport ).toHaveBeenCalled();
+        expect( underTest.getRefereeCampaignReport ).toHaveBeenCalled();
         expect( underTest.isRefereeReportShowing ).toBeFalsy();
     } );
 
@@ -342,16 +342,15 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( mockReportService.getRefereeReport ).toHaveBeenCalledWith( conditions, zoneId );
     } );
 
-    it( 'Method getCampaignReport SHOULD set report and call some methods WHEN API call is successful', () => {
+    it( 'Method getRefereeCampaignReport SHOULD set report and call some methods WHEN API call is successful', () => {
         // given
         underTest.conditions = conditions;
-        underTest.campaignReportConditions = campaignConditions;
         underTest.zoneId = zoneId;
 
         const siteId = 1;
         const campaignReport: CampaignReport = createCampaignReportData();
         const reportItems: CampaignReport[] = [campaignReport];
-        spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( of( reportItems ) );
+        spyOn( mockReportService, 'getRefereeCampaignReport' ).and.returnValue( of( reportItems ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( underTest, 'saveConditions' ).and.stub();
 
@@ -359,38 +358,37 @@ describe( 'Test RefereeReportComponent: ', () => {
         spyOn( underTest, 'drawBarChart' ).and.stub();
 
         // when
-        underTest.getCampaignReport();
+        underTest.getRefereeCampaignReport();
 
         // then
         expect( false ).toBe( underTest.isLoading );
 
         expect( reportItems ).toBe( underTest.campaignReport );
 
-        expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( siteId, campaignConditions, zoneId );
+        expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( siteId, conditions, zoneId );
         expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawCampaignTable ).toHaveBeenCalled();
         expect( underTest.drawBarChart ).toHaveBeenCalled();
     } );
 
-    it( 'Method getCampaignReport SHOULD not set report and not call some methods WHEN error occurred and error instance is error', () => {
+    it( 'Method getRefereeCampaignReport SHOULD not set report and not call some methods WHEN error occurred and error instance is error', () => {
         // given
         underTest.conditions = conditions;
-        underTest.campaignReportConditions = campaignConditions;
         underTest.zoneId = zoneId;
 
         const siteId = 1;
         const error: Error = new Error();
-        spyOn( mockReportService, 'getCampaignReport' ).and.returnValue( throwError( error ) );
+        spyOn( mockReportService, 'getRefereeCampaignReport' ).and.returnValue( throwError( error ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
 
         // when
-        underTest.getCampaignReport();
+        underTest.getRefereeCampaignReport();
 
         // then
         expect( false ).toBe( underTest.isLoading );
         expect( true ).toBe( underTest.isFailed );
 
-        expect( mockReportService.getCampaignReport ).toHaveBeenCalledWith( siteId, campaignConditions, zoneId );
+        expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( siteId, conditions, zoneId );
     } );
 
     it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {

@@ -146,15 +146,13 @@ export class RefereeReportComponent extends DateBasedReportComponent {
             this.getRefereeReport();
             this.isRefereeReportShowing = true;
         } else {
-            this.getCampaignReport();
+            this.getRefereeCampaignReport();
             this.isRefereeReportShowing = false;
         }
     }
 
-    getCampaignReport() {
-        this.campaignReportConditions = new CampaignReportConditions( this.conditions.fromDate, this.conditions.toDate );
-        this.campaignReportConditions.selectedPeriodBase = this.conditions.periodBase;
-        if ( this.campaignReportConditions.selectedPeriodBase == this.periodBase.conversionDate ) {
+    getRefereeCampaignReport() {
+        if ( this.conditions.periodBase == this.periodBase.conversionDate ) {
             this.campaignReportTableColumnNames = campaignReportTableColumnNames;
             this.chartSeriesNames = campaignReportChartSeriesNames;
         } else {
@@ -162,7 +160,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
-        this.reportService.getCampaignReport( this.siteService.getCurrentSiteId(), this.campaignReportConditions, this.zoneId ).subscribe(
+        this.reportService.getRefereeCampaignReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( campaignReports: CampaignReport[] ) => {
                 this.campaignReport = campaignReports;
                 this.setCampaignNamesForReport( this.campaignReport );
