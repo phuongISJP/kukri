@@ -3,10 +3,32 @@ import { RewardDetails } from './../../../app/shared/models';
 
 describe( 'RewardBoundaryPipe', () => {
     const underTest: RewardBoundaryPipe = new RewardBoundaryPipe();
-    it( 'Method transform SHOULD set return correct data WHEN rewards is not empty', () => {
+    it( 'Method transform SHOULD set return correct data WHEN rewards just have fix amount', () => {
         // given
         const reward1: RewardDetails = new RewardDetails();
         const reward2: RewardDetails = new RewardDetails();
+        const rewards: RewardDetails[] = [reward1, reward2];
+        const countryCode = 'ID';
+        const rewardDisplayKey = 'Reward';
+        const expectedRewardPrice = 'Rp600 ~ 720 Reward';
+        const expectedRewardRate = '';
+        const expected = 'Rp600 ~ 720 Reward';
+        spyOn( underTest, 'formatRewardPrice' ).and.returnValue( expectedRewardPrice );
+        spyOn( underTest, 'formatRewardRate' ).and.returnValue( expectedRewardRate );
+
+        // when
+        const actual = underTest.transform( rewards, countryCode, rewardDisplayKey );
+
+        // then
+        expect( expected ).toEqual( actual );
+    } );
+
+    it( 'Method transform SHOULD set return correct data WHEN rewards just have amount sold', () => {
+        // given
+        let reward1: RewardDetails = new RewardDetails();
+        reward1.rate = 0.5;
+        let reward2: RewardDetails = new RewardDetails();
+        reward2.rate = 0.5;
         const rewards: RewardDetails[] = [reward1, reward2];
         const countryCode = 'ID';
         const rewardDisplayKey = 'Reward';
@@ -21,7 +43,33 @@ describe( 'RewardBoundaryPipe', () => {
 
         // then
         expect( expected ).toEqual( actual );
-    });
+    } );
+
+    it( 'Method transform SHOULD set return correct data WHEN rewards have fix amount and amount sold', () => {
+        // given
+        const reward1: RewardDetails = new RewardDetails();
+        let reward2: RewardDetails = new RewardDetails();
+        reward2.rate = 0.5;
+        const rewards: RewardDetails[] = [reward1, reward2];
+        const fixAmount: RewardDetails[] = [reward1];
+        const amountSold: RewardDetails[] = [reward2];
+        const countryCode = 'ID';
+        const rewardDisplayKey = 'Reward';
+        const currency = 'Rp';
+        const expectedRewardPrice = 'Rp600 ~ 720 Reward';
+        const expectedRewardRate = ' (5~6%)';
+        const expected = 'Rp600 ~ 720 Reward<br>Rp600 ~ 720 Reward (5~6%)';
+        spyOn( underTest, 'formatRewardPrice' ).withArgs( fixAmount, countryCode, currency, rewardDisplayKey ).and.returnValue( expectedRewardPrice )
+            .withArgs( amountSold, countryCode, currency, rewardDisplayKey ).and.returnValue( expectedRewardPrice );
+        spyOn( underTest, 'formatRewardRate' ).withArgs( amountSold ).and.returnValue( expectedRewardRate )
+            .withArgs( fixAmount ).and.returnValue( '' );
+
+        // when
+        const actual = underTest.transform( rewards, countryCode, rewardDisplayKey );
+
+        // then
+        expect( expected ).toEqual( actual );
+    } );
 
     it( 'Method transform SHOULD return empty string WHEN rewards is empty', () => {
         // given
@@ -35,7 +83,7 @@ describe( 'RewardBoundaryPipe', () => {
 
         // then
         expect( expected ).toEqual( actual );
-    });
+    } );
 
     it( 'Method formatRewardPrice SHOULD return correct data WHEN maxReward is not zero', () => {
         // given
@@ -103,7 +151,7 @@ describe( 'RewardBoundaryPipe', () => {
         expect( expected ).toEqual( actual );
     });
 
-    it( 'Method formatAmount SHOULD return correct data WHEN called', () => {
+    it( 'Method formatAmount SHOULD return correct data WHEN amount is not null', () => {
         // given
         const amount = 1024.01;
         const curency = 'Rp';

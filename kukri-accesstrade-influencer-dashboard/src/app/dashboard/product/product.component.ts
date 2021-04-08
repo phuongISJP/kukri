@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { CampaignService, ProductService, SiteService } from '../../shared/services';
-import { ProductDetails } from '../../shared/models';
+import { ProductDetails, RewardDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 

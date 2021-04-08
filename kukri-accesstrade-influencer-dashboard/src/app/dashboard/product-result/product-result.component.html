@@ -64,7 +64,7 @@
           </div>
           <div class="text-danger product-price-reward">
             <a [routerLink]="['/dashboard/product/', product.documentId]" target='_blank'>
-              <span >{{product.rewards | rewardBoundary:product.countryCode:"Reward" | translate}}</span>
+              <span *ngIf="product.rewards" [innerHtml]="product.rewards | rewardBoundary:product.countryCode:'Reward' | translate"></span>
             </a>
           </div>
         </div>
