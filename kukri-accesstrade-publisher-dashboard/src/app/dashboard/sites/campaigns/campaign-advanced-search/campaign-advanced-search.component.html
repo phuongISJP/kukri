@@ -27,7 +27,7 @@
           <div class="form-group">
             <label class="col-md-1 control-label">{{"Keyword" | translate}}</label>
             <div class="col-md-4">
-              <input type="text" name="keyword" class="form-control" aria-invalid="false" [ngModel]="keyword | decodeString" (ngModelChange)="keyword=$event">
+              <input type="text" name="keyword" class="form-control" aria-invalid="false" [(ngModel)]="keyword">
             </div>
             <label class="col-md-1 control-label">{{"Status" | translate}}</label>
             <div class="col-md-4 control-label">
