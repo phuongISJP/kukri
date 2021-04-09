@@ -102,16 +102,32 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.searchPayments ).toHaveBeenCalled();
     });
 
+    it( 'Method getMinimumPaymentDetails SHOULD set correct currency and minimum account WHEN called', () => {
+        // given
+        const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
+        const currency: string = 'SGD';
+        const minimumAmount: string = '111';
+        minimumPaymentDetails.currency = currency;
+        minimumPaymentDetails.minimumAmount = minimumAmount;
+        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( minimumPaymentDetails ) );
+
+        // when
+        underTest.getMinimumPaymentDetails();
+
+        // then
+        expect( underTest.publisherCurrency ).toBe( currency );
+        expect( underTest.paymentMinimumAmount ).toBe( minimumAmount );
+    });
+
     it( 'Method searchPayments SHOULD set payments WHEN payments is found', () => {
         // given
         underTest.fromMonth = fromMonth;
         underTest.toMonth = toMonth;
         underTest.invoiceNumber = invoiceNumber;
+        underTest.publisherCurrency = currency;
         const payments : Payment[] = [];
-        const currency: string = '';
-        spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( payments ) );
-        spyOn( underTest, 'getCurrencyFrom' ).and.returnValue( currency );
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
+        spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( payments ) );
         spyOn( underTest, 'setPaymentFlags' ).and.stub();
 
         // when
@@ -123,10 +139,8 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.payments ).toBe( payments );
         expect( underTest.checkOptions ).toEqual( {} );
         expect( underTest.isDownloadAllow ).toBe( false );
-
-        expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( fromMonth, toMonth, invoiceNumber );
-        expect( underTest.getCurrencyFrom ).toHaveBeenCalledWith( payments );
-        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalledWith( currency );
+        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
+        expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( fromMonth, toMonth, invoiceNumber, currency );
         expect( underTest.setPaymentFlags ).toHaveBeenCalledWith( payments );
     });
 
@@ -135,6 +149,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.fromMonth = fromMonth;
         underTest.toMonth = toMonth;
         underTest.invoiceNumber = invoiceNumber;
+        spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( throwError( new Error() ) );
 
         // when
@@ -143,67 +158,7 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
-    });
-
-    it( 'Method getCurrencyFrom SHOULD return empty WHEN payments is empty', () => {
-        // given
-        const payments : Payment[] = [];
-
-        // when
-        const actual = underTest.getCurrencyFrom( payments );
-
-        // then
-        expect( actual ).toBe( '' );
-    });
-
-    it( 'Method getCurrencyFrom SHOULD return correct currency WHEN payments is not empty', () => {
-        // given
-        const payment: Payment = new Payment( '', 0, 0, 0, 0, 0, 0, '', '', false, false, '', currency );
-        const payments : Payment[] = [ payment ];
-
-        // when
-        const actual = underTest.getCurrencyFrom( payments );
-
-        // then
-        expect( actual ).toBe( currency );
-    });
-
-    it( 'Method getMinimumPaymentDetails SHOULD set correct usd ofcurrency and minimum acount WHEN currency is usd', () => {
-        // when
-        underTest.getMinimumPaymentDetails( currency );
-
-        // then
-        expect( underTest.publisherCurrency ).toBe( currency );
-        expect( underTest.payment_minimum_amount ).toBe( '500' );
-    });
-
-    it( 'Method getMinimumPaymentDetails SHOULD set correct currency and minimum acount WHEN currency is not usd and minimum payment details is found', () => {
-        // given
-        const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
-        const currency: string = 'SGD';
-        const minimumAmount: string = '111';
-        minimumPaymentDetails.currency = currency;
-        minimumPaymentDetails.minimumAmount = minimumAmount;
-        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( minimumPaymentDetails ) );
-
-        // when
-        underTest.getMinimumPaymentDetails( 'MYR' );
-
-        // then
-        expect( underTest.publisherCurrency ).toBe( currency );
-        expect( underTest.payment_minimum_amount ).toBe( minimumAmount );
-    });
-
-    it( 'Method getMinimumPaymentDetails SHOULD not set currency and minimum amount WHEN currency is not usd and occurred error', () => {
-        // given
-        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( throwError( new Error() ) );
-
-        // when
-        underTest.getMinimumPaymentDetails( 'IDR' );
-
-        // then
-        expect( underTest.isFailed ).toBe( true );
-        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
     });
 
     it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and payment month to check options WHEN target checked is true', () => {
@@ -225,7 +180,7 @@ describe( 'PaymentsComponent Test', () => {
         const targetMonth = '2019-11';
         const event = { target: { checked: false } };
         underTest.checkOptions = { '2019-09': true };
-        underTest.payments = [new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber', 'USD')];
+        underTest.payments = [ new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber' ) ];
 
         // when
         underTest.toggleCheckItem(targetMonth, event);
@@ -239,7 +194,7 @@ describe( 'PaymentsComponent Test', () => {
         const targetMonth = '2019-11';
         const event = { target: { checked: false } };
         underTest.checkOptions = { '2019-10': true };
-        underTest.payments = [new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber', 'USD')];
+        underTest.payments = [ new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber' ) ];
 
         // when
         underTest.toggleCheckItem(targetMonth, event);
@@ -266,9 +221,9 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber1 = 'InvoiceNumber1';
         const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment('2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-08', true, true, invoiceNumber1, 'USD'); 
-        const payment2: Payment = new Payment('2019-09', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2, 'USD');
-        const payment3: Payment = new Payment('2019-10', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2, 'USD');
+        const payment1: Payment = new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-08', true, true, invoiceNumber1 ); 
+        const payment2: Payment = new Payment( '2019-09', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2 );
+        const payment3: Payment = new Payment( '2019-10', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2 );
         underTest.payments  = [payment1, payment2, payment3];
 
         // when

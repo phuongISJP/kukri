@@ -10,9 +10,7 @@ import { MinimumPaymentDetails, Payment } from '../../shared/models';
 import {
     datePipeMonthFormat,
     datePipeDateFormat,
-    intermediaryCurrency,
     monthlyReportDefaultFromMonthsBefore,
-    paymentMinimumAmountForUsd,
     PaymentStatus
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
@@ -34,7 +32,7 @@ export class PaymentsComponent {
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
     publisherCurrency: string;
-    payment_minimum_amount: string;
+    paymentMinimumAmount: string;
 
     isLoading: boolean;
     isFailed: boolean;
@@ -54,12 +52,20 @@ export class PaymentsComponent {
         this.searchPayments();
     }
 
-    searchPayments() {
+    getMinimumPaymentDetails(): void {
+        this.countryService.getMinimumPaymentDetails().subscribe(
+            ( minimumPaymentDetails: MinimumPaymentDetails ) => {
+                this.publisherCurrency = minimumPaymentDetails.currency;
+                this.paymentMinimumAmount = minimumPaymentDetails.minimumAmount;
+            });
+    }
+
+    searchPayments(): void {
         this.isLoading = true;
         this.isFailed = false;
-        this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ).subscribe(
+        this.getMinimumPaymentDetails();
+        this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency ).subscribe(
             ( payments: Payment[] ) => {
-                this.getMinimumPaymentDetails( this.getCurrencyFrom( payments ) );
                 this.payments = payments;
                 this.setPaymentFlags( this.payments );
                 this.checkOptions = {};
@@ -71,28 +77,6 @@ export class PaymentsComponent {
                 this.isLoading = false;
             }
         )
-    }
-
-    getCurrencyFrom( payments: Payment[] ): string {
-        return payments.length > 0 ? payments[0].currency : '';
-    }
-
-    getMinimumPaymentDetails( publisherCurrency: string ) {
-        if ( publisherCurrency == intermediaryCurrency ) {
-            this.publisherCurrency = publisherCurrency;
-            this.payment_minimum_amount = paymentMinimumAmountForUsd;
-        } else {
-            this.countryService.getMinimumPaymentDetails().subscribe(
-                ( minimumPaymentDetails: MinimumPaymentDetails ) => {
-                    this.payment_minimum_amount = minimumPaymentDetails.minimumAmount;
-                    this.publisherCurrency = minimumPaymentDetails.currency;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
-        }
     }
 
     setPaymentFlags( payments: Payment[] ): void {

@@ -10,6 +10,10 @@ import { Assert } from "../../../assert";
 import * as moment from "moment";
 
 export class MockApiService {
+    getData( path:string ): Observable<any> {
+        return null;
+    }
+
     getBinaryFileData( path: string, fileName: string, fileType: string ): Observable<any> {
         return null;
     }
@@ -67,6 +71,22 @@ describe( "PaymentsService Test", () => {
                       momentService: MomentService) => {
         underTest = new PaymentsService(apiService, localStorageService, momentService);
     }) );
+
+    it( "Method getPayments SHOULD return correct response WHEN called", () => {
+        // given
+        const fromMonth: string = '2021-03';
+        const toMonth: string = '2021-04';
+        const invoiceNumber: string = 'testInvoiceNumber';
+        const currency: string = 'USD';
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of() );
+
+        // when
+        const actual = underTest.getPayments( fromMonth, toMonth, invoiceNumber, currency );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith(
+                '/v1/publishers/me/payment?fromMonth=2021-03&toMonth=2021-04&invoiceNumber=testInvoiceNumber&currency=USD');
+    });
 
     it( "Method downloadInvoice SHOULD return correct response WHEN target date size is greater than one", () => {
         // given

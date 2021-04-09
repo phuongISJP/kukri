@@ -16,13 +16,21 @@ export class PaymentsService {
             private localStorageService: LocalStorageService,
             private momentService: MomentService) { }
 
-    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
-        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
+    /**
+     * Find the publisher payments by parameter.
+     * @param fromMonth string fromMonth - the start month of target payments
+     * @param toMonth - the end month of target payments
+     * @param invoiceNumber - the invoice number of target payments
+     * @param currency - the currency of target payments
+     * @returns {Observable<any>} the publisher payments by parameter
+     */
+    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string, currency: string): Observable<Payment[]> {
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}&currency=${currency}` );
     }
 
     /**
-     * Download invoice with chosen date periods
-     * @param {string[]} targetDates - download target dates
+     * Download invoice with chosen date periods.
+     * @param {string[]} targetInvoiceNumbers - download target dates
      * @returns {Observable<any>}
      */
     downloadInvoice( targetInvoiceNumbers: string[] ): Observable<any> {

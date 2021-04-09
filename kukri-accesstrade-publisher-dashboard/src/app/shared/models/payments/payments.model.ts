@@ -25,8 +25,7 @@ export class Payment {
             paymentDate: string,
             isLastUnpaid: boolean,
             isLastPaid: boolean,
-            invoiceNumber: string,
-            currency: string ) {
+            invoiceNumber: string ) {
         this.rewardApprovedMonth = rewardApprovedMonth;
         this.wht = wht;
         this.totalAmount = totalAmount;
@@ -39,7 +38,6 @@ export class Payment {
         this.isLastPaid = isLastPaid;
         this.invoiceNumber = invoiceNumber;
         this.vat = vat;
-        this.currency = currency;
     }
 
 }
