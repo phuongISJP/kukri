@@ -21,7 +21,7 @@ import {
     PublisherAccountService,
     LocalStorageService
 } from '../../../../shared/services';
-import { CheckboxFilterPipe } from '../../../../shared/pipes';
+import { CheckboxFilterPipe, DecodeStringPipe } from '../../../../shared/pipes';
 import { TranslateService } from '@ngx-translate/core';
 import { Response } from "@angular/http";
 import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
@@ -59,7 +59,8 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         private categoryService: CategoryService,
         private creativeService: CreativeService,
         private publisherAccountService: PublisherAccountService,
-        protected localStorageService: LocalStorageService) {
+        protected localStorageService: LocalStorageService,
+        private decodeStringPipe: DecodeStringPipe) {
         super( siteService, campaignService, campaignTabService, countryService, localStorageService);
     }
 
@@ -72,7 +73,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
         } );
 
         this.route.params.subscribe( params => {
-            this.keyword = params['name'];
+            this.keyword = this.decodeStringPipe.transform( params['name'] );
             let campaignId: number = parseInt(params['id']);
             let tab = params['tab'];
             if (campaignId && this.keyword) {
