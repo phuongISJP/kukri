@@ -52,6 +52,7 @@ describe( 'PaymentsComponent Test', () => {
     const toMonth: string = '2021-04';
     const invoiceNumber: string = 'testInvoiceNumber';
     const currency = 'USD';
+    const minimumAmount: string = '111';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -102,23 +103,6 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.searchPayments ).toHaveBeenCalled();
     });
 
-    it( 'Method getMinimumPaymentDetails SHOULD set correct currency and minimum account WHEN called', () => {
-        // given
-        const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
-        const currency: string = 'SGD';
-        const minimumAmount: string = '111';
-        minimumPaymentDetails.currency = currency;
-        minimumPaymentDetails.minimumAmount = minimumAmount;
-        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( minimumPaymentDetails ) );
-
-        // when
-        underTest.getMinimumPaymentDetails();
-
-        // then
-        expect( underTest.publisherCurrency ).toBe( currency );
-        expect( underTest.paymentMinimumAmount ).toBe( minimumAmount );
-    });
-
     it( 'Method searchPayments SHOULD set payments WHEN payments is found', () => {
         // given
         underTest.fromMonth = fromMonth;
@@ -126,7 +110,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.invoiceNumber = invoiceNumber;
         underTest.publisherCurrency = currency;
         const payments : Payment[] = [];
-        spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
+        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( createMinimumPaymentDetails() ) );
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( payments ) );
         spyOn( underTest, 'setPaymentFlags' ).and.stub();
 
@@ -136,10 +120,11 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
+        expect( underTest.publisherCurrency ).toBe( currency );
+        expect( underTest.paymentMinimumAmount ).toBe( minimumAmount );
         expect( underTest.payments ).toBe( payments );
         expect( underTest.checkOptions ).toEqual( {} );
         expect( underTest.isDownloadAllow ).toBe( false );
-        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( fromMonth, toMonth, invoiceNumber, currency );
         expect( underTest.setPaymentFlags ).toHaveBeenCalledWith( payments );
     });
@@ -149,16 +134,17 @@ describe( 'PaymentsComponent Test', () => {
         underTest.fromMonth = fromMonth;
         underTest.toMonth = toMonth;
         underTest.invoiceNumber = invoiceNumber;
-        spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
+        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( createMinimumPaymentDetails() ) );
         spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( throwError( new Error() ) );
 
         // when
         underTest.searchPayments();
 
         // then
+        expect( underTest.publisherCurrency ).toBe( currency );
+        expect( underTest.paymentMinimumAmount ).toBe( minimumAmount );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
     });
 
     it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and payment month to check options WHEN target checked is true', () => {
@@ -262,4 +248,12 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.errorMessage ).toEqual( 'Failed to download invoice' );
         expect( underTest.isLoading ).toEqual( false );
     });
+    
+
+    function createMinimumPaymentDetails() {
+        const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
+        minimumPaymentDetails.currency = currency;
+        minimumPaymentDetails.minimumAmount = minimumAmount;
+        return minimumPaymentDetails;
+    }
 });

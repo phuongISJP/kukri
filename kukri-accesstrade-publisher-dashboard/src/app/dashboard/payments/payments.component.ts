@@ -52,31 +52,28 @@ export class PaymentsComponent {
         this.searchPayments();
     }
 
-    getMinimumPaymentDetails(): void {
+    searchPayments(): void {
+        this.isLoading = true;
+        this.isFailed = false;
         this.countryService.getMinimumPaymentDetails().subscribe(
             ( minimumPaymentDetails: MinimumPaymentDetails ) => {
                 this.publisherCurrency = minimumPaymentDetails.currency;
                 this.paymentMinimumAmount = minimumPaymentDetails.minimumAmount;
-            });
-    }
-
-    searchPayments(): void {
-        this.isLoading = true;
-        this.isFailed = false;
-        this.getMinimumPaymentDetails();
-        this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency ).subscribe(
-            ( payments: Payment[] ) => {
-                this.payments = payments;
-                this.setPaymentFlags( this.payments );
-                this.checkOptions = {};
-                this.isDownloadAllow = false;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+                this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency ).subscribe(
+                    ( payments: Payment[] ) => {
+                        this.payments = payments;
+                        this.setPaymentFlags( this.payments );
+                        this.checkOptions = {};
+                        this.isDownloadAllow = false;
+                        this.isLoading = false;
+                    },
+                    error => {
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    }
+                )
             }
-        )
+        );
     }
 
     setPaymentFlags( payments: Payment[] ): void {
