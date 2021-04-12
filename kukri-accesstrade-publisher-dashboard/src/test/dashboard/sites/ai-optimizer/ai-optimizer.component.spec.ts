@@ -33,6 +33,11 @@ class MockMomentService {
     formatDateTime( momentDate: any ) {
         return '';
     }
+
+    getMomentDateDaysBefore( days: number ): string {
+        return;
+    }
+    
 }
 
 class MockSiteService {
@@ -84,22 +89,24 @@ describe( 'AiOptimizerComponent Test', () => {
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
         // given
         const startDateOfThisMonth = '1538319600000';
+        const yesterdayTime = '1538319500000';
         const fromDate = '2018-10-01';
-        const toDate = '2018-10-17';
+        const yesterday = '2018-10-16';
         spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
-        spyOn( mockMomentService, 'formatDateTime' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate );
-        spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( toDate );
+        spyOn( mockMomentService, 'getMomentDateDaysBefore' ).and.returnValue( yesterdayTime );
+        spyOn( mockMomentService, 'formatDateTime' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate )
+                                                    .withArgs(yesterdayTime).and.returnValue(yesterday);
 
         // when
         underTest.initConditions();
 
         // then
         expect( fromDate ).toBe( underTest.fromDateTime );
-        expect( toDate ).toBe( underTest.toDateTime );
+        expect( yesterday ).toBe( underTest.toDateTime );
         const conditions = underTest.conditions;
         expect ( conditions).not.toBeNull;
         expect( fromDate ).toBe( conditions.fromDate );
-        expect( toDate ).toBe( conditions.toDate );
+        expect( yesterday ).toBe( conditions.toDate );
     } );
 
     it( 'Method initDateRangePicker SHOULD work correctly WHEN called', () => {

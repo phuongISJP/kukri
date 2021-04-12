@@ -132,29 +132,37 @@ export class DateRangePickerService {
      * @return {any} Date range picker settings
      */
     generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
+        let momentDateDayBefore = this.momentService.getMomentDateDaysBefore( 1 );
         return {
             options: {
                 autoApply: true,
                 startDate: this.momentService.getMomentDate( startDate ),
-                endDate: this.momentService.getMomentDate( endDate ),
+                endDate: this.momentService.getMomentDateDaysBefore( periodTo ),
                 minDate: this.momentService.getMomentDate(aiOptimizerMinDate),
                 maxDate: this.momentService.getMomentDateDaysBefore( periodTo ),
                 dateLimit: {
                     days: periodFrom
                 },
+                ranges: {
+                    "Yesterday": [ momentDateDayBefore, momentDateDayBefore ],
+                    "Last 7 Days": [ this.momentService.getMomentDateDaysBefore( 6 ), momentDateDayBefore ],
+                    "Last 14 Days": [ this.momentService.getMomentDateDaysBefore( 13 ), momentDateDayBefore ],
+                    "Last 30 Days": [ this.momentService.getMomentDateDaysBefore( 29 ), momentDateDayBefore ],
+                    "This Week": [ this.momentService.getMomentStartDateOfThisWeek(), this.momentService.getMomentEndDateOfThisWeek() ],
+                    "Last Week": [ this.momentService.getMomentStartDateOfLatestWeeks( 1 ), this.momentService.getMomentEndDateOfLatestWeeks( 1 ) ],
+                    "This Month": [ this.momentService.getMomentStartDateOfThisMonth(), this.momentService.getMomentEndDateOfThisMonth()],
+                    "Last Month": [ this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.getMomentEndDateOfLatestMonths( 1 ) ],
+                },
                 opens: "center",
                 buttonClasses: ["btn"],
-                format: this.momentService.defaultDateTimeFormat,
+                format: this.momentService.defaultDateFormat,
                 separator: this.momentService.dateRangeSeparator,
                 locale: {
-                    format: this.momentService.dateTimeInMinuteFormat
+                    format: this.momentService.longDateFormat
                 },
-                alwaysShowCalendars: true,
-                timePicker: true,
-                timePicker24Hour: true,
-                timePickerIncrement: minutesIncrement
+                alwaysShowCalendars: true
             },
-            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.dateTimeInMinuteFormat )
+            range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
     }
 }
