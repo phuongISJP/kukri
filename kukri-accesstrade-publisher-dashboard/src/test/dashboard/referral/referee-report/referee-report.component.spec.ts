@@ -469,7 +469,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( underTest.drawCampaignTable ).toHaveBeenCalled();
     });
 
-    it( 'Method updateReportTableAndChartOnLanguageChange SHOULD set call drawTable method WHEN table option is found', () => {
+    it( 'Method updateReportTableAndChartOnLanguageChange SHOULD set call drawRefereeTable method WHEN referee table option is found', () => {
         // given
         mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
         underTest.tableRefereeOptions = new GoogleTableOptions();
@@ -480,6 +480,19 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         // then
         expect( underTest.drawRefereeTable ).toHaveBeenCalled();
+    });
+
+    it( 'Method updateReportTableAndChartOnLanguageChange SHOULD set call drawCampaignTable method WHEN campaign table option is found', () => {
+        // given
+        mockTranslateService.onLangChange = Observable.of( { lang: 'en' } );
+        underTest.tableCampaignOptions = new GoogleTableOptions();
+        spyOn( underTest, 'drawCampaignTable' ).and.stub();
+
+        // when
+        underTest.updateReportTableAndChartOnLanguageChange();
+
+        // then
+        expect( underTest.drawCampaignTable ).toHaveBeenCalled();
     });
 
     it( 'Method changePendingStatusToAll SHOULD set all to conversion status condition WHEN conversion status condition is pending', () => {

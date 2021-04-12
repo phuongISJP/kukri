@@ -231,6 +231,9 @@ export class RefereeReportComponent extends DateBasedReportComponent {
             if ( this.tableRefereeOptions ) {
                 this.drawRefereeTable();
             }
+            if ( this.tableCampaignOptions ) {
+                this.drawCampaignTable();
+            }
         } );
     }
 
