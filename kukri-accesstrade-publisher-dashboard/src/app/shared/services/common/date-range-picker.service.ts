@@ -131,7 +131,7 @@ export class DateRangePickerService {
      * @param {number} periodTo period day to
      * @return {any} Date range picker settings
      */
-    generateDateTimeInMinuteRangePickerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
+     generateDateTimeRangePickerAiOptimizerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
         let momentDateDayBefore = this.momentService.getMomentDateDaysBefore( 1 );
         return {
             options: {
