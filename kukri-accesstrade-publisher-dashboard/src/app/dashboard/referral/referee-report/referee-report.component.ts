@@ -78,7 +78,6 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     totalConversionsCount: number = 0;
     totalReward: number = 0;
     currencyCode: string = '';
-    selectAllCampaigns: string = "0";
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -102,7 +101,6 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     ngOnInit() {
         this.initConditions();
         this.loadConditions( localStorageName.refereeReport );
-        this.conditions.selectedCampaignId = this.selectAllCampaigns;
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
         this.initRefereeRegistrationDateRangePicker( this.conditions.refereeRegistrationFromDate, this.conditions.refereeRegistrationToDate );
         this.updateReportTableAndChartOnLanguageChange();
