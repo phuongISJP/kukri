@@ -48,7 +48,7 @@ export class AiOptimizerComponent implements OnInit {
 
     initConditions() {
         this.fromDateTime = this.momentService.formatDateTime( this.momentService.getMomentStartDateOfThisMonth() );
-        this.toDateTime = this.momentService.getDateTimeToday();
+        this.toDateTime = this.momentService.formatDateTime( this.momentService.getMomentDateDaysBefore( 1 ) );
         this.conditions = new AiOptimizerConditions( this.fromDateTime, this.toDateTime );
     }
 
