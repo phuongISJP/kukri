@@ -259,7 +259,22 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/referee?${parameters.join( apiParamSeparator )}` );
     }
 
-     /**
+    getRefereeCampaignReport( conditions: RefereeReportConditions, zoneId: string ): Observable<CampaignReport[]> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
+            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.periodBase}`,
+            `refereeRegistrationFromDate=` + this.createDateParameterForDays( conditions.refereeRegistrationFromDate, zoneId ),
+            `refereeRegistrationToDate=` + this.createDateParameterForDays( conditions.refereeRegistrationToDate, zoneId, 1 )];
+
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/reports/referee-campaign?${parameters.join( apiParamSeparator )}` );
+    }
+    
+    /**
      * Flattens propertyToFlatten in originalReport. For example:
      *[
      *    {
