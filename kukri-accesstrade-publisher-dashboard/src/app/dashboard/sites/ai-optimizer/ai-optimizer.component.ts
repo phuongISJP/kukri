@@ -53,7 +53,7 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {
-        this.dateRangePicker = this.dateRangePickerService.generateDateTimeInMinuteRangePickerOptions( fromDate, toDate, periodFrom, periodTo );
+        this.dateRangePicker = this.dateRangePickerService.generateDateTimeRangePickerAiOptimizerOptions( fromDate, toDate, periodFrom, periodTo );
     }
 
     onDateRangeSelected( momentRange: any ) {
