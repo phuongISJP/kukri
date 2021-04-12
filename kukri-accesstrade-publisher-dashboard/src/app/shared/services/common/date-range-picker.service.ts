@@ -124,7 +124,7 @@ export class DateRangePickerService {
         };
     }
     /**
-     * Generate the date time range in minute picker options.
+     * Generate the date time range picker ai optimizer options.
      * @param {string} Start date in format 'YYYY-MM-DD'. 
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @param {number} periodFrom period day from
@@ -148,9 +148,9 @@ export class DateRangePickerService {
                     "Last 7 Days": [ this.momentService.getMomentDateDaysBefore( 6 ), momentDateDayBefore ],
                     "Last 14 Days": [ this.momentService.getMomentDateDaysBefore( 13 ), momentDateDayBefore ],
                     "Last 30 Days": [ this.momentService.getMomentDateDaysBefore( 29 ), momentDateDayBefore ],
-                    "This Week": [ this.momentService.getMomentStartDateOfThisWeek(), this.momentService.getMomentEndDateOfThisWeek() ],
+                    "This Week": [ this.momentService.getMomentStartDateOfThisWeek(), momentDateDayBefore ],
                     "Last Week": [ this.momentService.getMomentStartDateOfLatestWeeks( 1 ), this.momentService.getMomentEndDateOfLatestWeeks( 1 ) ],
-                    "This Month": [ this.momentService.getMomentStartDateOfThisMonth(), this.momentService.getMomentEndDateOfThisMonth()],
+                    "This Month": [ this.momentService.getMomentStartDateOfThisMonth(), momentDateDayBefore],
                     "Last Month": [ this.momentService.getMomentStartDateOfLatestMonths( 1 ), this.momentService.getMomentEndDateOfLatestMonths( 1 ) ],
                 },
                 opens: "center",
