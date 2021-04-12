@@ -259,9 +259,8 @@ export class ReportService {
         return this.apiService.getData( `/v1/publishers/me/reports/referee?${parameters.join( apiParamSeparator )}` );
     }
 
-    getRefereeCampaignReport( siteId: number, conditions: RefereeReportConditions, zoneId: string ): Observable<CampaignReport[]> {
+    getRefereeCampaignReport( conditions: RefereeReportConditions, zoneId: string ): Observable<CampaignReport[]> {
         let parameters: string[] = [
-            `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.periodBase}`,

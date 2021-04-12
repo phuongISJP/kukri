@@ -78,7 +78,7 @@ class MockReportService {
         return null;
     }
 
-    getRefereeCampaignReport( siteId: number, conditions: CampaignReportConditions, zoneId: string ): Observable<CampaignReport[]> {
+    getRefereeCampaignReport( conditions: CampaignReportConditions, zoneId: string ): Observable<CampaignReport[]> {
         return null;
     }
 }
@@ -365,7 +365,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         expect( reportItems ).toBe( underTest.campaignReport );
 
-        expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( siteId, conditions, zoneId );
+        expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawCampaignTable ).toHaveBeenCalled();
         expect( underTest.drawBarChart ).toHaveBeenCalled();
@@ -388,7 +388,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( false ).toBe( underTest.isLoading );
         expect( true ).toBe( underTest.isFailed );
 
-        expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( siteId, conditions, zoneId );
+        expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
     } );
 
     it( 'Method setCurrency SHOULD call API and set currency code WHEN called', () => {

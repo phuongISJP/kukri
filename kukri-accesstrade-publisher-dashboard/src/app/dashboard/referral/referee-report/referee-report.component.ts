@@ -160,7 +160,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         }
-        this.reportService.getRefereeCampaignReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
+        this.reportService.getRefereeCampaignReport( this.conditions, this.zoneId ).subscribe(
             ( campaignReports: CampaignReport[] ) => {
                 this.campaignReport = campaignReports;
                 this.setCampaignNamesForReport( this.campaignReport );
