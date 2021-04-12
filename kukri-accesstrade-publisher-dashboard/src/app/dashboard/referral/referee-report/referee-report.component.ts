@@ -23,8 +23,7 @@ import {
     RefereeReport,
     RefereeReportDetails,
     RefereeReportConditions,
-    CampaignReport,
-    CampaignReportConditions
+    CampaignReport
 } from '../../../shared/models';
 
 import {
@@ -51,7 +50,6 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class RefereeReportComponent extends DateBasedReportComponent {
     conditions: RefereeReportConditions;
-    campaignReportConditions: CampaignReportConditions;
     periodBase = periodBase;
     refereeRegistrationDateRangePicker: any;
     report: RefereeReport[];
