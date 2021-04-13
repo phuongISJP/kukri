@@ -27,7 +27,7 @@ export class PaymentsComponent {
     reportedProblemMonth: string;
     datePipeMonthFormat: string = datePipeMonthFormat;
     datePipeDateFormat: string = datePipeDateFormat;
-    checkOptions:  { [date: string]: boolean; } = {};
+    checkOptions:  { [invoiceNumber: string]: boolean; } = {};
     errorMessage: string;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
@@ -104,15 +104,15 @@ export class PaymentsComponent {
         }
     }
 
-    toggleCheckItem( targetDate: string, event: any ): void {
+    toggleCheckItem( invoiceNumber: string, event: any ): void {
         this.isDownloadAllow = false;
-        this.checkOptions[targetDate] = event.target.checked;
+        this.checkOptions[invoiceNumber] = event.target.checked;
         if ( event.target.checked ) {
             this.isDownloadAllow = true;
             return;
         }
         for ( let payment of this.payments ) {
-            if ( this.checkOptions[payment.paymentDate] ) {
+            if ( this.checkOptions[payment.invoiceNumber] ) {
                 this.isDownloadAllow = true;
                 return;
             }
@@ -137,8 +137,10 @@ export class PaymentsComponent {
     createTargetInvoiceNumbers(): string[] {
         let targetInvoiceNumbers: string[] = [];
         for ( let payment of this.payments ) {
-            if ( targetInvoiceNumbers.indexOf( payment.invoiceNumber ) === -1 ) {
-                targetInvoiceNumbers.push( payment.invoiceNumber );
+            const invoiceNumber = payment.invoiceNumber;
+            if ( this.checkOptions[invoiceNumber]
+                && targetInvoiceNumbers.indexOf( invoiceNumber ) === -1 ) {
+                targetInvoiceNumbers.push( invoiceNumber );
             }
         }
         return targetInvoiceNumbers;

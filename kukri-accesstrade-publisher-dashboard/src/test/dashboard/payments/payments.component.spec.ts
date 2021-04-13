@@ -147,43 +147,43 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
     });
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and payment month to check options WHEN target checked is true', () => {
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and invoice number to check options WHEN target checked is true', () => {
         // given
-        const targetMonth = '2019-11';
+        const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: true } };
-        const expectedCheckOptions = { '2019-11': true };
+        const expectedCheckOptions = { 'InvoiceNumber': true };
 
         // when
-        underTest.toggleCheckItem(targetMonth, event);
+        underTest.toggleCheckItem(invoiceNumber, event);
 
         // then
         expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include payment month', () => {
+    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include invoice number', () => {
         // given
-        const targetMonth = '2019-11';
+        const invoiceNumber = 'InvoiceNumber1';
         const event = { target: { checked: false } };
-        underTest.checkOptions = { '2019-09': true };
+        underTest.checkOptions = { 'InvoiceNumber': true };
         underTest.payments = [ new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber' ) ];
 
         // when
-        underTest.toggleCheckItem(targetMonth, event);
+        underTest.toggleCheckItem(invoiceNumber, event);
 
         // then
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
-    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN target checked is false and check options do not include payment month', () => {
+    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN target checked is false and check options do not include invoice number', () => {
         // given
-        const targetMonth = '2019-11';
+        const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: false } };
-        underTest.checkOptions = { '2019-10': true };
+        underTest.checkOptions = { 'InvoiceNumber1': true };
         underTest.payments = [ new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber' ) ];
 
         // when
-        underTest.toggleCheckItem(targetMonth, event);
+        underTest.toggleCheckItem(invoiceNumber, event);
 
         // then
         expect( underTest.isDownloadAllow ).toEqual( false );
@@ -191,12 +191,12 @@ describe( 'PaymentsComponent Test', () => {
 
     it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is true', () => {
         // given
-        const targetMonth = '2019-11';
+        const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: true } };
-        const expectedCheckOptions = { '2019-11': true };
+        const expectedCheckOptions = { 'InvoiceNumber': true };
 
         // when
-        underTest.toggleCheckItem(targetMonth, event);
+        underTest.toggleCheckItem(invoiceNumber, event);
 
         // then
         expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
@@ -211,6 +211,7 @@ describe( 'PaymentsComponent Test', () => {
         const payment2: Payment = new Payment( '2019-09', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2 );
         const payment3: Payment = new Payment( '2019-10', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2 );
         underTest.payments  = [payment1, payment2, payment3];
+        underTest.checkOptions = { 'InvoiceNumber1': true, 'InvoiceNumber2': true };
 
         // when
         let actual = underTest.createTargetInvoiceNumbers();
