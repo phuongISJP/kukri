@@ -50,7 +50,7 @@
                           <td class="text-center">
                             <div class="ui-checkbox ui-checkbox-success" *ngIf="payment.status != paymentStatus.unpaid && payment.paidAmount > 0">
                               <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="toggleCheckItem(payment.paymentDate, $event)" >
+                                <input type="checkbox" (change)="toggleCheckItem(payment.invoiceNumber, $event)" >
                                 <span></span>
                               </label>
                             </div>
