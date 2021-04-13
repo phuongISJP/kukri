@@ -101,7 +101,7 @@ describe( 'DecisionTreeService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/decision-tree?siteId=1&fromDate=2020-01-19&toDate=2020-01-19&kpiType=CVR&campaignId=11' );
 
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
-        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+        expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 0 );
     } );
 
     function createAiOptimizerConditions( fromDate: string, toDate: string, campaignId: string ): AiOptimizerConditions {

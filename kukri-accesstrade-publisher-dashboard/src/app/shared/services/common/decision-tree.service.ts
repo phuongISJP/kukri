@@ -86,7 +86,7 @@ export class DecisionTreeService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
-            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
+            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 0 ),
             `kpiType=` + conditions.selectedKpiBase];
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
