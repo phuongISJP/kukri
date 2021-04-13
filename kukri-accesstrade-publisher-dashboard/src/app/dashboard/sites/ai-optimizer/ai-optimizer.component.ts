@@ -17,8 +17,8 @@ export class AiOptimizerComponent implements OnInit {
     selectedCampaign: Item = null;
     hasCampaignChildren: boolean = hasCampaignChildren;
     dateRangePicker: any;
-    fromDateTime: string = "";
-    toDateTime: string = "";
+    fromDate: string = "";
+    toDate: string = "";
     isLoading: boolean;
     isFailed: boolean;
     conditions: any;
@@ -47,9 +47,9 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     initConditions() {
-        this.fromDateTime = this.momentService.formatDateTime( this.momentService.getMomentStartDateOfThisMonth() );
-        this.toDateTime = this.momentService.formatDateTime( this.momentService.getMomentDateDaysBefore( 1 ) );
-        this.conditions = new AiOptimizerConditions( this.fromDateTime, this.toDateTime );
+        this.fromDate = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        this.toDate = this.momentService.formatDate( this.momentService.getMomentDateDaysBefore( 1 ) );
+        this.conditions = new AiOptimizerConditions( this.fromDate, this.toDate );
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {
@@ -57,10 +57,10 @@ export class AiOptimizerComponent implements OnInit {
     }
 
     onDateRangeSelected( momentRange: any ) {
-        this.fromDateTime = this.momentService.formatDateTime( momentRange.start );
-        this.toDateTime = this.momentService.formatDateTime( momentRange.end );
-        this.conditions.fromDate = this.fromDateTime;
-        this.conditions.toDate = this.toDateTime;
+        this.fromDate = this.momentService.formatDate( momentRange.start );
+        this.toDate = this.momentService.formatDate( momentRange.end );
+        this.conditions.fromDate = this.fromDate;
+        this.conditions.toDate = this.toDate;
         this.isDecisionTreeDisplayed = false;
     }
 

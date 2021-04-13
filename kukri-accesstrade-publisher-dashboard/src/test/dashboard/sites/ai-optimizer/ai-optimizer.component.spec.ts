@@ -30,7 +30,7 @@ class MockMomentService {
     getDateTimeToday(): string {
         return '';
     }
-    formatDateTime( momentDate: any ) {
+    formatDate( momentDate: any, dateFormat: string = 'YYYY-MM-DD' ) {
         return '';
     }
 
@@ -94,15 +94,15 @@ describe( 'AiOptimizerComponent Test', () => {
         const yesterday = '2018-10-16';
         spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
         spyOn( mockMomentService, 'getMomentDateDaysBefore' ).and.returnValue( yesterdayTime );
-        spyOn( mockMomentService, 'formatDateTime' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate )
+        spyOn( mockMomentService, 'formatDate' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate )
                                                     .withArgs(yesterdayTime).and.returnValue(yesterday);
 
         // when
         underTest.initConditions();
 
         // then
-        expect( fromDate ).toBe( underTest.fromDateTime );
-        expect( yesterday ).toBe( underTest.toDateTime );
+        expect( fromDate ).toBe( underTest.fromDate );
+        expect( yesterday ).toBe( underTest.toDate );
         const conditions = underTest.conditions;
         expect ( conditions).not.toBeNull;
         expect( fromDate ).toBe( conditions.fromDate );
@@ -123,7 +123,7 @@ describe( 'AiOptimizerComponent Test', () => {
         expect( underTest.dateRangePicker ).toBe( 1 );
     } );
 
-    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDateTime method WHEN called', () => {
+    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {
         // given
         underTest.conditions = new AiOptimizerConditions( '', '' );
         let momentRange: any = {};
@@ -132,7 +132,7 @@ describe( 'AiOptimizerComponent Test', () => {
         let expectedFromDate: string = '2019-05-01';
         let expectedToDate: string = '2019-06-01';
 
-        spyOn( mockMomentService, 'formatDateTime' ).and.callFake(( time: string ) => {
+        spyOn( mockMomentService, 'formatDate' ).and.callFake(( time: string ) => {
             if ( time == momentRange.start ) {
                 return expectedFromDate;
             } else if ( time == momentRange.end ) {
@@ -144,11 +144,11 @@ describe( 'AiOptimizerComponent Test', () => {
         underTest.onDateRangeSelected( momentRange );
 
         // then
-        expect( momentRange.start ).toBe( underTest.fromDateTime );
-        expect( momentRange.end ).toBe( underTest.toDateTime );
+        expect( momentRange.start ).toBe( underTest.fromDate );
+        expect( momentRange.end ).toBe( underTest.toDate );
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
-        expect( mockMomentService.formatDateTime ).toHaveBeenCalledTimes( 2 );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
     } );
 
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN API call is successful', () => {
