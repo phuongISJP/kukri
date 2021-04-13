@@ -16,7 +16,8 @@ import {
     LocalStorageService,
     PublisherAccountService,
     campaignTab,
-    Tab
+    Tab,
+    DecodeStringPipe
 } from '../../../../../app';
 
 import { Observable } from 'rxjs';
@@ -79,6 +80,10 @@ class MockPublisherAccountService {
     isGlobalPublisher(): Observable<boolean> { return null };
 }
 
+class MockDecodeStringPipe {
+    transform(): string { return null }
+};
+
 describe( 'CampaignAdvancedSearchComponent Test', () => {
     let underTest: CampaignAdvancedSearchComponent;
     let mockActivatedRoute = new MockActivatedRoute();
@@ -93,6 +98,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
     const mockCreativeService = new MockCreativeService();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockDecodeStringPipe = new MockDecodeStringPipe();
 
     beforeEach(() => {
 
@@ -120,7 +126,8 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
                 { provide: CategoryService, useValue: mockCategoryService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: DecodeStringPipe, useValue: mockDecodeStringPipe }
             ]
         } ).compileComponents();
     } );
@@ -238,6 +245,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const category = "category";
         const campaignID = 15;
         const siteId = 123;
+        const name = 'name';
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
@@ -245,6 +253,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         spyOn( underTest, 'search' ).and.stub();
         spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockDecodeStringPipe, 'transform' ).and.returnValue( name );
 
         // when
         underTest.ngOnInit();
@@ -253,6 +262,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.checkGlobalPublisher ).toHaveBeenCalled();
         expect( underTest.search ).toHaveBeenCalled();
         expect( underTest.showCampaignWithDefaultTab ).toHaveBeenCalledWith( campaignID, siteId );
+        expect( underTest.keyword ).toEqual(name);
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error and isCountrySelectionEnabled is false and tab param does not exist', () => {
@@ -262,6 +272,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const category = "category";
         const campaignID = 15;
         const siteId = 123;
+        const name = 'name';
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
@@ -270,6 +281,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();
         spyOn( underTest, 'showCampaignWithTab' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockDecodeStringPipe, 'transform' ).and.returnValue( name );
 
         // when
         underTest.ngOnInit();
@@ -279,6 +291,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.search ).toHaveBeenCalled();
         expect( underTest.showCampaignWithDefaultTab ).toHaveBeenCalledWith( campaignID, siteId );
         expect( underTest.showCampaignWithTab ).not.toHaveBeenCalled();
+        expect( underTest.keyword ).toEqual(name);
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN not occurred error and tab param exist', () => {
@@ -296,6 +309,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const category = "category";
         const campaignID = 15;
         const siteId = 123;
+        const name = 'name';
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
@@ -304,7 +318,8 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();
         spyOn( underTest, 'showCampaignWithTab' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-
+        spyOn( mockDecodeStringPipe, 'transform' ).and.returnValue( name );
+ 
         // when
         underTest.ngOnInit();
 
@@ -313,6 +328,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         expect( underTest.search ).toHaveBeenCalled();
         expect( underTest.showCampaignWithTab ).toHaveBeenCalledWith( campaignID, tab, siteId);
         expect( underTest.showCampaignWithDefaultTab ).not.toHaveBeenCalled();
+        expect( underTest.keyword ).toEqual(name);
     } );
 
     it( 'Method checkGlobalPublisher SHOULD call setCountries WHEN isGlobalPublisher is true', () => {
