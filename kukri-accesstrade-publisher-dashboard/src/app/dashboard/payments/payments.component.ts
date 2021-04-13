@@ -1,17 +1,17 @@
 import { Component } from '@angular/core';
 
 import {
-    PaymentsService,
-    MomentService,
+    CountryService,
     DateRangePickerService,
-    CountryService
+    MomentService,
+    PaymentsService
 } from '../../shared/services';
-import { Payment, MinimumPaymentDetails } from '../../shared/models';
+import { MinimumPaymentDetails, Payment } from '../../shared/models';
 import {
-    PaymentStatus,
-    monthlyReportDefaultFromMonthsBefore,
     datePipeMonthFormat,
     datePipeDateFormat,
+    monthlyReportDefaultFromMonthsBefore,
+    PaymentStatus
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
 
@@ -31,13 +31,15 @@ export class PaymentsComponent {
     errorMessage: string;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
-    minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
-    // Others
+    publisherCurrency: string;
+    paymentMinimumAmount: string;
+
     isLoading: boolean;
     isFailed: boolean;
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
+
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -47,40 +49,34 @@ export class PaymentsComponent {
 
     ngOnInit() {
         this.initMonthRangePicker();
+        this.searchPayments();
+    }
+
+    searchPayments(): void {
         this.isLoading = true;
-        forkJoin( [this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber ), this.countryService.getMinimumPaymentDetails()] )
-            .subscribe( data => {
-                this.payments = data[0];
-                this.setPaymentFlags(this.payments);
-                this.minimumPaymentDetails = data[1];
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
+        this.isFailed = false;
+        this.countryService.getMinimumPaymentDetails().subscribe(
+            ( minimumPaymentDetails: MinimumPaymentDetails ) => {
+                this.publisherCurrency = minimumPaymentDetails.currency;
+                this.paymentMinimumAmount = minimumPaymentDetails.minimumAmount;
+                this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency ).subscribe(
+                    ( payments: Payment[] ) => {
+                        this.payments = payments;
+                        this.setPaymentFlags( this.payments );
+                        this.checkOptions = {};
+                        this.isDownloadAllow = false;
+                        this.isLoading = false;
+                    },
+                    error => {
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    }
+                )
             }
         );
     }
 
-    searchPayments() {
-        this.isLoading = true;
-        this.isFailed = false;
-        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(
-            (payments: Payment[]) => {
-                this.payments = payments;
-                this.setPaymentFlags(this.payments);
-                this.checkOptions = {};
-                this.isDownloadAllow = false;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        )
-    }
-    
-    private setPaymentFlags( payments: Payment[] ): void {
+    setPaymentFlags( payments: Payment[] ): void {
         this.hasReportedProblem = false;
         let hasLastUnpaid: boolean = false;
         let paidMonths: Array<string> = new Array<string>();
@@ -158,5 +154,4 @@ export class PaymentsComponent {
         this.fromMonth = this.momentService.formatMonth( momentRange.start );
         this.toMonth = this.momentService.formatMonth( momentRange.end );
     }
-
 }
