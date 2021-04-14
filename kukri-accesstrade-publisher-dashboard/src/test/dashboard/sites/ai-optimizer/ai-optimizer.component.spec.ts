@@ -16,7 +16,7 @@ class MockCampaignService {
 }
 
 class MockDateRangePickerService {
-    generateDateTimeRangePickerAiOptimizerOptions(): void { }
+    generateDateRangePickerAiOptimizerOptions(): void { }
 }
 
 class MockMomentService {
@@ -113,13 +113,13 @@ describe( 'AiOptimizerComponent Test', () => {
         // given
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
-        spyOn( mockDateRangePickerService, 'generateDateTimeRangePickerAiOptimizerOptions' ).withArgs( fromDate, toDate, periodFrom, periodTo ).and.returnValue( 1 );
+        spyOn( mockDateRangePickerService, 'generateDateRangePickerAiOptimizerOptions' ).withArgs( fromDate, toDate, periodFrom, periodTo ).and.returnValue( 1 );
 
         // when
         underTest.initDateRangePicker( fromDate, toDate );
 
         // then
-        expect( mockDateRangePickerService.generateDateTimeRangePickerAiOptimizerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
+        expect( mockDateRangePickerService.generateDateRangePickerAiOptimizerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
         expect( underTest.dateRangePicker ).toBe( 1 );
     } );
 

@@ -124,14 +124,14 @@ export class DateRangePickerService {
         };
     }
     /**
-     * Generate the date time range picker ai optimizer options.
+     * Generate the date range picker ai optimizer options.
      * @param {string} Start date in format 'YYYY-MM-DD'. 
      * @param {string} End date in format 'YYYY-MM-DD'.
      * @param {number} periodFrom period day from
      * @param {number} periodTo period day to
      * @return {any} Date range picker settings
      */
-     generateDateTimeRangePickerAiOptimizerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
+     generateDateRangePickerAiOptimizerOptions( startDate: string, endDate: string, periodFrom: number, periodTo: number): any {
         let momentDateDayBefore = this.momentService.getMomentDateDaysBefore( 1 );
         return {
             options: {
