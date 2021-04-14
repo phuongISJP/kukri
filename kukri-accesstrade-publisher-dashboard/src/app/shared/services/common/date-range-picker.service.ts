@@ -145,9 +145,9 @@ export class DateRangePickerService {
                 },
                 ranges: {
                     "Yesterday": [ momentDateDayBefore, momentDateDayBefore ],
-                    "Last 7 Days": [ this.momentService.getMomentDateDaysBefore( 6 ), momentDateDayBefore ],
-                    "Last 14 Days": [ this.momentService.getMomentDateDaysBefore( 13 ), momentDateDayBefore ],
-                    "Last 30 Days": [ this.momentService.getMomentDateDaysBefore( 29 ), momentDateDayBefore ],
+                    "Last 7 Days": [ this.momentService.getMomentDateDaysBefore( 7 ), momentDateDayBefore ],
+                    "Last 14 Days": [ this.momentService.getMomentDateDaysBefore( 14 ), momentDateDayBefore ],
+                    "Last 30 Days": [ this.momentService.getMomentDateDaysBefore( 30 ), momentDateDayBefore ],
                     "This Week": [ this.momentService.getMomentStartDateOfThisWeek(), momentDateDayBefore ],
                     "Last Week": [ this.momentService.getMomentStartDateOfLatestWeeks( 1 ), this.momentService.getMomentEndDateOfLatestWeeks( 1 ) ],
                     "This Month": [ this.momentService.getMomentStartDateOfThisMonth(), momentDateDayBefore],
