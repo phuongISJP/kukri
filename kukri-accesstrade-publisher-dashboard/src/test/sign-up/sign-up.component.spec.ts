@@ -20,6 +20,7 @@ import { LocalizationService } from "../../app/shared/services/common/localizati
 import { LocalStorageService } from "../../app/shared/services/common/local-storage.service";
 import { Renderer2 } from '@angular/core';
 import { promise } from 'selenium-webdriver';
+import { throwError } from "rxjs/index";
 
 export class MockRouter {
     navigate(): void { }
@@ -253,7 +254,7 @@ describe( 'SignUpComponent Test', () => {
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( false );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
         //spyOn( underTest, 'sendSignupCoperationRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( new Error ) );
+        spyOn( underTest, 'fetch' ).and.returnValue(  throwError( '' )  );
 
         // when
         underTest.signUpCorporation();
@@ -289,7 +290,7 @@ describe( 'SignUpComponent Test', () => {
         const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
         //spyOn( underTest, 'sendSignUpIndividualRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( new Error ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError("error") );
 
         // when
         underTest.signUpIndividual();

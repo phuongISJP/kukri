@@ -129,9 +129,9 @@ export class SignUpComponent {
 
     signUpIndividual() {
         this.isLoading = true;
-        fetch( this.getFullSiteUrl(), { mode: 'no-cors' } ).then( response => {
-            this.sendSignUpIndividualRequest();
-        },
+        this.fetch().subscribe( response => {
+                this.sendSignUpIndividualRequest();
+            },
             error => {
                 this.isLoading = false;
                 this.isFailedAccessUrl = true;
