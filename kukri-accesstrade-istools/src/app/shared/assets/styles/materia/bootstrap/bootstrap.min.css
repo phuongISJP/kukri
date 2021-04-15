@@ -5738,3 +5738,9 @@ button.close {
     display: none !important;
   }
 }
+
+@Media (min-width: 768px) {
+  .ten-columns > .col-md-2 {
+    width: 20%;
+  }
+}
