@@ -3,7 +3,7 @@ import { Response, ResponseOptions } from "@angular/http";
 import { Router } from '@angular/router';
 import { CreateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/create-site/create-site.component';
 import { SiteService, CategoryService, Site, ItemGroup } from '../../../../../app';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 
 class MockRouter {
     navigate(): void { };
@@ -70,7 +70,7 @@ describe( 'CreateSiteComponent Test', () => {
         underTest.site.url = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError("error") );
 
         // when
         underTest.create();
