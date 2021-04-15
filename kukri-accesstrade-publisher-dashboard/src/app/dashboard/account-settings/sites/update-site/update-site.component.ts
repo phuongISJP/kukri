@@ -42,6 +42,9 @@ export class UpdateSiteComponent {
     isFailed: boolean = false;
     isFailedAccessUrl = false;
 
+    httpsFacebookUrl: string = facebookUrl;
+    httpFacebookUrl: string = 'http://facebook.com/';
+
     constructor(
         private router: Router,
         private route: ActivatedRoute,
@@ -103,6 +106,7 @@ export class UpdateSiteComponent {
     }
 
     update() {
+        console.log("update: ",this.site.url);
         this.isLoading = true;
         if ( this.isFaceBookUrl( this.site.url ) ) {
             this.sendUpdateRequest();
@@ -158,6 +162,6 @@ export class UpdateSiteComponent {
     }
 
     isFaceBookUrl( siteUrl: string ): boolean {
-        return siteUrl.startsWith( facebookUrl );
+        return siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl );
     }
 }

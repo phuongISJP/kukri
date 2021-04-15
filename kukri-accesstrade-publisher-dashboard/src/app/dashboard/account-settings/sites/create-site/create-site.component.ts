@@ -42,6 +42,9 @@ export class CreateSiteComponent {
     isFailed: boolean = false;
     isFailedAccessUrl: boolean = false;
 
+    httpsFacebookUrl: string = facebookUrl;
+    httpFacebookUrl: string = 'http://facebook.com/';
+
     constructor(
         private router: Router,
         private siteService: SiteService,
@@ -116,7 +119,7 @@ export class CreateSiteComponent {
         this.isFailedAccessUrl = false;
     }
 
-    isFaceBookUrl( siteUrl: string ) :boolean {
-        return siteUrl.startsWith( facebookUrl );
+    isFaceBookUrl( siteUrl: string ): boolean {
+        return siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl );
     }
 }

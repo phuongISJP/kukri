@@ -129,7 +129,7 @@ export class SignUpComponent {
 
     signUpIndividual() {
         this.isLoading = true;
-        fetch( this.getFullSiteUrl(), { mode: 'no-cors' } ).then( response => {
+        this.fetch().subscribe( response => {
             this.sendSignUpIndividualRequest();
         },
             error => {
@@ -176,7 +176,7 @@ export class SignUpComponent {
                     this.isFailed = true;
                     this.isLoading = false;
                 }
-            );
+                 );
         } );
     }
 

@@ -252,14 +252,14 @@ describe( 'SignUpComponent Test', () => {
         const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( false );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
-        //spyOn( underTest, 'sendSignupCoperationRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( new Error ) );
+        spyOn( underTest, 'sendSignupCoperationRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue(  Observable.throw( new Error( 'error' ) ) );
 
         // when
         underTest.signUpCorporation();
 
         // then
-        //expect( underTest.sendSignupCoperationRequest ).not.toHaveBeenCalled();
+        expect( underTest.sendSignupCoperationRequest ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
@@ -288,14 +288,14 @@ describe( 'SignUpComponent Test', () => {
         underTest.isFailedAccessUrl = false;
         const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
-        //spyOn( underTest, 'sendSignUpIndividualRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( new Error ) );
+        spyOn( underTest, 'sendSignUpIndividualRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
         underTest.signUpIndividual();
 
         // then
-        //expect( underTest.sendSignUpIndividualRequest ).not.toHaveBeenCalled();
+        expect( underTest.sendSignUpIndividualRequest ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
@@ -314,8 +314,8 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpIndividual();
 
         // then
-        expect( underTest.sendSignUpIndividualRequest ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
+        expect( underTest.sendSignUpIndividualRequest ).toHaveBeenCalled();
     } );
 
     it( 'Method sendSignupCoperationRequest SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
@@ -1073,7 +1073,6 @@ describe( 'SignUpComponent Test', () => {
         underTest.isAgreed = true;
         underTest.isFailedAccessUrl = false;
         spyOn( underTest, 'hasWebsiteOrBlog').and.returnValue(true);
-
 
         // when
         const actual = underTest.isInvalidSignUpIndividual( siteNameError, siteUrlError, fullSiteUrlError, facebookUserNameError, firstNameError, lastNameError, emailError, passwordError );

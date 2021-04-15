@@ -75,7 +75,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.site.url = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( new Error ) );
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.throw( new Error( 'error' ) ));
 
         // when
         underTest.update();
@@ -143,7 +143,7 @@ describe( 'UpdateSiteComponent Test', () => {
         const site: Site = new Site();
         underTest.site = site;
         setUpData();
-        spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ));
 
         // when
         underTest.sendUpdateRequest();
@@ -153,15 +153,26 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method isFaceBookUrl SHOULD return true WHEN url start with facebook', () => {
+    it( 'Method isFaceBookUrl SHOULD return true WHEN url start with https facebook url', () => {
         // given
         const facebookUrl = 'https://facebook.com/test123';
 
         // when
-        const actual = underTest.isFaceBookUrl(facebookUrl);
+        const actual = underTest.isFaceBookUrl( facebookUrl );
 
-         // then
-         expect(actual).toBeTruthy;
+        // then
+        expect( actual ).toBeTruthy;
+    } );
+
+    it( 'Method isFaceBookUrl SHOULD return true WHEN url start with http facebook url', () => {
+        // given
+        const facebookUrl = 'http://facebook.com/test123';
+
+        // when
+        const actual = underTest.isFaceBookUrl( facebookUrl );
+
+        // then
+        expect( actual ).toBeTruthy;
     } );
 
     it( 'Method isFaceBookUrl SHOULD return false WHEN url does not start with facebook', () => {
@@ -169,10 +180,10 @@ describe( 'UpdateSiteComponent Test', () => {
         const notFacebookUrl = 'https://test.com';
 
         // when
-        const actual = underTest.isFaceBookUrl(notFacebookUrl);
+        const actual = underTest.isFaceBookUrl( notFacebookUrl );
 
-         // then
-         expect(actual).toBeFalsy;
+        // then
+        expect( actual ).toBeFalsy;
     } );
 
     function setUpData() {
