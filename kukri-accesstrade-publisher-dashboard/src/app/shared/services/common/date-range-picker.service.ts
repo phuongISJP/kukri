@@ -137,7 +137,7 @@ export class DateRangePickerService {
             options: {
                 autoApply: true,
                 startDate: this.momentService.getMomentDate( startDate ),
-                endDate: this.momentService.getMomentDateDaysBefore( periodTo ),
+                endDate: this.momentService.getMomentDate( endDate ),
                 minDate: this.momentService.getMomentDate(aiOptimizerMinDate),
                 maxDate: this.momentService.getMomentDateDaysBefore( periodTo ),
                 dateLimit: {
