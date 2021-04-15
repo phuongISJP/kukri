@@ -27,13 +27,13 @@ import {
     JwtService,
     LocalizationService,
     LocalStorageService,
-    SiteService,
     StringService,
 } from '../shared/services';
 import { env } from '../../environments/environment';
 import { localStorageName } from "../shared/constants/local-storage";
 import { defaultLanguageByCountryCode } from "../shared/constants/common";
 import { Item } from "../shared/models/common/item.model";
+import { Observable } from 'rxjs';
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -76,7 +76,6 @@ export class SignUpComponent {
                  private authService: AuthService,
                  private countryService: CountryService,
                  private campaignService: CampaignService,
-                 private siteService: SiteService,
                  private localStorageService: LocalStorageService,
                  private localizationService: LocalizationService,
                  private jwtService: JwtService,
@@ -110,64 +109,75 @@ export class SignUpComponent {
 
     signUpCorporation() {
         this.isLoading = true;
-        this.isFailed = false;
-        this.siteService.isAccessibleUrl( this.getFullSiteUrl() ).subscribe(
-            ( isAccessible: boolean ) => {
-                if ( isAccessible ) {
-                    this.executeGrecaptcha().then( token => {
-                        let account: SignUpCorporation = new SignUpCorporation();
-                        account.corporateName = this.corporateName;
-                        account.email = this.email;
-                        account.password = this.stringService.hashMd5( this.password );
-                        account.agencyId = this.getAgencyId();
-                        account.countryCode = this.selectedCountryCode;
-                        account.token = token;
-                        account.utmSource = this.getUtmSource();
-                        account.referralId = this.getReferralId();
-                        account.siteUrl = this.fullSiteUrl;
-                        account.siteName = this.siteName;
-                        account.referralUrl = this.localStorageService.getStringItem( localStorageName.referralUrl );
-
-                        this.authService.signUpCorporation( account ).subscribe(
-                            ( isSignedUp: boolean ) => {
-                                this.signIn( account.email, this.password );
-                            },
-                            error => {
-                                this.isFailed = true;
-                                this.isLoading = false;
-                            }
-                        );
-                    } );
-                } else {
+        if ( this.hasWebsiteOrBlog() ) {
+            this.sendSignupCoperationRequest();
+        } else {
+            this.fetch().subscribe( response => {
+                this.sendSignupCoperationRequest();
+            },
+                error => {
                     this.isLoading = false;
                     this.isFailedAccessUrl = true;
                 }
-            } );
+            );
+        }
+    }
+
+    fetch() : Observable<any> {
+        return Observable.from(fetch( this.getFullSiteUrl(), { mode: 'no-cors' } ));
     }
 
     signUpIndividual() {
         this.isLoading = true;
-        this.isFailed = false;
-        this.siteService.isAccessibleUrl( this.getFullSiteUrl() ).subscribe(
-            ( isAccessible: boolean ) => {
-                if ( isAccessible ) {
-                    this.executeGrecaptcha().then( token => {
-                        let account: SignUpIndividual = this.createSignUpIndividual( token );
-                        this.authService.signUpIndividual( account ).subscribe(
-                            ( isSignedUp: boolean ) => {
-                                this.signIn( account.email, this.password );
-                            },
-                            error => {
-                                this.isFailed = true;
-                                this.isLoading = false;
-                            }
-                        );
-                    } );
-                } else {
-                    this.isLoading = false;
-                    this.isFailedAccessUrl = true;
-                }
+        fetch( this.getFullSiteUrl(), { mode: 'no-cors' } ).then( response => {
+            this.sendSignUpIndividualRequest();
+        },
+            error => {
+                this.isLoading = false;
+                this.isFailedAccessUrl = true;
             } );
+    }
+
+    sendSignupCoperationRequest() {
+        this.isFailed = false;
+        this.executeGrecaptcha().then( token => {
+            let account: SignUpCorporation = new SignUpCorporation();
+            account.corporateName = this.corporateName;
+            account.email = this.email;
+            account.password = this.stringService.hashMd5( this.password );
+            account.agencyId = this.getAgencyId();
+            account.countryCode = this.selectedCountryCode;
+            account.token = token;
+            account.utmSource = this.getUtmSource();
+            account.referralId = this.getReferralId();
+            account.siteUrl = this.fullSiteUrl;
+            account.siteName = this.siteName;
+            account.referralUrl = this.localStorageService.getStringItem( localStorageName.referralUrl );
+
+            this.authService.signUpCorporation( account ).subscribe(
+                ( isSignedUp: boolean ) => {
+                    this.signIn( account.email, this.password );
+                }, error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                } );
+        } );
+    }
+
+    sendSignUpIndividualRequest() {
+        this.isFailed = false;
+        this.executeGrecaptcha().then( token => {
+            let account: SignUpIndividual = this.createSignUpIndividual( token );
+            this.authService.signUpIndividual( account ).subscribe(
+                ( isSignedUp: boolean ) => {
+                    this.signIn( account.email, this.password );
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
+        } );
     }
 
     getAgencyId(): string {

@@ -1,4 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
+import { Response, ResponseOptions } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
 import { UpdateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/update-site/update-site.component';
 import { SiteService, CategoryService, Site, ItemGroup } from '../../../../../app';
@@ -12,7 +13,6 @@ class MockActivatedRoute {
 }
 
 class MockSiteService {
-    isAccessibleUrl() { };
     updateSite() { };
 }
 
@@ -54,37 +54,68 @@ describe( 'UpdateSiteComponent Test', () => {
             underTest = new UpdateSiteComponent( router, activatedRoute, siteService, categoryService );
         } ) );
 
-    it( 'Method update SHOULD not update site WHEN url is not accessable ', () => {
+    it( 'Method update SHOULD call sendUpdateRequest method WHEN url start with facebook', () => {
         // given
-        setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
-        spyOn( mockSiteService, 'updateSite' ).and.stub();
+        underTest.isFailedAccessUrl = false;
+        underTest.site.url = 'https://facebook.com/test123';
+        spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( true );
+        spyOn( underTest, 'sendUpdateRequest' ).and.stub();
 
         // when
         underTest.update();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( mockSiteService.updateSite ).not.toHaveBeenCalled();
+        expect( underTest.sendUpdateRequest ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+    } );
+
+    it( 'Method update SHOULD not call sendUpdateRequest WHEN url does not start with facebook but not accessible', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        underTest.site.url = 'https://www.wrong.test.jp.rk';
+        spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
+        spyOn( underTest, 'sendUpdateRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( new Error ) );
+
+        // when
+        underTest.update();
+
+        // then
+        expect( underTest.sendUpdateRequest ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy;
         expect( underTest.isLoading ).toBeFalsy;
     } );
 
-    it( 'Method update SHOULD redirect to account setting WHEN url is accessable and update site successfully', () => {
+    it( 'Method update SHOULD call sendUpdateRequest WHEN url does not start with facebook and accessible', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        underTest.site.url = 'https://www.google.com';
+        const response =  new Response( new ResponseOptions() );
+        response.status = 200;
+        spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
+        spyOn( underTest, 'sendUpdateRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
+
+        // when
+        underTest.update();
+
+        // then
+        expect( underTest.sendUpdateRequest ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+    } );
+
+    it( 'Method sendUpdateRequest SHOULD redirect to account setting WHEN update site successfully', () => {
         // given
         const site: Site = new Site();
         site.id = id;
         underTest.site = site;
         setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.of( site ) );
 
         // when
-        underTest.update();
+        underTest.sendUpdateRequest();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/show', id] );
         expect( underTest.site.categories.length ).toBe(1);
@@ -92,44 +123,59 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( underTest.site.categories[0].value ).toBe(itemValue);
     } );
 
-    it( 'Method update SHOULD not redirect to account setting WHEN url is accessable but failed to update site', () => {
+    it( 'Method sendUpdateRequest SHOULD not redirect to account setting WHEN failed to update site', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
         setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.of( site ) );
 
         // when
-        underTest.update();
+        underTest.sendUpdateRequest();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method update SHOULD not redirect to account setting WHEN url is accessable but error occured', () => {
+    it( 'Method sendUpdateRequest SHOULD not redirect to account setting WHEN error occured', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
         setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockSiteService, 'updateSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
-        underTest.update();
+        underTest.sendUpdateRequest();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
+    it( 'Method isFaceBookUrl SHOULD return true WHEN url start with facebook', () => {
+        // given
+        const facebookUrl = 'https://facebook.com/test123';
+
+        // when
+        const actual = underTest.isFaceBookUrl(facebookUrl);
+
+         // then
+         expect(actual).toBeTruthy;
+    } );
+
+    it( 'Method isFaceBookUrl SHOULD return false WHEN url does not start with facebook', () => {
+        // given
+        const notFacebookUrl = 'https://test.com';
+
+        // when
+        const actual = underTest.isFaceBookUrl(notFacebookUrl);
+
+         // then
+         expect(actual).toBeFalsy;
+    } );
+
     function setUpData() {
-        underTest.isFailedAccessUrl = false;
         underTest.site.url = siteURL;
         underTest.selectedType.name = type;
         underTest.selectedTraffic.name = traffic;

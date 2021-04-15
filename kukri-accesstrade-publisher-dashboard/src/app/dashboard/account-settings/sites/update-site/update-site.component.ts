@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
 import {
     hasCategoryChildren,
     siteCategoryLimit,
@@ -103,35 +104,45 @@ export class UpdateSiteComponent {
 
     update() {
         this.isLoading = true;
-        this.isFailed = false;
-
-        this.siteService.isAccessibleUrl( this.site.url ).subscribe(
-            ( isAccessible: boolean ) => {
-                if ( isAccessible ) {
-                    this.site.type = this.selectedType.name;
-                    this.site.traffic = this.selectedTraffic.name;
-                    this.site.leadGeneration = this.selectedLeadGeneration.name;
-                    this.site.categories = [];
-                    this.site.categories = this.selectedCategories.map( item => new Item( item.name, item.value ) );
-                    this.siteService.updateSite( this.site ).subscribe(
-                        ( updatedSite: Site ) => {
-                            if ( updatedSite && updatedSite.id > 0 ) {
-                                this.router.navigate( ['/dashboard/account-settings/sites/show', updatedSite.id] );
-                            } else {
-                                this.isFailed = true;
-                                this.isLoading = false;
-                            }
-                        },
-                        error => {
-                            this.isFailed = true;
-                            this.isLoading = false;
-                        }
-                    );
-                } else {
+        if ( this.isFaceBookUrl( this.site.url ) ) {
+            this.sendUpdateRequest();
+        } else {
+            this.fetch().subscribe( response => {
+                this.sendUpdateRequest();
+            },
+                error => {
                     this.isFailedAccessUrl = true;
                     this.isLoading = false;
                 }
-            } );
+            );
+        }
+    }
+
+    fetch(): Observable<any> {
+        return Observable.from( fetch( this.site.url, { mode: 'no-cors' } ) );
+    }
+
+    sendUpdateRequest(){
+        this.isFailed = false;
+        this.site.type = this.selectedType.name;
+        this.site.traffic = this.selectedTraffic.name;
+        this.site.leadGeneration = this.selectedLeadGeneration.name;
+        this.site.categories = [];
+        this.site.categories = this.selectedCategories.map( item => new Item( item.name, item.value ) );
+        this.siteService.updateSite( this.site ).subscribe(
+            ( updatedSite: Site ) => {
+                if ( updatedSite && updatedSite.id > 0 ) {
+                    this.router.navigate( ['/dashboard/account-settings/sites/show', updatedSite.id] );
+                } else {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
 
     onTrafficChanged( selectedTraffic: ItemGroup ) {
@@ -144,5 +155,9 @@ export class UpdateSiteComponent {
 
     onSiteUrlChanged(){
         this.isFailedAccessUrl = false;
+    }
+
+    isFaceBookUrl( siteUrl: string ): boolean {
+        return siteUrl.startsWith( facebookUrl );
     }
 }
