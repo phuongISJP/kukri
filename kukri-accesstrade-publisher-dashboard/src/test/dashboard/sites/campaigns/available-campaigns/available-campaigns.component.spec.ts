@@ -5,9 +5,9 @@ import {
     CampaignService,
     SiteService,
     CampaignTabService,
-    CountryService,
     Campaign,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../../app';
 
 import { Observable } from 'rxjs';
@@ -31,7 +31,7 @@ class MockSiteService {
 
 class MockCampaignTabService { };
 
-class MockCountryService {
+class MockPublisherAccountService {
     getCurrency(): Observable<String> { return null };
 };
 
@@ -50,9 +50,9 @@ describe( 'AvailableCampaignsComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockCampaignTabService = new MockCampaignTabService();
-    const mockCountryService = new MockCountryService();
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -65,22 +65,22 @@ describe( 'AvailableCampaignsComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService },
-                { provide: CountryService, useValue: mockCountryService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, CampaignService, SiteService, CampaignTabService, CountryService, TranslateService],
+    beforeEach( inject( [ActivatedRoute, CampaignService, SiteService, CampaignTabService, TranslateService, PublisherAccountService],
         ( activatedRoute: ActivatedRoute,
             campaignService: CampaignService,
             siteService: SiteService,
             campaignTabService: CampaignTabService,
-            countryService: CountryService,
             translateService: TranslateService,
-            localStorageService: LocalStorageService) => {
-            underTest = new AvailableCampaignsComponent( activatedRoute, campaignService, siteService, campaignTabService, countryService, translateService, localStorageService );
+            localStorageService: LocalStorageService,
+            publisherAccountService: PublisherAccountService) => {
+            underTest = new AvailableCampaignsComponent( activatedRoute, campaignService, siteService, campaignTabService, translateService, localStorageService, publisherAccountService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct unaffiliated campaigns WHEN API call is successful', () => {

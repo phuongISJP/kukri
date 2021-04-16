@@ -34,7 +34,8 @@
 					</span>
 					<span *ngIf="productDetails.discountedPrice"> {{productDetails.discountedPrice | price:productDetails.countryCode}}</span>
 				</h5>
-				<h5 class="text-danger">{{productDetails.rewards | rewardBoundary:productDetails.countryCode:"Reward" | translate}}</h5>
+				<h5 class="text-danger" *ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate">
+				</h5>
 				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
 			</div>
 		</div>

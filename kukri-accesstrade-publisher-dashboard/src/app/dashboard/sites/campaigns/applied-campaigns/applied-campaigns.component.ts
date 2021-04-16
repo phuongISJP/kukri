@@ -3,9 +3,9 @@ import { Campaign } from '../../../../shared/models';
 import {
     CampaignService,
     CampaignTabService,
-    CountryService,
     SiteService,
-    LocalStorageService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../../../shared/services';
 import { selfConversionRestriction, campaignTab } from '../../../../shared/constants';
 import { TranslateService } from '@ngx-translate/core';
@@ -25,9 +25,10 @@ export class AppliedCampaignsComponent extends CampaignSearchBaseComponent {
 
     constructor( protected campaignTabService: CampaignTabService, 
         private campaignService: CampaignService, private siteService: SiteService,
-        private translate: TranslateService, protected countryService: CountryService,
-        protected localStorageService: LocalStorageService ) {
-        super( campaignTabService, countryService, localStorageService );
+        private translate: TranslateService,
+        protected localStorageService: LocalStorageService,
+        protected publisherAccountService: PublisherAccountService) {
+        super( campaignTabService, localStorageService, publisherAccountService );
     }
 
     ngOnInit() {

@@ -75,6 +75,10 @@ class MockLocalizationService {
 class MockLocalStorageService {
     setItem(name, value){
     }
+
+    getStringItem( key: string ): string {
+        return null;
+    }
 }
 
 class MockJwtService {
@@ -134,6 +138,7 @@ describe( 'SignUpComponent Test', () => {
     const firstName = 'firstName';
     const lastName = 'lastName';
     const facebookUserName = 'facebookUserName';
+    const referralUrl: string = "https://www.test.com/obs-test/";
 
     beforeEach(() => {
 
@@ -173,6 +178,7 @@ describe( 'SignUpComponent Test', () => {
         const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
+        spyOn( underTest, 'setReferralUrl' ).and.stub();
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
         spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
@@ -184,6 +190,7 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.countries ).toEqual( activeCountries );
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( false );
+        expect( underTest.setReferralUrl ).toHaveBeenCalled();
         expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
@@ -274,6 +281,7 @@ describe( 'SignUpComponent Test', () => {
         account.token = token;
         account.utmSource = utmSource;
         account.referralId = referralId;
+        account.referralUrl = referralUrl;
 
         // when
         underTest.signUpCorporation();
@@ -310,6 +318,7 @@ describe( 'SignUpComponent Test', () => {
         account.token = token;
         account.utmSource = utmSource;
         account.referralId = referralId;
+        account.referralUrl = referralUrl;
 
         // when
         underTest.signUpCorporation();
@@ -1165,6 +1174,7 @@ describe( 'SignUpComponent Test', () => {
 
     function setUpSignUpPublisher() {
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( hashedPassword );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( referralUrl );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( agencyId );
         spyOn( underTest, 'getUtmSource' ).and.returnValue( utmSource );
         spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
@@ -1185,5 +1195,6 @@ describe( 'SignUpComponent Test', () => {
         expect( actual.token ).toBe( token );
         expect( actual.utmSource ).toBe( utmSource );
         expect( actual.referralId ).toBe( referralId );
+        expect( actual.referralUrl ).toBe( referralUrl );
     }
 });

@@ -1,39 +1,19 @@
+.cdk-overlay-container {
+  background: rgba(0, 0, 0, 0.8) !important; 
+  z-index: 9999 !important;
+}
 
-#notification {
-  height: inherit;
-  width: inherit;
-  bottom: 32px;
+.cdk-overlay-dark-backdrop {
+  opacity: 0.8 !important;
+}
+
+.mat-dialog-container {
+  padding: 0;
 }
 
 #notificationModal {
-  background: black;
-}
-
-.notification-modal {
-  text-align: center;
-  padding: 0!important;
-}
-
-.notification-modal::before {
-  content: '';
-  display: inline-block;
-  width: inherit;
-  height: inherit;
-  vertical-align: middle;
-  margin-right: -4px;
-}
-
-.notification-modal-dialog {
-  display: inline-block;
-  text-align: left;
-  vertical-align: middle;
-  width: inherit;
-}
-.notification-modal-dialog > .notification-modal-content{
-  background: black;
-}
-.notification-modal-body, .notification-modal-header {
-  padding: 0 !important
+  margin: unset;
+  background: rgba(0, 0, 0, 0.8) !important; 
 }
 
 .top-right {
@@ -42,8 +22,6 @@
   right: 1rem;
 }
 
-.notifications-carousel img {
-  max-width: 90% !important;
-  max-height: 100% !important;
-  padding-top: 3rem;
+.carousel-inner {
+  text-align: center;
 }

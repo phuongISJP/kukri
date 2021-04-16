@@ -55,4 +55,4 @@ export const facebookDomains: string[] = [
     'https://www.facebook.com/',
     'http://www.facebook.com/',
     'www.facebook.com/'
-]
+];

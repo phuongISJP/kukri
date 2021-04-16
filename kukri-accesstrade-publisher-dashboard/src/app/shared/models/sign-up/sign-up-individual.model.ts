@@ -11,8 +11,8 @@ export class SignUpIndividual {
     public referralId: number;
     public firstName: string = '';
     public lastName: string = '';
+    public referralUrl: string = '';
 
     constructor(
     ) { }
-
 }

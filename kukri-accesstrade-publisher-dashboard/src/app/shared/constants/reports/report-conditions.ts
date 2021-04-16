@@ -20,6 +20,11 @@ export module periodBase {
     export const paidDate: string = 'PAID_DATE';
 }
 
+export module performanceBy {
+    export const referee: string = 'REFEREE';
+    export const campaign: string = 'CAMPAIGN';
+}
+
 export const deviceTypes: string[] = [deviceType.all, deviceType.desktop, deviceType.android, deviceType.iphone, deviceType.androidTab, deviceType.ipad];
 
 export const defaultPeriodForDailyReport: number = 6;

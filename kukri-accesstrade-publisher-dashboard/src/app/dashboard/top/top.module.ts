@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { BaseModule, PipesModule, DateRangePickerModule } from '../../shared/modules';
+import { BaseModule, PipesModule, DateRangePickerModule, NotificationsModule } from '../../shared/modules';
 import { NotificationService } from '../../shared/services';
 import { TopComponent } from './top.component';
 
@@ -9,7 +9,8 @@ import { TopComponent } from './top.component';
         BaseModule,
         PipesModule,
         DateRangePickerModule,
-        FormsModule
+        FormsModule,
+        NotificationsModule
     ],
     providers: [NotificationService],
     declarations: [TopComponent],

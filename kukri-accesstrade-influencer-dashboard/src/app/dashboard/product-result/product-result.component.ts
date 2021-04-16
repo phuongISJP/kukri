@@ -6,6 +6,7 @@ import { ProductSummary } from '../../shared/models/product-result';
 import { LocalStorageService, ProductService } from '../../shared/services';
 import { filter } from 'rxjs/operators';
 import { localStorageName } from '../../shared/constants';
+import { RewardDetails } from 'src/app/shared/models/product/reward-details.model';
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
