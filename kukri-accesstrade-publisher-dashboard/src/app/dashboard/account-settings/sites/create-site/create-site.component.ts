@@ -70,7 +70,7 @@ export class CreateSiteComponent {
         if ( this.isFaceBookUrl( this.site.url ) ) {
             this.sendCreateRequest();
         } else {
-            this.fetch().subscribe( response => {
+            this.fetch( this.site.url ).subscribe( response => {
                 this.sendCreateRequest();
             },
                 error => {
@@ -81,8 +81,8 @@ export class CreateSiteComponent {
         }
     }
 
-    fetch(): Observable<any> {
-        return Observable.from( fetch( this.site.url, { mode: 'no-cors' } ) );
+    fetch( url: string ): Observable<any> {
+        return Observable.from( fetch( url, { mode: 'no-cors' } ) );
     }
 
     sendCreateRequest() {
@@ -120,6 +120,6 @@ export class CreateSiteComponent {
     }
 
     isFaceBookUrl( siteUrl: string ): boolean {
-        return siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl );
+        return (siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl ));
     }
 }

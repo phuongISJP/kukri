@@ -56,15 +56,18 @@ describe( 'UpdateSiteComponent Test', () => {
 
     it( 'Method update SHOULD call sendUpdateRequest method WHEN url start with facebook', () => {
         // given
+        const facebookUrl = 'https://facebook.com/test123';
         underTest.isFailedAccessUrl = false;
-        underTest.site.url = 'https://facebook.com/test123';
+        underTest.site.url = facebookUrl;
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( true );
         spyOn( underTest, 'sendUpdateRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.stub();
 
         // when
         underTest.update();
 
         // then
+        expect( underTest.fetch ).not.toHaveBeenCalled( );
         expect( underTest.sendUpdateRequest ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
     } );
@@ -72,15 +75,17 @@ describe( 'UpdateSiteComponent Test', () => {
     it( 'Method update SHOULD not call sendUpdateRequest WHEN url does not start with facebook but not accessible', () => {
         // given
         underTest.isFailedAccessUrl = false;
-        underTest.site.url = 'https://www.wrong.test.jp.rk';
+        const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
+        underTest.site.url = notAccessibleUrl
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.throw( new Error( 'error' ) ));
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when
         underTest.update();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleUrl );
         expect( underTest.sendUpdateRequest ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy;
         expect( underTest.isLoading ).toBeFalsy;
@@ -89,8 +94,9 @@ describe( 'UpdateSiteComponent Test', () => {
     it( 'Method update SHOULD call sendUpdateRequest WHEN url does not start with facebook and accessible', () => {
         // given
         underTest.isFailedAccessUrl = false;
-        underTest.site.url = 'https://www.google.com';
-        const response =  new Response( new ResponseOptions() );
+        const accessibleUrl = 'https://www.google.com';
+        underTest.site.url = accessibleUrl;
+        const response = new Response( new ResponseOptions() );
         response.status = 200;
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateRequest' ).and.stub();
@@ -100,6 +106,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.update();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( accessibleUrl );
         expect( underTest.sendUpdateRequest ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
     } );

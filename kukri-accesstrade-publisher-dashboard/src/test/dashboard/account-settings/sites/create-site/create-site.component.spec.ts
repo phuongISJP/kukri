@@ -51,31 +51,36 @@ describe( 'CreateSiteComponent Test', () => {
 
     it( 'Method create SHOULD call sendCreateRequest method WHEN url start with facebook', () => {
         // given
+        const facebookUrl = 'https://facebook.com/test123';
         underTest.isFailedAccessUrl = false;
-        underTest.site.url = 'https://facebook.com/test123';
+        underTest.site.url = facebookUrl;
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( true );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.stub();
 
         // when
         underTest.create();
 
         // then
+        expect( underTest.fetch ).not.toHaveBeenCalled( );
         expect( underTest.sendCreateRequest ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
     } );
 
     it( 'Method create SHOULD not call sendCreateRequest method WHEN url does not start with facebook but not accessible', () => {
         // given
+        const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
         underTest.isFailedAccessUrl = false;
-        underTest.site.url = 'https://www.wrong.test.jp.rk';
+        underTest.site.url = notAccessibleUrl;
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( throwError("error") );
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( "error" ) );
 
         // when
         underTest.create();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleUrl );
         expect( underTest.sendCreateRequest ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy;
         expect( underTest.isLoading ).toBeFalsy;
@@ -83,9 +88,10 @@ describe( 'CreateSiteComponent Test', () => {
 
     it( 'Method create SHOULD call sendCreateRequest method WHEN url does not start with facebook and accessible', () => {
         // given
+        const accessibleUrl = 'https://www.google.com';
+        underTest.site.url = accessibleUrl;
         underTest.isFailedAccessUrl = false;
-        underTest.site.url = 'https://www.google.com';
-        const response =  new Response( new ResponseOptions() );
+        const response = new Response( new ResponseOptions() );
         response.status = 200;
         spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
@@ -95,6 +101,7 @@ describe( 'CreateSiteComponent Test', () => {
         underTest.create();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( accessibleUrl );
         expect( underTest.sendCreateRequest ).toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeFalsy;
     } );

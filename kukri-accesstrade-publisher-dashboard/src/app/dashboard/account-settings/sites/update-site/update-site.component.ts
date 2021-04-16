@@ -106,12 +106,11 @@ export class UpdateSiteComponent {
     }
 
     update() {
-        console.log("update: ",this.site.url);
         this.isLoading = true;
         if ( this.isFaceBookUrl( this.site.url ) ) {
             this.sendUpdateRequest();
         } else {
-            this.fetch().subscribe( response => {
+            this.fetch( this.site.url ).subscribe( response => {
                 this.sendUpdateRequest();
             },
                 error => {
@@ -122,8 +121,8 @@ export class UpdateSiteComponent {
         }
     }
 
-    fetch(): Observable<any> {
-        return Observable.from( fetch( this.site.url, { mode: 'no-cors' } ) );
+    fetch( url: string ): Observable<any> {
+        return Observable.from( fetch( url, { mode: 'no-cors' } ) );
     }
 
     sendUpdateRequest(){
@@ -162,6 +161,6 @@ export class UpdateSiteComponent {
     }
 
     isFaceBookUrl( siteUrl: string ): boolean {
-        return siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl );
+        return (siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl ));
     }
 }

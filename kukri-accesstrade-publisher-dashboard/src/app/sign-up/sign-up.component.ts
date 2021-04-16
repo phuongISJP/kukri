@@ -109,33 +109,34 @@ export class SignUpComponent {
 
     signUpCorporation() {
         this.isLoading = true;
-        if ( this.hasWebsiteOrBlog() ) {
+        this.fetch( this.getFullSiteUrl() ).subscribe( response => {
             this.sendSignupCoperationRequest();
-        } else {
-            this.fetch().subscribe( response => {
-                this.sendSignupCoperationRequest();
-            },
-                error => {
-                    this.isLoading = false;
-                    this.isFailedAccessUrl = true;
-                }
-            );
-        }
-    }
-
-    fetch() : Observable<any> {
-        return Observable.from(fetch( this.getFullSiteUrl(), { mode: 'no-cors' } ));
-    }
-
-    signUpIndividual() {
-        this.isLoading = true;
-        this.fetch().subscribe( response => {
-            this.sendSignUpIndividualRequest();
         },
             error => {
                 this.isLoading = false;
                 this.isFailedAccessUrl = true;
-            } );
+            }
+        );
+    }
+
+    fetch( url: string ): Observable<any> {
+        return Observable.from( fetch( url, { mode: 'no-cors' } ) );
+    }
+
+    signUpIndividual() {
+        this.isLoading = true;
+        if ( this.hasWebsiteOrBlog() ) {
+            this.sendSignUpIndividualRequest();
+        }
+        else {
+            this.fetch( this.getFullSiteUrl() ).subscribe( response => {
+                this.sendSignUpIndividualRequest();
+            },
+                error => {
+                    this.isLoading = false;
+                    this.isFailedAccessUrl = true;
+                } );
+        }
     }
 
     sendSignupCoperationRequest() {

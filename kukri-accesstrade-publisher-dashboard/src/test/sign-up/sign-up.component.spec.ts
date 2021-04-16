@@ -233,45 +233,30 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
-    it( 'Method signUpCorporation SHOULD call sendSignupCoperationRequest method WHEN has website or blog', () => {
-        // given
-        underTest.isFailedAccessUrl = false;
-        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
-        spyOn( underTest, 'sendSignupCoperationRequest' ).and.stub();
-
-        // when
-        underTest.signUpCorporation();
-
-        // then
-        expect( underTest.sendSignupCoperationRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy();
-    } );
-
     it( 'Method signUpCorporation SHOULD not call sendSignupCoperationRequest method WHEN has not website or blog and url is not accessible', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
-        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( false );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
         spyOn( underTest, 'sendSignupCoperationRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue(  throwError( '' )  );
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
 
         // when
         underTest.signUpCorporation();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleSiteUrl );
         expect( underTest.sendSignupCoperationRequest ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
 
-    it( 'Method signUpCorporation SHOULD call sendSignupCoperationRequest method WHEN has not website or blog and url is accessible', () => {
+    it( 'Method signUpCorporation SHOULD call sendSignupCoperationRequest method WHEN url is accessible', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const accessibleSiteUrl: string = 'https://www.google.com';
         const response = new Response( new ResponseOptions() );
         response.status = 200;
-        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( false );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( accessibleSiteUrl );
         spyOn( underTest, 'sendSignupCoperationRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
@@ -280,33 +265,51 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpCorporation();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( accessibleSiteUrl );
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
         expect( underTest.sendSignupCoperationRequest ).toHaveBeenCalled();
     } );
 
-    it( 'Method signUpIndividual SHOULD not call sendSignUpIndividualRequest method WHEN url is not accessible', () => {
+    it( 'Method signUpIndividual SHOULD call sendSignUpIndividualRequest method WHEN has website or blog', () => {
         // given
         underTest.isFailedAccessUrl = false;
-        const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
-        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
+        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
         spyOn( underTest, 'sendSignUpIndividualRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( throwError("error") );
 
         // when
         underTest.signUpIndividual();
 
         // then
+        expect( underTest.sendSignUpIndividualRequest ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
+    } );
+
+    it( 'Method signUpIndividual SHOULD not call sendSignUpIndividualRequest method WHEN has not website or blog and url is not accessible', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
+        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( false );
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
+        spyOn( underTest, 'sendSignUpIndividualRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
+
+        // when
+        underTest.signUpIndividual();
+
+        // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleSiteUrl );
         expect( underTest.sendSignUpIndividualRequest ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
 
-    it( 'Method signUpIndividual SHOULD call sendSignUpIndividualRequest method WHEN url is accessible', () => {
+    it( 'Method signUpIndividual SHOULD call sendSignUpIndividualRequest method WHEN has not website or blog and url is accessible', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const accessibleSiteUrl: string = 'https://www.google.com';
         const response = new Response( new ResponseOptions() );
         response.status = 200;
+        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( false );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( accessibleSiteUrl );
         spyOn( underTest, 'sendSignUpIndividualRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
@@ -315,6 +318,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpIndividual();
 
         // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( accessibleSiteUrl );
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
         expect( underTest.sendSignUpIndividualRequest ).toHaveBeenCalled();
     } );
