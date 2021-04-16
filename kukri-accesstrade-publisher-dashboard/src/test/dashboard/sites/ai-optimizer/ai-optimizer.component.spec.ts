@@ -16,7 +16,7 @@ class MockCampaignService {
 }
 
 class MockDateRangePickerService {
-    generateDateTimeInMinuteRangePickerOptions(): void { }
+    generateDateRangePickerAiOptimizerOptions(): void { }
 }
 
 class MockMomentService {
@@ -30,9 +30,14 @@ class MockMomentService {
     getDateTimeToday(): string {
         return '';
     }
-    formatDateTime( momentDate: any ) {
+    formatDate( momentDate: any, dateFormat: string = 'YYYY-MM-DD' ) {
         return '';
     }
+
+    getMomentDateDaysBefore( days: number ): string {
+        return;
+    }
+    
 }
 
 class MockSiteService {
@@ -84,39 +89,41 @@ describe( 'AiOptimizerComponent Test', () => {
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
         // given
         const startDateOfThisMonth = '1538319600000';
+        const yesterdayTime = '1538319500000';
         const fromDate = '2018-10-01';
-        const toDate = '2018-10-17';
+        const yesterday = '2018-10-16';
         spyOn( mockMomentService, 'getMomentStartDateOfThisMonth' ).and.returnValue( startDateOfThisMonth );
-        spyOn( mockMomentService, 'formatDateTime' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate );
-        spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( toDate );
+        spyOn( mockMomentService, 'getMomentDateDaysBefore' ).and.returnValue( yesterdayTime );
+        spyOn( mockMomentService, 'formatDate' ).withArgs(startDateOfThisMonth).and.returnValue( fromDate )
+                                                    .withArgs(yesterdayTime).and.returnValue(yesterday);
 
         // when
         underTest.initConditions();
 
         // then
-        expect( fromDate ).toBe( underTest.fromDateTime );
-        expect( toDate ).toBe( underTest.toDateTime );
+        expect( fromDate ).toBe( underTest.fromDate );
+        expect( yesterday ).toBe( underTest.toDate );
         const conditions = underTest.conditions;
         expect ( conditions).not.toBeNull;
         expect( fromDate ).toBe( conditions.fromDate );
-        expect( toDate ).toBe( conditions.toDate );
+        expect( yesterday ).toBe( conditions.toDate );
     } );
 
     it( 'Method initDateRangePicker SHOULD work correctly WHEN called', () => {
         // given
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
-        spyOn( mockDateRangePickerService, 'generateDateTimeInMinuteRangePickerOptions' ).withArgs( fromDate, toDate, periodFrom, periodTo ).and.returnValue( 1 );
+        spyOn( mockDateRangePickerService, 'generateDateRangePickerAiOptimizerOptions' ).withArgs( fromDate, toDate, periodFrom, periodTo ).and.returnValue( 1 );
 
         // when
         underTest.initDateRangePicker( fromDate, toDate );
 
         // then
-        expect( mockDateRangePickerService.generateDateTimeInMinuteRangePickerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
+        expect( mockDateRangePickerService.generateDateRangePickerAiOptimizerOptions ).toHaveBeenCalledWith( fromDate, toDate, periodFrom, periodTo );
         expect( underTest.dateRangePicker ).toBe( 1 );
     } );
 
-    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDateTime method WHEN called', () => {
+    it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {
         // given
         underTest.conditions = new AiOptimizerConditions( '', '' );
         let momentRange: any = {};
@@ -125,7 +132,7 @@ describe( 'AiOptimizerComponent Test', () => {
         let expectedFromDate: string = '2019-05-01';
         let expectedToDate: string = '2019-06-01';
 
-        spyOn( mockMomentService, 'formatDateTime' ).and.callFake(( time: string ) => {
+        spyOn( mockMomentService, 'formatDate' ).and.callFake(( time: string ) => {
             if ( time == momentRange.start ) {
                 return expectedFromDate;
             } else if ( time == momentRange.end ) {
@@ -137,11 +144,11 @@ describe( 'AiOptimizerComponent Test', () => {
         underTest.onDateRangeSelected( momentRange );
 
         // then
-        expect( momentRange.start ).toBe( underTest.fromDateTime );
-        expect( momentRange.end ).toBe( underTest.toDateTime );
+        expect( momentRange.start ).toBe( underTest.fromDate );
+        expect( momentRange.end ).toBe( underTest.toDate );
         expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
         expect( underTest.conditions.toDate ).toBe( expectedToDate );
-        expect( mockMomentService.formatDateTime ).toHaveBeenCalledTimes( 2 );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
     } );
 
     it( 'Method loadCampaigns SHOULD set campaignsForSelector campaigns WHEN API call is successful', () => {
