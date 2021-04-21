@@ -8,7 +8,7 @@ import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial
 import { LocalStorageService } from "../../services/";
 
 @Component( {
-    selector: "popup",
+    selector: "at-popup",
     templateUrl: "popup.component.html",
 } )
 

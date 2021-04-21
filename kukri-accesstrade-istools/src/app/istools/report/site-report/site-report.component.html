@@ -263,8 +263,8 @@
         </div>
     </div>
 </div>
-<popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmSiteReportDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></popup>
-<popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></popup>
-<popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></popup>
-<popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></popup>
+<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmSiteReportDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()" [isVisible]="isShowDownloadFailPopup"></at-popup>
+<at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()" [isVisible]="isShowEmailUpdatePopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
