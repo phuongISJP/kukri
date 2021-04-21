@@ -4,7 +4,6 @@ import { FormsModule } from "@angular/forms";
 import { BaseModule } from "../../../shared/modules/base.module";
 import { EditComponent } from "./edit.component";
 
-
 @NgModule( {
     declarations: [EditComponent],
     exports: [EditComponent],

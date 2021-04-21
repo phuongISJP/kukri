@@ -4,7 +4,6 @@ import { NewComponent } from './new.component';
 import { BaseModule } from "../../../shared/modules/base.module";
 import { FormsModule } from "@angular/forms";
 
-
 @NgModule( {
     declarations: [NewComponent],
     exports: [NewComponent],
