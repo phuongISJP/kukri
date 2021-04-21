@@ -67,12 +67,13 @@ export class CreateSiteComponent {
 
     create() {
         this.isLoading = true;
-        if ( this.isFaceBookUrl( this.site.url ) ) {
+        if ( this.isFacebookUrl( this.site.url ) ) {
             this.sendCreateRequest();
         } else {
-            this.fetch( this.site.url ).subscribe( response => {
-                this.sendCreateRequest();
-            },
+            this.fetch( this.site.url ).subscribe(
+                response => {
+                    this.sendCreateRequest();
+                },
                 error => {
                     this.isFailedAccessUrl = true;
                     this.isLoading = false;
@@ -119,7 +120,7 @@ export class CreateSiteComponent {
         this.isFailedAccessUrl = false;
     }
 
-    isFaceBookUrl( siteUrl: string ): boolean {
+    isFacebookUrl( siteUrl: string ): boolean {
         return (siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl ));
     }
 }

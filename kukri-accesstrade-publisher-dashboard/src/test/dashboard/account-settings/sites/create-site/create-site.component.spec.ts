@@ -54,7 +54,7 @@ describe( 'CreateSiteComponent Test', () => {
         const facebookUrl = 'https://facebook.com/test123';
         underTest.isFailedAccessUrl = false;
         underTest.site.url = facebookUrl;
-        spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( true );
+        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( true );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.stub();
 
@@ -72,7 +72,7 @@ describe( 'CreateSiteComponent Test', () => {
         const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
         underTest.isFailedAccessUrl = false;
         underTest.site.url = notAccessibleUrl;
-        spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
+        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.returnValue( throwError( "error" ) );
 
@@ -93,7 +93,7 @@ describe( 'CreateSiteComponent Test', () => {
         underTest.isFailedAccessUrl = false;
         const response = new Response( new ResponseOptions() );
         response.status = 200;
-        spyOn( underTest, 'isFaceBookUrl' ).and.returnValue( false );
+        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
 
@@ -156,34 +156,34 @@ describe( 'CreateSiteComponent Test', () => {
          expect( mockRouter.navigate ).not.toHaveBeenCalled();
      } );
 
-    it( 'Method isFaceBookUrl SHOULD return true WHEN url start with https facebook url', () => {
+    it( 'Method isFacebookUrl SHOULD return true WHEN url start with https facebook url', () => {
         // given
         const facebookUrl = 'https://facebook.com/test123';
 
         // when
-        const actual = underTest.isFaceBookUrl( facebookUrl );
+        const actual = underTest.isFacebookUrl( facebookUrl );
 
         // then
         expect( actual ).toBeTruthy;
     } );
 
-    it( 'Method isFaceBookUrl SHOULD return true WHEN url start with http facebook url', () => {
+    it( 'Method isFacebookUrl SHOULD return true WHEN url start with http facebook url', () => {
         // given
         const facebookUrl = 'http://facebook.com/test123';
 
         // when
-        const actual = underTest.isFaceBookUrl( facebookUrl );
+        const actual = underTest.isFacebookUrl( facebookUrl );
 
         // then
         expect( actual ).toBeTruthy;
     } );
 
-    it( 'Method isFaceBookUrl SHOULD return false WHEN url does not start with facebook', () => {
+    it( 'Method isFacebookUrl SHOULD return false WHEN url does not start with facebook', () => {
         // given
         const notFacebookUrl = 'https://test.com';
 
         // when
-        const actual = underTest.isFaceBookUrl( notFacebookUrl );
+        const actual = underTest.isFacebookUrl( notFacebookUrl );
 
         // then
         expect( actual ).toBeFalsy;
