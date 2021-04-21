@@ -5,4 +5,5 @@ export class Notification {
     type: string;
     style: string;
     isViewed: boolean;
+    isShowDescription: boolean;
 }
