@@ -78,6 +78,7 @@ export class MultiCampaignApplicationComponent extends CampaignSearchBaseCompone
 	showConfirmationBeforeApplying(): void {
 		this.applicationConfirmationPopupConfiguration = this.campaignService.getApplicationConfirmationPopupConfiguration();
 		this.isApplicationConfirmationPopupAllowed = true;
+		console.log(this.isApplicationConfirmationPopupAllowed);
 	}
 
 	handleApplicationConfirmationPopupResult( isConfirmed: boolean ): void {
