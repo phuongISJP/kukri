@@ -121,6 +121,7 @@ export class CreateSiteComponent {
     }
 
     isFacebookUrl( siteUrl: string ): boolean {
-        return (siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl ));
+        let url: string = siteUrl.toLowerCase();
+        return ( url.startsWith( this.httpsFacebookUrl ) || url.startsWith( this.httpFacebookUrl ) );
     }
 }

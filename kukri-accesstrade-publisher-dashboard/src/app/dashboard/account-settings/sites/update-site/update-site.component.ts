@@ -107,7 +107,7 @@ export class UpdateSiteComponent {
 
     update() {
         this.isLoading = true;
-        if ( this.isFaceBookUrl( this.site.url ) ) {
+        if ( this.isFacebookUrl( this.site.url ) ) {
             this.sendUpdateRequest();
         } else {
             this.fetch( this.site.url ).subscribe( response => {
@@ -160,7 +160,8 @@ export class UpdateSiteComponent {
         this.isFailedAccessUrl = false;
     }
 
-    isFaceBookUrl( siteUrl: string ): boolean {
-        return (siteUrl.startsWith( this.httpsFacebookUrl ) || siteUrl.startsWith( this.httpFacebookUrl ));
+    isFacebookUrl( siteUrl: string ): boolean {
+        let url: string = siteUrl.toLowerCase();
+        return ( url.startsWith( this.httpsFacebookUrl ) || url.startsWith( this.httpFacebookUrl ) );
     }
 }

@@ -158,7 +158,7 @@ describe( 'CreateSiteComponent Test', () => {
 
     it( 'Method isFacebookUrl SHOULD return true WHEN url start with https facebook url', () => {
         // given
-        const facebookUrl = 'https://facebook.com/test123';
+        const facebookUrl = 'httPS://Facebook.com/test123';
 
         // when
         const actual = underTest.isFacebookUrl( facebookUrl );
@@ -169,7 +169,7 @@ describe( 'CreateSiteComponent Test', () => {
 
     it( 'Method isFacebookUrl SHOULD return true WHEN url start with http facebook url', () => {
         // given
-        const facebookUrl = 'http://facebook.com/test123';
+        const facebookUrl = 'http://FaceBook.com/test123';
 
         // when
         const actual = underTest.isFacebookUrl( facebookUrl );
