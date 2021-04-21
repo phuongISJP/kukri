@@ -289,8 +289,8 @@
       </div>
     </div>
   </div>
-  <popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></popup>
-  <popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="closeEmailVerificationPopup($event)" [isVisible]="isShowEmailVerificationPopup"></popup>
-  <popup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></popup>
+  <atpopup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></atpopup>
+  <atpopup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="closeEmailVerificationPopup($event)" [isVisible]="isShowEmailVerificationPopup"></atpopup>
+  <atpopup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></atpopup>
   <loader [isLoaderVisible]="isLoading"></loader>
 </div>

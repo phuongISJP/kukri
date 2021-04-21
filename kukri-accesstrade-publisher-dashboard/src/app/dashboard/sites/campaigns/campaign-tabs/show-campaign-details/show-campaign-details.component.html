@@ -115,6 +115,6 @@
   </div>
 </form>
 <loader [isLoaderVisible]="isLoading"></loader>
-<popup [popupConfiguration]="firstCampaignAffiliationPopupConfiguration" (confirmPopup)="handleFirstCampaignAffiliationPopupResult($event)" [isVisible]="isfirstCampaignAffiliationPopupAllowed"></popup>
-<popup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleApplicationConfirmationPopupResult($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></popup>
+<atpopup [popupConfiguration]="firstCampaignAffiliationPopupConfiguration" (confirmPopup)="handleFirstCampaignAffiliationPopupResult($event)" [isVisible]="isfirstCampaignAffiliationPopupAllowed"></atpopup>
+<atpopup [popupConfiguration]="applicationConfirmationPopupConfiguration" (confirmPopup)="handleApplicationConfirmationPopupResult($event)" [isVisible]="isApplicationConfirmationPopupAllowed"></atpopup>
 <creative-links [creativeLink]="creativeLinks" (closeCreativeLinks)="closeCreativeLinks()" [isVisible]="isCreativeLinksDisplay" ></creative-links>

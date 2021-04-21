@@ -5,7 +5,7 @@ import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { PopupConfiguration } from "../../models/popup/popup-configuration.model";
 
 @Component({
-    selector: "popup",
+    selector: "atpopup",
     templateUrl: "popup.component.html",
 })
 

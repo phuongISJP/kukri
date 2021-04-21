@@ -46,8 +46,8 @@
         </div>
     </div>
 </div>
-<popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmUpdateProcess($event)" [isVisible]="isShowConfirmPopup"></popup>
-<popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></popup>
-<popup [popupConfiguration]="successPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowSuccessPopup"></popup>
-<popup [popupConfiguration]="failPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowFailPopup"></popup>
+<atpopup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmUpdateProcess($event)" [isVisible]="isShowConfirmPopup"></atpopup>
+<atpopup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></atpopup>
+<atpopup [popupConfiguration]="successPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowSuccessPopup"></atpopup>
+<atpopup [popupConfiguration]="failPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowFailPopup"></atpopup>
 <loader [isLoaderVisible]="isLoading"></loader>
