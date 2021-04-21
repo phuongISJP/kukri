@@ -110,7 +110,7 @@ export class SignUpComponent {
     signUpCorporation() {
         this.isLoading = true;
         this.fetch( this.getFullSiteUrl() ).subscribe( response => {
-            this.sendSignupCoperationRequest();
+            this.sendCreateSignupCorporationAccountRequest();
         },
             error => {
                 this.isLoading = false;
@@ -126,20 +126,20 @@ export class SignUpComponent {
     signUpIndividual() {
         this.isLoading = true;
         if ( this.hasWebsiteOrBlog() ) {
-            this.sendSignUpIndividualRequest();
-        }
-        else {
             this.fetch( this.getFullSiteUrl() ).subscribe( response => {
-                this.sendSignUpIndividualRequest();
+                this.sendCreateSignupIndividualAccountRequest();
             },
                 error => {
                     this.isLoading = false;
                     this.isFailedAccessUrl = true;
                 } );
+        } else {
+            this.sendCreateSignupIndividualAccountRequest();
+
         }
     }
 
-    sendSignupCoperationRequest() {
+    sendCreateSignupCorporationAccountRequest() {
         this.isFailed = false;
         this.executeGrecaptcha().then( token => {
             let account: SignUpCorporation = new SignUpCorporation();
@@ -165,7 +165,7 @@ export class SignUpComponent {
         } );
     }
 
-    sendSignUpIndividualRequest() {
+    sendCreateSignupIndividualAccountRequest() {
         this.isFailed = false;
         this.executeGrecaptcha().then( token => {
             let account: SignUpIndividual = this.createSignUpIndividual( token );

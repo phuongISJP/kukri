@@ -68,11 +68,11 @@ export class CreateSiteComponent {
     create() {
         this.isLoading = true;
         if ( this.isFacebookUrl( this.site.url ) ) {
-            this.sendCreateRequest();
+            this.sendCreateSiteRequest();
         } else {
             this.fetch( this.site.url ).subscribe(
                 response => {
-                    this.sendCreateRequest();
+                    this.sendCreateSiteRequest();
                 },
                 error => {
                     this.isFailedAccessUrl = true;
@@ -86,7 +86,7 @@ export class CreateSiteComponent {
         return Observable.from( fetch( url, { mode: 'no-cors' } ) );
     }
 
-    sendCreateRequest() {
+    sendCreateSiteRequest() {
         this.isFailed = false;
         this.site.type = this.selectedType.name;
         this.site.traffic = this.selectedTraffic.name;

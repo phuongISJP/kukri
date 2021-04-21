@@ -108,10 +108,10 @@ export class UpdateSiteComponent {
     update() {
         this.isLoading = true;
         if ( this.isFacebookUrl( this.site.url ) ) {
-            this.sendUpdateRequest();
+            this.sendUpdateSiteRequest();
         } else {
             this.fetch( this.site.url ).subscribe( response => {
-                this.sendUpdateRequest();
+                this.sendUpdateSiteRequest();
             },
                 error => {
                     this.isFailedAccessUrl = true;
@@ -125,7 +125,7 @@ export class UpdateSiteComponent {
         return Observable.from( fetch( url, { mode: 'no-cors' } ) );
     }
 
-    sendUpdateRequest(){
+    sendUpdateSiteRequest(){
         this.isFailed = false;
         this.site.type = this.selectedType.name;
         this.site.traffic = this.selectedTraffic.name;
