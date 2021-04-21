@@ -1,7 +1,7 @@
 import { ActivatedRoute, Router } from "@angular/router";
 import { OnInit } from "@angular/core";
 import { CampaignService, PermissionService } from "../../../shared/services/";
-import { Permissions, states, statusValues } from "../../../shared/constants/";
+import { Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
 import { BrandBiddingSettingsDetails } from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
@@ -13,9 +13,8 @@ export class BaseComponent implements OnInit {
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     buttonName: string = '';
-    brandBiddingKeywords: string[] = [];
-    brandBiddingSettingsDetails: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, statusValues.disable, []);
-    states = states;
+    brandBiddingSettingsDetails: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, statusBooleanValues.disable, []);
+    statesBoolean = statesBoolean;
     inputKeyword: string = '';
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
@@ -33,13 +32,13 @@ export class BaseComponent implements OnInit {
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
-                this.campaignId = parameter['campaignId'];
+                this.campaignId = parameter.campaignId;
 
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe( ( campaignName: string ) => {
                             this.campaignName = campaignName;
                             if ( !this.isNew ) {
-                                this.setFieldMappingItems();
+                                this.setKeywordDetails();
                             }
                         },
                         error => {
@@ -49,9 +48,8 @@ export class BaseComponent implements OnInit {
         )
     }
 
-    setFieldMappingItems() {
-        this.brandBiddingKeywords = ["hello word", "lazada", "Tiki", "shopee"];
-        this.brandBiddingSettingsDetails.brandBiddingKeywords = this.brandBiddingKeywords;
+    setKeywordDetails() {
+        this.brandBiddingSettingsDetails.brandBiddingKeywords = ["hello word", "lazada", "Tiki", "shopee"];
         this.brandBiddingSettingsDetails.campaignId = this.campaignId;
     }
 
@@ -64,11 +62,9 @@ export class BaseComponent implements OnInit {
         this.isLoading = false;
     }
 
-    remove( element: string ) {
-        let indexTobeRemove: number = this.brandBiddingSettingsDetails.brandBiddingKeywords
-            .indexOf( element );
+    remove( indexTobeRemoved: number ) {
         this.brandBiddingSettingsDetails.brandBiddingKeywords
-            .splice( indexTobeRemove, 1 );
+            .splice( indexTobeRemoved, 1 );
     }
 
     submitBrandBiddingKeywords() {
@@ -83,8 +79,9 @@ export class BaseComponent implements OnInit {
     }
 
     isValid() {
-        return this.brandBiddingSettingsDetails.state == statusValues.disable
-            || (this.brandBiddingSettingsDetails.state == statusValues.enable
+
+        return this.brandBiddingSettingsDetails.state.valueOf() === statusBooleanValues.disable
+            || (this.brandBiddingSettingsDetails.state.valueOf() === statusBooleanValues.enable
                 && this.brandBiddingSettingsDetails.brandBiddingKeywords.length > 0);
     }
 

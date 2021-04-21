@@ -4,7 +4,7 @@
         <div class="col-sm-2 text-bold">Detection</div>
         <div class="col-sm-4">
             <div class="col-sm-12 ui-radio ui-radio-success text-left">
-                <label class="ui-radio-inline" *ngFor="let state of states">
+                <label class="ui-radio-inline" *ngFor="let state of statesBoolean">
                     <input type="radio" name="selectedState" value="{{state.value}}"
                            [(ngModel)]="brandBiddingSettingsDetails.state">
                     <span>{{state.name}}</span>
@@ -15,11 +15,11 @@
     <div class="form-group col-xs-12">
         <div class="col-sm-2 text-bold">Brand Keyword List</div>
         <div class="col-sm-4">
-            <span *ngFor="let keyword of brandBiddingSettingsDetails.brandBiddingKeywords">
+            <span *ngFor="let keyword of brandBiddingSettingsDetails.brandBiddingKeywords; let index = index;">
                 <span class="ui-select-match-item btn btn-default btn-xs keyword-tag" tabindex="-1"
                       type="button" role="button">
                   <span class="close ui-select-match-close" role="button" tabindex="0"
-                        (click)="remove(keyword)"  >&nbsp;x</span>
+                        (click)="remove(index)" >&nbsp;x</span>
                   <span class="text-tag"> {{keyword}}</span>
                 </span>
             </span>
