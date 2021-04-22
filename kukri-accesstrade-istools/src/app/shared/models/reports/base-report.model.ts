@@ -19,4 +19,5 @@ export class BaseReport {
     public rejectedConversions: number;
     public approvedConversions: number;
     public approvalRate: number;
+    public rows: number;
 }
