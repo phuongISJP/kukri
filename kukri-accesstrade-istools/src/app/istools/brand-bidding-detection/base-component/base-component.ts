@@ -15,6 +15,7 @@ export class BaseComponent implements OnInit {
     buttonName: string = '';
     brandBiddingSettingsDetails: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, statusBooleanValues.disable, []);
     statesBoolean = statesBoolean;
+    statusBooleanValues = statusBooleanValues;
     inputKeyword: string = '';
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
@@ -80,8 +81,8 @@ export class BaseComponent implements OnInit {
 
     isValid() {
 
-        return this.brandBiddingSettingsDetails.state.valueOf() === statusBooleanValues.disable
-            || (this.brandBiddingSettingsDetails.state.valueOf() === statusBooleanValues.enable
+        return this.brandBiddingSettingsDetails.state == statusBooleanValues.disable
+            || (this.brandBiddingSettingsDetails.state == statusBooleanValues.enable
                 && this.brandBiddingSettingsDetails.brandBiddingKeywords.length > 0);
     }
 
