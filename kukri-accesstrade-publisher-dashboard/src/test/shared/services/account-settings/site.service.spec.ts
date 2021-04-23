@@ -17,7 +17,7 @@ export class MockHttp {
 export class MockLocalizationService {
 }
 
-describe( 'PublisherAccountService Test', () => {
+describe( 'SiteService Test', () => {
     let underTest: SiteService;
     const mockApiService = new MockApiService();
     const mockLocalizationService = new MockLocalizationService();
@@ -36,22 +36,4 @@ describe( 'PublisherAccountService Test', () => {
         underTest = siteService;
     } ) );
 
-    it( 'Method isAccessibleUrl SHOULD return correct value WHEN called', () => {
-        // given
-        const url: string = '/accessible/site/url?siteUrl=';
-        const siteUrl = "www.test.com";
-        const expected = true;
-        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( expected ) );
-
-        // when
-        const actual = underTest.isAccessibleUrl( siteUrl );
-
-        // then
-        expect( mockApiService.getDataAndExtractDataWithoutJwt ).toHaveBeenCalledWith( url + siteUrl );
-        actual.subscribe(
-            value => {
-                expect( value ).toBe( expected );
-            }
-        )
-    } );
 } );

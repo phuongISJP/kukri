@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
+import { Observable } from 'rxjs';
 import {
     hasCategoryChildren,
     hasSiteTypeChildren,
@@ -39,7 +40,10 @@ export class CreateSiteComponent {
     site: Site = new Site();
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isFailedAccessUrl = false;
+    isFailedAccessUrl: boolean = false;
+
+    httpsFacebookUrl: string = facebookUrl;
+    httpFacebookUrl: string = 'http://facebook.com/';
 
     constructor(
         private router: Router,
@@ -63,33 +67,44 @@ export class CreateSiteComponent {
 
     create() {
         this.isLoading = true;
-        this.isFailed = false;
-        this.siteService.isAccessibleUrl( this.site.url ).subscribe(
-            ( isAccessible: boolean ) => {
-                if ( isAccessible ) {
-                    this.site.type = this.selectedType.name;
-                    this.site.traffic = this.selectedTraffic.name;
-                    this.site.leadGeneration = this.selectedLeadGeneration.name;
-                    this.site.categories = [];
-                    this.site.categories = this.selectedCategories.map( item => new Item( item.name, item.value ) );
-                    this.siteService.createSite( this.site ).subscribe(
-                        ( createdSite: Site ) => {
-                            if ( createdSite && createdSite.id > 0 ) {
-                                this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
-                            } else {
-                                this.isFailed = true;
-                                this.isLoading = false;
-                            }
-                        },
-                        error => {
-                            this.isFailed = true;
-                            this.isLoading = false;
-                        }
-                    );
-                } else {
+        if ( this.isFacebookUrl( this.site.url ) ) {
+            this.sendCreateSiteRequest();
+        } else {
+            this.fetch( this.site.url ).subscribe(
+                response => {
+                    this.sendCreateSiteRequest();
+                },
+                error => {
                     this.isFailedAccessUrl = true;
                     this.isLoading = false;
                 }
+            );
+        }
+    }
+
+    fetch( url: string ): Observable<any> {
+        return Observable.from( fetch( url, { mode: 'no-cors' } ) );
+    }
+
+    sendCreateSiteRequest() {
+        this.isFailed = false;
+        this.site.type = this.selectedType.name;
+        this.site.traffic = this.selectedTraffic.name;
+        this.site.leadGeneration = this.selectedLeadGeneration.name;
+        this.site.categories = [];
+        this.site.categories = this.selectedCategories.map( item => new Item( item.name, item.value ) );
+        this.siteService.createSite( this.site ).subscribe(
+            ( createdSite: Site ) => {
+                if ( createdSite && createdSite.id > 0 ) {
+                    this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
+                } else {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
             } );
     }
 
@@ -103,5 +118,10 @@ export class CreateSiteComponent {
 
     onSiteUrlChanged() {
         this.isFailedAccessUrl = false;
+    }
+
+    isFacebookUrl( siteUrl: string ): boolean {
+        let url: string = siteUrl.toLowerCase();
+        return ( url.startsWith( this.httpsFacebookUrl ) || url.startsWith( this.httpFacebookUrl ) );
     }
 }
