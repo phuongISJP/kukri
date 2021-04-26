@@ -1,5 +1,6 @@
 import { TRANSLATIONS_FORMAT } from '@angular/core';
 import { env } from '../../../environments/environment';
+import { statusNames } from "./influencer-integration-setting";
 export const i18nOptionsBase: Object[] = [{ provide: TRANSLATIONS_FORMAT, useValue: 'xlf' }];
 export const termsOfServiceUrl: string = 'https://s3-ap-southeast-1.amazonaws.com/termsOfService.accesstrade/';
 export const datePipeMonthFormat: string = 'MMM y';
@@ -29,3 +30,13 @@ export const staffAccountSettingPage = env.istoolsUrl+'/s/account-setting';
 
 export const spaceKeyCode: number = 32;
 export const pasteKeyCode: number = 86;
+
+export module statusBooleanValues {
+    export const enable : string = 'true';
+    export const disable : string = 'false';
+}
+
+export const statesBoolean = [
+    { "name" : statusNames.enable, "value" : statusBooleanValues.enable },
+    { "name" : statusNames.disable, "value" : statusBooleanValues.disable }
+];
