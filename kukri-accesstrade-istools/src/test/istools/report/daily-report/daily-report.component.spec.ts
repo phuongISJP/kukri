@@ -28,7 +28,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
@@ -113,6 +114,10 @@ class MockEmailService {
 
 };
 
+class MockPermissionService {
+
+};
+
 describe('DailyReportComponent Test', () => {
   let underTest: DailyReportComponent;
   const mockDateRangePickerService = new MockDateRangePickerService();
@@ -132,6 +137,7 @@ describe('DailyReportComponent Test', () => {
   const mockPublisherAgencyService = new MockPublisherAgencyService();
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
+  const mockPermissionService = new MockPermissionService();
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -153,6 +159,7 @@ describe('DailyReportComponent Test', () => {
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
             { provide: CountryService, useValue: mockCountryService },
             { provide: EmailService, useValue: mockEmailService },
+            { provide: PermissionService, useValue: mockPermissionService },
             ]
     });
   });
@@ -161,7 +168,7 @@ describe('DailyReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, CountryService, EmailService],
+      CategoryService, CountryService, EmailService, PermissionService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -178,12 +185,13 @@ describe('DailyReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService,
-          emailService: EmailService) => {
-              underTest = new DailyReportComponent( dateRangePickerService, momentService,
-                  localizationService, fileService, checkboxService, checkboxFilterPipe,
-                  itemValuesPipe, merchantAccountService, publisherAccountService,
-                  campaignService, siteService, reportService, googleChartsService,
-                  categoryService, publisherAgencyService, countryService, emailService );
+          emailService: EmailService,
+          permissionService: PermissionService ) => {
+          underTest = new DailyReportComponent( dateRangePickerService, momentService,
+              localizationService, fileService, checkboxService, checkboxFilterPipe,
+              itemValuesPipe, merchantAccountService, publisherAccountService,
+              campaignService, siteService, reportService, googleChartsService,
+              categoryService, publisherAgencyService, countryService, emailService, permissionService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -222,6 +230,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
+      spyOn( underTest, 'enablePublisherType' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -236,6 +245,7 @@ describe('DailyReportComponent Test', () => {
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
+      expect( underTest.enablePublisherType ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {

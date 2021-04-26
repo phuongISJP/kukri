@@ -14,7 +14,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from "../../../shared/services";
 import {
     apiParamValueSeparator,
@@ -24,7 +25,8 @@ import {
     notSelectedItem,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate
+    reportHeaderByConversionDate,
+    publisherType
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
@@ -41,6 +43,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> {
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
+    publisherType = publisherType;
 
     constructor( protected dateRangePickerService: DateRangePickerService,
         protected momentService: MomentService,
@@ -58,15 +61,17 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
         protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected emailService: EmailService,
+        protected permissionService: PermissionService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
-            publisherAgencyService, countryService, emailService );
+            publisherAgencyService, countryService, emailService, permissionService );
     }
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+        this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadNonEmptySiteTypes();

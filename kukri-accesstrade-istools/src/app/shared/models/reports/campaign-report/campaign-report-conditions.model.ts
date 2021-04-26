@@ -1,4 +1,4 @@
-import { periodBase } from '../../../constants/reports';
+import { periodBase, publisherType } from '../../../constants/reports';
 import { Checkbox } from '../../../../shared';
 
 export class CampaignReportConditions {
@@ -28,10 +28,12 @@ export class CampaignReportConditions {
     public campaignStatuses: string;
     public conversionStatuses: string;
     public countryCode: string;
+    public selectedPublisherType: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
+        this.selectedPublisherType = publisherType.UNSPECIFIED;
     }
 }

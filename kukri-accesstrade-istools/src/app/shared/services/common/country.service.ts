@@ -23,4 +23,8 @@ export class CountryService {
     getPermittedCountries(): Observable<Country[]> {
         return this.apiService.getData( '/v1/countries/permitted' );
     }
+
+    getGlobalCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/staff/country/global-country-code' );
+    }
 }

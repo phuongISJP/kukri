@@ -21,7 +21,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from '../../../shared/services';
 import {
     CampaignReport,
@@ -30,6 +31,9 @@ import {
     Checkbox,
     GoogleTableOptions
 } from '../../../shared/models';
+import {
+    publisherType
+} from '../../../shared/constants';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
 
@@ -41,6 +45,7 @@ import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shar
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
 
     callDrawTable = () => this.drawTable();
+    publisherType = publisherType;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -60,16 +65,18 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         private itemValuesPipe: ItemValuesPipe,
         private itemNamesPipe: ItemNamesPipe,
         protected countryService: CountryService,
-        protected emailService: EmailService
+        protected emailService: EmailService,
+        protected permissionService: PermissionService
         ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService, emailService );
+            checkboxService, publisherAgencyService, countryService, emailService, permissionService );
     }
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+        this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );

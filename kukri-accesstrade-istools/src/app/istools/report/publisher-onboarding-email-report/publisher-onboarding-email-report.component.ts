@@ -5,7 +5,8 @@ import {
     publisherOnboardingEmailReportTableColumnNames,
     EmailType,
     EmailTypes,
-    defaultEmailReportPeriod
+    defaultEmailReportPeriod,
+    publisherType
 } from '../../../shared/constants';
 import {
     PublisherOnboardingEmailReport
@@ -25,7 +26,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from '../../../shared/services';
 import {
     PublisherOnboardingEmailReportConditions
@@ -38,6 +40,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent<PublisherOnboardingEmailReport, PublisherOnboardingEmailReportConditions> {
     reportData: PublisherOnboardingEmailReport[];
+    publisherType = publisherType;
 
     constructor(
             dateRangePickerService: DateRangePickerService,
@@ -56,15 +59,17 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
             protected categoryService: CategoryService,
             protected publisherAgencyService: PublisherAgencyService,
             protected countryService: CountryService,
-            protected emailService: EmailService) {
-            super( dateRangePickerService, momentService, localizationService, fileService,
-                merchantAccountService, publisherAccountService, campaignService,
-                siteService, reportService, googleChartsService, categoryService,
-                checkboxService, publisherAgencyService, countryService, emailService );
+            protected emailService: EmailService,
+            protected permissionService: PermissionService) {
+        super( dateRangePickerService, momentService, localizationService, fileService,
+            merchantAccountService, publisherAccountService, campaignService,
+            siteService, reportService, googleChartsService, categoryService,
+            checkboxService, publisherAgencyService, countryService, emailService, permissionService );
         }
 
   ngOnInit() {
       this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+      this.enablePublisherType();
       this.initConditions();
       this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod);
       this.loadPublisherAgency();

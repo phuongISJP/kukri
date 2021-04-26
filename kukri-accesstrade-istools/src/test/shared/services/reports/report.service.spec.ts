@@ -1167,6 +1167,19 @@ describe('ReportService Test', () => {
         expect( expected ).toEqual( parameters );
     } );
 
+    it( 'Method createPublisherTypeParameter SHOULD create correct parameters WHEN given selected global publisher', () => {
+        // given
+        const publisherType: string = "Yes";
+        const expected: string[] = ['publisherType=Yes'];
+        const parameters: string[] = [];
+
+        // when
+        underTest.createPublisherTypeParameter(publisherType, parameters);
+
+        // then
+        expect( expected ).toEqual( parameters );
+    } );
+
     it('Method createSelectedPublisherAgencyIdParameter SHOULD create correct parameters WHEN publisher agency ID is greater than zero', () => {
       // given
       const selectedPublisherAgencyID: number = 1;
@@ -1243,7 +1256,8 @@ describe('ReportService Test', () => {
           + '&toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00&periodBase=CONVERSION_DATE';
       const parameters: string[] = ['fromDate=2018%2d07%2d01T00%3A00%3A00%2B07%3A00',
                                   'toDate=2018%2d07%2d31T00%3A00%3A00%2B07%3A00',
-                                  'periodBase=CONVERSION_DATE'];
+                                  'periodBase=CONVERSION_DATE'
+                                  ];
 
       spyOn( underTest, 'createDateParameter' ).and.callFake( function( arg ) {
           if ( arg === fromDate ) {
@@ -1266,6 +1280,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherTypeParameter' ).and.returnValue( parameters );
 
       // when
       const actual = underTest.getConversionReport( conditions, zoneId );
@@ -1290,6 +1305,7 @@ describe('ReportService Test', () => {
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
       expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
       expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+      expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1342,6 +1358,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createDeviceTypesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createCountryCodeParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherTypeParameter' ).and.returnValue( parameters );
 
       // when
       const actual = underTest.getConversionReport( conditions, zoneId );
@@ -1365,6 +1382,7 @@ describe('ReportService Test', () => {
       expect( underTest.createDeviceTypesParameter ).toHaveBeenCalledWith( selectedDeviceTypes, parameters );
       expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
       expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+      expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
@@ -1420,6 +1438,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherTypeParameter' ).and.returnValue( parameters );
 
       // when
       const actual = underTest.getCampaignReport( conditions, zoneId );
@@ -1439,6 +1458,7 @@ describe('ReportService Test', () => {
       expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( selectedCampaignCategories, parameters );
       expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( selectedCampaignStatuses, parameters );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
 
   it('Method getCampaignReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1494,6 +1514,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCampaignCategoriesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.returnValue( parameters );
       spyOn( underTest, 'createSelectedStatusesParameter' ).and.returnValue( parameters );
+      spyOn( underTest, 'createPublisherTypeParameter' ).and.returnValue( parameters );
 
       // when
       const actual = underTest.getCampaignReport( conditions, zoneId );
@@ -1513,6 +1534,7 @@ describe('ReportService Test', () => {
       expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( selectedCampaignCategories, parameters );
       expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( selectedCampaignStatuses, parameters );
       expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( selectedStatuses, parameters );
+      expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
 
   it('Method getDailyReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
@@ -1557,6 +1579,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCampaignCategoriesParameter' ).and.stub();
       spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.stub();
       spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
+      spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
 
       // when
       const actual = underTest.getDailyReport( conditions, zoneId );
@@ -1577,6 +1600,7 @@ describe('ReportService Test', () => {
       expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignCategories, parameters );
       expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
       expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+      expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
 
   it('Method getDailyReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1621,6 +1645,7 @@ describe('ReportService Test', () => {
       spyOn( underTest, 'createCampaignCategoriesParameter' ).and.stub();
       spyOn( underTest, 'createSelectedCampaignStatusesParameter' ).and.stub();
       spyOn( underTest, 'createCountryCodeParameter' ).and.stub();
+      spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
 
       // when
       const actual = underTest.getDailyReport( conditions, zoneId );
@@ -1641,6 +1666,7 @@ describe('ReportService Test', () => {
       expect( underTest.createCampaignCategoriesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignCategories, parameters );
       expect( underTest.createSelectedCampaignStatusesParameter ).toHaveBeenCalledWith( conditions.selectedCampaignStatuses, parameters );
       expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+      expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
   });
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
@@ -1675,7 +1701,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createSiteCategoriesParameter' ).and.stub();
         spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.stub();
         spyOn( underTest, 'createCountryCodeParameter').and.stub();
-
+        spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
             if ( arg === fromDate ) {
                 return fromDateParameter;
@@ -1700,6 +1726,7 @@ describe('ReportService Test', () => {
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
         expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
         expect( underTest.createCountryCodeParameter).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+        expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
     } );
 
     it( 'Method getSiteReport SHOULD return correct uri WHEN given date condition only and period base is CONFIRMATION_DATE', () => {
@@ -1733,7 +1760,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createSiteCategoriesParameter' ).and.stub();
         spyOn( underTest, 'createSelectedPublisherAgencyIdParameter' ).and.stub();
         spyOn( underTest, 'createCountryCodeParameter').and.stub();
-
+        spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
         spyOn( underTest, 'createDateParameter' ).and.callFake( function ( arg ) {
             if ( arg === fromDate ) {
                 return fromDateParameter;
@@ -1757,6 +1784,7 @@ describe('ReportService Test', () => {
         expect( underTest.createSelectedStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
         expect( underTest.createSelectedPublisherAgencyIdParameter ).toHaveBeenCalledWith( conditions.publisherAgencyId, parameters );
         expect( underTest.createCountryCodeParameter).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+        expect( underTest.createPublisherTypeParameter ).toHaveBeenCalledWith( conditions.selectedPublisherType, parameters );
     } );
 
     it( 'Method roundNumericReportData SHOULD return correct rounded number WHEN called', () => {
@@ -1796,6 +1824,7 @@ describe('ReportService Test', () => {
             + 'PUBLISHER_ONBOARDING_DAY4,PUBLISHER_ONBOARDING_DAY5,PUBLISHER_ONBOARDING_DAY6,'
             + 'PUBLISHER_ONBOARDING_DAY7&publisherAgencyId=1&countryCode=SG';
         spyOn(mockMomentService, 'getMomentDate').and.returnValue( toMomentDate );
+        spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
 
         // when
         const actual = underTest.getPublisherOnboardingEmailReport(conditions);
@@ -2114,6 +2143,7 @@ describe('ReportService Test', () => {
         const selectedCampaignStatuses = [];
         const selectedStatuses = [];
         const publisherAgencyId = 1;
+        const selectedPublisherType = 'Yes';
 
         const responseMock: Response = new Response( new ResponseOptions() );
         const expectedParameters: string[] = [];
@@ -2137,6 +2167,7 @@ describe('ReportService Test', () => {
         conditions.selectedCampaignStatuses = selectedCampaignStatuses;
         conditions.selectedStatuses = selectedStatuses;
         conditions.publisherAgencyId = publisherAgencyId;
+        conditions.selectedPublisherType = selectedPublisherType;
 
         spyOn( underTest, 'changeDateFormatFor' ).and.callFake( function( arg ) {
             if ( arg === fromDate ) {
@@ -2167,6 +2198,7 @@ describe('ReportService Test', () => {
         siteReportConditionsForDownload.campaignStatuses = expectedParameters;
         siteReportConditionsForDownload.conversionStatuses = expectedParameters;
         siteReportConditionsForDownload.publisherAgencyId = publisherAgencyId;
+        siteReportConditionsForDownload.publisherType = selectedPublisherType;
 
         spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );

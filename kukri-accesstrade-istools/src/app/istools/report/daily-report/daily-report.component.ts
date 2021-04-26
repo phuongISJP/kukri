@@ -4,7 +4,8 @@ import {
     dailyReportTableColumnNamesByConfirmationDate,
     dailyReportTableColumnNamesByConversionDate,
     exportFileLocalizationNames,
-    maxOneYearPeriod
+    maxOneYearPeriod,
+    publisherType
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -21,7 +22,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from '../../../shared/services';
 import {
     DailyReport,
@@ -36,6 +38,7 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     templateUrl: './daily-report.component.html'
 })
 export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem, DailyReportConditions> {
+    publisherType = publisherType;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -54,15 +57,17 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
         protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected emailService: EmailService,
+        protected permissionService: PermissionService ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService, emailService );
+            checkboxService, publisherAgencyService, countryService, emailService, permissionService );
     }
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+        this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );

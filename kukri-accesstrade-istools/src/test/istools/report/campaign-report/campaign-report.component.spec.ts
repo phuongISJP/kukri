@@ -31,7 +31,8 @@ import {
     ReportService,
     SiteService,
     EmailService,
-    PopupConfiguration
+    PopupConfiguration,
+    PermissionService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
@@ -134,6 +135,10 @@ class MockEmailService {
 
 };
 
+class MockPermissionService {
+
+};
+
 describe('CampaignReportComponent Test', () => {
   let underTest : CampaignReportComponent;
   const mockDateRangePickerService = new MockDateRangePickerService();
@@ -154,6 +159,7 @@ describe('CampaignReportComponent Test', () => {
   const mockPublisherAgencyService = new MockPublisherAgencyService();
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
+  const mockPermissionService = new MockPermissionService();
   const accountId = 'accountId';
 
   beforeEach(() => {
@@ -177,6 +183,7 @@ describe('CampaignReportComponent Test', () => {
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
             { provide: CountryService, useValue: mockCountryService },
             { provide: EmailService, useValue: mockEmailService },
+            { provide: PermissionService, useValue: mockPermissionService },
             ]
     });
   });
@@ -185,7 +192,7 @@ describe('CampaignReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService],
+      CategoryService, ItemValuesPipe, ItemNamesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService ],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -202,12 +209,13 @@ describe('CampaignReportComponent Test', () => {
           itemValuesPipe: ItemValuesPipe,
           itemNamesPipe: ItemNamesPipe,
           publisherAgencyService: PublisherAgencyService,
-          countryService: CountryService, emailService: EmailService ) => {
+          countryService: CountryService, emailService: EmailService,
+          permissionService: PermissionService) => {
               underTest = new CampaignReportComponent( dateRangePickerService, momentService,
                   localizationService, fileService, checkboxService, checkboxFilterPipe,
                   merchantAccountService, publisherAccountService, campaignService,
                   siteService, reportService, googleChartsService, categoryService,
-                  publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService );
+                  publisherAgencyService, itemValuesPipe, itemNamesPipe, countryService, emailService, permissionService );
   }));
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -245,11 +253,13 @@ describe('CampaignReportComponent Test', () => {
       const fromDate = '2018-01-01';
       const toDate = '2018-01-31';
       const days = 365;
+      underTest.isCountrySelectionEnabled = true;
       underTest.conditions = new CampaignReportConditions( fromDate, toDate );
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
+      spyOn( underTest, 'enablePublisherType' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -260,6 +270,7 @@ describe('CampaignReportComponent Test', () => {
       expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
+      expect( underTest.enablePublisherType ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {
