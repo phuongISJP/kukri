@@ -70,6 +70,7 @@ export class BaseComponent implements OnInit {
 
     submitBrandBiddingKeywords() {
         console.log(this.brandBiddingSettingsDetails);
+        this.moveToDetailPage();
     }
 
     addKeyword() {

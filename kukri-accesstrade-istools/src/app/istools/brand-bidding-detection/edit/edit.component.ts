@@ -9,7 +9,7 @@ import { CampaignService, PermissionService } from "../../../shared/services/";
     styleUrls: ['../base-component/base-style.css']
 } )
 export class EditComponent extends BaseComponent {
-    buttonName: string = 'Save';
+    buttonName: string = 'Update';
     isNew: boolean = false;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
