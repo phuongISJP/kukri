@@ -50,7 +50,7 @@ export class BaseComponent implements OnInit {
     }
 
     setKeywordDetails() {
-        this.brandBiddingSettingsDetails.brandBiddingKeywords = ["hello word", "lazada", "Tiki", "shopee"];
+        this.brandBiddingSettingsDetails.keywords = ["hello word", "lazada", "Tiki", "shopee"];
         this.brandBiddingSettingsDetails.campaignId = this.campaignId;
     }
 
@@ -64,7 +64,7 @@ export class BaseComponent implements OnInit {
     }
 
     remove( indexTobeRemoved: number ) {
-        this.brandBiddingSettingsDetails.brandBiddingKeywords
+        this.brandBiddingSettingsDetails.keywords
             .splice( indexTobeRemoved, 1 );
     }
 
@@ -73,8 +73,8 @@ export class BaseComponent implements OnInit {
     }
 
     addKeyword() {
-        if ( this.inputKeyword && this.brandBiddingSettingsDetails.brandBiddingKeywords.indexOf( this.inputKeyword.trim() ) < 0 ) {
-            this.brandBiddingSettingsDetails.brandBiddingKeywords.push( this.inputKeyword );
+        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword.trim() ) < 0 ) {
+            this.brandBiddingSettingsDetails.keywords.push( this.inputKeyword );
         }
         this.inputKeyword = '';
     }
@@ -83,7 +83,7 @@ export class BaseComponent implements OnInit {
 
         return this.brandBiddingSettingsDetails.state == statusBooleanValues.disable
             || (this.brandBiddingSettingsDetails.state == statusBooleanValues.enable
-                && this.brandBiddingSettingsDetails.brandBiddingKeywords.length > 0);
+                && this.brandBiddingSettingsDetails.keywords.length > 0);
     }
 
     protected resetAll(): void {

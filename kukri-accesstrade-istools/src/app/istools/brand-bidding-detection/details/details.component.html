@@ -16,13 +16,13 @@
         </div>
         <div class="col-sm-3 col-md-2">
             <ul class="no-padding">
-                <li *ngFor="let keyword of brandBiddingSettingsDetails.brandBiddingKeywords">{{keyword}}</li>
+                <li *ngFor="let keyword of brandBiddingSettingsDetails.keywords">{{keyword}}</li>
             </ul>
         </div>
     </div>
 </ng-container>
 <div class="col-xs-12 pd20" *ngIf="doesCampaignExist">
-    <button *ngIf="brandBiddingSettingsDetails.brandBiddingKeywords.length == 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/new/{{campaignId}}" class="btn btn-success">New</button>
-    <button *ngIf="brandBiddingSettingsDetails.brandBiddingKeywords.length > 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+    <button *ngIf="brandBiddingSettingsDetails.keywords.length == 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/new/{{campaignId}}" class="btn btn-success">New</button>
+    <button *ngIf="brandBiddingSettingsDetails.keywords.length > 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/edit/{{campaignId}}" class="btn btn-success">Edit</button>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
