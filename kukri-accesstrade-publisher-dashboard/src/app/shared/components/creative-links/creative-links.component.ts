@@ -5,7 +5,7 @@ import { LocalStorageService, PublisherAccountService } from "../../services/";
 import { onboardingStatus, defaultPopupActionsButtonName, defaultPopupOptions } from "../../constants";
 import { PopupConfiguration, CreativeLinks } from '../../models';
 import { Router } from '@angular/router';
-
+import { env } from "../../../../environments/environment";
 @Component( {
     selector: 'creative-links',
     templateUrl: './creative-links.component.html'
@@ -37,6 +37,8 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
     };
 
     @Output() closeCreativeLinks = new EventEmitter<boolean>();
+
+    prohibitCountries: String[] = ['TH'];
 
     constructor( private translate: TranslateService,
         protected localStorageService: LocalStorageService,
@@ -142,4 +144,8 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
         this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
     }
+
+    isProhibitCountry() {
+        return this.prohibitCountries.some(contryCode => contryCode == env.countryCode);
+    } 
 }
