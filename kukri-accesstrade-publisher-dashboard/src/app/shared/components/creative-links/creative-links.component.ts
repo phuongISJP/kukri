@@ -38,8 +38,6 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
 
     @Output() closeCreativeLinks = new EventEmitter<boolean>();
 
-    prohibitCountries: String[] = ['TH'];
-
     constructor( private translate: TranslateService,
         protected localStorageService: LocalStorageService,
         private publisherAccountService: PublisherAccountService,
@@ -145,7 +143,7 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
         this.router.navigate( ['/dashboard'] );
     }
 
-    isProhibitCountry() {
-        return this.prohibitCountries.some(contryCode => contryCode == env.countryCode);
+    isEnabledGoogleAdsLink() {
+        return env.isEnabledGoogleAdsLink;
     } 
 }
