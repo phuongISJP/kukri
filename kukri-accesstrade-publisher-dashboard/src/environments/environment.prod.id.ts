@@ -27,5 +27,5 @@ export module env {
     export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'GTM-PQ4VCTV';
     export const googleChartApiKey = 'AIzaSyDx05BfMNE80VBqrUMD8ykIS4cXZDhl8-w';
-    export const isEnabledGoodAdsLink = true;
+    export const isEnabledGoogleAdsLink = true;
 }
