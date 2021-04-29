@@ -5,7 +5,7 @@ import { LocalStorageService, PublisherAccountService } from "../../services/";
 import { onboardingStatus, defaultPopupActionsButtonName, defaultPopupOptions } from "../../constants";
 import { PopupConfiguration, CreativeLinks } from '../../models';
 import { Router } from '@angular/router';
-
+import { env } from "../../../../environments/environment";
 @Component( {
     selector: 'creative-links',
     templateUrl: './creative-links.component.html'
@@ -142,4 +142,8 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
         this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
     }
+
+    isEnabledGoogleAdsLink() {
+        return env.isEnabledGoogleAdsLink;
+    } 
 }
