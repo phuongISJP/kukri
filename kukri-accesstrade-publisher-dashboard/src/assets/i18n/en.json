@@ -513,6 +513,10 @@
   "Language": "Language",
   "Referral Domain": "Referral Domain",
   "Referral Url": "Referral URL",
+  "Postback Status": "Postback Status",
+  "Postback Error Count": "Postback Error Count",
+  "Postback Time": "Postback Time",
+  "Postback URL": "Postback URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Creative Report",

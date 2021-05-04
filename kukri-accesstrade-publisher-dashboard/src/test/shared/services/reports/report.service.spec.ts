@@ -120,7 +120,7 @@ describe( 'ReportService Test', () => {
         const campaignId = 1;
         const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         const conversionReportItems: ConversionReport[] = [];
-        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2 );
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2, false );
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );

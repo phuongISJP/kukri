@@ -511,6 +511,10 @@
   "Language": "Ngôn ngữ",
   "Referral Domain": "Tên miền giới thiệu",
   "Referral Url": "URL giới thiệu",
+  "Postback Status": "Trạng thái Postback",
+  "Postback Error Count": "Số Postback lỗi",
+  "Postback Time": "Thời gian Postback",
+  "Postback URL": "Postback URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Tạo báo cáo",
