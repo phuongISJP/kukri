@@ -13,7 +13,7 @@ export class BaseComponent implements OnInit {
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     buttonName: string = '';
-    brandBiddingSettingsDetails: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, statusBooleanValues.disable, []);
+    brandBiddingSettingsDetails: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, [], statusBooleanValues.disable );
     statesBoolean = statesBoolean;
     statusBooleanValues = statusBooleanValues;
     inputKeyword: string = '';
@@ -50,8 +50,12 @@ export class BaseComponent implements OnInit {
     }
 
     setKeywordDetails() {
-        this.brandBiddingSettingsDetails.keywords = ["hello word", "lazada", "Tiki", "shopee"];
-        this.brandBiddingSettingsDetails.campaignId = this.campaignId;
+        this.campaignService.getBrandBiddingSettingDetail( this.campaignId )
+            .subscribe(
+            response => {
+                this.brandBiddingSettingsDetails = response;
+            },
+        );
     }
 
     moveToDetailPage() {
@@ -82,8 +86,8 @@ export class BaseComponent implements OnInit {
 
     isValid() {
 
-        return this.brandBiddingSettingsDetails.state == statusBooleanValues.disable
-            || (this.brandBiddingSettingsDetails.state == statusBooleanValues.enable
+        return this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.disable
+            || (this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.enable
                 && this.brandBiddingSettingsDetails.keywords.length > 0);
     }
 

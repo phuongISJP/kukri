@@ -9,7 +9,8 @@ import {
     campaignStatusesPath,
     campaignTypesPath,
     updateInfluencersIntegrationSettingPath,
-    upsertCampaignReferralSettingPath
+    upsertCampaignReferralSettingPath,
+    brandBiddingSettingPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
@@ -18,6 +19,7 @@ import {
     CampaignResultDetailModel,
     Item,
     ReferralCampaignSettingModel,
+    BrandBiddingSettingsDetails,
     SettingsDetails
 } from '../../models';
 
@@ -125,6 +127,16 @@ export class CampaignService {
     updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number ) : Observable<any> {
         return this.apiService.putDataAndExtractResult( updateInfluencersIntegrationSettingPath, 
                 { campaignId: campaignId, brandName: brandName, state: state } );
+    }
+
+    /**
+     * Gets the brand bidding setting detail from Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @returns {Observable<BrandBiddingSettingsDetails>}
+     */
+    getBrandBiddingSettingDetail( campaignId: number): Observable<BrandBiddingSettingsDetails> {
+        return this.apiService.getData( `${brandBiddingSettingPath}/${campaignId}` );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {
