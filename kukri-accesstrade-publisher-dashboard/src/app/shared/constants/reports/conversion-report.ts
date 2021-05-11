@@ -148,7 +148,7 @@ export const fixedExportConversionPostbackHeaders: { [key: string]: string } = {
     'Postback Status': exportConversionHeaderKeys[exportConversionHeaderKeys.postbackStatus],
     'Postback Error Count': exportConversionHeaderKeys[exportConversionHeaderKeys.postbackErrorCount],
     'Postback Time': exportConversionHeaderKeys[exportConversionHeaderKeys.lastedPostbackTime],
-    'Postback Url': exportConversionHeaderKeys[exportConversionHeaderKeys.postbackUrl],
+    'Postback URL': exportConversionHeaderKeys[exportConversionHeaderKeys.postbackUrl],
     'IP Address': exportConversionHeaderKeys[exportConversionHeaderKeys.ipAddress],
     'Country': exportConversionHeaderKeys[exportConversionHeaderKeys.country],
     'City': exportConversionHeaderKeys[exportConversionHeaderKeys.city],
