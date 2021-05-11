@@ -736,5 +736,6 @@
   "Approved EPC": "承認済EPC",
   "Analyze": "分析",
   "Approval Rate": "承認率",
-  "Transaction Amount": "売上"
+  "Transaction Amount": "売上",
+  "No insight is found for these criteria at the moment.": "インサイトの発見がありません。"
 }
