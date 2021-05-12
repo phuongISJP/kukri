@@ -738,5 +738,6 @@
   "Approved EPC": "EPC được chấp nhận",
   "Analyze": "Phân tích",
   "Approval Rate": "Tỉ lệ xét duyệt",
-  "Transaction Amount": "Tiền giao dịch"
+  "Transaction Amount": "Tiền giao dịch",
+  "No insight is found for these criteria at the moment.": "Không có thông tin nào được tìm thấy cho các tiêu chí này."
 }
