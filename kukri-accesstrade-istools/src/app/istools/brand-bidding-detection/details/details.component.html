@@ -1,7 +1,7 @@
 <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <alert *ngIf="!brandBiddingSettingsDetails" [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="There is no data to show!" [autoHide]="false" ></alert>
-<ng-container *ngIf="brandBiddingSettingsDetails">
-    <div class="form-group col-xs-12 display-only pd20">
+<ng-container *ngIf="brandBiddingSettingsDetails && brandBiddingSettingsDetails.keywords.length > 0 && isPermissibleToEdit">
+    <div class="form-group col-xs-12 display-only pd20" >
         <label class="col-sm-2 control-label">Detection</label>
         <div class="col-sm-2 ">
             <label class="left">
