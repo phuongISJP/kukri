@@ -4,9 +4,6 @@ import { Observable, of, throwError } from 'rxjs'
 import {
     CampaignService,
     PermissionService,
-    Permissions,
-    statesBoolean,
-    statusBooleanValues,
     BrandBiddingSettingsDetails
 } from '../../../../app';
 import { BaseComponent } from 'src/app/istools/brand-bidding-detection/base-component';

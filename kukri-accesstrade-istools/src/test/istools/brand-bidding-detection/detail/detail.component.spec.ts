@@ -3,8 +3,7 @@ import { ActivatedRoute, Router, Params } from "@angular/router";
 import { Observable, of } from 'rxjs'
 import {
     CampaignService,
-    PermissionService,
-    BrandBiddingSettingsDetails
+    PermissionService
 } from '../../../../app';
 import { DetailsComponent } from 'src/app/istools/brand-bidding-detection/details/details.component';
 
