@@ -22,7 +22,7 @@
     </div>
 </ng-container>
 <div class="col-xs-12 pd20" *ngIf="doesCampaignExist">
-    <button *ngIf="brandBiddingSettingsDetails.keywords.length == 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/new/{{campaignId}}" class="btn btn-success">New</button>
-    <button *ngIf="brandBiddingSettingsDetails.keywords.length > 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+    <button *ngIf="brandBiddingSettingsDetails?.keywords.length == 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/new/{{campaignId}}" class="btn btn-success">New</button>
+    <button *ngIf="brandBiddingSettingsDetails?.keywords.length > 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/edit/{{campaignId}}" class="btn btn-success">Edit</button>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
