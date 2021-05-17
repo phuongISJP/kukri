@@ -69,10 +69,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             localizationService: LocalizationService,
             fileService: FileService,
             countryService: CountryService,
-            private publisherAccountService: PublisherAccountService,
+            protected publisherAccountService: PublisherAccountService,
             private route: ActivatedRoute
             ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
 
     ngOnInit() {
@@ -308,5 +308,29 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                     }
                 }
         );
+    }
+
+    downloadReport(): void {
+        localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
+        this.showDownloadConfirmationPopup( this.conditions );
+    }
+    
+    confirmDownloadProcess( isConfirmed: boolean ) {
+        this.isLoading = true;
+        if ( isConfirmed ) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.reportService.requestConversionReportForAsyncExport( this.siteService.getCurrentSiteId(), this.conditions,
+                this.zoneId, localStorage.getItem( localStorageName.locale ) ).subscribe(
+                success => {
+                    this.isLoading = false;
+                    this.setDownloadProcessInformationPopConfiguration();
+                },
+                error => {
+                    this.isLoading = false;
+                } );
+        } else {
+            this.isLoading = false;
+            this.isShowDownloadConfirmationPopup = false;
+        }
     }
 }

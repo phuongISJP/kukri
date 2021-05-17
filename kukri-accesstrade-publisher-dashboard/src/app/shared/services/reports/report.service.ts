@@ -31,6 +31,7 @@ import {
     deviceType,
     exportConversionHeaderKeys
 } from '../../constants';
+import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
 
 @Injectable()
 export class ReportService {
@@ -145,6 +146,19 @@ export class ReportService {
         }
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion?${parameters.join( apiParamSeparator )}`);
+    }
+
+    requestConversionReportForAsyncExport( siteId: number, conditions: ConversionReportConditions, zoneId: string, locale: string ): Observable<any> {
+        let conditionsForDownload: ConversionReportAsyncExport = new ConversionReportAsyncExport( this.createDateForDays( conditions.fromDate, zoneId ), this.createDateForDays( conditions.toDate, zoneId, 1 ) );
+        conditionsForDownload.campaignIds.push(conditions.selectedCampaignId);
+        conditionsForDownload.invoiceNumber = conditions.invoiceNumber;
+        conditionsForDownload.siteIds.push(siteId);
+        conditionsForDownload.periodBase = conditions.selectedPeriodBase;
+        conditionsForDownload.locale = locale;
+        if (conditions.selectedConversionStatus != conversionStatus.all){
+            conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
+        }
+        return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }
 
     getCreativeReport( siteId: number, conditions: CreativeReportConditions, zoneId: string ): Observable<CreativeReport[]> {
@@ -394,6 +408,19 @@ export class ReportService {
     createDateParameterForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
         const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays );
         return this.encodeURIComponent( dateTime.format() );
+    }
+
+    /**
+     * Returns date for day.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfDays - number of days need to be added.
+     * @return date with timezone
+     */
+     createDateForDays( date: string, zoneId: string, numberOfDays: number = 0 ) {
+        const dateTime = this.momentService.addDaysWithTimezone( date, zoneId, numberOfDays ).format();
+        const lastIndexOfColon = dateTime.lastIndexOf( ':' );
+        return dateTime.substring( 0,  lastIndexOfColon ).concat( dateTime.substring( lastIndexOfColon + 1 ) );
     }
 
     /**

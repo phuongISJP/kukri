@@ -8,7 +8,8 @@ import {
     ReportService,
     LocalizationService,
     FileService,
-    CountryService
+    CountryService,
+    PublisherAccountService
 } from '../../../shared/services';
 import { GoogleChartsService } from "../../../shared/services/common/google-charts.service";
 
@@ -27,8 +28,9 @@ export class DateBasedReportComponent extends BaseReportComponent {
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
         protected fileService: FileService,
-        protected countryService: CountryService ) {
-        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService, countryService );
+        protected countryService: CountryService,
+        protected publisherAccountService: PublisherAccountService ) {
+        super( creativeService, siteService, campaignService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
     
     initDateRangePicker( fromDate: string, toDate: string ) {

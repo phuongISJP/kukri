@@ -124,4 +124,10 @@ export const fixedExportHeaders: { [key: string]: string } = {
 };
 
 export const fixedExportHeaderLabels = Object.keys(fixedExportHeaders);
- 
+
+export module conversionLocalizationMessages {
+    export const confirmationPopupTitle: string = "ConfirmationPopupTitle";
+    export const confirmationPopupMessage: string = "ConfirmationPopupMessage";
+    export const informationPopupTitle: string = "InformationPopupTitle";
+    export const informationPopupMessage: string = "InformationPopupMessage";
+}

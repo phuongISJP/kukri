@@ -22,7 +22,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { periodBase } from "../../../../../app/shared/";
+import { localStorageName } from "../../../../../app/shared/";
 
 class MockCreativeService {
 
@@ -64,6 +64,9 @@ class MockGoogleChartsService {
 class MockReportService {
 
     getConversionReport() {
+    }
+
+    requestConversionReportForAsyncExport() {
     }
 }
 
@@ -451,6 +454,70 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( underTest.currencyCode ).toBe( countryCode );
+    });
+
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request success", () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const isConfirmed = true;
+        underTest.zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( of( result ) );
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
+    });
+
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request failed", () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const isConfirmed = true;
+        underTest.zoneId = 'Asia/Jakarta';
+        const result = 'error';
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( Observable.throwError( result ) );
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
+    });
+
+    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
+        // given
+        const isConfirmed = false;
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+    });
+
+    it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
+        spyOn( localStorage, 'setItem').and.stub();
+
+        // when
+        underTest.downloadReport();
+
+        // then
+        expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
+        expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
     });
 
     function createConversion( reward: number ): ConversionReport {

@@ -1,10 +1,12 @@
 import { Observable } from 'rxjs';
-import { Item, ItemGroup } from '../../../shared/models';
+import { Item, ItemGroup, PopupConfiguration } from '../../../shared/models';
 import {
+    conversionLocalizationMessages,
     conversionStatus,
     deviceTypes,
     fractionalDigitCountInExportedReport,
     periodExportLocalizationNames,
+    ResponseStatusCodes,
     tablePageSizes
 } from '../../../shared/constants';
 import {
@@ -14,6 +16,7 @@ import {
     FileService,
     GoogleChartsService,
     LocalizationService,
+    PublisherAccountService,
     ReportService,
     SiteService
 } from '../../../shared/services';
@@ -33,12 +36,18 @@ export class BaseReportComponent {
     hasCreativeChildren: boolean = false;
     selectedCreative: Item;
 
-
     // Others
     conditions: any;
     isLoading: boolean;
     isFailed: boolean;
     zoneId: string;
+    email: string;
+
+    isShowDownloadConfirmationPopup: boolean = false;
+    isShowDownloadInformationPopup: boolean = false;
+
+    downloadConfirmationPopupConfiguration = new PopupConfiguration();
+    downloadInformationPopupConfiguration = new PopupConfiguration();
 
     constructor(
         protected creativeService: CreativeService,
@@ -49,6 +58,7 @@ export class BaseReportComponent {
         protected localizationService: LocalizationService,
         protected fileService: FileService,
         protected countryService: CountryService,
+        protected publisherAccountServcie: PublisherAccountService
     ) {
     }
 
@@ -192,4 +202,53 @@ export class BaseReportComponent {
             } )
     }
 
+    showDownloadConfirmationPopup( conditions: any ) {
+        this.conditions = conditions;
+        this.publisherAccountServcie.getEmail().subscribe(
+            ( email: string ) => {
+                this.email = email;
+                this.isShowDownloadConfirmationPopup = true;
+                this.setDownloadConfirmationPopupConfiguration();
+            },
+            error => {
+                this.processError( error );
+            }
+        );
+    }
+
+    setDownloadConfirmationPopupConfiguration() {
+        this.downloadConfirmationPopupConfiguration.title = this.localizationService.localize( conversionLocalizationMessages.confirmationPopupTitle );
+        const message: { [key: string]: string } = {};
+        message["email"] = this.email;
+        this.localizationService.localizeWithParameters( conversionLocalizationMessages.confirmationPopupMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.downloadConfirmationPopupConfiguration.message = localizedString;
+                this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
+                this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+                this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+                this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+            }
+        );
+    }
+
+    setDownloadProcessInformationPopConfiguration() {
+        this.isShowDownloadInformationPopup = true;
+        this.downloadInformationPopupConfiguration.title = this.localizationService.localize( conversionLocalizationMessages.informationPopupTitle );
+        this.downloadInformationPopupConfiguration.message = this.localizationService.localize( conversionLocalizationMessages.informationPopupMessage );
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    processError( error: any ): void {
+        if ( !( error instanceof Response ) || error.status != ResponseStatusCodes.notFound ) {
+            this.isFailed = true;
+        }
+        this.isLoading = false;
+    }
+
+    confirmDownloadInformationPopup() {
+        this.isLoading = false;
+        this.isShowDownloadInformationPopup = false;
+    }
+    
 }

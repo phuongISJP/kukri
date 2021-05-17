@@ -513,6 +513,10 @@
   "Language": "ภาษา",
   "Referral Domain": "โดเมนอ้างอิง",
   "Referral Url": "URL อ้างอิง",
+  "ConfirmationPopupTitle": "ดาวน์โหลด",
+  "ConfirmationPopupMessage": "ลิงก์สำหรับดาวน์โหลดจะถูกส่งไปที่อีเมล์ของคุณ {{email}} เมื่อรายงานถูกสร้างเรียบร้อยแล้ว",
+  "InformationPopupTitle": "เราได้รับทราบการร้องขอแล้ว",
+  "InformationPopupMessage": "กรุณารอสักครู่ ระบบกำลังดำเนินการสร้างรายงานและส่งลิงก์ไปยังอีเมล์ตามที่ระบุ กรุณาตรวจสอบอีเมล์ของคุณ ขอบคุณ",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "รายงาน creative",
