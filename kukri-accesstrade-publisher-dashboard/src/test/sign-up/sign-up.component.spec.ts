@@ -1189,6 +1189,39 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeFalsy();
     } );
 
+    it( 'Method keyupEmail SHOULD set false WHEN length is zero', () => {
+        // given
+        underTest.email = '';
+
+        // when
+        underTest.keyupEmail( );
+
+        // then
+        expect( underTest.invalidEmailForPlusCharacter ).toBeFalsy();
+    } );
+
+    it( 'Method keyupEmail SHOULD set false WHEN email have not plus character', () => {
+        // given
+        underTest.email = 'test';
+
+        // when
+        underTest.keyupEmail( );
+
+        // then
+        expect( underTest.invalidEmailForPlusCharacter ).toBeFalsy();
+    } );
+
+    it( 'Method keyupEmail SHOULD set true WHEN email have plus character', () => {
+        // given
+        underTest.email = 'tes+t';
+
+        // when
+        underTest.keyupEmail( );
+
+        // then
+        expect( underTest.invalidEmailForPlusCharacter ).toBeTruthy();
+    } );
+
     function setUpSignUpCorporation() {
         underTest.corporateName = corporateName;
         underTest.siteName = siteName;

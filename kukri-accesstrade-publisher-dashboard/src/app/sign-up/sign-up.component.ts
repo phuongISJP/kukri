@@ -69,6 +69,7 @@ export class SignUpComponent {
     facebookUrl: string = facebookUrl;
     isFailedAccessUrl: boolean = false;
     facebookDomains: string[] = facebookDomains;
+    invalidEmailForPlusCharacter: boolean = false;
 
     constructor( private router: Router,
                  private route: ActivatedRoute,
@@ -408,5 +409,9 @@ export class SignUpComponent {
 
     hasWebsiteOrBlog(): boolean {
        return this.selectedSite == '1';
+    }
+
+    keyupEmail() {
+        this.invalidEmailForPlusCharacter = this.email.length > 0 && this.email.indexOf('+') > -1;
     }
 }
