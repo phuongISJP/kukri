@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
-import { SettingsDetails } from "../../../../app/shared/models/";
+import { SettingsDetails, BrandBiddingSettingsDetails } from "../../../../app/shared/models/";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -192,4 +192,23 @@ describe('CampaignService Test', () => {
           expect( value ).toBe( expected );
       } );
   } );
+
+  it( 'Method getBrandBiddingSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
+      // given
+      const campaignId: number = 123;
+      const url: string = '/v1/staff/campaigns/brandbidding/123';
+      const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false' );
+
+      spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+      // when
+      const actual = underTest.getBrandBiddingSettingDetail( campaignId );
+
+      // then
+      expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+      actual.subscribe( value => {
+          expect( value ).toBe( expected );
+      });
+  });
+
 });

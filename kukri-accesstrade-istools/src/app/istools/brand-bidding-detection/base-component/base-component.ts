@@ -34,7 +34,7 @@ export class BaseComponent implements OnInit {
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
-                this.campaignId = parameter[ 'campaignId' ];
+                this.campaignId = parameter['campaignId'];
 
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe( ( campaignName: string ) => {
@@ -42,8 +42,7 @@ export class BaseComponent implements OnInit {
                             this.campaignName = campaignName;
                             if ( !this.isNew ) {
                                 this.setKeywordDetails();
-                                this.isLoading = false;
-                            }
+                             }
                         },
                         error => {
                             this.handleError( error );
@@ -55,11 +54,14 @@ export class BaseComponent implements OnInit {
 
     setKeywordDetails() {
         this.campaignService.getBrandBiddingSettingDetail( this.campaignId )
-            .subscribe(
-            ( response: BrandBiddingSettingsDetails ) => {
+            .subscribe(( response: BrandBiddingSettingsDetails ) => {
                 this.brandBiddingSettingsDetails = response;
+                this.isLoading = false;
             },
-        );
+            error => {
+                this.handleError( error );
+                this.isLoading = false;
+            });
     }
 
     moveToDetailPage() {
