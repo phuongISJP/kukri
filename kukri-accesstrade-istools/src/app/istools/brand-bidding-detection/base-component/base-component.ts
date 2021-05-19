@@ -13,7 +13,7 @@ export class BaseComponent implements OnInit {
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     buttonName: string = '';
-    brandBiddingSettingsDetails: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, statusBooleanValues.disable, []);
+    brandBiddingSettingsDetails: BrandBiddingSettingsDetails = null;
     statesBoolean = statesBoolean;
     statusBooleanValues = statusBooleanValues;
     inputKeyword: string = '';
@@ -30,28 +30,38 @@ export class BaseComponent implements OnInit {
     }
 
     loadCampaignDetails() {
+        this.isLoading = true;
         this.route.params.subscribe(
             parameter => {
                 this.resetAll();
-                this.campaignId = parameter.campaignId;
+                this.campaignId = parameter['campaignId'];
 
                 this.campaignService.getCampaignName( this.campaignId )
                     .subscribe( ( campaignName: string ) => {
+                            this.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, [], statusBooleanValues.disable );
                             this.campaignName = campaignName;
                             if ( !this.isNew ) {
                                 this.setKeywordDetails();
-                            }
+                             }
                         },
                         error => {
                             this.handleError( error );
+                            this.isLoading = false;
                         } )
             }
         )
     }
 
     setKeywordDetails() {
-        this.brandBiddingSettingsDetails.keywords = ["hello word", "lazada", "Tiki", "shopee"];
-        this.brandBiddingSettingsDetails.campaignId = this.campaignId;
+        this.campaignService.getBrandBiddingSettingDetail( this.campaignId )
+            .subscribe(( response: BrandBiddingSettingsDetails ) => {
+                this.brandBiddingSettingsDetails = response;
+                this.isLoading = false;
+            },
+            error => {
+                this.handleError( error );
+                this.isLoading = false;
+            });
     }
 
     moveToDetailPage() {
@@ -69,21 +79,19 @@ export class BaseComponent implements OnInit {
     }
 
     submitBrandBiddingKeywords() {
-        console.log(this.brandBiddingSettingsDetails);
         this.moveToDetailPage();
     }
 
     addKeyword() {
-        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword.trim() ) < 0 ) {
+        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword.trim() ) < 0 && this.inputKeyword.trim().length != 0 ) {
             this.brandBiddingSettingsDetails.keywords.push( this.inputKeyword );
         }
         this.inputKeyword = '';
     }
 
     isValid() {
-
-        return this.brandBiddingSettingsDetails.state == statusBooleanValues.disable
-            || (this.brandBiddingSettingsDetails.state == statusBooleanValues.enable
+        return this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.disable
+            || (this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.enable
                 && this.brandBiddingSettingsDetails.keywords.length > 0);
     }
 
