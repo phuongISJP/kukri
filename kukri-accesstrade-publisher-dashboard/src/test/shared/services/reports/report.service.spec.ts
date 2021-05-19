@@ -178,7 +178,7 @@ describe( 'ReportService Test', () => {
         expect( underTest.createDateForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
     });
 
-    it( 'Method createDateForDays SHOULD call correct API request and return correct data WHEN called', () => {
+    it( 'Method createDateForDays SHOULD return correct value WHEN called', () => {
         // given
         const dateTime = '2020-01-21T01:02:03';
         const expected = '2020-01-22T01:02:03+0800';
