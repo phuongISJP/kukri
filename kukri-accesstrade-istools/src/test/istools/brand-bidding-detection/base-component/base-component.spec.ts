@@ -121,6 +121,7 @@ describe( 'BaseComponent Test', () => {
         // given
         const expectedBrandBiddingSettingDetails = initBrandBiddingSetting();
         spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
+        spyOn( underTest, 'handleError' );
 
         // when
         underTest.setKeywordDetails();
@@ -128,6 +129,20 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( mockCampaignService.getBrandBiddingSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.brandBiddingSettingsDetails ).toEqual( expectedBrandBiddingSettingDetails );
+        expect( underTest.handleError ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method setKeywordDetails SHOULD set call handleError method WHEN error occurs ', () => {
+        // given
+        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
+
+        // when
+        underTest.setKeywordDetails();
+
+        // then
+        expect( mockCampaignService.getBrandBiddingSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( underTest.handleError ).toHaveBeenCalled();
     });
 
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {

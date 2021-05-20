@@ -16,7 +16,6 @@ import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import {
-    CampaignResultDetailModel,
     Item,
     ReferralCampaignSettingModel,
     BrandBiddingSettingsDetails,

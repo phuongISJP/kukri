@@ -510,6 +510,10 @@
   "Language": "Bahasa",
   "Referral Domain": "Domain Rujukan",
   "Referral Url": "URL Rujukan",
+  "Postback Status": "Status Postback",
+  "Postback Error Count": "Hitungan Error Postback",
+  "Postback Time": "Waktu Postback",
+  "Postback URL": "URL Postback",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",
@@ -736,5 +740,6 @@
   "Approved EPC": "EPC yang diterima",
   "Analyze": "Analisis",
   "Approval Rate": "Persentase persetujuan",
-  "Transaction Amount": "Jumlah transaksi"
+  "Transaction Amount": "Jumlah transaksi",
+  "No insight is found for these criteria at the moment.": "Saat ini tidak ada data yang ditemukan untuk kriteria ini"
 }

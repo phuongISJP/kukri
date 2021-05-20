@@ -513,6 +513,10 @@
   "Language": "ภาษา",
   "Referral Domain": "โดเมนอ้างอิง",
   "Referral Url": "URL อ้างอิง",
+  "Postback Status": "สถานะการส่งข้อมูล",
+  "Postback Error Count": "จำนวนครั้งที่ส่งข้อมูลผิดพลาด",
+  "Postback Time": "เวลาที่ส่งข้อมูล",
+  "Postback URL": "URL สำหรับส่งข้อมูล",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "รายงาน creative",
@@ -740,5 +744,6 @@
   "Approved EPC": "Approved EPC",
   "Analyze": "ทำการวิเคราะห์",
   "Approval Rate": "อัตราการได้รับอนุมัติ",
-  "Transaction Amount": "ยอดขาย"
+  "Transaction Amount": "ยอดขาย",
+  "No insight is found for these criteria at the moment.": "ไม่พบข้อมูลเชิงลึกตามเงื่อนไขที่ค้นหา"
 }

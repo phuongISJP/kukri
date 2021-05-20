@@ -1,4 +1,4 @@
-import { decisionTreeMaxFontSize, decisionTreeOptions, decisionTreeWidth } from './../../../shared/constants/ai-optimizer/ai-optimizer';
+import { decisionTreeOptions, sizeWithHeader, sizeWithOneNode } from './../../../shared/constants/ai-optimizer/ai-optimizer';
 import { DecisionTreeService } from 'src/app/shared/services/common/decision-tree.service';
 import { kpiTypes, periodFrom, periodTo } from '../../../shared/constants/ai-optimizer/ai-optimizer';
 import { AiOptimizerConditions } from '../../../shared/models/ai-optimizer/ai-optimizer.model';
@@ -28,7 +28,9 @@ export class AiOptimizerComponent implements OnInit {
     isDecisionTreeDisplayed: boolean = false;
     kpiTypes = kpiTypes;
     decisionTreeOptions = decisionTreeOptions;
-
+    sizeWithHeader = sizeWithHeader;
+    sizeWithOneNode = sizeWithOneNode;
+    
     constructor(
         private siteService: SiteService,
         private campaignService: CampaignService,
