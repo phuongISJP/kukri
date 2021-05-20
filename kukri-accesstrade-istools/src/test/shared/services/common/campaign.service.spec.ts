@@ -211,4 +211,24 @@ describe('CampaignService Test', () => {
       });
   });
 
+  it( 'Method upsertBrandBiddingSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
+      // given
+      const campaignId: number = 123;
+      const keywords: string[] = ["nike", "puma"];
+      const detectionStatus: string = "true";
+      const url: string = '/v1/staff/campaigns/brandbidding/upsert';
+      const expected: boolean = true;
+
+      spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+      // when
+      const actual = underTest.upsertBrandBiddingSettingDetail(campaignId, keywords, detectionStatus);
+
+      // then
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url,
+              { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus } );
+      actual.subscribe( value => {
+          expect( value ).toBe( expected );
+      });
+  });
 });

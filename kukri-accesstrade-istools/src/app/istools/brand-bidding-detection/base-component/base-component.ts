@@ -79,7 +79,19 @@ export class BaseComponent implements OnInit {
     }
 
     submitBrandBiddingKeywords() {
-        this.moveToDetailPage();
+        this.isLoading = true;
+        this.campaignService.upsertBrandBiddingSettingDetail(
+            this.campaignId,
+            this.brandBiddingSettingsDetails.keywords,
+            this.brandBiddingSettingsDetails.detectionStatus ).subscribe(
+            () => {
+                this.isLoading = false;
+                this.moveToDetailPage();
+            },
+            error => {
+                this.handleError( error );
+            }
+            );
     }
 
     addKeyword() {

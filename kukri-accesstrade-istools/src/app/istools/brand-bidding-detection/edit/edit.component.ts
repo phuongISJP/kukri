@@ -19,4 +19,8 @@ export class EditComponent extends BaseComponent {
     ngOnInit() {
         this.loadCampaignDetails();
     }
+
+    submitBrandBiddingKeywords() {
+        super.submitBrandBiddingKeywords();
+    }
 }

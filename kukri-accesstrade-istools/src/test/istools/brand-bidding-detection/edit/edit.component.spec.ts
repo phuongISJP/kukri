@@ -1,0 +1,57 @@
+import { inject, TestBed } from '@angular/core/testing';
+import { ActivatedRoute, Router, Params } from "@angular/router";
+import { Observable, of } from 'rxjs'
+import {
+    CampaignService,
+    PermissionService
+} from '../../../../app';
+import { EditComponent } from 'src/app/istools/brand-bidding-detection/edit/edit.component';
+
+class MockCampaignService {
+}
+
+class MockPermissionService {
+    hasPermission(): Observable<any> {
+        return of( null );
+    }
+};
+
+class MockRouter {
+}
+
+class MockActivatedRoute {
+}
+
+describe( 'Component: EditComponent test', () => {
+    let underTest: EditComponent;
+    const mockActivatedRoute = new MockActivatedRoute();
+    const mockCampaignService = new MockCampaignService();
+    const mockPermissionService = new MockPermissionService();
+    const mockRouter = new MockRouter();
+
+    beforeEach(() => {
+        TestBed.configureTestingModule( {
+            providers: [EditComponent,
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: PermissionService, useValue: mockPermissionService },
+                { provide: Router, useValue: mockRouter }
+            ]
+        });
+    });
+
+    beforeEach( inject( [EditComponent], ( editComponent: EditComponent ) => {
+        underTest = editComponent;
+    }) );
+
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method WHEN called', () => {
+        // given
+        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
+    });
+});

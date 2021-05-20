@@ -10,7 +10,8 @@ import {
     campaignTypesPath,
     updateInfluencersIntegrationSettingPath,
     upsertCampaignReferralSettingPath,
-    brandBiddingSettingPath
+    brandBiddingSettingPath,
+    upsertBrandBiddingSettingPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
@@ -136,6 +137,17 @@ export class CampaignService {
      */
     getBrandBiddingSettingDetail( campaignId: number): Observable<BrandBiddingSettingsDetails> {
         return this.apiService.getData( `${brandBiddingSettingPath}/${campaignId}` );
+    }
+
+    /**
+     * Upsert brand bidding setting.
+     * @param {BrandBiddingSettingsDetails}
+     *          the given brandBiddingSettingDetail
+     * @return the number of upsert count
+     */
+    upsertBrandBiddingSettingDetail( campaignId: number, keywords: string[], detectionStatus: string): Observable<any> {
+        return this.apiService.putDataAndExtractResult( upsertBrandBiddingSettingPath,
+                { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus });
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

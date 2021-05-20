@@ -15,3 +15,5 @@ export const campaignInfluencersIntegrationSettingPath: string = "/v1/staff/camp
 export const updateInfluencersIntegrationSettingPath: string = "/v1/staff/campaign/influencers-integration-setting/update";
 
 export const brandBiddingSettingPath: string = "/v1/staff/campaigns/brandbidding";
+
+export const upsertBrandBiddingSettingPath: string = "/v1/staff/campaigns/brandbidding/upsert";

@@ -17,6 +17,10 @@ class MockCampaignService {
     getBrandBiddingSettingDetail( campaignId: number ): Observable<BrandBiddingSettingsDetails> {
         return null;
     }
+
+    upsertBrandBiddingSettingDetail( campaignId: number, keywords: string[], detectionStatus : string): Observable<any> {
+        return null;
+    }
 };
 
 class MockPermissionService {
@@ -147,12 +151,22 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {
         // given
+        underTest.campaignId = 12;
+        let keywords: string[] = ['nike', 'adidas'];
+        let detectionStatus: string = "true";
+
+        underTest.brandBiddingSettingsDetails =
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
+        spyOn( mockCampaignService, 'upsertBrandBiddingSettingDetail' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
         // when
         underTest.submitBrandBiddingKeywords();
 
         // then
+        expect( mockCampaignService.upsertBrandBiddingSettingDetail ).toHaveBeenCalledWith(
+                underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
+                underTest.brandBiddingSettingsDetails.detectionStatus );
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     });
 

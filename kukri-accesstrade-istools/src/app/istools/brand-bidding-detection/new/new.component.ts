@@ -11,6 +11,8 @@ import { CampaignService, PermissionService } from "../../../shared/services/";
 export class NewComponent extends BaseComponent {
     buttonName: string = 'Create';
     isNew: boolean = true;
+    campaignId: number;
+    keywords: string[];
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         super( route, campaignService, permissionService, router );
@@ -21,6 +23,6 @@ export class NewComponent extends BaseComponent {
     }
 
     submitBrandBiddingKeywords() {
-        console.log(this.brandBiddingSettingsDetails);
+        super.submitBrandBiddingKeywords();
     }
 }
