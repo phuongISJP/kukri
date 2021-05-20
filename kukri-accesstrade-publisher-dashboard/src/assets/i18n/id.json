@@ -740,5 +740,6 @@
   "Approved EPC": "EPC yang diterima",
   "Analyze": "Analisis",
   "Approval Rate": "Persentase persetujuan",
-  "Transaction Amount": "Jumlah transaksi"
+  "Transaction Amount": "Jumlah transaksi",
+  "No insight is found for these criteria at the moment.": "Saat ini tidak ada data yang ditemukan untuk kriteria ini"
 }
