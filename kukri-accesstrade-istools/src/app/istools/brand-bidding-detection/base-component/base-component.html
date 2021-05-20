@@ -6,7 +6,7 @@
             <div class="col-sm-12 ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline" *ngFor="let state of statesBoolean">
                     <input type="radio" name="selectedState" value="{{state.value}}"
-                           [(ngModel)]="brandBiddingSettingsDetails.state">
+                           [(ngModel)]="brandBiddingSettingsDetails.detectionStatus">
                     <span>{{state.name}}</span>
                 </label>
             </div>

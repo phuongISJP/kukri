@@ -514,6 +514,10 @@
   "ConfirmationPopupMessage": "Link untuk mengunduh akan dikirim ke alamat email anda di {{email}} waktu laporan sudah siap.",
   "InformationPopupTitle": "Permohonan anda sudah diterima!",
   "InformationPopupMessage": "System kami akan memerlukan beberapa menit untuk membikin laporan untuk anda, silahkan tunggu email yang akan datang. Terima Kasih.",
+  "Postback Status": "Status Postback",
+  "Postback Error Count": "Hitungan Error Postback",
+  "Postback Time": "Waktu Postback",
+  "Postback URL": "URL Postback",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",
@@ -740,5 +744,6 @@
   "Approved EPC": "EPC yang diterima",
   "Analyze": "Analisis",
   "Approval Rate": "Persentase persetujuan",
-  "Transaction Amount": "Jumlah transaksi"
+  "Transaction Amount": "Jumlah transaksi",
+  "No insight is found for these criteria at the moment.": "Saat ini tidak ada data yang ditemukan untuk kriteria ini"
 }

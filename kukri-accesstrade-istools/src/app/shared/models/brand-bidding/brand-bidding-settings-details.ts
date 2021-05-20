@@ -1,12 +1,12 @@
 export class BrandBiddingSettingsDetails {
 
     campaignId: number;
-    state: string;
     keywords: string[];
+    detectionStatus: string;
 
-    constructor( campaignId: number, state: string, brandBiddingKeywords: string[] ) {
+    constructor( campaignId: number, brandBiddingKeywords: string[], detectionStatus: string ) {
         this.campaignId = campaignId;
-        this.state = state;
         this.keywords = brandBiddingKeywords;
+        this.detectionStatus = detectionStatus;
     }
 }

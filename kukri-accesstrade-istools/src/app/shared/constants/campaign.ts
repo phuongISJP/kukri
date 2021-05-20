@@ -13,3 +13,5 @@ export const upsertCampaignReferralSettingPath: string = "/v1/staff/campaign/ref
 export const campaignInfluencersIntegrationSettingPath: string = "/v1/staff/campaign/influencers-integration-setting";
 
 export const updateInfluencersIntegrationSettingPath: string = "/v1/staff/campaign/influencers-integration-setting/update";
+
+export const brandBiddingSettingPath: string = "/v1/staff/campaigns/brandbidding";
