@@ -150,13 +150,15 @@ export class ReportService {
 
     requestConversionReportForAsyncExport( siteId: number, conditions: ConversionReportConditions, zoneId: string, locale: string ): Observable<any> {
         let conditionsForDownload: ConversionReportAsyncExport = new ConversionReportAsyncExport( this.createDateForDays( conditions.fromDate, zoneId ), this.createDateForDays( conditions.toDate, zoneId, 1 ) );
-        conditionsForDownload.campaignIds.push(conditions.selectedCampaignId);
         conditionsForDownload.invoiceNumber = conditions.invoiceNumber;
         conditionsForDownload.siteIds.push(siteId);
         conditionsForDownload.periodBase = conditions.selectedPeriodBase;
         conditionsForDownload.locale = locale;
         if (conditions.selectedConversionStatus != conversionStatus.all){
             conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
+        }
+        if (conditions.selectedCampaignId != null ) {
+            conditionsForDownload.campaignIds.push(conditions.selectedCampaignId);
         }
         return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }

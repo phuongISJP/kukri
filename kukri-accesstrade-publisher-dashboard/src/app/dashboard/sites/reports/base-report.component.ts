@@ -1,6 +1,8 @@
 import { Observable } from 'rxjs';
 import { Item, ItemGroup, PopupConfiguration } from '../../../shared/models';
 import {
+    accepted,
+    cancel,
     conversionLocalizationMessages,
     conversionStatus,
     deviceTypes,
@@ -223,8 +225,8 @@ export class BaseReportComponent {
         this.localizationService.localizeWithParameters( conversionLocalizationMessages.confirmationPopupMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.downloadConfirmationPopupConfiguration.message = localizedString;
-                this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
-                this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+                this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = accepted;
+                this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = cancel;
                 this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
                 this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
             }
@@ -235,7 +237,7 @@ export class BaseReportComponent {
         this.isShowDownloadInformationPopup = true;
         this.downloadInformationPopupConfiguration.title = this.localizationService.localize( conversionLocalizationMessages.informationPopupTitle );
         this.downloadInformationPopupConfiguration.message = this.localizationService.localize( conversionLocalizationMessages.informationPopupMessage );
-        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = accepted;
         this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 

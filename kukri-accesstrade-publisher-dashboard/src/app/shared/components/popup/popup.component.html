@@ -28,11 +28,15 @@
                               </button>
                           </div>
                         </div>
-                        <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 text-right {{popupConfiguration.actionConfirmationButtonClass}}">
-                            <button class="btn btn-success" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
-                            </button>
-                            <button class="btn btn-danger ml5" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
-                            </button>
+                        <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="text-center {{popupConfiguration.actionConfirmationButtonClass}}">
+                            <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionCancellationButtonName">
+                                <button class="btn btn-danger col-xs-offset-2 col-xs-8" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
+                                </button>
+                            </div>
+                            <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionConfirmationButtonName">
+                                <button class="btn btn-success col-xs-offset-2 col-xs-8" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
