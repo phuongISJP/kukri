@@ -29,7 +29,8 @@ import {
     apiParamSeparator,
     conversionStatus,
     deviceType,
-    exportConversionHeaderKeys
+    exportConversionHeaderKeys,
+    periodBase
 } from '../../constants';
 import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
 
@@ -150,15 +151,17 @@ export class ReportService {
 
     requestConversionReportForAsyncExport( siteId: number, conditions: ConversionReportConditions, zoneId: string, locale: string ): Observable<any> {
         let conditionsForDownload: ConversionReportAsyncExport = new ConversionReportAsyncExport( this.createDateForDays( conditions.fromDate, zoneId ), this.createDateForDays( conditions.toDate, zoneId, 1 ) );
-        conditionsForDownload.invoiceNumber = conditions.invoiceNumber;
         conditionsForDownload.siteIds.push(siteId);
         conditionsForDownload.periodBase = conditions.selectedPeriodBase;
         conditionsForDownload.locale = locale;
-        if (conditions.selectedConversionStatus != conversionStatus.all){
-            conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
+        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
+            conditionsForDownload.conversionStatuses.push( conditions.selectedConversionStatus );
         }
-        if (conditions.selectedCampaignId != null ) {
-            conditionsForDownload.campaignIds.push(conditions.selectedCampaignId);
+        if ( conditions.selectedCampaignId ) {
+            conditionsForDownload.campaignIds.push( conditions.selectedCampaignId );
+        }
+        if ( conditions.invoiceNumber && conditions.selectedPeriodBase == periodBase.paidDate) {
+            conditionsForDownload.invoiceNumber = conditions.invoiceNumber;
         }
         return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }
