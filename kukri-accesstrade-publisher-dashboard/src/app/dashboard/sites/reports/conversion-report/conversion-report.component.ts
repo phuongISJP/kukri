@@ -334,7 +334,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.zoneId, localStorage.getItem( localStorageName.locale ) ).subscribe(
                 success => {
                     this.isLoading = false;
-                    this.setDownloadProcessInformationPopConfiguration();
+                    this.setDownloadProcessInformationPopupConfiguration();
                 },
                 error => {
                     this.isLoading = false;

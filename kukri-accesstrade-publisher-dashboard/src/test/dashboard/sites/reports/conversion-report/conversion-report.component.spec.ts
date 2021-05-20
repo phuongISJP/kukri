@@ -465,7 +465,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.zoneId = 'Asia/Jakarta';
         const result = 'OK';
         spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( of( result ) );
-        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+        spyOn( underTest, 'setDownloadProcessInformationPopupConfiguration' ).and.stub();
 
         // when
         underTest.confirmDownloadProcess( isConfirmed );
@@ -473,7 +473,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
-        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( underTest.setDownloadProcessInformationPopupConfiguration ).toHaveBeenCalled();
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
     });
 
@@ -484,7 +484,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.zoneId = 'Asia/Jakarta';
         const result = 'error';
         spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( Observable.throwError( result ) );
-        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+        spyOn( underTest, 'setDownloadProcessInformationPopupConfiguration' ).and.stub();
 
         // when
         underTest.confirmDownloadProcess( isConfirmed );
@@ -492,7 +492,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
-        expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.setDownloadProcessInformationPopupConfiguration ).not.toHaveBeenCalled();
         expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
     });
 

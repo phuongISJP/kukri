@@ -233,7 +233,7 @@ export class BaseReportComponent {
         );
     }
 
-    setDownloadProcessInformationPopConfiguration() {
+    setDownloadProcessInformationPopupConfiguration() {
         this.isShowDownloadInformationPopup = true;
         this.downloadInformationPopupConfiguration.title = this.localizationService.localize( conversionLocalizationMessages.informationPopupTitle );
         this.downloadInformationPopupConfiguration.message = this.localizationService.localize( conversionLocalizationMessages.informationPopupMessage );

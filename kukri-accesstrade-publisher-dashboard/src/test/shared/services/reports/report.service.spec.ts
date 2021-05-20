@@ -160,7 +160,7 @@ describe( 'ReportService Test', () => {
         const locale = 'en';
         const expected = 'ok';
         const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
-        const conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', campaignId, invoiceNo, siteId, conditions.selectedConversionStatus, conditions.selectedPeriodBase, locale );
+        const conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', campaignId, siteId, conditions.selectedConversionStatus, conditions.selectedPeriodBase, locale );
 
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
@@ -212,12 +212,11 @@ describe( 'ReportService Test', () => {
         return conditions;
     }
 
-    function createConversionReportAsyncExport( fromDate: string, toDate: string, campaignId: number, invoiceNumber: string, siteId: number, conversionStatus: string, periodBase: string, locale: string ): ConversionReportAsyncExport {
+    function createConversionReportAsyncExport( fromDate: string, toDate: string, campaignId: number, siteId: number, conversionStatus: string, periodBase: string, locale: string ): ConversionReportAsyncExport {
         const conversionAsyncExport: ConversionReportAsyncExport = new ConversionReportAsyncExport( fromDate, toDate );
         conversionAsyncExport.campaignIds.push( campaignId );
         conversionAsyncExport.siteIds.push( siteId );
         conversionAsyncExport.conversionStatuses.push( conversionStatus );
-        conversionAsyncExport.invoiceNumber = invoiceNumber;
         conversionAsyncExport.periodBase = periodBase;
         conversionAsyncExport.locale = locale;
         return conversionAsyncExport;
