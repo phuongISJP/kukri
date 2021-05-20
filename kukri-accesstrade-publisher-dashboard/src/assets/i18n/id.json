@@ -510,6 +510,10 @@
   "Language": "Bahasa",
   "Referral Domain": "Domain Rujukan",
   "Referral Url": "URL Rujukan",
+  "Postback Status": "Status Postback",
+  "Postback Error Count": "Hitungan Error Postback",
+  "Postback Time": "Waktu Postback",
+  "Postback URL": "URL Postback",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",

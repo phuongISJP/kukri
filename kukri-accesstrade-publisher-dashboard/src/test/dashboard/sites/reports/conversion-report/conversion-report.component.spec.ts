@@ -172,7 +172,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversion2: ConversionReport = createConversion( 412 );
         const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
         const totalReward: number = 535;
-        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2 );
+        const isPostbackEnabled: boolean = false;
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2, false );
 
         const response: Observable<ConversionReportDetails> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
@@ -188,6 +189,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.totalConversionsCount ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isPostbackEnabled ).toBeFalsy();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
