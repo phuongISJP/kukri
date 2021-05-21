@@ -150,7 +150,7 @@ describe( 'ReportService Test', () => {
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
     });
 
-    it( 'Method requestConversionReportForAsyncExport SHOULD call correct API request and return correct data WHEN called', () => {
+    it( 'Method requestConversionReportForAsyncExport SHOULD not add invoice to request data WHEN period base is not paid date', () => {
         // given
         const fromDate = 'fromDate';
         const toDate = 'toDate';
@@ -159,9 +159,106 @@ describe( 'ReportService Test', () => {
         const campaignId = 1;
         const locale = 'en';
         const expected = 'ok';
-        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
-        const conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', campaignId, siteId, conditions.selectedConversionStatus, conditions.selectedPeriodBase, locale );
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
+        conditions.selectedPeriodBase = periodBase.conversionDate;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
+        conversionAsyncExport.campaignIds.push(campaignId);
+        conversionAsyncExport.conversionStatuses.push( conversionStatus.approved );
 
+        spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
+                                                .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.requestConversionReportForAsyncExport( siteId, conditions, zoneId, locale );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/async-export', conversionAsyncExport );
+        expect( underTest.createDateForDays ).toHaveBeenCalledWith( fromDate, zoneId );
+        expect( underTest.createDateForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+    });
+
+    it( 'Method requestConversionReportForAsyncExport SHOULD add invoice to request data WHEN period base is paid date', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = 1;
+        const locale = 'en';
+        const expected = 'ok';
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
+        conditions.selectedPeriodBase = periodBase.paidDate;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
+        conversionAsyncExport.invoiceNumber = invoiceNo;
+        conversionAsyncExport.campaignIds.push(campaignId);
+        conversionAsyncExport.conversionStatuses.push( conversionStatus.approved );
+        spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
+                                                .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.requestConversionReportForAsyncExport( siteId, conditions, zoneId, locale );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/async-export', conversionAsyncExport );
+        expect( underTest.createDateForDays ).toHaveBeenCalledWith( fromDate, zoneId );
+        expect( underTest.createDateForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+    });
+
+    it( 'Method requestConversionReportForAsyncExport SHOULD not add campaign id to request data WHEN no selected campaign id', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = null;
+        const locale = 'en';
+        const expected = 'ok';
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
+        conditions.selectedPeriodBase = periodBase.paidDate;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
+        conversionAsyncExport.invoiceNumber = invoiceNo;
+        conversionAsyncExport.conversionStatuses.push( conversionStatus.approved );
+
+        spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
+                                                .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.requestConversionReportForAsyncExport( siteId, conditions, zoneId, locale );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/async-export', conversionAsyncExport );
+        expect( underTest.createDateForDays ).toHaveBeenCalledWith( fromDate, zoneId );
+        expect( underTest.createDateForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
+    });
+
+    it( 'Method requestConversionReportForAsyncExport SHOULD not add conversion status to request data WHEN selected conversion status is all', () => {
+        // given
+        const fromDate = 'fromDate';
+        const toDate = 'toDate';
+        const invoiceNo = 'InvoiceNo';
+        const siteId = 123;
+        const campaignId = 1;
+        const locale = 'en';
+        const expected = 'ok';
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
+        conditions.selectedPeriodBase = periodBase.paidDate;
+        conditions.selectedConversionStatus = conversionStatus.all;
+        let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
+        conversionAsyncExport.invoiceNumber = invoiceNo;
+        conversionAsyncExport.campaignIds.push(campaignId);
+        
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
         spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
@@ -212,11 +309,9 @@ describe( 'ReportService Test', () => {
         return conditions;
     }
 
-    function createConversionReportAsyncExport( fromDate: string, toDate: string, campaignId: number, siteId: number, conversionStatus: string, periodBase: string, locale: string ): ConversionReportAsyncExport {
+    function createConversionReportAsyncExport( fromDate: string, toDate: string, siteId: number, periodBase: string, locale: string ): ConversionReportAsyncExport {
         const conversionAsyncExport: ConversionReportAsyncExport = new ConversionReportAsyncExport( fromDate, toDate );
-        conversionAsyncExport.campaignIds.push( campaignId );
         conversionAsyncExport.siteIds.push( siteId );
-        conversionAsyncExport.conversionStatuses.push( conversionStatus );
         conversionAsyncExport.periodBase = periodBase;
         conversionAsyncExport.locale = locale;
         return conversionAsyncExport;
