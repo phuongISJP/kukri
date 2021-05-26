@@ -83,8 +83,8 @@ export class BaseComponent implements OnInit {
         this.campaignService.upsertBrandBiddingSettingDetail(
             this.campaignId,
             this.brandBiddingSettingsDetails.keywords,
-            this.brandBiddingSettingsDetails.detectionStatus ).subscribe(
-            () => {
+            this.brandBiddingSettingsDetails.detectionStatus )
+            .subscribe(() => {
                 this.isLoading = false;
                 this.moveToDetailPage();
             },
