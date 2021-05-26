@@ -196,7 +196,7 @@ describe('CampaignService Test', () => {
   it( 'Method getBrandBiddingSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
       // given
       const campaignId: number = 123;
-      const url: string = '/v1/staff/campaigns/brandbidding/123';
+      const url: string = '/v1/staff/campaigns/brand-bidding-detection/123';
       const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
@@ -216,7 +216,7 @@ describe('CampaignService Test', () => {
       const campaignId: number = 123;
       const keywords: string[] = ["nike", "puma"];
       const detectionStatus: string = "true";
-      const url: string = '/v1/staff/campaigns/brandbidding/upsert';
+      const url: string = '/v1/staff/campaigns/brand-bidding-detection/upsert';
       const expected: boolean = true;
 
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );

@@ -101,6 +101,13 @@ export class BaseComponent implements OnInit {
         this.inputKeyword = '';
     }
 
+    isEnableAddButton() {
+        if ( this.inputKeyword.trim().length != 0 ) {
+            return true;
+        }
+        return false;
+    }
+
     isValid() {
         return this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.disable
             || (this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.enable
