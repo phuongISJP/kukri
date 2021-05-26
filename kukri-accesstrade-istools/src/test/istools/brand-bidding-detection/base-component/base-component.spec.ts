@@ -14,11 +14,11 @@ class MockCampaignService {
         return null;
     }
 
-    getBrandBiddingSettingDetail( campaignId: number ): Observable<BrandBiddingSettingsDetails> {
+    getBrandBiddingDetectionSettingDetail( campaignId: number ): Observable<BrandBiddingSettingsDetails> {
         return null;
     }
 
-    upsertBrandBiddingSettingDetail( campaignId: number, keywords: string[], detectionStatus : string): Observable<any> {
+    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus : string): Observable<any> {
         return null;
     }
 };
@@ -124,28 +124,28 @@ describe( 'BaseComponent Test', () => {
     it( 'Method setKeywordDetails SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful', () => {
         // given
         const expectedBrandBiddingSettingDetails = initBrandBiddingSetting();
-        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
+        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
         spyOn( underTest, 'handleError' );
 
         // when
         underTest.setKeywordDetails();
 
         // then
-        expect( mockCampaignService.getBrandBiddingSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.brandBiddingSettingsDetails ).toEqual( expectedBrandBiddingSettingDetails );
         expect( underTest.handleError ).not.toHaveBeenCalled();
     });
 
     it( 'Method setKeywordDetails SHOULD set call handleError method WHEN error occurs ', () => {
         // given
-        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( throwError( '' ) );
+        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( '' ) );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
 
         // when
         underTest.setKeywordDetails();
 
         // then
-        expect( mockCampaignService.getBrandBiddingSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
@@ -157,14 +157,14 @@ describe( 'BaseComponent Test', () => {
 
         underTest.brandBiddingSettingsDetails =
             new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
-        spyOn( mockCampaignService, 'upsertBrandBiddingSettingDetail' ).and.returnValue( of( true ) );
+        spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
         // when
         underTest.submitBrandBiddingKeywords();
 
         // then
-        expect( mockCampaignService.upsertBrandBiddingSettingDetail ).toHaveBeenCalledWith(
+        expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
                 underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
                 underTest.brandBiddingSettingsDetails.detectionStatus );
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();

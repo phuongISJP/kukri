@@ -53,7 +53,7 @@ export class BaseComponent implements OnInit {
     }
 
     setKeywordDetails() {
-        this.campaignService.getBrandBiddingSettingDetail( this.campaignId )
+        this.campaignService.getBrandBiddingDetectionSettingDetail( this.campaignId )
             .subscribe(( response: BrandBiddingSettingsDetails ) => {
                 this.brandBiddingSettingsDetails = response;
                 this.isLoading = false;
@@ -80,7 +80,7 @@ export class BaseComponent implements OnInit {
 
     submitBrandBiddingKeywords() {
         this.isLoading = true;
-        this.campaignService.upsertBrandBiddingSettingDetail(
+        this.campaignService.upsertBrandBiddingDetectionSettingDetail(
             this.campaignId,
             this.brandBiddingSettingsDetails.keywords,
             this.brandBiddingSettingsDetails.detectionStatus )
