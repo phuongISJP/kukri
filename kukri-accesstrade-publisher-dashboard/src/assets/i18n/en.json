@@ -513,6 +513,14 @@
   "Language": "Language",
   "Referral Domain": "Referral Domain",
   "Referral Url": "Referral URL",
+  "ConfirmationPopupTitle": "Download",
+  "ConfirmationPopupMessage": "A download link will be sent to your email address {{email}} when the report is ready.",
+  "InformationPopupTitle": "Your request has been accepted!",
+  "InformationPopupMessage": "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.",
+  "Postback Status": "Postback Status",
+  "Postback Error Count": "Postback Error Count",
+  "Postback Time": "Postback Time",
+  "Postback URL": "Postback URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Creative Report",
@@ -739,5 +747,6 @@
   "Approved EPC": "Approved EPC",
   "Analyze": "Analyze",
   "Approval Rate": "Approval Rate",
-  "Transaction Amount": "Transaction Amount"
+  "Transaction Amount": "Transaction Amount",
+  "No insight is found for these criteria at the moment.": "No insight is found for these criteria at the moment."
 }

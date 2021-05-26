@@ -92,7 +92,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         protected fileService: FileService,
         protected countryService: CountryService,
         protected publisherAccountService: PublisherAccountService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];

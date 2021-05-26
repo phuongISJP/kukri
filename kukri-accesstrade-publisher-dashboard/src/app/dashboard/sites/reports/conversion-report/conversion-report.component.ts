@@ -11,6 +11,8 @@ import {
     defaultPeriodForDailyReport,
     exportConversionHeaderKeys,
     exportFileLocalizationNames,
+    fixedExportConversionPostbacHeaderLabels,
+    fixedExportConversionPostbackHeaders,
     fixedExportHeaderLabels,
     fixedExportHeaders,
     localStorageName,
@@ -56,6 +58,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     refreshPickerRangeCharacter: string = ' ';
     paymentDate: string = '';
     paramValue: string = '';
+    isPostbackEnabled: boolean = false;
 
     constructor(
             creativeService: CreativeService,
@@ -69,10 +72,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             localizationService: LocalizationService,
             fileService: FileService,
             countryService: CountryService,
-            private publisherAccountService: PublisherAccountService,
+            protected publisherAccountService: PublisherAccountService,
             private route: ActivatedRoute
             ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
 
     ngOnInit() {
@@ -101,6 +104,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.conversionReports = conversionReportDetails.conversionReportItems;
                 this.totalReward = conversionReportDetails.totalReward;
                 this.totalConversionsCount = conversionReportDetails.totalConversionsCount;
+                this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
                 this.setPage( 1 );
                 this.isLoading = false;
             },
@@ -174,8 +178,15 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     addAllParametersNameToHeader( conversionReport: ConversionReport[] ): any[] {
-        const exportHeaders = Object.assign( {}, fixedExportHeaders );
-        const exportHeaderLabels = [].concat( fixedExportHeaderLabels );
+        let exportHeaders;
+        let exportHeaderLabels;
+        if (this.isPostbackEnabled) {
+            exportHeaders = Object.assign( {}, fixedExportConversionPostbackHeaders );
+            exportHeaderLabels = [].concat( fixedExportConversionPostbacHeaderLabels );
+        } else {
+            exportHeaders = Object.assign( {}, fixedExportHeaders );
+            exportHeaderLabels = [].concat( fixedExportHeaderLabels );
+        }
         conversionReport.forEach( r => r.parameters.forEach( p => {
             const parameterName = p.name;
             if ( !exportHeaders[parameterName] ) {
@@ -308,5 +319,29 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                     }
                 }
         );
+    }
+
+    downloadReport(): void {
+        localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
+        this.showDownloadConfirmationPopup( this.conditions );
+    }
+    
+    confirmDownloadProcess( isConfirmed: boolean ) {
+        this.isLoading = true;
+        if ( isConfirmed ) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.reportService.requestConversionReportForAsyncExport( this.siteService.getCurrentSiteId(), this.conditions,
+                this.zoneId, localStorage.getItem( localStorageName.locale ) ).subscribe(
+                success => {
+                    this.isLoading = false;
+                    this.setDownloadProcessInformationPopupConfiguration();
+                },
+                error => {
+                    this.isLoading = false;
+                } );
+        } else {
+            this.isLoading = false;
+            this.isShowDownloadConfirmationPopup = false;
+        }
     }
 }

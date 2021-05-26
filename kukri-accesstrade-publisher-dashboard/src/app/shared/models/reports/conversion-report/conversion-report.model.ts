@@ -51,4 +51,9 @@ export class ConversionReport {
     public opt8: string;
     public opt9: string;
     public opt10: string;
+    public isPostbackEnabled: boolean;
+    public postbackStatus: number;
+    public postbackErrorCount: number;
+    public lastedPostbackTime: number;
+    public postbackUrl: number;
 }

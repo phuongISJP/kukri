@@ -511,6 +511,14 @@
   "Language": "Ngôn ngữ",
   "Referral Domain": "Tên miền giới thiệu",
   "Referral Url": "URL giới thiệu",
+  "ConfirmationPopupTitle": "Download",
+  "ConfirmationPopupMessage": "Một đường dẫn tải về sẽ gửi đến địa chỉ {{email}} của bạn khi báo cáo đã sẵn sàng.",
+  "InformationPopupTitle": "Yêu cầu của bạn đã được chấp nhận!",
+  "InformationPopupMessage": "Có thể mất vài phút để hệ thống chuẩn bị báo cáo. Vui lòng chờ email. Cảm ơn bạn.",
+  "Postback Status": "Trạng thái Postback",
+  "Postback Error Count": "Số Postback lỗi",
+  "Postback Time": "Thời gian Postback",
+  "Postback URL": "Postback URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Tạo báo cáo",
@@ -738,5 +746,6 @@
   "Approved EPC": "EPC được chấp nhận",
   "Analyze": "Phân tích",
   "Approval Rate": "Tỉ lệ xét duyệt",
-  "Transaction Amount": "Tiền giao dịch"
+  "Transaction Amount": "Tiền giao dịch",
+  "No insight is found for these criteria at the moment.": "Không có thông tin nào được tìm thấy cho các tiêu chí này."
 }

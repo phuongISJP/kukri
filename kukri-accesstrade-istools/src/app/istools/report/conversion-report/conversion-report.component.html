@@ -229,34 +229,44 @@
             <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
             <div *ngIf="currentPageData && currentPageData.length > 0">
-               <div class="row">
-                  <div class="col-md-3 col-sm-6">
+               <div class="row ten-columns">
+                  <div class="col-md-2 col-sm-6">
+                    <div class="panel panel-default mb20 mini-box panel-hovered">
+                        <div class="panel-body">
+                            <div class="clearfix">
+                                <div class="info left">
+                                    <h4 class="mt0 text-danger text-bold">{{summary.rows}}</h4>
+                                    <h5 class="text-light mb0">{{"Rows" | translate}}</h5>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                  </div>
+                  <div class="col-md-2 col-sm-6">
                       <div class="panel panel-default mb20 mini-box panel-hovered">
                           <div class="panel-body">
                               <div class="clearfix">
                                   <div class="info left">
-                                      <h4 class="mt0 text-info text-bold">{{summary.conversions}}</h4>
+                                      <h4 class="mt0 text-success text-bold">{{summary.conversions}}</h4>
                                       <h5 class="text-light mb0">{{"Conversions" | translate}}</h5>
                                   </div>
-                                  <div class="right ion ion-mouse icon icon-info"></div>
                               </div>
                           </div>
                       </div>
                   </div>
-                  <div class="col-md-3 col-sm-6">
+                  <div class="col-md-2 col-sm-6">
                       <div class="panel panel-default mb20 mini-box panel-hovered">
                           <div class="panel-body">
                               <div class="clearfix">
                                   <div class="info left">
-                                      <h4 class="mt0 text-success text-bold">{{summary.transactionItems}}</h4>
+                                      <h4 class="mt0 text-info text-bold">{{summary.transactionItems}}</h4>
                                       <h5 class="text-light mb0">{{"Transaction Items" | translate}}</h5>
                                   </div>
-                                  <div class="right ion ion-android-checkmark-circle icon icon-success"></div>
                               </div>
                           </div>
                       </div>
                   </div>
-                  <div class="col-md-3 col-sm-6">
+                  <div class="col-md-2 col-sm-6">
                       <div class="panel panel-default mb20 mini-box panel-hovered">
                           <div class="panel-body">
                               <div class="clearfix">
@@ -264,12 +274,11 @@
                                       <h4 class="mt0 text-pink text-bold">{{summary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
                                       <h5 class="text-light mb0">{{"AT Commission" | translate}}</h5>
                                   </div>
-                                  <div class="right ion ion-social-usd icon icon-pink"></div>
                               </div>
                           </div>
                       </div>
                   </div>
-                  <div class="col-md-3 col-sm-6">
+                  <div class="col-md-2 col-sm-6">
                       <div class="panel panel-default mb20 mini-box panel-hovered">
                           <div class="panel-body">
                               <div class="clearfix">
@@ -277,7 +286,6 @@
                                       <h4 class="mt0 text-primary text-bold">{{summary.reward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
                                       <h5 class="text-light mb0">{{"Publisher Reward" | translate}}</h5>
                                   </div>
-                                  <div class="right ion ion-cash icon icon-primary"></div>
                               </div>
                           </div>
                       </div>

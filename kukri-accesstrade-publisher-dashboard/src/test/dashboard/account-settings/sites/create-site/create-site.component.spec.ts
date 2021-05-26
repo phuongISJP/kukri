@@ -1,15 +1,15 @@
 import { TestBed, inject } from '@angular/core/testing';
+import { Response, ResponseOptions } from "@angular/http";
 import { Router } from '@angular/router';
 import { CreateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/create-site/create-site.component';
 import { SiteService, CategoryService, Site, ItemGroup } from '../../../../../app';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
 
 class MockRouter {
     navigate(): void { };
 }
 
 class MockSiteService {
-    isAccessibleUrl() { };
     createSite() { };
 }
 
@@ -49,37 +49,75 @@ describe( 'CreateSiteComponent Test', () => {
             underTest = new CreateSiteComponent( router, siteService, categoryService );
         } ) );
 
-    it( 'Method create SHOULD not create site WHEN url is not accessable ', () => {
+    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url start with facebook', () => {
         // given
-        setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
-        spyOn( mockSiteService, 'createSite' ).and.stub();
+        const facebookUrl = 'https://facebook.com/test123';
+        underTest.isFailedAccessUrl = false;
+        underTest.site.url = facebookUrl;
+        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( true );
+        spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.stub();
 
         // when
         underTest.create();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( mockSiteService.createSite ).not.toHaveBeenCalled();
+        expect( underTest.fetch ).not.toHaveBeenCalled( );
+        expect( underTest.sendCreateSiteRequest ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+    } );
+
+    it( 'Method create SHOULD not call sendCreateSiteRequest method WHEN url does not start with facebook but not accessible', () => {
+        // given
+        const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
+        underTest.isFailedAccessUrl = false;
+        underTest.site.url = notAccessibleUrl;
+        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
+        spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( "error" ) );
+
+        // when
+        underTest.create();
+
+        // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleUrl );
+        expect( underTest.sendCreateSiteRequest ).not.toHaveBeenCalled();
         expect( underTest.isFailedAccessUrl ).toBeTruthy;
         expect( underTest.isLoading ).toBeFalsy;
     } );
 
-    it( 'Method create SHOULD redirect to account setting WHEN url is accessable and create site successfully', () => {
+    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url does not start with facebook and accessible', () => {
+        // given
+        const accessibleUrl = 'https://www.google.com';
+        underTest.site.url = accessibleUrl;
+        underTest.isFailedAccessUrl = false;
+        const response = new Response( new ResponseOptions() );
+        response.status = 200;
+        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
+        spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
+
+        // when
+        underTest.create();
+
+        // then
+        expect( underTest.fetch ).toHaveBeenCalledWith( accessibleUrl );
+        expect( underTest.sendCreateSiteRequest ).toHaveBeenCalled();
+        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+    } );
+
+    it( 'Method sendCreateSiteRequest SHOULD redirect to account setting WHEN create site successfully', () => {
         // given
         const site: Site = new Site();
         site.id = id;
         underTest.site = site;
         setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockSiteService, 'createSite' ).and.returnValue( Observable.of( site ) );
 
         // when
-        underTest.create();
+        underTest.sendCreateSiteRequest();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/show', id] );
         expect( underTest.isLoading ).toBeFalsy;
@@ -88,44 +126,70 @@ describe( 'CreateSiteComponent Test', () => {
         expect( underTest.site.categories[0].value ).toBe(itemValue);
     } );
 
-    it( 'Method create SHOULD not redirect to account setting WHEN url is accessable but failed to create site', () => {
+    it( 'Method sendCreateSiteRequest SHOULD not redirect to account setting WHEN failed to create site', () => {
         // given
         const site: Site = new Site();
         underTest.site = site;
         setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
         spyOn( mockSiteService, 'createSite' ).and.returnValue( Observable.of( site ) );
 
         // when
-        underTest.create();
+        underTest.sendCreateSiteRequest();
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method create SHOULD not redirect to account setting WHEN url is accessable but error occured', () => {
+     it( 'Method sendCreateSiteRequest SHOULD not redirect to account setting WHEN error occured', () => {
+         // given
+         const site: Site = new Site();
+         underTest.site = site;
+         setUpData();
+         spyOn( mockSiteService, 'createSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+
+         // when
+         underTest.sendCreateSiteRequest();
+
+         // then
+         expect( underTest.isLoading ).toBeFalsy;
+         expect( mockRouter.navigate ).not.toHaveBeenCalled();
+     } );
+
+    it( 'Method isFacebookUrl SHOULD return true WHEN url start with https facebook url', () => {
         // given
-        const site: Site = new Site();
-        underTest.site = site;
-        setUpData();
-        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockSiteService, 'createSite' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        const facebookUrl = 'httPS://Facebook.com/test123';
 
         // when
-        underTest.create();
+        const actual = underTest.isFacebookUrl( facebookUrl );
 
         // then
-        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteURL );
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
-        expect( underTest.isLoading ).toBeFalsy;
-        expect( mockRouter.navigate ).not.toHaveBeenCalled();
+        expect( actual ).toBeTruthy;
+    } );
+
+    it( 'Method isFacebookUrl SHOULD return true WHEN url start with http facebook url', () => {
+        // given
+        const facebookUrl = 'http://FaceBook.com/test123';
+
+        // when
+        const actual = underTest.isFacebookUrl( facebookUrl );
+
+        // then
+        expect( actual ).toBeTruthy;
+    } );
+
+    it( 'Method isFacebookUrl SHOULD return false WHEN url does not start with facebook', () => {
+        // given
+        const notFacebookUrl = 'https://test.com';
+
+        // when
+        const actual = underTest.isFacebookUrl( notFacebookUrl );
+
+        // then
+        expect( actual ).toBeFalsy;
     } );
 
     function setUpData() {
-        underTest.isFailedAccessUrl = false;
         underTest.site.url = siteURL;
         underTest.selectedType.name = type;
         underTest.selectedTraffic.name = traffic;

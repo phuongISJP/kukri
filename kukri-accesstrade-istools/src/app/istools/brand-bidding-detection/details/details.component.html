@@ -1,0 +1,28 @@
+<alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+<alert *ngIf="!brandBiddingSettingsDetails" [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="There is no data to show!" [autoHide]="false" ></alert>
+<ng-container *ngIf="brandBiddingSettingsDetails && brandBiddingSettingsDetails.keywords.length > 0 && isPermissibleToEdit">
+    <div class="form-group col-xs-12 display-only pd20" >
+        <label class="col-sm-2 control-label">Detection</label>
+        <div class="col-sm-2 ">
+            <label class="left">
+                <span *ngIf="brandBiddingSettingsDetails.detectionStatus==statusBooleanValues.enable" class="badge badge-success">{{"Enabled" | translate}}</span>
+                <span *ngIf="brandBiddingSettingsDetails.detectionStatus==statusBooleanValues.disable" class="badge badge-danger">{{"Disabled" | translate}}</span>
+            </label>
+        </div>
+    </div>
+    <div class="col-xs-12 pd20">
+        <div class="col-sm-2 text-bold">
+            Brand Keyword List
+        </div>
+        <div class="col-sm-3 col-md-2">
+            <ul class="no-padding">
+                <li *ngFor="let keyword of brandBiddingSettingsDetails.keywords">{{keyword}}</li>
+            </ul>
+        </div>
+    </div>
+</ng-container>
+<div class="col-xs-12 pd20" *ngIf="doesCampaignExist">
+    <button *ngIf="brandBiddingSettingsDetails.keywords.length == 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/new/{{campaignId}}" class="btn btn-success">New</button>
+    <button *ngIf="brandBiddingSettingsDetails.keywords.length > 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

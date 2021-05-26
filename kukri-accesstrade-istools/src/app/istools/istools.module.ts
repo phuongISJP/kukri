@@ -9,6 +9,7 @@ import { IstoolsComponent } from './istools.component';
 import { IntegrationModule } from "./integration/integration.module";
 import { ReferralModule } from "./referral/referral.module";
 import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction/affiliation-mass-restriction.module';
+import { BiddingDetectionModule } from "./brand-bidding-detection/bidding-detection.module";
 
 @NgModule({
     imports: [
@@ -19,7 +20,8 @@ import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction
         IntegrationModule,
         ConversionModule,
         ReferralModule,
-        AffiliationMassRestrictionModule
+        AffiliationMassRestrictionModule,
+        BiddingDetectionModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

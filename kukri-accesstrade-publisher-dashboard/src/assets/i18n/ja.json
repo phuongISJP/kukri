@@ -510,6 +510,14 @@
   "Language": "言語",
   "Referral Domain": "リファラドメイン",
   "Referral Url": "リファラURL",
+  "ConfirmationPopupTitle": "ダウンロード",
+  "ConfirmationPopupMessage": "レポートの準備ができましたら、自動で{{email}}にダウンロードリンクを送信します",
+  "InformationPopupTitle": "ご依頼を承りました！",
+  "InformationPopupMessage": "レポートの準備は数分間かかる場合があります。ダウンロードリンクがメールで届くまではもう少々お待ちください。ご利用頂きありがとうございました。",
+  "Postback Status": "ポストバック送信状態",
+  "Postback Error Count": "ポストバック送信エラー数",
+  "Postback Time": "ポストバック送信時間",
+  "Postback URL": "ポストバック送信URL",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "クリエイティブレポート",
@@ -736,5 +744,6 @@
   "Approved EPC": "承認済EPC",
   "Analyze": "分析",
   "Approval Rate": "承認率",
-  "Transaction Amount": "売上"
+  "Transaction Amount": "売上",
+  "No insight is found for these criteria at the moment.": "インサイトの発見がありません。"
 }

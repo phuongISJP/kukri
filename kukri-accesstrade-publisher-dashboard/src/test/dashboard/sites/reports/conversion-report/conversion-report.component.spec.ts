@@ -22,7 +22,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { periodBase } from "../../../../../app/shared/";
+import { localStorageName } from "../../../../../app/shared/";
 
 class MockCreativeService {
 
@@ -64,6 +64,9 @@ class MockGoogleChartsService {
 class MockReportService {
 
     getConversionReport() {
+    }
+
+    requestConversionReportForAsyncExport() {
     }
 }
 
@@ -172,7 +175,8 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversion2: ConversionReport = createConversion( 412 );
         const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
         const totalReward: number = 535;
-        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2 );
+        const isPostbackEnabled: boolean = false;
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2, false );
 
         const response: Observable<ConversionReportDetails> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
@@ -188,6 +192,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.totalConversionsCount ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isPostbackEnabled ).toBeFalsy();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
@@ -451,6 +456,70 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( underTest.currencyCode ).toBe( countryCode );
+    });
+
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request success", () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const isConfirmed = true;
+        underTest.zoneId = 'Asia/Jakarta';
+        const result = 'OK';
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( of( result ) );
+        spyOn( underTest, 'setDownloadProcessInformationPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.setDownloadProcessInformationPopupConfiguration ).toHaveBeenCalled();
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
+    });
+
+    it( "Method confirmDownloadProcess SHOULD set correct conversion data and correct popup configuration WHEN confirmed is true and request failed", () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const isConfirmed = true;
+        underTest.zoneId = 'Asia/Jakarta';
+        const result = 'error';
+        spyOn( mockReportService, 'requestConversionReportForAsyncExport' ).and.returnValue( Observable.throwError( result ) );
+        spyOn( underTest, 'setDownloadProcessInformationPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+        expect( underTest.setDownloadProcessInformationPopupConfiguration ).not.toHaveBeenCalled();
+        expect( mockReportService.requestConversionReportForAsyncExport ).toHaveBeenCalled();
+    });
+
+    it( "Method confirmDownloadProcess SHOULD should close download confirmation popup WHEN called for cancellation", () => {
+        // given
+        const isConfirmed = false;
+
+        // when
+        underTest.confirmDownloadProcess( isConfirmed );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBe( false );
+    });
+
+    it( 'Method downloadReport SHOULD call showDownloadConfirmationPopup WHEN it called', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        spyOn( underTest, 'showDownloadConfirmationPopup' ).and.stub();
+        spyOn( localStorage, 'setItem').and.stub();
+
+        // when
+        underTest.downloadReport();
+
+        // then
+        expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
+        expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
     });
 
     function createConversion( reward: number ): ConversionReport {

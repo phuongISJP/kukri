@@ -313,6 +313,7 @@ describe( 'CampaignAdvancedSearchComponent Test', () => {
         const expectedStatuses: Checkbox[] = [];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( category ) );
         spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( expectedStatuses );
+        
         spyOn( underTest, 'checkGlobalPublisher' ).and.stub();
         spyOn( underTest, 'search' ).and.stub();
         spyOn( underTest, 'showCampaignWithDefaultTab' ).and.stub();

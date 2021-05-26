@@ -1,0 +1,13 @@
+.keyword-tag {
+    border-radius: 3px;
+    margin-right: 3px;
+}
+
+.keyword-tag > .text-tag {
+    display: inline-block;
+    margin-top: 2px;
+}
+
+.keyword-tag:hover {
+    color: rgba(51, 51, 51, 0.89);
+}
