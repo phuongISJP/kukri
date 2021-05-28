@@ -1,7 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
-import { CampaignService, ProductService, SiteService } from '../../shared/services';
+import {
+    CampaignService,
+    ProductService,
+    SiteService,
+    ShorterUrlService
+} from '../../shared/services';
 import { ProductDetails, RewardDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 import { NgNavigatorShareService } from 'ng-navigator-share';
@@ -22,7 +27,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private campaignService: CampaignService,
         private router: Router,
         private siteService: SiteService,
-        private ngNavigatorShareService: NgNavigatorShareService ) {
+        private ngNavigatorShareService: NgNavigatorShareService,
+        private shorterUrlService: ShorterUrlService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
         this.canShare = this.ngNavigatorShareService.canShare();
@@ -66,13 +72,16 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     processShareUrl() {
-        this.ngNavigatorShareService.share({
-            title: this.productDetails.name,
-            url: this.productDetails.landingUrl
-        }).then(() => {
-            return;
-        }).catch((error) => {
-            console.log( 'Error occurs while sharing in: ' + error );
+        this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl )
+        .subscribe( ( shorterUrl: string ) => {
+            this.ngNavigatorShareService.share({
+                title: this.productDetails.name,
+                url: shorterUrl
+            }).then(() => {
+                return;
+            }).catch((error) => {
+                console.log( 'Error occurs while sharing in: ' + error );
+            });
         });
     }
 
