@@ -6,4 +6,5 @@ export module Permissions {
     export const confirmedDateUpdateCsv: string = "action_approval:confirmed_date_update_csv";
     export const campaignReferralSettingShow: string = "referral:view_campaign_setting";
     export const campaignReferralSettingEdit: string = "referral:edit_campaign_setting";
+    export const merchantCampaignView: string = "merchant_campaign:view";
 }
