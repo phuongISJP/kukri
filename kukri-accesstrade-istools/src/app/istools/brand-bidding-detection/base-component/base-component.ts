@@ -43,6 +43,7 @@ export class BaseComponent implements OnInit {
                             if ( !this.isNew ) {
                                 this.setKeywordDetails();
                              }
+                            this.isLoading = false;
                         },
                         error => {
                             this.handleError( error );
