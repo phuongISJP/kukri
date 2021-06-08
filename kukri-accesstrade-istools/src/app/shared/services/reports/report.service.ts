@@ -17,7 +17,7 @@ import {
     SiteReportConditions,
     SiteReportConditionsForDownload
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator, EmailType, publisherType } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, EmailType } from '../../constants';
 import { MomentService } from "../common/moment.service";
 
 import { CheckboxNamesPipe } from '../../pipes';

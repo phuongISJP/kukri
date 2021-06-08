@@ -4,8 +4,7 @@ import {
     dailyReportTableColumnNamesByConfirmationDate,
     dailyReportTableColumnNamesByConversionDate,
     exportFileLocalizationNames,
-    maxOneYearPeriod,
-    publisherType
+    maxOneYearPeriod
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -38,8 +37,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
     templateUrl: './daily-report.component.html'
 })
 export class DailyReportComponent extends DateBasedReportComponent<DailyReportItem, DailyReportConditions> {
-    publisherType = publisherType;
-
     constructor(
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,

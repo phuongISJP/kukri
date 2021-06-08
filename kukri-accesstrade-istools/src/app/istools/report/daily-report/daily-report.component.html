@@ -8,35 +8,27 @@
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row">
                     <div class="form-group">
-                        <div *ngIf="isCountrySelectionEnabled && isAllCountryDataAccessPermitted">
-                        <label class="col-md-1 control-label">{{"Country" | translate}}</label>
-                        <div class="col-md-3 control-label">
-                            <div class="col-sm-12 ui-radio ui-radio-success text-left">
-                                <label class="ui-radio-inline" *ngFor="let country of countries">
-                                    <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode" (change)="setPublisherType()">
-                                    <span>{{country.name | translate}}</span>
-                                </label>
+                        <div *ngIf="isCountrySelectionEnabled">
+                            <label class="col-md-1 control-label">{{"Country" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                                    <label class="ui-radio-inline" *ngFor="let country of countries">
+                                        <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode" (change)="setPublisherType()">
+                                        <span>{{country.name | translate}}</span>
+                                    </label>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div id="publisherTypeSelection" *ngIf="isPublisherTypeSelectionEnabled">
-                        <label class="col-md-1 control-label">{{"Global Publisher" | translate}}</label>
-                        <div class="col-md-3 control-label">
-                          <div class="ui-radio ui-radio-success text-left">
-                              <label class="ui-radio-inline">
-                                  <input type="radio" name="selectedPublisherType" value="{{publisherType.UNSPECIFIED}}" [(ngModel)]="conditions.selectedPublisherType">
-                                  <span>{{"Unspecified" | translate}}</span>
-                              </label>
-                              <label class="ui-radio-inline">
-                                  <input type="radio" name="selectedPublisherType" value="{{publisherType.GLOBAL}}" [(ngModel)]="conditions.selectedPublisherType">
-                                  <span>{{"Yes" | translate}}</span>
-                              </label>
-                              <label class="ui-radio-inline">
-                                  <input type="radio" name="selectedPublisherType" value="{{publisherType.LOCAL}}" [(ngModel)]="conditions.selectedPublisherType">
-                                  <span>{{"No" | translate}}</span>
-                              </label>
-                          </div>
-                        </div>
+                        <div id="publisherTypeSelection" *ngIf="isPublisherTypeSelectionEnabled">
+                            <label class="col-md-1 control-label">{{"Global Publisher" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <div class="ui-radio ui-radio-success text-left">
+                                    <label class="ui-radio-inline" *ngFor="let publisherType of publisherTypes">
+                                        <input type="radio" name="selectedPublisherType" value="{{publisherType.value}}" [(ngModel)]="conditions.selectedPublisherType">
+                                        <span>{{publisherType.name | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <div class="form-group">

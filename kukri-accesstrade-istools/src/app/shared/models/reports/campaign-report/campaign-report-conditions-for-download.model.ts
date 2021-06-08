@@ -1,5 +1,3 @@
-import { publisherType } from '../../../constants/reports';
-
 export class CampaignReportConditionsForDownload {
 
     public fromDate: string;

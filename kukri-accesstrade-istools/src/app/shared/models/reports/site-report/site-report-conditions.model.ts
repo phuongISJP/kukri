@@ -1,5 +1,9 @@
 import { Checkbox } from "../../common/checkbox.model";
-import { periodBase, notSelectedItem, publisherType } from '../../../constants/reports';
+import {
+    notSelectedItem,
+    periodBase,
+    publisherTypes
+} from '../../../constants/reports';
 
 export class SiteReportConditions {
     public selectedPeriodBase: string;
@@ -28,6 +32,6 @@ export class SiteReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.publisherAgencyId = Number( notSelectedItem.value );
-        this.selectedPublisherType = publisherType.UNSPECIFIED;
+        this.selectedPublisherType = publisherTypes[0].value;
     }
 }

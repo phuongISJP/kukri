@@ -25,8 +25,7 @@ import {
     notSelectedItem,
     periodBase as PERIOD_BASE,
     reportHeaderByConfirmationDate,
-    reportHeaderByConversionDate,
-    publisherType
+    reportHeaderByConversionDate
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
@@ -43,7 +42,6 @@ import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
 export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem, SiteReportConditions> {
     periodBase = PERIOD_BASE;
     conversionStatusNames = CONVERSION_STATUS_NAMES;
-    publisherType = publisherType;
 
     constructor( protected dateRangePickerService: DateRangePickerService,
         protected momentService: MomentService,

@@ -101,6 +101,8 @@ class MockCountryService {
 
 const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" } ];
 
+const globalCountryCode: string = 'SG';
+
 describe( 'CampaignReportComponent Test', () => {
     let underTest : BaseReportComponent<M, C>;
     const mockLocalizationService = new MockLocalizationService();
@@ -496,12 +498,10 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.checkPublisherType ).toHaveBeenCalled();
     });
 
-    it( "Method checkPublisherType SHOULD set correct values for variable isPublisherTypeSelectionEnabled WHEN staff country code is SG", () => {
+    it( "Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is global country code", () => {
         // given
-        underTest.staffCountryCode = "SG";
-        const selectedCountryCode = "ID";
-        underTest.isAllCountryDataAccessPermitted = true;
-        underTest.globalCountryCode = "SG";
+        underTest.staffCountryCode = globalCountryCode;
+        underTest.globalCountryCode = globalCountryCode;
 
         // when
         underTest.checkPublisherType();
@@ -510,11 +510,12 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
     });
 
-    it( "Method checkPublisherType SHOULD set correct values for variable isPublisherTypeSelectionEnabled WHEN isAllCountryDataAccessPermitted is true and selected country code is SG", () => {
+    it( "Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is global country code", () => {
         // given
+        underTest.staffCountryCode = 'ID';
+        underTest.globalCountryCode = globalCountryCode;
         underTest.isAllCountryDataAccessPermitted = true;
-        underTest.selectedCountryCode = "SG";
-        underTest.globalCountryCode = "SG";
+        underTest.selectedCountryCode = globalCountryCode;
 
         // when
         underTest.checkPublisherType();
@@ -523,12 +524,12 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
     });
 
-    it( "Method checkPublisherType SHOULD set correct values for variable isPublisherTypeSelectionEnabled WHEN staff country code is not SG and isAllCountryDataAccessPermitted is false and staff country code is not SG", () => {
+    it( "Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is false and selected country code is global country code", () => {
         // given
+        underTest.staffCountryCode = 'ID';
+        underTest.globalCountryCode = globalCountryCode;
         underTest.isAllCountryDataAccessPermitted = false;
-        underTest.selectedCountryCode = "ID";
-        underTest.staffCountryCode = "ID";
-        underTest.globalCountryCode = "SG";
+        underTest.selectedCountryCode = globalCountryCode;
 
         // when
         underTest.checkPublisherType();
@@ -537,19 +538,50 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
     });
 
-    it( "Method enablePublisherType SHOULD call setPublisherTypeSelectionValue when isCountrySelectionEnabled is true", () => {
+    it( "Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is not global country code", () => {
         // given
-        const isCountrySelectionEnabled = true;
-        underTest.globalCountryCode = "SG";
-        spyOn( underTest, "getGlobalCountryCode" ).and.returnValue( of( underTest.globalCountryCode ) );
+        underTest.staffCountryCode = 'ID';
+        underTest.globalCountryCode = globalCountryCode;
+        underTest.isAllCountryDataAccessPermitted = true;
+        underTest.selectedCountryCode = 'MY';
+
+        // when
+        underTest.checkPublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
+    });
+
+    it( "Method enablePublisherType SHOULD call correct methods when isCountrySelectionEnabled is true", () => {
+        // given
+        underTest.isCountrySelectionEnabled = true;
+        underTest.isPublisherTypeSelectionEnabled = true;
+        spyOn( underTest, "getGlobalCountryCode" ).and.stub();
         spyOn( underTest, "setPublisherTypeSelectionValue" ).and.stub();
 
         // when
         underTest.enablePublisherType();
 
         // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
         expect( underTest.getGlobalCountryCode ).toHaveBeenCalled();
         expect( underTest.setPublisherTypeSelectionValue ).toHaveBeenCalled();
+    });
+
+    it( "Method enablePublisherType SHOULD set false to isPublisherTypeSelectionEnabled and not call methods when isCountrySelectionEnabled is false", () => {
+        // given
+        underTest.isCountrySelectionEnabled = false;
+        underTest.isPublisherTypeSelectionEnabled = true;
+        spyOn( underTest, "getGlobalCountryCode" ).and.stub();
+        spyOn( underTest, "setPublisherTypeSelectionValue" ).and.stub();
+
+        // when
+        underTest.enablePublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
+        expect( underTest.getGlobalCountryCode ).not.toHaveBeenCalled();
+        expect( underTest.setPublisherTypeSelectionValue ).not.toHaveBeenCalled();
     });
 
     it( "Method setPublisherType SHOULD call checkPublisherType WHEN called", () => {
@@ -565,7 +597,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.checkPublisherType ).toHaveBeenCalled();
     });
 
-    it( "Method getGlobalCountryCode SHOULD call return correct global country code WHEN called", () => {
+    it( "Method getGlobalCountryCode SHOULD set correct global country code WHEN called", () => {
         // given
         const globalCountryCode = "SG";
         spyOn( mockCountryService, "getGlobalCountryCode" ).and.returnValue( of( globalCountryCode ) );
@@ -574,6 +606,7 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.getGlobalCountryCode();
 
         // then
+        expect( underTest.globalCountryCode ).toBe( globalCountryCode );
         expect( mockCountryService.getGlobalCountryCode ).toHaveBeenCalled();
     });
 
