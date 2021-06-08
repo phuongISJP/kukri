@@ -1,14 +1,12 @@
 import { ActivatedRoute, Router } from "@angular/router";
-import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
+import { HttpErrorResponse } from "@angular/common/http";
 import { CampaignService, PermissionService } from "../../../shared/services/";
 import { newLineHtml, Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
 import { BrandBiddingSettingsDetails } from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
-    prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
-    errorAlertSwitch: boolean = false;
-    successAlertSwitch: boolean = false;
+    prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again.';
     campaignId: number;
     campaignName: string;
     isPermissibleToEdit: boolean = true;
@@ -28,24 +26,15 @@ export class BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        alert('ngOn');
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
                 hasPermission => {
                     this.isPermissibleToEdit = hasPermission;
-                    if ( this.isPermissibleToEdit ) {
-                        alert('ispermissble');
-                        this.loadCampaignDetails();
-                    } else {
-                        alert('no permissible');
-                    }
+                    this.loadCampaignDetails();
                 },
                 ( error: HttpErrorResponse ) => {
-                    alert('error');
-                    this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                    this.isLoading = false;
+                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 }
             );
-        alert('abc');
     }
 
     loadCampaignDetails() {
@@ -64,9 +53,9 @@ export class BaseComponent implements OnInit {
                              }
                             this.isLoading = false;
                         },
-                       ( error: HttpErrorResponse ) => {
-                           this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                           this.isLoading = false;
+                        ( error: HttpErrorResponse ) => {
+                            this.handleError( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                            this.isLoading = false;
                         } )
             }
         )
@@ -78,8 +67,8 @@ export class BaseComponent implements OnInit {
                 this.brandBiddingSettingsDetails = response;
                 this.isLoading = false;
             },
-            error => {
-                this.handleError( error );
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
             });
     }
@@ -88,8 +77,8 @@ export class BaseComponent implements OnInit {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
     }
 
-    handleError( error: Response, errorMessage: string = "" ): void {
-        this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
+    handleError( errorMessage: string = "" ): void {
+        this.errorMessage = errorMessage;
         this.isLoading = false;
     }
 
