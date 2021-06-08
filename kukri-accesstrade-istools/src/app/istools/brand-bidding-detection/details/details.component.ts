@@ -15,6 +15,6 @@ export class DetailsComponent extends BaseComponent {
     }
 
     ngOnInit() {
-        this.loadCampaignDetails();
+        super.ngOnInit();
     }
 }

@@ -1,15 +1,21 @@
 import { ActivatedRoute, Router } from "@angular/router";
+import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
 import { CampaignService, PermissionService } from "../../../shared/services/";
-import { Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
+import { newLineHtml, Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
 import { BrandBiddingSettingsDetails } from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
+    prefixErrorMessage: string = 'Failed to show the referral campaign settings. Please try again.';
+    errorAlertSwitch: boolean = false;
+    successAlertSwitch: boolean = false;
     campaignId: number;
     campaignName: string;
     isPermissibleToEdit: boolean = true;
     isNew: boolean = false;
     errorMessage: string = '';
+    successMessage: string = '';
+    alertSwitch: boolean = false;
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     buttonName: string = '';
@@ -19,14 +25,27 @@ export class BaseComponent implements OnInit {
     inputKeyword: string = '';
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
-        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
-            hasPermission => {
-                this.isPermissibleToEdit = hasPermission;
-            }
-        );
     }
 
     ngOnInit() {
+        alert('ngOn');
+        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
+                hasPermission => {
+                    this.isPermissibleToEdit = hasPermission;
+                    if ( this.isPermissibleToEdit ) {
+                        alert('ispermissble');
+                        this.loadCampaignDetails();
+                    } else {
+                        alert('no permissible');
+                    }
+                },
+                ( error: HttpErrorResponse ) => {
+                    alert('error');
+                    this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
+                }
+            );
+        alert('abc');
     }
 
     loadCampaignDetails() {
@@ -45,9 +64,9 @@ export class BaseComponent implements OnInit {
                              }
                             this.isLoading = false;
                         },
-                        error => {
-                            this.handleError( error );
-                            this.isLoading = false;
+                       ( error: HttpErrorResponse ) => {
+                           this.setErrorLogMessage( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                           this.isLoading = false;
                         } )
             }
         )
@@ -101,4 +120,11 @@ export class BaseComponent implements OnInit {
         this.errorMessage = "";
     }
 
+    setErrorLogMessage( message: string ): void {
+        alert('set error message');
+        this.alertSwitch = !this.alertSwitch;
+        this.errorMessage = message;
+        alert(this.errorMessage);
+        this.successMessage = '';
+    }
 }
