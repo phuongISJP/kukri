@@ -1,6 +1,7 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router, Params } from "@angular/router";
 import { Observable, of, throwError } from 'rxjs'
+import { HttpErrorResponse } from "@angular/common/http";
 import {
     CampaignService,
     PermissionService,
@@ -44,6 +45,12 @@ describe( 'BaseComponent Test', () => {
     let mockPermissionParameter: PermissionService;
     let mockRouterParameter: Router;
 
+    const prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again. ';
+
+    const expectedErrorMessage: string = ' "Error message"';
+    const errorParameter: {} = { error: "Error message" };
+    const errorResponse = new HttpErrorResponse( errorParameter );
+
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
@@ -69,16 +76,34 @@ describe( 'BaseComponent Test', () => {
                     permissionService, router );
         }) );
 
-    it( 'Method constructor SHOULD call hasPermission function WHEN called ', () => {
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit true WHEN staff has permission', () => {
         // given
-        spyOn( mockPermissionParameter, 'hasPermission' ).and.returnValue( of( true ) );
+        underTest.isPermissibleToEdit = false;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
+        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
 
         // when
-        underTest = new BaseComponent( mockActivatedParameter, mockCampaignParameter,
-            mockPermissionParameter, mockRouterParameter );
+        underTest.ngOnInit();
 
         // then
-        expect( mockPermissionParameter.hasPermission ).toHaveBeenCalled();
+        expect( underTest.isPermissibleToEdit ).toBe( true );
+        expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
+    } );
+
+    it( 'Method ngOnInit SHOULD not call loadCampaignDetails method and set isPermissibleToEdit false WHEN staff has no permission', () => {
+        // given
+        underTest.isPermissibleToEdit = false;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.isPermissibleToEdit ).toBe( false );
+        expect( underTest.loadCampaignDetails ).not.toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
     } );
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and isNew flag is false', () => {
@@ -101,20 +126,19 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
         // given
-        const expectedErrorMessage = ` Please try again. <br><br>{"errorMessage": "A request has been sent to but has failed"}`
-        const errorResponse = createErrorResponse( "A request has been sent to but has failed" );
         const urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'setKeywordDetails' ).and.stub();
+        spyOn( underTest, 'handleError' ).and.stub();
 
         // when
         underTest.loadCampaignDetails();
 
         // then
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.errorMessage ).toBe( expectedErrorMessage );
+        expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign Name not found ' + '<br><br>' + expectedErrorMessage );
     });
 
     it( 'Method setKeywordDetails SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful', () => {
@@ -134,15 +158,15 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method setKeywordDetails SHOULD set call handleError method WHEN error occurs ', () => {
         // given
-        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( throwError( '' ) );
-        spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
+        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'handleError' ).and.stub();
 
         // when
         underTest.setKeywordDetails();
 
         // then
-        expect( mockCampaignService.getBrandBiddingSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
-        expect( underTest.handleError ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
     });
 
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {
