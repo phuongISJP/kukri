@@ -124,6 +124,24 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     } );
 
+    it( 'Method ngOnInit SHOULD call handleError method WHEN hasPermission throws an exception', () => {
+        // given
+        underTest.isPermissibleToEdit = false;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage').and.stub();
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.isPermissibleToEdit ).toBe( false );
+        expect( underTest.loadCampaignDetails ).not.toHaveBeenCalled();
+        expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
+        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
+    } );
+
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and isNew flag is false', () => {
         // given
         const urlParams = { 'campaignId': 123 };
