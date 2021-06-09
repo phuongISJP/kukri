@@ -81,21 +81,39 @@ describe( 'BaseComponent Test', () => {
         underTest.isPermissibleToEdit = false;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'loadCampaignDetails' ).and.stub();
-
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+  
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.isPermissibleToEdit ).toBe( true );
         expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
+        expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD not call loadCampaignDetails method and set isPermissibleToEdit false WHEN staff has no permission', () => {
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit false WHEN staff does not has permission and isDetailPage is true', () => {
         // given
-        underTest.isPermissibleToEdit = false;
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( errorResponse ) );
+        underTest.isDetailPage = true;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
         spyOn( underTest, 'loadCampaignDetails' ).and.stub();
-        spyOn( underTest, 'handleError' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.isPermissibleToEdit ).toBe( false );
+        expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
+        expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method ngOnInit SHOULD call moveToDetailPage method and set isPermissibleToEdit false WHEN staff does not has permission and isDetailPage is false', () => {
+        // given
+        underTest.isDetailPage = false;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
+        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -103,7 +121,7 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isPermissibleToEdit ).toBe( false );
         expect( underTest.loadCampaignDetails ).not.toHaveBeenCalled();
-        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
+        expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     } );
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and isNew flag is false', () => {
