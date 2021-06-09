@@ -76,7 +76,7 @@ describe( 'BaseComponent Test', () => {
                     permissionService, router );
         }) );
 
-    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit true WHEN staff has permission', () => {
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit to true WHEN staff has permission', () => {
         // given
         underTest.isPermissibleToEdit = false;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
@@ -92,7 +92,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit false WHEN staff does not has permission and isDetailPage is true', () => {
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit to false WHEN staff does not has permission and isDetailPage is true', () => {
         // given
         underTest.isDetailPage = true;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
@@ -108,7 +108,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call moveToDetailPage method and set isPermissibleToEdit false WHEN staff does not has permission and isDetailPage is false', () => {
+    it( 'Method ngOnInit SHOULD call moveToDetailPage method and set isPermissibleToEdit to false WHEN staff does not has permission and isDetailPage is false', () => {
         // given
         underTest.isDetailPage = false;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
@@ -124,7 +124,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call handleError method WHEN hasPermission throws an exception', () => {
+    it( 'Method ngOnInit SHOULD call handleError method WHEN hasPermission method throws an exception', () => {
         // given
         underTest.isPermissibleToEdit = false;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( errorResponse ) );
