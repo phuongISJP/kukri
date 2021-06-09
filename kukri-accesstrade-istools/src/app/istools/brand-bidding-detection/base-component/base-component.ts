@@ -10,6 +10,7 @@ export class BaseComponent implements OnInit {
     campaignId: number;
     campaignName: string;
     isPermissibleToEdit: boolean = true;
+    isDetailPage: boolean = false;
     isNew: boolean = false;
     errorMessage: string = '';
     successMessage: string = '';
@@ -29,7 +30,11 @@ export class BaseComponent implements OnInit {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
                 hasPermission => {
                     this.isPermissibleToEdit = hasPermission;
-                    this.loadCampaignDetails();
+                    if ( this.isPermissibleToEdit || this.isDetailPage ) {
+                        this.loadCampaignDetails();
+                    } else {
+                        this.moveToDetailPage();
+                    }
                 },
                 ( error: HttpErrorResponse ) => {
                     this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
@@ -107,13 +112,5 @@ export class BaseComponent implements OnInit {
     protected resetAll(): void {
         this.doesCampaignExist = true;
         this.errorMessage = "";
-    }
-
-    setErrorLogMessage( message: string ): void {
-        alert('set error message');
-        this.alertSwitch = !this.alertSwitch;
-        this.errorMessage = message;
-        alert(this.errorMessage);
-        this.successMessage = '';
     }
 }
