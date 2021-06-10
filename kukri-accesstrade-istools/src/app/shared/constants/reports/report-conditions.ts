@@ -39,8 +39,8 @@ export module deviceTypeNames{
 
 export const publisherTypes = [
     { 'name': 'Unspecified', "value": 'UNSPECIFIED' },
-    { 'name': 'global', 'value': 'GLOBAL' },
-    { 'name': 'local', 'value': 'LOCAL' }
+    { 'name': 'Yes', 'value': 'GLOBAL' },
+    { 'name': 'No', 'value': 'LOCAL' }
 ];
 
 export const defaultPeriodForDailyReport: number = 6;
