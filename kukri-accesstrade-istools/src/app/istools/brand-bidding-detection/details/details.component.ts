@@ -12,9 +12,10 @@ export class DetailsComponent extends BaseComponent {
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
         super( route, campaignService, permissionService, router );
+        this.isDetailPage = true;
     }
 
     ngOnInit() {
-        this.loadCampaignDetails();
+        super.ngOnInit();
     }
 }

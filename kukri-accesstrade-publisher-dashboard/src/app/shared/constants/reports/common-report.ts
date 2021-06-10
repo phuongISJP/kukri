@@ -15,3 +15,6 @@ export module reportChangeTitle{
 }
 
 export const numberOfElementComparisonReportGroup: number = 4;
+
+export const accepted = 'OK';
+export const cancel = 'Cancel';

@@ -186,4 +186,12 @@ export const fixedExportConversionPostbackHeaders: { [key: string]: string } = {
     'opt_10': exportConversionHeaderKeys[exportConversionHeaderKeys.opt10],
 };
 export const fixedExportHeaderLabels = Object.keys(fixedExportHeaders);
+
 export const fixedExportConversionPostbacHeaderLabels = Object.keys(fixedExportConversionPostbackHeaders);
+
+export module conversionLocalizationMessages {
+    export const confirmationPopupTitle: string = "ConfirmationPopupTitle";
+    export const confirmationPopupMessage: string = "ConfirmationPopupMessage";
+    export const informationPopupTitle: string = "InformationPopupTitle";
+    export const informationPopupMessage: string = "InformationPopupMessage";
+}

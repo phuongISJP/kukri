@@ -222,11 +222,12 @@ describe('CampaignService Test', () => {
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
-      const actual = underTest.upsertBrandBiddingDetectionSettingDetail(campaignId, keywords, detectionStatus);
+      const actual = underTest.upsertBrandBiddingDetectionSettingDetail( campaignId, keywords,
+              Boolean(JSON.parse(detectionStatus)));
 
       // then
       expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url,
-              { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus } );
+              { campaignId: campaignId, keywords: keywords, detectionStatus: true } );
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       });

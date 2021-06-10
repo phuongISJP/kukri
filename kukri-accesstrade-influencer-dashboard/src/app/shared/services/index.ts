@@ -5,3 +5,4 @@ export * from './reports';
 export * from './product';
 export * from './campaign';
 export * from './site';
+export * from './shorter-url';

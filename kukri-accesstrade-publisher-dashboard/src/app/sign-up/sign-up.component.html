@@ -115,9 +115,9 @@
                   <p *ngIf="lastNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 </div>
                 <label class="control-label">{{"Email" | translate}}</label>
-                <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
+                <input type="email" class="form-control" name="email" [class.ng-invalid]="invalidEmailForPlusCharacter" [(ngModel)]="email" (keyup)="keyupEmail()" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
+                <p *ngIf="emailValidation.errors?.email || invalidEmailForPlusCharacter" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                 <label class="control-label">{{"Set Password" | translate}}</label>
                 <input [type]="showPassword ? 'text' : 'password'" class="form-control pdr30" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
                 <span class="fa fa-fw fa-eye password-visibility-icon {{showPassword ? 'fa-eye-slash' : 'fa-eye'}}" (click)="togglePassword()"></span>
@@ -192,9 +192,9 @@
                 <input type="text" class="form-control" name="siteName" [(ngModel)]="siteName" #siteNameValidation="ngModel" required>
                 <p *ngIf="siteNameValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 <label class="control-label">{{"Email" | translate}}</label>
-                <input type="email" class="form-control" name="email" [(ngModel)]="email" #emailValidation="ngModel" email required>
+                <input type="email" class="form-control" [class.ng-invalid]="invalidEmailForPlusCharacter" name="email" [(ngModel)]="email" (keyup)="keyupEmail()" #emailValidation="ngModel" email required>
                 <p *ngIf="emailValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                <p *ngIf="emailValidation.errors?.email" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
+                <p *ngIf="emailValidation.errors?.email || invalidEmailForPlusCharacter" class="text-danger text-right xmedium">{{"Email is not correct" | translate}}</p>
                 <label class="control-label">{{"Set Password" | translate}}</label>
                 <input [type]="showPassword ? 'text' : 'password'" class="form-control pdr30" name="password" [(ngModel)]="password" #passwordValidation="ngModel" [rangeLength]="[6, 32]" required>
                 <span class="fa fa-fw fa-eye password-visibility-icon {{showPassword ? 'fa-eye-slash' : 'fa-eye'}}" (click)="togglePassword()"></span>
@@ -211,7 +211,7 @@
               </div>
               <div class="clearfix">
                 <button type="button" class="btn btn-primary w100 mt5" (click)="signUpCorporation()"
-                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors || corporateNameValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed || isFailedAccessUrl">{{"Sign Up" | translate}}</button>
+                  [disabled]="siteNameValidation.errors || siteUrlValidation.errors || fullSiteUrlValidation.errors || corporateNameValidation.errors || emailValidation.errors || passwordValidation.errors || !isAgreed || isFailedAccessUrl || invalidEmailForPlusCharacter">{{"Sign Up" | translate}}</button>
               </div>
             </form>
           </div>

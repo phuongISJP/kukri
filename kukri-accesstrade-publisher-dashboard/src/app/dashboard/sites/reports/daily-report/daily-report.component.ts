@@ -31,7 +31,8 @@ import {
     MomentService,
     LocalizationService,
     FileService,
-    CountryService
+    CountryService,
+    PublisherAccountService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -70,8 +71,9 @@ export class DailyReportComponent extends DateBasedReportComponent {
                  protected reportService: ReportService,
                  protected localizationService: LocalizationService,
                  protected fileService: FileService,
-                 protected countryService: CountryService ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService );
+                 protected countryService: CountryService,
+                 protected publisherAccountService: PublisherAccountService ) {
+        super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];

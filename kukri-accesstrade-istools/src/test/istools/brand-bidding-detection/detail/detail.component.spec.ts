@@ -44,14 +44,14 @@ describe( 'Component: DetailsComponent test', () => {
         underTest = detailComponent;
     }) );
 
-    it( 'Method ngOnInit SHOULD call loadCampaignDetails method WHEN called', () => {
+    it( 'Method ngOnInit SHOULD call ngOnInit method WHEN called', () => {
         // given
-        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+        spyOn( underTest, 'ngOnInit' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
+        expect( underTest.ngOnInit ).toHaveBeenCalled();
     });
 });

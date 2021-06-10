@@ -1,15 +1,21 @@
 import { ActivatedRoute, Router } from "@angular/router";
+import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
 import { CampaignService, PermissionService } from "../../../shared/services/";
-import { Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
+import { newLineHtml, Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
 import { BrandBiddingSettingsDetails } from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
+
+    prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again.';
     campaignId: number;
     campaignName: string;
     isPermissibleToEdit: boolean = true;
+    isDetailPage: boolean = false;
     isNew: boolean = false;
     errorMessage: string = '';
+    successMessage: string = '';
+    alertSwitch: boolean = false;
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     buttonName: string = '';
@@ -19,14 +25,22 @@ export class BaseComponent implements OnInit {
     inputKeyword: string = '';
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
-        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
-            hasPermission => {
-                this.isPermissibleToEdit = hasPermission;
-            }
-        );
     }
 
     ngOnInit() {
+        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
+                hasPermission => {
+                    this.isPermissibleToEdit = hasPermission;
+                    if ( this.isPermissibleToEdit || this.isDetailPage ) {
+                        this.loadCampaignDetails();
+                    } else {
+                        this.moveToDetailPage();
+                    }
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                }
+            );
     }
 
     loadCampaignDetails() {
@@ -43,9 +57,10 @@ export class BaseComponent implements OnInit {
                             if ( !this.isNew ) {
                                 this.setKeywordDetails();
                              }
+                            this.isLoading = false;
                         },
-                        error => {
-                            this.handleError( error );
+                        ( error: HttpErrorResponse ) => {
+                            this.handleError( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                             this.isLoading = false;
                         } )
             }
@@ -58,8 +73,8 @@ export class BaseComponent implements OnInit {
                 this.brandBiddingSettingsDetails = response;
                 this.isLoading = false;
             },
-            error => {
-                this.handleError( error );
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
             });
     }
@@ -68,8 +83,8 @@ export class BaseComponent implements OnInit {
         this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
     }
 
-    handleError( error: Response, errorMessage: string = "" ): void {
-        this.errorMessage = `${errorMessage} Please try again. <br><br>${error.text()}`;
+    handleError( errorMessage: string = "" ): void {
+        this.errorMessage = errorMessage;
         this.isLoading = false;
     }
 
@@ -83,29 +98,27 @@ export class BaseComponent implements OnInit {
         this.campaignService.upsertBrandBiddingDetectionSettingDetail(
             this.campaignId,
             this.brandBiddingSettingsDetails.keywords,
-            this.brandBiddingSettingsDetails.detectionStatus )
-            .subscribe(() => {
-                this.isLoading = false;
-                this.moveToDetailPage();
-            },
-            error => {
-                this.handleError( error );
-            }
-            );
+            Boolean( JSON.parse( this.brandBiddingSettingsDetails.detectionStatus ) ) )
+                .subscribe(() => {
+                    this.isLoading = false;
+                    this.moveToDetailPage();
+                },
+                error => {
+                    this.handleError( error );
+                }
+                );
     }
 
     addKeyword() {
-        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword.trim() ) < 0 && this.inputKeyword.trim().length != 0 ) {
+        this.inputKeyword = this.inputKeyword.trim();
+        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword ) < 0 && this.inputKeyword.length != 0 ) {
             this.brandBiddingSettingsDetails.keywords.push( this.inputKeyword );
         }
         this.inputKeyword = '';
     }
 
     isEnableAddButton() {
-        if ( this.inputKeyword.trim().length != 0 ) {
-            return true;
-        }
-        return false;
+        return this.inputKeyword.trim().length != 0;
     }
 
     isValid() {
@@ -118,5 +131,4 @@ export class BaseComponent implements OnInit {
         this.doesCampaignExist = true;
         this.errorMessage = "";
     }
-
 }

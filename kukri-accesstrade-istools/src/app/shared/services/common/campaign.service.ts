@@ -141,11 +141,15 @@ export class CampaignService {
 
     /**
      * Upsert brand bidding detection setting.
-     * @param {BrandBiddingSettingsDetails}
-     *          the given brandBiddingSettingDetail
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {string[]} keywords
+     *          the keywords of the given campaign
+     * @param {string} detectionStatus
+     *          the detection status of the given campaign
      * @return the number of upsert count
      */
-    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus: string): Observable<any> {
+    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus: boolean): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
                 { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus });
     }

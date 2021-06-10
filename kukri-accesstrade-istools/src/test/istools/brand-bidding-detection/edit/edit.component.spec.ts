@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router, Params } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from 'rxjs'
 import {
     CampaignService,
@@ -46,12 +46,12 @@ describe( 'Component: EditComponent test', () => {
 
     it( 'Method ngOnInit SHOULD call loadCampaignDetails method WHEN called', () => {
         // given
-        spyOn( underTest, 'loadCampaignDetails' ).and.stub();
+        spyOn( underTest, 'ngOnInit' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
+        expect( underTest.ngOnInit ).toHaveBeenCalled();
     });
 });

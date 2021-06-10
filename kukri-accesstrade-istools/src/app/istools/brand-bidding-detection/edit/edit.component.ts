@@ -17,6 +17,6 @@ export class EditComponent extends BaseComponent {
     }
 
     ngOnInit() {
-        this.loadCampaignDetails();
+        super.ngOnInit();
     }
 }
