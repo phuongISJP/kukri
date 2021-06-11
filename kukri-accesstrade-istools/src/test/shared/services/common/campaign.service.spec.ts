@@ -193,16 +193,16 @@ describe('CampaignService Test', () => {
       } );
   } );
 
-  it( 'Method getBrandBiddingSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
+  it( 'Method getBrandBiddingDetectionSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
       // given
       const campaignId: number = 123;
-      const url: string = '/v1/staff/campaigns/brandbidding/123';
+      const url: string = '/v1/staff/campaigns/brand-bidding-detection/123';
       const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
       // when
-      const actual = underTest.getBrandBiddingSettingDetail( campaignId );
+      const actual = underTest.getBrandBiddingDetectionSettingDetail( campaignId );
 
       // then
       expect( mockApiService.getData ).toHaveBeenCalledWith( url );
@@ -211,4 +211,25 @@ describe('CampaignService Test', () => {
       });
   });
 
+  it( 'Method upsertBrandBiddingDetectionSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
+      // given
+      const campaignId: number = 123;
+      const keywords: string[] = ["nike", "puma"];
+      const detectionStatus: string = "true";
+      const url: string = '/v1/staff/campaigns/brand-bidding-detection/upsert';
+      const expected: boolean = true;
+
+      spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
+
+      // when
+      const actual = underTest.upsertBrandBiddingDetectionSettingDetail( campaignId, keywords,
+              Boolean(JSON.parse(detectionStatus)));
+
+      // then
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url,
+              { campaignId: campaignId, keywords: keywords, detectionStatus: true } );
+      actual.subscribe( value => {
+          expect( value ).toBe( expected );
+      });
+  });
 });
