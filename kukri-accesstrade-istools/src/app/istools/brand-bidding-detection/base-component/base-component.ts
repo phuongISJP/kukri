@@ -80,7 +80,12 @@ export class BaseComponent implements OnInit {
     }
 
     moveToDetailPage() {
-        this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
+        this.route.params.subscribe(
+            parameter => {
+                this.campaignId = parameter['campaignId'];
+                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+            }
+        )
     }
 
     handleError( errorMessage: string = "" ): void {
