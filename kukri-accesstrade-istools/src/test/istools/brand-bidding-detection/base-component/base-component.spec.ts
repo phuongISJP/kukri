@@ -50,7 +50,7 @@ describe( 'BaseComponent Test', () => {
     let mockRouterParameter: Router;
 
     const prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again. ';
-
+    const submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again.';
     const expectedErrorMessage: string = ' "Error message"';
     const errorParameter: {} = { error: "Error message" };
     const errorResponse = new HttpErrorResponse( errorParameter );
@@ -186,7 +186,6 @@ describe( 'BaseComponent Test', () => {
         // given
         const expectedBrandBiddingSettingDetails = initBrandBiddingSetting();
         spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
-        spyOn( underTest, 'handleError' );
 
         // when
         underTest.setKeywordDetails();
@@ -194,20 +193,18 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.brandBiddingSettingsDetails ).toEqual( expectedBrandBiddingSettingDetails );
-        expect( underTest.handleError ).not.toHaveBeenCalled();
     });
 
-    it( 'Method setKeywordDetails SHOULD set call handleError method WHEN error occurs ', () => {
+    it( 'Method setKeywordDetails SHOULD set isLoading to be false WHEN error occurs ', () => {
         // given
         spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( '' ) );
-        spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
-
+ 
         // when
         underTest.setKeywordDetails();
 
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
-        expect( underTest.handleError ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
     });
 
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {
@@ -229,6 +226,27 @@ describe( 'BaseComponent Test', () => {
                 underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
                 Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )));
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+    });
+
+    it( 'Method submitBrandBiddingKeywords SHOULD call handleError method WHEN error occurs', () => {
+        // given
+        underTest.campaignId = 12;
+        let keywords: string[] = ['nike', 'adidas'];
+        let detectionStatus: string = "true";
+
+        underTest.brandBiddingSettingsDetails =
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
+        spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.submitBrandBiddingKeywords();
+
+        // then
+        expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
+            underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
+            Boolean( JSON.parse( underTest.brandBiddingSettingsDetails.detectionStatus ) ) );
+        expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + ' <br><br>' + expectedErrorMessage );
     });
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN called', () => {

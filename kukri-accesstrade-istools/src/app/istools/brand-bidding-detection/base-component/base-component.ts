@@ -75,7 +75,6 @@ export class BaseComponent implements OnInit {
                 this.isLoading = false;
             },
             ( error: HttpErrorResponse ) => {
-                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
             });
     }
@@ -105,13 +104,13 @@ export class BaseComponent implements OnInit {
             this.campaignId,
             this.brandBiddingSettingsDetails.keywords,
             Boolean( JSON.parse( this.brandBiddingSettingsDetails.detectionStatus ) ) )
-            .subscribe( () => {
-                    this.isLoading = false;
-                    this.moveToDetailPage();
-                },
-                error => {
-                    this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                }
+            .subscribe(() => {
+                this.isLoading = false;
+                this.moveToDetailPage();
+            },
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+            }
             );
     }
 
