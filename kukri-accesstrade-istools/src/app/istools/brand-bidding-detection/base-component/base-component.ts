@@ -8,6 +8,7 @@ import { BrandBiddingSettingsDetails } from "../../../shared/models/";
 export class BaseComponent implements OnInit {
 
     prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again.';
+    submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again.';
     campaignId: number;
     campaignName: string;
     isPermissibleToEdit: boolean = true;
@@ -56,7 +57,7 @@ export class BaseComponent implements OnInit {
                             this.campaignName = campaignName;
                             if ( !this.isNew ) {
                                 this.setKeywordDetails();
-                             }
+                            }
                             this.isLoading = false;
                         },
                         ( error: HttpErrorResponse ) => {
@@ -83,7 +84,7 @@ export class BaseComponent implements OnInit {
         this.route.params.subscribe(
             parameter => {
                 this.campaignId = parameter['campaignId'];
-                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
+                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
             }
         )
     }
@@ -104,14 +105,14 @@ export class BaseComponent implements OnInit {
             this.campaignId,
             this.brandBiddingSettingsDetails.keywords,
             Boolean( JSON.parse( this.brandBiddingSettingsDetails.detectionStatus ) ) )
-                .subscribe(() => {
+            .subscribe( () => {
                     this.isLoading = false;
                     this.moveToDetailPage();
                 },
                 error => {
-                    this.handleError( error );
+                    this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 }
-                );
+            );
     }
 
     addKeyword() {
