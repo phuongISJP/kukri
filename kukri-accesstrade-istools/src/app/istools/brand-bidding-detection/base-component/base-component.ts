@@ -1,12 +1,14 @@
 import { ActivatedRoute, Router } from "@angular/router";
-import { OnInit } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
+import { OnInit } from "@angular/core";
 import { CampaignService, PermissionService } from "../../../shared/services/";
 import { newLineHtml, Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
 import { BrandBiddingSettingsDetails } from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
+
     prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again.';
+    submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again.';
     campaignId: number;
     campaignName: string;
     isPermissibleToEdit: boolean = true;
@@ -55,7 +57,7 @@ export class BaseComponent implements OnInit {
                             this.campaignName = campaignName;
                             if ( !this.isNew ) {
                                 this.setKeywordDetails();
-                             }
+                            }
                             this.isLoading = false;
                         },
                         ( error: HttpErrorResponse ) => {
@@ -67,19 +69,23 @@ export class BaseComponent implements OnInit {
     }
 
     setKeywordDetails() {
-        this.campaignService.getBrandBiddingSettingDetail( this.campaignId )
+        this.campaignService.getBrandBiddingDetectionSettingDetail( this.campaignId )
             .subscribe(( response: BrandBiddingSettingsDetails ) => {
                 this.brandBiddingSettingsDetails = response;
                 this.isLoading = false;
             },
             ( error: HttpErrorResponse ) => {
-                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
             });
     }
 
     moveToDetailPage() {
-        this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
+        this.route.params.subscribe(
+            parameter => {
+                this.campaignId = parameter['campaignId'];
+                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
+            }
+        )
     }
 
     handleError( errorMessage: string = "" ): void {
@@ -93,14 +99,31 @@ export class BaseComponent implements OnInit {
     }
 
     submitBrandBiddingKeywords() {
-        this.moveToDetailPage();
+        this.isLoading = true;
+        this.campaignService.upsertBrandBiddingDetectionSettingDetail(
+            this.campaignId,
+            this.brandBiddingSettingsDetails.keywords,
+            Boolean( JSON.parse( this.brandBiddingSettingsDetails.detectionStatus ) ) )
+            .subscribe(() => {
+                this.isLoading = false;
+                this.moveToDetailPage();
+            },
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+            }
+            );
     }
 
     addKeyword() {
-        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword.trim() ) < 0 && this.inputKeyword.trim().length != 0 ) {
+        this.inputKeyword = this.inputKeyword.trim();
+        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword ) < 0 && this.inputKeyword.length != 0 ) {
             this.brandBiddingSettingsDetails.keywords.push( this.inputKeyword );
         }
         this.inputKeyword = '';
+    }
+
+    isEnableAddButton() {
+        return this.inputKeyword.trim().length != 0;
     }
 
     isValid() {

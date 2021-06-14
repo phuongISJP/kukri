@@ -15,7 +15,11 @@ class MockCampaignService {
         return null;
     }
 
-    getBrandBiddingSettingDetail( campaignId: number ): Observable<BrandBiddingSettingsDetails> {
+    getBrandBiddingDetectionSettingDetail( campaignId: number ): Observable<BrandBiddingSettingsDetails> {
+        return null;
+    }
+
+    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus : string): Observable<any> {
         return null;
     }
 };
@@ -46,7 +50,7 @@ describe( 'BaseComponent Test', () => {
     let mockRouterParameter: Router;
 
     const prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again. ';
-
+    const submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again.';
     const expectedErrorMessage: string = ' "Error message"';
     const errorParameter: {} = { error: "Error message" };
     const errorResponse = new HttpErrorResponse( errorParameter );
@@ -92,7 +96,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit to false WHEN staff does not has permission and isDetailPage is true', () => {
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit to false WHEN staff does not have permission and isDetailPage is true', () => {
         // given
         underTest.isDetailPage = true;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
@@ -108,7 +112,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call moveToDetailPage method and set isPermissibleToEdit to false WHEN staff does not has permission and isDetailPage is false', () => {
+    it( 'Method ngOnInit SHOULD call moveToDetailPage method and set isPermissibleToEdit to false WHEN staff does not have permission and isDetailPage is false', () => {
         // given
         underTest.isDetailPage = false;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
@@ -174,46 +178,75 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
+
         expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign Name not found ' + '<br><br>' + expectedErrorMessage );
     });
 
     it( 'Method setKeywordDetails SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful', () => {
         // given
         const expectedBrandBiddingSettingDetails = initBrandBiddingSetting();
-        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
-        spyOn( underTest, 'handleError' );
+        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
 
         // when
         underTest.setKeywordDetails();
 
         // then
-        expect( mockCampaignService.getBrandBiddingSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.brandBiddingSettingsDetails ).toEqual( expectedBrandBiddingSettingDetails );
-        expect( underTest.handleError ).not.toHaveBeenCalled();
     });
 
-    it( 'Method setKeywordDetails SHOULD set call handleError method WHEN error occurs ', () => {
+    it( 'Method setKeywordDetails SHOULD set isLoading to be false WHEN error occurs ', () => {
         // given
-        spyOn( mockCampaignService, 'getBrandBiddingSettingDetail' ).and.returnValue( throwError( errorResponse ) );
-        spyOn( underTest, 'handleError' ).and.stub();
-
+        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( '' ) );
+ 
         // when
         underTest.setKeywordDetails();
 
         // then
+        expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
     });
 
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {
         // given
+        underTest.campaignId = 12;
+        let keywords: string[] = ['nike', 'adidas'];
+        let detectionStatus: string = "true";
+
+        underTest.brandBiddingSettingsDetails =
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
+        spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
         // when
         underTest.submitBrandBiddingKeywords();
 
         // then
+        expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
+                underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
+                Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )));
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
+    });
+
+    it( 'Method submitBrandBiddingKeywords SHOULD call handleError method WHEN error occurs', () => {
+        // given
+        underTest.campaignId = 12;
+        let keywords: string[] = ['nike', 'adidas'];
+        let detectionStatus: string = "true";
+
+        underTest.brandBiddingSettingsDetails =
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
+        spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.submitBrandBiddingKeywords();
+
+        // then
+        expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
+            underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
+            Boolean( JSON.parse( underTest.brandBiddingSettingsDetails.detectionStatus ) ) );
+        expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + ' <br><br>' + expectedErrorMessage );
     });
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN called', () => {

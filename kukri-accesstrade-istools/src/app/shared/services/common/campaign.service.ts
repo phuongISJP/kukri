@@ -10,7 +10,8 @@ import {
     campaignTypesPath,
     updateInfluencersIntegrationSettingPath,
     upsertCampaignReferralSettingPath,
-    brandBiddingSettingPath
+    brandBiddingDetectionSettingPath,
+    upsertBrandBiddingDetectionSettingPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
@@ -129,13 +130,28 @@ export class CampaignService {
     }
 
     /**
-     * Gets the brand bidding setting detail from Gurkha API.
+     * Gets the brand bidding detection setting detail from Gurkha API.
      * @param {number} campaignId
      *          the ID of the given campaign
      * @returns {Observable<BrandBiddingSettingsDetails>}
      */
-    getBrandBiddingSettingDetail( campaignId: number): Observable<BrandBiddingSettingsDetails> {
-        return this.apiService.getData( `${brandBiddingSettingPath}/${campaignId}` );
+    getBrandBiddingDetectionSettingDetail( campaignId: number): Observable<BrandBiddingSettingsDetails> {
+        return this.apiService.getData( `${brandBiddingDetectionSettingPath}/${campaignId}` );
+    }
+
+    /**
+     * Upsert brand bidding detection setting.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {string[]} keywords
+     *          the keywords of the given campaign
+     * @param {string} detectionStatus
+     *          the detection status of the given campaign
+     * @return the number of upsert count
+     */
+    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus: boolean): Observable<any> {
+        return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
+                { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus });
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {
