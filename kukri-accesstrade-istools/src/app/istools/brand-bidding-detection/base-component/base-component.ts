@@ -75,6 +75,9 @@ export class BaseComponent implements OnInit {
                 this.isLoading = false;
             },
             ( error: HttpErrorResponse ) => {
+                if ( this.isPermissibleToEdit !== true ) {
+                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                }
                 this.isLoading = false;
             });
     }
