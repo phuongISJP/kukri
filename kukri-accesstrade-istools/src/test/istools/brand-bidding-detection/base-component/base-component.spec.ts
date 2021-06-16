@@ -212,7 +212,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
     });
 
-    it( 'Method setKeywordDetails SHOULD should not call handleError WHEN error occurs and isPermissibleToEdit is true', () => {
+    it( 'Method setKeywordDetails SHOULD not call handleError WHEN error occurs and isPermissibleToEdit is true', () => {
         // given
         underTest.isPermissibleToEdit = true;
         spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
