@@ -7,7 +7,7 @@ export class ShorterUrlService {
 
     constructor( private apiService: ApiService ) { }
 
-    findShorterUrl( originalUrl: string ): Observable<string> {
-        return this.apiService.getPlainText( `/v1/url/shorter?originalUrl=${originalUrl}` );
+    findShorterUrl( originalUrl: string, campaignId: number ): Observable<string> {
+        return this.apiService.getPlainText( `/v1/url/shorter?originalUrl=${originalUrl}&campaignId=${campaignId}` );
     }
 }

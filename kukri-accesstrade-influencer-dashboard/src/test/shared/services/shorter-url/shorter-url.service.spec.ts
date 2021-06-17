@@ -27,10 +27,11 @@ describe( 'ShorterUrlService Test', () => {
         // given
         const originalUrl = 'originalUrl';
         const expected = 'shorterUrl';
+        const campaignId = 1;
         spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of(expected) );
 
         // when
-        const actual = underTest.findShorterUrl(originalUrl);
+        const actual = underTest.findShorterUrl(originalUrl, campaignId);
 
         // then
         actual.subscribe( value => {

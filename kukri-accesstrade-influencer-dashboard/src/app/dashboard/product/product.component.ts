@@ -72,7 +72,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     processShareUrl() {
-        this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl )
+        this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl, this.productDetails.campaignId )
         .subscribe( ( shorterUrl: string ) => {
             this.ngNavigatorShareService.share({
                 title: this.productDetails.name,
