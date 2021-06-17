@@ -178,14 +178,14 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBe( false );
-
         expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign Name not found ' + '<br><br>' + expectedErrorMessage );
     });
 
-    it( 'Method setKeywordDetails SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful', () => {
+    it( 'Method setKeywordDetails SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful and there is no error', () => {
         // given
         const expectedBrandBiddingSettingDetails = initBrandBiddingSetting();
         spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
+        spyOn( underTest, 'handleError' ).and.stub();
 
         // when
         underTest.setKeywordDetails();
@@ -193,17 +193,37 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.brandBiddingSettingsDetails ).toEqual( expectedBrandBiddingSettingDetails );
+        expect( underTest.handleError ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
     });
 
-    it( 'Method setKeywordDetails SHOULD set isLoading to be false WHEN error occurs ', () => {
+    it( 'Method setKeywordDetails SHOULD call handleError WHEN error occurs and isPermissibleToEdit is false', () => {
         // given
-        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( '' ) );
- 
+        underTest.isPermissibleToEdit = false;
+        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
         // when
         underTest.setKeywordDetails();
 
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
+        expect( underTest.isLoading ).toBe( false );
+    });
+
+    it( 'Method setKeywordDetails SHOULD not call handleError WHEN error occurs and isPermissibleToEdit is true', () => {
+        // given
+        underTest.isPermissibleToEdit = true;
+        spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.setKeywordDetails();
+
+        // then
+        expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( underTest.handleError ).not.toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
         expect( underTest.isLoading ).toBe( false );
     });
 
