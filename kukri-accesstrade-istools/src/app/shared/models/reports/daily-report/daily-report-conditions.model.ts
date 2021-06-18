@@ -1,4 +1,4 @@
-import { periodBase, publisherType } from '../../../constants/reports';
+import { periodBase, publisherTypes } from '../../../constants/reports';
 import {
     Checkbox
 } from '../../../models';
@@ -29,6 +29,6 @@ export class DailyReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
-        this.selectedPublisherType = publisherType.UNSPECIFIED;
+        this.selectedPublisherType = publisherTypes[0].value;
     }
 }

@@ -1,4 +1,4 @@
-import { publisherType } from '../../../constants/reports';
+import { publisherTypes } from '../../../constants/reports';
 export class PublisherOnboardingEmailReportConditions {
     public fromDate: string;
     public toDate: string;
@@ -9,6 +9,6 @@ export class PublisherOnboardingEmailReportConditions {
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;
         this.toDate = toDate;
-        this.selectedPublisherType = publisherType.UNSPECIFIED;
+        this.selectedPublisherType = publisherTypes[0].value;
     }
 }

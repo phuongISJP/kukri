@@ -31,9 +31,6 @@ import {
     Checkbox,
     GoogleTableOptions
 } from '../../../shared/models';
-import {
-    publisherType
-} from '../../../shared/constants';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
 
@@ -45,7 +42,6 @@ import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shar
 export class CampaignReportComponent extends DateBasedReportComponent<CampaignReportItem, CampaignReportConditions> {
 
     callDrawTable = () => this.drawTable();
-    publisherType = publisherType;
 
     constructor(
         dateRangePickerService: DateRangePickerService,

@@ -36,12 +36,12 @@ import {
     periodExportLocalizationNames,
     publisherElementId,
     publisherPlaceHolder,
+    publisherTypes,
     ResponseStatusCodes,
     siteElementId,
     sitePlaceHolder,
     staffAccountSettingPage,
     tablePageSizes,
-    publisherType
 } from '../../shared/constants';
 import {
     CampaignService,
@@ -71,7 +71,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     countries: Country[] = [];
     selectedCountry: Country;
     defaultItem: Item = notSelectedItem;
-    publisherType = publisherType;
+    publisherTypes = publisherTypes;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -520,16 +520,15 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     checkPublisherType() {
-        this.isPublisherTypeSelectionEnabled = (
-            this.isAllCountryDataAccessPermitted &&
-            ( this.selectedCountryCode == this.globalCountryCode ) )
-            || ( this.staffCountryCode == this.globalCountryCode
-            );
+        this.isPublisherTypeSelectionEnabled = 
+            this.staffCountryCode == this.globalCountryCode
+            || ( this.isAllCountryDataAccessPermitted
+                    && this.selectedCountryCode == this.globalCountryCode );
     }
 
     enablePublisherType() {
         if ( this.isCountrySelectionEnabled ) {
-            this.globalCountryCode = this.getGlobalCountryCode();
+            this.getGlobalCountryCode();
             this.setPublisherTypeSelectionValue();
         } else {
             this.isPublisherTypeSelectionEnabled = false;
@@ -537,15 +536,14 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     }
 
     setPublisherType() {
-        this.conditions.selectedPublisherType = publisherType.UNSPECIFIED;
+        this.conditions.selectedPublisherType = publisherTypes[0].value;
         this.checkPublisherType();
     }
 
-    getGlobalCountryCode(): string {
+    getGlobalCountryCode() {
         this.countryService.getGlobalCountryCode().subscribe(
             ( globalCountryCode: string ) => {
                 this.globalCountryCode = globalCountryCode;
             });
-        return this.globalCountryCode;
     }
 }

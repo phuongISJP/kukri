@@ -37,11 +37,11 @@ export module deviceTypeNames{
     export const IPAD: string = 'iPad';
 }
 
-export module publisherType {
-    export const UNSPECIFIED: string = 'UNSPECIFIED';
-    export const GLOBAL: string = 'GLOBAL';
-    export const LOCAL: string = 'LOCAL';
-}
+export const publisherTypes = [
+    { 'name': 'Unspecified', "value": 'UNSPECIFIED' },
+    { 'name': 'Yes', 'value': 'GLOBAL' },
+    { 'name': 'No', 'value': 'LOCAL' }
+];
 
 export const defaultPeriodForDailyReport: number = 6;
 export const dailyReportMaxDays: number = 180;

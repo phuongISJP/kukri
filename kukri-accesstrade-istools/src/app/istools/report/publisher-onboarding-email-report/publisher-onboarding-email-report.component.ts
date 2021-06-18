@@ -5,8 +5,7 @@ import {
     publisherOnboardingEmailReportTableColumnNames,
     EmailType,
     EmailTypes,
-    defaultEmailReportPeriod,
-    publisherType
+    defaultEmailReportPeriod
 } from '../../../shared/constants';
 import {
     PublisherOnboardingEmailReport
@@ -40,7 +39,6 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent<PublisherOnboardingEmailReport, PublisherOnboardingEmailReportConditions> {
     reportData: PublisherOnboardingEmailReport[];
-    publisherType = publisherType;
 
     constructor(
             dateRangePickerService: DateRangePickerService,

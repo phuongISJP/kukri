@@ -5,8 +5,7 @@ import {
     dailyReportMaxDays,
     deviceTypeNames,
     fixedExportHeaderLabels,
-    fixedExportHeaders,
-    publisherType
+    fixedExportHeaders
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -51,7 +50,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     deviceTypeNames = deviceTypeNames;
     deviceTypes: Checkbox[] = [];
     email: string;
-    publisherType = publisherType;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
