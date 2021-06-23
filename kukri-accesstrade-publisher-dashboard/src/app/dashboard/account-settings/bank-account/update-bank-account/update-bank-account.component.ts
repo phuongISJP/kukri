@@ -37,7 +37,7 @@ export class UpdateBankAccountComponent {
 
         forkJoin( [this.bankAccountService.getBankAccount(),
         this.bankAccountService.listBank(),
-        this.currencyService.getCurrencies()] ).subscribe( data => {
+        this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
             this.bankAccount = data[0];
             const currencies = data[2];
             this.currencies = currencies .map(currency=> new ItemGroup(`${currency.code} - ${currency.name}`, currency.code ));

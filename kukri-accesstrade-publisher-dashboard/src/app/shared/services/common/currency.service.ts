@@ -8,7 +8,7 @@ import { Currency } from '../../models';
 export class CurrencyService {
     constructor( private apiService: ApiService) { }
 
-    getCurrencies(): Observable<Currency[]> {
+    getAvailableCurrencies(): Observable<Currency[]> {
         return this.apiService.getData( '/v1/currencies/available' );
     }
 }
