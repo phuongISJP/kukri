@@ -27,13 +27,13 @@ describe( 'CurrencyService Test', () => {
         }
     ) );
 
-    it( 'Method getCurrencies SHOULD return call correct API request and correct data WHEN called', () => {
+    it( 'Method getAvailableCurrencies SHOULD return call correct API request and correct data WHEN called', () => {
         // given
         const expected = [new Currency()];
         spyOn( mockApiService, 'getData' ).and.returnValue( of(expected) );
 
         // when
-        const actual = underTest.getCurrencies();
+        const actual = underTest.getAvailableCurrencies();
 
         // then
         actual.subscribe( actualData => {
