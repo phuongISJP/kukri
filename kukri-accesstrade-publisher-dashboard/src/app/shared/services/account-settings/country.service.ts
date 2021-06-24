@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
 import { mergeMap, map, catchError } from 'rxjs/operators';
-import { Country } from '../../models';
+import { Country, CountryDetail } from '../../models';
 import { ApiService } from '../common';
 import { CompanyDetails } from "../../models/about-us/company-details.model";
 import { FaqDetails } from "../../models/faq/faq-details.model";
@@ -16,8 +16,8 @@ export class CountryService {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
     }
 
-    getActiveCountries(): Observable<Country[]> {
-        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
+    getActiveCountryDetails(): Observable<CountryDetail[]> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active-details' );
     }
 
     getCompanyDetails(): Observable<CompanyDetails> {
@@ -42,6 +42,10 @@ export class CountryService {
 
     isSuperPointEnabled(): Observable<boolean> {
         return this.apiService.getData( '/v1/countries/is-super-point-enabled' );
+    }
+
+    isUrlAccessibleValidationEnabled(): Observable<boolean> {
+        return this.apiService.getData( '/v1/countries/is-url-accessible-validation-enabled' );
     }
 
     getZoneId(): Observable<String> {

@@ -13,7 +13,7 @@ import {
     facebookUrl
 } from '../../../../shared/constants';
 import { Item, ItemGroup, Site } from '../../../../shared/models';
-import { CategoryService, SiteService } from '../../../../shared/services';
+import { CategoryService, CountryService, SiteService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'create-site.component.html'
@@ -41,6 +41,7 @@ export class CreateSiteComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isFailedAccessUrl: boolean = false;
+    isUrlAccessibleValidationEnabled: boolean = true;
 
     httpsFacebookUrl: string = facebookUrl;
     httpFacebookUrl: string = 'http://facebook.com/';
@@ -48,12 +49,16 @@ export class CreateSiteComponent {
     constructor(
         private router: Router,
         private siteService: SiteService,
-        private categoryService: CategoryService ) {
+        private categoryService: CategoryService,
+        private countryService: CountryService ) {
     }
 
     ngOnInit() {
         this.categoryService.getCategories().subscribe( categories => {
             this.categoryGroups = categories;
+        } );
+        this.countryService.isUrlAccessibleValidationEnabled().subscribe( isUrlAccessibleValidationEnabled => {
+            this.isUrlAccessibleValidationEnabled = isUrlAccessibleValidationEnabled;
         } );
     }
 
@@ -67,18 +72,25 @@ export class CreateSiteComponent {
 
     create() {
         this.isLoading = true;
-        if ( this.isFacebookUrl( this.site.url ) ) {
+        if ( this.isFacebookUrl( this.site.url ) || !this.isUrlAccessibleValidationEnabled ) {
             this.sendCreateSiteRequest();
         } else {
-            this.fetch( this.site.url ).subscribe(
-                response => {
-                    this.sendCreateSiteRequest();
-                },
-                error => {
-                    this.isFailedAccessUrl = true;
-                    this.isLoading = false;
-                }
-            );
+            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+                ( isAccessible: boolean ) => {
+                    if ( isAccessible ) {
+                        this.sendCreateSiteRequest();
+                    } else {
+                        this.fetch( this.site.url ).subscribe(
+                            response => {
+                                this.sendCreateSiteRequest();
+                            },
+                            error => {
+                                this.isFailedAccessUrl = true;
+                                this.isLoading = false;
+                            }
+                        );
+                    }
+                } );
         }
     }
 

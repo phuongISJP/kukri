@@ -40,6 +40,22 @@ describe( 'CountryService Test', () => {
         )
     } );
 
+    it( 'Method getActiveCountryDetails SHOULD return all countries WHEN called', () => {
+        // given
+        const expected: string = "Activate Countries";
+        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( "Activate Countries" ) );
+
+        // when
+        const actual = underTest.getActiveCountryDetails();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value.toString() ).toBe( expected );
+            }
+        )
+    } );
+
     it( 'Method isSuperPointEnabled SHOULD return correct value WHEN called', () => {
         // given
         const expected: boolean = true;
@@ -47,6 +63,22 @@ describe( 'CountryService Test', () => {
 
         // when
         const actual = underTest.isSuperPointEnabled();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        );
+    } );
+
+    it( 'Method isUrlAccessibleValidationEnabled SHOULD return correct value WHEN called', () => {
+        // given
+        const expected: boolean = true;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of(expected) );
+
+        // when
+        const actual = underTest.isUrlAccessibleValidationEnabled();
 
         // then
         actual.subscribe(

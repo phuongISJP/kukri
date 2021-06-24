@@ -36,4 +36,22 @@ describe( 'SiteService Test', () => {
         underTest = siteService;
     } ) );
 
+    it( 'Method isAccessibleUrl SHOULD return correct value WHEN called', () => {
+        // given
+        const url: string = '/accessible/site/url?siteUrl=';
+        const siteUrl = "www.test.com";
+        const expected = true;
+        spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.isAccessibleUrl( siteUrl );
+
+        // then
+        expect( mockApiService.getDataAndExtractDataWithoutJwt ).toHaveBeenCalledWith( url + siteUrl );
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
 } );
