@@ -93,8 +93,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
             error => {
                 console.log( 'Error occurs while logging in: ' + error );
                 this.hideLoader();
+                this.router.navigate( ['/user-redirection'] );
             }
-            );
+        );
     }
 
     signOut() {
