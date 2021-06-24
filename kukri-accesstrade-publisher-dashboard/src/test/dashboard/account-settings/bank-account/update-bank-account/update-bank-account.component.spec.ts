@@ -13,7 +13,7 @@ class MockBankAccountService {
 }
 
 class MockCurrencyService {
-    getCurrencies() {};
+    getAvailableCurrencies() {};
 }
 
 class MockLocalizationService {
@@ -51,7 +51,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
-        spyOn( mockCurrencyService, 'getCurrencies' ).and.returnValue( Observable.of(currencies) );
+        spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
             return data;
@@ -80,7 +80,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
-        spyOn( mockCurrencyService, 'getCurrencies' ).and.returnValue( Observable.of(currencies) );
+        spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
             return data;
