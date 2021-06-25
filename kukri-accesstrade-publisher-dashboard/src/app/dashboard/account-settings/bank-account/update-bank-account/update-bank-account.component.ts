@@ -42,15 +42,15 @@ export class UpdateBankAccountComponent {
             const currencies = data[2];
             this.currencies = currencies .map(currency=> new ItemGroup(`${currency.code} - ${currency.name}`, currency.code ));
             this.selectedCurrency = this.bankAccount.currency ?
-                this.currencies.find(currency => currency.value == this.bankAccount.currency.code) : new ItemGroup( " ", undefined );
+                this.currencies.find(currency => currency.value == this.bankAccount.currency.code) ? this.currencies.find(currency => currency.value == this.bankAccount.currency.code) : new ItemGroup( " ", undefined ) : new ItemGroup( " ", undefined );
 
             const banks = data[1];
             this.banks = banks.map(bank => new ItemGroup(otherBank.name == bank.name ?
                     this.localizationService.localize( bank.name ) : bank.name, bank.value));
             this.selectedBank = this.bankAccount.bankId ?
-                    this.banks.find(bank => bank.value == this.bankAccount.bankId) : new ItemGroup( " ", undefined );
+                    this.banks.find(bank => bank.value == this.bankAccount.bankId) ? this.banks.find(bank => bank.value == this.bankAccount.bankId): new ItemGroup( " ", undefined ) : new ItemGroup( " ", undefined );
             this.selectedBankAccountType = this.bankAccount.accountType ?
-                    this.bankAccountTypes.find(bankAccountType => bankAccountType.name == this.bankAccount.accountType) : new ItemGroup( " ", undefined );
+                    this.bankAccountTypes.find(bankAccountType => bankAccountType.name == this.bankAccount.accountType) ? this.bankAccountTypes.find(bankAccountType => bankAccountType.name == this.bankAccount.accountType) : new ItemGroup( " ", undefined ) : new ItemGroup( " ", undefined );
 
             this.checkOtherBank();
 
