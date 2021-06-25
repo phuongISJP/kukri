@@ -97,4 +97,91 @@ describe( 'UpdateBankAccountComponent Test', () => {
         expect( underTest.selectedBank ).toEqual( new ItemGroup( "name2", 2 ) );
         expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );
     } );
+
+    it( 'Method ngOnInit SHOULD set undefined data WHEN selected currrency is not available with currencies ', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const selectedCurrency = new Currency( "code3", "name3" );
+        bankAccount.currency = selectedCurrency;
+        const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
+        bankAccount.bankId = 2;
+        const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
+        spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
+        spyOn( underTest, 'checkOtherBank' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
+            return data;
+        });
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.currencies.length ).toBe( 2 );
+        expect( underTest.banks.length ).toBe( 2 );
+        expect( underTest.checkOtherBank ).toHaveBeenCalled();
+        expect( underTest.selectedCurrency ).toEqual( new ItemGroup( " ", undefined ) );
+        expect( underTest.selectedBank ).toEqual( new ItemGroup( "name2", 2 ) );
+        expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );
+    } );
+
+    it( 'Method ngOnInit SHOULD set undefined data WHEN selected bank is not available with banks ', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const selectedCurrency = new Currency( "code3", "name3" );
+        bankAccount.currency = selectedCurrency;
+        const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
+        bankAccount.bankId = 3;
+        const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
+        spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
+        spyOn( underTest, 'checkOtherBank' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
+            return data;
+        });
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.currencies.length ).toBe( 2 );
+        expect( underTest.banks.length ).toBe( 2 );
+        expect( underTest.checkOtherBank ).toHaveBeenCalled();
+        expect( underTest.selectedCurrency ).toEqual( new ItemGroup( " ", undefined ) );
+        expect( underTest.selectedBank ).toEqual( new ItemGroup( " ", undefined ) );
+        expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );
+    } );
+
+    it( 'Method ngOnInit SHOULD set undefined data WHEN selected bank account type is not available with bank account types ', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT1";
+        const selectedCurrency = new Currency( "code3", "name3" );
+        bankAccount.currency = selectedCurrency;
+        const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
+        bankAccount.bankId = 3;
+        const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
+        spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
+        spyOn( underTest, 'checkOtherBank' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
+            return data;
+        });
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.currencies.length ).toBe( 2 );
+        expect( underTest.banks.length ).toBe( 2 );
+        expect( underTest.checkOtherBank ).toHaveBeenCalled();
+        expect( underTest.selectedCurrency ).toEqual( new ItemGroup( " ", undefined ) );
+        expect( underTest.selectedBank ).toEqual( new ItemGroup( " ", undefined ) );
+        expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup( " ", undefined ) );
+    } );
 } );
