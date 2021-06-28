@@ -41,16 +41,24 @@ export class UpdateBankAccountComponent {
             this.bankAccount = data[0];
             const currencies = data[2];
             this.currencies = currencies .map(currency=> new ItemGroup(`${currency.code} - ${currency.name}`, currency.code ));
-            this.selectedCurrency = this.bankAccount.currency ?
-                this.currencies.find(currency => currency.value == this.bankAccount.currency.code) : new ItemGroup( " ", undefined );
-
+            this.selectedCurrency = new ItemGroup( " ", undefined );
+            if ( this.bankAccount.currency ) {
+                const availableCurrency = this.currencies.find(currency => currency.value == this.bankAccount.currency.code)
+                this.selectedCurrency = availableCurrency ? availableCurrency : this.selectedCurrency;
+            }
             const banks = data[1];
             this.banks = banks.map(bank => new ItemGroup(otherBank.name == bank.name ?
                     this.localizationService.localize( bank.name ) : bank.name, bank.value));
-            this.selectedBank = this.bankAccount.bankId ?
-                    this.banks.find(bank => bank.value == this.bankAccount.bankId) : new ItemGroup( " ", undefined );
-            this.selectedBankAccountType = this.bankAccount.accountType ?
-                    this.bankAccountTypes.find(bankAccountType => bankAccountType.name == this.bankAccount.accountType) : new ItemGroup( " ", undefined );
+            this.selectedBank = new ItemGroup( " ", undefined );
+            if ( this.bankAccount.bankId ) {
+                const availableBank = this.banks.find(bank => bank.value == this.bankAccount.bankId);
+                this.selectedBank = availableBank ? availableBank : this.selectedBank;
+            }
+            this.selectedBankAccountType = new ItemGroup( " ", undefined );
+            if ( this.bankAccount.accountType ) {
+                const availableBankAccountType = this.bankAccountTypes.find(bankAccountType => bankAccountType.name == this.bankAccount.accountType);
+                this.selectedBankAccountType = availableBankAccountType ? availableBankAccountType : this.selectedBankAccountType;
+            }
 
             this.checkOtherBank();
 
