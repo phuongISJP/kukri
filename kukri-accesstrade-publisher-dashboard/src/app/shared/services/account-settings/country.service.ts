@@ -16,8 +16,8 @@ export class CountryService {
         return this.apiService.getDataAndExtractDataWithoutJwt( '/countries' );
     }
 
-    getActiveCountryDetails(): Observable<CountryDetail[]> {
-        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active-details' );
+    getActiveCountries(): Observable<CountryDetail[]> {
+        return this.apiService.getDataAndExtractDataWithoutJwt( '/countries/active' );
     }
 
     getCompanyDetails(): Observable<CompanyDetails> {

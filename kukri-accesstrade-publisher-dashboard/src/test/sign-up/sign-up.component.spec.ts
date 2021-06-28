@@ -53,7 +53,7 @@ class MockAuthService {
 };
 
 class MockCountryService {
-    getActiveCountryDetails(): Observable<CountryDetail[]> {
+    getActiveCountries(): Observable<CountryDetail[]> {
         return null;
     }
 };
@@ -173,11 +173,11 @@ describe( 'SignUpComponent Test', () => {
                 authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2, cryptoService, siteService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD execute getActiveCountryDetails and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
+    it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
         // given
         const activeCountriesObservable: Observable<CountryDetail[]> = Observable.of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
-        spyOn( mockCountryService, 'getActiveCountryDetails' ).and.returnValue( activeCountriesObservable );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setReferralUrl' ).and.stub();
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
@@ -193,16 +193,16 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.setReferralUrl ).toHaveBeenCalled();
         expect( underTest.setCountryCodeByParameter ).toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
-        expect( mockCountryService.getActiveCountryDetails ).toHaveBeenCalled();
+        expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit SHOULD set correct variables WHEN country selection is enabled and getActiveCountryDetails failed ', () => {
+    it( 'Method ngOnInit SHOULD set correct variables WHEN country selection is enabled and getActiveCountries failed ', () => {
         // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = true;
-        spyOn( mockCountryService, 'getActiveCountryDetails' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
         spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
@@ -214,18 +214,18 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
         expect( underTest.isFailed ).toBe( true );
         expect( underTest.isLoading ).toBe( false );
-        expect( mockCountryService.getActiveCountryDetails ).toHaveBeenCalled();
+        expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.setCountryCodeByParameter ).not.toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
         expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit SHOULD not execute getActiveCountryDetails and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
+    it( 'Method ngOnInit SHOULD not execute getActiveCountries and set correct default selected country and track publisher registartion campaign WHEN country selection is not enabled', () => {
         // given
         const defaultCountry: string = 'defaultCountry';
         underTest.countryCodeByLocale = defaultCountry;
         underTest.isCountrySelectionEnabled = false;
-        spyOn( mockCountryService, 'getActiveCountryDetails' ).and.stub();
+        spyOn( mockCountryService, 'getActiveCountries' ).and.stub();
         spyOn( underTest, 'trackPublisherRegistrationCampaignLandingPage' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
         spyOn( underTest, 'insertGoogleReCaptchaScript' ).and.stub();
@@ -235,7 +235,7 @@ describe( 'SignUpComponent Test', () => {
 
         // then
         expect( underTest.selectedCountryCode ).toEqual( defaultCountry );
-        expect( mockCountryService.getActiveCountryDetails ).not.toHaveBeenCalled();
+        expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
         expect( underTest.trackPublisherRegistrationCampaignLandingPage ).toHaveBeenCalled();
         expect( underTest.setLanguageByCountryCode ).toHaveBeenCalled();
         expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();

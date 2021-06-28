@@ -91,7 +91,7 @@ export class SignUpComponent {
         this.setLanguageByCountryCode();
         if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
-            this.countryService.getActiveCountryDetails().subscribe(
+            this.countryService.getActiveCountries().subscribe(
                 ( countries: CountryDetail[] ) => {
                     this.countries = countries;
                     this.isLoading = false;

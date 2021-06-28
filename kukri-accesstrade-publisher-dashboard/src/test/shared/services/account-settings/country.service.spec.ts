@@ -46,7 +46,7 @@ describe( 'CountryService Test', () => {
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( "Activate Countries" ) );
 
         // when
-        const actual = underTest.getActiveCountryDetails();
+        const actual = underTest.getActiveCountries();
 
         // then
         actual.subscribe(

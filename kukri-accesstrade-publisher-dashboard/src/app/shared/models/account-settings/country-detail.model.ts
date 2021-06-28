@@ -1,5 +1,5 @@
 export class CountryDetail {
-    
+
     public constructor( code: string, name: string, enabledForUrlAccessibleValidation:boolean ) {
         this.code = code;
         this.name = name;
