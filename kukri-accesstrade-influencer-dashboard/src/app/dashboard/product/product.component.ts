@@ -74,14 +74,20 @@ export class ProductComponent extends BaseComponent implements OnInit {
     processShareUrl() {
         this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl, this.productDetails.campaignId )
         .subscribe( ( shorterUrl: string ) => {
-            this.ngNavigatorShareService.share({
-                title: this.productDetails.name,
-                url: shorterUrl
-            }).then(() => {
-                return;
-            }).catch((error) => {
-                console.log( 'Error occurs while sharing in: ' + error );
-            });
+            if (this.isCreative()) {
+                this.getImage(this.productDetails.imageUrl).then((blob) => {
+                    var file = new File([blob], 'image.jpg', {type: 'image/jpeg'});
+                    this.share(shorterUrl, [file]);
+                });
+            } else {
+                this.share(shorterUrl, []);
+            }
+        });
+    }
+
+    getImage(imageUrl: string): Promise<any> {
+        return fetch(this.productDetails.imageUrl).then((image) => {
+            return image.blob()
         });
     }
 
@@ -105,5 +111,21 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     navigatePageNotFound() {
         this.router.navigate( ['/dashboard/404'] );
+    }
+
+    isCreative(): boolean {
+        return this.productDetails.price == 0;
+    }
+
+    share(shorterUrl: string, files: any[]) {
+        this.ngNavigatorShareService.share({
+            title: '',
+            url: shorterUrl,
+            files: files
+        }).then(() => {
+            return;
+        }).catch((error) => {
+            console.log( 'Error occurs while sharing in: ' + error );
+        });
     }
 }
