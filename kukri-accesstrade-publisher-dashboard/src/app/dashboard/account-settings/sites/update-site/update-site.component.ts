@@ -43,9 +43,6 @@ export class UpdateSiteComponent {
     isFailedAccessUrl = false;
     isUrlAccessibleValidationEnabled: boolean = true;
 
-    httpsFacebookUrl: string = facebookUrl;
-    httpFacebookUrl: string = 'http://facebook.com/';
-
     constructor(
         private router: Router,
         private route: ActivatedRoute,
@@ -112,9 +109,7 @@ export class UpdateSiteComponent {
 
     update() {
         this.isLoading = true;
-        if ( this.isFacebookUrl( this.site.url ) || !this.isUrlAccessibleValidationEnabled ) {
-            this.sendUpdateSiteRequest();
-        } else {
+        if ( this.isUrlAccessibleValidationEnabled ) {
             this.siteService.isAccessibleUrl( this.site.url ).subscribe(
                 ( isAccessible: boolean ) => {
                     if ( isAccessible ) {
@@ -130,6 +125,8 @@ export class UpdateSiteComponent {
                         );
                     }
                 } );
+        } else {
+            this.sendUpdateSiteRequest();
         }
     }
 
@@ -170,10 +167,5 @@ export class UpdateSiteComponent {
 
     onSiteUrlChanged(){
         this.isFailedAccessUrl = false;
-    }
-
-    isFacebookUrl( siteUrl: string ): boolean {
-        let url: string = siteUrl.toLowerCase();
-        return ( url.startsWith( this.httpsFacebookUrl ) || url.startsWith( this.httpFacebookUrl ) );
     }
 }

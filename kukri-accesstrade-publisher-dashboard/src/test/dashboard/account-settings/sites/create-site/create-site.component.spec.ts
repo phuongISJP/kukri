@@ -73,31 +73,12 @@ describe( 'CreateSiteComponent Test', () => {
         expect( underTest.isUrlAccessibleValidationEnabled ).toBeTruthy();
     } );
 
-    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url start with facebook', () => {
-        // given
-        const facebookUrl = 'https://facebook.com/test123';
-        underTest.isFailedAccessUrl = false;
-        underTest.site.url = facebookUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( true );
-        spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.stub();
-
-        // when
-        underTest.create();
-
-        // then
-        expect( underTest.fetch ).not.toHaveBeenCalled( );
-        expect( underTest.sendCreateSiteRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy();
-    } );
-
-    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is false', () => {
+    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN isUrlAccessibleValidationEnabled is false', () => {
         // given
         const siteUrl = 'https://site.com/test123';
         underTest.isFailedAccessUrl = false;
         underTest.isUrlAccessibleValidationEnabled = false;
         underTest.site.url = siteUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
 
         // when
@@ -108,13 +89,12 @@ describe( 'CreateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return true', () => {
+    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN isUrlAccessibleValidationEnabled is true and isAccessibleUrl return true', () => {
         // given
         const siteUrl = 'https://site.com/test123';
         underTest.isFailedAccessUrl = false;
         underTest.isUrlAccessibleValidationEnabled = true;
         underTest.site.url = siteUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
 
@@ -127,7 +107,7 @@ describe( 'CreateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch return success response', () => {
+    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch return success response', () => {
         // given
         const accessibleUrl = 'https://www.google.com';
         underTest.isFailedAccessUrl = false;
@@ -135,7 +115,6 @@ describe( 'CreateSiteComponent Test', () => {
         underTest.site.url = accessibleUrl;
         const response = new Response( new ResponseOptions() );
         response.status = 200;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
@@ -150,12 +129,11 @@ describe( 'CreateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy( );
     } );
 
-    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch throws an error', () => {
+    it( 'Method create SHOULD call sendCreateSiteRequest method WHEN isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch throws an error', () => {
         // given
         const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
         underTest.isFailedAccessUrl = false;
         underTest.site.url = notAccessibleUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateSiteRequest' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'fetch' ).and.returnValue( throwError( "error" ) );
@@ -220,39 +198,6 @@ describe( 'CreateSiteComponent Test', () => {
          expect( underTest.isLoading ).toBeFalsy( );
          expect( mockRouter.navigate ).not.toHaveBeenCalled();
      } );
-
-    it( 'Method isFacebookUrl SHOULD return true WHEN url start with https facebook url', () => {
-        // given
-        const facebookUrl = 'httPS://Facebook.com/test123';
-
-        // when
-        const actual = underTest.isFacebookUrl( facebookUrl );
-
-        // then
-        expect( actual ).toBeTruthy();
-    } );
-
-    it( 'Method isFacebookUrl SHOULD return true WHEN url start with http facebook url', () => {
-        // given
-        const facebookUrl = 'http://FaceBook.com/test123';
-
-        // when
-        const actual = underTest.isFacebookUrl( facebookUrl );
-
-        // then
-        expect( actual ).toBeTruthy();
-    } );
-
-    it( 'Method isFacebookUrl SHOULD return false WHEN url does not start with facebook', () => {
-        // given
-        const notFacebookUrl = 'https://test.com';
-
-        // when
-        const actual = underTest.isFacebookUrl( notFacebookUrl );
-
-        // then
-        expect( actual ).toBeFalsy();
-    } );
 
     function setUpData() {
         underTest.site.url = siteURL;

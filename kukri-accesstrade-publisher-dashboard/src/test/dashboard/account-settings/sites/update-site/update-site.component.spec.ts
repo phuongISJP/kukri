@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Response, ResponseOptions } from "@angular/http";
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { UpdateSiteComponent } from '../../../../../app/dashboard/account-settings/sites/update-site/update-site.component';
-import { SiteService, CategoryService, Site, ItemGroup, CountryService } from '../../../../../app';
+import { SiteService, CategoryService, Site, ItemGroup, CountryService, siteTypes, traffics, leadGenerations } from '../../../../../app';
 import { Observable } from 'rxjs';
 
 class MockRouter {
@@ -66,12 +66,17 @@ describe( 'UpdateSiteComponent Test', () => {
             underTest = new UpdateSiteComponent( router, activatedRoute, siteService, categoryService, countryService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD set correct values methods WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct values WHEN called', () => {
         // given
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
+        const site: Site = new Site();
+        site.type = "BLOG";
+        site.traffic = "PAID_SEARCH";
+        site.leadGeneration = "CASHBACK";
+        site.categories = categories;
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
         spyOn( mockCountryService, 'isUrlAccessibleValidationEnabled' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockSiteService, 'getSite' ).and.stub();
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site ) );
 
         // when
         underTest.ngOnInit();
@@ -81,33 +86,21 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( underTest.categoryGroups[0].name ).toBe(itemName);
         expect( underTest.categoryGroups[0].value ).toBe(itemValue);
         expect( underTest.isUrlAccessibleValidationEnabled ).toBeTruthy();
+        expect( underTest.site.id ).toBe(id);
+        expect( underTest.selectedType ).toBe(siteTypes[1]);
+        expect( underTest.selectedTraffic).toBe(traffics[2]);
+        expect( underTest.selectedLeadGeneration ).toBe(leadGenerations[4]);
+        expect( underTest.selectedCategories.length ).toBe(1);
+        expect( underTest.selectedCategories[0].name ).toBe(itemName);
+        expect( underTest.selectedCategories[0].value ).toBe(itemValue);
     } );
 
-    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url start with facebook', () => {
-        // given
-        const facebookUrl = 'https://facEbook.Com/test123';
-        underTest.isFailedAccessUrl = false;
-        underTest.site.url = facebookUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( true );
-        spyOn( underTest, 'sendUpdateSiteRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.stub();
-
-        // when
-        underTest.update();
-
-        // then
-        expect( underTest.fetch ).not.toHaveBeenCalled( );
-        expect( underTest.sendUpdateSiteRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy();
-    } );
-
-    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is false', () => {
+    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN isUrlAccessibleValidationEnabled is false', () => {
         // given
         const siteUrl = 'https://site.com/test123';
         underTest.isFailedAccessUrl = false;
         underTest.isUrlAccessibleValidationEnabled = false;
         underTest.site.url = siteUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateSiteRequest' ).and.stub();
 
         // when
@@ -118,13 +111,12 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return true', () => {
+    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN isUrlAccessibleValidationEnabled is true and isAccessibleUrl return true', () => {
         // given
         const siteUrl = 'https://site.com/test123';
         underTest.isFailedAccessUrl = false;
         underTest.isUrlAccessibleValidationEnabled = true;
         underTest.site.url = siteUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateSiteRequest' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
 
@@ -137,7 +129,7 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch return success response', () => {
+    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch return success response', () => {
         // given
         const accessibleUrl = 'https://www.google.com';
         underTest.isFailedAccessUrl = false;
@@ -145,7 +137,6 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.site.url = accessibleUrl;
         const response = new Response( new ResponseOptions() );
         response.status = 200;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateSiteRequest' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
@@ -160,12 +151,11 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch throws an error', () => {
+    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch throws an error', () => {
         // given
         const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
         underTest.isFailedAccessUrl = false;
         underTest.site.url = notAccessibleUrl;
-        spyOn( underTest, 'isFacebookUrl' ).and.returnValue( false );
         spyOn( underTest, 'sendUpdateSiteRequest' ).and.stub();
         spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
@@ -229,39 +219,6 @@ describe( 'UpdateSiteComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method isFacebookUrl SHOULD return true WHEN url start with https facebook url', () => {
-        // given
-        const facebookUrl = 'https://facebook.com/test123';
-
-        // when
-        const actual = underTest.isFacebookUrl( facebookUrl );
-
-        // then
-        expect( actual ).toBeTruthy();
-    } );
-
-    it( 'Method isFacebookUrl SHOULD return true WHEN url start with http facebook url', () => {
-        // given
-        const facebookUrl = 'http://facebook.com/test123';
-
-        // when
-        const actual = underTest.isFacebookUrl( facebookUrl );
-
-        // then
-        expect( actual ).toBeTruthy();
-    } );
-
-    it( 'Method isFacebookUrl SHOULD return false WHEN url does not start with facebook', () => {
-        // given
-        const notFacebookUrl = 'https://test.com';
-
-        // when
-        const actual = underTest.isFacebookUrl( notFacebookUrl );
-
-        // then
-        expect( actual ).toBeFalsy();
     } );
 
     function setUpData() {
