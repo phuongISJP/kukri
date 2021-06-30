@@ -66,7 +66,7 @@ describe( 'UpdateSiteComponent Test', () => {
             underTest = new UpdateSiteComponent( router, activatedRoute, siteService, categoryService, countryService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct values methods WHEN called', () => {
         // given
         const categories: ItemGroup[] = [new ItemGroup( itemName, itemValue )];
         spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
@@ -77,8 +77,10 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( mockCategoryService.getCategories ).toHaveBeenCalled();
-        expect( underTest.isUrlAccessibleValidationEnabled ).toBeFalsy;
+        expect( underTest.categoryGroups.length ).toBe(1);
+        expect( underTest.categoryGroups[0].name ).toBe(itemName);
+        expect( underTest.categoryGroups[0].value ).toBe(itemValue);
+        expect( underTest.isUrlAccessibleValidationEnabled ).toBeTruthy();
     } );
 
     it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url start with facebook', () => {
@@ -96,7 +98,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // then
         expect( underTest.fetch ).not.toHaveBeenCalled( );
         expect( underTest.sendUpdateSiteRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
     it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is false', () => {
@@ -113,7 +115,7 @@ describe( 'UpdateSiteComponent Test', () => {
 
         // then
         expect( underTest.sendUpdateSiteRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
     it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return true', () => {
@@ -132,7 +134,7 @@ describe( 'UpdateSiteComponent Test', () => {
         // then
         expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteUrl );
         expect( underTest.sendUpdateSiteRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
     it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch return success response', () => {
@@ -155,10 +157,10 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( accessibleUrl );
         expect( underTest.fetch ).toHaveBeenCalledWith( accessibleUrl );
         expect( underTest.sendUpdateSiteRequest ).toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeFalsy;
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch return success response', () => {
+    it( 'Method update SHOULD call sendUpdateSiteRequest method WHEN url does not start with facebook and isUrlAccessibleValidationEnabled is true and isAccessibleUrl return false and fetch throws an error', () => {
         // given
         const notAccessibleUrl = 'https://www.wrong.test.jp.rk';
         underTest.isFailedAccessUrl = false;
@@ -175,8 +177,8 @@ describe( 'UpdateSiteComponent Test', () => {
         expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( notAccessibleUrl );
         expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleUrl );
         expect( underTest.sendUpdateSiteRequest ).not.toHaveBeenCalled();
-        expect( underTest.isFailedAccessUrl ).toBeTruthy;
-        expect( underTest.isLoading ).toBeFalsy;
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+        expect( underTest.isLoading ).toBeFalsy();
     } );
 
 
@@ -210,7 +212,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.sendUpdateSiteRequest();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy;
+        expect( underTest.isLoading ).toBeFalsy();
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
@@ -225,7 +227,7 @@ describe( 'UpdateSiteComponent Test', () => {
         underTest.sendUpdateSiteRequest();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy;
+        expect( underTest.isLoading ).toBeFalsy();
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
     } );
 
@@ -237,7 +239,7 @@ describe( 'UpdateSiteComponent Test', () => {
         const actual = underTest.isFacebookUrl( facebookUrl );
 
         // then
-        expect( actual ).toBeTruthy;
+        expect( actual ).toBeTruthy();
     } );
 
     it( 'Method isFacebookUrl SHOULD return true WHEN url start with http facebook url', () => {
@@ -248,7 +250,7 @@ describe( 'UpdateSiteComponent Test', () => {
         const actual = underTest.isFacebookUrl( facebookUrl );
 
         // then
-        expect( actual ).toBeTruthy;
+        expect( actual ).toBeTruthy();
     } );
 
     it( 'Method isFacebookUrl SHOULD return false WHEN url does not start with facebook', () => {
@@ -259,7 +261,7 @@ describe( 'UpdateSiteComponent Test', () => {
         const actual = underTest.isFacebookUrl( notFacebookUrl );
 
         // then
-        expect( actual ).toBeFalsy;
+        expect( actual ).toBeFalsy();
     } );
 
     function setUpData() {

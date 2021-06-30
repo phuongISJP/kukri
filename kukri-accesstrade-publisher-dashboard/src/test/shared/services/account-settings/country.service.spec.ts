@@ -40,7 +40,7 @@ describe( 'CountryService Test', () => {
         )
     } );
 
-    it( 'Method getActiveCountryDetails SHOULD return all countries WHEN called', () => {
+    it( 'Method getActiveCountries SHOULD return active countries WHEN called', () => {
         // given
         const expected: string = "Activate Countries";
         spyOn( mockApiService, 'getDataAndExtractDataWithoutJwt' ).and.returnValue( of( "Activate Countries" ) );
