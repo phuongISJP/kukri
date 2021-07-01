@@ -14,7 +14,7 @@ import {
     facebookDomains,
 } from '../shared/constants';
 import {
-    Country,
+    CountryDetail,
     SignUpCorporation,
     SignUpIndividual,
     TrackingDetails
@@ -27,6 +27,7 @@ import {
     JwtService,
     LocalizationService,
     LocalStorageService,
+    SiteService,
     StringService,
 } from '../shared/services';
 import { env } from '../../environments/environment';
@@ -49,7 +50,7 @@ export class SignUpComponent {
     selectedCountryCode: string;
     isCountrySelectionEnabled = env.isCountrySelectionEnabled;
     countryCodeByLocale: string = env.findCountryCodeByLocale();
-    countries: Country[] = [];
+    countries: CountryDetail[] = [];
     isCountryParameterCorrect: boolean = false;
     siteUrlScheme: string = SCHEME_HTTPS;
     isLoading: boolean = false;
@@ -81,7 +82,8 @@ export class SignUpComponent {
                  private localizationService: LocalizationService,
                  private jwtService: JwtService,
                  private renderer2: Renderer2,
-                 private cryptoService: CryptoService) {
+                 private cryptoService: CryptoService,
+                 private siteService:SiteService) {
     }
 
     ngOnInit() {
@@ -90,7 +92,7 @@ export class SignUpComponent {
         if ( this.isCountrySelectionEnabled ) {
             this.isLoading = true;
             this.countryService.getActiveCountries().subscribe(
-                ( countries: Country[] ) => {
+                ( countries: CountryDetail[] ) => {
                     this.countries = countries;
                     this.isLoading = false;
                     this.setCountryCodeByParameter();
@@ -110,14 +112,25 @@ export class SignUpComponent {
 
     signUpCorporation() {
         this.isLoading = true;
-        this.fetch( this.getFullSiteUrl() ).subscribe( response => {
+        if ( this.isUrlAccessibleValidationEnabled() ) {
+            this.siteService.isAccessibleUrl( this.getFullSiteUrl() ).subscribe(
+                ( isAccessible: boolean ) => {
+                    if ( isAccessible ) {
+                        this.sendCreateSignupCorporationAccountRequest();
+                    } else {
+                        this.fetch( this.getFullSiteUrl() ).subscribe( response => {
+                            this.sendCreateSignupCorporationAccountRequest();
+                        }, error => {
+                                this.isLoading = false;
+                                this.isFailedAccessUrl = true;
+                            }
+                        );
+                    }
+                }
+            );
+        } else {
             this.sendCreateSignupCorporationAccountRequest();
-        },
-            error => {
-                this.isLoading = false;
-                this.isFailedAccessUrl = true;
-            }
-        );
+        }
     }
 
     fetch( url: string ): Observable<any> {
@@ -126,17 +139,24 @@ export class SignUpComponent {
 
     signUpIndividual() {
         this.isLoading = true;
-        if ( this.hasWebsiteOrBlog() ) {
-            this.fetch( this.getFullSiteUrl() ).subscribe( response => {
-                this.sendCreateSignupIndividualAccountRequest();
-            },
-                error => {
-                    this.isLoading = false;
-                    this.isFailedAccessUrl = true;
-                } );
+        if ( this.hasWebsiteOrBlog() && this.isUrlAccessibleValidationEnabled() ) {
+            this.siteService.isAccessibleUrl( this.getFullSiteUrl() ).subscribe(
+                ( isAccessible: boolean ) => {
+                    if ( isAccessible ) {
+                        this.sendCreateSignupIndividualAccountRequest();
+                    } else {
+                        this.fetch( this.getFullSiteUrl() ).subscribe( response => {
+                            this.sendCreateSignupIndividualAccountRequest();
+                        }, error => {
+                                this.isLoading = false;
+                                this.isFailedAccessUrl = true;
+                            }
+                        );
+                    }
+                }
+            );
         } else {
             this.sendCreateSignupIndividualAccountRequest();
-
         }
     }
 
@@ -413,5 +433,9 @@ export class SignUpComponent {
 
     keyupEmail() {
         this.invalidEmailForPlusCharacter = this.email.length > 0 && this.email.indexOf('+') > -1;
+    }
+
+    isUrlAccessibleValidationEnabled(): boolean {
+        return this.countries.find( item => item.code === this.selectedCountryCode ).enabledForUrlAccessibleValidation;
     }
 }

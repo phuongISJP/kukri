@@ -13,7 +13,7 @@ import {
     hasLeadGenerationChildren
 } from '../../../../shared/constants';
 import { ItemGroup, Item, Site } from '../../../../shared/models';
-import { SiteService, CategoryService } from '../../../../shared/services';
+import { SiteService, CategoryService, CountryService } from '../../../../shared/services';
 
 @Component( {
     templateUrl: 'update-site.component.html'
@@ -41,21 +41,23 @@ export class UpdateSiteComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isFailedAccessUrl = false;
-
-    httpsFacebookUrl: string = facebookUrl;
-    httpFacebookUrl: string = 'http://facebook.com/';
+    isUrlAccessibleValidationEnabled: boolean = true;
 
     constructor(
         private router: Router,
         private route: ActivatedRoute,
         private siteService: SiteService,
-        private categoryService: CategoryService ) {
+        private categoryService: CategoryService,
+        private countryService: CountryService ) {
     }
 
     ngOnInit() {
         this.isLoading = true;
         this.categoryService.getCategories().subscribe( categories => {
             this.categoryGroups = categories;
+        } );
+        this.countryService.isUrlAccessibleValidationEnabled().subscribe( isUrlAccessibleValidationEnabled => {
+            this.isUrlAccessibleValidationEnabled = isUrlAccessibleValidationEnabled;
         } );
         this.route.params.subscribe( params => {
             let siteId: number = parseInt( params['siteId'] );
@@ -107,17 +109,24 @@ export class UpdateSiteComponent {
 
     update() {
         this.isLoading = true;
-        if ( this.isFacebookUrl( this.site.url ) ) {
-            this.sendUpdateSiteRequest();
+        if ( this.isUrlAccessibleValidationEnabled ) {
+            this.siteService.isAccessibleUrl( this.site.url ).subscribe(
+                ( isAccessible: boolean ) => {
+                    if ( isAccessible ) {
+                        this.sendUpdateSiteRequest();
+                    } else {
+                        this.fetch( this.site.url ).subscribe( response => {
+                            this.sendUpdateSiteRequest();
+                        },
+                            error => {
+                                this.isFailedAccessUrl = true;
+                                this.isLoading = false;
+                            }
+                        );
+                    }
+                } );
         } else {
-            this.fetch( this.site.url ).subscribe( response => {
-                this.sendUpdateSiteRequest();
-            },
-                error => {
-                    this.isFailedAccessUrl = true;
-                    this.isLoading = false;
-                }
-            );
+            this.sendUpdateSiteRequest();
         }
     }
 
@@ -158,10 +167,5 @@ export class UpdateSiteComponent {
 
     onSiteUrlChanged(){
         this.isFailedAccessUrl = false;
-    }
-
-    isFacebookUrl( siteUrl: string ): boolean {
-        let url: string = siteUrl.toLowerCase();
-        return ( url.startsWith( this.httpsFacebookUrl ) || url.startsWith( this.httpFacebookUrl ) );
     }
 }

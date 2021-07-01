@@ -6,12 +6,13 @@ import {
     AuthService,
     CampaignService,
     CountryService,
-    Country,
     SignUpIndividual,
     SignUpCorporation,
     TrackingDetails,
     JwtService,
-    CryptoService
+    CryptoService,
+    SiteService,
+    CountryDetail
 } from '../../app';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs/Observable';
@@ -52,7 +53,7 @@ class MockAuthService {
 };
 
 class MockCountryService {
-    getActiveCountries(): Observable<Country[]> {
+    getActiveCountries(): Observable<CountryDetail[]> {
         return null;
     }
 };
@@ -94,6 +95,11 @@ class MockCryptoService {
     }
 }
 
+class MockSiteService {
+    isAccessibleUrl() {
+    }
+}
+
 describe( 'SignUpComponent Test', () => {
     let underTest: SignUpComponent;
     let mockRouter = new MockRouter();
@@ -107,11 +113,12 @@ describe( 'SignUpComponent Test', () => {
     const mockJwtService = new MockJwtService();
     const mockRenderer2 = new MockRenderer2();
     const mockCryptoService = new MockCryptoService();
+    const mockSiteService = new MockSiteService();
 
-    const country1: Country = new Country( "SG", "Singapore" );
-    const country2: Country = new Country( "ID", "Indonesia" );
-    const country3: Country = new Country( "MY", "Malaysia" );
-    const activeCountries: Country[] = [country1, country2, country3];
+    const country1: CountryDetail = new CountryDetail( "SG", "Singapore", false );
+    const country2: CountryDetail = new CountryDetail( "ID", "Indonesia", true );
+    const country3: CountryDetail = new CountryDetail( "MY", "Malaysia", false );
+    const activeCountries: CountryDetail[] = [country1, country2, country3];
 
     const trackingName: string = 'PUBLISHER_REGISTRATION';
     const referralId: number = 15;
@@ -151,23 +158,24 @@ describe( 'SignUpComponent Test', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Renderer2, useValue: mockRenderer2 },
-                { provide: CryptoService, useValue: mockCryptoService }
+                { provide: CryptoService, useValue: mockCryptoService},
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
     beforeEach( inject( [Router, ActivatedRoute, StringService, AuthService, CountryService, CampaignService, LocalStorageService,
-            LocalizationService, JwtService, Renderer2, CryptoService],
+            LocalizationService, JwtService, Renderer2, CryptoService, SiteService],
         ( router: Router, activatedRoute: ActivatedRoute, stringService: StringService,
           authService: AuthService, countryService: CountryService, campaignService: CampaignService, localStorageService: LocalStorageService,
-          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2, cryptoService: CryptoService ) => {
+          localizationService: LocalizationService, jwtService: JwtService, renderer2: Renderer2, cryptoService: CryptoService, siteService: SiteService ) => {
             underTest = new SignUpComponent( router, activatedRoute, stringService,
-                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2, cryptoService );
+                authService, countryService, campaignService, localStorageService, localizationService, jwtService, renderer2, cryptoService, siteService );
         } ) );
 
     it( 'Method ngOnInit SHOULD execute getActiveCountries and set correct default country data WHEN country selection is enabled and getActiveCountries success ', () => {
         // given
-        const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
+        const activeCountriesObservable: Observable<CountryDetail[]> = Observable.of( activeCountries );
         underTest.isCountrySelectionEnabled = true;
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setReferralUrl' ).and.stub();
@@ -233,31 +241,45 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.insertGoogleReCaptchaScript ).toHaveBeenCalled();
     });
 
-    it( 'Method signUpCorporation SHOULD not call sendCreateSignupCorporationAccountRequest method WHEN has not website or blog and url is not accessible', () => {
+    it( 'Method signUpCorporation SHOULD call sendCreateSignupCorporationAccountRequest method WHEN enabledForUrlAccessibleValidation is false', () => {
         // given
-        underTest.isFailedAccessUrl = false;
-        const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
-        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
 
         // when
         underTest.signUpCorporation();
 
         // then
-        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleSiteUrl );
-        expect( underTest.sendCreateSignupCorporationAccountRequest ).not.toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+        expect( underTest.sendCreateSignupCorporationAccountRequest ).toHaveBeenCalled();
     } );
 
-    it( 'Method signUpCorporation SHOULD call sendCreateSignupCorporationAccountRequest method WHEN url is accessible', () => {
+    it( 'Method signUpCorporation SHOULD call sendCreateSignupCorporationAccountRequest method WHEN enabledForUrlAccessibleValidation is true and isAccessibleUrl return true', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( siteUrl );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
+        
+
+        // when
+        underTest.signUpCorporation();
+
+        // then
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteUrl );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
+        expect( underTest.sendCreateSignupCorporationAccountRequest ).toHaveBeenCalled();
+    } );
+
+    it( 'Method signUpCorporation SHOULD call sendCreateSignupCorporationAccountRequest method WHEN enabledForUrlAccessibleValidation is true and isAccessibleUrl return false and fetch return success response', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const accessibleSiteUrl: string = 'https://www.google.com';
         const response = new Response( new ResponseOptions() );
         response.status = 200;
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( accessibleSiteUrl );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
 
@@ -265,9 +287,31 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpCorporation();
 
         // then
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( accessibleSiteUrl );
         expect( underTest.fetch ).toHaveBeenCalledWith( accessibleSiteUrl );
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
         expect( underTest.sendCreateSignupCorporationAccountRequest ).toHaveBeenCalled();
+    } );
+
+    it( 'Method signUpCorporation SHOULD not call sendCreateSignupCorporationAccountRequest method WHEN enabledForUrlAccessibleValidation is true and isAccessibleUrl return false and fetch return error', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, 'sendCreateSignupCorporationAccountRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
+
+        // when
+        underTest.signUpCorporation();
+
+        // then
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( notAccessibleSiteUrl );
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleSiteUrl );
+        expect( underTest.sendCreateSignupCorporationAccountRequest ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
 
     it( 'Method signUpIndividual SHOULD call sendCreateSignupIndividualAccountRequest method WHEN has not website or blog', () => {
@@ -284,33 +328,48 @@ describe( 'SignUpComponent Test', () => {
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
     } );
 
-    it( 'Method signUpIndividual SHOULD not call sendCreateSignupIndividualAccountRequest method WHEN has website or blog and url is not accessible', () => {
+    it( 'Method signUpIndividual SHOULD call sendCreateSignupIndividualAccountRequest method WHEN has website or blog and enabledForUrlAccessibleValidation is false', () => {
         // given
-        underTest.isFailedAccessUrl = false;
-        const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
-        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( false );
         spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
-        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
 
         // when
         underTest.signUpIndividual();
 
         // then
-        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleSiteUrl );
-        expect( underTest.sendCreateSignupIndividualAccountRequest ).not.toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailedAccessUrl ).toBeTruthy();
+        expect( underTest.sendCreateSignupIndividualAccountRequest ).toHaveBeenCalled();
     } );
 
-    it( 'Method signUpIndividual SHOULD call sendCreateSignupIndividualAccountRequest method WHEN has website or blog and url is accessible', () => {
+    it( 'Method signUpIndividual SHOULD call sendCreateSignupIndividualAccountRequest method WHEN has website or blog and enabledForUrlAccessibleValidation is true and isAccessibleUrl return true', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( siteUrl );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
+        
+
+        // when
+        underTest.signUpIndividual();
+
+        // then
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( siteUrl );
+        expect( underTest.isFailedAccessUrl ).toBeFalsy();
+        expect( underTest.sendCreateSignupIndividualAccountRequest ).toHaveBeenCalled();
+    } );
+
+    it( 'Method signUpIndividual SHOULD call sendCreateSignupIndividualAccountRequest method WHEN has website or blog and enabledForUrlAccessibleValidation is true and isAccessibleUrl return false and fetch return success response', () => {
         // given
         underTest.isFailedAccessUrl = false;
         const accessibleSiteUrl: string = 'https://www.google.com';
         const response = new Response( new ResponseOptions() );
         response.status = 200;
         spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
         spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( accessibleSiteUrl );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
         spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
 
@@ -318,9 +377,32 @@ describe( 'SignUpComponent Test', () => {
         underTest.signUpIndividual();
 
         // then
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( accessibleSiteUrl );
         expect( underTest.fetch ).toHaveBeenCalledWith( accessibleSiteUrl );
         expect( underTest.isFailedAccessUrl ).toBeFalsy();
         expect( underTest.sendCreateSignupIndividualAccountRequest ).toHaveBeenCalled();
+    } );
+
+    it( 'Method signUpIndividual SHOULD not call sendCreateSignupIndividualAccountRequest method WHEN has website or blog and enabledForUrlAccessibleValidation is true and isAccessibleUrl return false and fetch return error', () => {
+        // given
+        underTest.isFailedAccessUrl = false;
+        const notAccessibleSiteUrl: string = 'https://www.wrong.test.jp.rk';
+        spyOn( underTest, 'hasWebsiteOrBlog' ).and.returnValue( true );
+        spyOn( underTest, 'isUrlAccessibleValidationEnabled' ).and.returnValue( true );
+        spyOn( underTest, 'getFullSiteUrl' ).and.returnValue( notAccessibleSiteUrl );
+        spyOn( mockSiteService, 'isAccessibleUrl' ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, 'sendCreateSignupIndividualAccountRequest' ).and.stub();
+        spyOn( underTest, 'fetch' ).and.returnValue( throwError( '' ) );
+
+        // when
+        underTest.signUpIndividual();
+
+        // then
+        expect( mockSiteService.isAccessibleUrl ).toHaveBeenCalledWith( notAccessibleSiteUrl );
+        expect( underTest.fetch ).toHaveBeenCalledWith( notAccessibleSiteUrl );
+        expect( underTest.sendCreateSignupIndividualAccountRequest ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailedAccessUrl ).toBeTruthy();
     } );
 
     it( 'Method sendCreateSignupCorporationAccountRequest SHOULD execute signUp corporation and redirect correctly WHEN sign up successfully', () => {
@@ -745,7 +827,7 @@ describe( 'SignUpComponent Test', () => {
         underTest.countries = activeCountries;
         
         // when
-        const expectedCountries: Country[] = underTest.getCountries();
+        const expectedCountries: CountryDetail[] = underTest.getCountries();
 
         // then
         Assert.assertSame(expectedCountries, activeCountries)
@@ -758,12 +840,13 @@ describe( 'SignUpComponent Test', () => {
         underTest.selectedCountryCode = 'SG';
 
         // when
-        const expectedCountries: Country[] = underTest.getCountries();
+        const expectedCountries: CountryDetail[] = underTest.getCountries();
 
         // then
         expect( expectedCountries.length ).toEqual( 1 );
         expect( expectedCountries[0].code ).toEqual( 'SG' );
         expect( expectedCountries[0].name ).toEqual( 'Singapore' );
+        expect( expectedCountries[0].enabledForUrlAccessibleValidation ).toBeFalsy();
     } );
 
     it( 'Method getReferralId SHOULD return correct value WHEN decrypted value is number', () => {
@@ -1220,6 +1303,43 @@ describe( 'SignUpComponent Test', () => {
 
         // then
         expect( underTest.invalidEmailForPlusCharacter ).toBeTruthy();
+    } );
+
+    it( 'Method isUrlAccessibleValidationEnabled SHOULD return true WHEN selected country is enabled for the url accessible validation', () => {
+        // given
+        underTest.countries = activeCountries;
+        underTest.selectedCountryCode = 'ID';
+
+        // when
+        const actual = underTest.isUrlAccessibleValidationEnabled( );
+
+        // then
+        expect( actual ).toBeTruthy();
+    } );
+
+    
+    it( 'Method isUrlAccessibleValidationEnabled SHOULD return false WHEN selected country is not enabled for the url accessible validation', () => {
+        // given
+        underTest.countries = activeCountries;
+        underTest.selectedCountryCode = 'MY';
+
+        // when
+        const actual = underTest.isUrlAccessibleValidationEnabled( );
+
+        // then
+        expect( actual ).toBeFalsy();
+    } );
+
+    it( 'Method isUrlAccessibleValidationEnabled SHOULD return true WHEN selected country is url accessible validation enabled', () => {
+        // given
+        underTest.countries = activeCountries;
+        underTest.selectedCountryCode = 'ID';
+
+        // when
+        const actual = underTest.isUrlAccessibleValidationEnabled( );
+
+        // then
+        expect( actual ).toBeTruthy();
     } );
 
     function setUpSignUpCorporation() {
