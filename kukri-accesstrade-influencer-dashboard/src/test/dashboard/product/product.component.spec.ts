@@ -12,6 +12,7 @@ import {
     ShorterUrlService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { doesNotReject } from 'assert';
 
 class MockLocation {
     back(): void { }
@@ -223,19 +224,77 @@ describe( 'ProductComponent', () => {
         expect( window.open ).toHaveBeenCalledWith( productLandingUrl );
     });
 
-    it( 'Method processShareUrl SHOULD share url successfully WHEN called', () => {
+    it( 'Method share SHOULD call service correctly WHEN called', () => {
+        // given
+        spyOn( mockNgNavigatorShareService, 'share' ).and.returnValue( Promise.resolve("UNKNOWN") );
+        const file = new File([], 'image.jpg', {type: 'image/jpeg'});
+
+        // when
+        underTest.share('shorterUrl', [file]);
+
+        // then
+        expect(mockNgNavigatorShareService.share).toHaveBeenCalledWith({
+            title: '',
+            url: 'shorterUrl',
+            files: [file]
+        });
+    });
+
+    it( 'Method processShareUrl SHOULD share url and file WHEN product is creative', (done) => {
         // given
         underTest.productDetails = initProductDetails();
-        const unknown: string = 'UNKNOWN';
         const expectedShorterUrl: string = 'shorterUrl';
-        spyOn( mockNgNavigatorShareService, 'share' ).and.returnValue( Promise.resolve(unknown) );
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedShorterUrl) );
+        spyOn( underTest, 'share' ).and.stub;
+        spyOn( underTest, 'isCreative' ).and.returnValue( true );
+        let spy = spyOn( underTest, 'getImage' ).and.returnValue( Promise.resolve("UNKNOWN") )
 
         // when
         underTest.processShareUrl();
 
         // then
-        expect(mockNgNavigatorShareService.share).toHaveBeenCalled();
+        spy.calls.mostRecent().returnValue.then(() => {
+            expect( underTest.share ).toHaveBeenCalled();
+            done();
+        });
+    });
+
+    it( 'Method processShareUrl SHOULD share url WHEN product is not creative', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        const expectedShorterUrl: string = 'shorterUrl';
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedShorterUrl) );
+        spyOn( underTest, 'share' ).and.stub;
+        spyOn( underTest, 'isCreative' ).and.returnValue( false );
+
+        // when
+        underTest.processShareUrl();
+
+        // then
+        expect( underTest.share ).toHaveBeenCalledWith( expectedShorterUrl, [] );
+    });
+
+    it( 'Method isCreative SHOULD return false WHEN price is not zero', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+
+        // when
+        const actual = underTest.isCreative();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isCreative SHOULD return true WHEN price is zero', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        underTest.productDetails.price = 0;
+
+        // when
+        const actual = underTest.isCreative();
+
+        // then
+        expect( actual ).toBeTruthy();
     });
 
     function initProductDetails(): ProductDetails {
@@ -244,7 +303,7 @@ describe( 'ProductComponent', () => {
         expectedProductDetails.name = 'IPad Pro 11';
         expectedProductDetails.description = 'This is Ipad Pro 11';
         expectedProductDetails.countryCode = 'ID';
-        expectedProductDetails.imageUrl = 'http://s3.aws-amazon.com/influencer-images/192938123.jpg';
+        expectedProductDetails.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/File:Google_2015_logo.svg';
         expectedProductDetails.landingUrl = 'http://lazada.vn';
         expectedProductDetails.price = 25000;
         expectedProductDetails.discountedPrice = 23000;
