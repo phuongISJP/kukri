@@ -20,7 +20,8 @@ import {
     PublisherAgencyService,
     ReportConditions,
     ReportService,
-    SiteService
+    SiteService,
+    PermissionService
 } from '../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -40,6 +41,12 @@ class MockMerchantAccountService {
 class MockPublisherAccountService {
 
 };
+
+class MockPermissionService {
+    isAllCountryDataAccessPermitted(): Observable<any> {
+        return of( null );
+    }
+}
 
 class MockCampaignService {
     getCampaigns( keyword: string, countryCode: string ): Item[] {
@@ -87,9 +94,14 @@ class MockCountryService {
 
     getStaffCountryCode() {
     }
+
+    getGlobalCountryCode() {
+    }
 }
 
 const countries = [ { code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" } ];
+
+const globalCountryCode: string = 'SG';
 
 describe( 'CampaignReportComponent Test', () => {
     let underTest : BaseReportComponent<M, C>;
@@ -106,6 +118,7 @@ describe( 'CampaignReportComponent Test', () => {
     const mockPublisherAgencyService = new MockPublisherAgencyService();
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
+    const mockPermissionService = new MockPermissionService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -126,6 +139,7 @@ describe( 'CampaignReportComponent Test', () => {
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
+                { provide: PermissionService, useValue: mockPermissionService},
             ]
         } );
     } );
@@ -134,7 +148,7 @@ describe( 'CampaignReportComponent Test', () => {
             FileService, CheckboxService,
             MerchantAccountService, PublisherAccountService,
             CampaignService, SiteService, ReportService, GoogleChartsService,
-            CategoryService, PublisherAgencyService, CountryService, EmailService ],
+            CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService ],
         ( localizationService: LocalizationService,
           fileService: FileService,
           checkboxService: CheckboxService,
@@ -147,10 +161,11 @@ describe( 'CampaignReportComponent Test', () => {
           categoryService: CategoryService,
           publisherAgencyService: PublisherAgencyService,
           countryService: CountryService,
-          emailService: EmailService) => {
+          emailService: EmailService,
+          permissionService: PermissionService) => {
             underTest = new BaseReportComponent( localizationService, fileService, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, checkboxService, publisherAgencyService, countryService, emailService );
+                categoryService, checkboxService, publisherAgencyService, countryService, emailService, permissionService );
         } ) );
 
     it( "Method getActiveCountriesAndSetDefaultSelectedCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled", () => {
@@ -464,6 +479,135 @@ describe( 'CampaignReportComponent Test', () => {
 
         // then
         expect( underTest.isShowDownloadFailPopup ).toBe( false );
+    });
+
+    it( "Method setPublisherTypeSelectionValue SHOULD call correct methods WHEN called", () => {
+        // given
+        const isCountryDataAccessPermitted = true;
+        const countryCode: string = "SG";
+        spyOn( mockPermissionService, "isAllCountryDataAccessPermitted" ).and.returnValue( of( isCountryDataAccessPermitted ) );
+        spyOn( mockCountryService, "getStaffCountryCode" ).and.returnValue( of( countryCode ) );
+        spyOn( underTest, "checkPublisherType" ).and.stub();
+
+        // when
+        underTest.setPublisherTypeSelectionValue();
+
+        // then
+        expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
+        expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
+        expect( underTest.checkPublisherType ).toHaveBeenCalled();
+    });
+
+    it( "Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is global country code", () => {
+        // given
+        underTest.staffCountryCode = globalCountryCode;
+        underTest.globalCountryCode = globalCountryCode;
+
+        // when
+        underTest.checkPublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
+    });
+
+    it( "Method checkPublisherType SHOULD set true to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is global country code", () => {
+        // given
+        underTest.staffCountryCode = 'ID';
+        underTest.globalCountryCode = globalCountryCode;
+        underTest.isAllCountryDataAccessPermitted = true;
+        underTest.selectedCountryCode = globalCountryCode;
+
+        // when
+        underTest.checkPublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
+    });
+
+    it( "Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is false and selected country code is global country code", () => {
+        // given
+        underTest.staffCountryCode = 'ID';
+        underTest.globalCountryCode = globalCountryCode;
+        underTest.isAllCountryDataAccessPermitted = false;
+        underTest.selectedCountryCode = globalCountryCode;
+
+        // when
+        underTest.checkPublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
+    });
+
+    it( "Method checkPublisherType SHOULD set false to isPublisherTypeSelectionEnabled WHEN staff country code is not global country code and isAllCountryDataAccessPermitted is true and selected country code is not global country code", () => {
+        // given
+        underTest.staffCountryCode = 'ID';
+        underTest.globalCountryCode = globalCountryCode;
+        underTest.isAllCountryDataAccessPermitted = true;
+        underTest.selectedCountryCode = 'MY';
+
+        // when
+        underTest.checkPublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
+    });
+
+    it( "Method enablePublisherType SHOULD call correct methods when isCountrySelectionEnabled is true", () => {
+        // given
+        underTest.isCountrySelectionEnabled = true;
+        underTest.isPublisherTypeSelectionEnabled = true;
+        spyOn( underTest, "getGlobalCountryCode" ).and.stub();
+        spyOn( underTest, "setPublisherTypeSelectionValue" ).and.stub();
+
+        // when
+        underTest.enablePublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeTruthy();
+        expect( underTest.getGlobalCountryCode ).toHaveBeenCalled();
+        expect( underTest.setPublisherTypeSelectionValue ).toHaveBeenCalled();
+    });
+
+    it( "Method enablePublisherType SHOULD set false to isPublisherTypeSelectionEnabled and not call methods when isCountrySelectionEnabled is false", () => {
+        // given
+        underTest.isCountrySelectionEnabled = false;
+        underTest.isPublisherTypeSelectionEnabled = true;
+        spyOn( underTest, "getGlobalCountryCode" ).and.stub();
+        spyOn( underTest, "setPublisherTypeSelectionValue" ).and.stub();
+
+        // when
+        underTest.enablePublisherType();
+
+        // then
+        expect( underTest.isPublisherTypeSelectionEnabled ).toBeFalsy();
+        expect( underTest.getGlobalCountryCode ).not.toHaveBeenCalled();
+        expect( underTest.setPublisherTypeSelectionValue ).not.toHaveBeenCalled();
+    });
+
+    it( "Method setPublisherType SHOULD call checkPublisherType WHEN called", () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPublisherType = "GLOBAL";
+        spyOn( underTest, "checkPublisherType" ).and.stub();
+
+        // when
+        underTest.setPublisherType();
+
+        // then
+        expect( underTest.checkPublisherType ).toHaveBeenCalled();
+    });
+
+    it( "Method getGlobalCountryCode SHOULD set correct global country code WHEN called", () => {
+        // given
+        const globalCountryCode = "SG";
+        spyOn( mockCountryService, "getGlobalCountryCode" ).and.returnValue( of( globalCountryCode ) );
+
+        // when
+        underTest.getGlobalCountryCode();
+
+        // then
+        expect( underTest.globalCountryCode ).toBe( globalCountryCode );
+        expect( mockCountryService.getGlobalCountryCode ).toHaveBeenCalled();
     });
 
     function createConversionReportConditions(): ConversionReportConditions {

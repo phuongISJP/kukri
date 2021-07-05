@@ -15,6 +15,7 @@ export class CampaignReportConditionsForDownload {
     public campaignStatuses: string[];
     public conversionStatuses: string[];
     public countryCode: string;
+    public publisherType: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

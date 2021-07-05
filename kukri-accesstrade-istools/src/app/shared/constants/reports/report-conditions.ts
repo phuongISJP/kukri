@@ -37,6 +37,12 @@ export module deviceTypeNames{
     export const IPAD: string = 'iPad';
 }
 
+export const publisherTypes = [
+    { 'name': 'Unspecified', "value": 'UNSPECIFIED' },
+    { 'name': 'Yes', 'value': 'GLOBAL' },
+    { 'name': 'No', 'value': 'LOCAL' }
+];
+
 export const defaultPeriodForDailyReport: number = 6;
 export const dailyReportMaxDays: number = 180;
 export const maxOneYearPeriod: number = 365;

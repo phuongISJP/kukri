@@ -5,7 +5,7 @@ import {
     dailyReportMaxDays,
     deviceTypeNames,
     fixedExportHeaderLabels,
-    fixedExportHeaders,
+    fixedExportHeaders
 } from '../../../shared/constants';
 import {
     CampaignService,
@@ -22,7 +22,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from '../../../shared/services';
 import {
     Checkbox,
@@ -67,16 +68,19 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         protected categoryService: CategoryService,
         protected publisherAgencyService: PublisherAgencyService,
         protected countryService: CountryService,
-        protected emailService: EmailService
+        protected emailService: EmailService,
+        protected permissionService: PermissionService
     ) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
-            checkboxService, publisherAgencyService, countryService, emailService );
+            checkboxService, publisherAgencyService, countryService, emailService,
+            permissionService );
     }
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+        this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
 

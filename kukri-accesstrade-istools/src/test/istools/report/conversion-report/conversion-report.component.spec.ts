@@ -28,7 +28,8 @@ import {
     SiteService,
     fixedExportHeaderLabels,
     EmailService,
-    PopupConfiguration
+    PopupConfiguration,
+    PermissionService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 
@@ -114,6 +115,10 @@ class MockEmailService {
 
 };
 
+class MockPermissionService {
+
+};
+
 describe( 'ConversionReportComponent Test', () => {
     let underTest: ConversionReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -133,6 +138,7 @@ describe( 'ConversionReportComponent Test', () => {
     const mockPublisherAgencyService = new MockPublisherAgencyService();
     const mockCountryService = new MockCountryService();
     const mockEmailService = new MockEmailService();
+    const mockPermissionService = new MockPermissionService();
     const accountId = 'accountId';
 
     beforeEach(() => {
@@ -155,6 +161,7 @@ describe( 'ConversionReportComponent Test', () => {
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
+                { provide: PermissionService, useValue: mockPermissionService },
             ]
         } );
     } );
@@ -163,7 +170,7 @@ describe( 'ConversionReportComponent Test', () => {
         FileService, CheckboxService, CheckboxFilterPipe,  ItemValuesPipe,
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService,  GoogleChartsService, 
-        CategoryService, PublisherAgencyService, CountryService, EmailService],
+        CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
         ( dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             localizationService: LocalizationService, fileService: FileService,
@@ -175,11 +182,13 @@ describe( 'ConversionReportComponent Test', () => {
             googleChartsService: GoogleChartsService,
             categoryService: CategoryService,
             publisherAgencyService: PublisherAgencyService,
-            countryService: CountryService, emailService: EmailService ) => {
+            countryService: CountryService, emailService: EmailService,
+            permissionService: PermissionService) => {
             underTest = new ConversionReportComponent( dateRangePickerService, momentService, localizationService,
                 fileService, checkboxService, checkboxFilterPipe,  itemValuesPipe, merchantAccountService,
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService, countryService, emailService );
+                categoryService, publisherAgencyService, countryService, emailService,
+                permissionService);
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -216,6 +225,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( mockCheckboxService, 'initCheckboxesAllChecked' ).and.returnValue( checkboxes );
         spyOn( underTest, 'loadPublisherAgency' ).and.stub();
         spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
+        spyOn( underTest, 'enablePublisherType' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -229,6 +239,7 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toEqual( notSelectedItem );
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
+        expect( underTest.enablePublisherType ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {

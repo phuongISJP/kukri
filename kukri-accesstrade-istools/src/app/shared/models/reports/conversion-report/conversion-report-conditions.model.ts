@@ -1,4 +1,8 @@
-import { periodBase, notSelectedItem } from '../../../constants/reports';
+import {
+    notSelectedItem,
+    periodBase,
+    publisherTypes
+} from '../../../constants/reports';
 import { Checkbox } from '../../../models';
 
 export class ConversionReportConditions {
@@ -25,6 +29,7 @@ export class ConversionReportConditions {
     public selectedDeviceTypes: Checkbox[];
     public selectedCountryCode: string;
     public conversionStatuses: string;
+    public selectedPublisherType: string;
     public countryCode: string;
 
     constructor( fromDate: string, toDate: string ) {
@@ -32,5 +37,6 @@ export class ConversionReportConditions {
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
         this.publisherAgencyId = Number( notSelectedItem.value );
+        this.selectedPublisherType = publisherTypes[0].value;
     }
 }
