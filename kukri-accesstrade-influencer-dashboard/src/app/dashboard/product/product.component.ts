@@ -75,19 +75,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl, this.productDetails.campaignId )
         .subscribe( ( shorterUrl: string ) => {
             if (this.isCreative()) {
-                this.getImage(this.productDetails.imageUrl).then((blob) => {
-                    var file = new File([blob], 'image.jpg', {type: 'image/jpeg'});
-                    this.share(shorterUrl, [file]);
-                });
+                var file = this.convertToFile(this.productDetails.base64EncodedImage);
+                this.share(shorterUrl, file);
             } else {
                 this.share(shorterUrl, []);
             }
-        });
-    }
-
-    getImage(imageUrl: string): Promise<any> {
-        return fetch(this.productDetails.imageUrl).then((image) => {
-            return image.blob()
         });
     }
 
@@ -128,4 +120,18 @@ export class ProductComponent extends BaseComponent implements OnInit {
             console.log( 'Error occurs while sharing in: ' + error );
         });
     }
+
+    convertToFile(base64EncodedImage) {
+        if (base64EncodedImage != null) {
+            const byteString = window.atob(base64EncodedImage);
+            const arrayBuffer = new ArrayBuffer(byteString.length);
+            const int8Array = new Uint8Array(arrayBuffer);
+            for (let i = 0; i < byteString.length; i++) {
+                int8Array[i] = byteString.charCodeAt(i);
+            }
+            const blob = new Blob([int8Array], { type: 'image/png' });
+            return [new File([blob], 'image.jpg', {type: 'image/jpeg'})];
+        }
+        return [];
+     }
 }
