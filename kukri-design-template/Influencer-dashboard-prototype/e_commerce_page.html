@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=0, user-scalable=no">
+    <meta name="author" content="ACCESSTRADE" />
+    <meta name="description" content=""/>
+    <meta name="theme-color" content="#ef6507"><!-- Chrome, Firefox OS and Opera -->
+    <meta name="msapplication-navbutton-color" content="#ef6507"><!-- Windows Phone -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="#ef6507"><!-- iOS Safari -->
+    <title>Homepage</title>
+    <!--    <link href="Assets/Images/favicon_2.png" type="image/x-icon" rel="shortcut icon">-->
+    <!--    <link href="Assets/plugins/bootstrap.min.css" rel="stylesheet">-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
+    <link rel="stylesheet" href="Assets/plugins/slick.min.css">
+    <link rel="stylesheet" href="Assets/plugins/lobibox.min.css">
+    <link rel="stylesheet" href="Assets/plugins/ion.rangeSlider.min.css">
+    <link rel="stylesheet" href="Assets/main_style.css">
+
+    <script src="Assets/plugins/jquery.min.js"></script>
+    <!--    <script src="Assets/plugins/bootstrap.bundle.min.js"></script>-->
+    <!--    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>-->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous"></script>
+    <script src="Assets/plugins/slick.min.js"></script>
+    <script src="Assets/plugins/lobibox.min.js"></script>
+    <script src="Assets/plugins/notifications.min.js"></script>
+    <script src="Assets/plugins/messageboxes.min.js"></script>
+    <script src="Assets/plugins/clipboard_v1.7.1.min.js"></script>
+    <script src="Assets/plugins/ion.rangeSlider.min.js"></script>
+    <!--    <script src="Assets/plugins/nouislider.min.js"></script>-->
+    <!--    <script src="https://use.fontawesome.com/947ac2bae5.js" defer></script>-->
+    <script src="https://kit.fontawesome.com/ffbdff9cf4.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!--Beta preview navigation & helper-->
+<div class="widgets"></div>
+<div class="developerCont">
+    <div class="menu text-white text-center pointer p-2" data-toggle="dropdown" id="helper" role="button" aria-haspopup="true" aria-expanded="false">
+        <div class="font-xs">Helper</div>
+        <i class="fa fa-bars"></i>
+    </div>
+    <div class="dropdown-menu fixed" aria-labelledby="helper">
+        <div class="p-3">
+            <h5>Helper Navigation</h5>
+            <a href="index.html" class="dropdown-item p-2">Home</a>
+            <a href="e_commerce_page.html" class="dropdown-item p-2">E-commerce</a>
+            <a href="financial_page.html" class="dropdown-item p-2">Financial</a>
+            <a href="brand_page.html" class="dropdown-item p-2">Brands</a>
+            <a href="detail_page.html" class="dropdown-item p-2">Detail</a>
+            <a href="result_page.html" class="dropdown-item p-2">Search Result</a>
+            <a href="no_result_page.html" class="dropdown-item p-2">Search Empty</a>
+            <a href="direction_page.html" class="dropdown-item p-2">Direction</a>
+            <a href="404.html" class="dropdown-item p-2">404</a>
+        </div>
+    </div>
+</div>
+<!--Beta preview navigation & helper-->
+
+<nav class="navbar navbar-expand-lg fixed-top p-0">
+    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
+        <div class="header w-100 align-items-center d-flex">
+            <a href="index.html" class="back-btn mr-2">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
+                <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
+                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">E-commerce</span>
+                    <div class="overlay"></div>
+                    <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
+                        <div class="inner over-hidden">
+                            <div class="inner-content">
+                                <a class="dropdown-item active" href="e_commerce_page.html">E-commerce</a>
+                                <a class="dropdown-item" href="financial_page.html">Financial</a>
+                                <a class="dropdown-item" href="others_page.html">Others</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                    <div class="limit-text-1 text-muted relative">Search in E-commerce</div>
+                    <i class="ico fas fa-search ml-auto"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="modal full-page fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog bg-white ">
+        <div class="modal-content border-0 rounded-0">
+            <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
+                <div class="inner w-100 align-items-center d-flex">
+
+                        <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                            <i class="fa fa-arrow-left"></i>
+                        </span>
+
+                    <form method="POST" name="" class="w-100">
+                        <div class="custom-search-cont w-100 rounded-circle">
+                            <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
+                            <div class="search-side relative align-items-center px-3 d-flex">
+                                <input type="text" name="searchResult" id="" value="" placeholder="Search in E-commerce" class="form-control pl-0" autofocus>
+                                <i class="ico fas fa-search ml-auto"></i>
+                                <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-body">
+                <!-- Recently search start-->
+                <div class="search-list recently mb-4">
+                    <div class="header align-items-center mb-2 d-flex">
+                        <h5 class="font-weight-medium mb-0">Recently searched</h5>
+                        <span class="clearAll font-md pointer font-weight-bold ml-auto">Clear history</span>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nike</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">summer jackets</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nike blender</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nintendo</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">nintendo console</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+
+                <!-- Typing search start-->
+                <div class="search-list typing mb-4">
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">PS4 console</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">mario bross market</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">elite dangerous</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                            <ul class="list-unstyled pt-2 pl-4 mb-0">
+                                <li>
+                                    <div class="box">
+                                        <a href="no_result_page.html">in Electronics for Kids</a>
+                                        <span class="addKeyword ml-auto"></span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="box">
+                                        <a href="no_result_page.html">in Video Games</a>
+                                        <span class="addKeyword ml-auto"></span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">Adidas sports</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="main-content" role="main">
+    <div class="container max-mob-size bg-medium-light px-0 pb-5">
+
+        <!--Content Start-->
+        <section class="category1-cont pt-6">
+
+            <!--Slide medium grid start-->
+            <div class="slide-medium-grid slide-padding">
+                <div id="cat-slider-1" class="my-list-slider mb-4">
+                    <div class="list">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="Assets/Images/banner_1.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">Nintendo get a &20 big brands sales sneak peek</h5>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="Assets/Images/banner_2.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">MayDay hot sale up to 50% off and get 25% rewards just for you</h5>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="Assets/Images/banner_3.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">Member Day sale enjoy 15% off use code MAY15PER</h5>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="Assets/Images/banner_1.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">ShopMall up to 80% off buy any 3, get extra 15% rewards</h5>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="Assets/Images/banner_2.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">ShopMall up to 80% off buy any 3, get extra 15% rewards</h5>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!--Slide medium grid end-->
+
+            <div class="column mb-5">
+                <div class="header text-center relative mb-3">
+                    <div class="imgCont py-1 px-2 d-inline-block"><img src="Assets/Images/brand_1.jpg" alt=""></div>
+                </div>
+                
+                <!--Grid list start-->
+                <div class="product-list px-3">
+                    <div class="row mxm-2">
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_1.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Super smash bros. ultimate discount special this year</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$267</span>
+                                        <small class="old-price text-muted strikethrought">$335</small>
+                                    </div>
+                                    <span class="badge badge-success">$2.35 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_2.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Mario kart 8 deluxe + super</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$20</span>
+                                        <small class="old-price text-muted strikethrought">$25</small>
+                                    </div>
+                                    <span class="badge badge-success">$0.90 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_3.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">The legend of Zelda: link's awake</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$199</span>
+                                        <small class="old-price text-muted strikethrought">$235</small>
+                                    </div>
+                                    <span class="badge badge-success">$2.85 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_4.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Nintendo switch with neon blue</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$199</span>
+                                        <small class="old-price text-muted strikethrought">$235</small>
+                                    </div>
+                                    <span class="badge badge-success">$0.15 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_1.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Super smash bros. ultimate discount special this year</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$267</span>
+                                        <small class="old-price text-muted strikethrought">$335</small>
+                                    </div>
+                                    <span class="badge badge-success">$2.35 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_2.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Mario kart 8 deluxe + super</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="font-weight-bold">$20</span>
+                                        <small class="old-price text-muted strikethrought">$25</small>
+                                    </div>
+                                    <span class="badge badge-success">$0.90 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <a href="brand_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                <!--Grid list end-->
+            </div>
+
+            <div class="column mb-5">
+                <div class="header text-center relative mb-3">
+                    <div class="imgCont py-1 px-2 d-inline-block"><img src="Assets/Images/brand_7.jpg" alt=""></div>
+                </div>
+
+                <!--Slide medium flex start-->
+                <div class="slide-medium-flex slide-padding">
+                    <div id="cat-slider-2" class="my-list-slider mb-2">
+                        <div class="list">
+                            <a href="detail_page.html" class="card flex-row d-flex">
+                                <div class="card-header">
+                                    <div class="imgCont"><img src="Assets/Images/banner_1.jpg" alt="" class="card-img"></div>
+                                </div>
+                                <div class="card-body p-3">
+                                    <h5 class="card-title limit-text-2 mb-1">Nintendo get a &20 big brands sales sneak peek</h5>
+                                    <span class="card-text font-md limit-text-2">Arcu, enim nulla fames purus.</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list">
+                            <a href="detail_page.html" class="card flex-row d-flex">
+                                <div class="card-header">
+                                    <div class="imgCont"><img src="Assets/Images/banner_2.jpg" alt="" class="card-img"></div>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title limit-text-2 mb-1">Shopee mall fashion outlet</h5>
+                                    <span class="card-text font-md limit-text-2">Arcu, enim nulla fames purus.</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list">
+                            <a href="detail_page.html" class="card flex-row d-flex">
+                                <div class="card-header">
+                                    <div class="imgCont"><img src="Assets/Images/banner_3.jpg" alt="" class="card-img"></div>
+                                </div>
+                                <div class="card-body">
+                                    <h5 class="card-title limit-text-2 mb-1">The legend of Zelda: link's awake</h5>
+                                    <span class="card-text font-md limit-text-2">Arcu, enim nulla fames purus.</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!--Slide medium flex end-->
+
+                <!--Grid list start-->
+                <div class="product-list px-3">
+                    <div class="row mxm-2">
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_1.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Super smash bros. ultimate discount special this year</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$267</span>
+                                        <small class="old-price text-muted strikethrought">$335</small>
+                                    </div>
+                                    <span class="badge badge-success">$2.35 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_2.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Mario kart 8 deluxe + super</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$20</span>
+                                        <small class="old-price text-muted strikethrought">$25</small>
+                                    </div>
+                                    <span class="badge badge-success">$0.90 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_3.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">The legend of Zelda: link's awake</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$199</span>
+                                        <small class="old-price text-muted strikethrought">$235</small>
+                                    </div>
+                                    <span class="badge badge-success">$2.85 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_4.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Nintendo switch with neon blue</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$199</span>
+                                        <small class="old-price text-muted strikethrought">$235</small>
+                                    </div>
+                                    <span class="badge badge-success">$0.15 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_1.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Super smash bros. ultimate discount special this year</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$267</span>
+                                        <small class="old-price text-muted strikethrought">$335</small>
+                                    </div>
+                                    <span class="badge badge-success">$2.35 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="list col-6 col-sm-4">
+                            <a href="detail_page.html" class="card h-100 d-block">
+                                <div class="imgCont"><img src="Assets/Images/image_list_2.jpg" alt="" class="card-img"></div>
+                                <div class="card-body">
+                                    <h6 class="card-title limit-text-2">Mario kart 8 deluxe + super</h6>
+                                    <div class="price h6 my-1">
+                                        <span class="new-price">$20</span>
+                                        <small class="old-price text-muted strikethrought">$25</small>
+                                    </div>
+                                    <span class="badge badge-success">$0.90 Reward</span>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="pt-3">
+                        <a href="brand_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fa fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
+                <!--Grid list end-->
+            </div>
+        </section>
+        <!--Content End-->
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('#cat-slider-1').slick({
+            arrows: false,
+            dots: false,
+            infinite: false,
+            speed: 500,
+            slidesToShow: 2.2,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 2500,
+            responsive: [
+                {
+                    breakpoint: 580,
+                    settings: {
+                        slidesToShow: 1.2
+                    }
+                }
+            ]
+        });
+        $('#cat-slider-2').slick({
+            arrows: false,
+            dots: false,
+            infinite: false,
+            speed: 500,
+            slidesToShow: 1.3,
+            slidesToScroll: 1,
+            autoplay: true,
+            autoplaySpeed: 2500,
+            responsive: [
+                {
+                    breakpoint: 580,
+                    settings: {
+                        slidesToShow: 1.1
+                    }
+                }
+            ]
+        });
+
+        // Dropdown
+        $('.dropdown').on('show.bs.dropdown', function() {
+            $('body').addClass('active');
+        }).on('hide.bs.dropdown', function() {
+            $('body').removeClass('active');
+        });
+    });
+</script>
+</body>
+</html>
