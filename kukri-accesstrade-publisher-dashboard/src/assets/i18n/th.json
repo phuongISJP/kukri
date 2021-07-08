@@ -683,6 +683,11 @@
   "SEARCH_ENGINE": "เสิร์ชเอนจิน",
   "AFFILIATE_NETWORK": "เครือข่ายแอฟฟิลิเอท",
   "OTHER_ADVERTISING_NETWORK": "เครือข่ายสื่อโฆษณาอื่นๆ",
+  "INFLUENCER": "กลุ่มผู้นำทางความคิด",
+  "MEDIA_BUYER": "กลุ่มซื้อโฆษณา",
+  "COMPARISON": "กลุ่มเปรียบเทียบราคา",
+  "MEDIA": "กลุ่มสื่อ",
+  "SHOPEE_AMBASSADORS": "กลุ่มทูตของ Shopee",
 
   "ORGANIC_SEARCH": "ออร์แกนิคเสิร์ช (ยอดทราฟฟิคแบบไม่เสียค่าใช้จ่าย)",
   "PAID_SEARCH": "เพดเสิร์ช (ยอดทราฟฟิคแบบเสียค่าใช้จ่าย)",
