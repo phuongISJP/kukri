@@ -10,6 +10,7 @@ import { IntegrationModule } from "./integration/integration.module";
 import { ReferralModule } from "./referral/referral.module";
 import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction/affiliation-mass-restriction.module';
 import { BiddingDetectionModule } from "./brand-bidding-detection/bidding-detection.module";
+import { ProductFeedModule } from "./product-feed/product-feed.module";
 
 @NgModule({
     imports: [
@@ -21,7 +22,8 @@ import { BiddingDetectionModule } from "./brand-bidding-detection/bidding-detect
         ConversionModule,
         ReferralModule,
         AffiliationMassRestrictionModule,
-        BiddingDetectionModule
+        BiddingDetectionModule,
+        ProductFeedModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

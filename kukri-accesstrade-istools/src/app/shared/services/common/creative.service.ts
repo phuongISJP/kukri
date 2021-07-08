@@ -15,7 +15,30 @@ export class CreativeService {
      *          the ID of the given campaign
      * @returns {Observable<number>}
      */
-    getEnabledProductFeedCreativeId( campaignId: number ) : Observable<number> {
+    getEnabledProductFeedCreativeId( campaignId: number ): Observable<number> {
         return this.apiService.getData( `/v1/staff/creative/product-feed/id/${campaignId}` );
+    }
+
+    /**
+     * Gets the product feed rules setting from Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @returns {Observable<string[]>}
+     */
+    getProductFeedRulesSetting( campaignId: number ): Observable<string[]> {
+        return this.apiService.getData( `/v1/staff/creative/product-feed/rules-setting/${campaignId}` );
+    }
+
+    /**
+     * Upserts accept urls for product feed rules setting.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {string[]} urls
+     *          the given urls
+     * @return the number of upsert count
+     */
+    upsertProductFeedRulesSetting( campaignId: number, urls: string[] ): Observable<any> {
+        return this.apiService.putDataAndExtractResult( `/v1/staff/creative/product-feed/rules-setting`,
+                { campaignId: campaignId, urls: urls, });
     }
 }

@@ -40,3 +40,5 @@ export const statesBoolean = [
     { "name" : statusNames.enable, "value" : statusBooleanValues.enable },
     { "name" : statusNames.disable, "value" : statusBooleanValues.disable }
 ];
+
+export const urlRegex = '^(https?://)[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]';
