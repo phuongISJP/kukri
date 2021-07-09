@@ -240,23 +240,21 @@ describe( 'ProductComponent', () => {
         });
     });
 
-    it( 'Method processShareUrl SHOULD share url and file WHEN product is creative', (done) => {
+    it( 'Method processShareUrl SHOULD share url and file WHEN product is creative', () => {
         // given
         underTest.productDetails = initProductDetails();
         const expectedShorterUrl: string = 'shorterUrl';
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedShorterUrl) );
         spyOn( underTest, 'share' ).and.stub;
         spyOn( underTest, 'isCreative' ).and.returnValue( true );
-        let spy = spyOn( underTest, 'getImage' ).and.returnValue( Promise.resolve("UNKNOWN") )
+        const file = [new File([], null)];
+        spyOn( underTest, 'convertToFile' ).and.returnValue(file);
 
         // when
         underTest.processShareUrl();
 
         // then
-        spy.calls.mostRecent().returnValue.then(() => {
-            expect( underTest.share ).toHaveBeenCalled();
-            done();
-        });
+        expect( underTest.share ).toHaveBeenCalledWith(expectedShorterUrl, file);
     });
 
     it( 'Method processShareUrl SHOULD share url WHEN product is not creative', () => {
