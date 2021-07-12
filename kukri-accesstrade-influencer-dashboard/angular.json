@@ -25,19 +25,27 @@
               "src/assets"
             ],
             "styles": [
-              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
-              "node_modules/slick-carousel/slick/slick.scss",
-              "node_modules/slick-carousel/slick/slick-theme.scss",
-              "src/assets/app.scss",
-              "src/app/shared/assets/styles/customized/common.css",
-              "src/app/shared/assets/styles/customized/styles.css",
-              "src/app/shared/assets/styles/customized/smart-phone-styles.css"
+              "src/assets/css/animate.min.css",
+              "src/assets/css/bootstrap.min.css",
+              "src/assets/css/font-awesome-ie7.min.css",
+              "src/assets/css/font-awesome.min.css",
+              "src/assets/css/slick.min.css",
+              "src/assets/css/lobibox.min.css",
+              "src/assets/css/ion.rangeSlider.min.css",
+              "src/assets/css/main_style.css"
             ],
             "scripts": [
-              "node_modules/jquery/dist/jquery.min.js",
-              "node_modules/slick-carousel/slick/slick.min.js",
-              "node_modules/popper.js/dist/umd/popper.min.js",
-              "node_modules/bootstrap/dist/js/bootstrap.min.js"
+              "src/assets/js/jquery.min.js",
+              "src/assets/js/bootstrap.bundle.min.js",
+              "src/assets/js/classie.min.js",
+              "src/assets/js/slick.min.js",
+              "src/assets/js/lobibox.min.js",
+              "src/assets/js/notifications.min.js",
+              "src/assets/js/messageboxes.min.js",
+              "src/assets/js/clipboard_v1.7.1.min.js",
+              "src/assets/js/ion.rangeSlider.min.js",
+              "src/assets/js/respond.min.js",
+              "src/assets/js/wow.min.js"
             ]
           },
           "configurations": {

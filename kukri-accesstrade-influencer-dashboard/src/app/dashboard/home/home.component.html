@@ -1,95 +1,376 @@
-<app-header [selectedPage]="'Home'"></app-header>
-<div class="home-side-form scroll-page">
-  <div class="w-100 home-background-color pt-5">
-    <div class="search-header search-box-container">
-      <div class="d-block" id="cover">
-        <form (ngSubmit)="onSubmit()">
-          <div class="input-group">
-            <input name="query" type="text" class="form-control"
-              placeholder="{{'Search products & share to earn' | translate}}" (click)="openSearch()">
-            <div class="input-group-append">
-              <button type="submit" class="btn">
-                <i class="ti-search"></i>
-              </button>
+<nav class="navbar navbar-expand-lg fixed-top p-0">
+    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
+        <div class="header w-100 align-items-center d-flex">
+            <a href="" target="_blank" class="navbar-brand small-logo p-0 mr-2">
+                <img src="assets/images/logoA.png" alt="accesstrade">
+            </a>
+            <div class="custom-search-cont w-100 rounded-circle">
+                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                    <span class="w-100 limit-text-1 text-secondary relative">Search products, brands</span>
+                    <i class="ico fas fa-search ml-auto"></i>
+                </div>
             </div>
-          </div>
-        </form>
-      </div>          
-    </div>
-    <div class="text-center w-100 font-weight-bold">
-      <span class="font-size-18 font-weight-700">{{ 'Engagements' | translate }}</span>
-      <div class="under-line bg-light-red"></div>
-    </div>
-    <div class="row" style="padding-top: 5px;">
-      <div class="col-md-12 pl-20 pr-20">
-        <div class="reward-container home-background-color">
-          <div class="reward-container widget-cards bg-white row font-size-12" *ngIf="engagementSummaryReport">
-            <div class="col-4 text-center">
-              <span class="text-danger">{{ 'Views' | translate }}</span>
-                <h3 class="mb-0 text-danger">{{engagementSummaryReport.views}}</h3>
-              <span class="text-danger">{{ 'This month' | translate }}</span>
-            </div>
-            <div class="col-4 text-center">
-              <span class="text-danger">{{ 'Clicks' | translate }}</span>
-                <h3 class="mb-0 text-danger">{{engagementSummaryReport.clicks}}</h3>
-              <span class="text-danger">{{ 'This month' | translate }}</span>
-            </div>
-            <div class="col-4 text-center">
-              <span class="text-success">{{ 'Sales' | translate }}</span>
-                <h3 class="mb-0 text-success">{{engagementSummaryReport.sales}}</h3>
-              <span class="text-success">{{ 'This month' | translate }}</span>
-            </div>
-          </div>
         </div>
-      </div>
     </div>
-    <div class="text-center w-100 font-weight-bold" style="padding-top: 15px;">
-      <span class="font-size-18 font-weight-700">{{ 'Rewards' | translate }}</span>
-      <div class="under-line bg-light-red"></div>
-    </div>
-    <div class="row" style="padding-top: 5px;">
-      <div class="col-md-12 pl-20 pr-20">
-        <div class="reward-container home-background-color">
-          <div class="reward-container widget-cards bg-white row font-size-12" *ngIf="rewardSummaryReport">
-            <div class="col-6 text-center">
-              <span class="text-danger">{{ 'Pending' | translate }}</span>
-                <h3 class="mb-0 text-danger">{{rewardSummaryReport.pending| price:countryCode}}</h3>
-              <span class="text-danger">{{ 'Waiting for approval' | translate }}</span>
+</nav>
+
+<div class="modal full-page fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog bg-white ">
+        <div class="modal-content border-0 rounded-0">
+            <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
+                <div class="inner w-100 align-items-center d-flex">
+
+                    <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                        <i class="fa fa-arrow-left"></i>
+                    </span>
+
+                    <form method="POST" name="" class="w-100">
+                        <div class="custom-search-cont w-100 rounded-circle">
+                            <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
+                            <div class="search-side relative align-items-center px-3 d-flex active">
+                                <input type="text" name="searchResult" id="" value="Electronics" placeholder="Search products, brands" class="form-control pl-0" autofocus>
+                                <i class="ico fas fa-search ml-auto"></i>
+                                <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
             </div>
-            <div class="col-6 text-center">
-              <span class="text-success">{{ 'Approved' | translate }}</span>
-                <h3 class="mb-0 text-success">{{rewardSummaryReport.approved | price:countryCode}}</h3>
-              <span class="text-success">{{ 'To be paid' | translate }}</span>
+            <div class="modal-body">
+                <!-- Recently search start-->
+                <div class="search-list recently mb-4">
+                    <div class="header align-items-center mb-2 d-flex">
+                        <h5 class="font-weight-medium mb-0">Recently searched</h5>
+                        <span class="clearAll font-md pointer font-weight-medium text-orangered ml-auto">Clear history</span>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nike</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">summer jackets</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nike blender</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nintendo</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">nintendo console</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+
+                <!-- Typing search start-->
+                <div class="search-list typing mb-4">
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">PS4 console</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">mario bross market</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">elite dangerous</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                            <ul class="list-unstyled pt-2 pl-4 mb-0">
+                                <li>
+                                    <div class="box">
+                                        <a href="no_result_page.html">in Electronics for Kids</a>
+                                        <span class="addKeyword ml-auto"></span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="box">
+                                        <a href="no_result_page.html">in Video Games</a>
+                                        <span class="addKeyword ml-auto"></span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">Adidas sports</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
-  <div class="w-100" style="padding-top: 15px; visibility: hidden;">
-    <div class="text-center w-100 font-weight-bold">
-      <span class="font-size-18 font-weight-700">{{ 'Academy' | translate }}</span>
-      <div class="under-line bg-light-red"></div>
-    </div>
-    <div class="text-right pb-1 font-14 font-weight-400 pr-10">
-      <a class="text-secondary py-sm-3" [href]="academySeeMoreUrl" target="_blank">{{ 'See more' | translate }}</a>
-      <a class="ti-angle-right text-secondary" [href]="academySeeMoreUrl"></a>
-    </div>
-    <div class="row" style="padding-top: 5px;">
-      <div class="col-md-12">
-        <ngx-slick-carousel class="no-arrow" #slickModal="slick-carousel" [config]="blogSlideConfig">
-          <div ngxSlickItem *ngFor="let academy of academyData">
-            <div class="blog-details pb-50">
-              <a [href]="academy.link" target="_blank">
-                <img [src]="academy.image" class="img-fluid home-img" alt="">
-                <span><p>{{academy.title}}</p></span>
-              </a>
+</div>
+
+<div class="main-content active" role="main">
+    <div class="container max-mob-size bg-medium-light px-0 pb-5">
+
+        <!--Content Start-->
+        <section class="dashboard p-3 pt-6">
+            <div class="row text-white mxm-2">
+                <div class="col-12 mb-2 px-1">
+                    <div class="bg-info border border-primary card align-items-center py-3 flex-row d-flex">
+                        <div class="list flex-fill border-right">
+                            <label class="mb-1 mb-md-0 d-flex">
+                                <i class="ico fas fa-eye fa-inverse fa-fw"></i>
+                                <span>Views</span>
+                            </label>
+                            <div class="h4 limit-text-1">7,356</div>
+                        </div>
+                        <div class="list flex-fill border-right">
+                            <label class="mb-1 mb-md-0 d-flex">
+                                <i class="ico fa fa-send fa-inverse fa-fw"></i>
+                                <span>Click</span>
+                            </label>
+                            <div class="h4 limit-text-1">15,323</div>
+                        </div>
+                        <div class="list flex-fill">
+                            <label class="mb-1 mb-md-0 d-flex">
+                                <i class="ico fas fa-chart-line fa-inverse fa-fw"></i>
+                                <span>Sales</span>
+                            </label>
+                            <div class="h4 limit-text-1">113,354</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="bg-warning card relative py-3">
+                        <div class="list">
+                            <label class="align-items-center mb-1 mb-md-0 d-flex">
+                                <i class="ico fas fa-clock fa-inverse fa-fw"></i>
+                                <span>Pending</span>
+                                <i class="fas fa-question-circle pointer ml-auto" data-toggle="tooltip" data-placement="top" title="Text pending here..."></i></label>
+                            <div class="h4 d-block">$24.00</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 px-1">
+                    <div class="bg-success card relative py-3">
+                        <div class="list">
+                            <label class="align-items-center mb-1 mb-md-0 d-flex">
+                                <i class="ico fas fa-check-circle fa-inverse fa-fw"></i>
+                                <span>Approved</span>
+                            </label>
+                            <div class="h4 d-block">$302.00</div>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </div>
-        </ngx-slick-carousel>
-      </div>
+        </section>
+
+        <section class="ecommerce">
+            <div class="slide-small-grid slide-padding py-3">
+                <h3 class="heading text-center mb-3">E-commerce</h3>
+                <div id="ecommerce" class="my-list-slider text-center">
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_3.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Tripcarte</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_4.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_5.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_3.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Tripcarte</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_4.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_5.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="e_commerce_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="finance">
+            <div class="slide-small-grid slide-padding py-3">
+                <h3 class="heading text-center mb-3">Financial</h3>
+                <div id="finance" class="my-list-slider text-center">
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_3.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Tripcarte</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_4.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_5.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
+                        </a>
+                    </div>
+                    <div class="list">
+                        <a href="brand_page.html" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="financial_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="others pb-5">
+            <div class="slide-small slide-padding py-3">
+                <h3 class="heading text-center mb-3">Others</h3>
+                <div id="others" class="my-list-slider">
+                    <div class="list mb-2">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_1.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">Nintendo get a &20 big brands sales sneak peek</h5>
+                        </a>
+                    </div>
+                    <div class="list mb-2">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_2.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">MayDay hot sale up to 50% off and get 5% rewards on</h5>
+                        </a>
+                    </div>
+                    <div class="list mb-2">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_3.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">Member Day sale enjoy 15% off use code MAY15PER</h5>
+                        </a>
+                    </div>
+                    <div class="list mb-2">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_1.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">ShopMall up to 80% off buy any 3, get extra 15% rewards</h5>
+                        </a>
+                    </div>
+                    <div class="list mb-2">
+                        <a href="detail_page.html">
+                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_2.jpg" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">ShopMall up to 80% off buy any 3, get extra 15% rewards</h5>
+                        </a>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <a href="financial_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                </div>
+            </div>
+        </section>
     </div>
-  </div>
-  <div style="height: 100px">
-  </div>
+</div>
+
+<div class="menuCont fixed-bottom">
+    <div class="bg-white container max-mob-size border-top">
+        <ul class="nav nav-fill font-md text-center">
+            <li class="nav-item active">
+                <a href="" class="py-2">
+                    <i class="fa fa-home mb-1"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="" class="py-2">
+                    <i class="fa fa-bar-chart mb-1"></i>
+                    <span>Report</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="" class="py-2">
+                    <i class="fa fa-user mb-1"></i>
+                    <span>Account</span>
+                </a>
+            </li>
+        </ul>
+    </div>
 </div>
