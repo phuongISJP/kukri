@@ -76,7 +76,7 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.resetMessage ).toHaveBeenCalled();
     });
 
-    it( 'Method loadCampaignDetails SHOULD set correct values WHEN called', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct values WHEN campaign load is success', () => {
         // given
         const campaignName: string = 'campaignName';
         const urlParameters = { 'campaignId': campaignId };
@@ -91,6 +91,26 @@ describe( 'RulesSettingComponent Test', () => {
         expect( mockCampaignService.getCampaignName ).toHaveBeenCalledWith( campaignId );
         expect( underTest.campaignName ).toBe( campaignName );
         expect( underTest.isLoading ).toBeFalsy();
+    });
+
+    it( 'Method loadCampaignDetails SHOULD set correct values WHEN campaign load is failed', () => {
+        // given
+        underTest.campaignName = '';
+        const urlParameters = { 'campaignId': campaignId };
+        mockActivatedRoute.params = of( urlParameters );
+        const error: any = { message : 'error message' };
+        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'setErrorMessage' ).and.stub();
+
+        // when
+        underTest.loadCampaignDetails();
+
+        // then
+        expect( underTest.campaignId ).toBe( campaignId );
+        expect( mockCampaignService.getCampaignName ).toHaveBeenCalledWith( campaignId );
+        expect( underTest.campaignName ).toBe( '' );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.setErrorMessage ).toHaveBeenCalledWith( 'Error: error message' );
     });
 
     it( "Method initRulesSetting SHOULD set correct values WHEN the product feed rules setting is found", () => {
@@ -123,6 +143,23 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.url.isValidUrl ).toBeTruthy();
         expect( underTest.rulesSetting.urls.length ).toBe( 0 );
         expect( underTest.isLoading ).toBeFalsy();
+    });
+
+    it( "Method initRulesSetting SHOULD set correct values WHEN an error occurred during loading", () => {
+        // given
+        const error: any = { message : 'error message' };
+        spyOn( mockCreativeService, 'getProductFeedRulesSetting' ).and.returnValue( throwError( error ) );
+        spyOn( underTest, 'setErrorMessage' ).and.stub();
+
+        // when
+        underTest.initRulesSetting();
+
+        // then
+        expect( underTest.url.url ).toBe( '' );
+        expect( underTest.url.isValidUrl ).toBeTruthy();
+        expect( underTest.rulesSetting.urls.length ).toBe( 0 );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.setErrorMessage ).toHaveBeenCalledWith( 'Error: error message' );
     });
 
     it( "Method addUrl SHOULD set correct values WHEN url is invalid", () => {

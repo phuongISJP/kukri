@@ -42,7 +42,13 @@ export class RulesSettingComponent implements OnInit {
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
                         this.isLoading = false;
-                    });
+                    },
+                    ( error: Response ) => {
+                        const errors: any = error;
+                        this.setErrorMessage( `Error: ${errors.message}` );
+                        this.isLoading = false;
+                    }
+                );
             }
         );
     }
@@ -57,6 +63,11 @@ export class RulesSettingComponent implements OnInit {
                 urls.forEach( url => {
                     this.rulesSetting.urls.push( new Url( url, true ) );
                 });
+                this.isLoading = false;
+            },
+            ( error: Response ) => {
+                const errors: any = error;
+                this.setErrorMessage( `Error: ${errors.message}` );
                 this.isLoading = false;
             });
     }
