@@ -54,7 +54,7 @@ describe( 'RulesSettingComponent Test', () => {
         inject( [ActivatedRoute, CampaignService, CreativeService],
         (
             activatedRoute: ActivatedRoute,
-            campaignService: CampaignService, 
+            campaignService: CampaignService,
             creativeService: CreativeService
         ) => {
             underTest = new RulesSettingComponent( activatedRoute, campaignService, creativeService );
@@ -74,7 +74,6 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
         expect( underTest.initRulesSetting ).toHaveBeenCalled();
         expect( underTest.resetMessage ).toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
     });
 
     it( 'Method loadCampaignDetails SHOULD set correct values WHEN called', () => {
@@ -91,6 +90,7 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.campaignId ).toBe( campaignId );
         expect( mockCampaignService.getCampaignName ).toHaveBeenCalledWith( campaignId );
         expect( underTest.campaignName ).toBe( campaignName );
+        expect( underTest.isLoading ).toBeFalsy();
     });
 
     it( "Method initRulesSetting SHOULD set correct values WHEN the product feed rules setting is found", () => {
@@ -108,6 +108,7 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.rulesSetting.urls[0].isValidUrl ).toBeTruthy();
         expect( underTest.rulesSetting.urls[1].url ).toBe( url2 );
         expect( underTest.rulesSetting.urls[1].isValidUrl ).toBeTruthy();
+        expect( underTest.isLoading ).toBeFalsy();
     });
 
     it( "Method initRulesSetting SHOULD set correct values WHEN the product feed rules setting is not found", () => {
@@ -121,38 +122,41 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.url.url ).toBe( '' );
         expect( underTest.url.isValidUrl ).toBeTruthy();
         expect( underTest.rulesSetting.urls.length ).toBe( 0 );
+        expect( underTest.isLoading ).toBeFalsy();
     });
 
-    it( "Method addUrl SHOULD do nothing WHEN url is including", () => {
+    it( "Method addUrl SHOULD set correct values WHEN url is invalid", () => {
         // given
         underTest.url = new Url( url1, true );
+        spyOn( underTest, 'validateUrl' ).and.returnValue( false );
         underTest.rulesSetting = new RulesSetting();
-        underTest.rulesSetting.urls = [ new Url( url1, true ) ];
+        underTest.rulesSetting.urls = [];
+
+
+        // when
+        underTest.addUrl();
+
+        // then
+        expect( underTest.url.url ).toBe( url1 );
+        expect( underTest.url.isValidUrl ).toBeFalsy();
+        expect( underTest.validateUrl ).toHaveBeenCalledWith( url1 );
+        expect( underTest.rulesSetting.urls.length ).toBe( 0 );
+    });
+
+    it( "Method addUrl SHOULD set correct values WHEN url is valid", () => {
+        // given
+        underTest.url = new Url( url2, true );
+        spyOn( underTest, 'validateUrl' ).and.returnValue( true );
+        underTest.rulesSetting = new RulesSetting();
+        underTest.rulesSetting.urls = [];
 
         // when
         underTest.addUrl();
 
         // then
         expect( underTest.rulesSetting.urls.length ).toBe( 1 );
-        expect( underTest.rulesSetting.urls[0].url ).toBe( url1 );
+        expect( underTest.rulesSetting.urls[0].url ).toBe( url2 );
         expect( underTest.rulesSetting.urls[0].isValidUrl ).toBeTruthy();
-    });
-
-    it( "Method addUrl SHOULD set correct values WHEN url is not including", () => {
-        // given
-        underTest.url = new Url( url2, true );
-        underTest.rulesSetting = new RulesSetting();
-        underTest.rulesSetting.urls = [ new Url( url1, true ) ];
-
-        // when
-        underTest.addUrl();
-
-        // then
-        expect( underTest.rulesSetting.urls.length ).toBe( 2 );
-        expect( underTest.rulesSetting.urls[0].url ).toBe( url1 );
-        expect( underTest.rulesSetting.urls[0].isValidUrl ).toBeTruthy();
-        expect( underTest.rulesSetting.urls[1].url ).toBe( url2 );
-        expect( underTest.rulesSetting.urls[1].isValidUrl ).toBeTruthy();
         expect( underTest.url.url ).toBe( '' );
         expect( underTest.url.isValidUrl ).toBeTruthy();
     });

@@ -9,7 +9,6 @@ export class Url {
     }
 }
 
-
 export class RulesSetting {
 
     public urls: Url[];

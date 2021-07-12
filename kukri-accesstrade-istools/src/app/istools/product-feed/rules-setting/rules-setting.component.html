@@ -21,6 +21,7 @@
                         <label class="col-xs-3 col-md-2">{{"URL should start with" | translate}}</label>
                         <div class="col-xs-3 col-md-3">
                             <input type="text" class="form-control" name="url" [(ngModel)]="url.url" #value="ngModel">
+                            <p *ngIf="!url.isValidUrl" class="text-danger text-left xmedium">{{"invalid Url format" | translate}}</p>
                         </div>
                         <div class="col-xs-2 col-md-1">
                             <button type="button" class="btn btn-success fa fa-plus icon small" title="Add" (click)="addUrl()"></button>
@@ -30,7 +31,7 @@
                         <label class="col-xs-3 col-md-2"></label>
                         <div class="col-xs-3 col-md-3">
                             <input type="text" class="form-control" name="url{{i}}" [(ngModel)]="url.url" #value="ngModel">
-                            <p *ngIf="!url.isValidUrl" class="text-danger text-left xmedium">{{"invalid Url format" | translate}}</p></div>
+                        </div>
                         <div class="col-xs-2 col-md-1">
                             <button type="button" class="btn btn-danger fa fa-minus icon small" title="{{'Remove' | translate}}" (click)="deleteUrl(url.url)"></button>
                         </div>

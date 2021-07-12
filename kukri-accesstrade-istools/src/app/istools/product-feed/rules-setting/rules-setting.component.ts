@@ -1,10 +1,10 @@
-import { HttpErrorResponse } from "@angular/common/http";
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
-import { Observable, forkJoin } from "rxjs";
 import { urlRegex } from '../../../shared/constants';
 import { RulesSetting, Url } from '../../../shared/models';
 import { CampaignService, CreativeService } from '../../../shared/services';
+
+const urlLimitLength: number = 513;
 
 @Component( {
     templateUrl: './rules-setting.component.html'
@@ -28,28 +28,28 @@ export class RulesSettingComponent implements OnInit {
             private creativeService: CreativeService ) { }
 
     ngOnInit(): void {
-        this.isLoading = true;
         this.loadCampaignDetails();
         this.initRulesSetting();
         this.resetMessage();
-        this.isLoading = false;
     }
 
     loadCampaignDetails() {
+        this.isLoading = true;
         this.route.params.subscribe(
             parameter => {
                 this.campaignId = parameter[ 'campaignId' ];
                 this.campaignService.getCampaignName( this.campaignId ).subscribe(
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
+                        this.isLoading = false;
                     });
             }
         );
     }
 
     initRulesSetting() {
+        this.isLoading = true;
         this.url = new Url( '', true );
-
         this.rulesSetting = new RulesSetting();
         this.rulesSetting.urls = [];
         this.creativeService.getProductFeedRulesSetting( this.campaignId )
@@ -57,12 +57,14 @@ export class RulesSettingComponent implements OnInit {
                 urls.forEach( url => {
                     this.rulesSetting.urls.push( new Url( url, true ) );
                 });
+                this.isLoading = false;
             });
     }
 
     addUrl() {
-        for (let i = 0; i < this.rulesSetting.urls.length; i++) {
-            if ( this.rulesSetting.urls[i].url == this.url.url ) return;
+        if ( !this.validateUrl( this.url.url ) ) {
+            this.url.isValidUrl = false;
+            return;
         }
         this.rulesSetting.urls.push( new Url( this.url.url, true ) );
         this.url = new Url( '', true );
@@ -81,7 +83,7 @@ export class RulesSettingComponent implements OnInit {
     }
 
     validateUrl( url: string ): boolean {
-        return url != null && url.length < 513 && new RegExp( urlRegex ).test( url );
+        return url != null && url.length < urlLimitLength && new RegExp( urlRegex ).test( url );
     }
 
     updateUrls() {
