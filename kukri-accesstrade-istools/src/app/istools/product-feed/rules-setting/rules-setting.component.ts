@@ -111,18 +111,18 @@ export class RulesSettingComponent implements OnInit {
             }
         });
         if ( isValidAll ) {
+            this.isLoading = false;
             this.creativeService.upsertProductFeedRulesSetting( this.campaignId, urls )
                 .subscribe(() => {
                     this.setSuccessMessage( 'Updated successfully' );
-                    this.isLoading = false;
                 },
                 ( error: Response ) => {
                     const errors: any = error;
                     this.setErrorMessage( `Error: ${errors.message}` );
-                    this.isLoading = false;
                 });
+        } else {
+            this.isLoading = false;
         }
-        this.isLoading = false;
     }
 
     setSuccessMessage( message: string ) {
