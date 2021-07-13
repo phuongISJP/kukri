@@ -98,7 +98,6 @@ export class RulesSettingComponent implements OnInit {
     }
 
     updateUrls() {
-        this.isLoading = true;
         let isValidAll: boolean = true;
         const urls: string[] = [];
         this.rulesSetting.urls.forEach( url => {
@@ -111,17 +110,17 @@ export class RulesSettingComponent implements OnInit {
             }
         });
         if ( isValidAll ) {
-            this.isLoading = false;
+            this.isLoading = true;
             this.creativeService.upsertProductFeedRulesSetting( this.campaignId, urls )
                 .subscribe(() => {
                     this.setSuccessMessage( 'Updated successfully' );
+                        this.isLoading = false;
                 },
                 ( error: Response ) => {
                     const errors: any = error;
                     this.setErrorMessage( `Error: ${errors.message}` );
+                    this.isLoading = false;
                 });
-        } else {
-            this.isLoading = false;
         }
     }
 
