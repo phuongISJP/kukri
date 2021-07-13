@@ -7,3 +7,4 @@ export * from './integration';
 export * from './referral';
 export * from './affiliation';
 export * from './brand-bidding';
+export * from './product-feed';
