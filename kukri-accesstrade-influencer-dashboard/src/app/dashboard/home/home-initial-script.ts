@@ -5,8 +5,6 @@ export const initialize = () => {
         // Tooltip
         $('[data-toggle="tooltip"]').tooltip();
 
-        // $('#searchModal').modal('show');
-
         $('.widgets').text($(window).width());
         $(window).resize(function () {
             $('.widgets').text($(this).width());
