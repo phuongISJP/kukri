@@ -3,8 +3,7 @@ import { influencerDashboardUrl } from '../shared/constants';
 
 @Component({
   selector: 'app-user-redirection',
-  templateUrl: './user-redirection.component.html',
-  styleUrls: ['./user-redirection.component.css']
+  templateUrl: './user-redirection.component.html'
 })
 export class UserRedirectionComponent implements OnInit {
 
