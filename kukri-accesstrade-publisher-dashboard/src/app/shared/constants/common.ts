@@ -9,7 +9,8 @@ export const availableLanguages: Item[] = [
     { name: "id", value: "Bahasa Indonesia" },
     { name: "ja", value: "日本語" },
     { name: "th", value: "ภาษาไทย" },
-    { name: "vi", value: "Tiếng Việt" }
+    { name: "vi", value: "Tiếng Việt" },
+    { name: "zh_TW", value: "繁體中文" }
 ];
 
 export const defaultLanguageByCountryCode: Item[] = [
@@ -17,7 +18,8 @@ export const defaultLanguageByCountryCode: Item[] = [
     { name: "th", value: "th" },
     { name: "id", value: "id" },
     { name: "sg", value: "en" },
-    { name: "my", value: "en" }
+    { name: "my", value: "en" },
+    { name: "tw", value: "zh_TW" }
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
