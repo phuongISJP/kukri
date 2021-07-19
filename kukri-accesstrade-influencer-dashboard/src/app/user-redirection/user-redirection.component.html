@@ -1,2 +1,30 @@
-<p>{{signInUrl}}</p>
-<button class="btn button-item ml-2 edit-button text-white" clip="{{signInUrl}}">this is the button</button>
+<div class="main-content active" role="main">
+    <div class="container max-mob-size bg-white px-0">
+        <!--Content Start-->
+        <section class="direction-cont align-middle relative text-center pt-6">
+            <div class="inner w-75 absolute">
+                <div class="at-logo imgCont text-center mx-auto mb-3 mb-md-4">
+                    <img src="assets/images/AT_logo.png" alt="">
+                </div>
+                <div class="hatory imgCont text-center mx-auto mb-3 d-inline-block">
+                    <img src="assets/images/AT_hatori_direction.svg" alt="">
+                </div>
+                <div class="header text-center px-3 mb-5">
+                    <h1 class="h3">You’re almost there!</h1>
+                    <p class="text-secondary">To make sure you have the best experience, please copy the link below then open it in Chrome or Safari instead.</p>
+                </div>
+            </div>
+            <div class="buttonCont fixed-bottom">
+                <div class="share-cont bg-white max-mob-size p-3 mx-auto">
+                    <div class="bg-medium-light form-group relative over-hidden align-items-center border rounded-circle px-3 mb-2 d-flex">
+                        <i class="fa fa-link"></i>
+                        <input type="text" value="{{signInUrl}}" clip="{{signInUrl}}" class="form-control limit-text-1" readonly>
+                    </div>
+
+                    <span class="copy btn btn-block btn-primary rounded-circle" clip="{{signInUrl}}" ontouchstart>Copy URL</span>
+                </div>
+            </div>
+        </section>
+        <!--Content End-->
+    </div>
+</div>
