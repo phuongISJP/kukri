@@ -362,7 +362,7 @@ a {
 }
 
 .max-mob-size {
-    max-width: 640px;
+    max-width: 640px !important;
 }
 .main-content {
     height: calc(100vh);
