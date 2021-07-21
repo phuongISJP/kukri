@@ -1,5 +1,6 @@
 import { Item } from "../models/common/item.model";
 
+export const influencerDashboardUrl = 'https://influencer.accesstrade.global/#/';
 export const documentUrl: string = 'https://accesstrade.global/';
 export const availableLanguages: Item<string>[] = [
     { name: "en", value: "English" },

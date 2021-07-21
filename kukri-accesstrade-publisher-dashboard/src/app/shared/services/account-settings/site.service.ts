@@ -94,6 +94,10 @@ export class SiteService {
         return trackingUrl;
     }
 
+    isAccessibleUrl( siteUrl: string ): Observable<boolean> {
+        return this.apiService.getDataAndExtractDataWithoutJwt(`/accessible/site/url?siteUrl=${siteUrl}`);
+    }
+
     private updateQueryStringParameter( uri: string, key: string, value: string ) {
         if ( !uri ) {
             return '';

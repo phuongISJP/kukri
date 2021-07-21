@@ -19,6 +19,7 @@ export class ConversionReportConditionsForDownload {
     public publisherAgencyId: number;
     public conversionStatuses: string[];
     public countryCode: string;
+    public publisherType: string;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

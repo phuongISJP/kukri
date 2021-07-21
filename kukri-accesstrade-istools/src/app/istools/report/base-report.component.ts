@@ -36,11 +36,12 @@ import {
     periodExportLocalizationNames,
     publisherElementId,
     publisherPlaceHolder,
+    publisherTypes,
     ResponseStatusCodes,
     siteElementId,
     sitePlaceHolder,
     staffAccountSettingPage,
-    tablePageSizes
+    tablePageSizes,
 } from '../../shared/constants';
 import {
     CampaignService,
@@ -54,7 +55,8 @@ import {
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    SiteService
+    SiteService,
+    PermissionService
 } from '../../shared/services';
 import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
@@ -69,6 +71,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     countries: Country[] = [];
     selectedCountry: Country;
     defaultItem: Item = notSelectedItem;
+    publisherTypes = publisherTypes;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasMerchantChildren: boolean = hasMerchantChildren;
@@ -119,6 +122,9 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     isLoading: boolean;
     isFailed: boolean;
     selectedCountryCode: string = "";
+    staffCountryCode: string;
+    isPublisherTypeSelectionEnabled: boolean;
+    globalCountryCode: string;
 
     // Google charts table
     reportItems: M[];
@@ -141,6 +147,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     isShowDownloadInformationPopup: boolean = false;
     isShowDownloadFailPopup: boolean = false;
     isShowEmailUpdatePopup: boolean = false;
+    isAllCountryDataAccessPermitted: boolean = false;
 
     downloadConfirmationPopupConfiguration = new PopupConfiguration();
     downloadInformationPopupConfiguration = new PopupConfiguration();
@@ -159,7 +166,8 @@ export class BaseReportComponent<M, C extends ReportConditions> {
         protected checkboxService: CheckboxService,
         protected publisherAgencyService: PublisherAgencyService,
         protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected emailService: EmailService,
+        protected permissionService: PermissionService) {
     }
 
     getActiveCountriesAndSetDefaultSelectedCountryCode(): void {
@@ -498,5 +506,44 @@ export class BaseReportComponent<M, C extends ReportConditions> {
 
     confirmDownloadFailPopup() {
         this.isShowDownloadFailPopup = false;
+    }
+
+    setPublisherTypeSelectionValue(): void {
+        forkJoin(
+            [this.permissionService.isAllCountryDataAccessPermitted(),
+            this.countryService.getStaffCountryCode()] ).subscribe(
+            ( data: any[] ) => {
+                this.isAllCountryDataAccessPermitted = data[0];
+                this.staffCountryCode = data[1];
+                this.checkPublisherType();
+            });
+    }
+
+    checkPublisherType() {
+        this.isPublisherTypeSelectionEnabled = 
+            this.staffCountryCode == this.globalCountryCode
+            || ( this.isAllCountryDataAccessPermitted
+                    && this.selectedCountryCode == this.globalCountryCode );
+    }
+
+    enablePublisherType() {
+        if ( this.isCountrySelectionEnabled ) {
+            this.getGlobalCountryCode();
+            this.setPublisherTypeSelectionValue();
+        } else {
+            this.isPublisherTypeSelectionEnabled = false;
+        }
+    }
+
+    setPublisherType() {
+        this.conditions.selectedPublisherType = publisherTypes[0].value;
+        this.checkPublisherType();
+    }
+
+    getGlobalCountryCode() {
+        this.countryService.getGlobalCountryCode().subscribe(
+            ( globalCountryCode: string ) => {
+                this.globalCountryCode = globalCountryCode;
+            });
     }
 }

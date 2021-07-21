@@ -71,6 +71,8 @@ export class ReportService {
 
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters );
+
         return this.apiService.getData( `/v1/staff/reports/conversion?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -107,6 +109,8 @@ export class ReportService {
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
 
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
 
         return this.apiService.getData( `/v1/staff/reports/campaign?${parameters.join( apiParamSeparator )}` );
     }
@@ -145,6 +149,8 @@ export class ReportService {
 
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
 
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
+
         return this.apiService.getData( `/v1/staff/reports/daily?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -172,7 +178,7 @@ export class ReportService {
         this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
         this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters );
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
-
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -190,6 +196,7 @@ export class ReportService {
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);
+        this.createPublisherTypeParameter(conditions.selectedPublisherType, parameters);
 
         return this.apiService.getData( `/v1/staff/reports/email?${parameters.join( apiParamSeparator )}` );
     }
@@ -735,6 +742,20 @@ export class ReportService {
     }
 
     /**
+     * Create global publisher parameter.
+     *
+     * @param {string} globalPublisher
+     *          given global publisher
+     * @param {string[]} parameters
+     *          the collected parameters
+     */
+    createPublisherTypeParameter( publisherType: string, parameters: string[] ) {
+        if ( publisherType ) {
+            parameters.push( `publisherType=${publisherType}` );
+        }
+    }
+
+    /**
      * Use toFixed function to round number
      * @param {({[index: number]: Object } | any[][])} report
      * @param {number} fractionalDigitCount - the number of number want to round
@@ -813,6 +834,8 @@ export class ReportService {
 
         conversionReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
+        conversionReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
+
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/conversion/async-export', conversionReportConditionsForDownload );
     }
 
@@ -851,6 +874,8 @@ export class ReportService {
 
         campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
+        campaignReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
+
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/campaign/async-export', campaignReportConditionsForDownload );
     }
 
@@ -882,7 +907,7 @@ export class ReportService {
         siteReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
         siteReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
-
+        siteReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/site/async-export', siteReportConditionsForDownload );
     }
 }

@@ -22,6 +22,7 @@ import {
     ReportService,
     SiteService,
     EmailService,
+    PermissionService,
     notSelectedItem,
     maxOneYearPeriod,
     EmailType,
@@ -93,6 +94,10 @@ class MockReportService {
     }
 };
 
+class MockPermissionService {
+
+};
+
 describe( "PublisherOnboardingEmailReportComponent Test", () => {
     let underTest: PublisherOnboardingEmailReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -112,6 +117,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
     const mockCountryService = new MockCountryService();
     const mockReportService = new MockReportService();
     const mockEmailService = new MockEmailService();
+    const mockPermissionService = new MockPermissionService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -133,6 +139,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
                 { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: EmailService, useValue: mockEmailService },
+                { provide: PermissionService, useValue: mockPermissionService },
             ]
         });
     });
@@ -141,7 +148,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
         MerchantAccountService, PublisherAccountService,
         CampaignService, SiteService, ReportService, GoogleChartsService,
-        CategoryService, CountryService],
+        CategoryService, CountryService, PermissionService],
         ( dateRangePickerService: DateRangePickerService,
             momentService: MomentService,
             localizationService: LocalizationService,
@@ -158,12 +165,13 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
             categoryService: CategoryService,
             publisherAgencyService: PublisherAgencyService,
             countryService: CountryService,
-            emailService: EmailService) => {
+            emailService: EmailService,
+            permissionService: PermissionService) => {
             underTest = new PublisherOnboardingEmailReportComponent( dateRangePickerService, momentService,
                 localizationService, fileService, checkboxService, checkboxFilterPipe,
                 itemValuesPipe, merchantAccountService, publisherAccountService,
                 campaignService, siteService, reportService, googleChartsService,
-                categoryService, publisherAgencyService, countryService, emailService );
+                categoryService, publisherAgencyService, countryService, emailService, permissionService );
         }) );
 
     it( "Method ngOnInit SHOULD call correct methods WHEN called", () => {
@@ -175,6 +183,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "loadPublisherAgency" ).and.stub();
+        spyOn( underTest, 'enablePublisherType' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -185,6 +194,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, maxOneYearPeriod );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toBe( notSelectedItem );
+        expect( underTest.enablePublisherType ).toHaveBeenCalled();
     });
 
     it( "Method initConditions SHOULD set correct conditions WHEN called", () => {

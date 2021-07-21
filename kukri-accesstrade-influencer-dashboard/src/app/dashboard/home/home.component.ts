@@ -1,5 +1,4 @@
-import { fadeInOutAnimation } from '../../shared/animations/index';
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Inject, OnInit } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
 import {
     PublisherAccountService,
@@ -19,15 +18,14 @@ import {
     localStorageName
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { initialize as initializeScript } from './home-initial-script'
 
 @Component( {
     templateUrl: 'home.component.html',
     styleUrls: ['./home.component.css', '../product-search/search-box.css'],
-    animations: [fadeInOutAnimation],
-    host: { '[@fadeInOutAnimation]': '' }
 })
 
-export class HomeComponent extends BaseComponent implements OnInit {
+export class HomeComponent extends BaseComponent implements OnInit, AfterViewInit {
     readonly blogSlideConfig: any = {
         infinite: true,
         speed: 300,
@@ -63,6 +61,10 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.initConditions();
         this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
         this.getSummaryReport();
+    }
+
+    ngAfterViewInit() {
+        initializeScript();
     }
 
     public openSearch() {

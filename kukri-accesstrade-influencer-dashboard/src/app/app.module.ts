@@ -14,6 +14,7 @@ import {
 } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { DashboardModule } from './dashboard/dashboard.module';
+import { UserRedirectionModule } from './user-redirection/user-redirection.module';
 import {
     CustomErrorHandler,
     ErrorLogService,
@@ -46,6 +47,7 @@ import { SignInModule } from './sign-in/sign-in.module';
         RouterModule.forRoot(routes,{ useHash:true}),
         DashboardModule,
         SignInModule,
+        UserRedirectionModule,
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,

@@ -8,3 +8,4 @@ export * from './individual-account.model';
 export * from './country.model';
 export * from './onboarding-task-progress.model';
 export * from './currency.model';
+export * from './country-detail.model';

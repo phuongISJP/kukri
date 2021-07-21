@@ -29,7 +29,8 @@ import {
     SiteReportConditions,
     SiteReportItem,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
@@ -123,6 +124,10 @@ class MockEmailService {
 
 };
 
+class MockPermissionService {
+
+};
+
 describe('SiteReportComponent Test', () => {
   let underTest: SiteReportComponent;
   const mockDateRangePickerService = new MockDateRangePickerService();
@@ -142,7 +147,7 @@ describe('SiteReportComponent Test', () => {
   const mockPublisherAgencyService = new MockPublisherAgencyService();
   const mockCountryService = new MockCountryService();
   const mockEmailService = new MockEmailService();
-
+  const mockPermissionService = new MockPermissionService();
   const zoneId = 'Asia/Jakarta';
 
   beforeEach(() => {
@@ -165,6 +170,7 @@ describe('SiteReportComponent Test', () => {
             { provide: PublisherAgencyService, useValue: mockPublisherAgencyService },
             { provide: CountryService, useValue: mockCountryService },
             { provide: EmailService, useValue: mockEmailService },
+            { provide: PermissionService, useValue: mockPermissionService },
             ]
     });
   });
@@ -172,7 +178,7 @@ describe('SiteReportComponent Test', () => {
     beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
-            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, CountryService, EmailService ],
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, CountryService, EmailService, PermissionService ],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
@@ -180,9 +186,9 @@ describe('SiteReportComponent Test', () => {
           googleChartsService: GoogleChartsService, categoryService: CategoryService, checkboxService: CheckboxService,
           itemValuesPipe: ItemValuesPipe, publisherAgencyService: PublisherAgencyService,
           countryService: CountryService,
-          emailService: EmailService) => {
+          emailService: EmailService, permissionService: PermissionService) => {
           underTest = new SiteReportComponent( dateRangePickerService, momentService, localizationService, fileService, checkboxFilterPipe, merchantAccountService, publisherAccountService, campaignService,
-              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, countryService, emailService );
+              siteService, reportService, googleChartsService, categoryService, checkboxService, publisherAgencyService, itemValuesPipe, countryService, emailService, permissionService );
       } ) );
 
   it('Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -222,6 +228,7 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
       spyOn( underTest, 'loadPublisherAgency' ).and.stub();
+      spyOn( underTest, 'enablePublisherType' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -238,6 +245,7 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.conversionStatuses ).toEqual( checkboxes );
       expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
       expect( underTest.selectedPublisherAgency).toEqual( notSelectedItem );
+      expect( underTest.enablePublisherType ).toHaveBeenCalled();
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {

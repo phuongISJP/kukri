@@ -74,14 +74,12 @@ export class ProductComponent extends BaseComponent implements OnInit {
     processShareUrl() {
         this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl, this.productDetails.campaignId )
         .subscribe( ( shorterUrl: string ) => {
-            this.ngNavigatorShareService.share({
-                title: this.productDetails.name,
-                url: shorterUrl
-            }).then(() => {
-                return;
-            }).catch((error) => {
-                console.log( 'Error occurs while sharing in: ' + error );
-            });
+            if (this.isCreative()) {
+                var file = this.convertToFile(this.productDetails.base64EncodedImage);
+                this.share(shorterUrl, file);
+            } else {
+                this.share(shorterUrl, []);
+            }
         });
     }
 
@@ -106,4 +104,34 @@ export class ProductComponent extends BaseComponent implements OnInit {
     navigatePageNotFound() {
         this.router.navigate( ['/dashboard/404'] );
     }
+
+    isCreative(): boolean {
+        return this.productDetails.price == 0;
+    }
+
+    share(shorterUrl: string, files: any[]) {
+        this.ngNavigatorShareService.share({
+            title: '',
+            url: shorterUrl,
+            files: files
+        }).then(() => {
+            return;
+        }).catch((error) => {
+            console.log( 'Error occurs while sharing in: ' + error );
+        });
+    }
+
+    convertToFile(base64EncodedImage) {
+        if (base64EncodedImage != null) {
+            const byteString = window.atob(base64EncodedImage);
+            const arrayBuffer = new ArrayBuffer(byteString.length);
+            const int8Array = new Uint8Array(arrayBuffer);
+            for (let i = 0; i < byteString.length; i++) {
+                int8Array[i] = byteString.charCodeAt(i);
+            }
+            const blob = new Blob([int8Array], { type: 'image/png' });
+            return [new File([blob], 'image.jpg', {type: 'image/jpeg'})];
+        }
+        return [];
+     }
 }

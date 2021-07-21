@@ -14,7 +14,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SiteService,
-    EmailService
+    EmailService,
+    PermissionService
 } from "../../../shared/services";
 import {
     apiParamValueSeparator,
@@ -58,15 +59,17 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         protected publisherAgencyService: PublisherAgencyService,
         private itemValuesPipe: ItemValuesPipe,
         protected countryService: CountryService,
-        protected emailService: EmailService) {
+        protected emailService: EmailService,
+        protected permissionService: PermissionService) {
         super( dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService, checkboxService,
-            publisherAgencyService, countryService, emailService );
+            publisherAgencyService, countryService, emailService, permissionService );
     }
 
     ngOnInit(): void {
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+        this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
         this.loadNonEmptySiteTypes();
