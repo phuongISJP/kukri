@@ -752,5 +752,5 @@
   "Analyze": "分析",
   "Approval Rate": "交易確認通過率",
   "Transaction Amount": "商品銷售額",
-  "No insight is found for these criteria at the moment.": "沒有從數據中發現任何洞察"
+  "noInsightIsFoundMessage": "沒有從數據中發現任何洞察\n可能的原因有2種\n1. 由於您所選期間內的點擊和交易數量太少，AI optimizer無法生成數據洞察。\n    請重新選擇期間後再試一次。\n2. 由於現有數據量的不足，AI optimizer無法洞察現有數據對您所選的KPI表現的影響。\n    請添加UTM/TARGET/OPT標籤到推廣網址來提供更多的數據給AI optimizer。"
 }

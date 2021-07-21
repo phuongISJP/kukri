@@ -1,4 +1,4 @@
-export const aiOptimizerMinDate: string = '2021-01-01';
+export const aiOptimizerMinDate: string = '2021-06-01';
 export const periodFrom: number = 30;
 export const periodTo: number = 1;
 export const decisionTreeMaxFontSize: number = 20;
