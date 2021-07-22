@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError, of } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
 import { env } from '../../../../environments/environment';
 import { apiRequestHeader, localStorageName } from '../../constants';
