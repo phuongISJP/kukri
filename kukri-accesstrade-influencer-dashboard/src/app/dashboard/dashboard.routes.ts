@@ -9,6 +9,7 @@ import { BankAccountRoutes } from './bank-account/bank-account.routes';
 import { ReportsRoutes } from './reports/reports.routes';
 import { ProductResultRoutes } from './product-result/product-result.routes';
 import { PageNotFoundRoutes } from './page-not-found/page-not-found.routes';
+import { BrandRoutes } from './brand/brand.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -22,6 +23,7 @@ export const DashboardRoutes: Route[] = [
             ...ReportsRoutes,
             ...ProductResultRoutes,
             ...PageNotFoundRoutes,
+            ...BrandRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent
