@@ -132,29 +132,29 @@
 
         <!--Content Start-->
         <section class="dashboard p-3 pt-6">
-            <div class="row text-white mxm-2">
+            <div class="row text-white mxm-2" *ngIf="engagementSummaryReport">
                 <div class="col-12 mb-2 px-1">
                     <div class="bg-info border border-primary card align-items-center py-3 flex-row d-flex">
                         <div class="list flex-fill border-right">
                             <label class="mb-1 mb-md-0 d-flex">
                                 <i class="ico fas fa-eye fa-inverse fa-fw"></i>
-                                <span>Views</span>
+                                <span>{{ 'Views' | translate }}</span>
                             </label>
-                            <div class="h4 limit-text-1">7,356</div>
+                            <div class="h4 limit-text-1">{{engagementSummaryReport.views}}</div>
                         </div>
                         <div class="list flex-fill border-right">
                             <label class="mb-1 mb-md-0 d-flex">
                                 <i class="ico fa fa-send fa-inverse fa-fw"></i>
-                                <span>Click</span>
+                                <span>{{ 'Clicks' | translate }}</span>
                             </label>
-                            <div class="h4 limit-text-1">15,323</div>
+                            <div class="h4 limit-text-1">{{engagementSummaryReport.clicks}}</div>
                         </div>
                         <div class="list flex-fill">
                             <label class="mb-1 mb-md-0 d-flex">
                                 <i class="ico fas fa-chart-line fa-inverse fa-fw"></i>
-                                <span>Sales</span>
+                                <span>{{ 'Sales' | translate }}</span>
                             </label>
-                            <div class="h4 limit-text-1">113,354</div>
+                            <div class="h4 limit-text-1">{{engagementSummaryReport.sales}}</div>
                         </div>
                     </div>
                 </div>
@@ -163,9 +163,9 @@
                         <div class="list">
                             <label class="align-items-center mb-1 mb-md-0 d-flex">
                                 <i class="ico fas fa-clock fa-inverse fa-fw"></i>
-                                <span>Pending</span>
+                                <span>{{ 'Pending' | translate }}</span>
                                 <i class="fas fa-question-circle pointer ml-auto" data-toggle="tooltip" data-placement="top" title="Text pending here..."></i></label>
-                            <div class="h4 d-block">$24.00</div>
+                            <div class="h4 d-block">{{rewardSummaryReport.pending| price:countryCode}}</div>
                         </div>
                     </div>
                 </div>
@@ -174,176 +174,62 @@
                         <div class="list">
                             <label class="align-items-center mb-1 mb-md-0 d-flex">
                                 <i class="ico fas fa-check-circle fa-inverse fa-fw"></i>
-                                <span>Approved</span>
+                                <span>{{ 'Approved' | translate }}</span>
                             </label>
-                            <div class="h4 d-block">$302.00</div>
+                            <div class="h4 d-block">{{rewardSummaryReport.approved | price:countryCode}}</div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="ecommerce">
+        <section class="ecommerce" *ngIf="ecommerceBrands.length > 0">
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">E-commerce</h3>
-                <div id="ecommerce" class="my-list-slider text-center">
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_3.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Tripcarte</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_4.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_5.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_3.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Tripcarte</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_4.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_5.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
+                <div id="ecommerce" class="my-list-slider text-center" *ngFor="let brand of ecommerceBrands">
+                    <div class="list" >
+                        <a href="/dashboard/e-commerce/brand-details/{{brand.name}}" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="{{brand.imageUrl}}" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">{{brand.name}}</h6>
                         </a>
                     </div>
                 </div>
                 <div class="text-center">
-                    <a href="e_commerce_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                    <a href="/dashboard/e-commerce" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
                 </div>
             </div>
         </section>
 
-        <section class="finance">
+        <section class="finance" *ngIf="financialBrands.length > 0">
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">Financial</h3>
-                <div id="finance" class="my-list-slider text-center">
+                <div id="finance" class="my-list-slider text-center" *ngFor="let brand of financialBrands">
                     <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_3.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Tripcarte</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_4.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_5.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lambo</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_1.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Lazada</h6>
-                        </a>
-                    </div>
-                    <div class="list">
-                        <a href="brand_page.html" class="card p-2 d-block">
-                            <div class="imgCont mb-2"><img src="assets/images/brand_2.jpg" alt="" class="card-img"></div>
-                            <h6 class="font-sm card-title limit-text-1 mb-1">Best Buy World</h6>
+                        <a href="/dashboard/financial/brand-details/{{brand.name}}" class="card p-2 d-block">
+                            <div class="imgCont mb-2"><img src="{{brand.imageUrl}}" alt="" class="card-img"></div>
+                            <h6 class="font-sm card-title limit-text-1 mb-1">{{brand.name}}</h6>
                         </a>
                     </div>
                 </div>
                 <div class="text-center">
-                    <a href="financial_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                    <a href="/dashboard/financial" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
                 </div>
             </div>
         </section>
 
-        <section class="others pb-5">
+        <section class="others pb-5" *ngIf="othersBrands.length > 0">
             <div class="slide-small slide-padding py-3">
                 <h3 class="heading text-center mb-3">Others</h3>
-                <div id="others" class="my-list-slider">
+                <div id="others" class="my-list-slider" *ngFor="let brand of othersBrands">
                     <div class="list mb-2">
-                        <a href="detail_page.html">
-                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_1.jpg" alt="" class="card-img"></div>
-                            <h5 class="card-title limit-text-2 pr-2">Nintendo get a &20 big brands sales sneak peek</h5>
-                        </a>
-                    </div>
-                    <div class="list mb-2">
-                        <a href="detail_page.html">
-                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_2.jpg" alt="" class="card-img"></div>
-                            <h5 class="card-title limit-text-2 pr-2">MayDay hot sale up to 50% off and get 5% rewards on</h5>
-                        </a>
-                    </div>
-                    <div class="list mb-2">
-                        <a href="detail_page.html">
-                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_3.jpg" alt="" class="card-img"></div>
-                            <h5 class="card-title limit-text-2 pr-2">Member Day sale enjoy 15% off use code MAY15PER</h5>
-                        </a>
-                    </div>
-                    <div class="list mb-2">
-                        <a href="detail_page.html">
-                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_1.jpg" alt="" class="card-img"></div>
-                            <h5 class="card-title limit-text-2 pr-2">ShopMall up to 80% off buy any 3, get extra 15% rewards</h5>
-                        </a>
-                    </div>
-                    <div class="list mb-2">
-                        <a href="detail_page.html">
-                            <div class="imgCont rounded mb-3"><img src="assets/images/banner_2.jpg" alt="" class="card-img"></div>
-                            <h5 class="card-title limit-text-2 pr-2">ShopMall up to 80% off buy any 3, get extra 15% rewards</h5>
+                        <a href="/dashboard/others/brand-details/{{brand.name}}">
+                            <div class="imgCont rounded mb-3"><img src="{{brand.imageUrl}}" alt="" class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">{{brand.name}}</h5>
                         </a>
                     </div>
                 </div>
                 <div class="text-center">
-                    <a href="financial_page.html" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                    <a href="/dashboard/others" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
                 </div>
             </div>
         </section>

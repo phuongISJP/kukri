@@ -1,3 +1,4 @@
+import { CampaignService, SiteService } from 'src/app/shared/services';
 import { AfterViewInit, Component, ElementRef, Inject, OnInit } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
 import {
@@ -11,7 +12,8 @@ import {
     AcademyPost,
     RewardSummaryReport,
     EngagementSummaryReport,
-    SummaryReportConditions
+    SummaryReportConditions,
+    Brand
 } from '../../shared/models';
 import { Router } from '@angular/router';
 import {
@@ -42,12 +44,17 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
     zoneId: string;
     countryCode: string;
     conditions: SummaryReportConditions;
+    ecommerceBrands: Brand[] = [];
+    financialBrands: Brand[] = [];
+    othersBrands: Brand[] = [];
 
     constructor( private router: Router, private publisherAccountService: PublisherAccountService,
         private reportService: ReportService,
         private countryService: CountryService,
         private localStorageService: LocalStorageService,
-        private momentService: MomentService ) {
+        private momentService: MomentService,
+        private campaignService: CampaignService,
+        private siteService: SiteService ) {
         super();
     }
 
@@ -61,10 +68,10 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
         this.initConditions();
         this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
         this.getSummaryReport();
+        this.getCategoryCampaigns();
     }
 
     ngAfterViewInit() {
-        initializeScript();
     }
 
     public openSearch() {
@@ -90,5 +97,15 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
                     );
             }
         );
+    }
+
+    getCategoryCampaigns() {
+        const siteId = this.siteService.getCurrentSiteId();
+        this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe(( brandMap: Map<string, Brand[]> ) => {
+            this.ecommerceBrands = brandMap['E-Commerce'];
+            this.financialBrands = brandMap['Financial'];
+            this.othersBrands = brandMap['Others'];
+            initializeScript();
+        });
     }
 }
