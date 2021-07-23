@@ -7,3 +7,4 @@ export * from './social-auth-config';
 export * from './bank-account';
 export * from './report';
 export * from './site';
+export * from './category';

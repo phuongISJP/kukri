@@ -9,6 +9,7 @@ import { BankAccountModule } from './bank-account/bank-account.module';
 import { ReportsModule } from './reports/reports.module';
 import { DashboardComponent } from './dashboard.component';
 import { ToBeDoneComponent } from './to-be-done.component';
+import { CreativeSearchModule } from './creative/creative-search/creative-search.module';
 
 @NgModule( {
     imports: [
@@ -19,7 +20,8 @@ import { ToBeDoneComponent } from './to-be-done.component';
         PageNotFoundModule,
         ProductSearchModule,
         BankAccountModule,
-        ReportsModule
+        ReportsModule,
+        CreativeSearchModule
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]
