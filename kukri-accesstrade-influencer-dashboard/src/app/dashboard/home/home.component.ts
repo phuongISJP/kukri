@@ -1,5 +1,5 @@
 import { CampaignService, SiteService } from 'src/app/shared/services';
-import { AfterViewInit, Component, ElementRef, Inject, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
 import {
     PublisherAccountService,
@@ -27,7 +27,7 @@ import { initialize as initializeScript } from './home-initial-script'
     styleUrls: ['./home.component.css', '../product-search/search-box.css'],
 })
 
-export class HomeComponent extends BaseComponent implements OnInit, AfterViewInit {
+export class HomeComponent extends BaseComponent implements OnInit {
     readonly blogSlideConfig: any = {
         infinite: true,
         speed: 300,
@@ -71,9 +71,6 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
         this.getCategoryCampaigns();
     }
 
-    ngAfterViewInit() {
-    }
-
     public openSearch() {
         this.router.navigate( ['/dashboard/product-search'] );
     }
@@ -101,11 +98,15 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
 
     getCategoryCampaigns() {
         const siteId = this.siteService.getCurrentSiteId();
-        this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe(( brandMap: Map<string, Brand[]> ) => {
-            this.ecommerceBrands = brandMap['E-Commerce'];
-            this.financialBrands = brandMap['Financial'];
-            this.othersBrands = brandMap['Others'];
+        this.campaignService.getCampaignsAvailableForInfluencer( siteId ).subscribe( ( brandMap: any ) => {
+            this.ecommerceBrands = this.sortBrands( brandMap[ 'E-Commerce' ] );
+            this.financialBrands = this.sortBrands( brandMap[ 'Financial' ] );
+            this.othersBrands = this.sortBrands( brandMap[ 'Others' ] );
             initializeScript();
         });
+    }
+
+    private sortBrands(brands: Brand[]): Brand[] {
+        return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
     }
 }

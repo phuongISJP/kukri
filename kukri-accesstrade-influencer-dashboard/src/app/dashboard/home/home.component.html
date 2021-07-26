@@ -186,8 +186,8 @@
         <section class="ecommerce" *ngIf="ecommerceBrands.length > 0">
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">E-commerce</h3>
-                <div id="ecommerce" class="my-list-slider text-center" *ngFor="let brand of ecommerceBrands">
-                    <div class="list" >
+                <div id="ecommerce" class="my-list-slider text-center">
+                    <div class="list" *ngFor="let brand of ecommerceBrands">
                         <a href="/dashboard/e-commerce/brand-details/{{brand.name}}" class="card p-2 d-block">
                             <div class="imgCont mb-2"><img src="{{brand.imageUrl}}" alt="" class="card-img"></div>
                             <h6 class="font-sm card-title limit-text-1 mb-1">{{brand.name}}</h6>
@@ -203,8 +203,8 @@
         <section class="finance" *ngIf="financialBrands.length > 0">
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">Financial</h3>
-                <div id="finance" class="my-list-slider text-center" *ngFor="let brand of financialBrands">
-                    <div class="list">
+                <div id="finance" class="my-list-slider text-center">
+                    <div class="list" *ngFor="let brand of financialBrands">
                         <a href="/dashboard/financial/brand-details/{{brand.name}}" class="card p-2 d-block">
                             <div class="imgCont mb-2"><img src="{{brand.imageUrl}}" alt="" class="card-img"></div>
                             <h6 class="font-sm card-title limit-text-1 mb-1">{{brand.name}}</h6>
@@ -220,8 +220,8 @@
         <section class="others pb-5" *ngIf="othersBrands.length > 0">
             <div class="slide-small slide-padding py-3">
                 <h3 class="heading text-center mb-3">Others</h3>
-                <div id="others" class="my-list-slider" *ngFor="let brand of othersBrands">
-                    <div class="list mb-2">
+                <div id="others" class="my-list-slider">
+                    <div class="list mb-2" *ngFor="let brand of othersBrands">
                         <a href="/dashboard/others/brand-details/{{brand.name}}">
                             <div class="imgCont rounded mb-3"><img src="{{brand.imageUrl}}" alt="" class="card-img"></div>
                             <h5 class="card-title limit-text-2 pr-2">{{brand.name}}</h5>
