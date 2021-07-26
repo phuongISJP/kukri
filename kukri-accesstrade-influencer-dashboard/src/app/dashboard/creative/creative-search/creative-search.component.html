@@ -52,5 +52,5 @@
         </div>
     </div>
 </div>
-<app-e-commerce-creative-result *ngIf="selectedCampaignCategoryTypeIndex == 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [keyword]="keyword" #result></app-e-commerce-creative-result>
-<app-others-creative-result *ngIf="selectedCampaignCategoryTypeIndex != 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [keyword]="keyword" #result></app-others-creative-result>
+<app-e-commerce-creative-result *ngIf="selectedCampaignCategoryTypeIndex == 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" #result></app-e-commerce-creative-result>
+<app-others-creative-result *ngIf="selectedCampaignCategoryTypeIndex != 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" #result></app-others-creative-result>

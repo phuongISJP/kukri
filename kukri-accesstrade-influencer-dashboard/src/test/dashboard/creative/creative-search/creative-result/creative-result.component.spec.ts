@@ -2,7 +2,6 @@ import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { CampaignService, CreativeService, CreativeSummary, SiteService } from 'src/app';
 import { CreativeResultComponent } from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
-import { CreativeSearchComponent } from 'src/app/dashboard/creative/creative-search/creative-search.component';
 
 class MockCreativeService{
     findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {
@@ -45,21 +44,23 @@ describe( 'CreativeResultComponent', () => {
             underTest = new CreativeResultComponent( creativeService, campaignService, siteService );
     }) );
 
-    it( 'Method findData SHOULD find correct data WHEN called', () => {
+    it( 'Method findData SHOULD find correct data WHEN called', fakeAsync(() => {
         // given
+        underTest.selectedCampaignCategoryType = "Others";
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         let creativeSummaries = [{brandName:"name1", creatives:[{id:1, groupName:"groupName", groupDescription:"groupDescription", imageUrl: "imageUrl"}]}];
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue(of(creativeSummaries));
-        let campaigns = [{id:1, name:"name1", imageUrl:"imageUrl1"}, {id:2, name:"name2", imageUrl:"imageUrl2"}];
+        let campaigns = {"Others" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(of(campaigns));
 
         // when
         underTest.findData();
+        tick();
 
         // then
         expect( underTest.creativeSummaries ).toBe( creativeSummaries );
         expect( underTest.brands.get("name1") ).toEqual( "imageUrl1" );
         expect( underTest.brands.get("name2") ).toEqual( "imageUrl2" );
-    });
+    }));
 });

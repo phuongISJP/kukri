@@ -3,6 +3,7 @@ import { forkJoin } from "rxjs";
 import { BaseComponent, CampaignService, CreativeService, CreativeSummary, ProductService, SiteService } from "src/app/shared";
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
+    @Input() selectedCampaignCategoryType;
     @Input() selectedCampaignCategoryTypeIndex;
     @Input() keyword;
     creativeSummaries: CreativeSummary[];
@@ -25,7 +26,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
                 .subscribe(data => {
         this.creativeSummaries = data[0];
         this.brands = new Map();
-        data[1].forEach(brand => {
+        data[1][this.selectedCampaignCategoryType].forEach(brand => {
           this.brands.set(brand.name, brand.imageUrl);
         });
         this.hideLoader();
