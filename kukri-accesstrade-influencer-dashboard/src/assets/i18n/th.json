@@ -34,7 +34,7 @@
 	"__SEARCH__": "product-search.component.html",
 	"Brands": "ยี่ห้อ",
 
-	"__SEARCH RESULT__": "result-page.component.html",
+	"__SEARCH RESULT__": "search.component.html",
 	"BEST MATCH": "ที่ตรงกันมากที่สุด",
 	"Customer Type": "ประเภทลูกค้า",
 	"Sorry! Couldn't find the product you were looking for.": "ขออภัย! ไม่พบสินค้าที่คุณกำลังมองหา",

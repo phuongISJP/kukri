@@ -14,4 +14,4 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     declarations: [SearchComponent],
     exports: [SearchComponent]
 } )
-export class ResultPageModule { }
+export class SearchModule { }

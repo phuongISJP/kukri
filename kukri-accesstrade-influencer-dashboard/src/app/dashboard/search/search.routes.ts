@@ -1,9 +1,9 @@
 import { Routes } from '@angular/router';
 import { SearchComponent } from './search.component';
 
-export const ResultPageRoutes: Routes = [
+export const SearchRoutes: Routes = [
     {
-        path: 'result-page',
+        path: 'search',
         component: SearchComponent,
         pathMatch: 'full'
     }

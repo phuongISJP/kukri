@@ -34,7 +34,7 @@
 	"__SEARCH__": "product-search.component.html",
   	"Brands": "Thương hiệu",
   
-	"__SEARCH RESULT__": "result-page.component.html",
+	"__SEARCH RESULT__": "search.component.html",
 	"BEST MATCH": "Kết quả tốt nhất",
 	"Customer Type": "Loại khách hàng",
 	"Sorry! Couldn't find the product you were looking for.": "Xin lỗi! Không tìm thấy sản phẩm bạn mong muốn?",

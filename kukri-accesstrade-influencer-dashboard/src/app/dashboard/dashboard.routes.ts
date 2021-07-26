@@ -6,7 +6,7 @@ import { HomeRoutes } from './home/home.routes';
 import { ProductRoutes } from './product/product.routes';
 import { BankAccountRoutes } from './bank-account/bank-account.routes';
 import { ReportsRoutes } from './reports/reports.routes';
-import { ResultPageRoutes } from './result-page/result-page.routes';
+import { SearchRoutes } from './search/search.routes';
 import { PageNotFoundRoutes } from './page-not-found/page-not-found.routes';
 import { CreativeSearchRoutes } from './creative/creative-search/creative-search.routes';
 
@@ -19,7 +19,7 @@ export const DashboardRoutes: Route[] = [
             ...ProductRoutes,
             ...BankAccountRoutes,
             ...ReportsRoutes,
-            ...ResultPageRoutes,
+            ...SearchRoutes,
             ...PageNotFoundRoutes,
             ...CreativeSearchRoutes,
             {
