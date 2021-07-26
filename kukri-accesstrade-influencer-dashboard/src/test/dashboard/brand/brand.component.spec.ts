@@ -21,6 +21,7 @@ export class MockRouter {
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
+    queryParams: Observable<Params> = null;
 };
 
 class MockCampaignService {
@@ -46,7 +47,8 @@ describe('BrandComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from([{ 'categoryName': 'e-commerce', 'brand': 'NaiinBooks' }])
+            'params': Observable.from([{ 'categoryName': 'e-commerce' }]),
+            'queryParams': Observable.from([{ 'brand': 'NaiinBooks' }])
         };
 
         mockRouter = {
@@ -72,166 +74,151 @@ describe('BrandComponent', () => {
                 creativeService, campaignService);
         }));
 
-    it('Method ngOnInit SHOULD set correct values WHEN API call is successful', () => {
+    it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is e-commerce', () => {
         //given
-        const brand1: Brand = new Brand();
-        brand1.name = ('NaiinBooks');
-        brand1.imageUrl = 'abc';
-        const brands = [brand1];
+        const brand: Brand = new Brand();
+        brand.name = ('NaiinBooks');
+        brand.imageUrl = 'abc';
+        const brands = [brand];
         const categoryDetails = { 'E-Commerce': brands }
         const creative: CreativeDetails = new CreativeDetails();
         const creatives = [creative];
         const brandDetails: BrandDetails = { 'brandName': 'NaiinBooks', 'creatives': creatives }
         const brandsDetails = [brandDetails];
 
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+
+        spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
+            underTest.currentCategoryName = 'e-commerce';
+        });
+
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
 
         const expectedBrands = brands;
         const expectedCreatives = creatives;
-        const expectedCurrentBrandImg = brand1.imageUrl;
+        const expectedCurrentBrandImageUrl = brand.imageUrl;
         // when
         underTest.ngOnInit();
 
         // then
         expect(expectedBrands).toEqual(underTest.brands);
         expect(expectedCreatives).toEqual(underTest.creatives);
-        expect(expectedCurrentBrandImg).toEqual(underTest.currentBrandImg);
+        expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
     });
 
-    it('Method getCreativesAvailableForInfluencers SHOULD set correct creatives WHEN API call is successful', () => {
+    it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is is financial', () => {
         //given
+        const brand: Brand = new Brand();
+        brand.name = ('NaiinBooks');
+        brand.imageUrl = 'abc';
+        const brands = [brand];
+        const categoryDetails = { 'Financial': brands }
         const creative: CreativeDetails = new CreativeDetails();
         const creatives = [creative];
         const brandDetails: BrandDetails = { 'brandName': 'NaiinBooks', 'creatives': creatives }
         const brandsDetails = [brandDetails];
 
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+        spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
+            underTest.currentCategoryName = 'financial';
+        });
+
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        underTest.currentBrandName = 'NaiinBooks';
 
+        const expectedBrands = brands;
         const expectedCreatives = creatives;
-
+        const expectedCurrentBrandImageUrl = brand.imageUrl;
         // when
-        underTest.getCreativesAvailableForInfluencers();
+        underTest.ngOnInit();
 
         // then
+        expect(expectedBrands).toEqual(underTest.brands);
         expect(expectedCreatives).toEqual(underTest.creatives);
+        expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
     });
 
-    it('Method getCreativesAvailableForInfluencers SHOULD set empty creatives WHEN API call is no data found', () => {
+    it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is is financial', () => {
         //given
+        const brand: Brand = new Brand();
+        brand.name = ('NaiinBooks');
+        brand.imageUrl = 'abc';
+        const brands = [brand];
+        const categoryDetails = { 'Others': brands }
+        const creative: CreativeDetails = new CreativeDetails();
+        const creatives = [creative];
+        const brandDetails: BrandDetails = { 'brandName': 'NaiinBooks', 'creatives': creatives }
+        const brandsDetails = [brandDetails];
+
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
+        spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+        spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
+            underTest.currentCategoryName = 'others';
+        });
+
+        spyOn(underTest, 'showLoader').and.stub();
+        spyOn(underTest, 'hideLoader').and.stub();
+
+        const expectedBrands = brands;
+        const expectedCreatives = creatives;
+        const expectedCurrentBrandImageUrl = brand.imageUrl;
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(expectedBrands).toEqual(underTest.brands);
+        expect(expectedCreatives).toEqual(underTest.creatives);
+        expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
+    });
+
+    it('Method ngOnInit SHOULD set empty creatives WHEN API call is successful', () => {
+        //given
+        const brand: Brand = new Brand();
+        brand.name = ('NaiinBooks');
+        brand.imageUrl = 'abc';
+        const brands = [brand];
+        const categoryDetails = { 'E-Commerce': brands }
         const brandDetails: BrandDetails = new BrandDetails();
         brandDetails.creatives = [];
         const brandsDetails = [brandDetails];
 
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        underTest.currentBrandName = 'NaiinBooks';
 
+        const expectedBrands = brands;
         const expectedCreatives = [];
-
+        const expectedCurrentBrandImageUrl = brand.imageUrl;
         // when
-        underTest.getCreativesAvailableForInfluencers();
+        underTest.ngOnInit();
 
         // then
+        expect(expectedBrands).toEqual(underTest.brands);
         expect(expectedCreatives).toEqual(underTest.creatives);
+        expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
     });
 
-    it('Method getCampaignsAvailableForInfluencer SHOULD set correct brands and currentBrandImg WHEN API call is successful and currentCategoryName is e-commerce', () => {
+    it('Method setCurrentCategoryNameFromPathParams SHOULD set correct currentCategoryName WHEN call', () => {
         //given
-        const brand1: Brand = new Brand();
-        brand1.name = ('NaiinBooks');
-        brand1.imageUrl = 'abc';
-        const brands = [brand1];
-        const categoryDetails = { 'E-Commerce': brands }
-
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        underTest.currentBrandName = 'NaiinBooks';
-        underTest.currentCategoryName = 'e-commerce'
-
-        const expectedBrands = brands;
-        const expectedCurrentBrandImg = brand1.imageUrl;
+        const expected = 'e-commerce';
 
         // when
-        underTest.getCampaignsAvailableForInfluencer();
+        underTest.setCurrentCategoryNameFromPathParams();
 
         // then
-        expect(expectedBrands).toEqual(underTest.brands);
-        expect(expectedCurrentBrandImg).toEqual(underTest.currentBrandImg);
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-    });
-
-    it('Method getCampaignsAvailableForInfluencer SHOULD set correct brands and currentBrandImg WHEN API call is successful and currentCategoryName is financial', () => {
-        //given
-        const brand1: Brand = new Brand();
-        brand1.name = ('NaiinBooks');
-        brand1.imageUrl = 'abc';
-        const brands = [brand1];
-        const categoryDetails = { 'Financial': brands }
-
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        underTest.currentBrandName = 'NaiinBooks';
-        underTest.currentCategoryName = 'financial'
-
-        const expectedBrands = brands;
-        const expectedCurrentBrandImg = brand1.imageUrl;
-
-        // when
-        underTest.getCampaignsAvailableForInfluencer();
-
-        // then
-        expect(expectedBrands).toEqual(underTest.brands);
-        expect(expectedCurrentBrandImg).toEqual(underTest.currentBrandImg);
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-    });
-
-    it('Method getCampaignsAvailableForInfluencer SHOULD set correct brands and currentBrandImg WHEN API call is successful and currentCategoryName is others', () => {
-        //given
-        const brand1: Brand = new Brand();
-        brand1.name = ('NaiinBooks');
-        brand1.imageUrl = 'abc';
-        const brands = [brand1];
-        const categoryDetails = { 'Others': brands }
-
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        underTest.currentBrandName = 'NaiinBooks';
-        underTest.currentCategoryName = 'others'
-
-        const expectedBrands = brands;
-        const expectedCurrentBrandImg = brand1.imageUrl;
-
-        // when
-        underTest.getCampaignsAvailableForInfluencer();
-
-        // then
-        expect(expectedBrands).toEqual(underTest.brands);
-        expect(expectedCurrentBrandImg).toEqual(underTest.currentBrandImg);
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(expected).toEqual(underTest.currentCategoryName);
     });
 });
