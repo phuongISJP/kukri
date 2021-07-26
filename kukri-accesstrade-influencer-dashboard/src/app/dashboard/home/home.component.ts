@@ -22,7 +22,7 @@ import { initialize as initializeScript } from './home-initial-script'
 
 @Component( {
     templateUrl: 'home.component.html',
-    styleUrls: ['./home.component.css', '../product-search/search-box.css'],
+    styleUrls: ['./home.component.css'],
 })
 
 export class HomeComponent extends BaseComponent implements OnInit, AfterViewInit {

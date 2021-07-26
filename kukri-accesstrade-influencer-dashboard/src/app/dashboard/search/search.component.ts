@@ -1,26 +1,23 @@
-import { fadeInOutAnimation } from '../../shared/animations/index';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
 import { CreativeService, LocalStorageService, ProductService } from '../../shared/services';
-import { filter } from 'rxjs/operators';
 import { localStorageName } from '../../shared/constants';
-import { RewardDetails } from 'src/app/shared/models/product/reward-details.model';
-import { initialize as initializeScript } from './result-page-initial-script';
+import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { CreativeSummary } from './../../shared/models/creative/creative-summary.model';
-import { CreativeDetails } from './../../shared/models/creative/creative-details.model';
+import { CreativeSummary } from '../../shared/models/creative/creative-summary.model';
+import { CreativeDetails } from '../../shared/models/creative/creative-details.model';
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
 
 @Component( {
-    selector: 'app-result-page',
-    templateUrl: './result-page.component.html',
-    styleUrls: ['./result-page.component.css']
+    selector: 'app-search',
+    templateUrl: './search.component.html',
+    styleUrls: ['./search.component.css']
 })
-export class ResultPageComponent implements OnInit {
+export class SearchComponent implements OnInit {
 
     products = [];
     creativeSummarys: CreativeSummary[] = [];
@@ -49,12 +46,12 @@ export class ResultPageComponent implements OnInit {
         });
     }
 
-    back() {
+    backHome() {
         this.router.navigate( ['/dashboard'], { queryParams: { query: this.keyword.trim() }, replaceUrl: true });
     }
 
     backToSearchPage(keyword: String) {
-        this.router.navigate( ['/dashboard/result-page'], { queryParams: { query: keyword.trim() }, replaceUrl: true });
+        this.router.navigate( ['/dashboard/search'], { queryParams: { query: keyword.trim() }, replaceUrl: true });
     }
 
     getCreativeProductSummaries() {

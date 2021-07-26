@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { ResultPageComponent } from '../../../app/dashboard/result-page/result-page.component';
+import { SearchComponent } from '../../../app/dashboard/search/search.component';
 import { LocalStorageService, ProductService, CreativeService } from '../../../app/shared/services';
 import { ProductSummary, CreativeSummary, CreativeDetails } from '../../../app/shared/models';
 
@@ -34,8 +34,8 @@ class MockCreativeService {
     };
 };
 
-describe( 'ResultPageComponent', () => {
-    let underTest: ResultPageComponent;
+describe( 'SearchComponent', () => {
+    let underTest: SearchComponent;
     let mockActivatedRoute = new MockActivatedRoute();
     let mockRouter = new MockRouter();
     const mockLocation = new MockLocation();
@@ -71,7 +71,7 @@ describe( 'ResultPageComponent', () => {
             productService: ProductService,
             router: Router,
             creativeService: CreativeService ) => {
-            underTest = new ResultPageComponent( route, location, localStorageService, productService, router, creativeService );
+            underTest = new SearchComponent( route, location, localStorageService, productService, router, creativeService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct nameKeyword and call getProductSummaries WHEN called', () => {
@@ -86,23 +86,23 @@ describe( 'ResultPageComponent', () => {
         expect( underTest.keyword ).toEqual( queryParam );
     });
 
-    it( 'Method back SHOULD call openSearch WHEN called', () => {
-        // given
-        spyOn( underTest, 'openSearch' ).and.stub();
-
+    it( 'Method openSearch SHOULD go to home page WHEN called', () => {
         // when
-        underTest.back();
-
-        // then
-        expect( underTest.openSearch ).toHaveBeenCalled();
-    });
-
-    it( 'Method openSearch SHOULD go to search page WHEN called', () => {
-        // when
-        underTest.openSearch();
+        underTest.backHome();
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'], Object( { queryParams: Object( { query: '' }), replaceUrl: true }) );
+    });
+
+    it( 'Method backToPageResult SHOULD go to page result WHEN called', () => {
+        // given
+        const keyword = 'nike';
+
+        // when
+        underTest.backToSearchPage(keyword);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/search'], Object( { queryParams: Object( { query: 'nike' }), replaceUrl: true }) );
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
