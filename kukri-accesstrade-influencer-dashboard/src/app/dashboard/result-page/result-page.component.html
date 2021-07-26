@@ -1,0 +1,436 @@
+<nav class="navbar navbar-expand-lg fixed-top p-0">
+    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
+        <div class="header w-100 align-items-center d-flex">
+            <a class="back-btn mr-2" (click)="back()">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
+                <div class="search-side relative align-items-center px-3 d-flex" >
+                    <span class="w-100 limit-text-1 text-secondary relative" data-toggle="modal" data-target="#searchModal">{{keyword}}</span>
+                        <i class="ico fas fa-search ml-auto"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="modal full-page fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog bg-white ">
+        <div class="modal-content border-0 rounded-0">
+            <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
+                <div class="inner w-100 align-items-center d-flex">
+
+                    <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                        <i class="fa fa-arrow-left" (click)="backToSearchPage()"></i>
+                    </span>
+                    <form method="POST" name="" class="w-100">
+                        <div class="custom-search-cont w-100 rounded-circle">
+                            <div class="search-side relative align-items-center px-3 d-flex active">
+                                <input name="query" type="text" class="form-control" [(ngModel)]="keyword" class="form-control pl-0" autofocus>
+                                <i class="clearTyping ico fas fa-search ml-auto" (click)="getCreativeProductSummaries()" data-dismiss="modal"></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-body">
+                <!-- Recently search start-->
+                <div class="search-list recently mb-4">
+                    <div class="header align-items-center mb-2 d-flex">
+                        <h5 class="font-weight-medium mb-0">Recently searched</h5>
+                        <span class="clearAll font-md pointer font-weight-bold ml-auto">Clear history</span>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a data-dismiss="modal" (click)="openSearchHistory('nike')">nike</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">summer jackets</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nike blender</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">nintendo</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">nintendo console</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+
+                <!-- Typing search start-->
+                <div class="search-list typing mb-4">
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">PS4 console</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">mario bross market</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="result_page.html">elite dangerous</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                            <ul class="list-unstyled pt-2 pl-4 mb-0">
+                                <li>
+                                    <div class="box">
+                                        <a href="no_result_page.html">in Electronics for Kids</a>
+                                        <span class="addKeyword ml-auto"></span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="box">
+                                        <a href="no_result_page.html">in Video Games</a>
+                                        <span class="addKeyword ml-auto"></span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box">
+                                <a href="no_result_page.html">Adidas sports</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal full-page fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+    <div class="modal-dialog bg-white ">
+        <div class="modal-content border-0 rounded-0">
+            <div class="modal-header align-items-center border-bottom py-0 px-2 px-md-3">
+                <div class="inner w-100 align-items-center d-flex">
+
+                    <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                        <i class="fa fa-arrow-left"></i>
+                    </span>
+
+                    <span class="h5 text-center mb-0">Filter</span>
+                    <span class="removeAll text-orangered pointer font-weight-medium ml-auto mr-1">Clear</span>
+                </div>
+            </div>
+            <div class="modal-body over-hidden-x">
+                <form method="POST" name="">
+                    <!--Brands-->
+                    <div class="column mb-4">
+                        <div class="mb-1 d-flex">
+                            <h5>Brand</h5>
+                            <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
+                                href="#collapBrand" role="button" aria-expanded="false" aria-controls="collapBrand"></a>
+                        </div>
+                        <div class="checked-list" id="brandChecked">
+                            <span class="checked-list btn btn-sm font-md rounded-circle mb-1"
+                                data-id="checkBrand1">Alibaba</span>
+                        </div>
+                        <div class="collapse" id="collapBrand">
+                            <div class="pt-1 pb-3">
+                                <div class="custom-search-cont w-100 rounded-circle mb-3">
+                                    <div class="search-side relative align-items-center px-3 d-flex">
+                                        <input type="text" name="searchResultBrand" value="" placeholder="Search brands"
+                                            class="form-control pl-0" autofocus>
+                                        <i class="ico fas fa-search ml-auto"></i>
+                                        <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
+                                    </div>
+                                </div>
+                                <div class="all-checklist brand-checklist px-1 pb-3">
+                                    <div class="custom-control custom-radio py-2">
+                                        <input type="radio" name="brandList" value=""
+                                            class="custom-control-input ml-auto" id="checkBrandAll">
+                                        <label class="custom-control-label" for="checkBrandAll">All</label>
+                                    </div>
+                                    <div class="custom-control custom-radio py-2">
+                                        <input type="radio" name="brandList" value="" class="custom-control-input"
+                                            id="checkBrand1" checked>
+                                        <label class="custom-control-label" for="checkBrand1">Alibaba</label>
+                                    </div>
+                                    <div class="custom-control custom-radio py-2">
+                                        <input type="radio" name="brandList" value="" class="custom-control-input"
+                                            id="checkBrand2">
+                                        <label class="custom-control-label" for="checkBrand2">Amazon</label>
+                                    </div>
+                                    <div class="custom-control custom-radio py-2">
+                                        <input type="radio" name="brandList" value="" class="custom-control-input"
+                                            id="checkBrand3">
+                                        <label class="custom-control-label" for="checkBrand3">Citibank</label>
+                                    </div>
+                                    <div class="custom-control custom-radio py-2">
+                                        <input type="radio" name="brandList" value="" class="custom-control-input"
+                                            id="checkBrand4">
+                                        <label class="custom-control-label" for="checkBrand4">Lazada</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <a class="collapse-btn font-md font-weight-medium ml-auto d-inline-block"
+                                        data-toggle="collapse" href="#collapBrand" role="button" aria-expanded="true"
+                                        aria-controls="collapBrand"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Categories-->
+                    <div class="column mb-4">
+                        <div class="mb-1 d-flex">
+                            <h5>Category</h5>
+                            <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
+                                href="#collapCat" role="button" aria-expanded="false" aria-controls="collapCat"></a>
+                        </div>
+                        <div class="checked-list" id="catChecked">
+                            <span class="checked-list btn btn-sm font-md rounded-circle mb-1"
+                                data-id="checkCat1">Automotive & Motorcycles</span>
+                            <span class="checked-list btn btn-sm font-md rounded-circle mb-1" data-id="checkCat3">Home
+                                Applications</span>
+                        </div>
+                        <div class="collapse" id="collapCat">
+                            <div class="pt-1 pb-3">
+                                <div class="custom-search-cont w-100 rounded-circle mb-3">
+                                    <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
+                                    <div class="search-side relative align-items-center px-3 d-flex">
+                                        <input type="text" name="searchResultCat" value=""
+                                            placeholder="Search categories" class="form-control pl-0" autofocus>
+                                        <i class="ico fas fa-search ml-auto"></i>
+                                        <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
+                                    </div>
+                                </div>
+                                <div class="all-checklist category-checklist px-1 pb-3">
+                                    <div class="custom-control custom-checkbox py-2">
+                                        <input type="checkbox" class="custom-control-input ml-auto" id="checkCatAll">
+                                        <label class="custom-control-label" for="checkCatAll">All</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox py-2">
+                                        <input type="checkbox" class="custom-control-input" id="checkCat1" checked>
+                                        <label class="custom-control-label" for="checkCat1">Automotive &
+                                            Motorcycles</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox py-2">
+                                        <input type="checkbox" class="custom-control-input" id="checkCat2">
+                                        <label class="custom-control-label" for="checkCat2">Electronics & Games</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox py-2">
+                                        <input type="checkbox" class="custom-control-input" id="checkCat3" checked>
+                                        <label class="custom-control-label" for="checkCat3">Home Applications</label>
+                                    </div>
+                                    <div class="custom-control custom-checkbox py-2">
+                                        <input type="checkbox" class="custom-control-input" id="checkCat4">
+                                        <label class="custom-control-label" for="checkCat4">Groceries & Pets</label>
+                                    </div>
+                                </div>
+                                <div>
+                                    <a class="collapse-btn font-md font-weight-medium ml-auto d-inline-block"
+                                        data-toggle="collapse" href="#collapCat" role="button" aria-expanded="true"
+                                        aria-controls="collapCat"></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--Price-->
+                    <div class="column mb-4">
+                        <h5 class="mb-0">Price</h5>
+                        <div class="range-slider-content">
+                            <input type="text" class="js-range-slider" name="my_range" value="" data-min="0"
+                                data-max="5000" data-from="80" data-to="1340" data-grid="false" data-prefix="$" />
+                            <div class="values d-flex">
+                                <div class="box mr-3">
+                                    <small>Min Price</small>
+                                    <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
+                                            type="text" class="min-value" value=""></div>
+                                </div>
+                                <div class="box ml-3">
+                                    <small>Max Price</small>
+                                    <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
+                                            type="text" class="max-value" value=""></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer bg-white fixed-bottom py-2">
+                <a href="" class="btn btn-at btn-block btn-primary rounded-circle">Show Results</a>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="product-area" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="50"
+    (scrolled)="onScrollDown()" [scrollWindow]="false">
+    <div class="main-content" role="main">
+        <div class="container max-mob-size bg-medium-light px-0 pb-5">
+            <section class="filter-cont sticky-top sticky-offset1 mb-3">
+                <div class="inner bg-white relative flex-rows d-flex">
+                    <div class="cat-side flex-fill input-group-prepend">
+                        <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
+                            <li class="dropdown dropdown-masked">
+                                <span class="label bg-white w-100 text-center d-flex" data-toggle="dropdown"
+                                    id="sortBy-dropdown" role="button" aria-haspopup="true" aria-expanded="true">
+                                    <i class="fa fa-exchange fa-rotate-90 fa-fw mr-1"></i> Recommended
+                                </span>
+                                <div class="overlay"></div>
+                                <div class="dropdown-menu dropdown-menu-left rounded-0 py-0 mt-0"
+                                    aria-labelledby="sortBy-dropdown">
+                                    <div class="inner over-hidden">
+                                        <div class="inner-content">
+                                            <a class="dropdown-item active" href="brand_page.html">Recommended</a>
+                                            <a class="dropdown-item" href="brand_page.html"><span>Price</span> - highest
+                                                first</a>
+                                            <a class="dropdown-item" href="brand_page.html"><span>Price</span> - lowest
+                                                first</a>
+                                            <a class="dropdown-item" href="brand_page.html"><span>Reward</span> -
+                                                highest first</a>
+                                            <a class="dropdown-item" href="brand_page.html"><span>Reward</span> - lowest
+                                                first</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
+                        <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
+                            data-target="#filterModal">
+                            <i class="fas fa-filter fa-fw"></i>Filter <small class="badge badge-primary">2</small>
+                        </span>
+                    </div>
+                </div>
+            </section>
+            <ng-template [ngIf]="isShowProduct">
+                <section class="search-result-cont">
+                    <div class="search-found py-5">
+                        <div class="text-center my-4">
+                            <h3 class="heading mb-0">{{keyword}} </h3>
+                            <small class="font-sm pt-1 d-block">1074 results</small>
+                        </div>
+                        <div *ngIf="isShowCreative">
+                            <div class="slide-medium-grid slide-padding">
+                                <div id="cat-slider-1" class="my-list-slider mb-4">
+                                    <div *ngFor="let creative of creatives;" class="list mb-2">
+                                        <a href="detail_page.html">
+                                            <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
+                                                    class="card-img"></div>
+                                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupDescription}}
+                                            </h5>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-list px-3">
+                            <div class="row mxm-2">
+                                <div *ngFor="let product of products" class="list col-6 col-sm-4">
+                                    <a [routerLink]="['/dashboard/product/', product.documentId]"
+                                        class="card h-100 d-block">
+                                        <div class="imgCont">
+                                            <img src="{{product.imageUrl}}" alt="" class="card-img">
+                                        </div>
+                                        <div class="card-body">
+                                            <h6 class="card-title limit-text-2">{{product.name | unescape | truncatePipe : 10}}</h6>
+                                            <div class="price h6 my-1">
+                                                <span class="new-price discount-a"
+                                                    *ngIf="product.price && product.discountedPrice && ((product.price | price:product.countryCode) != (product.discountedPrice | price:product.countryCode))">
+                                                    {{product.price | price:product.countryCode}}</span>
+                                                <span class="new-price discount-b"
+                                                    *ngIf="product.price && !product.discountedPrice">
+                                                    {{product.price | price:product.countryCode}}</span>
+                                                <small class="old-price text-muted strikethrought"
+                                                    *ngIf="product.discountedPrice">
+                                                    {{product.discountedPrice | price:product.countryCode}}</small>
+                                            </div>
+                                            <span class="badge badge-success" *ngIf="product.rewards"
+                                                [innerHtml]="product.rewards | rewardBoundary:product.countryCode:'Reward' | translate"></span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </ng-template>
+            <ng-template [ngIf]="isShowCreative && !isShowProduct">
+                <section class="financial-cont pt-6">
+                    <div class="product-list px-3">
+                        <div class="row mxm-2">
+                            <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
+                                <a href="detail_page.html" class="card h-100 d-block">
+                                    <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
+                                            class="card-img"></div>
+                                    <div class="card-body py-0">
+                                        <h5 class="card-title limit-text-2 pr-2">{{creative.groupDescription}}</h5>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </ng-template>
+            <ng-template [ngIf]="!isShowCreative && !isShowProduct && !isSearching">
+                <section class="search-result-cont bg-white pt-6">
+                    <div class="search-empty py-5">
+                        <div class="header text-center px-3 mb-4">
+                            <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
+                                    class="text-orangered">{{keyword}}</span>”.</h1>
+                        </div>
+                        <div class="content pt-3 pb-5">
+                            <div class="imgCont hatory mx-auto mb-4">
+                                <img src="assets/images/AT_hatori_8.svg" alt="">
+                            </div>
+                            <p class="h4 text-center">Search tips</p>
+                            <ul>
+                                <li>Try searching by product name or brand.</li>
+                                <li>Please double check your spelling.</li>
+                                <li>Broaden your search by using fewer or more general words.</li>
+                                <li>You can also search by brand.</li>
+                            </ul>
+                        </div>
+                        <div class="buttonCont fixed-bottom">
+                            <div class="share-cont bg-white max-mob-size p-3 mx-auto">
+                                <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </ng-template>
+            <div *ngIf="isSearching" class="py-5">
+                <div class="loading-content">
+                    <div class="loading">
+                        <i _ngcontent-sar-c1="" class="ti-reload"></i>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="isLimitReached && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+                <h4>{{"Sorry! Couldn't find the product you were looking for." | translate}}</h4>
+                <h4>{{"Please check if you have misspelt something or try searching with other words." | translate}}</h4>
+            </div>
+            <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+                <h4>{{"No more results at the moment." | translate}}</h4>
+            </div>
+            <div style="height: 300px"></div>
+        </div>
+    </div>
+</div>

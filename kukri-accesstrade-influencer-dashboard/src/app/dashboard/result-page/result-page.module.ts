@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BaseModule } from '../../shared/modules';
 import { FormsModule } from '@angular/forms';
-import { ProductResultComponent } from './product-result.component'
+import { ResultPageComponent } from './result-page.component'
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 
 
@@ -11,7 +11,7 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
         FormsModule,
         InfiniteScrollModule
     ],
-    declarations: [ProductResultComponent],
-    exports: [ProductResultComponent]
+    declarations: [ResultPageComponent],
+    exports: [ResultPageComponent]
 } )
-export class ProductResultModule { }
+export class ResultPageModule { }

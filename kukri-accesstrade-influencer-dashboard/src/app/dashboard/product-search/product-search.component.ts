@@ -42,7 +42,7 @@ export class ProductSearchComponent extends BaseComponent implements OnInit {
 
     onSubmit() {
         if ( this.validateQuery() ) {
-            this.router.navigate( ['/dashboard/product-result'], { queryParams: { query: this.query.trim() } });
+            this.router.navigate( ['/dashboard/result-page'], { queryParams: { query: this.query.trim() } });
         }
     }
 

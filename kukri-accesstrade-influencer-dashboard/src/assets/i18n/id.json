@@ -34,7 +34,7 @@
 	"__SEARCH__": "product-search.component.html",
 	"Brands": "Merek",
 
-	"__SEARCH RESULT__": "product-result.component.html",
+	"__SEARCH RESULT__": "result-page.component.html",
 	"BEST MATCH": "Rekomendasi terbaik",
 	"Customer Type": "Tipe Konsumen",
 	"Sorry! Couldn't find the product you were looking for.": "Maaf! Tidak dapat menemukan produk yang anda cari.",

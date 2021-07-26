@@ -80,7 +80,7 @@ describe( 'ProductSearchComponent', () => {
         underTest.onSubmit();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/product-result'], Object( {
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/result-page'], Object( {
             queryParams: Object( { query: 'searchkey' }) }) );
     });
 

@@ -1,0 +1,265 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { Observable } from 'rxjs';
+import { ActivatedRoute, Router, Params } from '@angular/router';
+import { Location } from '@angular/common';
+import { ResultPageComponent } from '../../../app/dashboard/result-page/result-page.component';
+import { LocalStorageService, ProductService, CreativeService } from '../../../app/shared/services';
+import { ProductSummary, CreativeSummary, CreativeDetails } from '../../../app/shared/models';
+
+class MockActivatedRoute {
+    queryParams: Observable<Params> = null;
+};
+
+class MockRouter {
+    navigate(): void { }
+};
+
+class MockLocation {
+    back(): void { }
+};
+
+class MockLocalStorageService {
+    getStringItem(): string { return null; };
+};
+
+class MockProductService {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
+        return Observable.of( null );
+    };
+};
+
+class MockCreativeService {
+    findCreativesByKeyword( keyword: string ): Observable<any> {
+        return Observable.of( null );
+    };
+};
+
+describe( 'ResultPageComponent', () => {
+    let underTest: ResultPageComponent;
+    let mockActivatedRoute = new MockActivatedRoute();
+    let mockRouter = new MockRouter();
+    const mockLocation = new MockLocation();
+    const mockLocalStorageService = new MockLocalStorageService();
+    const mockProductService = new MockProductService();
+    const mockCreativeService = new MockCreativeService();
+    const queryParam = 'nike';
+
+    beforeEach(() => {
+        mockActivatedRoute = {
+            'queryParams': Observable.from( [{ 'query': queryParam }] )
+        };
+        mockRouter = {
+            navigate: jasmine.createSpy( 'navigate' ),
+        };
+
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: Location, useValue: mockLocation },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: ProductService, useValue: mockProductService },
+                { provide: Router, useValue: mockRouter },
+                { provide: CreativeService, useValue: mockCreativeService }
+            ]
+        });
+    });
+
+    beforeEach( inject( [ActivatedRoute, Location, LocalStorageService, ProductService, Router, CreativeService],
+        ( route: ActivatedRoute,
+            location: Location,
+            localStorageService: LocalStorageService,
+            productService: ProductService,
+            router: Router,
+            creativeService: CreativeService ) => {
+            underTest = new ResultPageComponent( route, location, localStorageService, productService, router, creativeService );
+        }) );
+
+    it( 'Method ngOnInit SHOULD set correct nameKeyword and call getProductSummaries WHEN called', () => {
+        // given
+        spyOn( underTest, 'getCreativeProductSummaries' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
+        expect( underTest.keyword ).toEqual( queryParam );
+    });
+
+    it( 'Method back SHOULD call openSearch WHEN called', () => {
+        // given
+        spyOn( underTest, 'openSearch' ).and.stub();
+
+        // when
+        underTest.back();
+
+        // then
+        expect( underTest.openSearch ).toHaveBeenCalled();
+    });
+
+    it( 'Method openSearch SHOULD go to search page WHEN called', () => {
+        // when
+        underTest.openSearch();
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'], Object( { queryParams: Object( { query: '' }), replaceUrl: true }) );
+    });
+
+    it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
+        // given
+        underTest.isShowProduct = true;
+        const productSummary1: ProductSummary = new ProductSummary();
+        const productSummary2: ProductSummary = new ProductSummary();
+        const productSummary3: ProductSummary = new ProductSummary();
+        const expectedProductSummarys = [productSummary1, productSummary2, productSummary3];
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
+
+        // when
+        underTest.getProductSummaries();
+
+        // then
+        expect( underTest.products ).toEqual( expectedProductSummarys );
+        expect( underTest.isNoMoreResult ).toBeFalsy();
+        expect( underTest.isSearching ).toBeFalsy();
+    });
+
+    it( 'Method getProductSummaries SHOULD set isNoMoreResult to true WHEN product list has data and no data found', () => {
+        // given
+        underTest.isShowProduct = true;
+        const productSummary = [];
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( productSummary ) );
+        const expected = [];
+
+        // when
+        underTest.getProductSummaries();
+
+        // then
+        expect( underTest.products ).toEqual( expected );
+        expect( underTest.isNoMoreResult ).toBeTruthy();
+    });
+
+    it( 'Method getProductSummaries SHOULD call API WHEN product list has no data', () => {
+        // given
+        underTest.isShowProduct = false;
+        spyOn( mockProductService, 'findProductSummaries' );
+
+        // when
+        underTest.getProductSummaries();
+
+        // then
+        expect( mockProductService.findProductSummaries ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method onScrollDown SHOULD set isLimitReached to true WHEN max document count was reached', () => {
+        // given
+        underTest.startIndex = 500;
+
+        // when
+        underTest.onScrollDown();
+
+        // then
+        expect( underTest.isLimitReached ).toBeTruthy();
+    });
+
+    it( 'Method onScrollDown SHOULD call getProductSummaries and set correct startIndex WHEN startIndex is less than max document count', () => {
+        // given
+        underTest.startIndex = 20;
+        spyOn( underTest, 'getProductSummaries' ).and.stub();
+        const expectedStartIndex = 40;
+
+        // when
+        underTest.onScrollDown();
+
+        // then
+        expect( underTest.startIndex ).toEqual( expectedStartIndex );
+        expect( underTest.getProductSummaries ).toHaveBeenCalled();
+        expect( underTest.isLimitReached ).toBeFalsy();
+    });
+
+    it( 'Method getCreativeProductSummaries SHOULD set correct product summary and creative data and set isShowCreative and isShowProduct equals true WHEN API call is successful', () => {
+        // given
+        const productSummary1: ProductSummary = new ProductSummary();
+        const productSummary2: ProductSummary = new ProductSummary();
+        const productSummary3: ProductSummary = new ProductSummary();
+        const expectedProductSummarys = [productSummary1, productSummary2, productSummary3];
+        const creativeSummary1: CreativeSummary = new CreativeSummary();
+        const creativeSummary2: CreativeSummary = new CreativeSummary();
+        const creativeDetails1 : CreativeDetails = new CreativeDetails();
+        const creativeDetails2 : CreativeDetails = new CreativeDetails();
+        const creativeDetails3 : CreativeDetails = new CreativeDetails();
+        const creativeDetails4 : CreativeDetails = new CreativeDetails();
+        creativeSummary1.creatives = [creativeDetails1, creativeDetails2];
+        creativeSummary2.creatives = [creativeDetails3, creativeDetails4];
+        const expectedCreativeSummarys = [creativeSummary1, creativeSummary2];
+        const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
+        
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
+        spyOn( mockCreativeService, 'findCreativesByKeyword' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( underTest, 'initScript').and.stub;
+
+        // when
+        underTest.getCreativeProductSummaries();
+
+        // then
+        expect( underTest.products ).toEqual( expectedProductSummarys );
+        expect( underTest.creatives ).toEqual( expectedCreatives );
+        expect( underTest.isShowProduct ).toBeTruthy();
+        expect( underTest.isShowCreative ).toBeTruthy();
+        expect( underTest.isSearching ).toBeFalsy();
+        expect( underTest.initScript ).toHaveBeenCalled();
+    });
+
+    it( 'Method getCreativeProductSummaries SHOULD set correct product summary and creative data and set isShowCreative equals false and isShowProduct equals true WHEN API not found creatives data', () => {
+        // given
+        const productSummary1: ProductSummary = new ProductSummary();
+        const productSummary2: ProductSummary = new ProductSummary();
+        const productSummary3: ProductSummary = new ProductSummary();
+        const expectedProductSummarys = [productSummary1, productSummary2, productSummary3];
+        const expectedCreativeSummarys = [];
+        const expectedCreatives = [];
+        
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
+        spyOn( mockCreativeService, 'findCreativesByKeyword' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( underTest, 'initScript').and.stub;
+
+        // when
+        underTest.getCreativeProductSummaries();
+
+        // then
+        expect( underTest.products ).toEqual( expectedProductSummarys );
+        expect( underTest.creatives ).toEqual( expectedCreatives );
+        expect( underTest.isShowProduct ).toBeTruthy();
+        expect( underTest.isShowCreative ).toBeFalsy();
+        expect( underTest.isSearching ).toBeFalsy();
+        expect( underTest.initScript ).toHaveBeenCalled();
+    });
+
+    it( 'Method getCreativeProductSummaries SHOULD set correct product summary and creative data and set isShowCreative equals true and isShowProduct equals false WHEN API not found products data', () => {
+        // given
+        const expectedProductSummarys = [];
+        const creativeSummary1: CreativeSummary = new CreativeSummary();
+        const creativeSummary2: CreativeSummary = new CreativeSummary();
+        const creativeDetails1 : CreativeDetails = new CreativeDetails();
+        const creativeDetails2 : CreativeDetails = new CreativeDetails();
+        const creativeDetails3 : CreativeDetails = new CreativeDetails();
+        const creativeDetails4 : CreativeDetails = new CreativeDetails();
+        creativeSummary1.creatives = [creativeDetails1, creativeDetails2];
+        creativeSummary2.creatives = [creativeDetails3, creativeDetails4];
+        const expectedCreativeSummarys = [creativeSummary1, creativeSummary2];
+        const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
+        spyOn( mockCreativeService, 'findCreativesByKeyword' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( underTest, 'initScript').and.stub;
+
+        // when
+        underTest.getCreativeProductSummaries();
+
+        // then
+        expect( underTest.products ).toEqual( expectedProductSummarys );
+        expect( underTest.creatives ).toEqual( expectedCreatives );
+        expect( underTest.isShowProduct ).toBeFalsy();
+        expect( underTest.isShowCreative ).toBeTruthy();
+        expect( underTest.isSearching ).toBeFalsy();
+        expect( underTest.initScript ).toHaveBeenCalled();
+    });
+});
