@@ -37,34 +37,33 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
       this.currentBrandName = queryParams.brand;
+      this.showLoader();
+      forkJoin([
+        this.creativeService.getCreativesAvailableForInfluencers(this.currentBrandName),
+        this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
+      ]).subscribe(
+        ([brandDetails, categoryDetails]) => {
+          if (brandDetails.length > 0) {
+            this.creatives = brandDetails[0].creatives;
+          } else {
+            this.creatives = [];
+          }
+
+          if (this.currentCategoryName === "e-commerce") {
+            this.brands = categoryDetails['E-Commerce'];
+          } else if (this.currentCategoryName === "financial") {
+            this.brands = categoryDetails['Financial'];
+          } else {
+            this.brands = categoryDetails['Others'];
+          }
+
+          this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
+          this.hideLoader();
+        },
+        error => {
+          this.hideLoader();
+        });
     });
-    
-    this.showLoader();
-    forkJoin([
-      this.creativeService.getCreativesAvailableForInfluencers(this.currentBrandName),
-      this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
-    ]).subscribe(
-      ([brandDetails, categoryDetails]) => {
-        if (brandDetails.length > 0) {
-          this.creatives = brandDetails[0].creatives;
-        } else {
-          this.creatives = [];
-        }
-
-        if (this.currentCategoryName === "e-commerce") {
-          this.brands = categoryDetails['E-Commerce'];
-        } else if (this.currentCategoryName === "financial") {
-          this.brands = categoryDetails['Financial'];
-        } else {
-          this.brands = categoryDetails['Others'];
-        }
-
-        this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
-        this.hideLoader();
-      },
-      error => {
-        this.hideLoader();
-      });
   }
 
   setCurrentCategoryNameFromPathParams() {
