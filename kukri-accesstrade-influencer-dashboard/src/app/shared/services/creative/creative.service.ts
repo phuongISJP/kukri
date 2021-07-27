@@ -11,9 +11,11 @@ export class CreativeService {
 
     findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {
         const parameters: string[] = [
-            `campaignCategoryType=${campaignCategoryType}`,
             `size=${size}`
         ];
+        if (campaignCategoryType) {
+            parameters.push(`campaignCategoryType=${campaignCategoryType}`);
+        }
         if (keyword) {
             parameters.push(`keyword=${keyword}`);
         }

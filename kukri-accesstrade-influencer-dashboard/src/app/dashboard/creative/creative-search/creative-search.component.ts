@@ -38,8 +38,10 @@ export class CreativeSearchComponent {
   }
 
   selectMainCategoryType(type: string) {
-    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-      this.router.navigate([`/dashboard/${type.toLowerCase()}`]);
-    });
+    this.router.navigateByUrl(`/dashboard/${type.toLowerCase()}`);
+  }
+
+  redirectSearch(keyword: string) {
+    this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&campaignCategoryType=${this.selectedCampaignCategoryType.toLowerCase()}`);
   }
 }

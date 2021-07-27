@@ -1,4 +1,5 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { CampaignService, CreativeService, CreativeSummary, SiteService } from 'src/app';
 import { CreativeResultComponent } from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
@@ -21,11 +22,16 @@ class MockSiteService {
     }
 }
 
+class MockRouter {
+    navigateByUrl(): Promise<boolean> { return Promise.resolve(true); }
+}
+
 describe( 'CreativeResultComponent', () => {
     let underTest: CreativeResultComponent;
     let mockCreativeService = new MockCreativeService();
     let mockCampaignService = new MockCampaignService();
     let mockSiteService = new MockSiteService();
+    let mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -33,15 +39,16 @@ describe( 'CreativeResultComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
+                { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
-    beforeEach( inject( [CreativeService, CampaignService, SiteService],
+    beforeEach( inject( [CreativeService, CampaignService, SiteService, Router],
         ( creativeService: CreativeService,
             campaignService: CampaignService,
-            siteService: SiteService ) => {
-            underTest = new CreativeResultComponent( creativeService, campaignService, siteService );
+            siteService: SiteService, router: Router ) => {
+            underTest = new CreativeResultComponent( creativeService, campaignService, siteService, router );
     }) );
 
     it( 'Method findData SHOULD find correct data WHEN called', fakeAsync(() => {
@@ -63,4 +70,28 @@ describe( 'CreativeResultComponent', () => {
         expect( underTest.brands.get("name1") ).toEqual( "imageUrl1" );
         expect( underTest.brands.get("name2") ).toEqual( "imageUrl2" );
     }));
+
+    it( 'Method redirectBrand SHOULD navigate correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+        underTest.selectedCampaignCategoryType = "Others";
+
+        // when
+        underTest.redirectBrand('nike');
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/others/brand-details?brand=nike');
+    });
+
+    it( 'Method redirectCreative SHOULD navigate correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+        underTest.selectedCampaignCategoryType = "Others";
+
+        // when
+        underTest.redirectCreative(1);
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/details/1');
+    });
 });

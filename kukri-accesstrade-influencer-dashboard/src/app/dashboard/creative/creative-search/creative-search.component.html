@@ -18,7 +18,7 @@
                 </div>
                 <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <div class="limit-text-1 text-muted relative">
-                        {{keyword == null ? "Search in " + selectedCampaignCategoryType : keyword}}
+                        {{"Search in " + selectedCampaignCategoryType}}
                     </div>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
@@ -42,15 +42,46 @@
                             <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                             <div class="search-side relative align-items-center px-3 d-flex">
                                 <input type="text" name="searchResult" id="" [(ngModel)]="keyword" placeholder="Search in {{selectedCampaignCategoryType}}" class="form-control pl-0" autofocus>
-                                <i class="ico fas fa-search ml-auto" (click)="result.findData()" data-dismiss="modal"></i>
+                                <i class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
                                 <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
                             </div>
                         </div>
                     </form>
                 </div>
             </div>
+            <div class="modal-body">
+                <!-- Recently search start-->
+                <div class="search-list recently mb-4">
+                    <div class="header align-items-center mb-2 d-flex">
+                        <h5 class="font-weight-medium mb-0">Recently searched</h5>
+                        <span class="clearAll font-md pointer font-weight-bold ml-auto">Clear history</span>
+                    </div>
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a (click)="redirectSearch('nike')">nike</a>
+                                <span class="removeList ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+
+                <!-- Typing search start-->
+                <div class="search-list typing mb-4">
+                    <ul class="list-unstyled">
+                        <li>
+                            <div class="box">
+                                <a (click)="redirectSearch('PS4 console')">PS4 console</a>
+                                <span class="addKeyword ml-auto"></span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <!-- Recently search end-->
+            </div>
         </div>
     </div>
 </div>
-<app-e-commerce-creative-result *ngIf="selectedCampaignCategoryTypeIndex == 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" #result></app-e-commerce-creative-result>
-<app-others-creative-result *ngIf="selectedCampaignCategoryTypeIndex != 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" #result></app-others-creative-result>
+<app-e-commerce-creative-result *ngIf="selectedCampaignCategoryTypeIndex == 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" #result></app-e-commerce-creative-result>
+<app-others-creative-result *ngIf="selectedCampaignCategoryTypeIndex != 'ECOMMERCE'" [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" #result></app-others-creative-result>
