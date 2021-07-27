@@ -29,7 +29,7 @@ class MockProductService {
 };
 
 class MockCreativeService {
-    findCreativesByKeyword( keyword: string ): Observable<any> {
+    findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number) : Observable<any> {
         return Observable.of( null );
     };
 };
@@ -42,11 +42,13 @@ describe( 'SearchComponent', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockProductService = new MockProductService();
     const mockCreativeService = new MockCreativeService();
-    const queryParam = 'nike';
+    const keywordParam = 'nike';
+    const brandParam = 'lazada';
+    const campaignCategoryTypeParam = 'E-commerce';
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'queryParams': Observable.from( [{ 'query': queryParam }] )
+            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam }] )
         };
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -74,7 +76,7 @@ describe( 'SearchComponent', () => {
             underTest = new SearchComponent( route, location, localStorageService, productService, router, creativeService );
         }) );
 
-    it( 'Method ngOnInit SHOULD set correct nameKeyword and call getProductSummaries WHEN called', () => {
+    it( 'Method ngOnInit SHOULD set correct parameter keyword and call getProductSummaries WHEN called', () => {
         // given
         spyOn( underTest, 'getCreativeProductSummaries' ).and.stub();
 
@@ -83,7 +85,9 @@ describe( 'SearchComponent', () => {
 
         // then
         expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
-        expect( underTest.keyword ).toEqual( queryParam );
+        expect( underTest.keyword ).toEqual( keywordParam );
+        expect( underTest.brand ).toEqual( brandParam );
+        expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
     });
 
     it( 'Method openSearch SHOULD go to home page WHEN called', () => {
@@ -91,18 +95,15 @@ describe( 'SearchComponent', () => {
         underTest.backHome();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'], Object( { queryParams: Object( { query: '' }), replaceUrl: true }) );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     });
 
     it( 'Method backToPageResult SHOULD go to page result WHEN called', () => {
-        // given
-        const keyword = 'nike';
-
         // when
-        underTest.backToSearchPage(keyword);
+        underTest.backToSearchPage();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/search'], Object( { queryParams: Object( { query: 'nike' }), replaceUrl: true }) );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/search'] );
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
@@ -194,7 +195,7 @@ describe( 'SearchComponent', () => {
         const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
         
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
-        spyOn( mockCreativeService, 'findCreativesByKeyword' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
 
         // when
@@ -219,7 +220,7 @@ describe( 'SearchComponent', () => {
         const expectedCreatives = [];
         
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
-        spyOn( mockCreativeService, 'findCreativesByKeyword' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
 
         // when
@@ -248,7 +249,7 @@ describe( 'SearchComponent', () => {
         const expectedCreativeSummarys = [creativeSummary1, creativeSummary2];
         const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
-        spyOn( mockCreativeService, 'findCreativesByKeyword' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
 
         // when
