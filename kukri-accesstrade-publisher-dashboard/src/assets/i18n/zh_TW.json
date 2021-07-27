@@ -89,8 +89,8 @@
   "Set Password":"密碼",
   "Change now":"立刻更改",
   "Do you have a website or blog?": "您有網站或部落格嗎？",
-  "Yes": "有",
-  "No": "沒有",
+  "Yes": "是",
+  "No": "否",
 
   "___FORGOT PASSWORD___": "forgot-password.component.html",
   "Account Recovery": "找回帳號",
