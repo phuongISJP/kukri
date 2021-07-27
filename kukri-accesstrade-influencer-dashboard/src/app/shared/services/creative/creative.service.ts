@@ -22,8 +22,4 @@ export class CreativeService {
         }
         return this.apiService.getData(`/v1/creatives/availableForInfluencers?${parameters.join( apiParamSeparator )}`);
     }
-
-    findCreativesByKeyword(keyword: string): Observable<CreativeSummary[]> {
-        return this.apiService.getData(`/v1/creatives/availableForInfluencers?keyword=${keyword}`);
-    }
 }

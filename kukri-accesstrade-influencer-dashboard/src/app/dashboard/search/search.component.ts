@@ -28,6 +28,9 @@ export class SearchComponent implements OnInit {
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
+    brand: string = '';
+    campaignCategoryType: string = '';
+
 
     isSearching: boolean = false;
     isLimitReached: boolean = false;
@@ -41,17 +44,19 @@ export class SearchComponent implements OnInit {
 
     ngOnInit() {
         this.route.queryParams.subscribe( params => {
-            this.keyword = params.query;
+            this.keyword = params.keyword;
+            this.brand = params.brand;
+            this.campaignCategoryType = params.campaignCategoryType;
             this.getCreativeProductSummaries();
         });
     }
 
     backHome() {
-        this.router.navigate( ['/dashboard'], { queryParams: { query: this.keyword.trim() }, replaceUrl: true });
+        this.router.navigate( ['/dashboard'] );
     }
 
-    backToSearchPage(keyword: String) {
-        this.router.navigate( ['/dashboard/search'], { queryParams: { query: keyword.trim() }, replaceUrl: true });
+    backToSearchPage() {
+        this.router.navigate( ['/dashboard/search']);
     }
 
     getCreativeProductSummaries() {
