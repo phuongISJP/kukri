@@ -5,7 +5,7 @@ import { CreativeSearchComponent } from 'src/app/dashboard/creative/creative-sea
 class MockRouter {
     navigate(): void { }
     navigateByUrl(): Promise<boolean> { return Promise.resolve(true); }
-    readonly url: string;
+    readonly url: string = '/dashboard/others';
 };
 
 describe( 'CreativeSearchComponent', () => {
@@ -13,12 +13,6 @@ describe( 'CreativeSearchComponent', () => {
     let mockRouter = new MockRouter();
 
     beforeEach(() => {
-        mockRouter = {
-            navigate: jasmine.createSpy( 'navigate' ),
-            navigateByUrl: () => Promise.resolve(true),
-            url: 'dashboard/others'
-        };
-
         TestBed.configureTestingModule( {
             providers: [
                 { provide: Router, useValue: mockRouter },
@@ -41,12 +35,25 @@ describe( 'CreativeSearchComponent', () => {
         expect( underTest.selectedCampaignCategoryTypeIndex ).toEqual( 'OTHERS' );
     });
 
-    it( 'Method selectMainCategoryType SHOULD call correct navigate WHEN called', fakeAsync(() => {
+    it( 'Method selectMainCategoryType SHOULD navigate correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+
         // when
         underTest.selectMainCategoryType('E-Commerce');
-        tick();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalled();
-    }));
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/e-commerce');
+    });
+
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+
+        // when
+        underTest.redirectSearch('nike');
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike&campaignCategoryType=others');
+    });
 });

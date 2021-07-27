@@ -24,7 +24,7 @@ export class CreativeSearchComponent {
   initCategoryTypes() {
     this.campaignCategoryTypes = [];
     const categoryByPath = this.router.url.split('/').pop();
-    for (var index in mainCategoryType) {
+    for (const index in mainCategoryType) {
       const categoryType = mainCategoryType[index];
       this.campaignCategoryTypes.push(categoryType);
       if ( categoryByPath.toLowerCase() == categoryType.toLowerCase() ) {
@@ -38,8 +38,10 @@ export class CreativeSearchComponent {
   }
 
   selectMainCategoryType(type: string) {
-    this.router.navigateByUrl('/', { skipLocationChange: true }).then(() => {
-      this.router.navigate([`/dashboard/${type.toLowerCase()}`]);
-    });
+    this.router.navigateByUrl(`/dashboard/${type.toLowerCase()}`);
+  }
+
+  redirectSearch(keyword: string) {
+    this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&campaignCategoryType=${this.selectedCampaignCategoryType.toLowerCase()}`);
   }
 }
