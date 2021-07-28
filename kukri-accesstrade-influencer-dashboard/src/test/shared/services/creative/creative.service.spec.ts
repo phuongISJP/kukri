@@ -3,37 +3,36 @@ import { CreativeService, ApiService } from '../../../../app';
 import { Observable, of } from "rxjs";
 
 class MockApiService {
-    getData(path: string): Observable<any> {
-        return of(path);
+    getData( path: string ): Observable<any> {
+        return of( path );
     }
 }
 
-describe('CreativeService Test', () => {
+describe( 'CreativeService Test', () => {
     let underTest: CreativeService;
     const mockApiService: MockApiService = new MockApiService();
 
     beforeEach(() => {
-        TestBed.configureTestingModule({
+        TestBed.configureTestingModule( {
             providers: [CreativeService,
                 { provide: ApiService, useValue: mockApiService }]
         });
     });
 
-    beforeEach(inject([CreativeService], (creativeService: CreativeService) => {
+    beforeEach( inject( [CreativeService], ( creativeService: CreativeService ) => {
         underTest = creativeService;
-    }));
+    }) );
 
-    it('Method getCreativesAvailableForInfluencers SHOULD return correct data WHEN called', () => {
+    it( 'Method findCreatives SHOULD call correct API path WHEN called', () => {
         // given
-        const brand = 'NaiinBooks';
-        const expected = '/v1/creatives/availableForInfluencers?brand=NaiinBooks';
+        const expected = '/v1/publishers/creatives/availableForInfluencers?size=10&campaignCategoryType=OTHERS&keyword=keyword&brand=brand';
 
         // when
-        const actual = underTest.getCreativesAvailableForInfluencers(brand);
+        const actual = underTest.findCreatives('keyword', 'brand', 'OTHERS');
 
         // then
-        actual.subscribe(value => {
-            expect(value.toString()).toBe(expected);
+        actual.subscribe( value => {
+            expect( value.toString() ).toBe( expected );
         });
     });
 });

@@ -1,22 +1,27 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError, map, mergeMap } from 'rxjs/operators';
-import { env } from '../../../../environments/environment';
-import { apiParamSeparator, apiRequestHeader, localStorageName } from '../../constants';
+import { Observable, of } from 'rxjs';
+import { apiParamSeparator } from '../../constants';
+import { CreativeSummary } from '../../models';
 import { ApiService } from '../common/api.service';
-import { ProductDetails, Brand } from '../../models';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable()
 export class CreativeService {
 
-  constructor(private apiService: ApiService) { }
+    constructor(private apiService: ApiService) { }
 
-  getCreativesAvailableForInfluencers(brand: string): Observable<any> {
-    const parameters: string[] = [
-      `brand=${brand}`
-    ]
-    return this.apiService.getData(`/v1/creatives/availableForInfluencers?${parameters.join(apiParamSeparator)}`);
-  }
+    findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {
+        const parameters: string[] = [
+            `size=${size}`
+        ];
+        if (campaignCategoryType) {
+            parameters.push(`campaignCategoryType=${campaignCategoryType}`);
+        }
+        if (keyword) {
+            parameters.push(`keyword=${keyword}`);
+        }
+        if (brand) {
+            parameters.push(`brand=${brand}`);
+        }
+        return this.apiService.getData(`/v1/publishers/creatives/availableForInfluencers?${parameters.join( apiParamSeparator )}`);
+    }
 }

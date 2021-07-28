@@ -1,8 +1,6 @@
-import { RewardDetails } from './reward-details.model';
 export class CreativeDetails {
-    id: string;
+    id: number;
     groupName: string;
     groupDescription: string;
     imageUrl: string;
-    rewards: RewardDetails[];
 }
