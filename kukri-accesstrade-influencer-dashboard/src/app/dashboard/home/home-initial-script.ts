@@ -45,6 +45,23 @@ export const initialize = () => {
                 }
             ]
         });
+        $('#financeOthers').slick({
+            dots: false,
+            arrows: false,
+            infinite: false,
+            // speed: 500,
+            slidesToShow: 4.2,
+            slidesToScroll: 2,
+            responsive: [
+                {
+                    breakpoint: 580,
+                    settings: {
+                        slidesToShow: 3.2,
+                        slidesToScroll: 1,
+                    }
+                }
+            ]
+        });
         $('#others').slick({
             arrows: false,
             dots: false,
