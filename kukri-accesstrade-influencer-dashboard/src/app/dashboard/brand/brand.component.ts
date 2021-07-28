@@ -39,7 +39,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
       this.currentBrandName = queryParams.brand;
       this.showLoader();
       forkJoin([
-        this.creativeService.getCreativesAvailableForInfluencers(this.currentBrandName),
+        this.creativeService.findCreatives(null,this.currentBrandName,null,null),
         this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
       ]).subscribe(
         ([brandDetails, categoryDetails]) => {

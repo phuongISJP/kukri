@@ -29,7 +29,7 @@ class MockCampaignService {
 }
 
 class MockCreativeService {
-    getCreativesAvailableForInfluencers(): Observable<any> { return null; }
+    findCreatives(): Observable<any> { return null; }
 }
 
 class MockSiteService {
@@ -87,7 +87,7 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
 
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
 
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
             underTest.currentCategoryName = 'e-commerce';
@@ -123,7 +123,7 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
 
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
             underTest.currentCategoryName = 'financial';
         });
@@ -158,7 +158,7 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
 
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
             underTest.currentCategoryName = 'others';
         });
@@ -193,7 +193,7 @@ describe('BrandComponent', () => {
 
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'getCreativesAvailableForInfluencers').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
 
