@@ -1,0 +1,78 @@
+import { Component, OnInit } from '@angular/core';
+import { initialize as initializeScript } from './brand-initial-script';
+import { ActivatedRoute, Router } from '@angular/router';
+import { SiteService } from 'src/app/shared/services';
+import { BaseComponent } from 'src/app/shared/components';
+import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
+import { CreativeService } from 'src/app/shared/services/creative';
+import { CampaignService } from '../../shared/services/campaign/index';
+import { Brand } from 'src/app/shared/models/campaign';
+import { Location } from '@angular/common';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+
+@Component({
+  selector: 'app-brand',
+  templateUrl: './brand.component.html'
+})
+export class BrandComponent extends BaseComponent implements OnInit {
+  creatives: CreativeDetails[];
+  brands: Brand[];
+  currentBrandName: string = '';
+  currentBrandImageUrl: string = '';
+  currentCategoryName: string = '';
+  siteId: string = '';
+
+  constructor(
+    private location: Location,
+    private router: Router,
+    private route: ActivatedRoute,
+    private siteService: SiteService,
+    private creativeService: CreativeService,
+    private campaignService: CampaignService) {
+    super();
+  }
+
+  ngOnInit() {
+    this.setCurrentCategoryNameFromPathParams();
+    this.siteId = this.siteService.getCurrentSiteId();
+    this.route.queryParams.subscribe(queryParams => {
+      this.currentBrandName = queryParams.brand;
+      this.showLoader();
+      forkJoin([
+        this.creativeService.findCreatives(null,this.currentBrandName,null,null),
+        this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
+      ]).subscribe(
+        ([brandDetails, categoryDetails]) => {
+          if (brandDetails.length > 0) {
+            this.creatives = brandDetails[0].creatives;
+          } else {
+            this.creatives = [];
+          }
+
+          if (this.currentCategoryName === "e-commerce") {
+            this.brands = categoryDetails['E-Commerce'];
+          } else if (this.currentCategoryName === "financial") {
+            this.brands = categoryDetails['Financial'];
+          } else {
+            this.brands = categoryDetails['Others'];
+          }
+
+          this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
+          this.hideLoader();
+        },
+        error => {
+          this.hideLoader();
+        });
+    });
+  }
+
+  setCurrentCategoryNameFromPathParams() {
+    this.route.params.subscribe(params => {
+      this.currentCategoryName = params.categoryName;
+    });
+  }
+
+  ngAfterViewInit() {
+    initializeScript();
+  }
+}

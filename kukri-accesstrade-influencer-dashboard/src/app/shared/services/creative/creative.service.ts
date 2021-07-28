@@ -10,9 +10,10 @@ export class CreativeService {
     constructor(private apiService: ApiService) { }
 
     findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {
-        const parameters: string[] = [
-            `size=${size}`
-        ];
+        const parameters: string[] = [];
+        if(size){
+            parameters.push(`size=${size}`);
+        }
         if (campaignCategoryType) {
             parameters.push(`campaignCategoryType=${campaignCategoryType}`);
         }
