@@ -370,7 +370,7 @@
             <div class="slide-medium-grid slide-padding">
                 <div id="cat-slider-1" class="my-list-slider mb-4">
                     <div class="list mb-2" *ngFor="let creative of creatives;">
-                        <a href="detail_page.html">
+                        <a [routerLink]="['/dashboard/details/', creative.id]">
                             <div class="imgCont rounded mb-3"><img src="{{ creative.imageUrl }}" alt=""
                                     class="card-img"></div>
                             <h5 class="card-title limit-text-2 pr-2">{{ creative.groupName }}</h5>
