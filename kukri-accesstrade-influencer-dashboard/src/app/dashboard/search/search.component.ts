@@ -104,10 +104,6 @@ export class SearchComponent implements OnInit {
         }
     }
 
-    validateQuery(): boolean {
-        return this.keyword ? this.keyword.trim().length > 0 : false;
-    }
-
     initScript() {
         initializeScript();
     }
