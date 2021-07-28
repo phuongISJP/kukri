@@ -54,6 +54,6 @@ describe( 'CreativeSearchComponent', () => {
         underTest.redirectSearch('nike');
 
         // then
-        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike&campaignCategoryType=others');
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike&campaignCategoryType=OTHERS');
     });
 });

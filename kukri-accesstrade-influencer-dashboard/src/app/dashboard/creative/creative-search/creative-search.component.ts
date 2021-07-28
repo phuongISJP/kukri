@@ -14,7 +14,7 @@ export class CreativeSearchComponent {
   campaignCategoryTypes: string[] = [];
   selectedCampaignCategoryType: string;
   selectedCampaignCategoryTypeIndex: string;
-  keyword: string;
+  keyword: string = "";
   creativeSummaries: CreativeSummary[];
 
   constructor(private router: Router) {
@@ -42,6 +42,8 @@ export class CreativeSearchComponent {
   }
 
   redirectSearch(keyword: string) {
-    this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&campaignCategoryType=${this.selectedCampaignCategoryType.toLowerCase()}`);
+    if (keyword) {
+      this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&campaignCategoryType=${this.selectedCampaignCategoryTypeIndex}`);
+    }
   }
 }
