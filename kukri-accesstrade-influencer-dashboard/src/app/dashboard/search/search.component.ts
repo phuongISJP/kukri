@@ -11,7 +11,7 @@ import { CreativeDetails } from '../../shared/models/creative/creative-details.m
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
-const maxNumberOfCreatives = 1000;
+const maxNumberOfCreativesPerBrand = 100;
 
 @Component( {
     selector: 'app-search',
@@ -62,8 +62,11 @@ export class SearchComponent implements OnInit {
 
     getCreativeProductSummaries() {
         this.isSearching = true;
+        this.startIndex = 0;
+        this.products = [];
+        this.creatives = [];
         forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword ),
-            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreatives ) 
+            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand) 
         ] ).subscribe( data => {
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);

@@ -330,8 +330,8 @@
                         <div *ngIf="isShowCreative">
                             <div class="slide-medium-grid slide-padding">
                                 <div id="cat-slider-1" class="my-list-slider mb-4">
-                                    <div *ngFor="let creative of creatives;" class="list mb-2">
-                                        <a href="detail_page.html">
+                                    <div *ngFor="let creative of creatives;" class="cat-slider-2 list mb-2">
+                                        <a [routerLink]="['/dashboard/details/', creative.id]">
                                             <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                                     class="card-img"></div>
                                             <h5 class="card-title limit-text-2 pr-2">{{creative.groupDescription}}
@@ -344,7 +344,7 @@
                         <div class="product-list px-3">
                             <div class="row mxm-2">
                                 <div *ngFor="let product of products" class="list col-6 col-sm-4">
-                                    <a [routerLink]="['/dashboard/product/', product.documentId]"
+                                    <a [routerLink]="['/dashboard/details/', product.documentId]"
                                         class="card h-100 d-block">
                                         <div class="imgCont">
                                             <img src="{{product.imageUrl}}" alt="" class="card-img">
@@ -377,7 +377,7 @@
                     <div class="product-list px-3">
                         <div class="row mxm-2">
                             <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
-                                <a href="detail_page.html" class="card h-100 d-block">
+                                <a [routerLink]="['/dashboard/details/', creative.id]" class="card h-100 d-block">
                                     <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                             class="card-img"></div>
                                     <div class="card-body py-0">
@@ -430,7 +430,6 @@
             <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
                 <h4>{{"No more results at the moment." | translate}}</h4>
             </div>
-            <div style="height: 300px"></div>
         </div>
     </div>
 </div>

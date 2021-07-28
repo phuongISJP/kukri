@@ -9,27 +9,34 @@ export const initialize = () => {
             body.removeClass('active');
         });
 
+        // remove Slider, unslick
+        if ($('#cat-slider-1').hasClass('slick-initialized')) {
+            $('#cat-slider-1').slick('removeSlide');
+            $('#cat-slider-1').slick('unslick');
+        } 
         // Slick Slider
-        $('#cat-slider-1').slick({
-            arrows: false,
-            dots: false,
-            infinite: false,
-            speed: 500,
-            slidesToShow: 2.2,
-            slidesToScroll: 2,
-            autoplay: true,
-            autoplaySpeed: 2500,
-            responsive: [
-                {
-                    breakpoint: 580,
-                    settings: {
-                        slidesToShow: 1.2,
-                        slidesToScroll: 1,
+        setTimeout(() => {
+            $('#cat-slider-1').slick({
+                arrows: false,
+                dots: false,
+                infinite: false,
+                speed: 500,
+                slidesToShow: 2.2,
+                slidesToScroll: 2,
+                autoplay: true,
+                autoplaySpeed: 2500,
+                responsive: [
+                    {
+                        breakpoint: 580,
+                        settings: {
+                            slidesToShow: 1.2,
+                            slidesToScroll: 1,
+                        }
                     }
-                }
-            ]
-        });
-
+                ]
+            });
+        }, 100);
+       
         //iOnRangeSlider
         var ionRangeSlider = $(".js-range-slider"),
             minVal = $('.min-value'),
