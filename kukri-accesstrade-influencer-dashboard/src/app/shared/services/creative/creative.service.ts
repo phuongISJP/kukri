@@ -22,6 +22,6 @@ export class CreativeService {
         if (brand) {
             parameters.push(`brand=${brand}`);
         }
-        return this.apiService.getData(`/v1/creatives/availableForInfluencers?${parameters.join( apiParamSeparator )}`);
+        return this.apiService.getData(`/v1/publishers/creatives/availableForInfluencers?${parameters.join( apiParamSeparator )}`);
     }
 }
