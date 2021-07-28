@@ -10,6 +10,7 @@ import { DashboardComponent } from './dashboard.component';
 import { ToBeDoneComponent } from './to-be-done.component';
 import { CreativeSearchModule } from './creative/creative-search/creative-search.module';
 import { SearchModule } from './search/search.module';
+import { BrandModule } from './brand/brand.module';
 
 @NgModule( {
     imports: [
@@ -21,7 +22,8 @@ import { SearchModule } from './search/search.module';
         PageNotFoundModule,
         BankAccountModule,
         ReportsModule,
-        CreativeSearchModule
+        CreativeSearchModule,
+        BrandModule
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]

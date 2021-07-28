@@ -9,6 +9,7 @@ import { ReportsRoutes } from './reports/reports.routes';
 import { SearchRoutes } from './search/search.routes';
 import { PageNotFoundRoutes } from './page-not-found/page-not-found.routes';
 import { CreativeSearchRoutes } from './creative/creative-search/creative-search.routes';
+import { BrandRoutes } from './brand/brand.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -22,6 +23,7 @@ export const DashboardRoutes: Route[] = [
             ...SearchRoutes,
             ...PageNotFoundRoutes,
             ...CreativeSearchRoutes,
+            ...BrandRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent
