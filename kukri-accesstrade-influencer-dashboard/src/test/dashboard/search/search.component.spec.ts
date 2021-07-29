@@ -98,14 +98,6 @@ describe( 'SearchComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     });
 
-    it( 'Method backToPageResult SHOULD go to page result WHEN called', () => {
-        // when
-        underTest.backToSearchPage();
-
-        // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/search'] );
-    });
-
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
         // given
         underTest.isShowProduct = true;

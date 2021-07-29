@@ -21,12 +21,12 @@
                 <div class="inner w-100 align-items-center d-flex">
 
                     <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
-                        <i class="fa fa-arrow-left" (click)="backToSearchPage()"></i>
+                        <i class="fa fa-arrow-left"></i>
                     </span>
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
                             <div class="search-side relative align-items-center px-3 d-flex active">
-                                <input name="query" type="text" class="form-control" [(ngModel)]="keyword" class="form-control pl-0" autofocus>
+                                <input name="query" type="text" class="form-control" [(ngModel)]="keyword" (input)="bindingSearchText(keyword)" class="form-control pl-0" autofocus>
                                 <i class="clearTyping ico fas fa-search ml-auto" (click)="getCreativeProductSummaries()" data-dismiss="modal"></i>
                             </div>
                         </div>

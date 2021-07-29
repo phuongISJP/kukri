@@ -14,8 +14,7 @@ import { BrandModule } from './brand/brand.module';
 
 @NgModule( {
     imports: [
-    
-    BaseModule,
+        BaseModule,
         HomeModule,
         ProductModule,
         SearchModule,

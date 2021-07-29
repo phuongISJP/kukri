@@ -56,8 +56,8 @@ export class SearchComponent implements OnInit {
         this.router.navigate( ['/dashboard'] );
     }
 
-    backToSearchPage() {
-        this.router.navigate( ['/dashboard/search']);
+    bindingSearchText(keyword: string) {
+        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}});
     }
 
     getCreativeProductSummaries() {
