@@ -34,7 +34,7 @@
 	"__SEARCH__": "product-search.component.html",
 	"Brands": "Brands",
 
-	"__SEARCH RESULT__": "product-result.component.html",
+	"__SEARCH RESULT__": "search.component.html",
 	"BEST MATCH": "BEST MATCH",
 	"Customer Type": "Customer Type",
 	"Sorry! Couldn't find the product you were looking for.": "Sorry! Couldn't find the product you were looking for.",
