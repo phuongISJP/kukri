@@ -38,7 +38,8 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
       this.router.navigateByUrl(`/dashboard/${this.selectedCampaignCategoryType.toLowerCase()}/brand-details?brand=${brandName}`);
     }
 
-    redirectCreative(creativeId: number) {
+    redirectCreative(creativeId: string) {
+      console.log(creativeId);
       this.router.navigateByUrl(`/dashboard/details/${creativeId}`);
     }
 }

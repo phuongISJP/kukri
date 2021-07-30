@@ -19,13 +19,13 @@
                 <div class="price h5 my-2">
                     <span class="new-price" *ngIf="productDetails.price && productDetails.discountedPrice 
 					&& ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
-						<s>{{productDetails.price | price:productDetails.countryCode}}</s>
+						{{productDetails.discountedPrice | price:productDetails.countryCode}}
 					</span>
 					<span class="new-price" *ngIf="productDetails.price && !productDetails.discountedPrice">
 						{{productDetails.price | price:productDetails.countryCode}}
 					</span>
                     <small class="old-price text-muted strikethrought" *ngIf="productDetails.discountedPrice">
-						{{productDetails.discountedPrice | price:productDetails.countryCode}}
+						{{productDetails.price | price:productDetails.countryCode}}
 					</small>
                 </div>
                 <span class="badge badge-success"*ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate"></span>
