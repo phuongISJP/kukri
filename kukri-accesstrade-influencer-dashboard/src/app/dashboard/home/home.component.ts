@@ -1,4 +1,5 @@
-import { AfterViewInit, Component, ElementRef, Inject, OnInit } from '@angular/core';
+import { CampaignService, SiteService } from 'src/app/shared/services';
+import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../shared/components/base.component';
 import {
     PublisherAccountService,
@@ -11,7 +12,8 @@ import {
     AcademyPost,
     RewardSummaryReport,
     EngagementSummaryReport,
-    SummaryReportConditions
+    SummaryReportConditions,
+    Brand
 } from '../../shared/models';
 import { Router } from '@angular/router';
 import {
@@ -25,7 +27,7 @@ import { initialize as initializeScript } from './home-initial-script'
     styleUrls: ['./home.component.css'],
 })
 
-export class HomeComponent extends BaseComponent implements OnInit, AfterViewInit {
+export class HomeComponent extends BaseComponent implements OnInit {
     readonly blogSlideConfig: any = {
         infinite: true,
         speed: 300,
@@ -42,12 +44,17 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
     zoneId: string;
     countryCode: string;
     conditions: SummaryReportConditions;
+    ecommerceBrands: Brand[] = [];
+    financialBrands: Brand[] = [];
+    othersBrands: Brand[] = [];
 
     constructor( private router: Router, private publisherAccountService: PublisherAccountService,
         private reportService: ReportService,
         private countryService: CountryService,
         private localStorageService: LocalStorageService,
-        private momentService: MomentService ) {
+        private momentService: MomentService,
+        private campaignService: CampaignService,
+        private siteService: SiteService ) {
         super();
     }
 
@@ -61,10 +68,7 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
         this.initConditions();
         this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
         this.getSummaryReport();
-    }
-
-    ngAfterViewInit() {
-        initializeScript();
+        this.getCategoryCampaigns();
     }
 
     public openSearch() {
@@ -90,5 +94,19 @@ export class HomeComponent extends BaseComponent implements OnInit, AfterViewIni
                     );
             }
         );
+    }
+
+    getCategoryCampaigns() {
+        const siteId = this.siteService.getCurrentSiteId();
+        this.campaignService.getCampaignsAvailableForInfluencer( siteId ).subscribe( ( brandMap: any ) => {
+            this.ecommerceBrands = this.sortBrands( brandMap[ 'E-Commerce' ] );
+            this.financialBrands = this.sortBrands( brandMap[ 'Financial' ] );
+            this.othersBrands = this.sortBrands( brandMap[ 'Others' ] );
+            initializeScript();
+        });
+    }
+
+    private sortBrands(brands: Brand[]): Brand[] {
+        return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
     }
 }
