@@ -752,5 +752,5 @@
   "Analyze": "Analisis",
   "Approval Rate": "Persentase persetujuan",
   "Transaction Amount": "Jumlah transaksi",
-  "No insight is found for these criteria at the moment.": "Saat ini tidak ada data yang ditemukan untuk kriteria ini"
+  "noInsightIsFoundMessage": "Saat ini tidak ada data yang ditemukan untuk kriteria ini\nAda dua kemungkinan\n1. Jumlah klik dan konversi yang terjadi pada periode klik yang dipilih terlalu kecil untuk pengoptimal AI.\n    Anda dapat mencoba mengatur ke periode klik yang lebih lama dan coba lagi.\n2. Data pelacakan yang ada tidak cukup mengoptimalkan AI untuk menunjukkan wawasan kinerja Anda di KPI yang dipilih.\n    Anda dapat mencoba menambahkan lebih banyak sub ID UTM/TARGET/OPT ke URL tautan afiliasi Anda untuk menyediakan lebih banyak data agar AI lebih optimal."
 }
