@@ -753,5 +753,5 @@
   "Analyze": "Analyze",
   "Approval Rate": "Approval Rate",
   "Transaction Amount": "Transaction Amount",
-  "No insight is found for these criteria at the moment.": "No insight is found for these criteria at the moment."
+  "noInsightIsFoundMessage": "No insight is found for these criteria at the moment.\nThere are two possibilities\n1. The number of clicks and conversions occurred in the selected click period is too small for AI optimizer.\n    Can you please try setting it to longer click period and try again?\n2. The existing tracking data is not meaningful enough for AI optimizer to show the insight of your performance in the selected KPI.\n    Can you try appending more UTM/TARGET/OPT sub IDs to your affiliate link URLs to provide more data for AI optimizer?"
 }
