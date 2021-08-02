@@ -15,4 +15,5 @@ export class ProductDetails {
     isAffiliated: boolean;
     campaignLogoUrl: string;
     base64EncodedImage: string;
+    brandName: string;
 }

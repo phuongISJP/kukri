@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import { 
@@ -12,7 +12,6 @@ import {
     ShorterUrlService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { doesNotReject } from 'assert';
 
 class MockLocation {
     back(): void { }
@@ -109,7 +108,6 @@ describe( 'ProductComponent', () => {
         reward.customerType = 'new';
         expectedProductDetails.rewards = [reward];
 
-        const expectedResponse = new MockResponse( expectedProductDetails );
         const siteId = 2;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
@@ -315,6 +313,7 @@ describe( 'ProductComponent', () => {
         reward.customerType = 'new';
         expectedProductDetails.rewards = [reward];
         expectedProductDetails.isAffiliated = false;
+        expectedProductDetails.brandName = 'Lazada';
         return expectedProductDetails;
     }
 });

@@ -105,7 +105,7 @@
                             <div class="slide-medium-grid slide-padding">
                                 <div id="cat-slider-1" class="my-list-slider mb-4">
                                     <div *ngFor="let creative of creatives;" class="list mb-2">
-                                        <a [routerLink]="['/dashboard/details/', creative.id]">
+                                        <a [routerLink]="['/dashboard/details/', creative.documentId]">
                                             <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                                     class="card-img"></div>
                                             <h5 class="card-title limit-text-2 pr-2">{{creative.groupDescription}}
@@ -151,7 +151,7 @@
                     <div class="product-list px-3">
                         <div class="row mxm-2">
                             <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
-                                <a [routerLink]="['/dashboard/details/', creative.id]" class="card h-100 d-block">
+                                <a [routerLink]="['/dashboard/details/', creative.documentId]" class="card h-100 d-block">
                                     <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                             class="card-img"></div>
                                     <div class="card-body py-0">
