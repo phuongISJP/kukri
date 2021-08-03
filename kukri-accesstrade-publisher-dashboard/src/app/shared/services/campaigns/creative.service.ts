@@ -65,4 +65,8 @@ export class CreativeService {
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/quicklink` );
     }
+
+    isShownGoogleAdsUrls(): Observable<boolean> {
+        return this.apiService.getData( '/v1/publishers/me/account/is-shown-google-ads-urls' );
+    }
 }

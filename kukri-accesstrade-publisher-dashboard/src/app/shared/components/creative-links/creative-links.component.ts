@@ -1,7 +1,11 @@
 import {Component, Input, EventEmitter, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { LocalStorageService, PublisherAccountService } from "../../services/";
+import {
+    CreativeService,
+    LocalStorageService,
+    PublisherAccountService
+} from "../../services/";
 import { onboardingStatus, defaultPopupActionsButtonName, defaultPopupOptions } from "../../constants";
 import { PopupConfiguration, CreativeLinks } from '../../models';
 import { Router } from '@angular/router';
@@ -24,6 +28,8 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
     isLoading: boolean = false;
     firstAffiliateLinkPopupConfiguration: PopupConfiguration;
     isGetAnAffiliateLinkPopupAllowed: boolean = false
+    isShownGoogleAdsUrls: boolean = false;
+
     @Input() creativeLink: CreativeLinks;
 
     @Input( 'isVisible' )
@@ -41,6 +47,7 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
     constructor( private translate: TranslateService,
         protected localStorageService: LocalStorageService,
         private publisherAccountService: PublisherAccountService,
+        private creativeService: CreativeService,
         private router: Router ) {
         super( localStorageService );
     }
@@ -48,6 +55,7 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
     ngOnInit() {
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
+        this.checkGoogleAdsUrlsViewPermission();
     }       
 
     onCopy( isCopied: boolean, copiedLink: string ) {
@@ -143,7 +151,11 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
         this.router.navigate( ['/dashboard'] );
     }
 
-    isEnabledGoogleAdsLink() {
-        return env.isEnabledGoogleAdsLink;
-    } 
+    checkGoogleAdsUrlsViewPermission(): void {
+        this.creativeService.isShownGoogleAdsUrls().subscribe(
+            ( isShownGoogleAdsUrls: boolean ) => {
+                this.isShownGoogleAdsUrls = isShownGoogleAdsUrls;
+             }
+        );
+    }
 }
