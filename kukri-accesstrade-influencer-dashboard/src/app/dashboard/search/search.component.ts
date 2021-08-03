@@ -115,10 +115,10 @@ f
     }
 
     initSortElementFromLocalStorage() {
-        let sortByStorage = this.localStorageService.getStringItem( localStorageName.sortBy);
-        let sortTypeStorage = this.localStorageService.getStringItem( localStorageName.sortType);
-        let sortBy = this.getSortBy(sortByStorage);
-        let sortType = this.getSortType(sortTypeStorage);
+        const sortByStorage = this.localStorageService.getStringItem( localStorageName.sortBy);
+        const sortTypeStorage = this.localStorageService.getStringItem( localStorageName.sortType);
+        const sortBy = this.getSortBy(sortByStorage);
+        const sortType = this.getSortType(sortTypeStorage);
         this.sortName = this.getSortedFromLocalStorage(sortBy, sortType)
     }
 
