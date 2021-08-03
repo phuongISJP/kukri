@@ -89,20 +89,18 @@ export class SignUpComponent {
     ngOnInit() {
         this.setReferralUrl();
         this.setLanguageByCountryCode();
-        if ( this.isCountrySelectionEnabled ) {
-            this.isLoading = true;
-            this.countryService.getActiveCountries().subscribe(
-                ( countries: CountryDetail[] ) => {
-                    this.countries = countries;
-                    this.isLoading = false;
-                    this.setCountryCodeByParameter();
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
-        }
+        this.isLoading = true;
+        this.countryService.getActiveCountries().subscribe(
+            ( countries: CountryDetail[] ) => {
+                this.countries = countries;
+                this.isLoading = false;
+                this.setCountryCodeByParameter();
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
         this.setDefaultCountryCode();
         if ( !this.isCountrySelectionEnabled ) {
             this.trackPublisherRegistrationCampaignLandingPage();
