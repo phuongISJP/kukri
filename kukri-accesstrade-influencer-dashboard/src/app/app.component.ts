@@ -61,8 +61,8 @@ export class AppComponent {
         s.id = scriptId;
         const oldScript = document.getElementById( scriptId );
         if ( !oldScript ) {
-            const e = document.getElementsByTagName( 'script' )[0];
-            e.parentNode.insertBefore( s, e );
+            const e = document.getElementsByTagName( 'head' )[0];
+            e.appendChild(s);
         }
     }
 }
