@@ -22,7 +22,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
 
     findData() {
       this.showLoader();
-      forkJoin([this.creativeService.findCreatives(null, null, this.selectedCampaignCategoryTypeIndex),
+      forkJoin([this.creativeService.findCreatives(null, null, this.selectedCampaignCategoryTypeIndex, null, null),
                 this.campaignService.getCampaignsAvailableForInfluencer(this.siteService.getCurrentSiteId())])
                 .subscribe(data => {
         this.creativeSummaries = data[0];

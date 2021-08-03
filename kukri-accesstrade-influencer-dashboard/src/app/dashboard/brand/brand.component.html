@@ -319,22 +319,18 @@
                         <li class="dropdown dropdown-masked">
                             <span class="label bg-white w-100 text-center d-flex" data-toggle="dropdown"
                                 id="sortBy-dropdown" role="button" aria-haspopup="true" aria-expanded="true">
-                                <i class="fa fa-exchange fa-rotate-90 fa-fw mr-1"></i> Recommended
+                                <i class="fa fa-exchange fa-rotate-90 fa-fw mr-1"></i> {{sortName}}
                             </span>
                             <div class="overlay"></div>
                             <div class="dropdown-menu dropdown-menu-left rounded-0 py-0 mt-0"
                                 aria-labelledby="sortBy-dropdown">
                                 <div class="inner over-hidden">
-                                    <div class="inner-content">
-                                        <a class="dropdown-item active" href="brand_page.html">Recommended</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Price</span> - highest
-                                            first</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Price</span> - lowest
-                                            first</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Reward</span> - highest
-                                            first</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Reward</span> - lowest
-                                            first</a>
+                                    <div class="inner-content dropdown-sort-item">
+                                        <a *ngIf="products.length > 0 || creatives.length > 0" class="dropdown-item" (click)="sortProductCreative(sortBys.DEFAULT, null)" >Recommended</a>
+                                        <a *ngIf="products.length > 0" class="dropdown-item" (click)="sortProductCreative(sortBys.PRICE, sortTypes.DESC)"><span>{{sortBys.PRICE.value}}</span> - {{sortTypes.DESC.value}}</a>
+                                        <a *ngIf="products.length > 0" class="dropdown-item" (click)="sortProductCreative(sortBys.PRICE, sortTypes.ASC)"><span>{{sortBys.PRICE.value}}</span> - {{sortTypes.ASC.value}}</a>
+                                        <a *ngIf="products.length > 0 || creatives.length > 0" class="dropdown-item" (click)="sortProductCreative(sortBys.REWARD, sortTypes.DESC)"><span>{{sortBys.REWARD.value}}</span> - {{sortTypes.DESC.value}}</a>
+                                        <a *ngIf="products.length > 0 || creatives.length > 0" class="dropdown-item" (click)="sortProductCreative(sortBys.REWARD, sortTypes.ASC)"><span>{{sortBys.REWARD.value}}</span> - {{sortTypes.ASC.value}}</a>
                                     </div>
                                 </div>
                             </div>

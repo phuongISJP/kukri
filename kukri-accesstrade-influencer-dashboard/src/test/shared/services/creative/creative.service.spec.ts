@@ -25,10 +25,10 @@ describe( 'CreativeService Test', () => {
 
     it( 'Method findCreatives SHOULD call correct API path WHEN called', () => {
         // given
-        const expected = '/v1/publishers/creatives/availableForInfluencers?size=10&campaignCategoryType=OTHERS&keyword=keyword&brand=brand';
+        const expected = '/v1/publishers/creatives/availableForInfluencers?size=10&campaignCategoryType=OTHERS&keyword=keyword&brand=brand&sortBy=PRICE&sortType=DESC';
 
         // when
-        const actual = underTest.findCreatives('keyword', 'brand', 'OTHERS');
+        const actual = underTest.findCreatives('keyword', 'brand', 'OTHERS', 'PRICE', 'DESC');
 
         // then
         actual.subscribe( value => {

@@ -5,6 +5,7 @@ import { Location } from '@angular/common';
 import { SearchComponent } from '../../../app/dashboard/search/search.component';
 import { LocalStorageService, ProductService, CreativeService } from '../../../app/shared/services';
 import { ProductSummary, CreativeSummary, CreativeDetails } from '../../../app/shared/models';
+import { localStorageName, sortBys, sortTypes } from '../../../app/shared/constants';
 
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
@@ -20,6 +21,7 @@ class MockLocation {
 
 class MockLocalStorageService {
     getStringItem(): string { return null; };
+    setItem(): void { };
 };
 
 class MockProductService {
@@ -45,10 +47,12 @@ describe( 'SearchComponent', () => {
     const keywordParam = 'nike';
     const brandParam = 'lazada';
     const campaignCategoryTypeParam = 'E-commerce';
+    const sortByParam = 'REWARD';
+    const sortTypeParam = 'DESC';
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam }] )
+            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam, 'sortBy': sortByParam, 'sortType': sortTypeParam }] )
         };
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -87,6 +91,9 @@ describe( 'SearchComponent', () => {
         expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
         expect( underTest.keyword ).toEqual( keywordParam );
         expect( underTest.brand ).toEqual( brandParam );
+        expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
+        expect( underTest.sortBy ).toEqual( sortByParam );
+        expect( underTest.sortType ).toEqual( sortTypeParam );
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
     });
 
@@ -254,5 +261,101 @@ describe( 'SearchComponent', () => {
         expect( underTest.isShowCreative ).toBeTruthy();
         expect( underTest.isSearching ).toBeFalsy();
         expect( underTest.initScript ).toHaveBeenCalled();
+    });
+
+    it( 'Method initSortElementFromLocalStorage SHOULD work correctly WHEN called', () => {
+        // given
+        const sortName = 'Recommend';
+        const sortByStorage = 'PRICE';
+        const sortTypeStorage = 'DESC';
+        const sortBy = {};
+        const sortType = {};
+        const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'getStringItem' );
+        localStorageServiceSpyOn.withArgs(localStorageName.sortBy).and.returnValue( sortByStorage );
+        localStorageServiceSpyOn.withArgs(localStorageName.sortType).and.returnValue( sortTypeStorage );
+        spyOn( underTest, 'getSortBy' ).withArgs(sortByStorage).and.returnValue( sortBy );
+        spyOn( underTest, 'getSortType' ).withArgs(sortTypeStorage).and.returnValue( sortType );
+        spyOn( underTest, 'getSortedFromLocalStorage' ).and.returnValue( sortName );
+
+        // when
+        underTest.initSortElementFromLocalStorage();
+
+        // then
+        expect( underTest.sortName ).toEqual( sortName );
+    });
+
+    it( 'Method sortProductCreative SHOULD work sort by default WHEN given sortBy is default', () => {
+        // given
+        const sortBy = sortBys.DEFAULT;
+        const sortType = sortTypes.DESC;
+        spyOn( mockLocalStorageService, 'setItem' ).withArgs(localStorageName.sortBy, sortBy.name);
+
+        // when
+        underTest.sortProductCreative(sortBy, sortType);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.sortName ).toEqual(sortBy.value);
+    });
+
+    it( 'Method sortProductCreative SHOULD work sort by correctly WHEN given sortBy is not default', () => {
+        // given
+        const sortBy = sortBys.PRICE;
+        const sortType = sortTypes.DESC;
+        const sortName = 'Price - highest first';
+        const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'setItem' );
+        localStorageServiceSpyOn.withArgs(localStorageName.sortBy, sortBy.name);
+        localStorageServiceSpyOn.withArgs(localStorageName.sortType, sortType.name);
+
+        // when
+        underTest.sortProductCreative(sortBy, sortType);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.sortName ).toEqual(sortName);
+    });
+
+    it( 'Method getSortBy SHOULD return default data WHEN the input name is not valid', () => {
+        // given
+        const sortByName = 'ABC';
+
+        // when
+        const actual = underTest.getSortBy(sortByName);
+
+        // then
+        expect(sortBys.DEFAULT ).toEqual( actual );
+    });
+
+    it( 'Method getSortBy SHOULD return correct sortBy data WHEN the input name is valid', () => {
+        // given
+        const sortByName = 'PRICE';
+
+        // when
+        const actual = underTest.getSortBy(sortByName);
+
+        // then
+        expect(sortBys.PRICE ).toEqual( actual );
+    });
+
+    it( 'Method getSortType SHOULD return default data WHEN the input name is not valid', () => {
+        // given
+        const sortByName = 'XYZ';
+
+        // when
+        const actual = underTest.getSortType(sortByName);
+
+        // then
+        expect(sortTypes.DESC ).toEqual( actual );
+    });
+
+    it( 'Method getSortType SHOULD return correct sortBy data WHEN the input name is valid', () => {
+        // given
+        const sortByName = 'ASC';
+
+        // when
+        const actual = underTest.getSortType(sortByName);
+
+        // then
+        expect(sortTypes.ASC ).toEqual( actual );
     });
 });

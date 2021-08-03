@@ -3,11 +3,12 @@ import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
 import { CreativeService, LocalStorageService, ProductService } from '../../shared/services';
-import { localStorageName } from '../../shared/constants';
+import { localStorageName, sortBys, sortTypes } from '../../shared/constants';
 import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { CreativeSummary } from '../../shared/models/creative/creative-summary.model';
 import { CreativeDetails } from '../../shared/models/creative/creative-details.model';
+import { filter } from 'rxjs/operators';
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
@@ -25,22 +26,25 @@ export class SearchComponent implements OnInit {
     creatives: CreativeDetails[] = [];
     isShowCreative: boolean = false;
     isShowProduct: boolean = false;
-
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
     brand: string = '';
     campaignCategoryType: string = '';
-
-
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;
+    sortBy: string = '';
+    sortType: string = '';
+    sortName: string = '';
+    sortBys = sortBys;
+    sortTypes = sortTypes;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
             private productService: ProductService, private router: Router, private creativeService: CreativeService) {
         this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
+        this.initSortElementFromLocalStorage();
     }
 
     ngOnInit() {
@@ -48,6 +52,8 @@ export class SearchComponent implements OnInit {
             this.keyword = params.keyword;
             this.brand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
+            this.sortBy = params.sortBy;
+            this.sortType = params.sortType;
             this.getCreativeProductSummaries();
         });
     }
@@ -57,7 +63,7 @@ export class SearchComponent implements OnInit {
     }
 
     bindingSearchText(keyword: string) {
-        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}});
+        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType, sortBy: this.sortBy, sortType: this.sortType }});
     }
 
     getCreativeProductSummaries() {
@@ -65,8 +71,8 @@ export class SearchComponent implements OnInit {
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
-        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword ),
-            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand) 
+        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.sortBy, this.sortType ),
+            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand) 
         ] ).subscribe( data => {
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);
@@ -76,12 +82,12 @@ export class SearchComponent implements OnInit {
                 this.initScript();
         } );
     }
-
+f
     getProductSummaries() {
         if (this.isShowProduct) {
             this.isSearching = true;
             this.isNoMoreResult = false;
-            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword )
+            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.sortBy, this.sortType )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     this.products = this.products.concat(products);
@@ -106,5 +112,47 @@ export class SearchComponent implements OnInit {
 
     initScript() {
         initializeScript();
+    }
+
+    initSortElementFromLocalStorage() {
+        let sortByStorage = this.localStorageService.getStringItem( localStorageName.sortBy);
+        let sortTypeStorage = this.localStorageService.getStringItem( localStorageName.sortType);
+        let sortBy = this.getSortBy(sortByStorage);
+        let sortType = this.getSortType(sortTypeStorage);
+        this.sortName = this.getSortedFromLocalStorage(sortBy, sortType)
+    }
+
+    sortProductCreative(sortBy, sortType) {
+        if(sortBy == this.sortBys.DEFAULT) {
+            this.sortName = sortBy.value;
+            this.router.navigate( [], { queryParams: {keyword: this.keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType }});
+        } else {
+            this.sortName = [sortBy.value, '-', sortType.value].join(' ');
+            this.router.navigate( [], { queryParams: {keyword: this.keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType, sortBy: sortBy.name, sortType: sortType.name }});
+            this.localStorageService.setItem( localStorageName.sortType, sortType.name );
+        }
+        this.localStorageService.setItem( localStorageName.sortBy, sortBy.name );
+    }
+
+    getSortBy(name: string) {
+        for(const index in sortBys) {
+            if(name == sortBys[index].name) {
+                return sortBys[index];
+            }
+        }
+        return sortBys.DEFAULT;
+    }
+
+    getSortType(name: string) {
+        for(const index in sortTypes) {
+            if(name == sortTypes[index].name) {
+                return sortTypes[index];
+            }
+        }
+        return sortTypes.DESC;
+    }
+
+    getSortedFromLocalStorage(sortBy, sortType) {
+        return sortBy == this.sortBys.DEFAULT ? sortBy.value : [sortBy.value, '-', sortType.value].join(' ');
     }
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { initialize as initializeScript } from './brand-initial-script';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SiteService } from 'src/app/shared/services';
+import { SiteService, LocalStorageService } from 'src/app/shared/services';
 import { BaseComponent } from 'src/app/shared/components';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
 import { CreativeService } from 'src/app/shared/services/creative';
@@ -9,6 +9,7 @@ import { CampaignService } from '../../shared/services/campaign/index';
 import { Brand } from 'src/app/shared/models/campaign';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { localStorageName, sortBys, sortTypes } from '../../shared/constants';
 
 @Component({
   selector: 'app-brand',
@@ -21,6 +22,12 @@ export class BrandComponent extends BaseComponent implements OnInit {
   currentBrandImageUrl: string = '';
   currentCategoryName: string = '';
   siteId: string = '';
+  sortBy: string = '';
+  sortType: string = '';
+  sortName: string = '';
+  sortBys = sortBys;
+  sortTypes = sortTypes;
+  products = [];
 
   constructor(
     private location: Location,
@@ -28,8 +35,10 @@ export class BrandComponent extends BaseComponent implements OnInit {
     private route: ActivatedRoute,
     private siteService: SiteService,
     private creativeService: CreativeService,
-    private campaignService: CampaignService) {
+    private campaignService: CampaignService,
+    private localStorageService: LocalStorageService) {
     super();
+    this.initSortElementFromLocalStorage();
   }
 
   ngOnInit() {
@@ -37,9 +46,11 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
       this.currentBrandName = queryParams.brand;
+      this.sortBy = queryParams.sortBy;
+      this.sortType = queryParams.sortType;
       this.showLoader();
       forkJoin([
-        this.creativeService.findCreatives(null,this.currentBrandName,null,null),
+        this.creativeService.findCreatives(null, this.currentBrandName, null, this.sortBy, this.sortType),
         this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
       ]).subscribe(
         ([brandDetails, categoryDetails]) => {
@@ -75,4 +86,46 @@ export class BrandComponent extends BaseComponent implements OnInit {
   ngAfterViewInit() {
     initializeScript();
   }
+
+  initSortElementFromLocalStorage() {
+    let sortByStorage = this.localStorageService.getStringItem( localStorageName.sortBy);
+    let sortTypeStorage = this.localStorageService.getStringItem( localStorageName.sortType);
+    let sortBy = this.getSortBy(sortByStorage);
+    let sortType = this.getSortType(sortTypeStorage);
+    this.sortName = this.getSortedFromLocalStorage(sortBy, sortType)
+  }
+
+  sortProductCreative(sortBy, sortType) {
+      if(sortBy == this.sortBys.DEFAULT) {
+          this.sortName = sortBy.value;
+          this.router.navigate( [], { queryParams: {brand: this.currentBrandName}});
+      } else {
+          this.sortName = [sortBy.value, '-', sortType.value].join(' ');
+          this.router.navigate( [], { queryParams: {brand: this.currentBrandName, sortBy: sortBy.name, sortType: sortType.name }});
+          this.localStorageService.setItem( localStorageName.sortType, sortType.name );
+      }
+      this.localStorageService.setItem( localStorageName.sortBy, sortBy.name );
+  }
+
+  getSortBy(name: string) {
+      for(const index in sortBys) {
+          if(name == sortBys[index].name) {
+              return sortBys[index];
+          }
+      }
+      return sortBys.DEFAULT;
+  }
+
+  getSortType(name: string) {
+      for(const index in sortTypes) {
+          if(name == sortTypes[index].name) {
+              return sortTypes[index];
+          }
+      }
+      return sortTypes.DESC;
+  }
+
+  getSortedFromLocalStorage(sortBy, sortType) {
+    return sortBy == this.sortBys.DEFAULT ? sortBy.value : [sortBy.value, '-', sortType.value].join(' ');
+}
 }

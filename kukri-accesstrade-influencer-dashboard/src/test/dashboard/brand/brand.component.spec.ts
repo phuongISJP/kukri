@@ -8,8 +8,9 @@ import {
     Brand
 } from '../../../app';
 import { Observable } from 'rxjs';
-import { SiteService } from '../../../app/shared/services';
+import { SiteService, LocalStorageService } from '../../../app/shared/services';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
+import { localStorageName, sortBys, sortTypes } from '../../../app/shared/constants';
 
 export class MockLocation {
     back(): void { }
@@ -36,6 +37,11 @@ class MockSiteService {
     getCurrentSiteId(): string { return null; };
 };
 
+class MockLocalStorageService {
+    getStringItem(): string { return null; };
+    setItem(): void { };
+};
+
 describe('BrandComponent', () => {
     let underTest: BrandComponent;
     const mockLocation: MockLocation = new MockLocation();
@@ -44,6 +50,7 @@ describe('BrandComponent', () => {
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockCreativeService: MockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -63,15 +70,16 @@ describe('BrandComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService],
+    beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService, LocalStorageService],
         (location: Location, router: Router, route: ActivatedRoute, siteService: SiteService,
-            creativeService: CreativeService, campaignService: CampaignService) => {
+            creativeService: CreativeService, campaignService: CampaignService, localStorageService: LocalStorageService) => {
             underTest = new BrandComponent(location, router, route, siteService,
-                creativeService, campaignService);
+                creativeService, campaignService, localStorageService);
         }));
 
     it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is e-commerce', () => {
@@ -220,5 +228,101 @@ describe('BrandComponent', () => {
 
         // then
         expect(expected).toEqual(underTest.currentCategoryName);
+    });
+
+    it( 'Method initSortElementFromLocalStorage SHOULD work correctly WHEN called', () => {
+        // given
+        const sortName = 'Recommend';
+        const sortByStorage = 'PRICE';
+        const sortTypeStorage = 'DESC';
+        const sortBy = {};
+        const sortType = {};
+        const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'getStringItem' );
+        localStorageServiceSpyOn.withArgs(localStorageName.sortBy).and.returnValue( sortByStorage );
+        localStorageServiceSpyOn.withArgs(localStorageName.sortType).and.returnValue( sortTypeStorage );
+        spyOn( underTest, 'getSortBy' ).withArgs(sortByStorage).and.returnValue( sortBy );
+        spyOn( underTest, 'getSortType' ).withArgs(sortTypeStorage).and.returnValue( sortType );
+        spyOn( underTest, 'getSortedFromLocalStorage' ).and.returnValue( sortName );
+
+        // when
+        underTest.initSortElementFromLocalStorage();
+
+        // then
+        expect( underTest.sortName ).toEqual( sortName );
+    });
+
+    it( 'Method sortProductCreative SHOULD work sort by default WHEN given sortBy is default', () => {
+        // given
+        const sortBy = sortBys.DEFAULT;
+        const sortType = sortTypes.DESC;
+        spyOn( mockLocalStorageService, 'setItem' ).withArgs(localStorageName.sortBy, sortBy.name);
+
+        // when
+        underTest.sortProductCreative(sortBy, sortType);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.sortName ).toEqual(sortBy.value);
+    });
+
+    it( 'Method sortProductCreative SHOULD work sort by correctly WHEN given sortBy is not default', () => {
+        // given
+        const sortBy = sortBys.PRICE;
+        const sortType = sortTypes.DESC;
+        const sortName = 'Price - highest first';
+        const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'setItem' );
+        localStorageServiceSpyOn.withArgs(localStorageName.sortBy, sortBy.name);
+        localStorageServiceSpyOn.withArgs(localStorageName.sortType, sortType.name);
+
+        // when
+        underTest.sortProductCreative(sortBy, sortType);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.sortName ).toEqual(sortName);
+    });
+
+    it( 'Method getSortBy SHOULD return default data WHEN the input name is not valid', () => {
+        // given
+        const sortByName = 'ABC';
+
+        // when
+        const actual = underTest.getSortBy(sortByName);
+
+        // then
+        expect(sortBys.DEFAULT ).toEqual( actual );
+    });
+
+    it( 'Method getSortBy SHOULD return correct sortBy data WHEN the input name is valid', () => {
+        // given
+        const sortByName = 'PRICE';
+
+        // when
+        const actual = underTest.getSortBy(sortByName);
+
+        // then
+        expect(sortBys.PRICE ).toEqual( actual );
+    });
+
+    it( 'Method getSortType SHOULD return default data WHEN the input name is not valid', () => {
+        // given
+        const sortByName = 'XYZ';
+
+        // when
+        const actual = underTest.getSortType(sortByName);
+
+        // then
+        expect(sortTypes.DESC ).toEqual( actual );
+    });
+
+    it( 'Method getSortType SHOULD return correct sortBy data WHEN the input name is valid', () => {
+        // given
+        const sortByName = 'ASC';
+
+        // when
+        const actual = underTest.getSortType(sortByName);
+
+        // then
+        expect(sortTypes.ASC ).toEqual( actual );
     });
 });
