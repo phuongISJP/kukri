@@ -1398,3 +1398,6 @@ form input {
     }
 }
 
+.modal-backdrop {
+    z-index: -1;
+}

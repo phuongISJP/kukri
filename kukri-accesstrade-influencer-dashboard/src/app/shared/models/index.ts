@@ -6,3 +6,4 @@ export * from './account-settings';
 export * from './product';
 export * from './campaign';
 export * from './creative';
+export * from './filter';

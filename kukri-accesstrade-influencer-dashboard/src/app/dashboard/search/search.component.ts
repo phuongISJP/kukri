@@ -1,3 +1,4 @@
+import { FilterRequest } from './../../shared/models/filter/category-filter.model';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
@@ -31,7 +32,9 @@ export class SearchComponent implements OnInit {
     keyword: string = '';
     brand: string = '';
     campaignCategoryType: string = '';
-
+    categories: string = '';
+    minPrice: number;
+    maxPrice: number;
 
     isSearching: boolean = false;
     isLimitReached: boolean = false;
@@ -48,6 +51,9 @@ export class SearchComponent implements OnInit {
             this.keyword = params.keyword;
             this.brand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
+            this.categories = params.categories;
+            this.minPrice = params.minPrice;
+            this.maxPrice = params.maxPrice;
             this.getCreativeProductSummaries();
         });
     }
@@ -65,7 +71,7 @@ export class SearchComponent implements OnInit {
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
-        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword ),
+        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice ),
             this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand) 
         ] ).subscribe( data => {
                 this.products = data[0];
@@ -81,7 +87,7 @@ export class SearchComponent implements OnInit {
         if (this.isShowProduct) {
             this.isSearching = true;
             this.isNoMoreResult = false;
-            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword )
+            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     this.products = this.products.concat(products);

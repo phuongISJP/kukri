@@ -71,7 +71,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
       this.currentCategoryName = params.categoryName;
     });
   }
-
+  
   ngAfterViewInit() {
     initializeScript();
   }

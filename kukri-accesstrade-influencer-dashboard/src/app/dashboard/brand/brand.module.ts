@@ -1,3 +1,4 @@
+import { FilterModule } from './../../shared/modules/filter.module';
 import { NgModule } from '@angular/core';
 import { BrandComponent } from './brand.component';
 import { BaseModule } from '../../shared/modules';
@@ -8,7 +9,8 @@ import { PipesModule } from '../../shared/modules/pipes.module';
     imports: [
         BaseModule,
         SlickCarouselModule,
-        PipesModule
+        PipesModule,
+        FilterModule
     ],
     declarations: [BrandComponent],
     exports: [BrandComponent]
