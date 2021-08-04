@@ -4,6 +4,7 @@ import { Observable } from "rxjs/Observable";
 import {
     CreativeLinksComponent,
     CreativeLinks,
+    CreativeService,
     onboardingStatus,
     LocalStorageService,
     PublisherAccountService
@@ -31,12 +32,19 @@ class MockTranslateService {
     get: Observable<any> = null;
 }
 
+class MockCreativeService {
+    isShownGoogleAdsUrls(): Observable<boolean> {
+        return null;
+    }
+}
+
 describe( "CreativeLinksComponent Test", () => {
 
     let underTest: CreativeLinksComponent;
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockCreativeService = new MockCreativeService();
     let mockRouter = new MockRouter();
     const dashboard = '/dashboard';
 
@@ -50,18 +58,33 @@ describe( "CreativeLinksComponent Test", () => {
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
-    beforeEach( inject( [TranslateService, LocalStorageService, PublisherAccountService, Router],
+    beforeEach( inject( [TranslateService, LocalStorageService, PublisherAccountService, CreativeService, Router],
         ( translateService: TranslateService,
             localStorageService: LocalStorageService,
             publisherAccountService: PublisherAccountService,
+            creativeService: CreativeService,
             router: Router ) => {
-            underTest = new CreativeLinksComponent( translateService, localStorageService, publisherAccountService, router );
+            underTest = new CreativeLinksComponent( translateService, localStorageService, publisherAccountService, creativeService, router );
         }) );
+
+    it( "Method ngOnInit SHOULD set correct values and call correct method WHEN called", () => {
+        // given
+        underTest.isGetAnAffiliateLinkPopupAllowed = true;
+        spyOn( underTest, 'checkGoogleAdsUrlsViewPermission' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.isGetAnAffiliateLinkPopupAllowed ).toBe( false );
+        expect( underTest.checkGoogleAdsUrlsViewPermission ).toHaveBeenCalled();
+    });
 
     it( "Method onCopy SHOULD call correct method WHEN copied successfully", () => {
         // given
@@ -312,5 +335,18 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.isGetAnAffiliateLinkPopupAllowed ).toBeFalsy()
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [dashboard] );
+    });
+
+    it( "Method checkGoogleAdsUrlsViewPermission SHOULD call correct method and set correct value WHEN called", () => {
+        // given
+        underTest.isShownGoogleAdsUrls = false;
+        spyOn( mockCreativeService, 'isShownGoogleAdsUrls' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.checkGoogleAdsUrlsViewPermission();
+
+        // then
+        expect( mockCreativeService.isShownGoogleAdsUrls ).toHaveBeenCalled();
+        expect( underTest.isShownGoogleAdsUrls ).toBeTruthy();
     });
 });
