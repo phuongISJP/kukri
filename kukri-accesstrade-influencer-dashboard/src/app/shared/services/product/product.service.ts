@@ -12,7 +12,7 @@ export class ProductService {
     constructor( private apiService: ApiService ) { }
 
     findProductDetails( siteId: string, productId: string ): Observable<ProductDetails> {
-        return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/${productId}`);
+        return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/detail/${productId}`);
     }
 
     findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string ): Observable<any> {
