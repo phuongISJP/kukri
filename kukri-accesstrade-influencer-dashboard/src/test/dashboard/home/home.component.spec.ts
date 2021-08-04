@@ -17,7 +17,8 @@ import {
 import { ActivatedRoute, Router, Params } from '@angular/router';
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(): void { };
+    navigateByUrl(): void {};
 };
 
 class MockPublisherAccountService {
@@ -177,5 +178,27 @@ describe( 'HomeComponent', () => {
         expect( underTest.ecommerceBrands ).toEqual( ecommerceBrandsSorted );
         expect( underTest.financialBrands ).toEqual( financialBrandsSorted );
         expect( underTest.othersBrands ).toEqual( othersBrands );
+    });
+
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is not null', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+
+        // when
+        underTest.redirectSearch('nike');
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike');
+    });
+
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is null', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+
+        // when
+        underTest.redirectSearch(null);
+
+        // then
+        expect( mockRouter.navigateByUrl ).not.toHaveBeenCalled();
     });
 });
