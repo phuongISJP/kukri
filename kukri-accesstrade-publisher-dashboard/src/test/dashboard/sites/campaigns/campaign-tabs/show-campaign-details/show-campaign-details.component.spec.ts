@@ -338,7 +338,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         const affiliateLink = 'affiliateLink';
         const trackingTemplate = 'trackingTemplate';
         const finalUrl = 'finalUrl';
-        const quickLink: QuickLink = new QuickLink( affiliateLink, trackingTemplate, finalUrl );
+        const quickLink: QuickLink = new QuickLink( affiliateLink, trackingTemplate, finalUrl, true );
         underTest.isCreativeLinksDisplay = false;
         underTest.quickLink = quickLink;
         spyOn( underTest, 'showFailedAlert' ).and.stub();
@@ -354,6 +354,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.creativeLinks.affiliateLink ).toBe(affiliateLink);
         expect( underTest.creativeLinks.trackingTemplate ).toBe(trackingTemplate);
         expect( underTest.creativeLinks.finalUrl ).toBe(finalUrl);
+        expect( underTest.creativeLinks.isShownGoogleAdsUrls ).toBeTruthy();
     } );
 
     it( 'Method showCreativeLinks SHOULD call correct method WHEN isSelected is false', () => {

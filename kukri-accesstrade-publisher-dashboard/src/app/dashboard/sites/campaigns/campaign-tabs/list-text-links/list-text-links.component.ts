@@ -47,6 +47,7 @@ export class ListTextLinksComponent {
             this.creativeLinks.textLink = selectedTextLink.textLink;
             this.creativeLinks.trackingTemplate = selectedTextLink.trackingTemplate;
             this.creativeLinks.finalUrl = selectedTextLink.finalUrl;
+            this.creativeLinks.isShownGoogleAdsUrls = selectedTextLink.isShownGoogleAdsUrls;
             this.isCreativeLinksDisplay = true;
         } else {
             this.showFailedAlert();

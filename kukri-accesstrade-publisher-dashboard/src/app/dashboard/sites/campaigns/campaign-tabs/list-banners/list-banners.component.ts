@@ -50,6 +50,7 @@ export class ListBannersComponent {
             this.creativeLinks.imageLink = selectedBanner.imageLink;
             this.creativeLinks.trackingTemplate = selectedBanner.trackingTemplate;
             this.creativeLinks.finalUrl = selectedBanner.finalUrl;
+            this.creativeLinks.isShownGoogleAdsUrls = selectedBanner.isShownGoogleAdsUrls;
             this.isCreativeLinksDisplay = true;
         } else {
             this.showFailedAlert();
