@@ -63,7 +63,6 @@ export class CreativeService {
     }
     
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
-console.log('getQuickLink');
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/quicklink` );
     }
 }
