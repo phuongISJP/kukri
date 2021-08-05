@@ -19,7 +19,7 @@ const maxNumberOfCreativesPerBrand = 100;
     templateUrl: './search.component.html',
     styleUrls: ['./search.component.css']
 })
-export class SearchComponent  extends BaseComponent  implements OnInit {
+export class SearchComponent extends BaseComponent implements OnInit {
 
     products = [];
     creativeSummarys: CreativeSummary[] = [];
@@ -52,7 +52,6 @@ export class SearchComponent  extends BaseComponent  implements OnInit {
             this.brand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
             this.getCreativeProductSummaries();
-            this.getSearchCountResult();
         });
     }
 
@@ -65,29 +64,24 @@ export class SearchComponent  extends BaseComponent  implements OnInit {
     }
 
     getCreativeProductSummaries() {
+        this.showLoader();
         this.isSearching = true;
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
         forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword ),
-            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand) 
+            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand),
+            this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
         ] ).subscribe( data => {
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);
+                this.searchCount = data[2];
                 this.isShowCreative = this.creatives.length > 0;
                 this.isShowProduct = this.products.length > 0;
                 this.isSearching = false;
                 this.initScript();
+                this.hideLoader();
         } );
-    }
-
-    getSearchCountResult() {
-        this.showLoader();
-        this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
-        .subscribe(count => {
-            this.searchCount = count;
-            this.hideLoader();
-        });
     }
 
     getProductSummaries() {

@@ -82,14 +82,12 @@ describe( 'SearchComponent', () => {
     it( 'Method ngOnInit SHOULD set correct parameter keyword and call getProductSummaries WHEN called', () => {
         // given
         spyOn( underTest, 'getCreativeProductSummaries' ).and.stub();
-        spyOn( underTest, 'getSearchCountResult' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
-        expect( underTest.getSearchCountResult ).toHaveBeenCalled();
         expect( underTest.keyword ).toEqual( keywordParam );
         expect( underTest.brand ).toEqual( brandParam );
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
@@ -259,19 +257,5 @@ describe( 'SearchComponent', () => {
         expect( underTest.isShowCreative ).toBeTruthy();
         expect( underTest.isSearching ).toBeFalsy();
         expect( underTest.initScript ).toHaveBeenCalled();
-    });
-
-    it( 'Method getSearchCountResult SHOULD work correctly WHEN API found search count data', () => {
-        // given
-        const expectedCount = 100;
-        spyOn( mockProductService, 'countProductCreative' ).and.returnValue( Observable.of( expectedCount ) );
-        spyOn( underTest, 'showLoader').and.stub;
-        spyOn( underTest, 'hideLoader').and.stub;
-
-        // when
-        underTest.getSearchCountResult();
-
-        // then
-        expect( underTest.searchCount ).toEqual( expectedCount );
     });
 });
