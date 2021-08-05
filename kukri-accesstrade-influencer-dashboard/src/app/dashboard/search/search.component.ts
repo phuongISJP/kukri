@@ -55,12 +55,12 @@ export class SearchComponent extends BaseComponent implements OnInit {
         });
     }
 
-    backHome() {
-        this.router.navigate( ['/dashboard'] );
+    back() {
+        this.location.back();
     }
 
     bindingSearchText(keyword: string) {
-        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}});
+        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}, replaceUrl: true});
     }
 
     getCreativeProductSummaries() {

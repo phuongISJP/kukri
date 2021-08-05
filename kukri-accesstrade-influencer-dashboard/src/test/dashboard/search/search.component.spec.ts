@@ -93,12 +93,12 @@ describe( 'SearchComponent', () => {
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
     });
 
-    it( 'Method openSearch SHOULD go to home page WHEN called', () => {
+    it( 'Method switchBrand SHOULD navigate correct url WHEN key word is not null', () => {
         // when
-        underTest.backHome();
+        underTest.bindingSearchText('nike');
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brand: "", campaignCategoryType: ""}, replaceUrl: true}));
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {

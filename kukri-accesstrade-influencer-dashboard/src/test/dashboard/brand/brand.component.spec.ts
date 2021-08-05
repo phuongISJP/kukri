@@ -16,7 +16,8 @@ export class MockLocation {
 };
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(): void { };
+    navigateByUrl(): void {};
 };
 
 class MockActivatedRoute {
@@ -53,6 +54,7 @@ describe('BrandComponent', () => {
 
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
+            navigateByUrl: jasmine.createSpy('navigateByUrl'),
         };
 
         TestBed.configureTestingModule({
@@ -220,5 +222,35 @@ describe('BrandComponent', () => {
 
         // then
         expect(expected).toEqual(underTest.currentCategoryName);
+    });
+
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is not null', () => {
+        // given
+        underTest.currentBrandName = "BigC";
+
+        // when
+        underTest.redirectSearch('nike');
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike&brand=BigC');
+    });
+
+    it( 'Method redirectSearch SHOULD not navigate WHEN keyword is null', () => {
+        // when
+        underTest.redirectSearch(null);
+
+        // then
+        expect( mockRouter.navigateByUrl ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method switchBrand SHOULD navigate correct url WHEN called', () => {
+        // given
+        underTest.currentCategoryName = "Financial";
+
+        // when
+        underTest.switchBrand('BigC');
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ 'dashboard', 'Financial', 'brand-details' ], Object({ queryParams: Object({ brand: 'BigC' }), replaceUrl: true }));
     });
 });
