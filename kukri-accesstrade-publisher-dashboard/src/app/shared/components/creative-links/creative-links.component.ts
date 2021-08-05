@@ -1,7 +1,7 @@
 import {Component, Input, EventEmitter, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { LocalStorageService,  PublisherAccountService } from "../../services/";
+import { LocalStorageService, PublisherAccountService } from "../../services/";
 import { onboardingStatus, defaultPopupActionsButtonName, defaultPopupOptions } from "../../constants";
 import { PopupConfiguration, CreativeLinks } from '../../models';
 import { Router } from '@angular/router';
