@@ -102,8 +102,12 @@ export class HomeComponent extends BaseComponent implements OnInit {
             this.ecommerceBrands = this.sortBrands( brandMap[ 'E-Commerce' ] );
             this.financialBrands = this.sortBrands( brandMap[ 'Financial' ] );
             this.othersBrands = this.sortBrands( brandMap[ 'Others' ] );
-            initializeScript();
+            this.initScript();
         });
+    }
+
+    initScript() {
+        initializeScript();
     }
 
     private sortBrands(brands: Brand[]): Brand[] {
