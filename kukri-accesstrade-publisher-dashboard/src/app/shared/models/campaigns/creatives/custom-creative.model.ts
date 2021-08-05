@@ -13,13 +13,13 @@ export class CustomCreative {
     subIds: Item[] = [];
     trackingTemplate: string;
     finalUrl: string;
-    isShownGoogleAdsUrls: boolean;
+    isGoogleAdsUrlsVisible: boolean;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
-            isShownGoogleAdsUrls: boolean = false) {
+            isGoogleAdsUrlsVisible: boolean = false) {
         this.landingUrl = landingUrl;
         this.imageUrl = imageUrl;
         this.anchorText = anchorText;
-        this.isShownGoogleAdsUrls = isShownGoogleAdsUrls;
+        this.isGoogleAdsUrlsVisible = isGoogleAdsUrlsVisible;
     }
 }

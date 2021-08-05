@@ -316,7 +316,7 @@ export class ListCustomCreativesComponent {
         this.creativeLinks.textLink = this.selectedCustomCreative.textLink;
         this.creativeLinks.trackingTemplate = this.selectedCustomCreative.trackingTemplate;
         this.creativeLinks.finalUrl = this.selectedCustomCreative.finalUrl;
-        this.creativeLinks.isShownGoogleAdsUrls = this.selectedCustomCreative.isShownGoogleAdsUrls;
+        this.creativeLinks.isGoogleAdsUrlsVisible = this.selectedCustomCreative.isGoogleAdsUrlsVisible;
         this.isCreativeLinksDisplay = true;
     }
 

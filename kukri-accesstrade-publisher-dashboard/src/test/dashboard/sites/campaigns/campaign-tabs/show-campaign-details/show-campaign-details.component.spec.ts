@@ -354,7 +354,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.creativeLinks.affiliateLink ).toBe(affiliateLink);
         expect( underTest.creativeLinks.trackingTemplate ).toBe(trackingTemplate);
         expect( underTest.creativeLinks.finalUrl ).toBe(finalUrl);
-        expect( underTest.creativeLinks.isShownGoogleAdsUrls ).toBeTruthy();
+        expect( underTest.creativeLinks.isGoogleAdsUrlsVisible ).toBeTruthy();
     } );
 
     it( 'Method showCreativeLinks SHOULD call correct method WHEN isSelected is false', () => {

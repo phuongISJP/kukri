@@ -5,7 +5,7 @@ export class TextLink {
     landingUrl: string;
     trackingTemplate: string;
     finalUrl: string;
-    isShownGoogleAdsUrls: boolean = false;
+    isGoogleAdsUrlsVisible: boolean = false;
 
     constructor() { }
 }

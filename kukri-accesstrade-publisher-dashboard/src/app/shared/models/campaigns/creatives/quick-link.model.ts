@@ -2,15 +2,15 @@ export class QuickLink {
     affiliateLink: string;
     trackingTemplate: string;
     finalUrl: string;
-    isShownGoogleAdsUrls: boolean;
+    isGoogleAdsUrlsVisible: boolean;
 
     constructor( affiliateLink: string = '',
             trackingTemplate: string = '',
             finalUrl: string = '',
-            isShownGoogleAdsUrls: boolean = false) {
+            isGoogleAdsUrlsVisible: boolean = false) {
         this.affiliateLink = affiliateLink;
         this.trackingTemplate = trackingTemplate;
         this.finalUrl = finalUrl;
-        this.isShownGoogleAdsUrls = isShownGoogleAdsUrls;
+        this.isGoogleAdsUrlsVisible = isGoogleAdsUrlsVisible;
     }
 }

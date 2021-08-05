@@ -8,7 +8,7 @@ export class Banner {
     imageLink: string;
     trackingTemplate: string;
     finalUrl: string;
-    isShownGoogleAdsUrls: boolean = false;
+    isGoogleAdsUrlsVisible: boolean = false;
 
     constructor() { }
 }
