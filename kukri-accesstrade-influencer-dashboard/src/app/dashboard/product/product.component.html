@@ -1,54 +1,54 @@
-<div class="w-100 h-100 position-fixed" *ngIf="productDetails">
-	<div class="navbar bg-white product-header">
-		<h2
-			class="text-dark font-weight-bold position-absolute w-100 text-center"
-			href="#">{{productDetails.name | unescape | truncatePipe : 10}}</h2>
-		<a class="text-dark position-absolute text-right ti-close w-90 font-weight-bold"
-		   (click)="close()"> </a>
-	</div>
-	<div class="side-form">
-		<div class="product-content">
-			<div class="w-100 text-center">
-				<img class="product-detail-img pd-15" missingImageResolver
-					[src]="productDetails.imageUrl"
-					alt="Card image cap">
-			</div>
-			<div class="container">
-				<table>
-					<tr>
-						<td class="title">
-							<h4 class="font-weight-bold text-break" >{{productDetails.name | unescape}}</h4>
-						</td>
-						<td *ngIf="productDetails.campaignLogoUrl">
-							<img [src]="productDetails.campaignLogoUrl" class="campaign-logo" />
-						</td>
-					</tr>
-				</table>
-				<h5 class="mb-0">
-					<span *ngIf="productDetails.price && productDetails.discountedPrice 
-						 && ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
-						<s>{{productDetails.price | price:productDetails.countryCode}}</s>
+<nav class="navbar navbar-expand-lg fixed-top p-0">
+    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
+        <div class="header w-100 align-items-center d-flex">
+
+            <a (click)="back()" class="back-btn mr-2">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <span class="h5 mb-0">{{productDetails.name | unescape | truncatePipe : 10}}</span>
+        </div>
+    </div>
+</nav>
+<div class="main-content active" role="main">
+    <div class="container max-mob-size bg-medium-light px-0 pb-5">
+        <section class="detail-cont bg-white py-5">
+            <div class="imgCont"><img [src]="productDetails.imageUrl" alt="Card image cap"></div>
+            <div class="detail-info p-3">
+                <h1 class="h4">{{productDetails.name | unescape}}</h1>
+                <span class="merchant font-weight-medium text-orangered">{{productDetails.brandName}}</span>
+                <div class="price h5 my-2">
+                    <span class="new-price" *ngIf="productDetails.price && productDetails.discountedPrice 
+					&& ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
+						{{productDetails.discountedPrice | price:productDetails.countryCode}}
 					</span>
-					<span *ngIf="productDetails.price && !productDetails.discountedPrice">
+					<span class="new-price" *ngIf="productDetails.price && !productDetails.discountedPrice">
 						{{productDetails.price | price:productDetails.countryCode}}
 					</span>
-					<span *ngIf="productDetails.discountedPrice"> {{productDetails.discountedPrice | price:productDetails.countryCode}}</span>
-				</h5>
-				<h5 class="text-danger" *ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate">
-				</h5>
-				<h6 class="text-secondary text-transform-none mt-15" [innerHtml]="productDetails.description"></h6>
-			</div>
-		</div>
-	</div>
-	<div class="bg-white product-footer pd-15">
-	    <div class="product-button-area">
-	      <button type="button"
-			class="product-buttons btn btn-solid text-transform-none product-button-item mr-2" (click)="buyToEarn()" 
-			[innerHTML]="'Buy to earn' | translate">
-	      </button>
-	      <button type="button" (click)="shareToEarn()" *ngIf="canShare" [innerHTML]="'Share to earn' | translate"
-	        class="product-buttons btn btn-solid text-transform-none product-button-item ml-2 product-button-background px-0">
-	      </button>
-	    </div>
-	</div>
+                    <small class="old-price text-muted strikethrought" *ngIf="productDetails.discountedPrice">
+						{{productDetails.price | price:productDetails.countryCode}}
+					</small>
+                </div>
+                <span class="badge badge-success"*ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate"></span>
+                <div class="desc my-3">
+                    <p [innerHtml]="productDetails.description"></p>
+                </div>
+            </div>
+            <div class="buttonCont fixed-bottom">
+                <div class="bg-white max-mob-size border-top mx-auto">
+                    <ul class="nav nav-fill font-md text-center py-3">
+                        <li class="nav-item px-2">
+							<button type="button" (click)="buyToEarn()" [innerHTML]="'Buy to earn' | translate"
+								class="btn btn-outline-secondary btn-block rounded-circle shadow-sm">
+							</button>
+                        </li>
+                        <li class="nav-item px-2">
+							<button type="button" (click)="shareToEarn()" *ngIf="canShare" [innerHTML]="'Share to earn' | translate"
+								class="btn btn-block btn-primary rounded-circle">
+							</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
 </div>

@@ -71,8 +71,22 @@ export class BrandComponent extends BaseComponent implements OnInit {
       this.currentCategoryName = params.categoryName;
     });
   }
-  
+
   ngAfterViewInit() {
     initializeScript();
+  }
+
+  redirectSearch(keyword: string) {
+    if (keyword) {
+      this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&brand=${this.currentBrandName}`);
+    }
+  }
+
+  switchBrand(brand: string) {
+    this.router.navigate(['dashboard', this.currentCategoryName, 'brand-details'], {queryParams: {brand: brand}, replaceUrl: true});
+  }
+
+  back() {
+    this.location.back();
   }
 }

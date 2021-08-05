@@ -34,8 +34,7 @@
         </div>
       </form>
     </div>
-    <div *ngIf="decisionTreeData && decisionTreeData.length == sizeWithHeader" class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
-    <div *ngIf="decisionTreeData && decisionTreeData.length == sizeWithOneNode" class="panel-body">{{"No insight is found for these criteria at the moment." | translate}}</div>
+    <div *ngIf="decisionTreeData && (decisionTreeData.length == sizeWithHeader || decisionTreeData.length == sizeWithOneNode)" class="panel-body faq-answer">{{"noInsightIsFoundMessage" | translate}}</div>
     <div class="panel-body table-responsive scroll-y-auto-xs" id="wordTree" *ngIf="isDecisionTreeDisplayed && decisionTreeData && decisionTreeData.length > sizeWithOneNode">
       <decision-tree [chartType]="'WordTree'" [data]="decisionTreeData" [options] ="decisionTreeOptions" ></decision-tree>
     </div>

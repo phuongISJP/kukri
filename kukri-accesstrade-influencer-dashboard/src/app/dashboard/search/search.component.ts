@@ -42,7 +42,7 @@ export class SearchComponent implements OnInit {
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
-            private productService: ProductService, private router: Router, private creativeService: CreativeService) {
+            private productService: ProductService, private router: Router, private creativeService: CreativeService ) {
         this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
     }
 
@@ -58,12 +58,12 @@ export class SearchComponent implements OnInit {
         });
     }
 
-    backHome() {
-        this.router.navigate( ['/dashboard'] );
+    back() {
+        this.location.back();
     }
 
     bindingSearchText(keyword: string) {
-        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}});
+        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}, replaceUrl: true});
     }
 
     getCreativeProductSummaries() {

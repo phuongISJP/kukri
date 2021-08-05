@@ -2,7 +2,7 @@
 <nav class="navbar navbar-expand-lg fixed-top p-0">
     <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
         <div class="header w-100 align-items-center d-flex">
-            <a [routerLink]="['/dashboard/', currentCategoryName]" class="back-btn mr-2">
+            <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
             <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
@@ -14,11 +14,9 @@
                         <div class="inner over-hidden">
                             <div class="inner-content" *ngFor="let brand of brands">
                                 <a class="dropdown-item active" *ngIf="(currentBrandName === brand.name) else loading"
-                                    [routerLink]="['/dashboard/' , currentCategoryName, 'brand-details']"
-                                    [queryParams]="{brand: brand.name}">{{brand.name}}</a>
+                                    (click)="switchBrand(brand.name)">{{brand.name}}</a>
                                 <ng-template #loading>
-                                    <a class="dropdown-item" [routerLink]="['/dashboard/' , currentCategoryName, 'brand-details']"
-                                    [queryParams]="{brand: brand.name}">{{brand.name}}</a>
+                                    <a class="dropdown-item" (click)="switchBrand(brand.name)">{{brand.name}}</a>
                                 </ng-template>
                             </div>
                         </div>
@@ -48,101 +46,14 @@
                         <div class="custom-search-cont w-100 rounded-circle">
                             <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                             <div class="search-side relative align-items-center px-3 d-flex">
-                                <input type="text" name="searchResult" id="" value=""
+                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword"
                                     placeholder="Search in {{currentBrandName}}" class="form-control pl-0" autofocus>
-                                <i class="ico fas fa-search ml-auto"></i>
+                                <i class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
                                 <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
                             </div>
                         </div>
                     </form>
                 </div>
-            </div>
-            <div class="modal-body">
-                <!-- Recently search start-->
-                <div class="search-list recently mb-4">
-                    <div class="header align-items-center mb-2 d-flex">
-                        <h5 class="font-weight-medium mb-0">Recently searched</h5>
-                        <span class="clearAll font-md pointer font-weight-bold ml-auto">Clear history</span>
-                    </div>
-                    <ul class="list-unstyled">
-                        <li>
-                            <div class="box">
-                                <a href="result_page.html">nike</a>
-                                <span class="removeList ml-auto"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="no_result_page.html">summer jackets</a>
-                                <span class="removeList ml-auto"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="result_page.html">nike blender</a>
-                                <span class="removeList ml-auto"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="result_page.html">nintendo</a>
-                                <span class="removeList ml-auto"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="no_result_page.html">nintendo console</a>
-                                <span class="removeList ml-auto"></span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <!-- Recently search end-->
-
-                <!-- Typing search start-->
-                <div class="search-list typing mb-4">
-                    <ul class="list-unstyled">
-                        <li>
-                            <div class="box">
-                                <a href="result_page.html">PS4 console</a>
-                                <span class="addKeyword ml-auto"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="no_result_page.html">mario bross market</a>
-                                <span class="addKeyword ml-auto"></span>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="result_page.html">elite dangerous</a>
-                                <span class="addKeyword ml-auto"></span>
-                            </div>
-                            <ul class="list-unstyled pt-2 pl-4 mb-0">
-                                <li>
-                                    <div class="box">
-                                        <a href="no_result_page.html">in Electronics for Kids</a>
-                                        <span class="addKeyword ml-auto"></span>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="box">
-                                        <a href="no_result_page.html">in Video Games</a>
-                                        <span class="addKeyword ml-auto"></span>
-                                    </div>
-                                </li>
-                            </ul>
-                        </li>
-                        <li>
-                            <div class="box">
-                                <a href="no_result_page.html">Adidas sports</a>
-                                <span class="addKeyword ml-auto"></span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <!-- Recently search end-->
             </div>
         </div>
     </div>
@@ -211,7 +122,7 @@
             <div class="slide-medium-grid slide-padding">
                 <div id="cat-slider-1" class="my-list-slider mb-4">
                     <div class="list mb-2" *ngFor="let creative of creatives;">
-                        <a [routerLink]="['/dashboard/details/', creative.id]">
+                        <a [routerLink]="['/dashboard/details/', creative.documentId]">
                             <div class="imgCont rounded mb-3"><img src="{{ creative.imageUrl }}" alt=""
                                     class="card-img"></div>
                             <h5 class="card-title limit-text-2 pr-2">{{ creative.groupName }}</h5>

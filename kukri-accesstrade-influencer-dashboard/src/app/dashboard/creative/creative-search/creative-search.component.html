@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg fixed-top p-0">
     <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
         <div class="header w-100 align-items-center d-flex">
-            <a [routerLink]="['/dashboard']" class="back-btn mr-2">
+            <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
             <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
@@ -48,37 +48,6 @@
                         </div>
                     </form>
                 </div>
-            </div>
-            <div class="modal-body">
-                <!-- Recently search start-->
-                <div class="search-list recently mb-4">
-                    <div class="header align-items-center mb-2 d-flex">
-                        <h5 class="font-weight-medium mb-0">Recently searched</h5>
-                        <span class="clearAll font-md pointer font-weight-bold ml-auto">Clear history</span>
-                    </div>
-                    <ul class="list-unstyled">
-                        <li>
-                            <div class="box">
-                                <a (click)="redirectSearch('nike')">nike</a>
-                                <span class="removeList ml-auto"></span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <!-- Recently search end-->
-
-                <!-- Typing search start-->
-                <div class="search-list typing mb-4">
-                    <ul class="list-unstyled">
-                        <li>
-                            <div class="box">
-                                <a (click)="redirectSearch('PS4 console')">PS4 console</a>
-                                <span class="addKeyword ml-auto"></span>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-                <!-- Recently search end-->
             </div>
         </div>
     </div>
