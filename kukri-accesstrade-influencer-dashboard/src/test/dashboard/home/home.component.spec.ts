@@ -170,6 +170,7 @@ describe( 'HomeComponent', () => {
         const brandMap = { 'E-Commerce': ecommerceBrands, 'Financial': financialBrands, 'Others': othersBrands };
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '1' );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brandMap ) );
+        spyOn( underTest, 'initScript' ).and.stub;
 
         // when
         underTest.getCategoryCampaigns();
@@ -178,6 +179,7 @@ describe( 'HomeComponent', () => {
         expect( underTest.ecommerceBrands ).toEqual( ecommerceBrandsSorted );
         expect( underTest.financialBrands ).toEqual( financialBrandsSorted );
         expect( underTest.othersBrands ).toEqual( othersBrands );
+        expect( underTest.initScript ).toHaveBeenCalled();
     });
 
     it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is not null', () => {
