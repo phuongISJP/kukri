@@ -8,6 +8,7 @@ import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { CreativeSummary } from '../../shared/models/creative/creative-summary.model';
 import { CreativeDetails } from '../../shared/models/creative/creative-details.model';
+import { BaseComponent } from "src/app/shared";
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
@@ -18,7 +19,7 @@ const maxNumberOfCreativesPerBrand = 100;
     templateUrl: './search.component.html',
     styleUrls: ['./search.component.css']
 })
-export class SearchComponent implements OnInit {
+export class SearchComponent  extends BaseComponent  implements OnInit {
 
     products = [];
     creativeSummarys: CreativeSummary[] = [];
@@ -36,10 +37,12 @@ export class SearchComponent implements OnInit {
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;
+    searchCount: number = 0;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
             private productService: ProductService, private router: Router, private creativeService: CreativeService) {
+        super();
         this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
     }
 
@@ -49,6 +52,7 @@ export class SearchComponent implements OnInit {
             this.brand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
             this.getCreativeProductSummaries();
+            this.getSearchCountResult();
         });
     }
 
@@ -75,6 +79,15 @@ export class SearchComponent implements OnInit {
                 this.isSearching = false;
                 this.initScript();
         } );
+    }
+
+    getSearchCountResult() {
+        this.showLoader();
+        this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
+        .subscribe(count => {
+            this.searchCount = count;
+            this.hideLoader();
+        });
     }
 
     getProductSummaries() {

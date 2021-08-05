@@ -101,6 +101,10 @@
             <ng-template [ngIf]="isShowProduct">
                 <section class="search-result-cont">
                     <div class="search-found py-5">
+                        <div class="text-center my-4">
+                            <h3 class="heading mb-0">{{keyword}} </h3>
+                            <small class="font-sm pt-1 d-block">{{searchCount}} results</small>
+                        </div>
                         <div *ngIf="isShowCreative">
                             <div class="slide-medium-grid slide-padding">
                                 <div id="cat-slider-1" class="my-list-slider mb-4">
