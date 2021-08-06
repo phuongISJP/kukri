@@ -26,6 +26,9 @@ class MockProductService {
     findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string ): Observable<any> {
         return Observable.of( null );
     };
+    countProductCreative(includeProduct: boolean, includeCreative: boolean, siteId: string, keyword: string, brand: string, categories: string, campaignCategoryType: string, minPrice: number, maxPrice: number ): Observable<any> {
+        return Observable.of( null );
+    };
 };
 
 class MockCreativeService {
@@ -185,7 +188,8 @@ describe( 'SearchComponent', () => {
         creativeSummary2.creatives = [creativeDetails3, creativeDetails4];
         const expectedCreativeSummarys = [creativeSummary1, creativeSummary2];
         const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
-        
+        spyOn( underTest, 'showLoader').and.stub;
+        spyOn( underTest, 'hideLoader').and.stub;
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
@@ -210,7 +214,8 @@ describe( 'SearchComponent', () => {
         const expectedProductSummarys = [productSummary1, productSummary2, productSummary3];
         const expectedCreativeSummarys = [];
         const expectedCreatives = [];
-        
+        spyOn( underTest, 'showLoader').and.stub;
+        spyOn( underTest, 'hideLoader').and.stub;
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
@@ -243,6 +248,8 @@ describe( 'SearchComponent', () => {
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
+        spyOn( underTest, 'showLoader').and.stub;
+        spyOn( underTest, 'hideLoader').and.stub;
 
         // when
         underTest.getCreativeProductSummaries();

@@ -9,6 +9,7 @@ import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { CreativeSummary } from '../../shared/models/creative/creative-summary.model';
 import { CreativeDetails } from '../../shared/models/creative/creative-details.model';
+import { BaseComponent } from "src/app/shared";
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
@@ -19,7 +20,7 @@ const maxNumberOfCreativesPerBrand = 100;
     templateUrl: './search.component.html',
     styleUrls: ['./search.component.css']
 })
-export class SearchComponent implements OnInit {
+export class SearchComponent extends BaseComponent implements OnInit {
 
     products = [];
     creativeSummarys: CreativeSummary[] = [];
@@ -39,10 +40,12 @@ export class SearchComponent implements OnInit {
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;
+    searchCount: number = 0;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
-            private productService: ProductService, private router: Router, private creativeService: CreativeService ) {
+            private productService: ProductService, private router: Router, private creativeService: CreativeService) {
+        super();
         this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
     }
 
@@ -67,19 +70,23 @@ export class SearchComponent implements OnInit {
     }
 
     getCreativeProductSummaries() {
+        this.showLoader();
         this.isSearching = true;
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
         forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice ),
-            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand) 
+            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand),
+            this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
         ] ).subscribe( data => {
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);
+                this.searchCount = data[2];
                 this.isShowCreative = this.creatives.length > 0;
                 this.isShowProduct = this.products.length > 0;
                 this.isSearching = false;
                 this.initScript();
+                this.hideLoader();
         } );
     }
 

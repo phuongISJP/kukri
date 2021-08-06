@@ -17,16 +17,16 @@
                 <h1 class="h4">{{productDetails.name | unescape}}</h1>
                 <span class="merchant font-weight-medium text-orangered">{{productDetails.brandName}}</span>
                 <div class="price h5 my-2">
-                    <span class="new-price" *ngIf="productDetails.price && productDetails.discountedPrice 
-					&& ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
-						{{productDetails.discountedPrice | price:productDetails.countryCode}}
-					</span>
 					<span class="new-price" *ngIf="productDetails.price && !productDetails.discountedPrice">
 						{{productDetails.price | price:productDetails.countryCode}}
 					</span>
-                    <small class="old-price text-muted strikethrought" *ngIf="productDetails.discountedPrice">
+                    <span class="new-price" *ngIf="productDetails.discountedPrice">
+						{{productDetails.discountedPrice | price:productDetails.countryCode}}
+					</span>
+                    <small class="old-price text-muted strikethrought" *ngIf="productDetails.price && productDetails.discountedPrice 
+					&& ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
 						{{productDetails.price | price:productDetails.countryCode}}
-					</small>
+                    </small>
                 </div>
                 <span class="badge badge-success"*ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate"></span>
                 <div class="desc my-3">
