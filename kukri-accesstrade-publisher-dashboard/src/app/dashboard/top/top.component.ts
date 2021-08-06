@@ -42,6 +42,7 @@ import {
 import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { MatDialog } from '@angular/material/dialog';
+import { map, switchMap } from 'rxjs/operators';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -51,91 +52,93 @@ const progressForEachTask: number = 25;
 declare let $: any;
 
 @Component({
-  templateUrl: 'top.component.html'
+    templateUrl: 'top.component.html'
 })
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
-  isLoading: boolean;
-  isFailed: boolean;
-  summaryReports: SummaryReports;
-  summaryReportDecimalFormat: string = summaryReportDecimalFormat;
-  summaryReportPercentageFormat: string = summaryReportPercentageFormat;
-  promotedCampaigns: Campaign[];
-  latestCampaigns: Campaign[];
-  notifications: Notification[];
-  popUpNotifications: Notification[];
-  notificationType: any = notificationType;
-  notificationStyle: any = notificationStyle;
-  popupConfiguration: PopupConfiguration;
-  emailVerificationPopupConfiguration: PopupConfiguration;
-  publisherOnboardingPopupConfiguration: PopupConfiguration;
-  hasApprovedSite: boolean = false;
-  allSitesHaveBeenRejected: boolean = true;
-  isShowPopupAllow: boolean = false;
-  isShowEmailVerificationPopup: boolean = false;
-  isShowPublisherOnboardingTaskPanel: boolean = false;
-  isShowPublisherOnboardingPopup: boolean = false;
-  currencyCode: string;
-  conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
-  dateRangePicker: any;
-  zoneId: string;
-  readonly periodForComparation: number = 1;
-  readonly day: any = 'day';
-  readonly month: any = 'month';
-  isShowApplyCampaignTooltip: boolean = true;
-  isShowGetAffiliateLinkTooltip: boolean = true;
-  onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-  onboardingProgress: number = 0;
-  currentOnboardingStatus: string = '';
-  activePopupNotificationId: number = 0;
+    isLoading: boolean;
+    isFailed: boolean;
+    summaryReports: SummaryReports;
+    summaryReportDecimalFormat: string = summaryReportDecimalFormat;
+    summaryReportPercentageFormat: string = summaryReportPercentageFormat;
+    promotedCampaigns: Campaign[];
+    latestCampaigns: Campaign[];
+    notifications: Notification[];
+    popUpNotifications: Notification[];
+    notificationType: any = notificationType;
+    notificationStyle: any = notificationStyle;
+    popupConfiguration: PopupConfiguration;
+    emailVerificationPopupConfiguration: PopupConfiguration;
+    publisherOnboardingPopupConfiguration: PopupConfiguration;
+    hasApprovedSite: boolean = false;
+    allSitesHaveBeenRejected: boolean = true;
+    isShowPopupAllow: boolean = false;
+    isShowEmailVerificationPopup: boolean = false;
+    isShowPublisherOnboardingTaskPanel: boolean = false;
+    isShowPublisherOnboardingPopup: boolean = false;
+    currencyCode: string;
+    conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");
+    dateRangePicker: any;
+    zoneId: string;
+    readonly periodForComparation: number = 1;
+    readonly day: any = 'day';
+    readonly month: any = 'month';
+    isShowApplyCampaignTooltip: boolean = true;
+    isShowGetAffiliateLinkTooltip: boolean = true;
+    onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+    onboardingProgress: number = 0;
+    currentOnboardingStatus: string = '';
+    activePopupNotificationId: number = 0;
 
-  constructor(
-    private reportService: ReportService,
-    protected numberService: NumberService,
-    private campaignService: CampaignService,
-    private notificationService: NotificationService,
-    private siteService: SiteService,
-    private countryService: CountryService,
-    private momentService: MomentService,
-    private dateRangePickerService: DateRangePickerService,
-    private localizationService: LocalizationService,
-    private publisherAccountService: PublisherAccountService,
-    protected localStorageService: LocalStorageService,
-    private dialog: MatDialog) {
-      super(localStorageService);
-  }
+    constructor(
+        private reportService: ReportService,
+        protected numberService: NumberService,
+        private campaignService: CampaignService,
+        private notificationService: NotificationService,
+        private siteService: SiteService,
+        private countryService: CountryService,
+        private momentService: MomentService,
+        private dateRangePickerService: DateRangePickerService,
+        private localizationService: LocalizationService,
+        private publisherAccountService: PublisherAccountService,
+        protected localStorageService: LocalStorageService,
+        private dialog: MatDialog) {
+        super(localStorageService);
+    }
 
-  ngOnInit() {
-    this.isFailed = false;
-    this.isLoading = true;
-    this.popupConfiguration = new PopupConfiguration();
-    this.emailVerificationPopupConfiguration = new PopupConfiguration();
-    this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
-    this.initConditions();
-    this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-    this.checkSite();
-    this.checkAccount();
-    this.endApplyCampaignTutorial();
-    forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-               this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
-        ).flatMap( data => {
+    ngOnInit() {
+        this.isFailed = false;
+        this.isLoading = true;
+        this.popupConfiguration = new PopupConfiguration();
+        this.emailVerificationPopupConfiguration = new PopupConfiguration();
+        this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
+        this.initConditions();
+        this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate);
+        this.checkSite();
+        this.endApplyCampaignTutorial();
+
+        forkJoin([this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
+        this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+        ).flatMap(data => {
             this.notifications = data[0];
             this.popUpNotifications = data[0];
-            this.popUpNotifications = this.popUpNotifications.filter( notification => {
-                return ( notification.style == notificationStyle.popup_onece
-                    && !notification.isViewed ) ||
-                    ( notification.style == notificationStyle.popup_every_time
-                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
+            this.popUpNotifications = this.popUpNotifications.filter(notification => {
+                return (notification.style == notificationStyle.popup_onece
+                    && !notification.isViewed) ||
+                    (notification.style == notificationStyle.popup_every_time
+                        && this.localStorageService.getBooleanItem(localStorageName.isReloaded));
             });
-            if ( this.popUpNotifications.length > 0 ) {
+            if (this.popUpNotifications.length > 0) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
-                this.openNotificationDialog();
+                if (!this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup) {
+                    this.openNotificationDialog();
+                }
             }
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
-            return this.reportService.getSummaryReport( this.conditions, this.zoneId );
-        }).subscribe(( summaryReports: SummaryReports ) => {
+            return this.reportService.getSummaryReport(this.conditions, this.zoneId);
+        }).subscribe((summaryReports: SummaryReports) => {
             this.summaryReports = summaryReports;
             this.isLoading = false;
         }, error => {
@@ -143,285 +146,293 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             this.isLoading = false;
         });
 
-    this.setCurrency();
-  }
-
-  initConditions() {
-      const key = localStorage.getItem( localStorageName.summaryReport );
-      if ( key != null ) {
-          const ranges = this.dateRangePickerService.getDateRanges();
-          const momentRange = {
-              start: ranges[key][0],
-              end: ranges[key][1]
-          };
-          this.onDateRangeSelected(momentRange, false);
-      } else {
-          const date: string = this.momentService.getDateToday();
-          const compareDate: string = this.momentService.getDateDaysBefore( this.periodForComparation );
-          this.conditions = new SummaryReportConditions( date, date, compareDate, compareDate );
-      }
-  }
-
-  initDateRangePicker( fromDate: string, toDate: string ) {
-      this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, false, false );
-  }
-
-  onDateRangeSelected( momentRange: any, showReport: boolean = true ) {
-      this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
-      this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-      if ( this.isMonthlyConditions( momentRange ) ) {
-          const period: number = this.momentService.getPeriodOfMonths( momentRange.start, momentRange.end );
-          this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, period + this.periodForComparation);
-          this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
-      } else {
-          const period: number = this.momentService.getPeriodOfDays( this.conditions.fromDate, this.conditions.toDate );
-          this.conditions.compareFromDate = this.momentService.addDays( this.conditions.fromDate, -(period + this.periodForComparation) );
-          this.conditions.compareToDate = this.momentService.addDays( this.conditions.fromDate, -this.periodForComparation );
-      }
-      this.setDateKeyToLocalStorage( momentRange );
-      if ( showReport ) {
-          this.showReport();
-      }
-  }
-
-  isMonthlyConditions( momentRange: any ): boolean {
-      const startDateOfMonth = momentRange.start.clone().startOf( this.month );
-      const endDateOfMonth = momentRange.end.clone().endOf( this.month );
-      if ( startDateOfMonth.isSame( momentRange.start, this.day ) && endDateOfMonth.isSame( momentRange.end, this.day ) ) {
-          return true;
-      }
-      return false;
-  }
-
-  setPopupConfiguration() {
-    let canShowNoActiveSitePopup: boolean = Boolean(Number(localStorage[localStorageName.canShowNoActiveSitePopup]));
-    if (canShowNoActiveSitePopup && !this.hasValidSites()) {
-      this.isShowPopupAllow = true;
-      this.popupConfiguration.title = defaultPopupOptions.infoTitle;
-      this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-      let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
-      if (this.allSitesHaveBeenRejected) {
-        popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
-      }
-      this.popupConfiguration.message = popupMessage;
-    }
-  }
-
-  hasValidSites() {
-     return this.hasApprovedSite || !this.allSitesHaveBeenRejected;
-  }
-
-  checkSite() {
-    if (this.siteService.getCurrentSiteId()) {
-      this.allSitesHaveBeenRejected = false;
-      this.hasApprovedSite = true;
-      return;
+        this.setCurrency();
     }
 
-    this.siteService.listSites().subscribe(
-      (sites: Site[]) => {
-        if (sites.length) {
-          for (let i: number = 0; i < sites.length; i++) {
-            if (sites[i].status != siteStatus.rejected) {
-              this.allSitesHaveBeenRejected = false;
-            }
-            if (sites[i].status == siteStatus.approved) {
-              this.siteService.setCurrentSiteId(sites[i].id);
-              this.hasApprovedSite = true;
-              return;
-            }
-          }
-          this.setPopupConfiguration();
-          this.isShowEmailVerificationPopup = false;
+    checkAccount() {
+        return this.publisherAccountService.getOnboardingStatus().pipe(
+            switchMap((currentOnboardingStatus) => {
+                this.currentOnboardingStatus = currentOnboardingStatus;
+                const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
+                return checkState
+                    ? this.publisherAccountService.isAccountActivated().pipe(
+                        map(res => {
+                            this.isShowEmailVerificationPopup = !res;
+                            if (this.isShowEmailVerificationPopup) {
+                                this.setEmailVerificationPopupConfiguration();
+                            }
+                        })
+                    )
+                    : this.publisherAccountService.getOnboardingTaskProgress().pipe(
+                        map(res => {
+                            this.onboardingTaskProgress = res;
+                            this.setOnboardingProgress();
+                            this.checkOnboardingStatus();
+                        })
+                    )
+            })
+        )
+    }
+
+    initConditions() {
+        const key = localStorage.getItem(localStorageName.summaryReport);
+        if (key != null) {
+            const ranges = this.dateRangePickerService.getDateRanges();
+            const momentRange = {
+                start: ranges[key][0],
+                end: ranges[key][1]
+            };
+            this.onDateRangeSelected(momentRange, false);
+        } else {
+            const date: string = this.momentService.getDateToday();
+            const compareDate: string = this.momentService.getDateDaysBefore(this.periodForComparation);
+            this.conditions = new SummaryReportConditions(date, date, compareDate, compareDate);
         }
-      }
-    );
-  }
+    }
 
-  setCurrency(){
-      this.publisherAccountService.getCurrency().subscribe(
-          ( currency: string ) => {
-              this.currencyCode = currency;
-          }
-      );
-  }
+    initDateRangePicker(fromDate: string, toDate: string) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions(fromDate, toDate, false, false);
+    }
 
-  closePopup() {
-    this.isShowPopupAllow = false;
-    this.isShowEmailVerificationPopup = false;
-    localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
-  }
+    onDateRangeSelected(momentRange: any, showReport: boolean = true) {
+        this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
+        this.conditions.toDate = this.momentService.formatDate(momentRange.end);
+        if (this.isMonthlyConditions(momentRange)) {
+            const period: number = this.momentService.getPeriodOfMonths(momentRange.start, momentRange.end);
+            this.conditions.compareFromDate = this.momentService.getStartDateOfPreviousMonth(this.conditions.fromDate, period + this.periodForComparation);
+            this.conditions.compareToDate = this.momentService.getEndDateOfPreviousMonth(this.conditions.fromDate, this.periodForComparation);
+        } else {
+            const period: number = this.momentService.getPeriodOfDays(this.conditions.fromDate, this.conditions.toDate);
+            this.conditions.compareFromDate = this.momentService.addDays(this.conditions.fromDate, -(period + this.periodForComparation));
+            this.conditions.compareToDate = this.momentService.addDays(this.conditions.fromDate, -this.periodForComparation);
+        }
+        this.setDateKeyToLocalStorage(momentRange);
+        if (showReport) {
+            this.showReport();
+        }
+    }
 
-  showReport() {
-      this.isLoading = true;
-      this.reportService.getSummaryReport( this.conditions, this.zoneId ).subscribe((summaryReports: SummaryReports) => {
-          this.summaryReports = summaryReports;
-          this.isLoading = false;
+    isMonthlyConditions(momentRange: any): boolean {
+        const startDateOfMonth = momentRange.start.clone().startOf(this.month);
+        const endDateOfMonth = momentRange.end.clone().endOf(this.month);
+        if (startDateOfMonth.isSame(momentRange.start, this.day) && endDateOfMonth.isSame(momentRange.end, this.day)) {
+            return true;
+        }
+        return false;
+    }
+
+    setPopupConfiguration() {
+        let canShowNoActiveSitePopup: boolean = Boolean(Number(localStorage[localStorageName.canShowNoActiveSitePopup]));
+        if (canShowNoActiveSitePopup && !this.hasValidSites()) {
+            this.isShowPopupAllow = true;
+            this.popupConfiguration.title = defaultPopupOptions.infoTitle;
+            this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+            let popupMessage: string = "Your website is currently undergoing our approval process. When it has been approved, the campaigns that you can apply for will be displayed to you. Please wait until the approval process finishes.";
+            if (this.allSitesHaveBeenRejected) {
+                popupMessage = "Your website has been rejected by our approval process. Please make sure that your website's data is correct and register it again.";
+            }
+            this.popupConfiguration.message = popupMessage;
+        }
+    }
+
+    hasValidSites() {
+        return this.hasApprovedSite || !this.allSitesHaveBeenRejected;
+    }
+
+    checkSite() {
+        if (this.siteService.getCurrentSiteId()) {
+            this.allSitesHaveBeenRejected = false;
+            this.hasApprovedSite = true;
+            return;
+        }
+
+        this.siteService.listSites().subscribe(
+            (sites: Site[]) => {
+                if (sites.length) {
+                    for (let i: number = 0; i < sites.length; i++) {
+                        if (sites[i].status != siteStatus.rejected) {
+                            this.allSitesHaveBeenRejected = false;
+                        }
+                        if (sites[i].status == siteStatus.approved) {
+                            this.siteService.setCurrentSiteId(sites[i].id);
+                            this.hasApprovedSite = true;
+                            return;
+                        }
+                    }
+                    this.setPopupConfiguration();
+                    this.isShowEmailVerificationPopup = false;
+                }
+            }
+        );
+    }
+
+    setCurrency() {
+        this.publisherAccountService.getCurrency().subscribe(
+            (currency: string) => {
+                this.currencyCode = currency;
+            }
+        );
+    }
+
+    closePopup() {
+        this.isShowPopupAllow = false;
+        this.isShowEmailVerificationPopup = false;
+        localStorage[localStorageName.canShowNoActiveSitePopup] = Number(this.isShowPopupAllow);
+    }
+
+    showReport() {
+        this.isLoading = true;
+        this.reportService.getSummaryReport(this.conditions, this.zoneId).subscribe((summaryReports: SummaryReports) => {
+            this.summaryReports = summaryReports;
+            this.isLoading = false;
         },
-        error => {
-          this.isFailed = true;
-          this.isLoading = false;
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
+    }
+
+    setDateKeyToLocalStorage(momentRange: any) {
+        const ranges = this.dateRangePickerService.getDateRanges();
+        for (var key in ranges) {
+            const startDate = ranges[key][0];
+            const endDate = ranges[key][1];
+            if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
+                localStorage.setItem(localStorageName.summaryReport, key);
+                break;
+            }
+        }
+    }
+
+    setOnboardingProgress() {
+        this.onboardingProgress = progressForEachTask;
+        if (this.onboardingTaskProgress.isQuickQuestionsAnswered) {
+            this.onboardingProgress += progressForEachTask;
+        }
+        if (this.onboardingTaskProgress.isCampaignAppliedOrAffiliated) {
+            this.onboardingProgress += progressForEachTask;
+        }
+    }
+
+    checkOnboardingStatus() {
+        if (onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
+            || this.onboardingTaskProgress.isCreativeAccessed) {
+            this.updateOnboardingStatus();
+        } else {
+            this.isShowPublisherOnboardingTaskPanel = true;
+            return true;
+        }
+
+    }
+
+    isAccountActivated() {
+        this.publisherAccountService.isAccountActivated().subscribe(
+            (isAccountActivated: boolean) => {
+                this.isShowEmailVerificationPopup = !isAccountActivated;
+                if (this.isShowEmailVerificationPopup) {
+                    this.setEmailVerificationPopupConfiguration();
+                }
+            }
+        );
+    }
+
+    setEmailVerificationPopupConfiguration() {
+        this.emailVerificationPopupConfiguration.title = "Please confirm your email";
+        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        let message: { [key: string]: string } = {};
+        message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
+        message[localizationEmailVerificationSupportPageParameterName] = supportPage;
+        this.localizationService.localizeWithParameters(localizationStringEmailVerificationMessage, message).subscribe(
+            (localizedString: string) => {
+                this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
+            }
+        );
+    }
+
+    closeEmailVerificationPopup() {
+        this.isShowEmailVerificationPopup = false;
+    }
+
+    openPublisherOnboardingPopup() {
+        this.isShowPublisherOnboardingPopup = true;
+        this.setPublisherOnboardingPopupConfiguration();
+    }
+
+    setPublisherOnboardingPopupConfiguration() {
+        this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
+        this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
+        this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
+        this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+        this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
+    }
+
+    confirmSkippingOfOnboardingGuide(isConfirmed: boolean) {
+        this.isShowPublisherOnboardingPopup = false;
+        if (isConfirmed) {
+            this.isShowPublisherOnboardingTaskPanel = false;
+            this.updateOnboardingStatus();
+        }
+    }
+
+    showApplyCampaignTutorial() {
+        if (this.isShowApplyCampaignTooltip) {
+            $('.keep-open li.dropdown.open').removeClass('open');
+            this.startApplyCampaignTutorial();
+        }
+    }
+
+    showGetAffiliateLinkTutorial() {
+        if (this.isShowGetAffiliateLinkTooltip) {
+            $('.keep-open li.dropdown.open').removeClass('open');
+            this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
+            this.startGetAffiliateLinkTutorial();
+        }
+    }
+
+    updateOnboardingStatus() {
+        this.isLoading = true;
+        this.publisherAccountService.updateOnboardingStatus(onboardingStatus.taskCompleted).subscribe(
+            () => {
+                this.isLoading = false;
+                this.isAccountActivated();
+            }
+        );
+    }
+
+    openNotifications(notificationId: number) {
+        this.popUpNotifications = this.notifications.filter(notification => {
+            return notification.style != notificationStyle.default_style;
         });
-  }
+        this.activePopupNotificationId = notificationId;
+        this.openNotificationDialog();
+    }
 
-  setDateKeyToLocalStorage( momentRange: any ) {
-      const ranges = this.dateRangePickerService.getDateRanges();
-      for (var key in ranges) {
-          const startDate = ranges[key][0];
-          const endDate = ranges[key][1];
-          if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
-              localStorage.setItem(localStorageName.summaryReport, key);
-              break;
-          }
-      }
-  }
-
-  checkAccount() {
-      this.publisherAccountService.getOnboardingStatus().subscribe(
-          ( currentOnboardingStatus ) => {
-              this.currentOnboardingStatus = currentOnboardingStatus;
-
-              if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus ) {
-                  this.isAccountActivated();
-              } else {
-                  this.publisherAccountService.getOnboardingTaskProgress().subscribe(
-                      ( onboardingTaskProgress ) => {
-                          this.onboardingTaskProgress = onboardingTaskProgress;
-
-                          this.setOnboardingProgress();
-                          this.checkOnboardingStatus();
-                      });
-              }
-          });
-  }
-
-  setOnboardingProgress() {
-      this.onboardingProgress = progressForEachTask;
-      if ( this.onboardingTaskProgress.isQuickQuestionsAnswered ) {
-          this.onboardingProgress += progressForEachTask;
-      }
-      if ( this.onboardingTaskProgress.isCampaignAppliedOrAffiliated ) {
-          this.onboardingProgress += progressForEachTask;
-      }
-  }
-
-  checkOnboardingStatus() {
-      if ( onboardingStatus.affiliateLinkRetrieved == this.currentOnboardingStatus
-          || this.onboardingTaskProgress.isCreativeAccessed ) {
-          this.updateOnboardingStatus();
-      } else {
-          this.isShowPublisherOnboardingTaskPanel = true;
-      }
-  }
-
-  isAccountActivated() {
-      this.publisherAccountService.isAccountActivated().subscribe(
-          ( isAccountActivated: boolean ) => {
-              this.isShowEmailVerificationPopup = !isAccountActivated;
-              if ( this.isShowEmailVerificationPopup ) {
-                  this.setEmailVerificationPopupConfiguration();
-              }
-          }
-      );
-  }
-
-  setEmailVerificationPopupConfiguration() {
-      this.emailVerificationPopupConfiguration.title = "Please confirm your email";
-      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-      let message: { [key: string]: string } = {};
-      message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
-      message[localizationEmailVerificationSupportPageParameterName] = supportPage;
-      this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
-          ( localizedString: string ) => {
-              this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
-          }
-      );
-  }
-
-  closeEmailVerificationPopup() {
-      this.isShowEmailVerificationPopup = false;
-  }
-
-  openPublisherOnboardingPopup() {
-      this.isShowPublisherOnboardingPopup = true;
-      this.setPublisherOnboardingPopupConfiguration();
-  }
-
-  setPublisherOnboardingPopupConfiguration() {
-      this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
-      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
-      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
-  }
-
-  confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
-      this.isShowPublisherOnboardingPopup = false;
-      if ( isConfirmed ) {
-          this.isShowPublisherOnboardingTaskPanel = false;
-          this.updateOnboardingStatus();
-      }
-  }
-
-  showApplyCampaignTutorial(){
-      if ( this.isShowApplyCampaignTooltip ) {
-          $('.keep-open li.dropdown.open').removeClass('open');
-          this.startApplyCampaignTutorial();
-      }
-  }
-
-  showGetAffiliateLinkTutorial() {
-      if ( this.isShowGetAffiliateLinkTooltip) {
-          $( '.keep-open li.dropdown.open' ).removeClass( 'open' );
-          this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
-          this.startGetAffiliateLinkTutorial();
-      }
-  }
-
-  updateOnboardingStatus() {
-      this.isLoading = true;
-      this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(
-          () => {
-              this.isLoading = false;
-              this.isAccountActivated();
-          }
-      );
-  }
-
-  openNotifications( notificationId: number ) {
-      this.popUpNotifications = this.notifications.filter( notification => {
-          return notification.style != notificationStyle.default_style;
-      });
-      this.activePopupNotificationId = notificationId;
-      this.openNotificationDialog();
-  }
-
-  openNotificationDialog() {
-      const dialogRef = this.dialog.open(NotificationComponent, {
-          data: {
-              notifications: this.popUpNotifications,
-              activePopupNotificationId: this.activePopupNotificationId 
-          }
+    openNotificationDialog() {
+        const dialogRef = this.dialog.open(NotificationComponent, {
+            data: {
+                notifications: this.popUpNotifications,
+                activePopupNotificationId: this.activePopupNotificationId
+            }
         });
 
-      dialogRef.afterClosed().subscribe(result => {
-          this.onCloseNotifications();
-      });
-  }
+        dialogRef.afterClosed().subscribe(result => {
+            this.onCloseNotifications();
+        });
+    }
 
-  onCloseNotifications() {
-      this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
-      const viewedNotificationIds = this.createViewedNotificationIds();
-      if ( viewedNotificationIds.length > 0 ) {
-          this.notificationService.insertViewedNotifications( viewedNotificationIds ).subscribe();
-      }
-  }
+    onCloseNotifications() {
+        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
+        const viewedNotificationIds = this.createViewedNotificationIds();
+        if (viewedNotificationIds.length > 0) {
+            this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
+        }
+    }
 
-  createViewedNotificationIds() {
-      return this.notifications.filter( notification => {
-          return !notification.isViewed && notification.style == notificationStyle.popup_onece;
-      } ).map( notification => {
-          return notification.id;
-      } )
-  }
+    createViewedNotificationIds() {
+        return this.notifications.filter(notification => {
+            return !notification.isViewed && notification.style == notificationStyle.popup_onece;
+        }).map(notification => {
+            return notification.id;
+        })
+    }
 }
