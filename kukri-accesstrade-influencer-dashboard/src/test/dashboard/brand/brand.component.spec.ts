@@ -17,7 +17,8 @@ export class MockLocation {
 };
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(): void { };
+    navigateByUrl(): void {};
 };
 
 class MockActivatedRoute {
@@ -60,6 +61,7 @@ describe('BrandComponent', () => {
 
         mockRouter = {
             navigate: jasmine.createSpy('navigate'),
+            navigateByUrl: jasmine.createSpy('navigateByUrl'),
         };
 
         TestBed.configureTestingModule({
@@ -230,99 +232,33 @@ describe('BrandComponent', () => {
         expect(expected).toEqual(underTest.currentCategoryName);
     });
 
-    it( 'Method initSortElementFromLocalStorage SHOULD work correctly WHEN called', () => {
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is not null', () => {
         // given
-        const sortName = 'Recommend';
-        const sortByStorage = 'PRICE';
-        const sortTypeStorage = 'DESC';
-        const sortBy = {};
-        const sortType = {};
-        const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'getStringItem' );
-        localStorageServiceSpyOn.withArgs(localStorageName.sortBy).and.returnValue( sortByStorage );
-        localStorageServiceSpyOn.withArgs(localStorageName.sortType).and.returnValue( sortTypeStorage );
-        spyOn( underTest, 'getSortBy' ).withArgs(sortByStorage).and.returnValue( sortBy );
-        spyOn( underTest, 'getSortType' ).withArgs(sortTypeStorage).and.returnValue( sortType );
-        spyOn( underTest, 'getSortedFromLocalStorage' ).and.returnValue( sortName );
+        underTest.currentBrandName = "BigC";
 
         // when
-        underTest.initSortElementFromLocalStorage();
+        underTest.redirectSearch('nike');
 
         // then
-        expect( underTest.sortName ).toEqual( sortName );
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike&brand=BigC');
     });
 
-    it( 'Method sortProductCreative SHOULD work sort by default WHEN given sortBy is default', () => {
-        // given
-        const sortBy = sortBys.DEFAULT;
-        const sortType = sortTypes.DESC;
-        spyOn( mockLocalStorageService, 'setItem' ).withArgs(localStorageName.sortBy, sortBy.name);
-
+    it( 'Method redirectSearch SHOULD not navigate WHEN keyword is null', () => {
         // when
-        underTest.sortProductCreative(sortBy, sortType);
+        underTest.redirectSearch(null);
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalled();
-        expect( underTest.sortName ).toEqual(sortBy.value);
+        expect( mockRouter.navigateByUrl ).not.toHaveBeenCalled();
     });
 
-    it( 'Method sortProductCreative SHOULD work sort by correctly WHEN given sortBy is not default', () => {
+    it( 'Method switchBrand SHOULD navigate correct url WHEN called', () => {
         // given
-        const sortBy = sortBys.PRICE;
-        const sortType = sortTypes.DESC;
-        const sortName = 'Price - highest first';
-        const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'setItem' );
-        localStorageServiceSpyOn.withArgs(localStorageName.sortBy, sortBy.name);
-        localStorageServiceSpyOn.withArgs(localStorageName.sortType, sortType.name);
+        underTest.currentCategoryName = "Financial";
 
         // when
-        underTest.sortProductCreative(sortBy, sortType);
+        underTest.switchBrand('BigC');
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalled();
-        expect( underTest.sortName ).toEqual(sortName);
-    });
-
-    it( 'Method getSortBy SHOULD return default data WHEN the input name is not valid', () => {
-        // given
-        const sortByName = 'ABC';
-
-        // when
-        const actual = underTest.getSortBy(sortByName);
-
-        // then
-        expect(sortBys.DEFAULT ).toEqual( actual );
-    });
-
-    it( 'Method getSortBy SHOULD return correct sortBy data WHEN the input name is valid', () => {
-        // given
-        const sortByName = 'PRICE';
-
-        // when
-        const actual = underTest.getSortBy(sortByName);
-
-        // then
-        expect(sortBys.PRICE ).toEqual( actual );
-    });
-
-    it( 'Method getSortType SHOULD return default data WHEN the input name is not valid', () => {
-        // given
-        const sortByName = 'XYZ';
-
-        // when
-        const actual = underTest.getSortType(sortByName);
-
-        // then
-        expect(sortTypes.DESC ).toEqual( actual );
-    });
-
-    it( 'Method getSortType SHOULD return correct sortBy data WHEN the input name is valid', () => {
-        // given
-        const sortByName = 'ASC';
-
-        // when
-        const actual = underTest.getSortType(sortByName);
-
-        // then
-        expect(sortTypes.ASC ).toEqual( actual );
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ 'dashboard', 'Financial', 'brand-details' ], Object({ queryParams: Object({ brand: 'BigC' }), replaceUrl: true }));
     });
 });

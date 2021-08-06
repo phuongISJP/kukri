@@ -47,6 +47,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     ecommerceBrands: Brand[] = [];
     financialBrands: Brand[] = [];
     othersBrands: Brand[] = [];
+    keyword: string = "";
 
     constructor( private router: Router, private publisherAccountService: PublisherAccountService,
         private reportService: ReportService,
@@ -102,8 +103,18 @@ export class HomeComponent extends BaseComponent implements OnInit {
             this.ecommerceBrands = this.sortBrands( brandMap[ 'E-Commerce' ] );
             this.financialBrands = this.sortBrands( brandMap[ 'Financial' ] );
             this.othersBrands = this.sortBrands( brandMap[ 'Others' ] );
-            initializeScript();
+            this.initScript();
         });
+    }
+
+    initScript() {
+        initializeScript();
+    }
+
+    redirectSearch(keyword: string) {
+        if (keyword) {
+          this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}`);
+        }
     }
 
     private sortBrands(brands: Brand[]): Brand[] {
