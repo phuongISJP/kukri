@@ -74,7 +74,7 @@
                     <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
                         <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
                             data-target="#filterModal">
-                            <i class="fas fa-filter fa-fw"></i>Filter <small class="badge badge-primary">2</small>
+                            <i class="fas fa-filter fa-fw"></i>Filter
                         </span>
                     </div>
                 </div>
@@ -111,15 +111,16 @@
                                         <div class="card-body">
                                             <h6 class="card-title limit-text-2">{{product.name | unescape | truncatePipe : 10}}</h6>
                                             <div class="price h6 my-1">
-                                                <span class="new-price discount-a"
-                                                    *ngIf="product.price && product.discountedPrice && ((product.price | price:product.countryCode) != (product.discountedPrice | price:product.countryCode))">
-                                                    {{product.price | price:product.countryCode}}</span>
-                                                <span class="new-price discount-b"
-                                                    *ngIf="product.price && !product.discountedPrice">
-                                                    {{product.price | price:product.countryCode}}</span>
-                                                <small class="old-price text-muted strikethrought"
-                                                    *ngIf="product.discountedPrice">
-                                                    {{product.discountedPrice | price:product.countryCode}}</small>
+                                                <span class="new-price" *ngIf="product.price && !product.discountedPrice">
+                                                    {{product.price | price:product.countryCode}}
+                                                </span>
+                                                <span class="new-price" *ngIf="product.discountedPrice">
+                                                    {{product.discountedPrice | price:product.countryCode}}
+                                                </span>
+                                                <small class="old-price text-muted strikethrought" *ngIf="product.price && product.discountedPrice 
+                                                            && ((product.price | price:product.countryCode) != (product.discountedPrice | price:product.countryCode))">
+                                                    {{product.price | price:product.countryCode}}
+                                                </small>
                                             </div>
                                             <span class="badge badge-success" *ngIf="product.rewards"
                                                 [innerHtml]="product.rewards | rewardBoundary:product.countryCode:'Reward' | translate"></span>

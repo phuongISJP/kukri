@@ -9,7 +9,6 @@
                   </span>
 
                   <span class="h5 text-center mb-0">Filter</span>
-                  <span class="removeAll text-orangered pointer font-weight-medium ml-auto mr-1">Clear</span>
               </div>
           </div>
           <div class="modal-body over-hidden-x">
@@ -31,7 +30,7 @@
                                   <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                                   <div class="search-side relative align-items-center px-3 d-flex">
                                       <input type="text" name="searchResultBrand" value="" placeholder="Search brands"
-                                          class="form-control pl-0" autofocus>
+                                          class="form-control pl-0" autofocus (keyup)="searchBrand($event)">
                                       <i class="ico fas fa-search ml-auto"></i>
                                       <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
                                   </div>
@@ -42,9 +41,9 @@
                                           id="checkBrandAll" checked  (change)="checkAllBrand()">
                                       <label class="custom-control-label" for="checkBrandAll">All</label>
                                   </div>
-                                  <div class="custom-control custom-radio py-2" *ngFor="let brand of brands; let index = index">
+                                  <div class="custom-control custom-radio py-2" *ngFor="let brand of searchedBrands; let index = index">
                                       <input type="radio" name="brandList" [value]="brand" class="custom-control-input"
-                                          id="checkBrand{{index}}" (change)="checkBrand($event)">
+                                          id="checkBrand{{index}}" (change)="checkBrand($event)" [checked]="selectedBrand === brand">
                                       <label class="custom-control-label" for="checkBrand{{index}}">{{brand}}</label>
                                   </div>
                               </div>
@@ -62,13 +61,13 @@
                       <div class="mb-1 d-flex">
                           <h5>Category</h5>
                           <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
-                              href="#collapCat" role="button" aria-expanded="false" aria-controls="collapCat"></a>
+                              href="#collapCat" role="button" aria-expanded="false" aria-controls="collapCat" [ngClass]="{'disabled': !showCategoryAndPrice}"></a>
                       </div>
                       <div class="checked-list" id="catChecked">
                           <span class="checked-all btn btn-sm font-md rounded-circle mb-1"
                           *ngFor="let productCategoryTag of productCategoriesTags">{{productCategoryTag}}</span>
                       </div>
-                      <div class="collapse" id="collapCat">
+                      <div class="collapse" id="collapCat" *ngIf="showCategoryAndPrice">
                           <div class="pt-1 pb-3">
                               <div class="custom-search-cont w-100 rounded-circle mb-3">
                                   <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
@@ -97,21 +96,21 @@
 
 
                   <!--Price-->
-                  <div class="column mb-4">
+                  <div class="column mb-4" *ngIf="showCategoryAndPrice">
                       <h5 class="mb-0">Price</h5>
                       <div class="range-slider-content">
                           <input type="text" id="price-slider" class="js-range-slider" name="my_range" value="" data-min="0"
-                                [attr.data-max]="maxPriceDefault" data-from="0" data-to="0" data-grid="false" data-prefix="$" disabled/>
-                          <div class="values d-flex"  *ngIf="showCategoryAndPrice">
+                                data-max="5000" data-from="0" data-to="0" data-grid="false" data-prefix="$"/>
+                          <div class="values d-flex">
                               <div class="box mr-3">
                                   <small>Min Price</small>
                                   <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
-                                          type="text" class="min-value" id="min-price-input" disabled></div>
+                                          type="text" class="min-value" id="min-price-input"></div>
                               </div>
                               <div class="box ml-3">
                                   <small>Max Price</small>
                                   <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
-                                          type="text" class="max-value" id="max-price-input" disabled></div>
+                                          type="text" class="max-value" id="max-price-input"></div>
                               </div>
                           </div>
                       </div>

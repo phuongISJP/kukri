@@ -29,6 +29,8 @@ export class ProductService {
         if ( maxPrice ) {
             parameters.push( `maxPrice=${maxPrice}` );
         }
+        parameters.push(`sortBy=PRICE`);
+        parameters.push(`sortType=DESC`);
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products?${parameters.join( apiParamSeparator )}` );
     }
 

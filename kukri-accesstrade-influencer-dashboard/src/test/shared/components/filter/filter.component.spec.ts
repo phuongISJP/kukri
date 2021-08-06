@@ -84,7 +84,7 @@ describe( 'FilterComponent', () => {
     it( 'Method getProductCategories SHOULD get product categories WHEN called', () => {
         // given
         underTest.selectedBrand = "selectedBrand";
-        const productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", true ) ]
+        const productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", false ) ]
         const productCategoriesTags = [ALL];
         const productCategoriesSearched = productCategories;
         spyOn( mockCampaignService, 'getProductCategories' ).and.returnValue(Observable.of(["Category1", "Category2"]));
@@ -115,6 +115,7 @@ describe( 'FilterComponent', () => {
 
         // then
         expect( brands ).toEqual( underTest.brands );
+        expect( brands ).toEqual( underTest.searchedBrands );
     });
 
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
