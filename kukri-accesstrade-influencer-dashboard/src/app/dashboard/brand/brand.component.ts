@@ -21,6 +21,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   currentBrandImageUrl: string = '';
   currentCategoryName: string = '';
   siteId: string = '';
+  searchedKeyword: string;
 
   constructor(
     private location: Location,
@@ -37,9 +38,10 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
       this.currentBrandName = queryParams.brand;
+      this.searchedKeyword = queryParams.keyword;
       this.showLoader();
       forkJoin([
-        this.creativeService.findCreatives(null,this.currentBrandName,null,null),
+        this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName,null,null),
         this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
       ]).subscribe(
         ([brandDetails, categoryDetails]) => {
@@ -78,7 +80,14 @@ export class BrandComponent extends BaseComponent implements OnInit {
 
   redirectSearch(keyword: string) {
     if (keyword) {
-      this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&brand=${this.currentBrandName}`);
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {
+          keyword: keyword
+        },
+        queryParamsHandling: 'merge',
+        replaceUrl: true
+      });
     }
   }
 

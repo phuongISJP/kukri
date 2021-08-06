@@ -75,11 +75,11 @@ export class FilterComponent implements OnInit {
         this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ).subscribe( data => {
             this.ecommerceBrands = data[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
             if ( this.selectedCampaignCategoryType ) {
-                this.brands = data[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name ).sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
+                this.brands = data[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
             } else {
                 this.brands = Array.prototype.concat.apply( [], Object.values( data ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
             }
-            this.searchedBrands = this.brands;
+            this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
         } );
     }
 
