@@ -98,17 +98,16 @@ describe('BrandComponent', () => {
 
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
-
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
             underTest.currentCategoryName = 'e-commerce';
         });
-
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-
+        spyOn( underTest, 'initScript' ).and.stub();
         const expectedBrands = brands;
         const expectedCreatives = creatives;
         const expectedCurrentBrandImageUrl = brand.imageUrl;
+
         // when
         underTest.ngOnInit();
 
@@ -118,6 +117,7 @@ describe('BrandComponent', () => {
         expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(underTest.initScript).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is is financial', () => {
@@ -131,19 +131,18 @@ describe('BrandComponent', () => {
         const creatives = [creative];
         const brandDetails: BrandDetails = { 'brandName': 'NaiinBooks', 'creatives': creatives }
         const brandsDetails = [brandDetails];
-
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
             underTest.currentCategoryName = 'financial';
         });
-
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-
+        spyOn( underTest, 'initScript' ).and.stub();
         const expectedBrands = brands;
         const expectedCreatives = creatives;
         const expectedCurrentBrandImageUrl = brand.imageUrl;
+
         // when
         underTest.ngOnInit();
 
@@ -153,6 +152,7 @@ describe('BrandComponent', () => {
         expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(underTest.initScript).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is is financial', () => {
@@ -166,19 +166,18 @@ describe('BrandComponent', () => {
         const creatives = [creative];
         const brandDetails: BrandDetails = { 'brandName': 'NaiinBooks', 'creatives': creatives }
         const brandsDetails = [brandDetails];
-
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.callFake(function () {
             underTest.currentCategoryName = 'others';
         });
-
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-
+        spyOn( underTest, 'initScript' ).and.stub();
         const expectedBrands = brands;
         const expectedCreatives = creatives;
         const expectedCurrentBrandImageUrl = brand.imageUrl;
+
         // when
         underTest.ngOnInit();
 
@@ -188,6 +187,7 @@ describe('BrandComponent', () => {
         expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(underTest.initScript).toHaveBeenCalled();
     });
 
     it('Method ngOnInit SHOULD set empty creatives WHEN API call is successful', () => {
@@ -200,16 +200,16 @@ describe('BrandComponent', () => {
         const brandDetails: BrandDetails = new BrandDetails();
         brandDetails.creatives = [];
         const brandsDetails = [brandDetails];
-
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(2);
         spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
         spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-
+        spyOn( underTest, 'initScript' ).and.stub();
         const expectedBrands = brands;
         const expectedCreatives = [];
         const expectedCurrentBrandImageUrl = brand.imageUrl;
+
         // when
         underTest.ngOnInit();
 
@@ -219,6 +219,7 @@ describe('BrandComponent', () => {
         expect(expectedCurrentBrandImageUrl).toEqual(underTest.currentBrandImageUrl);
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(underTest.initScript).toHaveBeenCalled();
     });
 
     it('Method setCurrentCategoryNameFromPathParams SHOULD set correct currentCategoryName WHEN call', () => {

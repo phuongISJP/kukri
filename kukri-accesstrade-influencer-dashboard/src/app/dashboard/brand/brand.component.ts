@@ -12,7 +12,8 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component({
   selector: 'app-brand',
-  templateUrl: './brand.component.html'
+  templateUrl: './brand.component.html',
+  styleUrls: ['./brand.component.css']
 })
 export class BrandComponent extends BaseComponent implements OnInit {
   creatives: CreativeDetails[];
@@ -70,6 +71,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
           this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
           this.isShowCreative = this.creatives.length > 0;
           this.isShowProduct = this.products.length > 0;
+          this.initScript();
           this.hideLoader();
         },
         error => {
@@ -84,10 +86,6 @@ export class BrandComponent extends BaseComponent implements OnInit {
     });
   }
 
-  ngAfterViewInit() {
-    initializeScript();
-  }
-
   redirectSearch(keyword: string) {
     if (keyword) {
       this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&brand=${this.currentBrandName}`);
@@ -100,5 +98,9 @@ export class BrandComponent extends BaseComponent implements OnInit {
 
   back() {
     this.location.back();
+  }
+
+  initScript() {
+    initializeScript();
   }
 }

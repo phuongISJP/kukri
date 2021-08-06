@@ -226,20 +226,11 @@
             <div class="inner bg-white relative flex-rows d-flex">
                 <div class="cat-side flex-fill input-group-prepend">
                     <!-- When cat-side list > 1 add class active here-->
-                    <ul class="list-unstyled text-center align-items-center mb-0 d-flex active">
+                    <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
                         <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
-                        <li>
-                            <span class="label checked-filter" data-filter="lazada">Lazada</span>
-                        </li>
-                        <li>
-                            <span class="label checked-filter" data-filter="fashion">Fashion</span>
-                        </li>
-                        <li>
-                            <span class="label checked-filter" data-filter="$80-340">$80-340</span>
-                        </li>
                     </ul>
                 </div>
-                <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
+                <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked visibility-hidden">
                     <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
                         data-target="#filterModal">
                         <i class="fas fa-filter fa-fw"></i> Filter <small class="badge badge-primary">1</small>
