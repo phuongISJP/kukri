@@ -79,6 +79,7 @@ export class FilterComponent implements OnInit {
             } else {
                 this.brands = Array.prototype.concat.apply( [], Object.values( data ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
             }
+            this.setShowCategoryAndPrice();
             this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
         } );
     }
