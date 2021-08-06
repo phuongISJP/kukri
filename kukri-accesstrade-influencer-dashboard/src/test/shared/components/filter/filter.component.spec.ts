@@ -121,7 +121,7 @@ describe( 'FilterComponent', () => {
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
         // given
         underTest.selectedCampaignCategoryType = undefined;
-        const brands = ["name3", "name1", "name2"];
+        const brands = ["name1", "name2", "name3"];
         const campaignCategories = {"Others": [{id:3, name:"name3", imageUrl:"imageUrl3"}], "E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));

@@ -81,6 +81,7 @@ export class FilterComponent implements OnInit {
             }
             this.setShowCategoryAndPrice();
             this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
+            this.getProductCategories();
         } );
     }
 
