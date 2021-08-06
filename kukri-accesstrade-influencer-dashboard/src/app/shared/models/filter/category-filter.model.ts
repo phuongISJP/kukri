@@ -25,3 +25,5 @@ export class FilterRequest {
 }
 
 export const ALL: string = "All";
+
+export const MAX_PRICE_DEFAULT = 5000;

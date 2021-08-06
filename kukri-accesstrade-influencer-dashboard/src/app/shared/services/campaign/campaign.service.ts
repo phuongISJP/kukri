@@ -24,10 +24,13 @@ export class CampaignService {
         return this.apiService.getData(`/v1/publishers/me/campaigns/availableForInfluencers/${siteId}`);
     }
 
-    getProductCategories(brand: string): Observable<any> {
+    getProductCategories(brand: string, campaignCategoryType: string): Observable<any> {
         const parameters: string[] = [];
         if (brand != ALL) {
             parameters.push(`brand=${brand}`);
+        }
+        if (campaignCategoryType) {
+            parameters.push(`campaignCategoryType=${campaignCategoryType}`);
         }
         return this.apiService.getData(`/v1/campaigns/productCategories?${parameters.join( apiParamSeparator )}`);
     }

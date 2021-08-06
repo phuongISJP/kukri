@@ -1,4 +1,4 @@
-import { ALL, CategoryFilter, FilterRequest } from './../../models/filter/category-filter.model';
+import { ALL, CategoryFilter, FilterRequest, MAX_PRICE_DEFAULT } from './../../models/filter/category-filter.model';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignService, SiteService } from '../../services';
@@ -23,7 +23,8 @@ export class FilterComponent implements OnInit {
     productCategoriesSearched: CategoryFilter[] = [];
     productCategoriesTags: string[] = [];
     brands: string[] = [];
-    isHiddenDialog = false;
+    showCategoryAndPrice = true;
+    maxPriceDefault = MAX_PRICE_DEFAULT;
 
     constructor(
         private route: ActivatedRoute,
@@ -44,18 +45,22 @@ export class FilterComponent implements OnInit {
     setValueFromPathParams() {
         this.route.queryParams.subscribe( queryParams => {
             if ( !queryParams.keyword ) {
-                this.selectedBrand = queryParams.brand;
                 this.showBrandFilter = false;
                 this.isBrandPage = true;
             }
+            if ( queryParams.brand ) {
+                this.selectedBrand = queryParams.brand;
+            }
             if ( queryParams.campaignCategoryType ) {
                 this.selectedCampaignCategoryType = queryParams.campaignCategoryType;
+                
             }
+            this.setShowCategoryAndPrice();
         } );
     }
 
     getProductCategories() {
-        this.campaignService.getProductCategories( this.selectedBrand ).subscribe(( data: string[] ) => {
+        this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ).subscribe(( data: string[] ) => {
             this.productCategories = [new CategoryFilter( 0, ALL, true )]
             this.productCategoriesTags = [ALL];
             for ( var index = 0; index < data.length; index++ ) {
@@ -116,11 +121,13 @@ export class FilterComponent implements OnInit {
 
     checkAllBrand() {
         this.selectedBrand = ALL;
+        this.setShowCategoryAndPrice();
         this.getProductCategories();
     }
 
     checkBrand( event: any ) {
         this.selectedBrand = event.target.value;
+        this.setShowCategoryAndPrice();
         this.getProductCategories();
     }
 
@@ -163,6 +170,7 @@ export class FilterComponent implements OnInit {
     initScript() {
       initializeScript();
     }
+    
     private redirectSearchPage(filterRequest: FilterRequest) {
         if (this.selectedBrand !== ALL) {
           filterRequest.brand = this.selectedBrand;
@@ -184,4 +192,18 @@ export class FilterComponent implements OnInit {
           queryParamsHandling: 'merge'
         });
     }
+    
+    private setShowCategoryAndPrice() {
+        if (this.selectedCampaignCategoryType !== "ECOMMERCE") {
+            this.showCategoryAndPrice = false;
+            this.maxPriceDefault = 0;
+        } else if ( this.selectedBrand === ALL) {
+            this.showCategoryAndPrice = false;
+            this.maxPriceDefault = 0;
+        } else {
+            this.showCategoryAndPrice = true;
+            this.maxPriceDefault = MAX_PRICE_DEFAULT;
+        }
+    }
+
 }
