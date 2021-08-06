@@ -69,7 +69,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
-        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.campaignCategoryType ),
+        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.brand, this.campaignCategoryType ),
             this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand),
             this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
         ] ).subscribe( data => {
@@ -88,7 +88,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         if (this.isShowProduct) {
             this.isSearching = true;
             this.isNoMoreResult = false;
-            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.campaignCategoryType )
+            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.brand, this.campaignCategoryType )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     this.products = this.products.concat(products);

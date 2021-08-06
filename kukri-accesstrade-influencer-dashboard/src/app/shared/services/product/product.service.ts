@@ -15,11 +15,14 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/detail/${productId}`);
     }
 
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string , campaignCategoryType: string): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, brand: string, campaignCategoryType: string): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
                 `keyword=${keyword}`];
+        if (brand) {
+            parameters.push(`brand=${brand}`);
+        }
         if (campaignCategoryType) {
             parameters.push(`campaignCategoryType=${campaignCategoryType}`);
         }

@@ -38,10 +38,10 @@ describe( 'ProductService Test', () => {
 
     it( 'Method findProductSummaries SHOULD call correct API path WHEN called', () => {
         // given
-        const expected = '/v1/publishers/me/sites/16/products?pageSize=0&startIndex=0&keyword=iphone12&campaignCategoryType=ECOMMERCE';
+        const expected = '/v1/publishers/me/sites/16/products?pageSize=0&startIndex=0&keyword=iphone12&brand=NaiinBooks&campaignCategoryType=ECOMMERCE';
 
         // when
-        const actual = underTest.findProductSummaries( '16', 0, 0, 'iphone12', 'ECOMMERCE');
+        const actual = underTest.findProductSummaries( '16', 0, 0, 'iphone12', 'NaiinBooks','ECOMMERCE');
 
         // then
         actual.subscribe( value => {
