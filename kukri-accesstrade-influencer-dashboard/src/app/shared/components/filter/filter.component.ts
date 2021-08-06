@@ -148,8 +148,8 @@ export class FilterComponent implements OnInit {
     }
 
     redirectSearch() {
-        this.minPrice = document.getElementById( "min-price-input" )['value'];
-        this.maxPrice = document.getElementById( "max-price-input" )['value'];
+        this.minPrice = document.getElementById( "min-price-input" ) ? document.getElementById( "min-price-input" )['value'] : this.minPrice;
+        this.maxPrice = document.getElementById( "max-price-input" )? document.getElementById( "max-price-input" )['value'] : this.maxPrice;
         const filterRequest = this.getFilterRequest();
         this.router.navigate([], {
           relativeTo: this.route,
