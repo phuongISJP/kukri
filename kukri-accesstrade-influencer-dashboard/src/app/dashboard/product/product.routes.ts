@@ -3,7 +3,7 @@ import { ProductComponent } from './product.component';
 
 export const ProductRoutes: Routes = [
     {
-        path: 'product/:productId',
+        path: 'details/:productId',
         component: ProductComponent,
         pathMatch: 'full'
     }

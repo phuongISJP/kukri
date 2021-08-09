@@ -134,4 +134,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         }
         return [];
      }
+
+     back() {
+         this.location.back();
+     }
 }

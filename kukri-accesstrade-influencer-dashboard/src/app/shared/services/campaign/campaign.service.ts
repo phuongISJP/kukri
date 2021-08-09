@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
+import { Observable, throwError, of } from 'rxjs';
 import { catchError, map, mergeMap } from 'rxjs/operators';
 import { env } from '../../../../environments/environment';
-import { apiRequestHeader, localStorageName } from '../../constants';
+import { apiParamSeparator, apiRequestHeader, localStorageName } from '../../constants';
 import { ApiService } from '../common/api.service';
-import { ProductDetails, Brand } from '../../models';
+import { ProductDetails, Brand, ALL } from '../../models';
 
 @Injectable()
 export class CampaignService {
@@ -22,5 +22,16 @@ export class CampaignService {
 
     getCampaignsAvailableForInfluencer(siteId: string): Observable<any> {
         return this.apiService.getData(`/v1/publishers/me/campaigns/availableForInfluencers/${siteId}`);
+    }
+
+    getProductCategories(brand: string, campaignCategoryType: string): Observable<any> {
+        const parameters: string[] = [];
+        if (brand != ALL) {
+            parameters.push(`brand=${brand}`);
+        }
+        if (campaignCategoryType) {
+            parameters.push(`campaignCategoryType=${campaignCategoryType}`);
+        }
+        return this.apiService.getData(`/v1/campaigns/productCategories?${parameters.join( apiParamSeparator )}`);
     }
 }

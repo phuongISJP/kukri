@@ -1,0 +1,106 @@
+<router-outlet></router-outlet>
+<nav class="navbar navbar-expand-lg fixed-top p-0">
+    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
+        <div class="header w-100 align-items-center d-flex">
+            <a (click)="back()" class="back-btn mr-2">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
+                <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
+                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button"
+                        aria-haspopup="true" aria-expanded="false">{{currentBrandName}}</span>
+                    <div class="overlay"></div>
+                    <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
+                        <div class="inner over-hidden">
+                            <div class="inner-content" *ngFor="let brand of brands">
+                                <a class="dropdown-item active" *ngIf="(currentBrandName === brand.name) else loading"
+                                    (click)="switchBrand(brand.name)">{{brand.name}}</a>
+                                <ng-template #loading>
+                                    <a class="dropdown-item" (click)="switchBrand(brand.name)">{{brand.name}}</a>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="search-side relative align-items-center px-3 d-flex">
+                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal"
+                        data-target="#searchModal">Search in {{currentBrandName}}</span>
+                    <i class="ico fas fa-search ml-auto"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="modal full-page fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog bg-white ">
+        <div class="modal-content border-0 rounded-0">
+            <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
+                <div class="inner w-100 align-items-center d-flex">
+
+                    <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                        <i class="fa fa-arrow-left"></i>
+                    </span>
+
+                    <form method="POST" name="" class="w-100">
+                        <div class="custom-search-cont w-100 rounded-circle">
+                            <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
+                            <div class="search-side relative align-items-center px-3 d-flex">
+                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword"
+                                    placeholder="Search in {{currentBrandName}}" class="form-control pl-0" autofocus>
+                                <i class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
+                                <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-filter></app-filter>
+<div class="main-content" role="main">
+    <div class="container max-mob-size bg-medium-light px-0 pb-5">
+        <!-- Sort & Filter start-->
+        <section class="filter-cont sticky-top sticky-offset1 mb-3">
+            <div class="inner bg-white relative flex-rows d-flex">
+                <div class="cat-side flex-fill input-group-prepend">
+                    <!-- When cat-side list > 1 add class active here-->
+                    <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
+                        <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
+                    </ul>
+                </div>
+                <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked visibility-hidden">
+                    <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
+                        data-target="#filterModal">
+                        <i class="fas fa-filter fa-fw"></i> Filter <small class="badge badge-primary">1</small>
+                    </span>
+                </div>
+            </div>
+        </section>
+        <!-- Sort & Filter end-->
+
+        <!--Content Start-->
+        <section class="brand-cont py-5">
+            <div class="header text-center relative my-4">
+                <div class="imgCont py-1 px-2 d-inline-block"><img src="{{currentBrandImageUrl}}" alt=""></div>
+            </div>
+
+            <!--Slide medium grid start-->
+            <div class="slide-medium-grid slide-padding">
+                <div id="cat-slider-1" class="my-list-slider mb-4">
+                    <div class="list mb-2" *ngFor="let creative of creatives;">
+                        <a [routerLink]="['/dashboard/details/', creative.documentId]">
+                            <div class="imgCont rounded mb-3"><img src="{{ creative.imageUrl }}" alt=""
+                                    class="card-img"></div>
+                            <h5 class="card-title limit-text-2 pr-2">{{ creative.groupName }}</h5>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <!--Slide medium grid end-->
+        </section>
+        <!--Content End-->
+    </div>
+</div>

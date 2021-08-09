@@ -1,0 +1,54 @@
+import { Location } from '@angular/common';
+import { Component, ViewChild } from '@angular/core';
+import { Router } from '@angular/router';
+import { mainCategoryType } from 'src/app';
+import { CreativeSummary } from 'src/app/shared';
+import { CreativeResultComponent } from './creative-result/creative-result.component';
+
+@Component({
+  selector: 'app-creative-search',
+  templateUrl: './creative-search.component.html'
+})
+export class CreativeSearchComponent {
+
+  @ViewChild('result', {static: false}) result: CreativeResultComponent;
+  campaignCategoryTypes: string[] = [];
+  selectedCampaignCategoryType: string;
+  selectedCampaignCategoryTypeIndex: string;
+  keyword: string = "";
+  creativeSummaries: CreativeSummary[];
+
+  constructor(private router: Router, private location: Location) {
+    this.initCategoryTypes();
+  }
+
+  initCategoryTypes() {
+    this.campaignCategoryTypes = [];
+    const categoryByPath = this.router.url.split('/').pop();
+    for (const index in mainCategoryType) {
+      const categoryType = mainCategoryType[index];
+      this.campaignCategoryTypes.push(categoryType);
+      if ( categoryByPath.toLowerCase() == categoryType.toLowerCase() ) {
+        this.selectedCampaignCategoryType = categoryType;
+        this.selectedCampaignCategoryTypeIndex = index;
+      }
+    }
+    if (this.selectedCampaignCategoryType == null) {
+      this.router.navigate(['/dashboard']);
+    }
+  }
+
+  selectMainCategoryType(type: string) {
+    this.router.navigate(['dashboard', type.toLowerCase()], {replaceUrl: true});
+  }
+
+  redirectSearch(keyword: string) {
+    if (keyword) {
+      this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&campaignCategoryType=${this.selectedCampaignCategoryTypeIndex}`);
+    }
+  }
+
+  back() {
+    this.location.back();
+  }
+}

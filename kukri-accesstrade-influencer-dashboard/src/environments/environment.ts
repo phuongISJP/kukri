@@ -3,4 +3,5 @@ export module env {
     export const availableLanguagesByCountry = {};
     export const apiUrls = {};
     export const loginGoogleClientId: string = '';
+    export const googleTagManagerId = '';
 }

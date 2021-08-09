@@ -17,4 +17,5 @@ export module env {
             VN : 'https://gurkha.accesstrade.vn'
     };
     export const loginGoogleClientId: string = '766720148575-vhb83osd8piknkre6i65pvba1o6j48o2.apps.googleusercontent.com';
+    export const googleTagManagerId = 'GTM-W6B3BGW';
 }

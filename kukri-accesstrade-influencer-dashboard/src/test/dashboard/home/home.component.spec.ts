@@ -9,12 +9,16 @@ import {
     RewardSummaryReport,
     EngagementSummaryReport,
     MomentService,
-    AcademyPost
+    AcademyPost,
+    SiteService,
+    CampaignService,
+    Brand
 } from '../../../app';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(): void { };
+    navigateByUrl(): void {};
 };
 
 class MockPublisherAccountService {
@@ -43,6 +47,14 @@ class MockLocalStorageService {
     getStringItem(): string { return null };
 };
 
+class MockCampaignService {
+    getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
+}
+
+class MockSiteService {
+    getCurrentSiteId(): string { return null; };
+};
+
 describe( 'HomeComponent', () => {
     let underTest: HomeComponent;
     const mockPublisherAccountService = new MockPublisherAccountService();
@@ -51,6 +63,9 @@ describe( 'HomeComponent', () => {
     const mockCountryService = new MockCountryService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockMomentService = new MockMomentService();
+    const mockCampaignService = new MockCampaignService();
+    const mockSiteService = new MockSiteService();
+
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
@@ -59,19 +74,23 @@ describe( 'HomeComponent', () => {
                 { provide: ReportService, useValue: mockReportService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: MomentService, useValue: mockMomentService }
+                { provide: MomentService, useValue: mockMomentService },
+                { provide: MockCampaignService, useValue: mockCampaignService },
+                { provide: MockSiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [Router, PublisherAccountService, ReportService, CountryService, LocalStorageService, MomentService],
+    beforeEach( inject( [Router, PublisherAccountService, ReportService, CountryService, LocalStorageService, MomentService, MockCampaignService, MockSiteService ],
         ( router: Router,
             publisherAccountService: PublisherAccountService,
             reportService: ReportService,
             countryService: CountryService,
             localStorageService: LocalStorageService,
-            momentService: MomentService ) => {
-            underTest = new HomeComponent( router, publisherAccountService, reportService, countryService, localStorageService, momentService );
+            momentService: MomentService,
+            campaignService: CampaignService,
+            siteService: SiteService ) => {
+            underTest = new HomeComponent( router, publisherAccountService, reportService, countryService, localStorageService, momentService, campaignService, siteService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct data WHEN API call is successful', () => {
@@ -85,7 +104,8 @@ describe( 'HomeComponent', () => {
         spyOn( underTest, 'getSummaryReport' ).and.stub();
         spyOn( underTest, 'initConditions' ).and.stub();
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( countryCode );
-
+        spyOn( underTest, 'getCategoryCampaigns' ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -96,6 +116,7 @@ describe( 'HomeComponent', () => {
         expect( underTest.getSummaryReport ).toHaveBeenCalled();
         expect( underTest.initConditions ).toHaveBeenCalled();
         expect( underTest.countryCode ).toEqual( countryCode );
+        expect( underTest.getCategoryCampaigns ).toHaveBeenCalled();
     });
 
     it( 'Method openSearch SHOULD navigate to search page WHEN called', () => {
@@ -136,4 +157,50 @@ describe( 'HomeComponent', () => {
         expect( underTest.rewardSummaryReport ).toBe( rewardSummaryReport );
     });
 
+    it( 'Method getCategoryCampaigns SHOULD set correct brands WHEN API call is successful', () => {
+        //given
+        const brand1 = { id: '1', name: 'brand1', imageUrl: 'imageUrl1' };
+        const brand2 = { id: '2', name: 'brand2', imageUrl: 'imageUrl2' };
+        const brand3 = { id: '3', name: 'brand3', imageUrl: 'imageUrl3' };
+        const ecommerceBrands = [ brand2, brand1, brand3 ];
+        const ecommerceBrandsSorted = [ brand1, brand2, brand3 ];
+        const financialBrands = [ brand2, brand1 ];
+        const financialBrandsSorted = [ brand1, brand2 ];
+        const othersBrands = [ brand3 ];
+        const brandMap = { 'E-Commerce': ecommerceBrands, 'Financial': financialBrands, 'Others': othersBrands };
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '1' );
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brandMap ) );
+        spyOn( underTest, 'initScript' ).and.stub;
+
+        // when
+        underTest.getCategoryCampaigns();
+
+        // then
+        expect( underTest.ecommerceBrands ).toEqual( ecommerceBrandsSorted );
+        expect( underTest.financialBrands ).toEqual( financialBrandsSorted );
+        expect( underTest.othersBrands ).toEqual( othersBrands );
+        expect( underTest.initScript ).toHaveBeenCalled();
+    });
+
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is not null', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+
+        // when
+        underTest.redirectSearch('nike');
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike');
+    });
+
+    it( 'Method redirectSearch SHOULD navigate correct url WHEN keyword is null', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+
+        // when
+        underTest.redirectSearch(null);
+
+        // then
+        expect( mockRouter.navigateByUrl ).not.toHaveBeenCalled();
+    });
 });

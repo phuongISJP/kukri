@@ -37,3 +37,5 @@ export const availableCurrencies: Item<string>[] = [
 ];
 export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';
+
+export const commaJoining: string = ',';

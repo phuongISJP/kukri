@@ -35,7 +35,8 @@ import {
     ReportService,
     SiteService,
     CryptoService,
-    ShorterUrlService
+    ShorterUrlService,
+    CreativeService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
 
@@ -89,7 +90,8 @@ import { SignInModule } from './sign-in/sign-in.module';
         ReportService,
         SiteService,
         CryptoService,
-        ShorterUrlService
+        ShorterUrlService,
+        CreativeService
     ],
     bootstrap: [AppComponent]
 })

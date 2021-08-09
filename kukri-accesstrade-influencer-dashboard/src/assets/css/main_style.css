@@ -795,17 +795,17 @@ a {
 
 /*Filter Modal*/
 #filterModal {}
-#filterModal .category-checklist {}
-#filterModal .category-checklist .custom-control {
+#filterModal .all-checklist  {}
+#filterModal .all-checklist  .custom-control {
     position: relative;
     padding-left: 0;
 }
-#filterModal .category-checklist .custom-control-label {
+#filterModal .all-checklist  .custom-control-label {
     width: 100%;
 }
 
-#filterModal .category-checklist .custom-control-label::before,
-#filterModal .category-checklist .custom-control-label::after {
+#filterModal .all-checklist  .custom-control-label::before,
+#filterModal .all-checklist  .custom-control-label::after {
     width: 1.5rem;
     height: 1.5rem;
     position: absolute;
@@ -813,11 +813,41 @@ a {
     right: 0;
     left: initial;
 }
+#filterModal .all-checklist .custom-control-input:checked~.custom-control-label {
+    color: #ef6507;
+}
 #filterModal .category-checklist .custom-control-input:checked~.custom-control-label::before {
     color: #fff;
     border-color: #ef6507;
     background-color: #ef6507;
 }
+#filterModal .brand-checklist .custom-control-label::before {
+    background-color: transparent;
+    border-color: transparent;
+    content: '';
+    text-align: center;
+    outline: none;
+    position: absolute;
+    right: 0;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+    -webkit-border-radius: 0;
+    -moz-border-radius: 0;
+    border-radius: 0;
+}
+#filterModal .brand-checklist .custom-control-input:checked~.custom-control-label::before {
+    font-family: "FontAwesome";
+    content: "\f00c";
+    color: orange;
+}
+#filterModal .brand-checklist .custom-control-label::after {
+    display: none;
+}
+
+
+
+
 #filterModal .collapse-btn {
     color: #424242;
     padding-right: 1.3rem;
@@ -848,7 +878,7 @@ a {
     -o-transform: rotate(180deg);
     transform: rotate(180deg);
 }
-#filterModal .category-checked-list span {
+#filterModal .checked-list span {
     background-color: #f7f7f7;
     color: #6C757D;
     position: relative;
@@ -1368,3 +1398,11 @@ form input {
     }
 }
 
+.modal-backdrop {
+    z-index: -1;
+}
+
+a.disabled {
+    pointer-events: none;
+    cursor: default;
+}

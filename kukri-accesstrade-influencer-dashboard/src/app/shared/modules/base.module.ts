@@ -8,6 +8,7 @@ import { HttpClientModule } from '@angular/common/http';
 import { PipesModule } from './pipes.module';
 import { SingleSelectorModule } from './single-selector.module';
 import { PageTitleModule } from './page-title.module';
+import { SortDropDownModule } from './sort-drop-down.module';
 
 @NgModule( {
     exports: [
@@ -20,6 +21,7 @@ import { PageTitleModule } from './page-title.module';
         DirectivesModule,
         SingleSelectorModule,
         PageTitleModule,
+        SortDropDownModule
     ]
 })
 

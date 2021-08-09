@@ -17,4 +17,5 @@ export module env {
             VN : 'http://localhost:8338'
     };
     export const loginGoogleClientId: string = '848750104038-3h606pa9vgmn6k6l7e1fmc2qqv35a8pd.apps.googleusercontent.com';
+    export const googleTagManagerId = 'GTM-DUMMY';
 }

@@ -752,5 +752,5 @@
   "Analyze": "分析",
   "Approval Rate": "承認率",
   "Transaction Amount": "売上",
-  "No insight is found for these criteria at the moment.": "インサイトの発見がありません。"
+  "noInsightIsFoundMessage": "インサイトの発見がありません。\n二つの可能性があります。\n1. 選択された期間内に発生したクリックと成果の数が少ないため、AI optimizerでインサイトは発見できませんでした。\n    少し長めの期間でもう一度試して頂けますか？\n2. 既存のデータは選択されたKPIにとって十分有意義なデータではないため、AI optimizerでKPIのパフォーマンスが解釈できるインサイトは発見できませんでした。\n    アフィリエイトリンクのURLにUTM/TARGET/OPTサブIDを追加し、AI optimizerにより多くのデータを提供して頂けますか？"
 }

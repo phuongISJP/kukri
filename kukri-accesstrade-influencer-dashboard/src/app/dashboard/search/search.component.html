@@ -1,0 +1,169 @@
+<nav class="navbar navbar-expand-lg fixed-top p-0">
+    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
+        <div class="header w-100 align-items-center d-flex">
+            <a class="back-btn mr-2" (click)="back()">
+                <i class="fa fa-arrow-left"></i>
+            </a>
+            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
+                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                    <span class="w-100 limit-text-1 text-secondary relative">{{keyword}}</span>
+                        <i class="ico fas fa-search ml-auto"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="modal full-page fade" id="searchModal" tabindex="-1" aria-labelledby="searchModalLabel" aria-hidden="true">
+    <div class="modal-dialog bg-white ">
+        <div class="modal-content border-0 rounded-0">
+            <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
+                <div class="inner w-100 align-items-center d-flex">
+
+                    <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                        <i class="fa fa-arrow-left"></i>
+                    </span>
+                    <form method="POST" name="" class="w-100">
+                        <div class="custom-search-cont w-100 rounded-circle">
+                            <div class="search-side relative align-items-center px-3 d-flex active">
+                                <input name="query" type="text" class="form-control" [(ngModel)]="keyword" class="form-control pl-0" autofocus>
+                                <i class="clearTyping ico fas fa-search ml-auto" (click)="bindingSearchText(keyword)" data-dismiss="modal"></i>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-filter></app-filter>
+<div class="product-area" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="50"
+    (scrolled)="onScrollDown()" [scrollWindow]="false">
+    <div class="main-content" role="main">
+        <div *ngIf="isShowCreative || isShowProduct" class="container max-mob-size bg-medium-light px-0 pb-5">
+            <section class="filter-cont sticky-top sticky-offset1 mb-3">
+                <div class="inner bg-white relative flex-rows d-flex">
+                    <div class="cat-side flex-fill input-group-prepend">
+                        <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
+                            <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
+                        </ul>
+                    </div>
+                    <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
+                        <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
+                            data-target="#filterModal">
+                            <i class="fas fa-filter fa-fw"></i>Filter
+                        </span>
+                    </div>
+                </div>
+            </section>
+            <ng-template [ngIf]="isShowProduct">
+                <section class="search-result-cont">
+                    <div class="search-found py-5">
+                        <div class="text-center my-4">
+                            <h3 class="heading mb-0">"{{keyword}}"</h3>
+                            <small class="font-sm pt-1 d-block">{{searchCount}} results</small>
+                        </div>
+                        <div *ngIf="isShowCreative">
+                            <div class="slide-medium-grid slide-padding">
+                                <div id="cat-slider-1" class="my-list-slider mb-4">
+                                    <div *ngFor="let creative of creatives;" class="list mb-2">
+                                        <a [routerLink]="['/dashboard/details/', creative.documentId]">
+                                            <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
+                                                    class="card-img"></div>
+                                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}
+                                            </h5>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="product-list px-3">
+                            <div class="row mxm-2">
+                                <div *ngFor="let product of products" class="list col-6 col-sm-4">
+                                    <a [routerLink]="['/dashboard/details/', product.documentId]"
+                                        class="card h-100 d-block">
+                                        <div class="imgCont">
+                                            <img src="{{product.imageUrl}}" alt="" class="card-img">
+                                        </div>
+                                        <div class="card-body">
+                                            <h6 class="card-title limit-text-2">{{product.name | unescape | truncatePipe : 10}}</h6>
+                                            <div class="price h6 my-1">
+                                                <span class="new-price" *ngIf="product.price && !product.discountedPrice">
+                                                    {{product.price | price:product.countryCode}}
+                                                </span>
+                                                <span class="new-price" *ngIf="product.discountedPrice">
+                                                    {{product.discountedPrice | price:product.countryCode}}
+                                                </span>
+                                                <small class="old-price text-muted strikethrought" *ngIf="product.price && product.discountedPrice 
+                                                            && ((product.price | price:product.countryCode) != (product.discountedPrice | price:product.countryCode))">
+                                                    {{product.price | price:product.countryCode}}
+                                                </small>
+                                            </div>
+                                            <span class="badge badge-success" *ngIf="product.rewards"
+                                                [innerHtml]="product.rewards | rewardBoundary:product.countryCode:'Reward' | translate"></span>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </ng-template>
+            <ng-template [ngIf]="isShowCreative && !isShowProduct">
+                <section class="financial-cont pt-6">
+                    <div class="product-list px-3">
+                        <div class="row mxm-2">
+                            <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
+                                <a [routerLink]="['/dashboard/details/', creative.documentId]" class="card h-100 d-block">
+                                    <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
+                                            class="card-img"></div>
+                                    <div class="card-body py-0">
+                                        <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </ng-template>
+            <div *ngIf="isSearching" class="py-5">
+                <div class="loading-content">
+                    <div class="loading">
+                        <i _ngcontent-sar-c1="" class="ti-reload"></i>
+                    </div>
+                </div>
+            </div>
+            <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
+                <h4>{{"No more results at the moment." | translate}}</h4>
+            </div>
+        </div>
+        <div *ngIf="!isShowCreative && !isShowProduct && !isSearching" class="container max-mob-size bg-medium-light px-0 pb-5">
+            <section class="search-result-cont bg-white pt-6">
+                <div class="search-empty py-5">
+                    <div class="header text-center px-3 mb-4">
+                        <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
+                                class="text-orangered">{{keyword}}</span>”.</h1>
+                    </div>
+                    <div class="content pt-3 pb-5">
+                        <div class="imgCont hatory mx-auto mb-4">
+                            <img src="assets/images/AT_hatori_8.svg" alt="">
+                        </div>
+                        <p class="h4 text-center">Search tips</p>
+                        <ul>
+                            <li>Try searching by product name or brand.</li>
+                            <li>Please double check your spelling.</li>
+                            <li>Broaden your search by using fewer or more general words.</li>
+                            <li>You can also search by brand.</li>
+                        </ul>
+                    </div>
+                    <div class="buttonCont fixed-bottom">
+                        <div class="share-cont bg-white max-mob-size p-3 mx-auto">
+                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
