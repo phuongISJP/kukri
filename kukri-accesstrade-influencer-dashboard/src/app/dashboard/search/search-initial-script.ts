@@ -71,5 +71,17 @@ export const initialize = () => {
         maxVal.bind('change keyup paste', function () { //Input max val typed
             onslide.update({to: this.value});
         });
+
+        let sortSelected = $('#sortBy-dropdown').text().trim();
+        $('.dropdown-sort-item a').each(function () {
+            let sortItem = $(this);
+            if (sortItem.text() == sortSelected) {
+                sortItem.addClass("active");
+            } 
+        });
+        $('.dropdown-item').on('click', function(){
+            $('.dropdown-item').removeClass('active');
+            $(this).addClass('active');
+        });
     });
 }

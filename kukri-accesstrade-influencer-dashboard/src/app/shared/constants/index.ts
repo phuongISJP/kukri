@@ -8,3 +8,5 @@ export * from './bank-account';
 export * from './report';
 export * from './site';
 export * from './category';
+export * from './sort-by';
+export * from './sort-type';
