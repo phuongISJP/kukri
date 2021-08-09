@@ -3,12 +3,11 @@ import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
 import { CreativeService, LocalStorageService, ProductService } from '../../shared/services';
-import { localStorageName } from '../../shared/constants';
+import { localStorageName, sortBys, sortTypes } from '../../shared/constants';
 import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { CreativeSummary } from '../../shared/models/creative/creative-summary.model';
-import { CreativeDetails } from '../../shared/models/creative/creative-details.model';
 import { BaseComponent } from "src/app/shared";
+import { CreativeSummary, CreativeDetails, ProductSort } from '../../shared/models';
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
@@ -26,18 +25,18 @@ export class SearchComponent extends BaseComponent implements OnInit {
     creatives: CreativeDetails[] = [];
     isShowCreative: boolean = false;
     isShowProduct: boolean = false;
-
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
     brand: string = '';
     campaignCategoryType: string = '';
-
-
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;
+    sortBy: string = '';
+    sortType: string = '';
     searchCount: number = 0;
+    productSort: ProductSort;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
@@ -51,6 +50,8 @@ export class SearchComponent extends BaseComponent implements OnInit {
             this.keyword = params.keyword;
             this.brand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
+            this.sortBy = params.sortBy;
+            this.sortType = params.sortType;
             this.getCreativeProductSummaries();
         });
     }
@@ -69,8 +70,9 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
-        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.brand, this.campaignCategoryType ),
-            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, maxNumberOfCreativesPerBrand),
+        this.productSort = new ProductSort(this.keyword, this.brand, this.campaignCategoryType, this.sortBy, this.sortType);
+        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.sortBy, this.sortType, this.brand, this.campaignCategoryType  ),
+            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
             this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
         ] ).subscribe( data => {
                 this.products = data[0];
@@ -88,7 +90,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         if (this.isShowProduct) {
             this.isSearching = true;
             this.isNoMoreResult = false;
-            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.brand, this.campaignCategoryType )
+            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.sortBy, this.sortType, this.brand, this.campaignCategoryType )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     this.products = this.products.concat(products);

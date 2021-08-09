@@ -5,7 +5,6 @@ import { Location } from '@angular/common';
 import { SearchComponent } from '../../../app/dashboard/search/search.component';
 import { LocalStorageService, ProductService, CreativeService } from '../../../app/shared/services';
 import { ProductSummary, CreativeSummary, CreativeDetails } from '../../../app/shared/models';
-
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
 };
@@ -20,6 +19,7 @@ class MockLocation {
 
 class MockLocalStorageService {
     getStringItem(): string { return null; };
+    setItem(): void { };
 };
 
 class MockProductService {
@@ -48,10 +48,12 @@ describe( 'SearchComponent', () => {
     const keywordParam = 'nike';
     const brandParam = 'lazada';
     const campaignCategoryTypeParam = 'E-commerce';
+    const sortByParam = 'REWARD';
+    const sortTypeParam = 'DESC';
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam }] )
+            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam, 'sortBy': sortByParam, 'sortType': sortTypeParam }] )
         };
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -90,6 +92,9 @@ describe( 'SearchComponent', () => {
         expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
         expect( underTest.keyword ).toEqual( keywordParam );
         expect( underTest.brand ).toEqual( brandParam );
+        expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
+        expect( underTest.sortBy ).toEqual( sortByParam );
+        expect( underTest.sortType ).toEqual( sortTypeParam );
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
     });
 
