@@ -5,13 +5,13 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <span class="h5 mb-0">{{productDetails.name | unescape | truncatePipe : 10}}</span>
+            <span class="h5 mb-0"  *ngIf="productDetails">{{productDetails.name | unescape | truncatePipe : 10}}</span>
         </div>
     </div>
 </nav>
 <div class="main-content active" role="main">
     <div class="container max-mob-size bg-medium-light px-0 pb-5">
-        <section class="detail-cont bg-white py-5">
+        <section class="detail-cont bg-white py-5" *ngIf="productDetails">
             <div class="imgCont"><img [src]="productDetails.imageUrl" alt="Card image cap"></div>
             <div class="detail-info p-3">
                 <h1 class="h4">{{productDetails.name | unescape}}</h1>
