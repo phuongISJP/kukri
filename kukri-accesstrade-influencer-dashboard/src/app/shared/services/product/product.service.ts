@@ -15,7 +15,7 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/detail/${productId}`);
     }
 
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, categories: string, minPrice: number, maxPrice: number, sortBy: string, sortType: string ): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, categories: string, minPrice: number, maxPrice: number, sortBy: string, sortType: string, brand: string, campaignCategoryType: string ): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
@@ -34,6 +34,12 @@ export class ProductService {
         }
         if (sortType) {
             parameters.push(`sortType=${sortType}`);
+        }
+        if (brand) {
+            parameters.push(`brand=${brand}`);
+        }
+        if (campaignCategoryType) {
+            parameters.push(`campaignCategoryType=${campaignCategoryType}`);
         }
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products?${parameters.join( apiParamSeparator )}` );
     }
