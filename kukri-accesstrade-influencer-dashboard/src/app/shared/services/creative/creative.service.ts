@@ -9,7 +9,7 @@ export class CreativeService {
 
     constructor(private apiService: ApiService) { }
 
-    findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number = 10): Observable<CreativeSummary[]> {
+    findCreatives(keyword: string, brand: string, campaignCategoryType: string, sortBy: string, sortType: string, size: number = 10): Observable<CreativeSummary[]> {
         const parameters: string[] = [];
         if(size){
             parameters.push(`size=${size}`);
@@ -22,6 +22,12 @@ export class CreativeService {
         }
         if (brand) {
             parameters.push(`brand=${brand}`);
+        }
+        if (sortBy) {
+            parameters.push(`sortBy=${sortBy}`);
+        }
+        if (sortType) {
+            parameters.push(`sortType=${sortType}`);
         }
         return this.apiService.getData(`/v1/publishers/creatives/availableForInfluencers?${parameters.join( apiParamSeparator )}`);
     }

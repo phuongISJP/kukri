@@ -41,34 +41,12 @@
 <div class="product-area" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="50"
     (scrolled)="onScrollDown()" [scrollWindow]="false">
     <div class="main-content" role="main">
-        <div class="container max-mob-size bg-medium-light px-0 pb-5">
+        <div *ngIf="isShowCreative || isShowProduct" class="container max-mob-size bg-medium-light px-0 pb-5">
             <section class="filter-cont sticky-top sticky-offset1 mb-3">
                 <div class="inner bg-white relative flex-rows d-flex">
                     <div class="cat-side flex-fill input-group-prepend">
                         <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
-                            <li class="dropdown dropdown-masked">
-                                <span class="label bg-white w-100 text-center d-flex" data-toggle="dropdown"
-                                    id="sortBy-dropdown" role="button" aria-haspopup="true" aria-expanded="true">
-                                    <i class="fa fa-exchange fa-rotate-90 fa-fw mr-1"></i> Recommended
-                                </span>
-                                <div class="overlay"></div>
-                                <div class="dropdown-menu dropdown-menu-left rounded-0 py-0 mt-0"
-                                    aria-labelledby="sortBy-dropdown">
-                                    <div class="inner over-hidden">
-                                        <div class="inner-content">
-                                            <a class="dropdown-item active" href="brand_page.html">Recommended</a>
-                                            <a class="dropdown-item" href="brand_page.html"><span>Price</span> - highest
-                                                first</a>
-                                            <a class="dropdown-item" href="brand_page.html"><span>Price</span> - lowest
-                                                first</a>
-                                            <a class="dropdown-item" href="brand_page.html"><span>Reward</span> -
-                                                highest first</a>
-                                            <a class="dropdown-item" href="brand_page.html"><span>Reward</span> - lowest
-                                                first</a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </li>
+                            <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
                         </ul>
                     </div>
                     <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
@@ -93,7 +71,7 @@
                                         <a [routerLink]="['/dashboard/details/', creative.documentId]">
                                             <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                                     class="card-img"></div>
-                                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupDescription}}
+                                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}
                                             </h5>
                                         </a>
                                     </div>
@@ -141,36 +119,9 @@
                                     <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                             class="card-img"></div>
                                     <div class="card-body py-0">
-                                        <h5 class="card-title limit-text-2 pr-2">{{creative.groupDescription}}</h5>
+                                        <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
                                     </div>
                                 </a>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </ng-template>
-            <ng-template [ngIf]="!isShowCreative && !isShowProduct && !isSearching">
-                <section class="search-result-cont bg-white pt-6">
-                    <div class="search-empty py-5">
-                        <div class="header text-center px-3 mb-4">
-                            <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
-                                    class="text-orangered">{{keyword}}</span>”.</h1>
-                        </div>
-                        <div class="content pt-3 pb-5">
-                            <div class="imgCont hatory mx-auto mb-4">
-                                <img src="assets/images/AT_hatori_8.svg" alt="">
-                            </div>
-                            <p class="h4 text-center">Search tips</p>
-                            <ul>
-                                <li>Try searching by product name or brand.</li>
-                                <li>Please double check your spelling.</li>
-                                <li>Broaden your search by using fewer or more general words.</li>
-                                <li>You can also search by brand.</li>
-                            </ul>
-                        </div>
-                        <div class="buttonCont fixed-bottom">
-                            <div class="share-cont bg-white max-mob-size p-3 mx-auto">
-                                <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
                             </div>
                         </div>
                     </div>
@@ -183,13 +134,36 @@
                     </div>
                 </div>
             </div>
-            <div *ngIf="isLimitReached && !isSearching" class="col-md-12 text-center text-secondary mt-15">
-                <h4>{{"Sorry! Couldn't find the product you were looking for." | translate}}</h4>
-                <h4>{{"Please check if you have misspelt something or try searching with other words." | translate}}</h4>
-            </div>
             <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
                 <h4>{{"No more results at the moment." | translate}}</h4>
             </div>
+        </div>
+        <div *ngIf="!isShowCreative && !isShowProduct && !isSearching" class="container max-mob-size bg-medium-light px-0 pb-5">
+            <section class="search-result-cont bg-white pt-6">
+                <div class="search-empty py-5">
+                    <div class="header text-center px-3 mb-4">
+                        <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
+                                class="text-orangered">{{keyword}}</span>”.</h1>
+                    </div>
+                    <div class="content pt-3 pb-5">
+                        <div class="imgCont hatory mx-auto mb-4">
+                            <img src="assets/images/AT_hatori_8.svg" alt="">
+                        </div>
+                        <p class="h4 text-center">Search tips</p>
+                        <ul>
+                            <li>Try searching by product name or brand.</li>
+                            <li>Please double check your spelling.</li>
+                            <li>Broaden your search by using fewer or more general words.</li>
+                            <li>You can also search by brand.</li>
+                        </ul>
+                    </div>
+                    <div class="buttonCont fixed-bottom">
+                        <div class="share-cont bg-white max-mob-size p-3 mx-auto">
+                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
     </div>
 </div>

@@ -67,33 +67,11 @@
             <div class="inner bg-white relative flex-rows d-flex">
                 <div class="cat-side flex-fill input-group-prepend">
                     <!-- When cat-side list > 1 add class active here-->
-                    <ul class="list-unstyled text-center align-items-center mb-0 d-flex active">
-                        <li class="dropdown dropdown-masked">
-                            <span class="label bg-white w-100 text-center d-flex" data-toggle="dropdown"
-                                id="sortBy-dropdown" role="button" aria-haspopup="true" aria-expanded="true">
-                                <i class="fa fa-exchange fa-rotate-90 fa-fw mr-1"></i> Recommended
-                            </span>
-                            <div class="overlay"></div>
-                            <div class="dropdown-menu dropdown-menu-left rounded-0 py-0 mt-0"
-                                aria-labelledby="sortBy-dropdown">
-                                <div class="inner over-hidden">
-                                    <div class="inner-content">
-                                        <a class="dropdown-item active" href="brand_page.html">Recommended</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Price</span> - highest
-                                            first</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Price</span> - lowest
-                                            first</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Reward</span> - highest
-                                            first</a>
-                                        <a class="dropdown-item" href="brand_page.html"><span>Reward</span> - lowest
-                                            first</a>
-                                    </div>
-                                </div>
-                            </div>
-                        </li>
+                    <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
+                        <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
                     </ul>
                 </div>
-                <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked" (click)="openFilter()">
+                <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked visibility-hidden">
                     <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
                         data-target="#filterModal">
                         <i class="fas fa-filter fa-fw"></i> Filter <small class="badge badge-primary">1</small>

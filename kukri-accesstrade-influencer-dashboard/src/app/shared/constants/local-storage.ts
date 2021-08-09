@@ -9,4 +9,6 @@ export module localStorageName {
     export const isAppRunning: string = 'isAppRunning';
     export const countryCode: string = 'countryCode';
     export const pageTime: string = 'pageTime';
+    export const sortBy: string = 'sortBy'
+    export const sortType: string = 'sortType'
 };
