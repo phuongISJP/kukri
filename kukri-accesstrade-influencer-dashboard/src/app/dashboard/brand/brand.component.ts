@@ -47,7 +47,6 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.route.queryParams.subscribe(queryParams => {
       this.currentBrandName = queryParams.brand;
       this.searchedKeyword = queryParams.keyword;
-      this.showLoader();
       this.sortBy = queryParams.sortBy;
       this.sortType = queryParams.sortType;
       this.productSort = new ProductSort(null, this.currentBrandName, null, this.sortBy, this.sortType);
