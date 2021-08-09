@@ -1398,3 +1398,11 @@ form input {
     }
 }
 
+.modal-backdrop {
+    z-index: -1;
+}
+
+a.disabled {
+    pointer-events: none;
+    cursor: default;
+}

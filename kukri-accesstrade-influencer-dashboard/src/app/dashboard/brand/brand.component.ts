@@ -22,6 +22,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   currentBrandImageUrl: string = '';
   currentCategoryName: string = '';
   siteId: string = '';
+  searchedKeyword: string;
   sortBy: string = '';
   sortType: string = '';
   products = [];
@@ -45,12 +46,13 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
       this.currentBrandName = queryParams.brand;
+      this.searchedKeyword = queryParams.keyword;
       this.sortBy = queryParams.sortBy;
       this.sortType = queryParams.sortType;
       this.productSort = new ProductSort(null, this.currentBrandName, null, this.sortBy, this.sortType);
       this.showLoader();
       forkJoin([
-        this.creativeService.findCreatives(null, this.currentBrandName, null, this.sortBy, this.sortType),
+        this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName, null, this.sortBy, this.sortType),
         this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
       ]).subscribe(
         ([brandDetails, categoryDetails]) => {
@@ -88,7 +90,14 @@ export class BrandComponent extends BaseComponent implements OnInit {
 
   redirectSearch(keyword: string) {
     if (keyword) {
-      this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&brand=${this.currentBrandName}`);
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: {
+          keyword: keyword
+        },
+        queryParamsHandling: 'merge',
+        replaceUrl: true
+      });
     }
   }
 
