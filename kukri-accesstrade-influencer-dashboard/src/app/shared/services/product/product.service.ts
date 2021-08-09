@@ -15,11 +15,20 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/detail/${productId}`);
     }
 
-    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, sortBy: string, sortType: string ): Observable<any> {
+    findProductSummaries( siteId: string, pageSize: number, startIndex: number, keyword: string, categories: string, minPrice: number, maxPrice: number, sortBy: string, sortType: string ): Observable<any> {
         const parameters: string[] = [
                 `pageSize=${pageSize}`,
                 `startIndex=${startIndex}`,
                 `keyword=${keyword}`];
+        if ( categories ) {
+            parameters.push( `categories=${categories}` );
+        }
+        if ( minPrice ) {
+            parameters.push( `minPrice=${minPrice}` );
+        }
+        if ( maxPrice ) {
+            parameters.push( `maxPrice=${maxPrice}` );
+        }
         if (sortBy) {
             parameters.push(`sortBy=${sortBy}`);
         }

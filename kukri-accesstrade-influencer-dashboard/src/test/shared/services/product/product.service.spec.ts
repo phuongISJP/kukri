@@ -41,7 +41,7 @@ describe( 'ProductService Test', () => {
         const expected = '/v1/publishers/me/sites/16/products?pageSize=0&startIndex=0&keyword=iphone12&sortBy=PRICE&sortType=ASC';
 
         // when
-        const actual = underTest.findProductSummaries( '16', 0, 0, 'iphone12' , 'PRICE', 'ASC');
+        const actual = underTest.findProductSummaries( '16', 0, 0, 'iphone12', null , null, null, 'PRICE', 'ASC');
 
         // then
         actual.subscribe( value => {
