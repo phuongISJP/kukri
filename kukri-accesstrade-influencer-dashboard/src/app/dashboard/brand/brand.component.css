@@ -1,3 +1,6 @@
 .visibility-hidden {
     visibility: hidden;
 }
+.text-transparent {
+    opacity: 0;
+}
