@@ -54,8 +54,7 @@
               "src/assets/js/clipboard_v1.7.1.min.js",
               "src/assets/js/ion.rangeSlider.min.js",
               "src/assets/js/respond.min.js",
-              "src/assets/js/wow.min.js",
-              "src/assets/js/ffbdff9cf4.js"
+              "src/assets/js/wow.min.js"
             ]
           },
           "configurations": {

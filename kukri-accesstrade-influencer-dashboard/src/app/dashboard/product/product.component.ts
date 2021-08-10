@@ -72,7 +72,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     processShareUrl() {
-        this.shorterUrlService.findShorterUrl( this.productDetails.landingUrl, this.productDetails.campaignId )
+        this.shorterUrlService.findShorterUrl( this.productDetails.clickUrl, this.productDetails.campaignId )
         .subscribe( ( shorterUrl: string ) => {
             if (this.isCreative()) {
                 var file = this.convertToFile(this.productDetails.base64EncodedImage);
