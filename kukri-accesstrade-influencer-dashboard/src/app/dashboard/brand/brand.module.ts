@@ -1,4 +1,3 @@
-import { FilterModule } from './../../shared/modules/filter.module';
 import { NgModule } from '@angular/core';
 import { BrandComponent } from './brand.component';
 import { BaseModule } from '../../shared/modules';
@@ -11,7 +10,6 @@ import { FormsModule } from '@angular/forms';
         BaseModule,
         SlickCarouselModule,
         PipesModule,
-        FilterModule,
         FormsModule
     ],
     declarations: [BrandComponent],
