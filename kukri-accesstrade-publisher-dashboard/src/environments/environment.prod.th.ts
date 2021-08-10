@@ -21,4 +21,6 @@ export module env {
     export const googleTagManagerId = 'GTM-NBZL8FP';
     export const googleChartApiKey = 'AIzaSyDx05BfMNE80VBqrUMD8ykIS4cXZDhl8-w';
     export const isEnabledGoogleAdsLink = false;
+    export const localMetaTagDescription = "หารายได้ออนไลน์ไม่ต้องลงทุนด้วย Affiliate โดยนำสินค้าจากแบรนด์ชั้นนำทั่วไทยไปโปรโมท มือใหม่ก็ทำเงินได้ จ่ายจริง! จ่ายตรงเวลา!";
+    export const globalMetaTagDescription = "No.1 Affiliate Marketing Platform in Japan and South East Asia";
 }

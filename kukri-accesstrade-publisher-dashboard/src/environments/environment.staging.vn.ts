@@ -21,4 +21,6 @@ export module env {
     export const googleTagManagerId = 'VN-STAGING-GTM-DUMMY';
     export const googleChartApiKey = 'AIzaSyDldwCvMFNo2S0zbMyZSGxaiQDCL14ZUYI';
     export const isEnabledGoogleAdsLink = true;
+    export const localMetaTagDescription = "";
+    export const globalMetaTagDescription = "";
 }

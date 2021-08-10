@@ -19,4 +19,6 @@ export module env {
     export const googleTagManagerId = '';
     export const googleChartApiKey = '';
     export const isEnabledGoogleAdsLink = true;
+    export const localMetaTagDescription = "";
+    export const globalMetaTagDescription = "";
 }
