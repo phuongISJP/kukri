@@ -8,10 +8,8 @@ import {
     Brand
 } from '../../../app';
 import { Observable } from 'rxjs';
-import { SiteService, LocalStorageService } from '../../../app/shared/services';
+import { SiteService } from '../../../app/shared/services';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
-import { localStorageName, sortBys, sortTypes } from '../../../app/shared/constants';
-
 export class MockLocation {
     back(): void { }
 };
@@ -38,11 +36,6 @@ class MockSiteService {
     getCurrentSiteId(): string { return null; };
 };
 
-class MockLocalStorageService {
-    getStringItem(): string { return null; };
-    setItem(): void { };
-};
-
 describe('BrandComponent', () => {
     let underTest: BrandComponent;
     const mockLocation: MockLocation = new MockLocation();
@@ -51,7 +44,6 @@ describe('BrandComponent', () => {
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockCreativeService: MockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
-    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -72,16 +64,15 @@ describe('BrandComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService, LocalStorageService],
+    beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService],
         (location: Location, router: Router, route: ActivatedRoute, siteService: SiteService,
-            creativeService: CreativeService, campaignService: CampaignService, localStorageService: LocalStorageService) => {
+            creativeService: CreativeService, campaignService: CampaignService) => {
             underTest = new BrandComponent(location, router, route, siteService,
-                creativeService, campaignService, localStorageService);
+                creativeService, campaignService);
         }));
 
     it('Method ngOnInit SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is e-commerce', () => {
