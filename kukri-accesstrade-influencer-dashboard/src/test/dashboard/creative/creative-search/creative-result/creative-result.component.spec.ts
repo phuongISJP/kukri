@@ -1,5 +1,5 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import { CampaignService, CreativeService, CreativeSummary, SiteService } from 'src/app';
 import { CreativeResultComponent } from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
@@ -26,12 +26,18 @@ class MockRouter {
     navigateByUrl(): Promise<boolean> { return Promise.resolve(true); }
 }
 
+class MockActivatedRoute {
+    params: Observable<Params> = null;
+    queryParams: Observable<Params> = null;
+};
+
 describe( 'CreativeResultComponent', () => {
     let underTest: CreativeResultComponent;
     let mockCreativeService = new MockCreativeService();
     let mockCampaignService = new MockCampaignService();
     let mockSiteService = new MockSiteService();
     let mockRouter = new MockRouter();
+    let mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -39,16 +45,17 @@ describe( 'CreativeResultComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
             ]
         });
     });
 
-    beforeEach( inject( [CreativeService, CampaignService, SiteService, Router],
+    beforeEach( inject( [CreativeService, CampaignService, SiteService, Router, ActivatedRoute],
         ( creativeService: CreativeService,
             campaignService: CampaignService,
-            siteService: SiteService, router: Router ) => {
-            underTest = new CreativeResultComponent( creativeService, campaignService, siteService, router );
+            siteService: SiteService, router: Router, activatedRoute: ActivatedRoute ) => {
+            underTest = new CreativeResultComponent( creativeService, campaignService, siteService, router, activatedRoute );
     }) );
 
     it( 'Method findData SHOULD find correct data WHEN called', fakeAsync(() => {
