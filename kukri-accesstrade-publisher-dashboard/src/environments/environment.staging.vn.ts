@@ -20,5 +20,4 @@ export module env {
     export const superPointPageLink = "https://superpoint-staging.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'VN-STAGING-GTM-DUMMY';
     export const googleChartApiKey = 'AIzaSyDldwCvMFNo2S0zbMyZSGxaiQDCL14ZUYI';
-    export const isEnabledGoogleAdsLink = true;
 }
