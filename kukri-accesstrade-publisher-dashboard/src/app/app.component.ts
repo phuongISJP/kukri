@@ -89,9 +89,9 @@ export class AppComponent {
     initMetaTag() {
         this.route.queryParams.subscribe((params) => {
             const countryCode = params['country'];
-            const locale = navigator.language;
-            const code = countryCode ? countryCode : locale.indexOf('-') >= 0 ? locale.split('-')[0] : locale;
-            if ((env.countryCode == 'ID' && code.toLowerCase() == 'id') || env.countryCode == 'TH' && code.toLowerCase() == 'th') {
+            const localeCode = navigator.language.indexOf('-') >= 0 ? navigator.language.split('-')[0] : navigator.language;
+            const code = countryCode ? countryCode : localeCode;
+            if ((env.countryCode == 'ID' && code.toLowerCase() == 'id') || env.countryCode == 'TH' && localeCode.toLowerCase() == 'th') {
                 this.metaTagDescription = env.localMetaTagDescription;
             } else {
                 this.metaTagDescription = env.globalMetaTagDescription;
