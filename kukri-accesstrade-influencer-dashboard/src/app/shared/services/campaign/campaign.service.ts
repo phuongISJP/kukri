@@ -34,6 +34,6 @@ export class CampaignService {
     }
 
     getMaxPrice(): Observable<number> {
-        return this.apiService.getData(`/v1/campaigns/max-price`);
+        return this.apiService.getData(`/v1/products/max-price`);
     }
 }

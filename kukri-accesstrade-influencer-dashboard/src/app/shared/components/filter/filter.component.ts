@@ -72,19 +72,22 @@ export class FilterComponent implements OnInit {
     }
 
     getProductCategories() {
-        this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ).subscribe(( data: string[] ) => {
-            this.productCategories = [ new CategoryFilter( 0, ALL, false ) ];
-            this.productCategoriesTags = [ALL];
-            for ( var index = 0; index < data.length; index++ ) {
-                if ( this.selectedCategories && this.selectedCategories.find(category => category === data[index])) {
-                    this.productCategories.push( new CategoryFilter( index + 1, data[index], true ) );
-                } else {
-                    this.productCategories.push( new CategoryFilter( index + 1, data[index], false ) );
+        forkJoin( [this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ),
+            this.campaignService.getMaxPrice( )] ).subscribe(( data ) => {
+                const productCategoriesData = data[0];
+                this.productCategories = [ new CategoryFilter( 0, ALL, false ) ];
+                this.productCategoriesTags = [ALL];
+                for ( var index = 0; index < productCategoriesData.length; index++ ) {
+                    if ( this.selectedCategories && this.selectedCategories.find(category => category === productCategoriesData[index])) {
+                        this.productCategories.push( new CategoryFilter( index + 1, productCategoriesData[index], true ) );
+                    } else {
+                        this.productCategories.push( new CategoryFilter( index + 1, productCategoriesData[index], false ) );
+                    }
                 }
-            }
-            this.getProductCategoriesTags();
-            this.productCategoriesSearched = this.productCategories;
-            this.initScript();
+                this.getProductCategoriesTags();
+                this.productCategoriesSearched = this.productCategories;
+                this.maxPrice = data[1].toString()
+                this.initScript();
         } );
     }
 
@@ -95,17 +98,14 @@ export class FilterComponent implements OnInit {
     }
 
     getBrands() {
-        forkJoin( [this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ),
-            this.campaignService.getMaxPrice()]).subscribe( data => {
-            const brandMap = data[0];
-            this.ecommerceBrands = brandMap[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
+        this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ).subscribe( data => {
+            this.ecommerceBrands = data[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
             if ( this.selectedCampaignCategoryType ) {
-                this.brands = brandMap[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
+                this.brands = data[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
             } else {
-                this.brands = Array.prototype.concat.apply( [], Object.values( brandMap ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
+                this.brands = Array.prototype.concat.apply( [], Object.values( data ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
             }
             this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
-            this.maxPrice = data[1].toString();
             this.getProductCategories();
         } );
     }
