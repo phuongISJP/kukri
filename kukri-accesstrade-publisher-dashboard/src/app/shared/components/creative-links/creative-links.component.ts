@@ -24,6 +24,7 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
     isLoading: boolean = false;
     firstAffiliateLinkPopupConfiguration: PopupConfiguration;
     isGetAnAffiliateLinkPopupAllowed: boolean = false
+
     @Input() creativeLink: CreativeLinks;
 
     @Input( 'isVisible' )
@@ -48,7 +49,7 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
     ngOnInit() {
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.firstAffiliateLinkPopupConfiguration = new PopupConfiguration();
-    }       
+    }
 
     onCopy( isCopied: boolean, copiedLink: string ) {
         if ( isCopied ) {
@@ -142,8 +143,4 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
         this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
     }
-
-    isEnabledGoogleAdsLink() {
-        return env.isEnabledGoogleAdsLink;
-    } 
 }

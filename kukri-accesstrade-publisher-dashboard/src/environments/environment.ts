@@ -18,5 +18,4 @@ export module env {
     export const superPointPageLink = '';
     export const googleTagManagerId = '';
     export const googleChartApiKey = '';
-    export const isEnabledGoogleAdsLink = true;
 }
