@@ -1,10 +1,8 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError, of } from 'rxjs';
-import { catchError, map, mergeMap } from 'rxjs/operators';
-import { env } from '../../../../environments/environment';
-import { apiParamSeparator, apiRequestHeader, localStorageName } from '../../constants';
+import { Observable } from 'rxjs';
+import { apiParamSeparator, } from '../../constants';
 import { ApiService } from '../common/api.service';
-import { ProductDetails, Brand, ALL } from '../../models';
+import { ALL } from '../../models';
 
 @Injectable()
 export class CampaignService {
@@ -33,5 +31,9 @@ export class CampaignService {
             parameters.push(`campaignCategoryType=${campaignCategoryType}`);
         }
         return this.apiService.getData(`/v1/campaigns/productCategories?${parameters.join( apiParamSeparator )}`);
+    }
+
+    getMaxPrice(): Observable<number> {
+        return this.apiService.getData(`/v1/campaigns/max-price`);
     }
 }

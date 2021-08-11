@@ -24,6 +24,9 @@ class MockCampaignService {
     getProductCategories(brand: string): Observable<any> {
         return of([""]);
     }
+    getMaxPrice(): Observable<any> {
+        return of([""]);
+    }
 };
 
 class MockSiteService {
@@ -109,8 +112,9 @@ describe( 'FilterComponent', () => {
         const brands = ["name1", "name2"];
         const campaignCategories = {"E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
-        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
-        spyOn( underTest, 'getSelectedCampaignCategory' ).and.returnValue(mainCategoryType.ECOMMERCE);
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( campaignCategories ) );
+        spyOn( underTest, 'getSelectedCampaignCategory' ).and.returnValue( mainCategoryType.ECOMMERCE );
+        spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
 
         // when
         underTest.getBrands();
@@ -118,6 +122,7 @@ describe( 'FilterComponent', () => {
         // then
         expect( brands ).toEqual( underTest.brands );
         expect( brands ).toEqual( underTest.searchedBrands );
+        expect( '123.12' ).toEqual( underTest.maxPrice );
     });
 
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
@@ -128,12 +133,14 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
         spyOn( underTest, 'initScript' ).and.stub();
+        spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
 
         // when
         underTest.getBrands();
 
         // then
         expect( brands ).toEqual( underTest.brands );
+        expect( '123.12' ).toEqual( underTest.maxPrice );
     });
 
     it( 'Method getSelectedCampaignCategory SHOULD return correct data WHEN selected campaign category is correct', () => {

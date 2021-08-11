@@ -1,9 +1,9 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import { SearchComponent } from '../../../app/dashboard/search/search.component';
-import { LocalStorageService, ProductService, CreativeService } from '../../../app/shared/services';
+import { LocalStorageService, ProductService, CreativeService, SiteService, CampaignService } from '../../../app/shared/services';
 import { ProductSummary, CreativeSummary, CreativeDetails } from '../../../app/shared/models';
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
@@ -37,6 +37,21 @@ class MockCreativeService {
     };
 };
 
+class MockCampaignService {
+    getCampaignsAvailableForInfluencer(siteId: string): Observable<any> {
+        return of([{id:1, name:"name1", imageUrl:"imagrUrl1"}, {id:2, name:"name2", imageUrl:"imagrUrl2"}]);
+    }
+    getProductCategories(brand: string): Observable<any> {
+        return of([""]);
+    }
+};
+
+class MockSiteService {
+    getCurrentSiteId(): string {
+        return "1";
+    }
+}
+
 describe( 'SearchComponent', () => {
     let underTest: SearchComponent;
     let mockActivatedRoute = new MockActivatedRoute();
@@ -45,6 +60,9 @@ describe( 'SearchComponent', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockProductService = new MockProductService();
     const mockCreativeService = new MockCreativeService();
+    const mockSiteService = new MockSiteService();
+    const mockCampaignService = new MockCampaignService();
+
     const keywordParam = 'nike';
     const brandParam = 'lazada';
     const campaignCategoryTypeParam = 'E-commerce';
@@ -66,19 +84,23 @@ describe( 'SearchComponent', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: ProductService, useValue: mockProductService },
                 { provide: Router, useValue: mockRouter },
-                { provide: CreativeService, useValue: mockCreativeService }
+                { provide: CreativeService, useValue: mockCreativeService, },
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, LocalStorageService, ProductService, Router, CreativeService],
+    beforeEach( inject( [ActivatedRoute, Location, LocalStorageService, ProductService, Router, CreativeService, CampaignService, SiteService],
         ( route: ActivatedRoute,
             location: Location,
             localStorageService: LocalStorageService,
             productService: ProductService,
             router: Router,
-            creativeService: CreativeService ) => {
-            underTest = new SearchComponent( route, location, localStorageService, productService, router, creativeService );
+            creativeService: CreativeService,
+            campaignService: CampaignService,
+            siteService: SiteService ) => {
+            underTest = new SearchComponent( route, location, localStorageService, productService, router, creativeService, campaignService, siteService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct parameter keyword and call getProductSummaries WHEN called', () => {
@@ -91,7 +113,7 @@ describe( 'SearchComponent', () => {
         // then
         expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
         expect( underTest.keyword ).toEqual( keywordParam );
-        expect( underTest.brand ).toEqual( brandParam );
+        expect( underTest.selectedBrand ).toEqual( brandParam );
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
         expect( underTest.sortBy ).toEqual( sortByParam );
         expect( underTest.sortType ).toEqual( sortTypeParam );
@@ -103,7 +125,7 @@ describe( 'SearchComponent', () => {
         underTest.bindingSearchText('nike');
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brand: "", campaignCategoryType: ""}, replaceUrl: true}));
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike"}, replaceUrl: true}));
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {

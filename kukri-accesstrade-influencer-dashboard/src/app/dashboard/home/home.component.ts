@@ -117,6 +117,13 @@ export class HomeComponent extends BaseComponent implements OnInit {
         }
     }
 
+    enterSearchText(event: any) {
+        const keyword = event.target.value;
+        if (keyword) {
+          this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}`);
+        }
+    }
+
     private sortBrands(brands: Brand[]): Brand[] {
         return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
     }

@@ -54,12 +54,12 @@ describe( 'CreativeSearchComponent', () => {
 
     it( 'Method redirectSearch SHOULD navigate correct url WHEN called', () => {
         // given
-        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+        spyOn( mockRouter, 'navigate' ).and.stub();
 
         // when
         underTest.redirectSearch('nike');
 
         // then
-        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/search?keyword=nike&campaignCategoryType=OTHERS');
+        expect( mockRouter.navigate ).toHaveBeenCalled();
     });
 });
