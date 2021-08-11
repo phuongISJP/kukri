@@ -64,7 +64,6 @@ describe( 'FilterComponent', () => {
         underTest.ngOnInit();
 
         // then
-        // expect( underTest.getBrands ).not.toHaveBeenCalled();
         expect( underTest.getProductCategories ).toHaveBeenCalled();
     });
 
@@ -73,12 +72,14 @@ describe( 'FilterComponent', () => {
         underTest.isBrandPage = false;
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getBrands' ).and.stub();
+        spyOn( underTest, 'getProductCategories' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.getBrands ).toHaveBeenCalled();
+        expect( underTest.getProductCategories ).not.toHaveBeenCalled();
     });
 
     it( 'Method getProductCategories SHOULD get product categories WHEN called', () => {
@@ -109,6 +110,7 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
         spyOn( underTest, 'getSelectedCampaignCategory' ).and.returnValue(mainCategoryType.ECOMMERCE);
+        spyOn( underTest, 'getProductCategories' ).and.stub;
 
         // when
         underTest.getBrands();
@@ -116,6 +118,7 @@ describe( 'FilterComponent', () => {
         // then
         expect( brands ).toEqual( underTest.brands );
         expect( brands ).toEqual( underTest.searchedBrands );
+        expect( underTest.getProductCategories ).toHaveBeenCalled();
     });
 
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
@@ -125,12 +128,14 @@ describe( 'FilterComponent', () => {
         const campaignCategories = {"Others": [{id:3, name:"name3", imageUrl:"imageUrl3"}], "E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
+        spyOn( underTest, 'getProductCategories' ).and.stub();
 
         // when
         underTest.getBrands();
 
         // then
         expect( brands ).toEqual( underTest.brands );
+        expect( underTest.getProductCategories ).toHaveBeenCalled();
     });
 
     it( 'Method getSelectedCampaignCategory SHOULD return correct data WHEN selected campaign category is correct', () => {

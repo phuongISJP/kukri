@@ -20,7 +20,6 @@ export module env {
     export const superPointPageLink = "https://superpoint-staging.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'TH-STAGING-GTM-DUMMY';
     export const googleChartApiKey = 'AIzaSyDldwCvMFNo2S0zbMyZSGxaiQDCL14ZUYI';
-    export const isEnabledGoogleAdsLink = false;
     export const localMetaTagDescription = "หารายได้ออนไลน์ไม่ต้องลงทุนด้วย Affiliate โดยนำสินค้าจากแบรนด์ชั้นนำทั่วไทยไปโปรโมท มือใหม่ก็ทำเงินได้ จ่ายจริง! จ่ายตรงเวลา!";
     export const globalMetaTagDescription = "No.1 Affiliate Marketing Platform in Japan and South East Asia";
 }

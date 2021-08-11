@@ -44,7 +44,6 @@
 
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
-                            <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                             <div class="search-side relative align-items-center px-3 d-flex">
                                 <input type="text" name="searchResult" id="" [(ngModel)]="keyword"
                                     placeholder="Search in {{currentBrandName}}" class="form-control pl-0" autofocus>
@@ -58,49 +57,26 @@
         </div>
     </div>
 </div>
-
-<app-filter></app-filter>
 <div class="main-content" role="main">
     <div class="container max-mob-size bg-medium-light px-0 pb-5">
-        <!-- Sort & Filter start-->
-        <section class="filter-cont sticky-top sticky-offset1 mb-3">
-            <div class="inner bg-white relative flex-rows d-flex">
-                <div class="cat-side flex-fill input-group-prepend">
-                    <!-- When cat-side list > 1 add class active here-->
-                    <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
-                        <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
-                    </ul>
+        <section class="brand-cont pt-6">
+            <div class="header text-center relative mb-3">
+                <div class="imgCont py-1 px-2 d-inline-block">
+                    <img src="{{currentBrandImageUrl}}" alt="">
+                    <small class="text-transparent">... products</small>
                 </div>
-                <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked visibility-hidden">
-                    <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
-                        data-target="#filterModal">
-                        <i class="fas fa-filter fa-fw"></i> Filter <small class="badge badge-primary">1</small>
-                    </span>
+            </div>
+            <div class="row mxm-2">
+                <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
+                    <a [routerLink]="['/dashboard/details/', creative.documentId]" class="card h-100 d-block">
+                        <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
+                                class="card-img"></div>
+                        <div class="card-body py-0">
+                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
+                        </div>
+                    </a>
                 </div>
             </div>
         </section>
-        <!-- Sort & Filter end-->
-
-        <!--Content Start-->
-        <section class="brand-cont py-5">
-            <div class="header text-center relative my-4">
-                <div class="imgCont py-1 px-2 d-inline-block"><img src="{{currentBrandImageUrl}}" alt=""></div>
-            </div>
-
-            <!--Slide medium grid start-->
-            <div class="slide-medium-grid slide-padding">
-                <div id="cat-slider-1" class="my-list-slider mb-4">
-                    <div class="list mb-2" *ngFor="let creative of creatives;">
-                        <a [routerLink]="['/dashboard/details/', creative.documentId]">
-                            <div class="imgCont rounded mb-3"><img src="{{ creative.imageUrl }}" alt=""
-                                    class="card-img"></div>
-                            <h5 class="card-title limit-text-2 pr-2">{{ creative.groupName }}</h5>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            <!--Slide medium grid end-->
-        </section>
-        <!--Content End-->
     </div>
 </div>

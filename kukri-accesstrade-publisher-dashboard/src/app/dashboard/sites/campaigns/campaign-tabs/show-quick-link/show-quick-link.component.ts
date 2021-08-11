@@ -60,6 +60,7 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
             this.creativeLinks.affiliateLink = this.quickLink.affiliateLink;
             this.creativeLinks.trackingTemplate = this.quickLink.trackingTemplate;
             this.creativeLinks.finalUrl = this.quickLink.finalUrl;
+            this.creativeLinks.isGoogleAdsUrlsVisible = this.quickLink.isGoogleAdsUrlsVisible;
             this.isCreativeLinksDisplay = true;
         });
     }

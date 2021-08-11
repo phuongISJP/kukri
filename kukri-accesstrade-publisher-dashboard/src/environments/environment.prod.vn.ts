@@ -20,7 +20,6 @@ export module env {
     export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'VN-PRODUCTION-GTM-DUMMY';
     export const googleChartApiKey = 'AIzaSyDx05BfMNE80VBqrUMD8ykIS4cXZDhl8-w';
-    export const isEnabledGoogleAdsLink = true;
     export const localMetaTagDescription = "";
     export const globalMetaTagDescription = "";
 }
