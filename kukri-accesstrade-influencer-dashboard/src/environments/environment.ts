@@ -4,4 +4,5 @@ export module env {
     export const apiUrls = {};
     export const loginGoogleClientId: string = '';
     export const googleTagManagerId = '';
+    export const metaTagDescriptions = {}
 }
