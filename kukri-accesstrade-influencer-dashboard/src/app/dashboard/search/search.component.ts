@@ -160,7 +160,6 @@ export class SearchComponent extends BaseComponent implements OnInit {
 
     getSelectedCampaignCategory( selectedCampaignCategoryType: string ): string {
         switch ( selectedCampaignCategoryType ) {
-            case "ECOMMERCE": return mainCategoryType.ECOMMERCE;
             case "FINANCIAL": return mainCategoryType.FINANCIAL;
             case "OTHERS": return mainCategoryType.OTHERS;
             default: return mainCategoryType.ECOMMERCE;

@@ -19,13 +19,13 @@ export class MockRouter {
 };
 class MockCampaignService {
     getCampaignsAvailableForInfluencer(siteId: string): Observable<any> {
-        return of([{id:1, name:"name1", imageUrl:"imagrUrl1"}, {id:2, name:"name2", imageUrl:"imagrUrl2"}]);
+        return of([]);
     }
-    getProductCategories(brand: string): Observable<any> {
+    getProductCategories(brand: string, campaignCategoryType: string): Observable<any> {
         return of([""]);
     }
     getMaxPrice(): Observable<any> {
-        return of([""]);
+        return of();
     }
 };
 
@@ -87,11 +87,14 @@ describe( 'FilterComponent', () => {
 
     it( 'Method getProductCategories SHOULD get product categories WHEN called', () => {
         // given
-        underTest.selectedBrand = "selectedBrand";
+        underTest.selectedBrand = 'selectedBrand';
+        underTest.selectedCampaignCategoryType = 'undefined';
         const productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", false ) ]
         const productCategoriesTags = [ALL];
         const productCategoriesSearched = productCategories;
-        spyOn( mockCampaignService, 'getProductCategories' ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        underTest.selectedCategories = [];
+        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( 'selectedBrand', 'undefined' ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         spyOn( underTest, 'initScript' ).and.stub;
 
@@ -103,18 +106,21 @@ describe( 'FilterComponent', () => {
         expect( productCategoriesTags ).toEqual( underTest.productCategoriesTags );
         expect( productCategoriesSearched ).toEqual( underTest.productCategoriesSearched );
         expect( underTest.initScript ).toHaveBeenCalled();
+        expect( '123' ).toEqual( underTest.maxPrice );
     });
 
     it( 'Method getBrands SHOULD get brands of specify category WHEN selected campaign category is specify', () => {
         // given
+        const currentSiteId = '1';
         underTest.selectedCampaignCategoryType = "ECOMMERCE";
         const brands = ["name1", "name2"];
         const campaignCategories = {"E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
-        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( campaignCategories ) );
-        spyOn( underTest, 'getSelectedCampaignCategory' ).and.returnValue( mainCategoryType.ECOMMERCE );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(currentSiteId);
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( Observable.of( campaignCategories ) );
+        spyOn( underTest, 'getSelectedCampaignCategory' ).withArgs('ECOMMERCE').and.returnValue( mainCategoryType.ECOMMERCE );
         spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
         spyOn( underTest, 'getProductCategories' ).and.stub;
+        spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
 
         // when
         underTest.getBrands();
@@ -123,17 +129,20 @@ describe( 'FilterComponent', () => {
         expect( brands ).toEqual( underTest.brands );
         expect( brands ).toEqual( underTest.searchedBrands );
         expect( underTest.getProductCategories ).toHaveBeenCalled();
+        expect( underTest.getSelectedCampaignCategory ).toHaveBeenCalledWith('ECOMMERCE');
     });
 
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
         // given
         underTest.selectedCampaignCategoryType = undefined;
+        const currentSiteId = '1';
         const brands = ["name1", "name2", "name3"];
         const campaignCategories = {"Others": [{id:3, name:"name3", imageUrl:"imageUrl3"}], "E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
-        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(Observable.of(campaignCategories));
         spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
         spyOn( underTest, 'getProductCategories' ).and.stub();
+        spyOn( underTest, 'getSelectedCampaignCategory' ).and.stub();
 
         // when
         underTest.getBrands();
@@ -141,6 +150,7 @@ describe( 'FilterComponent', () => {
         // then
         expect( brands ).toEqual( underTest.brands );
         expect( underTest.getProductCategories ).toHaveBeenCalled();
+        expect( underTest.getSelectedCampaignCategory ).not.toHaveBeenCalledWith();
     });
 
     it( 'Method getSelectedCampaignCategory SHOULD return correct data WHEN selected campaign category is correct', () => {
