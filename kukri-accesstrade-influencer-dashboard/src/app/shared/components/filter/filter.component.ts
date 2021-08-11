@@ -1,9 +1,10 @@
 import { ALL, CategoryFilter, FilterRequest, MAX_PRICE_DEFAULT } from './../../models/filter/category-filter.model';
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignService, SiteService } from '../../services';
 import { initialize as initializeScript } from './filter-initial-script';
 import { commaJoining, mainCategoryType } from '../../constants';
+import { forkJoin } from 'rxjs';
 
 @Component( {
     selector: 'app-filter',
@@ -17,6 +18,8 @@ export class FilterComponent implements OnInit {
     showBrandFilter: boolean = true;
     minPrice: string;
     maxPrice: string;
+    selectedMinPrice: string = '0';
+    selectedMaxPrice: string = '0';
     productCategories: CategoryFilter[] = [];
     productCategoriesSearched: CategoryFilter[] = [];
     productCategoriesTags: string[] = [];
@@ -24,6 +27,7 @@ export class FilterComponent implements OnInit {
     searchedBrands: string[] = [];
     showCategoryAndPrice = true;
     ecommerceBrands: string[] = [];
+    selectedCategories: string[];
 
     constructor(
         private route: ActivatedRoute,
@@ -32,6 +36,7 @@ export class FilterComponent implements OnInit {
         private siteService: SiteService ) {
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
+    
     ngOnInit(): void {
         this.setValueFromPathParams();
         if ( this.isBrandPage ) {
@@ -43,18 +48,26 @@ export class FilterComponent implements OnInit {
 
     setValueFromPathParams() {
         this.route.queryParams.subscribe( queryParams => {
-            if ( !queryParams.keyword ) {
+            if ( queryParams.brandPage ) {
                 this.showBrandFilter = false;
                 this.isBrandPage = true;
             }
             if ( queryParams.brand ) {
                 this.selectedBrand = queryParams.brand;
+                this.showCategoryAndPrice = true;
             }
             if ( queryParams.campaignCategoryType ) {
                 this.selectedCampaignCategoryType = queryParams.campaignCategoryType;
-                
             }
-            this.setShowCategoryAndPrice();
+            if ( queryParams.minPrice ) {
+                this.selectedMinPrice = queryParams.minPrice;
+            }
+            if ( queryParams.maxPrice ) {
+                this.selectedMaxPrice = queryParams.maxPrice;
+            }
+            if ( queryParams.categories ) {
+                this.selectedCategories = queryParams.categories.split(',');
+            }
         } );
     }
 
@@ -63,7 +76,11 @@ export class FilterComponent implements OnInit {
             this.productCategories = [ new CategoryFilter( 0, ALL, false ) ];
             this.productCategoriesTags = [ALL];
             for ( var index = 0; index < data.length; index++ ) {
-                this.productCategories.push( new CategoryFilter( index + 1, data[index], false ) );
+                if ( this.selectedCategories && this.selectedCategories.find(category => category === data[index])) {
+                    this.productCategories.push( new CategoryFilter( index + 1, data[index], true ) );
+                } else {
+                    this.productCategories.push( new CategoryFilter( index + 1, data[index], false ) );
+                }
             }
             this.getProductCategoriesTags();
             this.productCategoriesSearched = this.productCategories;
@@ -71,16 +88,24 @@ export class FilterComponent implements OnInit {
         } );
     }
 
+    getMaxPrice() {
+        this.campaignService.getMaxPrice( ).subscribe(( data: number ) => {
+            this.maxPrice = data.toString();
+        } );
+    }
+
     getBrands() {
-        this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ).subscribe( data => {
-            this.ecommerceBrands = data[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
+        forkJoin( [this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ),
+            this.campaignService.getMaxPrice()]).subscribe( data => {
+            const brandMap = data[0];
+            this.ecommerceBrands = brandMap[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
             if ( this.selectedCampaignCategoryType ) {
-                this.brands = data[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
+                this.brands = brandMap[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
             } else {
-                this.brands = Array.prototype.concat.apply( [], Object.values( data ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
+                this.brands = Array.prototype.concat.apply( [], Object.values( brandMap ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
             }
-            this.setShowCategoryAndPrice();
             this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
+            this.maxPrice = data[1].toString();
             this.getProductCategories();
         } );
     }
@@ -213,7 +238,9 @@ export class FilterComponent implements OnInit {
     }
 
     private setForAllCategory() {
-        if (this.ecommerceBrands.find(ecommerceBrand => ecommerceBrand === this.selectedBrand)) {
+        if ( !this.ecommerceBrands ) {
+            this.showCategoryAndPrice = true;
+        } else if (this.ecommerceBrands.find(ecommerceBrand => ecommerceBrand === this.selectedBrand)) {
             this.showCategoryAndPrice = true;
         } else {
             this.showCategoryAndPrice = false;
