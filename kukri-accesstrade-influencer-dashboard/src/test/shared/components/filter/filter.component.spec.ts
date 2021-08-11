@@ -59,13 +59,11 @@ describe( 'FilterComponent', () => {
         underTest.isBrandPage = true;
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub();
-        
+
         // when
         underTest.ngOnInit();
 
         // then
-        // expect( underTest.getBrands ).not.toHaveBeenCalled();
         expect( underTest.getProductCategories ).toHaveBeenCalled();
     });
 
@@ -74,13 +72,14 @@ describe( 'FilterComponent', () => {
         underTest.isBrandPage = false;
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getBrands' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub();
+        spyOn( underTest, 'getProductCategories' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.getBrands ).toHaveBeenCalled();
+        expect( underTest.getProductCategories ).not.toHaveBeenCalled();
     });
 
     it( 'Method getProductCategories SHOULD get product categories WHEN called', () => {
@@ -111,6 +110,7 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
         spyOn( underTest, 'getSelectedCampaignCategory' ).and.returnValue(mainCategoryType.ECOMMERCE);
+        spyOn( underTest, 'getProductCategories' ).and.stub;
 
         // when
         underTest.getBrands();
@@ -118,6 +118,7 @@ describe( 'FilterComponent', () => {
         // then
         expect( brands ).toEqual( underTest.brands );
         expect( brands ).toEqual( underTest.searchedBrands );
+        expect( underTest.getProductCategories ).toHaveBeenCalled();
     });
 
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
@@ -127,13 +128,14 @@ describe( 'FilterComponent', () => {
         const campaignCategories = {"Others": [{id:3, name:"name3", imageUrl:"imageUrl3"}], "E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
-        spyOn( underTest, 'initScript' ).and.stub();
+        spyOn( underTest, 'getProductCategories' ).and.stub();
 
         // when
         underTest.getBrands();
 
         // then
         expect( brands ).toEqual( underTest.brands );
+        expect( underTest.getProductCategories ).toHaveBeenCalled();
     });
 
     it( 'Method getSelectedCampaignCategory SHOULD return correct data WHEN selected campaign category is correct', () => {
@@ -164,7 +166,6 @@ describe( 'FilterComponent', () => {
         const index = 0;
         spyOn( underTest, 'handleCheckAll' ).and.stub();
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.controlCategoryFilter(index, event);
@@ -179,7 +180,6 @@ describe( 'FilterComponent', () => {
         const index = 1;
         spyOn( underTest, 'handleCheckItem' ).and.stub();
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.controlCategoryFilter(index, event);
@@ -193,7 +193,6 @@ describe( 'FilterComponent', () => {
         const checked = true;
         const productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", true ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", true ) ]
-        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckAll(checked);
@@ -207,7 +206,6 @@ describe( 'FilterComponent', () => {
         const checked = false;
         const productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", false ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", true ) ]
-        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckAll(checked);
@@ -223,7 +221,6 @@ describe( 'FilterComponent', () => {
         const productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", true ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", true ) ]
         spyOn( underTest, 'isAllChecked' ).and.returnValue( true );
-        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckItem(index, checked);
@@ -239,7 +236,6 @@ describe( 'FilterComponent', () => {
         const productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", false ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", false ) ]
         spyOn( underTest, 'isAllChecked' ).and.returnValue( false );
-        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckItem(index, checked);
