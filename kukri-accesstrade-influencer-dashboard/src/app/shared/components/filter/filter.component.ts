@@ -25,7 +25,7 @@ export class FilterComponent implements OnInit {
     productCategoriesTags: string[] = [];
     brands: string[] = [];
     searchedBrands: string[] = [];
-    showCategoryAndPrice = true;
+    showCategoryAndPrice = false;
     ecommerceBrands: string[] = [];
     selectedCategories: string[];
 
@@ -74,21 +74,25 @@ export class FilterComponent implements OnInit {
     getProductCategories() {
         forkJoin( [this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ),
             this.campaignService.getMaxPrice( )] ).subscribe(( data ) => {
-                const productCategoriesData = data[0];
-                this.productCategories = [ new CategoryFilter( 0, ALL, false ) ];
-                this.productCategoriesTags = [ALL];
-                for ( var index = 0; index < productCategoriesData.length; index++ ) {
-                    if ( this.selectedCategories && this.selectedCategories.find(category => category === productCategoriesData[index])) {
-                        this.productCategories.push( new CategoryFilter( index + 1, productCategoriesData[index], true ) );
-                    } else {
-                        this.productCategories.push( new CategoryFilter( index + 1, productCategoriesData[index], false ) );
-                    }
-                }
-                this.getProductCategoriesTags();
-                this.productCategoriesSearched = this.productCategories;
-                this.maxPrice = data[1].toString()
-                this.initScript();
+                this.handleProductCategory(data);
         } );
+    }
+
+    private handleProductCategory(data: [any, number]) {
+        const productCategoriesData = data[0];
+        this.productCategories = [new CategoryFilter(0, ALL, false)];
+        this.productCategoriesTags = [ALL];
+        for (var index = 0; index < productCategoriesData.length; index++) {
+            if (this.selectedCategories && this.selectedCategories.find(category => category === productCategoriesData[index])) {
+                this.productCategories.push(new CategoryFilter(index + 1, productCategoriesData[index], true));
+            } else {
+                this.productCategories.push(new CategoryFilter(index + 1, productCategoriesData[index], false));
+            }
+        }
+        this.getProductCategoriesTags();
+        this.productCategoriesSearched = this.productCategories;
+        this.maxPrice = data[1].toString();
+        this.initScript();
     }
 
     getMaxPrice() {
@@ -98,15 +102,18 @@ export class FilterComponent implements OnInit {
     }
 
     getBrands() {
-        this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ).subscribe( data => {
-            this.ecommerceBrands = data[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
+        forkJoin( [this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ),
+            this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ),
+            this.campaignService.getMaxPrice( )] ).subscribe( data => {
+                const availables = data[0];
+            this.ecommerceBrands = availables[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
             if ( this.selectedCampaignCategoryType ) {
-                this.brands = data[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
+                this.brands = availables[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
             } else {
-                this.brands = Array.prototype.concat.apply( [], Object.values( data ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
+                this.brands = Array.prototype.concat.apply( [], Object.values( availables ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
             }
             this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
-            this.getProductCategories();
+            this.handleProductCategory( [data[1], data[2]] );
         } );
     }
 
