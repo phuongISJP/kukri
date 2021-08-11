@@ -119,16 +119,16 @@ describe( 'FilterComponent', () => {
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( Observable.of( campaignCategories ) );
         spyOn( underTest, 'getSelectedCampaignCategory' ).withArgs('ECOMMERCE').and.returnValue( mainCategoryType.ECOMMERCE );
         spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
-        spyOn( underTest, 'getProductCategories' ).and.stub;
+        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, 'ECOMMERCE' ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        spyOn( underTest, 'initScript' ).and.stub;
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-
+        
         // when
         underTest.getBrands();
 
         // then
         expect( brands ).toEqual( underTest.brands );
         expect( brands ).toEqual( underTest.searchedBrands );
-        expect( underTest.getProductCategories ).toHaveBeenCalled();
         expect( underTest.getSelectedCampaignCategory ).toHaveBeenCalledWith('ECOMMERCE');
     });
 
@@ -141,7 +141,9 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(Observable.of(campaignCategories));
         spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
-        spyOn( underTest, 'getProductCategories' ).and.stub();
+        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, undefined ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
+        spyOn( underTest, 'initScript' ).and.stub;
         spyOn( underTest, 'getSelectedCampaignCategory' ).and.stub();
 
         // when
@@ -149,7 +151,6 @@ describe( 'FilterComponent', () => {
 
         // then
         expect( brands ).toEqual( underTest.brands );
-        expect( underTest.getProductCategories ).toHaveBeenCalled();
         expect( underTest.getSelectedCampaignCategory ).not.toHaveBeenCalledWith();
     });
 
