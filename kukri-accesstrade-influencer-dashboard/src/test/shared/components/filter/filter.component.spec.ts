@@ -62,7 +62,8 @@ describe( 'FilterComponent', () => {
         underTest.isBrandPage = true;
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
-
+        spyOn( underTest, 'initScript' ).and.stub();
+        
         // when
         underTest.ngOnInit();
 
@@ -76,6 +77,7 @@ describe( 'FilterComponent', () => {
         underTest.isBrandPage = false;
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getBrands' ).and.stub();
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -131,6 +133,7 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( "1" );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(Observable.of(campaignCategories));
         spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.getBrands();
@@ -168,6 +171,7 @@ describe( 'FilterComponent', () => {
         const index = 0;
         spyOn( underTest, 'handleCheckAll' ).and.stub();
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.controlCategoryFilter(index, event);
@@ -182,6 +186,7 @@ describe( 'FilterComponent', () => {
         const index = 1;
         spyOn( underTest, 'handleCheckItem' ).and.stub();
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.controlCategoryFilter(index, event);
@@ -195,6 +200,7 @@ describe( 'FilterComponent', () => {
         const checked = true;
         const productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", true ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", true ) ]
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckAll(checked);
@@ -208,6 +214,7 @@ describe( 'FilterComponent', () => {
         const checked = false;
         const productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", false ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", true ) ]
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckAll(checked);
@@ -223,6 +230,7 @@ describe( 'FilterComponent', () => {
         const productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", true ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, true ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", true ) ]
         spyOn( underTest, 'isAllChecked' ).and.returnValue( true );
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckItem(index, checked);
@@ -238,6 +246,7 @@ describe( 'FilterComponent', () => {
         const productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", true ), new CategoryFilter( 2, "Category2", false ) ]
         underTest.productCategories = [new CategoryFilter( 0, ALL, false ), new CategoryFilter( 1, "Category1", false ), new CategoryFilter( 2, "Category2", false ) ]
         spyOn( underTest, 'isAllChecked' ).and.returnValue( false );
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.handleCheckItem(index, checked);
