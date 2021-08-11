@@ -115,7 +115,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
-    this.checkAccount();
     this.endApplyCampaignTutorial();
     forkJoin([this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
         this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
@@ -279,29 +278,34 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       }
   }
 
-  checkAccount() {
+  checkAccount(): Observable<any> {
     return this.publisherAccountService.getOnboardingStatus().pipe(
         switchMap((currentOnboardingStatus) => {
             this.currentOnboardingStatus = currentOnboardingStatus;
             const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
-            return checkState
-                ? this.publisherAccountService.isAccountActivated().pipe(
-                    map(res => {
-                        this.isShowEmailVerificationPopup = !res;
-                        if (this.isShowEmailVerificationPopup) {
-                            this.setEmailVerificationPopupConfiguration();
-                        }
-                    })
-                )
-                : this.publisherAccountService.getOnboardingTaskProgress().pipe(
-                    map(res => {
-                        this.onboardingTaskProgress = res;
-                        this.setOnboardingProgress();
-                        this.checkOnboardingStatus();
-                    })
-                )
+            return checkState ? this.checkAccountActivated() : this.checkOnboardingTaskProgress();
         })
     )
+}
+
+checkAccountActivated(): Observable<any>{
+   return this.publisherAccountService.isAccountActivated().pipe(
+        map(res => {
+            this.isShowEmailVerificationPopup = !res;
+            if (this.isShowEmailVerificationPopup) {
+                this.setEmailVerificationPopupConfiguration();
+            }
+        })
+    )
+}
+
+checkOnboardingTaskProgress(): Observable<any>{
+    return this.publisherAccountService.getOnboardingTaskProgress().pipe(
+        map(res => {
+            this.onboardingTaskProgress = res;
+            this.setOnboardingProgress();
+            this.checkOnboardingStatus();
+        }));
 }
 
   setOnboardingProgress() {
