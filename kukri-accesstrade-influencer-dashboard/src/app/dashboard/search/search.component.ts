@@ -59,7 +59,6 @@ export class SearchComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         this.route.queryParams.subscribe( params => {
             this.keyword = params.keyword;
-            // this.brand = params.brand;
             this.selectedBrand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
             this.categories = params.categories;
@@ -79,10 +78,6 @@ export class SearchComponent extends BaseComponent implements OnInit {
 
     bindingSearchText(keyword: string) {
         this.router.navigate([], {queryParams: {keyword: keyword}, replaceUrl: true});
-    }
-
-    enterSearchText(event: any) {
-        this.router.navigate([], {queryParams: {keyword: event.target.value}, replaceUrl: true});
     }
 
     getCreativeProductSummaries() {
@@ -135,12 +130,13 @@ export class SearchComponent extends BaseComponent implements OnInit {
     }
 
     switchBrand(brand: string) {
+        let switchBrand = brand;
         if (brand === ALL) {
-            brand = null;
+            switchBrand = null;
         }
         this.router.navigate([], {
             relativeTo: this.route,
-            queryParams: {brand: brand},
+            queryParams: { brand: switchBrand },
             queryParamsHandling: 'merge',
             replaceUrl: true
           });    }
