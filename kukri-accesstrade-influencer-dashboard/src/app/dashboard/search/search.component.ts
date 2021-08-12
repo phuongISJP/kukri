@@ -77,7 +77,11 @@ export class SearchComponent extends BaseComponent implements OnInit {
     }
 
     bindingSearchText(keyword: string) {
-        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage}, replaceUrl: true});
+        let brand = this.selectedBrand;
+        if (brand === ALL) {
+            brand = undefined;
+        }
+        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand}, replaceUrl: true});
     }
 
     getCreativeProductSummaries() {

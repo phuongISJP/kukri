@@ -127,7 +127,7 @@ describe( 'SearchComponent', () => {
         underTest.bindingSearchText('nike');
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brandPage: undefined}, replaceUrl: true}));
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brandPage: undefined, brand: undefined}, replaceUrl: true}));
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
