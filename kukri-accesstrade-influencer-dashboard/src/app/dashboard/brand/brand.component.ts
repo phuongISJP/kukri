@@ -83,8 +83,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
           keyword: keyword,
           brandPage: 1
         },
-        queryParamsHandling: 'merge',
-        replaceUrl: true
+        queryParamsHandling: 'merge'
       });
     }
   }
