@@ -65,6 +65,8 @@ export class AuthService {
         localStorage.removeItem( localStorageName.secretKey );
         localStorage.removeItem( localStorageName.zoneId );
         localStorage.removeItem( localStorageName.currentSiteId );
+        localStorage.removeItem( localStorageName.sortBy );
+        localStorage.removeItem( localStorageName.sortType );
     }
 
     /**
