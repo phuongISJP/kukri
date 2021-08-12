@@ -18,4 +18,6 @@ export module env {
     export const superPointPageLink = '';
     export const googleTagManagerId = '';
     export const googleChartApiKey = '';
+    export const localMetaTagDescription = "";
+    export const globalMetaTagDescription = "";
 }

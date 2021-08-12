@@ -3,5 +3,7 @@
   <iframe [src]="googleTagManagerUrlSafe" height="0" width="0" style="display: none; visibility: hidden">
   </iframe>
 </noscript>
+<meta *ngIf="metaTagDescription" name="description" [content]="metaTagDescription">
+<meta *ngIf="metaTagDescription" name="og:description" [content]="metaTagDescription">
 <!-- End Google Tag Manager (noscript) -->
 <router-outlet></router-outlet>

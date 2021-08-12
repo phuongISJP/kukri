@@ -27,4 +27,6 @@ export module env {
     export const superPointPageLink = "https://superpoint-staging.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'ID-DEV-GTM-DUMMY';
     export const googleChartApiKey = 'AIzaSyDldwCvMFNo2S0zbMyZSGxaiQDCL14ZUYI';
+    export const localMetaTagDescription = "ACCESSTRADE adalah platform afiliasi asal Jepang yang hadir di Indonesia. Saat ini ACCESSTRADE merupakan platform afiliasi terbaik dengan campaign terbanyak.";
+    export const globalMetaTagDescription = "No.1 Affiliate Marketing Platform in Japan and South East Asia";
 }
