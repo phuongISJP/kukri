@@ -89,11 +89,6 @@ export class BrandComponent extends BaseComponent implements OnInit {
     }
   }
 
-  enterSearchText( event: any ) {
-    const keyword = event.target.value;
-    this.redirectSearch( keyword );
-  }
-
   switchBrand(brand: string) {
     this.router.navigate(['dashboard', this.currentCategoryName, 'brand-details'], {queryParams: {brand: brand}, replaceUrl: true});
   }
