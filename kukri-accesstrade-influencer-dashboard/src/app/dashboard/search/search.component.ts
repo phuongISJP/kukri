@@ -81,7 +81,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         if (brand === ALL) {
             brand = undefined;
         }
-        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand}, replaceUrl: true});
+        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand, campaignCategoryType: this.campaignCategoryType}, queryParamsHandling: 'merge', replaceUrl: true});
     }
 
     getCreativeProductSummaries() {
@@ -101,6 +101,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
                 this.isShowCreative = this.creatives.length > 0;
                 this.isShowProduct = this.products.length > 0;
                 this.isSearching = false;
+                this.changeDefaultSortBy(this.isShowProduct);
                 this.initScript();
                 this.hideLoader();
         } );
@@ -165,6 +166,14 @@ export class SearchComponent extends BaseComponent implements OnInit {
             default: return mainCategoryType.ECOMMERCE;
         }
     }
+
+    changeDefaultSortBy(isShowProduct: boolean) {
+        if(!isShowProduct && this.sortBy == sortBys.PRICE.name) {
+            this.sortBy = sortBys.DEFAULT.name;
+            this.localStorageService.setItem( localStorageName.sortBy, sortBys.DEFAULT.name );
+        }
+    }
+
     initScript() {
         initializeScript();
     }
