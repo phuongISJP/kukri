@@ -127,7 +127,7 @@ describe( 'SearchComponent', () => {
         underTest.bindingSearchText('nike');
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brandPage: undefined, brand: undefined}, replaceUrl: true}));
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brandPage: undefined, brand: undefined, campaignCategoryType: ""}, queryParamsHandling: 'merge', replaceUrl: true}));
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
@@ -222,6 +222,7 @@ describe( 'SearchComponent', () => {
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
+        spyOn( underTest, 'changeDefaultSortBy').and.stub;
 
         // when
         underTest.getCreativeProductSummaries();
@@ -233,6 +234,7 @@ describe( 'SearchComponent', () => {
         expect( underTest.isShowCreative ).toBeTruthy();
         expect( underTest.isSearching ).toBeFalsy();
         expect( underTest.initScript ).toHaveBeenCalled();
+        expect( underTest.changeDefaultSortBy ).toHaveBeenCalled();
     });
 
     it( 'Method getCreativeProductSummaries SHOULD set correct product summary and creative data and set isShowCreative equals false and isShowProduct equals true WHEN API not found creatives data', () => {
@@ -248,6 +250,7 @@ describe( 'SearchComponent', () => {
         spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub;
+        spyOn( underTest, 'changeDefaultSortBy').and.stub;
 
         // when
         underTest.getCreativeProductSummaries();
@@ -259,6 +262,7 @@ describe( 'SearchComponent', () => {
         expect( underTest.isShowCreative ).toBeFalsy();
         expect( underTest.isSearching ).toBeFalsy();
         expect( underTest.initScript ).toHaveBeenCalled();
+        expect( underTest.changeDefaultSortBy ).toHaveBeenCalled();
     });
 
     it( 'Method getCreativeProductSummaries SHOULD set correct product summary and creative data and set isShowCreative equals true and isShowProduct equals false WHEN API not found products data', () => {
@@ -279,6 +283,7 @@ describe( 'SearchComponent', () => {
         spyOn( underTest, 'initScript').and.stub;
         spyOn( underTest, 'showLoader').and.stub;
         spyOn( underTest, 'hideLoader').and.stub;
+        spyOn( underTest, 'changeDefaultSortBy').and.stub;
 
         // when
         underTest.getCreativeProductSummaries();
@@ -290,5 +295,6 @@ describe( 'SearchComponent', () => {
         expect( underTest.isShowCreative ).toBeTruthy();
         expect( underTest.isSearching ).toBeFalsy();
         expect( underTest.initScript ).toHaveBeenCalled();
+        expect( underTest.changeDefaultSortBy ).toHaveBeenCalled();
     });
 });
