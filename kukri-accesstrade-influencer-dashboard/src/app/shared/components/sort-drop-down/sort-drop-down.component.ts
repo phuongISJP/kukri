@@ -25,7 +25,7 @@ export class SortDropDownComponent {
         private route: ActivatedRoute,
         private router: Router,
         private localStorageService: LocalStorageService) {
-           this.initSortElementFromLocalStorage();
+        this.initSortElementFromLocalStorage();
     }
 
     initSortElementFromLocalStorage() {
@@ -33,7 +33,7 @@ export class SortDropDownComponent {
         const sortTypeStorage = this.localStorageService.getStringItem( localStorageName.sortType);
         const sortBy = this.getSortBy(sortByStorage);
         const sortType = this.getSortType(sortTypeStorage);
-        this.sortName = this.getSortedFromLocalStorage(sortBy, sortType)
+        this.initSortUrlParameter(sortBy, sortType);
     }
 
     sortProductCreative(sortBy, sortType) {
@@ -68,7 +68,13 @@ export class SortDropDownComponent {
         return sortTypes.DESC;
     }
 
-    getSortedFromLocalStorage(sortBy, sortType) {
-        return sortBy == this.sortBys.DEFAULT ? sortBy.value : [sortBy.value, '-', sortType.value].join(' ');
+    initSortUrlParameter(sortBy, sortType) {
+        if(sortBy == this.sortBys.DEFAULT) {
+            this.sortName = sortBy.value;
+            this.router.navigate([], { relativeTo: this.route, queryParams: {sortBy: null, sortType: null}, queryParamsHandling: 'merge', replaceUrl: true});
+        } else {
+            this.sortName = [sortBy.value, '-', sortType.value].join(' ');
+            this.router.navigate([], { relativeTo: this.route, queryParams: {sortBy: sortBy.name, sortType: sortType.name}, queryParamsHandling: 'merge', replaceUrl: true});
+        }
     }
 }
