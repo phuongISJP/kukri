@@ -80,10 +80,6 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage}, replaceUrl: true});
     }
 
-    enterSearchText(event: any) {
-        this.router.navigate([], {queryParams: {keyword: event.target.value}, replaceUrl: true});
-    }
-
     getCreativeProductSummaries() {
         this.showLoader();
         this.isSearching = true;
