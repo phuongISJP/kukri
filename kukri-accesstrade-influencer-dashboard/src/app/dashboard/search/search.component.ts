@@ -44,7 +44,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
     selectedBrand: string = ALL;
     brands: string[] = [];
     ecommerceBrands: string[] = [];
-    isBrandPage: boolean = false;
+    isBrandPage: number;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
@@ -77,7 +77,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
     }
 
     bindingSearchText(keyword: string) {
-        this.router.navigate([], {queryParams: {keyword: keyword}, replaceUrl: true});
+        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage}, replaceUrl: true});
     }
 
     enterSearchText(event: any) {
@@ -93,7 +93,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.productSort = new ProductSort(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType);
         forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice, this.sortBy, this.sortType, this.selectedBrand, this.campaignCategoryType ),
             this.creativeService.findCreatives(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
-            this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.selectedBrand, this.categories, this.campaignCategoryType, null, null)
+            this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.selectedBrand, this.categories, this.campaignCategoryType, this.minPrice, this.maxPrice)
         ] ).subscribe( data => {
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);

@@ -95,12 +95,6 @@ export class FilterComponent implements OnInit {
         this.initScript();
     }
 
-    getMaxPrice() {
-        this.campaignService.getMaxPrice( ).subscribe(( data: number ) => {
-            this.maxPrice = data.toString();
-        } );
-    }
-
     getBrands() {
         forkJoin( [this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ),
             this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ),
