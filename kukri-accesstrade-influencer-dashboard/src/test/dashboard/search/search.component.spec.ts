@@ -106,12 +106,14 @@ describe( 'SearchComponent', () => {
     it( 'Method ngOnInit SHOULD set correct parameter keyword and call getProductSummaries WHEN called', () => {
         // given
         spyOn( underTest, 'getCreativeProductSummaries' ).and.stub();
+        spyOn( underTest, 'getBrands' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
+        expect( underTest.getBrands ).toHaveBeenCalled();
         expect( underTest.keyword ).toEqual( keywordParam );
         expect( underTest.selectedBrand ).toEqual( brandParam );
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
@@ -125,7 +127,7 @@ describe( 'SearchComponent', () => {
         underTest.bindingSearchText('nike');
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike"}, replaceUrl: true}));
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([], Object({queryParams: {keyword: "nike", brandPage: undefined, brand: undefined}, replaceUrl: true}));
     });
 
     it( 'Method getProductSummaries SHOULD set correct product summary WHEN product list has data and API call is successful', () => {
