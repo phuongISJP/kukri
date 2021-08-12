@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { mainCategoryType } from 'src/app';
 import { CreativeSummary } from 'src/app/shared';
@@ -17,7 +17,6 @@ export class CreativeSearchComponent {
   selectedCampaignCategoryTypeIndex: string;
   keyword: string = "";
   creativeSummaries: CreativeSummary[];
-
   constructor(private router: Router, private location: Location) {
     this.initCategoryTypes();
   }
@@ -44,7 +43,12 @@ export class CreativeSearchComponent {
 
   redirectSearch(keyword: string) {
     if (keyword) {
-      this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}&campaignCategoryType=${this.selectedCampaignCategoryTypeIndex}`);
+      this.router.navigate(['dashboard', this.selectedCampaignCategoryType.toLowerCase()], {
+        queryParams: {
+          keyword: keyword
+        },
+        replaceUrl: true
+      });   
     }
   }
 

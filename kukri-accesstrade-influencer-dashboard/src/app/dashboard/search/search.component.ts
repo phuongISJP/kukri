@@ -1,10 +1,10 @@
-import { FilterRequest } from './../../shared/models/filter/category-filter.model';
+import { ALL, FilterRequest } from './../../shared/models/filter/category-filter.model';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
-import { CreativeService, LocalStorageService, ProductService } from '../../shared/services';
-import { localStorageName, sortBys, sortTypes } from '../../shared/constants';
+import { CampaignService, CreativeService, LocalStorageService, ProductService, SiteService } from '../../shared/services';
+import { localStorageName, mainCategoryType, sortBys, sortTypes } from '../../shared/constants';
 import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { BaseComponent } from "src/app/shared";
@@ -29,7 +29,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
-    brand: string = '';
+    // brand: string = '';
     campaignCategoryType: string = '';
     categories: string = '';
     minPrice: number;
@@ -42,10 +42,16 @@ export class SearchComponent extends BaseComponent implements OnInit {
     sortType: string = '';
     searchCount: number = 0;
     productSort: ProductSort;
+    selectedBrand: string = ALL;
+    brands: string[] = [];
+    ecommerceBrands: string[] = [];
+    isBrandPage: number;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
-            private productService: ProductService, private router: Router, private creativeService: CreativeService) {
+            private productService: ProductService, private router: Router, private creativeService: CreativeService,
+            private campaignService: CampaignService,
+            private siteService: SiteService ) {
         super();
         this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
     }
@@ -53,13 +59,15 @@ export class SearchComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         this.route.queryParams.subscribe( params => {
             this.keyword = params.keyword;
-            this.brand = params.brand;
+            this.selectedBrand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
             this.categories = params.categories;
             this.minPrice = params.minPrice;
             this.maxPrice = params.maxPrice;
             this.sortBy = params.sortBy;
             this.sortType = params.sortType;
+            this.isBrandPage = params.brandPage;
+            this.getBrands();
             this.getCreativeProductSummaries();
         });
     }
@@ -69,7 +77,11 @@ export class SearchComponent extends BaseComponent implements OnInit {
     }
 
     bindingSearchText(keyword: string) {
-        this.router.navigate([], {queryParams: {keyword: keyword, brand: this.brand, campaignCategoryType: this.campaignCategoryType}, replaceUrl: true});
+        let brand = this.selectedBrand;
+        if (brand === ALL) {
+            brand = undefined;
+        }
+        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand}, replaceUrl: true});
     }
 
     getCreativeProductSummaries() {
@@ -78,10 +90,10 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.startIndex = 0;
         this.products = [];
         this.creatives = [];
-        this.productSort = new ProductSort(this.keyword, this.brand, this.campaignCategoryType, this.sortBy, this.sortType);
-        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice, this.sortBy, this.sortType, this.brand, this.campaignCategoryType ),
-            this.creativeService.findCreatives(this.keyword, this.brand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
-            this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.brand, null, this.campaignCategoryType, null, null)
+        this.productSort = new ProductSort(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType);
+        forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice, this.sortBy, this.sortType, this.selectedBrand, this.campaignCategoryType ),
+            this.creativeService.findCreatives(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
+            this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.selectedBrand, this.categories, this.campaignCategoryType, this.minPrice, this.maxPrice)
         ] ).subscribe( data => {
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);
@@ -98,7 +110,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         if (this.isShowProduct) {
             this.isSearching = true;
             this.isNoMoreResult = false;
-            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice, this.sortBy, this.sortType, this.brand, this.campaignCategoryType )
+            this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice, this.sortBy, this.sortType, this.selectedBrand, this.campaignCategoryType )
             .subscribe( ( products: ProductSummary[] ) => {
                 if ( products.length > 0 ) {
                     this.products = this.products.concat(products);
@@ -121,6 +133,39 @@ export class SearchComponent extends BaseComponent implements OnInit {
         }
     }
 
+    switchBrand(brand: string) {
+        let switchBrand = brand;
+        if (brand === ALL) {
+            switchBrand = null;
+        }
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { brand: switchBrand },
+            queryParamsHandling: 'merge',
+            replaceUrl: true
+          });    }
+
+    getBrands() {
+        this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ).subscribe( data => {
+            if ( !this.isBrandPage ) {
+                this.brands.push(ALL);
+            }
+            this.ecommerceBrands = data[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
+            if ( this.campaignCategoryType ) {
+                this.brands = this.brands.concat( data[this.getSelectedCampaignCategory( this.campaignCategoryType )].map( campaignCategory => campaignCategory.name ));
+            } else {
+                this.brands = this.brands.concat( Array.prototype.concat.apply( [], Object.values( data ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i ) );
+            }
+        } );
+    }
+
+    getSelectedCampaignCategory( selectedCampaignCategoryType: string ): string {
+        switch ( selectedCampaignCategoryType ) {
+            case "FINANCIAL": return mainCategoryType.FINANCIAL;
+            case "OTHERS": return mainCategoryType.OTHERS;
+            default: return mainCategoryType.ECOMMERCE;
+        }
+    }
     initScript() {
         initializeScript();
     }

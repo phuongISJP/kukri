@@ -1,28 +1,33 @@
 import { Input, OnInit } from "@angular/core";
-import { Router } from "@angular/router";
+import { ActivatedRoute, Router } from "@angular/router";
 import { forkJoin } from "rxjs";
 import { BaseComponent, CampaignService, CreativeService, CreativeSummary, ProductService, SiteService } from "src/app/shared";
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;
     @Input() selectedCampaignCategoryTypeIndex: string;
+    @Input() keyword: string;
     creativeSummaries: CreativeSummary[];
     brands = new Map();
 
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
         private siteService: SiteService,
-        private router: Router) {
+        private router: Router,
+        private activatedRoute: ActivatedRoute ) {
       super();
     }
 
     ngOnInit() {
-      this.findData();
+      this.activatedRoute.queryParams.subscribe(queryParams => {
+        this.keyword = queryParams.keyword;
+        this.findData();
+      });
     }
 
     findData() {
       this.showLoader();
-      forkJoin([this.creativeService.findCreatives(null, null, this.selectedCampaignCategoryTypeIndex, null, null),
+      forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null),
                 this.campaignService.getCampaignsAvailableForInfluencer(this.siteService.getCurrentSiteId())])
                 .subscribe(data => {
         this.creativeSummaries = data[0];

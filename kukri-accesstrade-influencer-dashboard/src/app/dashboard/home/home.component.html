@@ -28,8 +28,8 @@
                         <div class="custom-search-cont w-100 rounded-circle">
                             <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                             <div class="search-side relative align-items-center px-3 d-flex">
-                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword" placeholder="Search products, brands" class="form-control pl-0" autofocus>
-                                <i class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
+                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="Search products, brands" class="form-control pl-0" autofocus>
+                                <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
                                 <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
                             </div>
                         </div>

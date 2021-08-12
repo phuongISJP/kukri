@@ -100,17 +100,17 @@
                       <h5 class="mb-0">Price</h5>
                       <div class="range-slider-content">
                           <input type="text" id="price-slider" class="js-range-slider" name="my_range" value="" data-min="0"
-                                data-max="5000" data-from="0" data-to="0" data-grid="false" data-prefix="$"/>
+                                [attr.data-max]="maxPrice" [attr.data-from]="selectedMinPrice" [attr.data-to]="selectedMaxPrice" data-grid="false" data-prefix="$"/>
                           <div class="values d-flex">
                               <div class="box mr-3">
                                   <small>Min Price</small>
                                   <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
-                                          type="text" class="min-value" id="min-price-input"></div>
+                                          type="text" class="min-value" id="min-price-input" [value]="selectedMinPrice"></div>
                               </div>
                               <div class="box ml-3">
                                   <small>Max Price</small>
                                   <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
-                                          type="text" class="max-value" id="max-price-input"></div>
+                                          type="text" class="max-value" id="max-price-input" [value]="selectedMaxPrice"></div>
                               </div>
                           </div>
                       </div>
