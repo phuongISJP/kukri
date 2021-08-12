@@ -65,13 +65,13 @@ describe( 'SortDropDownComponent', () => {
         localStorageServiceSpyOn.withArgs(localStorageName.sortType).and.returnValue( sortTypeStorage );
         spyOn( underTest, 'getSortBy' ).withArgs(sortByStorage).and.returnValue( sortBy );
         spyOn( underTest, 'getSortType' ).withArgs(sortTypeStorage).and.returnValue( sortType );
-        spyOn( underTest, 'getSortedFromLocalStorage' ).and.returnValue( sortName );
+        spyOn( underTest, 'initSortUrlParameter').withArgs(sortBy, sortType).and.stub;
 
         // when
         underTest.initSortElementFromLocalStorage();
 
         // then
-        expect( underTest.sortName ).toEqual( sortName );
+        expect( underTest.initSortUrlParameter ).toHaveBeenCalled();
     });
 
     it( 'Method sortProductCreative SHOULD work sort by default WHEN given sortBy is default', () => {
@@ -149,5 +149,32 @@ describe( 'SortDropDownComponent', () => {
 
         // then
         expect(sortTypes.ASC ).toEqual( actual );
+    });
+
+    it( 'Method initSortUrlParameter SHOULD set sort by correctly WHEN given sortBy is default', () => {
+        // given
+        const sortBy = sortBys.DEFAULT;
+        const sortType = sortTypes.DESC;
+
+        // when
+        underTest.initSortUrlParameter(sortBy, sortType);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.sortName ).toEqual(sortBy.value);
+    });
+
+    it( 'Method initSortUrlParameter SHOULD set sort by correctly WHEN given sortBy is not default', () => {
+        // given
+        const sortBy = sortBys.PRICE;
+        const sortType = sortTypes.DESC;
+        const sortName = 'Price - highest first';
+
+        // when
+        underTest.initSortUrlParameter(sortBy, sortType);
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.sortName ).toEqual(sortName);
     });
 });
