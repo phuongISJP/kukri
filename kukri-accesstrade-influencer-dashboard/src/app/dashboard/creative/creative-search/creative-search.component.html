@@ -17,8 +17,11 @@
                     </div>
                 </div>
                 <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
-                    <div class="limit-text-1 text-muted relative">
+                    <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
                         {{"Search in " + selectedCampaignCategoryType}}
+                    </div>
+                    <div class="limit-text-1 text-muted relative" *ngIf="keyword">
+                        {{keyword}}
                     </div>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>

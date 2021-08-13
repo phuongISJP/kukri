@@ -32,8 +32,4 @@ export class CampaignService {
         }
         return this.apiService.getData(`/v1/campaigns/productCategories?${parameters.join( apiParamSeparator )}`);
     }
-
-    getMaxPrice(): Observable<number> {
-        return this.apiService.getData(`/v1/products/max-price`);
-    }
 }
