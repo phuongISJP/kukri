@@ -72,11 +72,15 @@ export class ProductService {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/count?${parameters.join( apiParamSeparator )}` );
     }
     
-    getMaxPrice(): Observable<number> {
+    getMaxPrice( next ) {
         const maxPrice = this.localStorageService.getNumberItem( localStorageName.maxPrice );
         if ( maxPrice ) {
-            return of( maxPrice );
+            next( maxPrice );
+        } else {
+            this.apiService.getData(`/v1/products/max-price`).subscribe( data => {
+                this.localStorageService.setItem( localStorageName.maxPrice, data.toString() ); 
+                next( data );
+            });
         }
-        return this.apiService.getData(`/v1/products/max-price`);
     }
 }

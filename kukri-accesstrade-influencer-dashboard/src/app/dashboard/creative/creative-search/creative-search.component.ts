@@ -26,13 +26,7 @@ export class CreativeSearchComponent {
 
   initCategoryTypes() {
     this.campaignCategoryTypes = [];
-    const url = this.router.url;
-    let categoryByPath: string;
-    if (url.indexOf('?') > 0 ) {
-      categoryByPath = url.substring(url.lastIndexOf('/') + 1, url.indexOf('?'));
-    } else {
-      categoryByPath = url.split('/').pop();
-    }
+    const categoryByPath = this.router.url.split('/').pop().split('?')[0]
     for (const index in mainCategoryType) {
       const categoryType = mainCategoryType[index];
       this.campaignCategoryTypes.push(categoryType);
@@ -52,13 +46,13 @@ export class CreativeSearchComponent {
   }
 
   redirectSearch(keyword: string) {
-    let searchKey = keyword;
+    let searchKeyword = keyword;
     if (!keyword) {
-      searchKey = null;
+      searchKeyword = null;
     }
     this.router.navigate([], {
       queryParams: {
-        keyword: searchKey
+        keyword: searchKeyword
       },
       replaceUrl: true
     });   

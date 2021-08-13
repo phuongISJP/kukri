@@ -76,9 +76,8 @@ export class FilterComponent implements OnInit {
     }
 
     getMaxPrice() {
-        this.productService.getMaxPrice().subscribe( data => {
+        this.productService.getMaxPrice(data => {
             this.maxPrice = data.toString();
-            this.localStorageService.setItem( localStorageName.maxPrice, data.toString() );
         });
     }
 

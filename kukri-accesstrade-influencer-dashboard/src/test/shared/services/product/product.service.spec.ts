@@ -10,6 +10,7 @@ class MockApiService {
 
 class MockLocalStorageService {
     getNumberItem(): string { return null; };
+    setItem(): void {}
 };
 describe( 'ProductService Test', () => {
     let underTest: ProductService;
@@ -70,28 +71,28 @@ describe( 'ProductService Test', () => {
     it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has max value', () => {
         // given
         const maxPrice = 123;
-        spyOn( mockLocalStorageService, 'getNumberItem' ).withArgs( localStorageName.maxPrice ).and.returnValue( maxPrice );
+        let next = () => 123;
+        spyOn( mockLocalStorageService, 'getNumberItem' ).and.returnValue( maxPrice );
+        spyOn( mockApiService, 'getData' ).and.stub();
 
         // when
-        const actual = underTest.getMaxPrice();
+        underTest.getMaxPrice( next );
 
         // then
-        actual.subscribe( value => {
-            expect( value ).toBe( maxPrice );
-        });
+        expect( mockApiService.getData ).not.toHaveBeenCalled();
     });
 
     it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has not max value', () => {
         // given
-        const expected = '/v1/products/max-price';
+        let next = () => 123;
         spyOn( mockLocalStorageService, 'getNumberItem' ).withArgs( localStorageName.maxPrice ).and.returnValue( null );
-
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( 123 ) );
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        
         // when
-        const actual = underTest.getMaxPrice();
+        underTest.getMaxPrice( next );
         
         // then
-        actual.subscribe( value => {
-            expect( value.toString() ).toBe( expected );
-        });
+        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.maxPrice, '123');
     });
 });
