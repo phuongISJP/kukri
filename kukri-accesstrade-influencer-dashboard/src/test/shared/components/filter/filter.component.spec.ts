@@ -40,8 +40,7 @@ class MockLocalStorageService {
 };
 
 class MockProductService {
-    getMaxPrice(): Observable<any> {
-        return of();
+    getMaxPrice( ) {
     }
 }
 describe( 'FilterComponent', () => {
@@ -74,6 +73,7 @@ describe( 'FilterComponent', () => {
     it( 'Method ngOnInit SHOULD load all data WHEN page is search page', () => {
         // given
         underTest.isBrandPage = true;
+        
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
         spyOn( underTest, 'getMaxPrice' ).and.stub();
@@ -83,6 +83,7 @@ describe( 'FilterComponent', () => {
 
         // then
         expect( underTest.getProductCategories ).toHaveBeenCalled();
+        expect( underTest.getMaxPrice ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD load all data WHEN page is brand page', () => {
@@ -91,6 +92,7 @@ describe( 'FilterComponent', () => {
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getBrands' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
+        spyOn( underTest, 'getMaxPrice' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -98,6 +100,8 @@ describe( 'FilterComponent', () => {
         // then
         expect( underTest.getBrands ).toHaveBeenCalled();
         expect( underTest.getProductCategories ).not.toHaveBeenCalled();
+        expect( underTest.getMaxPrice ).toHaveBeenCalled();
+
     });
 
     it( 'Method getProductCategories SHOULD get product categories WHEN called', () => {
@@ -309,18 +313,5 @@ describe( 'FilterComponent', () => {
 
         // then
         expect( ["Category1", "Category2", "..."] ).toEqual(  underTest.productCategoriesTags);
-    });
-
-    it( 'Method getMaxPrice SHOULD get correct data and set local storage WHEN called', () => {
-        // given
-        spyOn( mockProductService, 'getMaxPrice' ).and.returnValue( of (123) );
-        spyOn( mockLocalStorageService, 'setItem' ).withArgs( localStorageName.maxPrice, '123' ).and.stub();
-
-        // when
-        underTest.getMaxPrice();
-
-        // then
-        expect( '123' ).toEqual(  underTest.maxPrice );
-        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.maxPrice, '123' ); 
     });
 });
