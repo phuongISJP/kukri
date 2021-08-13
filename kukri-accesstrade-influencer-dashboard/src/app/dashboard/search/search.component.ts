@@ -29,12 +29,10 @@ export class SearchComponent extends BaseComponent implements OnInit {
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
-    // brand: string = '';
     campaignCategoryType: string = '';
     categories: string = '';
     minPrice: number;
     maxPrice: number;
-
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;

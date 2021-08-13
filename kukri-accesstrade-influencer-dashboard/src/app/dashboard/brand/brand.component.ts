@@ -10,7 +10,6 @@ import { CampaignService } from '../../shared/services/campaign/index';
 import { Brand } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { MAIN_CATEGORY_TYPE } from 'src/app/shared';
 
 @Component({
   selector: 'app-brand',
