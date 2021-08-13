@@ -1,9 +1,10 @@
+import { MAIN_CATEGORY_TYPE } from './../../constants/category';
 import { ALL, CategoryFilter, FilterRequest, MAX_PRICE_DEFAULT } from './../../models/filter/category-filter.model';
 import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignService, SiteService } from '../../services';
+import { CampaignService, LocalStorageService, ProductService, SiteService } from '../../services';
 import { initialize as initializeScript } from './filter-initial-script';
-import { commaJoining, mainCategoryType } from '../../constants';
+import { commaJoining, localStorageName, mainCategoryType } from '../../constants';
 import { forkJoin } from 'rxjs';
 
 @Component( {
@@ -33,12 +34,15 @@ export class FilterComponent implements OnInit {
         private route: ActivatedRoute,
         private router: Router,
         private campaignService: CampaignService,
-        private siteService: SiteService ) {
+        private siteService: SiteService,
+        private productService: ProductService,
+        private localStorageService: LocalStorageService ) {
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
     
     ngOnInit(): void {
         this.setValueFromPathParams();
+        this.getMaxPrice();
         if ( this.isBrandPage ) {
             this.getProductCategories();
         } else {
@@ -71,15 +75,21 @@ export class FilterComponent implements OnInit {
         } );
     }
 
+    getMaxPrice() {
+        this.productService.getMaxPrice().subscribe( data => {
+            this.maxPrice = data.toString();
+            this.localStorageService.setItem( localStorageName.maxPrice, data.toString() );
+        });
+    }
+
     getProductCategories() {
-        forkJoin( [this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ),
-            this.campaignService.getMaxPrice( )] ).subscribe(( data ) => {
+        this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ).subscribe(( data ) => {
                 this.handleProductCategory(data);
         } );
     }
 
-    private handleProductCategory(data: [any, number]) {
-        const productCategoriesData = data[0];
+    private handleProductCategory(data: any) {
+        const productCategoriesData = data;
         this.productCategories = [new CategoryFilter(0, ALL, false)];
         this.productCategoriesTags = [ALL];
         for (var index = 0; index < productCategoriesData.length; index++) {
@@ -91,33 +101,22 @@ export class FilterComponent implements OnInit {
         }
         this.getProductCategoriesTags();
         this.productCategoriesSearched = this.productCategories;
-        this.maxPrice = data[1].toString();
         this.initScript();
     }
 
     getBrands() {
         forkJoin( [this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ),
-            this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType ),
-            this.campaignService.getMaxPrice( )] ).subscribe( data => {
+            this.campaignService.getProductCategories( this.selectedBrand, this.selectedCampaignCategoryType )]).subscribe( data => {
                 const availables = data[0];
             this.ecommerceBrands = availables[ mainCategoryType.ECOMMERCE ].map( campaignCategory => campaignCategory.name );
             if ( this.selectedCampaignCategoryType ) {
-                this.brands = availables[this.getSelectedCampaignCategory( this.selectedCampaignCategoryType )].map( campaignCategory => campaignCategory.name );
+                this.brands = availables[MAIN_CATEGORY_TYPE[this.selectedCampaignCategoryType]].map( campaignCategory => campaignCategory.name );
             } else {
                 this.brands = Array.prototype.concat.apply( [], Object.values( availables ) ).map( campaignCategory => campaignCategory.name ).filter(( v, i, a ) => a.indexOf( v ) === i );
             }
             this.searchedBrands = this.brands.sort( (a, b) => ( a > b ) ? 1 : ( a < b ) ? -1 : 0 );
-            this.handleProductCategory( [data[1], data[2]] );
+            this.handleProductCategory( data[1] );
         } );
-    }
-
-    getSelectedCampaignCategory( selectedCampaignCategoryType: string ): string {
-        switch ( selectedCampaignCategoryType ) {
-            case "ECOMMERCE": return mainCategoryType.ECOMMERCE;
-            case "FINANCIAL": return mainCategoryType.FINANCIAL;
-            case "OTHERS": return mainCategoryType.OTHERS;
-            default: return mainCategoryType.ECOMMERCE;
-        }
     }
 
     searchCategory( event: any ) {
@@ -216,12 +215,14 @@ export class FilterComponent implements OnInit {
             filterRequest.categories = checkedCategories.map(categoryChecked => categoryChecked.categoryName).join(commaJoining);
         }
         const minPriceValue = Number.parseInt(this.minPrice);
-        if (this.minPrice !== '0' && !Number.isNaN(minPriceValue)) {
-            filterRequest.minPrice = minPriceValue;
-        }
         const maxPriceValue = Number.parseInt(this.maxPrice);
-        if (this.maxPrice !== '0' && !Number.isNaN(maxPriceValue)) {
-            filterRequest.maxPrice = maxPriceValue;
+        if (minPriceValue <= maxPriceValue) {
+            if (this.minPrice !== '0' && !Number.isNaN(minPriceValue)) {
+                filterRequest.minPrice = minPriceValue;
+            }
+            if (this.maxPrice !== '0' && !Number.isNaN(maxPriceValue)) {
+                filterRequest.maxPrice = maxPriceValue;
+            }
         }
         return filterRequest;
     }

@@ -5,8 +5,10 @@ import {
     CampaignService,
     SiteService,
     CategoryFilter,
-    mainCategoryType,
-    ALL
+    ALL,
+    ProductService,
+    LocalStorageService,
+    localStorageName
 } from '../../../../app';
 import { Params, Router, ActivatedRoute } from '@angular/router';
 
@@ -24,14 +26,22 @@ class MockCampaignService {
     getProductCategories(brand: string, campaignCategoryType: string): Observable<any> {
         return of([""]);
     }
-    getMaxPrice(): Observable<any> {
-        return of();
-    }
 };
 
 class MockSiteService {
     getCurrentSiteId(): string {
         return "1";
+    }
+}
+
+class MockLocalStorageService {
+    getStringItem(): string { return null; };
+    setItem( key: string, value: any ): void { };
+};
+
+class MockProductService {
+    getMaxPrice(): Observable<any> {
+        return of();
     }
 }
 describe( 'FilterComponent', () => {
@@ -40,6 +50,8 @@ describe( 'FilterComponent', () => {
     const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
+    const mockProductService = new MockProductService();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -47,14 +59,16 @@ describe( 'FilterComponent', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: ProductService, useValue: mockProductService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Router, CampaignService, SiteService],
-        ( route: ActivatedRoute, router: Router, campaignService: CampaignService, siteService: SiteService ) => {
-            underTest = new FilterComponent( route, router, campaignService, siteService );
+    beforeEach( inject( [ActivatedRoute, Router, CampaignService, SiteService, ProductService, LocalStorageService],
+        ( route: ActivatedRoute, router: Router, campaignService: CampaignService, siteService: SiteService, productService: ProductService, localStorageService: LocalStorageService ) => {
+            underTest = new FilterComponent( route, router, campaignService, siteService, productService, localStorageService );
         }) );
 
     it( 'Method ngOnInit SHOULD load all data WHEN page is search page', () => {
@@ -62,6 +76,7 @@ describe( 'FilterComponent', () => {
         underTest.isBrandPage = true;
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
+        spyOn( underTest, 'getMaxPrice' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -94,7 +109,6 @@ describe( 'FilterComponent', () => {
         const productCategoriesSearched = productCategories;
         underTest.selectedCategories = [];
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( 'selectedBrand', 'undefined' ).and.returnValue(Observable.of(["Category1", "Category2"]));
-        spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         spyOn( underTest, 'initScript' ).and.stub;
 
@@ -106,7 +120,6 @@ describe( 'FilterComponent', () => {
         expect( productCategoriesTags ).toEqual( underTest.productCategoriesTags );
         expect( productCategoriesSearched ).toEqual( underTest.productCategoriesSearched );
         expect( underTest.initScript ).toHaveBeenCalled();
-        expect( '123' ).toEqual( underTest.maxPrice );
     });
 
     it( 'Method getBrands SHOULD get brands of specify category WHEN selected campaign category is specify', () => {
@@ -117,8 +130,6 @@ describe( 'FilterComponent', () => {
         const campaignCategories = {"E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(currentSiteId);
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( Observable.of( campaignCategories ) );
-        spyOn( underTest, 'getSelectedCampaignCategory' ).withArgs('ECOMMERCE').and.returnValue( mainCategoryType.ECOMMERCE );
-        spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, 'ECOMMERCE' ).and.returnValue(Observable.of(["Category1", "Category2"]));
         spyOn( underTest, 'initScript' ).and.stub;
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
@@ -129,7 +140,6 @@ describe( 'FilterComponent', () => {
         // then
         expect( brands ).toEqual( underTest.brands );
         expect( brands ).toEqual( underTest.searchedBrands );
-        expect( underTest.getSelectedCampaignCategory ).toHaveBeenCalledWith('ECOMMERCE');
     });
 
     it( 'Method getBrands SHOULD get brands of all categories WHEN selected campaign category is not specify', () => {
@@ -140,40 +150,15 @@ describe( 'FilterComponent', () => {
         const campaignCategories = {"Others": [{id:3, name:"name3", imageUrl:"imageUrl3"}], "E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(Observable.of(campaignCategories));
-        spyOn( mockCampaignService, 'getMaxPrice' ).and.returnValue( Observable.of(123.12) );
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, undefined ).and.returnValue(Observable.of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         spyOn( underTest, 'initScript' ).and.stub;
-        spyOn( underTest, 'getSelectedCampaignCategory' ).and.stub();
 
         // when
         underTest.getBrands();
 
         // then
         expect( brands ).toEqual( underTest.brands );
-        expect( underTest.getSelectedCampaignCategory ).not.toHaveBeenCalledWith();
-    });
-
-    it( 'Method getSelectedCampaignCategory SHOULD return correct data WHEN selected campaign category is correct', () => {
-        // given
-        const selectedCampaignCategoryType = "ECOMMERCE";
-
-        // when
-        const actual = underTest.getSelectedCampaignCategory(selectedCampaignCategoryType);
-
-        // then
-        expect( mainCategoryType.ECOMMERCE ).toEqual( actual );
-    });
-
-    it( 'Method getSelectedCampaignCategory SHOULD return correct data WHEN selected campaign category is not correct', () => {
-        // given
-        const selectedCampaignCategoryType = "ECCOMMERCE";
-
-        // when
-        const actual = underTest.getSelectedCampaignCategory(selectedCampaignCategoryType);
-
-        // then
-        expect( mainCategoryType.ECOMMERCE ).toEqual( actual );
     });
 
     it( 'Method controlCategoryFilter SHOULD handle check all WHEN checkbox all is checked', () => {
@@ -324,5 +309,18 @@ describe( 'FilterComponent', () => {
 
         // then
         expect( ["Category1", "Category2", "..."] ).toEqual(  underTest.productCategoriesTags);
+    });
+
+    it( 'Method getMaxPrice SHOULD get correct data and set local storage WHEN called', () => {
+        // given
+        spyOn( mockProductService, 'getMaxPrice' ).and.returnValue( of (123) );
+        spyOn( mockLocalStorageService, 'setItem' ).withArgs( localStorageName.maxPrice, '123' ).and.stub();
+
+        // when
+        underTest.getMaxPrice();
+
+        // then
+        expect( '123' ).toEqual(  underTest.maxPrice );
+        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.maxPrice, '123' ); 
     });
 });

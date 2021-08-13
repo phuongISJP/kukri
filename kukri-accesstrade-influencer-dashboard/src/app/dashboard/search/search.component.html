@@ -6,7 +6,7 @@
             </a>
             <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="!isBrandPage">
                 <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
-                    <span class="w-100 limit-text-1 text-secondary relative">{{keyword}}</span>
+                    <span class="w-100 limit-text-1 text-secondary relative">{{searchedKeyword}}</span>
                         <i class="ico fas fa-search ml-auto"></i>
                 </div>
             </div>
@@ -28,8 +28,10 @@
                     </div>
                 </div>
                 <div class="search-side relative align-items-center px-3 d-flex">
-                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal"
+                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal" *ngIf="!keyword"
                         data-target="#searchModal">Search in {{selectedBrand}}</span>
+                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal" *ngIf="keyword"
+                        data-target="#searchModal">{{keyword}}</span>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
             </div>
@@ -84,7 +86,7 @@
                 <section class="search-result-cont">
                     <div class="search-found py-5">
                         <div class="text-center my-4">
-                            <h3 class="heading mb-0">"{{keyword}}"</h3>
+                            <h3 class="heading mb-0">"{{searchedKeyword}}"</h3>
                             <small class="font-sm pt-1 d-block">{{searchCount}} results</small>
                         </div>
                         <div *ngIf="isShowCreative">

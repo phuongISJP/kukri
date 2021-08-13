@@ -1,15 +1,14 @@
 import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError, map, mergeMap } from 'rxjs/operators';
-import { env } from '../../../../environments/environment';
-import { apiParamSeparator, apiRequestHeader, localStorageName } from '../../constants';
+import { Observable, of } from 'rxjs';
+import { apiParamSeparator, localStorageName} from '../../constants';
 import { ApiService } from '../common/api.service';
 import { ProductDetails } from '../../models';
+import { LocalStorageService } from '../common';
 
 @Injectable()
 export class ProductService {
 
-    constructor( private apiService: ApiService ) { }
+    constructor( private apiService: ApiService, private localStorageService: LocalStorageService ) { }
 
     findProductDetails( siteId: string, productId: string ): Observable<ProductDetails> {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/detail/${productId}`);
@@ -71,5 +70,13 @@ export class ProductService {
             parameters.push(`maxPrice=${maxPrice}`);
         }
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/count?${parameters.join( apiParamSeparator )}` );
+    }
+    
+    getMaxPrice(): Observable<number> {
+        const maxPrice = this.localStorageService.getNumberItem( localStorageName.maxPrice );
+        if ( maxPrice ) {
+            return of( maxPrice );
+        }
+        return this.apiService.getData(`/v1/products/max-price`);
     }
 }

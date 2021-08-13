@@ -1,6 +1,6 @@
 import { Location } from '@angular/common';
 import { Component, ViewChild, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { mainCategoryType } from 'src/app';
 import { CreativeSummary } from 'src/app/shared';
 import { CreativeResultComponent } from './creative-result/creative-result.component';
@@ -17,13 +17,22 @@ export class CreativeSearchComponent {
   selectedCampaignCategoryTypeIndex: string;
   keyword: string = "";
   creativeSummaries: CreativeSummary[];
-  constructor(private router: Router, private location: Location) {
+  constructor(private router: Router, private location: Location, private activatedRoute: ActivatedRoute) {
+    this.activatedRoute.queryParams.subscribe(queryParams => {
+      this.keyword = queryParams.keyword;
+    });
     this.initCategoryTypes();
   }
 
   initCategoryTypes() {
     this.campaignCategoryTypes = [];
-    const categoryByPath = this.router.url.split('/').pop();
+    const url = this.router.url;
+    let categoryByPath: string;
+    if (url.indexOf('?') > 0 ) {
+      categoryByPath = url.substring(url.lastIndexOf('/') + 1, url.indexOf('?'));
+    } else {
+      categoryByPath = url.split('/').pop();
+    }
     for (const index in mainCategoryType) {
       const categoryType = mainCategoryType[index];
       this.campaignCategoryTypes.push(categoryType);
@@ -32,6 +41,7 @@ export class CreativeSearchComponent {
         this.selectedCampaignCategoryTypeIndex = index;
       }
     }
+
     if (this.selectedCampaignCategoryType == null) {
       this.router.navigate(['/dashboard']);
     }
@@ -42,14 +52,16 @@ export class CreativeSearchComponent {
   }
 
   redirectSearch(keyword: string) {
-    if (keyword) {
-      this.router.navigate(['dashboard', this.selectedCampaignCategoryType.toLowerCase()], {
-        queryParams: {
-          keyword: keyword
-        },
-        replaceUrl: true
-      });   
+    let searchKey = keyword;
+    if (!keyword) {
+      searchKey = null;
     }
+    this.router.navigate([], {
+      queryParams: {
+        keyword: searchKey
+      },
+      replaceUrl: true
+    });   
   }
 
   back() {

@@ -1,3 +1,4 @@
+import { CATEGORY_NAME_MAP } from './../../shared/constants/category';
 import { Component, OnInit } from '@angular/core';
 import { initialize as initializeScript } from './brand-initial-script';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -9,6 +10,7 @@ import { CampaignService } from '../../shared/services/campaign/index';
 import { Brand } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { MAIN_CATEGORY_TYPE } from 'src/app/shared';
 
 @Component({
   selector: 'app-brand',
@@ -23,6 +25,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   currentCategoryName: string = '';
   siteId: string = '';
   searchedKeyword: string;
+  campaignCategoryType: string;
 
   constructor(
     private location: Location,
@@ -59,7 +62,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
           } else {
             this.brands = categoryDetails['Others'];
           }
-
+          this.campaignCategoryType = CATEGORY_NAME_MAP[this.currentCategoryName];
           this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
           this.initScript();
           this.hideLoader();
@@ -81,7 +84,8 @@ export class BrandComponent extends BaseComponent implements OnInit {
       this.router.navigate(['/dashboard/search'], {
         queryParams: {
           keyword: keyword,
-          brandPage: 1
+          brandPage: 1,
+          campaignCategoryType: this.campaignCategoryType
         },
         queryParamsHandling: 'merge'
       });

@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ProductService, ApiService } from '../../../../app';
+import { ProductService, ApiService, LocalStorageService, localStorageName } from '../../../../app';
 import { Observable, of } from "rxjs";
 
 class MockApiService {
@@ -8,19 +8,24 @@ class MockApiService {
     }
 }
 
+class MockLocalStorageService {
+    getNumberItem(): string { return null; };
+};
 describe( 'ProductService Test', () => {
     let underTest: ProductService;
     const mockApiService: MockApiService = new MockApiService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [ProductService,
-                { provide: ApiService, useValue: mockApiService }]
+                { provide: ApiService, useValue: mockApiService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }]
         });
     });
 
-    beforeEach( inject( [ProductService], ( creativeService: ProductService ) => {
-        underTest = creativeService;
+    beforeEach( inject( [ProductService], ( productService: ProductService ) => {
+        underTest = productService;
     }) );
 
     it( 'Method findProductDetails SHOULD call correct API path WHEN called', () => {
@@ -56,6 +61,34 @@ describe( 'ProductService Test', () => {
         // when
         const actual = underTest.countProductCreative(true, true, '16', 'iphone12', 'lazada', 'ecommerce', '1', 10, 1000 );
 
+        // then
+        actual.subscribe( value => {
+            expect( value.toString() ).toBe( expected );
+        });
+    });
+
+    it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has max value', () => {
+        // given
+        const maxPrice = 123;
+        spyOn( mockLocalStorageService, 'getNumberItem' ).withArgs( localStorageName.maxPrice ).and.returnValue( maxPrice );
+
+        // when
+        const actual = underTest.getMaxPrice();
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( maxPrice );
+        });
+    });
+
+    it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has not max value', () => {
+        // given
+        const expected = '/v1/products/max-price';
+        spyOn( mockLocalStorageService, 'getNumberItem' ).withArgs( localStorageName.maxPrice ).and.returnValue( null );
+
+        // when
+        const actual = underTest.getMaxPrice();
+        
         // then
         actual.subscribe( value => {
             expect( value.toString() ).toBe( expected );
