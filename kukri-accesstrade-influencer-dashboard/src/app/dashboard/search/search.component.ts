@@ -33,7 +33,6 @@ export class SearchComponent extends BaseComponent implements OnInit {
     categories: string = '';
     minPrice: number;
     maxPrice: number;
-
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;
