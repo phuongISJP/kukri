@@ -3,3 +3,8 @@ export module mainCategoryType {
     export const FINANCIAL: string = 'Financial';
     export const OTHERS: string = 'Others';
 };
+
+export const MAIN_CATEGORY_TYPE = { "ECOMMERCE": "E-Commerce", "FINANCIAL": "Financial", "OTHERS": "Others"};
+
+export const CATEGORY_NAME_MAP = { "e-commerce": "ECOMMERCE", "financial": "FINANCIAL", "others": "OTHERS" }
+

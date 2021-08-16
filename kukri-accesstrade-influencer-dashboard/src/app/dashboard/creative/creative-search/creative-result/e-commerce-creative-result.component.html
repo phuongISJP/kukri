@@ -24,5 +24,32 @@
             <!--Grid list end-->
         </section>
         <!--Content End-->
+        <div *ngIf="!isShowCreative" class="container max-mob-size bg-medium-light px-0 pb-5">
+            <section class="search-result-cont bg-white pt-6">
+                <div class="search-empty py-5">
+                    <div class="header text-center px-3 mb-4">
+                        <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
+                                class="text-orangered">{{keyword}}</span>”.</h1>
+                    </div>
+                    <div class="content pt-3 pb-5">
+                        <div class="imgCont hatory mx-auto mb-4">
+                            <img src="assets/images/AT_hatori_8.svg" alt="">
+                        </div>
+                        <p class="h4 text-center">Search tips</p>
+                        <ul>
+                            <li>Try searching by product name or brand.</li>
+                            <li>Please double check your spelling.</li>
+                            <li>Broaden your search by using fewer or more general words.</li>
+                            <li>You can also search by brand.</li>
+                        </ul>
+                    </div>
+                    <div class="buttonCont fixed-bottom">
+                        <div class="share-cont bg-white max-mob-size p-3 mx-auto">
+                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
     </div>
 </div>

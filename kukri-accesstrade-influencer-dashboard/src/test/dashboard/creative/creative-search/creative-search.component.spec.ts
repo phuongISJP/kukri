@@ -1,6 +1,7 @@
 import { Location } from '@angular/common';
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { Params, Router, ActivatedRoute } from '@angular/router';
+import { Observable, of } from 'rxjs';
 import { CreativeSearchComponent } from 'src/app/dashboard/creative/creative-search/creative-search.component';
 
 class MockRouter {
@@ -12,26 +13,36 @@ class MockRouter {
 class MockLocation {
 };
 
+class MockActivatedRoute {
+    params: Observable<any> = of({}); 
+    queryParams: Observable<any> = of({}); 
+};
+
 describe( 'CreativeSearchComponent', () => {
     let underTest: CreativeSearchComponent;
     let mockRouter = new MockRouter();
     let mockLocation = new MockLocation();
+    let mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: Router, useValue: mockRouter },
-                { provide: Location, useValue: mockLocation}
+                { provide: Location, useValue: mockLocation},
+                { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         });
     });
 
-    beforeEach( inject( [Router, Location],
-        ( router: Router, location: Location ) => {
-            underTest = new CreativeSearchComponent( router, location );
+    beforeEach( inject( [Router, Location, ActivatedRoute],
+        ( router: Router, location: Location, activatedRoute: ActivatedRoute ) => {
+            underTest = new CreativeSearchComponent( router, location, activatedRoute );
         }) );
 
     it( 'Method initCategoryTypes SHOULD init correct data WHEN called', () => {
+        // given
+        spyOn( mockActivatedRoute, 'queryParams' ).and.returnValue( of());
+        
         // when
         underTest.initCategoryTypes();
 
