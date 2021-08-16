@@ -1,20 +1,44 @@
 import { RewardBoundaryPipe } from './../../../app/shared/pipes';
 import { RewardDetails } from './../../../app/shared/models';
+import { TestBed, inject } from '@angular/core/testing';
+import { LocalizationService } from './../../../app/shared';
+
+class MockLocalizationService {
+    localize(): string {
+        return "";
+    }
+}
 
 describe( 'RewardBoundaryPipe', () => {
-    const underTest: RewardBoundaryPipe = new RewardBoundaryPipe();
+    let underTest: RewardBoundaryPipe;
+    const mockLocalizationService = new MockLocalizationService();
+
+    beforeEach(() => {
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: LocalizationService, useValue: mockLocalizationService }
+            ]
+        });
+    });
+
+    beforeEach( inject( [LocalizationService],
+        ( localizationService: LocalizationService) => {
+            underTest = new RewardBoundaryPipe( localizationService);
+        }) );
+
     it( 'Method transform SHOULD set return correct data WHEN rewards just have fix amount', () => {
         // given
         const reward1: RewardDetails = new RewardDetails();
         const reward2: RewardDetails = new RewardDetails();
         const rewards: RewardDetails[] = [reward1, reward2];
         const countryCode = 'ID';
-        const rewardDisplayKey = 'Reward';
+        const rewardDisplayKey = ' Reward';
         const expectedRewardPrice = 'Rp600 ~ 720';
         const expectedRewardRate = '';
         const expected = 'Rp600 ~ 720 Reward';
         spyOn( underTest, 'formatRewardPrice' ).and.returnValue( expectedRewardPrice );
         spyOn( underTest, 'formatRewardRate' ).and.returnValue( expectedRewardRate );
+        spyOn( underTest, 'formatRewardDisplayKey' ).and.returnValue( rewardDisplayKey );
 
         // when
         const actual = underTest.transform( rewards, countryCode, rewardDisplayKey );
@@ -238,6 +262,7 @@ describe( 'RewardBoundaryPipe', () => {
         // given
         const rewardKey = 'Reward'
         const expectedRewardKey = ' Reward'
+        spyOn( mockLocalizationService, 'localize' ).withArgs(rewardKey).and.returnValue(rewardKey);
 
         // when
         const actual = underTest.formatRewardDisplayKey( rewardKey );
