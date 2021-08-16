@@ -1,10 +1,11 @@
+import { CATEGORY_NAME_MAP } from './../../shared/constants/category';
 import { ALL, FilterRequest } from './../../shared/models/filter/category-filter.model';
 import { ActivatedRoute, Router, Scroll } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
 import { CampaignService, CreativeService, LocalStorageService, ProductService, SiteService } from '../../shared/services';
-import { localStorageName, mainCategoryType, sortBys, sortTypes } from '../../shared/constants';
+import { localStorageName, mainCategoryType, MAIN_CATEGORY_TYPES, sortBys, sortTypes } from '../../shared/constants';
 import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { BaseComponent } from "src/app/shared";
@@ -46,6 +47,10 @@ export class SearchComponent extends BaseComponent implements OnInit {
     isBrandPage: number;
     searchedKeyword: string;
     
+    isCategoryPage: number;
+    selectedCampaignCategory: string;
+    campaignCategoryTypes = MAIN_CATEGORY_TYPES;
+
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
             private productService: ProductService, private router: Router, private creativeService: CreativeService,
@@ -60,12 +65,14 @@ export class SearchComponent extends BaseComponent implements OnInit {
             this.keyword = params.keyword;
             this.selectedBrand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
+            this.selectedCampaignCategory = mainCategoryType[this.campaignCategoryType]; 
             this.categories = params.categories;
             this.minPrice = params.minPrice;
             this.maxPrice = params.maxPrice;
             this.sortBy = params.sortBy;
             this.sortType = params.sortType;
             this.isBrandPage = params.brandPage;
+            this.isCategoryPage = params.categoryPage;
             this.getBrands();
             this.getCreativeProductSummaries();
         });
@@ -80,8 +87,14 @@ export class SearchComponent extends BaseComponent implements OnInit {
             let brand = this.selectedBrand;
             if (brand === ALL) {
                 brand = undefined;
-            }
-            this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand, campaignCategoryType: this.campaignCategoryType}, queryParamsHandling: 'merge', replaceUrl: true});
+        }
+        this.router.navigate([], { queryParams: {
+            keyword: keyword,
+            brandPage: this.isBrandPage,
+            brand: brand,
+            campaignCategoryType: this.campaignCategoryType,
+            categoryPage: this.isCategoryPage },
+            replaceUrl: true});
         }
     }
 
@@ -146,7 +159,8 @@ export class SearchComponent extends BaseComponent implements OnInit {
             queryParams: { brand: switchBrand },
             queryParamsHandling: 'merge',
             replaceUrl: true
-          });    }
+          });
+    }
 
     getBrands() {
         this.campaignService.getCampaignsAvailableForInfluencer( this.siteService.getCurrentSiteId() ).subscribe( data => {
@@ -175,6 +189,14 @@ export class SearchComponent extends BaseComponent implements OnInit {
             this.sortBy = sortBys.DEFAULT.name;
             this.localStorageService.setItem( localStorageName.sortBy, sortBys.DEFAULT.name );
         }
+    }
+
+    selectMainCategoryType(type: string) {
+        this.router.navigate([], {
+            relativeTo: this.route,
+            queryParams: { campaignCategoryType: CATEGORY_NAME_MAP[type.toLowerCase()] },
+            queryParamsHandling: 'merge',
+            replaceUrl: true});
     }
 
     initScript() {

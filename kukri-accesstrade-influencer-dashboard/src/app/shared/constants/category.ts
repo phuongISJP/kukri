@@ -8,3 +8,4 @@ export const MAIN_CATEGORY_TYPE = { "ECOMMERCE": "E-Commerce", "FINANCIAL": "Fin
 
 export const CATEGORY_NAME_MAP = { "e-commerce": "ECOMMERCE", "financial": "FINANCIAL", "others": "OTHERS" }
 
+export const MAIN_CATEGORY_TYPES = [ "E-Commerce", "Financial", "Others" ];

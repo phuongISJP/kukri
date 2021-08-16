@@ -4,7 +4,7 @@
             <a class="back-btn mr-2" (click)="back()">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="!isBrandPage">
+            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="!isBrandPage && !isCategoryPage">
                 <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <span class="w-100 limit-text-1 text-secondary relative">{{searchedKeyword}}</span>
                         <i class="ico fas fa-search ml-auto"></i>
@@ -31,7 +31,36 @@
                     <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal" *ngIf="!keyword"
                         data-target="#searchModal">Search in {{selectedBrand}}</span>
                     <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal" *ngIf="keyword"
-                        data-target="#searchModal">{{keyword}}</span>
+                        data-target="#searchModal">{{searchedKeyword}}</span>
+                    <i class="ico fas fa-search ml-auto"></i>
+                </div>
+            </div>
+            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="isCategoryPage">
+                <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
+                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategory}}</span>
+                    <div class="overlay"></div>
+                    <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
+                        <div class="inner over-hidden">
+                            <!-- <div class="inner-content">
+                                <div *ngFor="let type of campaignCategoryTypes" [ngClass]="{'dropdown-item':true, 'active':type == selectedCampaignCategory}" (click)="selectMainCategoryType(type)">{{type}}</div>
+                            </div> -->
+                            <div class="inner-content" *ngFor="let type of campaignCategoryTypes">
+                                <a class="dropdown-item active" *ngIf="(type === selectedCampaignCategory) else loading"
+                                    (click)="selectMainCategoryType(type)">{{type}}</a>
+                                <ng-template #loading>
+                                    <a class="dropdown-item" (click)="selectMainCategoryType(type)">{{type}}</a>
+                                </ng-template>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                    <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
+                        {{"Search in " + selectedCampaignCategory}}
+                    </div>
+                    <div class="limit-text-1 text-muted relative" *ngIf="keyword">
+                        {{searchedKeyword}}
+                    </div>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
             </div>
