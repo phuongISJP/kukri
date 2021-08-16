@@ -79,9 +79,5 @@ export const initialize = () => {
                 sortItem.addClass("active");
             } 
         });
-        $('.dropdown-item').on('click', function(){
-            $('.dropdown-item').removeClass('active');
-            $(this).addClass('active');
-        });
     });
 }
