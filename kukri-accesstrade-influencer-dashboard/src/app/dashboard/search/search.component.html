@@ -66,7 +66,7 @@
 <div class="product-area" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="50"
     (scrolled)="onScrollDown()" [scrollWindow]="false">
     <div class="main-content" role="main">
-        <div *ngIf="isShowCreative || isShowProduct" class="container max-mob-size bg-medium-light px-0 pb-5">
+        <div class="container max-mob-size bg-medium-light px-0 pb-5">
             <section class="filter-cont sticky-top sticky-offset1 mb-3">
                 <div class="inner bg-white relative flex-rows d-flex">
                     <div class="cat-side flex-fill input-group-prepend">
@@ -162,9 +162,7 @@
             <div *ngIf="products.length > 0 && isNoMoreResult && !isSearching" class="col-md-12 text-center text-secondary mt-15">
                 <h4>{{"No more results at the moment." | translate}}</h4>
             </div>
-        </div>
-        <div *ngIf="!isShowCreative && !isShowProduct && !isSearching" class="container max-mob-size bg-medium-light px-0 pb-5">
-            <section class="search-result-cont bg-white pt-6">
+            <section *ngIf="!isShowCreative && !isShowProduct && !isSearching" class="search-result-cont bg-white pt-6">
                 <div class="search-empty py-5">
                     <div class="header text-center px-3 mb-4">
                         <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
