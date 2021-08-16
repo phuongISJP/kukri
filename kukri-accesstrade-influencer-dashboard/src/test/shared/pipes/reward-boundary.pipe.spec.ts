@@ -10,7 +10,7 @@ describe( 'RewardBoundaryPipe', () => {
         const rewards: RewardDetails[] = [reward1, reward2];
         const countryCode = 'ID';
         const rewardDisplayKey = 'Reward';
-        const expectedRewardPrice = 'Rp600 ~ 720 Reward';
+        const expectedRewardPrice = 'Rp600 ~ 720';
         const expectedRewardRate = '';
         const expected = 'Rp600 ~ 720 Reward';
         spyOn( underTest, 'formatRewardPrice' ).and.returnValue( expectedRewardPrice );
@@ -31,12 +31,13 @@ describe( 'RewardBoundaryPipe', () => {
         reward2.rate = 0.5;
         const rewards: RewardDetails[] = [reward1, reward2];
         const countryCode = 'ID';
-        const rewardDisplayKey = 'Reward';
-        const expectedRewardPrice = 'Rp600 ~ 720 Reward';
+        const rewardDisplayKey = ' Reward';
+        const expectedRewardPrice = 'Rp600 ~ 720';
         const expectedRewardRate = ' (5~6%)';
         const expected = 'Rp600 ~ 720 Reward (5~6%)';
         spyOn( underTest, 'formatRewardPrice' ).and.returnValue( expectedRewardPrice );
         spyOn( underTest, 'formatRewardRate' ).and.returnValue( expectedRewardRate );
+        spyOn( underTest, 'formatRewardDisplayKey' ).and.returnValue( rewardDisplayKey );
 
         // when
         const actual = underTest.transform( rewards, countryCode, rewardDisplayKey );
@@ -54,15 +55,16 @@ describe( 'RewardBoundaryPipe', () => {
         const fixAmount: RewardDetails[] = [reward1];
         const amountSold: RewardDetails[] = [reward2];
         const countryCode = 'ID';
-        const rewardDisplayKey = 'Reward';
+        const rewardDisplayKey = ' Reward';
         const currency = 'Rp';
-        const expectedRewardPrice = 'Rp600 ~ 720 Reward';
+        const expectedRewardPrice = 'Rp600 ~ 720';
         const expectedRewardRate = ' (5~6%)';
         const expected = 'Rp600 ~ 720 Reward<br>Rp600 ~ 720 Reward (5~6%)';
-        spyOn( underTest, 'formatRewardPrice' ).withArgs( fixAmount, countryCode, currency, rewardDisplayKey ).and.returnValue( expectedRewardPrice )
-            .withArgs( amountSold, countryCode, currency, rewardDisplayKey ).and.returnValue( expectedRewardPrice );
+        spyOn( underTest, 'formatRewardPrice' ).withArgs( fixAmount, countryCode, currency ).and.returnValue( expectedRewardPrice )
+            .withArgs( amountSold, countryCode, currency ).and.returnValue( expectedRewardPrice );
         spyOn( underTest, 'formatRewardRate' ).withArgs( amountSold ).and.returnValue( expectedRewardRate )
             .withArgs( fixAmount ).and.returnValue( '' );
+        spyOn( underTest, 'formatRewardDisplayKey' ).and.returnValue( rewardDisplayKey );
 
         // when
         const actual = underTest.transform( rewards, countryCode, rewardDisplayKey );
@@ -75,8 +77,9 @@ describe( 'RewardBoundaryPipe', () => {
         // given
         const rewards: RewardDetails[] = [];
         const countryCode = 'ID';
-        const rewardDisplayKey = 'Reward';
+        const rewardDisplayKey = ' Reward';
         const expected = '';
+        spyOn( underTest, 'formatRewardDisplayKey' ).and.returnValue( rewardDisplayKey );
 
         // when
         const actual = underTest.transform( rewards, countryCode, rewardDisplayKey );
@@ -92,14 +95,14 @@ describe( 'RewardBoundaryPipe', () => {
         const rewards: RewardDetails[] = [reward1, reward2];
         const countryCode = 'ID';
         const curency = 'Rp';
-        const rewardDisplayKey = 'Reward';
-        const expected = 'Rp600~700 Reward';
+        const expected = 'Rp600~700';
         spyOn( underTest, 'formatAmount' ).and.returnValues( 600, 700 );
         spyOn( Math, 'min' ).and.returnValue( 600 );
         spyOn( Math, 'max' ).and.returnValue( 700 );
+        
 
         // when
-        const actual = underTest.formatRewardPrice( rewards, countryCode, curency, rewardDisplayKey );
+        const actual = underTest.formatRewardPrice( rewards, countryCode, curency );
 
         // then
         expect( expected ).toEqual( actual );
@@ -110,13 +113,12 @@ describe( 'RewardBoundaryPipe', () => {
         const rewards: RewardDetails[] = [];
         const countryCode = 'ID';
         const curency = 'Rp';
-        const rewardDisplayKey = 'Reward';
         const expected = '';
         spyOn( Math, 'min' ).and.returnValue( 0 );
         spyOn( Math, 'max' ).and.returnValue( 0 );
 
         // when
-        const actual = underTest.formatRewardPrice( rewards, countryCode, curency, rewardDisplayKey );
+        const actual = underTest.formatRewardPrice( rewards, countryCode, curency );
 
         // then
         expect( expected ).toEqual( actual );
@@ -229,5 +231,18 @@ describe( 'RewardBoundaryPipe', () => {
 
         // then
         expect( expected ).toEqual( actual );
+    });
+
+    
+    it( 'Method formatRewardDisplayKey SHOULD return correct string WHEN called', () => {
+        // given
+        const rewardKey = 'Reward'
+        const expectedRewardKey = ' Reward'
+
+        // when
+        const actual = underTest.formatRewardDisplayKey( rewardKey );
+
+        // then
+        expect( expectedRewardKey ).toEqual( actual );
     });
 });

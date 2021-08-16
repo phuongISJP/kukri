@@ -25,13 +25,13 @@ export class RewardBoundaryPipe implements PipeTransform {
         const amountSold: RewardDetails[] = rewards.filter( reward => reward.rate != null );
         const fixAmount: RewardDetails[] = rewards.filter( reward => reward.rate == null );
         if ( amountSold.length > 0 && fixAmount.length > 0 ) {
-            return `${this.formatRewardPrice( fixAmount, countryCode, currency, rewardDisplayKey )}`
-            +`<br>${this.formatRewardPrice( amountSold, countryCode, currency, rewardDisplayKey )}${this.formatRewardRate( amountSold )}`;
+            return `${this.formatRewardPrice( fixAmount, countryCode, currency )}${this.formatRewardDisplayKey( rewardDisplayKey )}`
+            +`<br>${this.formatRewardPrice( amountSold, countryCode, currency )}${this.formatRewardDisplayKey( rewardDisplayKey )}${this.formatRewardRate( amountSold )}`;
         };
-        return `${this.formatRewardPrice( rewards, countryCode, currency, rewardDisplayKey )}${this.formatRewardRate( rewards )}`;
+        return `${this.formatRewardPrice( rewards, countryCode, currency )}${this.formatRewardDisplayKey( rewardDisplayKey )}${this.formatRewardRate( rewards )}`;
     }
 
-    formatRewardPrice( rewards: RewardDetails[], countryCode: string, currency: string, rewardDisplayKey: string ): string {
+    formatRewardPrice( rewards: RewardDetails[], countryCode: string, currency: string): string {
         const minReward: number = Math.min.apply( Math, rewards.map( reward => reward.price ) );
         const maxReward: number = Math.max.apply( Math, rewards.map( reward => reward.price ) );
         if ( !maxReward || maxReward == 0 ) {
@@ -39,8 +39,8 @@ export class RewardBoundaryPipe implements PipeTransform {
         }
         const minRewardAmount: string = this.formatAmount( minReward, countryCode );
         const maxRewardAmount: string = this.formatAmount( maxReward, countryCode );
-        return minRewardAmount == maxRewardAmount ? `${currency}${minRewardAmount} ${rewardDisplayKey}`
-            : `${currency}${minRewardAmount}~${maxRewardAmount} ${rewardDisplayKey}`;
+        return minRewardAmount == maxRewardAmount ? `${currency}${minRewardAmount}`
+            : `${currency}${minRewardAmount}~${maxRewardAmount}`;
     }
 
     formatRewardRate( rewards: RewardDetails[] ): string {
@@ -74,5 +74,9 @@ export class RewardBoundaryPipe implements PipeTransform {
 
     getPercentage( rate: number ): number {
         return Math.floor( rate * 100 );
+    }
+
+    formatRewardDisplayKey( rewardDisplayKey: string ): string {
+        return ` ${rewardDisplayKey}`;
     }
 }
