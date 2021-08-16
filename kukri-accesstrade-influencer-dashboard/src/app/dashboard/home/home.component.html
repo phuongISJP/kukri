@@ -77,8 +77,7 @@
                         <div class="list">
                             <label class="align-items-center mb-1 mb-md-0 d-flex">
                                 <i class="ico fas fa-clock fa-inverse fa-fw"></i>
-                                <span>{{ 'Pending' | translate }}</span>
-                                <i class="fas fa-question-circle pointer ml-auto" data-toggle="tooltip" data-placement="top" title="Text pending here..."></i></label>
+                                <span>{{ 'Pending' | translate }}</span></label>
                             <div class="h4 d-block">{{rewardSummaryReport.pending| price:countryCode}}</div>
                         </div>
                     </div>
@@ -131,7 +130,7 @@
             </div>
         </section>
 
-        <section class="finance" *ngIf="othersBrands.length > 0">
+        <section class="finance pb-30" *ngIf="othersBrands.length > 0" >
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">Others</h3>
                 <div id="financeOthers" class="my-list-slider text-center">
