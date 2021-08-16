@@ -139,6 +139,9 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
 
     handleGetAnAffiliateLinkPopupResult( isConfirmed: boolean ): void {
         this.isGetAnAffiliateLinkPopupAllowed = false;
+        this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(()=>{
+            this.isLoading = false;
+        });
         this.endApplyCampaignTutorial();
         this.router.navigate( ['/dashboard'] );
     }

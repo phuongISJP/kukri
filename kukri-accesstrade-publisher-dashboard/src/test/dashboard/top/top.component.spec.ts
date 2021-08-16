@@ -1288,8 +1288,8 @@ describe( "Test TopComponent: ", () => {
         actual.subscribe(() => {
             expect( underTest.checkAccountActivated ).toHaveBeenCalled();
             expect(underTest.checkOnboardingTaskProgress).not.toHaveBeenCalled();
-            expect(underTest.currentOnboardingStatus).toEqual(expectedOnboardingStatus);
         });
+        expect(underTest.currentOnboardingStatus).toEqual(expectedOnboardingStatus);
     }));
 
     it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is not completed", () => {
@@ -1306,8 +1306,8 @@ describe( "Test TopComponent: ", () => {
         actual.subscribe(() => {
             expect( underTest.checkAccountActivated ).not.toHaveBeenCalled();
             expect(underTest.checkOnboardingTaskProgress).toHaveBeenCalled();
-            expect(underTest.currentOnboardingStatus).toEqual(expectedOnboardingStatus);
         });
+        expect(underTest.currentOnboardingStatus).toEqual(expectedOnboardingStatus);
     });
 
     it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are answered", () => {
