@@ -1,6 +1,7 @@
 import { Injectable, Pipe, PipeTransform } from '@angular/core';
 import { RewardDetails } from '../../../shared/models';
 import { availableCurrencies } from "../../../shared/constants/common";
+import { LocalizationService } from "../../../shared/services";
 
 /**
  * Reward boundary in list.
@@ -16,6 +17,8 @@ export class RewardBoundaryPipe implements PipeTransform {
         TH: ',',
         VN: '.',
     }
+
+    constructor(private localizationService: LocalizationService) {}
 
     transform( rewards: RewardDetails[], countryCode: string, rewardDisplayKey: string ): string {
         if ( !rewards || rewards.length == 0 ) {
@@ -77,6 +80,6 @@ export class RewardBoundaryPipe implements PipeTransform {
     }
 
     formatRewardDisplayKey( rewardDisplayKey: string ): string {
-        return ` ${rewardDisplayKey}`;
+        return ` ${this.localizationService.localize( rewardDisplayKey )}`;
     }
 }
