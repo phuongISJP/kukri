@@ -29,12 +29,10 @@ export class SearchComponent extends BaseComponent implements OnInit {
     siteId: string =  '';
     startIndex: number = 0;
     keyword: string = '';
-    // brand: string = '';
     campaignCategoryType: string = '';
     categories: string = '';
     minPrice: number;
     maxPrice: number;
-
     isSearching: boolean = false;
     isLimitReached: boolean = false;
     isNoMoreResult: boolean = false;
@@ -46,7 +44,8 @@ export class SearchComponent extends BaseComponent implements OnInit {
     brands: string[] = [];
     ecommerceBrands: string[] = [];
     isBrandPage: number;
-
+    searchedKeyword: string;
+    
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
             private productService: ProductService, private router: Router, private creativeService: CreativeService,
@@ -77,11 +76,13 @@ export class SearchComponent extends BaseComponent implements OnInit {
     }
 
     bindingSearchText(keyword: string) {
-        let brand = this.selectedBrand;
-        if (brand === ALL) {
-            brand = undefined;
+        if ( keyword ) {
+            let brand = this.selectedBrand;
+            if (brand === ALL) {
+                brand = undefined;
+            }
+            this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand, campaignCategoryType: this.campaignCategoryType}, queryParamsHandling: 'merge', replaceUrl: true});
         }
-        this.router.navigate([], {queryParams: {keyword: keyword, brandPage: this.isBrandPage, brand: brand, campaignCategoryType: this.campaignCategoryType}, queryParamsHandling: 'merge', replaceUrl: true});
     }
 
     getCreativeProductSummaries() {
@@ -95,6 +96,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
             this.creativeService.findCreatives(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
             this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.selectedBrand, this.categories, this.campaignCategoryType, this.minPrice, this.maxPrice)
         ] ).subscribe( data => {
+                this.searchedKeyword = this.keyword;
                 this.products = data[0];
                 this.creatives = data[1].reduce((a, b) => a.concat(b.creatives), []);
                 this.searchCount = data[2];

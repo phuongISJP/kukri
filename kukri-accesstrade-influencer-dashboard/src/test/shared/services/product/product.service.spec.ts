@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ProductService, ApiService } from '../../../../app';
+import { ProductService, ApiService, LocalStorageService, localStorageName } from '../../../../app';
 import { Observable, of } from "rxjs";
 
 class MockApiService {
@@ -8,19 +8,25 @@ class MockApiService {
     }
 }
 
+class MockLocalStorageService {
+    getNumberItem(): string { return null; };
+    setItem(): void {}
+};
 describe( 'ProductService Test', () => {
     let underTest: ProductService;
     const mockApiService: MockApiService = new MockApiService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [ProductService,
-                { provide: ApiService, useValue: mockApiService }]
+                { provide: ApiService, useValue: mockApiService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }]
         });
     });
 
-    beforeEach( inject( [ProductService], ( creativeService: ProductService ) => {
-        underTest = creativeService;
+    beforeEach( inject( [ProductService], ( productService: ProductService ) => {
+        underTest = productService;
     }) );
 
     it( 'Method findProductDetails SHOULD call correct API path WHEN called', () => {
@@ -60,5 +66,33 @@ describe( 'ProductService Test', () => {
         actual.subscribe( value => {
             expect( value.toString() ).toBe( expected );
         });
+    });
+
+    it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has max value', () => {
+        // given
+        const maxPrice = 123;
+        let next = () => 123;
+        spyOn( mockLocalStorageService, 'getNumberItem' ).and.returnValue( maxPrice );
+        spyOn( mockApiService, 'getData' ).and.stub();
+
+        // when
+        underTest.getMaxPrice( next );
+
+        // then
+        expect( mockApiService.getData ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has not max value', () => {
+        // given
+        let next = () => 123;
+        spyOn( mockLocalStorageService, 'getNumberItem' ).withArgs( localStorageName.maxPrice ).and.returnValue( null );
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( 123 ) );
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        
+        // when
+        underTest.getMaxPrice( next );
+        
+        // then
+        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.maxPrice, '123');
     });
 });
