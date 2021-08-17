@@ -8,20 +8,14 @@ class MockApiService {
     }
 }
 
-class MockLocalStorageService {
-    getNumberItem(): string { return null; };
-    setItem(): void {}
-};
 describe( 'ProductService Test', () => {
     let underTest: ProductService;
     const mockApiService: MockApiService = new MockApiService();
-    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [ProductService,
-                { provide: ApiService, useValue: mockApiService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }]
+                { provide: ApiService, useValue: mockApiService }]
         });
     });
 

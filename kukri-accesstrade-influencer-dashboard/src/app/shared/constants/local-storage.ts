@@ -11,5 +11,4 @@ export module localStorageName {
     export const pageTime: string = 'pageTime';
     export const sortBy: string = 'sortBy';
     export const sortType: string = 'sortType';
-    export const maxPrice: string = 'maxPrice';
 };
