@@ -71,16 +71,4 @@ export class ProductService {
         }
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/count?${parameters.join( apiParamSeparator )}` );
     }
-    
-    getMaxPrice( next ) {
-        const maxPrice = this.localStorageService.getNumberItem( localStorageName.maxPrice );
-        if ( maxPrice ) {
-            next( maxPrice );
-        } else {
-            this.apiService.getData(`/v1/products/max-price`).subscribe( data => {
-                this.localStorageService.setItem( localStorageName.maxPrice, data.toString() ); 
-                next( data );
-            });
-        }
-    }
 }

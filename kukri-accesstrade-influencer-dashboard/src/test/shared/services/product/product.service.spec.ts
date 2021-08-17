@@ -67,32 +67,4 @@ describe( 'ProductService Test', () => {
             expect( value.toString() ).toBe( expected );
         });
     });
-
-    it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has max value', () => {
-        // given
-        const maxPrice = 123;
-        let next = () => 123;
-        spyOn( mockLocalStorageService, 'getNumberItem' ).and.returnValue( maxPrice );
-        spyOn( mockApiService, 'getData' ).and.stub();
-
-        // when
-        underTest.getMaxPrice( next );
-
-        // then
-        expect( mockApiService.getData ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method getMaxPrice SHOULD call correct API path WHEN local storage has not max value', () => {
-        // given
-        let next = () => 123;
-        spyOn( mockLocalStorageService, 'getNumberItem' ).withArgs( localStorageName.maxPrice ).and.returnValue( null );
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( 123 ) );
-        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
-        
-        // when
-        underTest.getMaxPrice( next );
-        
-        // then
-        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.maxPrice, '123');
-    });
 });
