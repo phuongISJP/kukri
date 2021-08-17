@@ -41,9 +41,6 @@
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
                         <div class="inner over-hidden">
-                            <!-- <div class="inner-content">
-                                <div *ngFor="let type of campaignCategoryTypes" [ngClass]="{'dropdown-item':true, 'active':type == selectedCampaignCategory}" (click)="selectMainCategoryType(type)">{{type}}</div>
-                            </div> -->
                             <div class="inner-content" *ngFor="let type of campaignCategoryTypes">
                                 <a class="dropdown-item active" *ngIf="(type === selectedCampaignCategory) else loading"
                                     (click)="selectMainCategoryType(type)">{{type}}</a>
