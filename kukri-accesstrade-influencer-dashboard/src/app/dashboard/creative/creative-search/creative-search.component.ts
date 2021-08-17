@@ -18,12 +18,15 @@ export class CreativeSearchComponent {
   keyword: string = "";
   creativeSummaries: CreativeSummary[];
   constructor(private router: Router, private location: Location, private activatedRoute: ActivatedRoute) {
+    this.activatedRoute.queryParams.subscribe(queryParams => {
+      this.keyword = queryParams.keyword;
+    });
     this.initCategoryTypes();
   }
 
   initCategoryTypes() {
     this.campaignCategoryTypes = [];
-    const categoryByPath = this.router.url.split('/').pop();
+    const categoryByPath = this.router.url.split('/').pop().split('?')[0];
     for (const index in mainCategoryType) {
       const categoryType = mainCategoryType[index];
       this.campaignCategoryTypes.push(categoryType);
@@ -43,14 +46,27 @@ export class CreativeSearchComponent {
   }
 
   redirectSearch(keyword: string) {
-    if (keyword) {
-      this.router.navigate(['dashboard/search'], {
+    let searchKeyword = keyword;
+    if ( this.selectedCampaignCategoryType === mainCategoryType.ECOMMERCE ) {
+      if (keyword) {
+        this.router.navigate(['dashboard/search'], {
+          queryParams: {
+            keyword: keyword,
+            campaignCategoryType: this.selectedCampaignCategoryTypeIndex,
+            categoryPage: 1
+          }
+        });   
+      }
+    } else {
+      if ( !keyword ) {
+        searchKeyword = null;
+      }
+      this.router.navigate([], {
         queryParams: {
-          keyword: keyword,
-          campaignCategoryType: this.selectedCampaignCategoryTypeIndex,
-          categoryPage: 1
-        }
-      });   
+          keyword: searchKeyword
+        },
+        replaceUrl: true
+      });
     }
   }
 
