@@ -1,8 +1,8 @@
 import { Input, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { forkJoin } from "rxjs";
-import { BaseComponent, CampaignService, CreativeService, CreativeSummary, ProductService, SiteService } from "src/app/shared";
 import { initialize as initializeScript } from './category-initial-script';
+import { BaseComponent, CampaignService, CreativeService, CreativeSummary, CATEGORY_CREATIVE_SIZE, SiteService } from "src/app/shared";
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;
@@ -29,12 +29,11 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
 
     findData() {
       this.showLoader();
-      forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null),
+      forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null, CATEGORY_CREATIVE_SIZE),
                 this.campaignService.getCampaignsAvailableForInfluencer(this.siteService.getCurrentSiteId())])
                 .subscribe(data => {
         this.creativeSummaries = data[0];
         this.isNoResult = this.creativeSummaries.length === 0;
-        console.log(this.isNoResult);
         this.brands = new Map();
         data[1][this.selectedCampaignCategoryType].forEach(brand => {
           this.brands.set(brand.name, brand.imageUrl);
