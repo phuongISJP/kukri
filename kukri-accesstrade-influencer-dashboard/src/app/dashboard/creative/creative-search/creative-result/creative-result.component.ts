@@ -9,8 +9,8 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() keyword: string;
     creativeSummaries: CreativeSummary[];
     brands = new Map();
-    isShowCreative: boolean = false;
-    
+    CREATIVE_SIZE: number = 1;
+
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -28,11 +28,10 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
 
     findData() {
       this.showLoader();
-      forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null),
+      forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null, this.CREATIVE_SIZE),
                 this.campaignService.getCampaignsAvailableForInfluencer(this.siteService.getCurrentSiteId())])
                 .subscribe(data => {
         this.creativeSummaries = data[0];
-        this.isShowCreative = this.creativeSummaries.length > 0;
         this.brands = new Map();
         data[1][this.selectedCampaignCategoryType].forEach(brand => {
           this.brands.set(brand.name, brand.imageUrl);
