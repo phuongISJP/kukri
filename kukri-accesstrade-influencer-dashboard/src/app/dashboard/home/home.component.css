@@ -45,3 +45,6 @@
   height: auto;
 }
 
+.pb-30 {
+  padding-bottom: 1.875rem !important;
+}

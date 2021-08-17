@@ -192,7 +192,7 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( mockCampaignService.applyCampaigns ).not.toHaveBeenCalledWith();
-        expect( window.open ).toHaveBeenCalledWith( productDetails.landingUrl );
+        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
     });
 
     it( 'Method buyToEarn SHOULD call API WHEN campaign is not affiliated', () => {
