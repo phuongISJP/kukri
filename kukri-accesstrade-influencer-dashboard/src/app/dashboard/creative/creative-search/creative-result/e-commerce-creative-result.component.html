@@ -5,7 +5,7 @@
             <!--Grid list start-->
             <div *ngFor="let creativeSummary of creativeSummaries" class="product-list px-3">
                 <div class="header text-center relative mb-3">
-                    <div class="imgCont py-1 px-2 d-inline-block" (click)="redirectBrand(creativeSummary.brandName)">
+                    <div class="imgCont py-1 px-2 d-inline-block">
                         <img *ngIf="brands.has(creativeSummary.brandName)" [src]="brands.get(creativeSummary.brandName)" alt="">
                         <div *ngIf="!brands.has(creativeSummary.brandName)">{{creativeSummary.brandName}}</div>
                     </div>
