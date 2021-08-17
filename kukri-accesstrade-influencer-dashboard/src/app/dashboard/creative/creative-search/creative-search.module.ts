@@ -3,7 +3,6 @@ import { CreativeSearchComponent } from './creative-search.component';
 import { BaseModule } from '../../../shared/modules';
 import { FormsModule } from '@angular/forms';
 import { ECommerceCreativeResultComponent } from './creative-result/e-commerce-creative-result.component';
-import { OthersCreativeResultComponent } from './creative-result/others-creative-result.component';
 
 
 @NgModule( {
@@ -11,7 +10,7 @@ import { OthersCreativeResultComponent } from './creative-result/others-creative
         BaseModule,
         FormsModule,
     ],
-    declarations: [CreativeSearchComponent, ECommerceCreativeResultComponent, OthersCreativeResultComponent],
+    declarations: [CreativeSearchComponent, ECommerceCreativeResultComponent],
     exports: [CreativeSearchComponent]
 })
 
