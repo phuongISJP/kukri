@@ -9,7 +9,6 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() keyword: string;
     creativeSummaries: CreativeSummary[];
     brands = new Map();
-    CREATIVE_SIZE: number = 1;
 
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
