@@ -34,15 +34,12 @@ export class FilterComponent implements OnInit {
         private route: ActivatedRoute,
         private router: Router,
         private campaignService: CampaignService,
-        private siteService: SiteService,
-        private productService: ProductService,
-        private localStorageService: LocalStorageService ) {
+        private siteService: SiteService) {
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
     }
     
     ngOnInit(): void {
         this.setValueFromPathParams();
-        this.getMaxPrice();
         if ( this.isBrandPage ) {
             this.getProductCategories();
         } else {
@@ -73,12 +70,6 @@ export class FilterComponent implements OnInit {
                 this.selectedCategories = queryParams.categories.split(',');
             }
         } );
-    }
-
-    getMaxPrice() {
-        this.productService.getMaxPrice(data => {
-            this.maxPrice = data.toString();
-        });
     }
 
     getProductCategories() {
