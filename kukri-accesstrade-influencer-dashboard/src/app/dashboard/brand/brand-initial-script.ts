@@ -1,6 +1,8 @@
 declare let $: any;
 export const initialize = () => {
     $(document).ready(function () {
+        $('body').removeAttr('class');
+
         // Dropdown call to disable scroll window
         var body = $('body');
         $('.dropdown').on('show.bs.dropdown', function () {
