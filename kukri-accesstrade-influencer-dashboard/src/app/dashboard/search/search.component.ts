@@ -49,7 +49,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
     
     isCategoryPage: number;
     selectedCampaignCategory: string;
-    campaignCategoryTypes = MAIN_CATEGORY_TYPES;
+    readonly campaignCategoryTypes = MAIN_CATEGORY_TYPES ;
 
     constructor( private route: ActivatedRoute, private location: Location,
             private localStorageService: LocalStorageService,
