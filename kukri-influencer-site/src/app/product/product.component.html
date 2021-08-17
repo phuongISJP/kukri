@@ -1,7 +1,7 @@
 <div class="product-form" *ngIf="product">
   <div class="content">
     <div class="text-center">
-      <img class="product-img" [src]="product.imageUrl" (click)="onNavigate()" missingImageResolver />
+      <img id="product-img" class="product-img" [class.creative-image]="isCreative" [src]="product.imageUrl" (click)="onNavigate()" missingImageResolver />
       <img [src]="product.impressionUrl" width="1px" height="1px" />
     </div>
     <div class="container" *ngIf="product.price">
@@ -26,7 +26,7 @@
     </div>
   </div>
 </div>
-<div class="bg-white product-footer">
+<div id="product-footer" class="bg-white product-footer">
   <div class="product-button-area">
     <button type="button" class="product-buttons product-button-item" (click)="onNavigate()">
       Buy now
