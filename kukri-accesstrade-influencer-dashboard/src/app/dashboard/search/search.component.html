@@ -71,7 +71,7 @@
                 <div class="inner bg-white relative flex-rows d-flex">
                     <div class="cat-side flex-fill input-group-prepend">
                         <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
-                            <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
+                            <sort-drop-down *ngIf="!isSearching" [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
                         </ul>
                     </div>
                     <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
@@ -182,7 +182,7 @@
                     </div>
                     <div class="buttonCont fixed-bottom">
                         <div class="share-cont bg-white max-mob-size p-3 mx-auto">
-                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
+                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"Go back Home" | translate}}</a>
                         </div>
                     </div>
                 </div>
