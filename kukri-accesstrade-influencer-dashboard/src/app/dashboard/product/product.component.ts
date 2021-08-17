@@ -52,7 +52,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     buyToEarn() {
         if ( this.productDetails.isAffiliated ) {
-            this.openProductLandingUrl( this.productDetails.landingUrl );
+            this.openProductLandingUrl( this.productDetails.clickUrl );
         } else {
             this.applyCampaign( url => {
                 const newTab = window.open();
