@@ -2,6 +2,7 @@ import { Input, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { forkJoin } from "rxjs";
 import { BaseComponent, CampaignService, CreativeService, CreativeSummary, ProductService, SiteService } from "src/app/shared";
+import { initialize as initializeScript } from './category-initial-script';
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;
@@ -38,6 +39,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
           this.brands.set(brand.name, brand.imageUrl);
         });
         this.hideLoader();
+        this.initScript();
       });
     }
 
@@ -47,5 +49,9 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
 
     redirectCreative(creativeId: string) {
       this.router.navigateByUrl(`/dashboard/details/${creativeId}`);
+    }
+    
+    initScript() {
+      initializeScript();
     }
 }
