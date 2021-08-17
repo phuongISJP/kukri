@@ -104,7 +104,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
                 this.isShowCreative = this.creatives.length > 0;
                 this.isShowProduct = this.products.length > 0;
                 this.isSearching = false;
-                this.changeDefaultSortBy(this.isShowProduct);
+                this.changeDefaultSortBy(this.isShowProduct, this.isShowCreative);
                 this.initScript();
                 this.hideLoader();
         } );
@@ -170,8 +170,8 @@ export class SearchComponent extends BaseComponent implements OnInit {
         }
     }
 
-    changeDefaultSortBy(isShowProduct: boolean) {
-        if(!isShowProduct && this.sortBy == sortBys.PRICE.name) {
+    changeDefaultSortBy(isShowProduct: boolean, isShowCreative: boolean) {
+        if(isShowCreative && !isShowProduct && this.sortBy == sortBys.PRICE.name) {
             this.sortBy = sortBys.DEFAULT.name;
             this.localStorageService.setItem( localStorageName.sortBy, sortBys.DEFAULT.name );
         }
