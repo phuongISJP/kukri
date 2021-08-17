@@ -1,14 +1,13 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { apiParamSeparator, localStorageName} from '../../constants';
+import { Observable } from 'rxjs';
+import { apiParamSeparator} from '../../constants';
 import { ApiService } from '../common/api.service';
 import { ProductDetails } from '../../models';
-import { LocalStorageService } from '../common';
 
 @Injectable()
 export class ProductService {
 
-    constructor( private apiService: ApiService, private localStorageService: LocalStorageService ) { }
+    constructor( private apiService: ApiService ) { }
 
     findProductDetails( siteId: string, productId: string ): Observable<ProductDetails> {
         return this.apiService.getData(`/v1/publishers/me/sites/${siteId}/products/detail/${productId}`);
