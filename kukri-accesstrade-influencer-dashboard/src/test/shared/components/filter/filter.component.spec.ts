@@ -114,7 +114,6 @@ describe( 'FilterComponent', () => {
         underTest.selectedCategories = [];
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( 'selectedBrand', 'undefined' ).and.returnValue(Observable.of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub;
 
         // when
         underTest.getProductCategories();
@@ -123,7 +122,6 @@ describe( 'FilterComponent', () => {
         expect( productCategories ).toEqual( underTest.productCategories );
         expect( productCategoriesTags ).toEqual( underTest.productCategoriesTags );
         expect( productCategoriesSearched ).toEqual( underTest.productCategoriesSearched );
-        expect( underTest.initScript ).toHaveBeenCalled();
     });
 
     it( 'Method getBrands SHOULD get brands of specify category WHEN selected campaign category is specify', () => {
@@ -135,7 +133,6 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(currentSiteId);
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( Observable.of( campaignCategories ) );
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, 'ECOMMERCE' ).and.returnValue(Observable.of(["Category1", "Category2"]));
-        spyOn( underTest, 'initScript' ).and.stub;
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         
         // when
@@ -156,7 +153,6 @@ describe( 'FilterComponent', () => {
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(Observable.of(campaignCategories));
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, undefined ).and.returnValue(Observable.of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub;
 
         // when
         underTest.getBrands();

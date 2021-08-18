@@ -1,10 +1,9 @@
 import { MAIN_CATEGORY_TYPE } from './../../constants/category';
-import { ALL, CategoryFilter, FilterRequest, MAX_PRICE_DEFAULT } from './../../models/filter/category-filter.model';
-import { AfterViewInit, Component, OnInit } from '@angular/core';
+import { ALL, CategoryFilter, FilterRequest } from './../../models/filter/category-filter.model';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignService, LocalStorageService, ProductService, SiteService } from '../../services';
-import { initialize as initializeScript } from './filter-initial-script';
-import { commaJoining, localStorageName, mainCategoryType } from '../../constants';
+import { CampaignService, SiteService } from '../../services';
+import { commaJoining, mainCategoryType } from '../../constants';
 import { forkJoin } from 'rxjs';
 
 @Component( {
@@ -100,7 +99,6 @@ export class FilterComponent implements OnInit {
         }
         this.getProductCategoriesTags();
         this.productCategoriesSearched = this.productCategories;
-        this.initScript();
     }
 
     getBrands() {
@@ -199,10 +197,6 @@ export class FilterComponent implements OnInit {
             this.productCategories.forEach( category => category.checked = false );
         }
     }
-
-    initScript() {
-      initializeScript();
-    }
     
     private getFilterRequest(): FilterRequest {
         const filterRequest = new FilterRequest(null, null, null, null);
@@ -215,13 +209,14 @@ export class FilterComponent implements OnInit {
         }
         const minPriceValue = Number.parseInt(this.minPrice);
         const maxPriceValue = Number.parseInt(this.maxPrice);
-        if (minPriceValue <= maxPriceValue) {
-            if (this.minPrice !== '0' && !Number.isNaN(minPriceValue)) {
-                filterRequest.minPrice = minPriceValue;
-            }
-            if (this.maxPrice !== '0' && !Number.isNaN(maxPriceValue)) {
-                filterRequest.maxPrice = maxPriceValue;
-            }
+        if (this.minPrice !== '0' && !Number.isNaN(minPriceValue)) {
+            filterRequest.minPrice = minPriceValue;
+        }
+        if (this.maxPrice !== '0' && !Number.isNaN(maxPriceValue)) {
+            filterRequest.maxPrice = maxPriceValue;
+        }
+        if ( filterRequest.minPrice > filterRequest.maxPrice ) {
+            filterRequest.maxPrice = null;
         }
         return filterRequest;
     }
