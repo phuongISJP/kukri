@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewEncapsulation } from '@angular/core';
 import { CreativeService, LocalizationService, SiteService } from '../../../../../shared/services';
 import {
     AcceptedUrls,
@@ -8,17 +8,20 @@ import {
     CreativeLinks,
     AdditionalSubId,
     SubIdErrorMessage,
-    Item
+    Item,
+    ItemGroup
 } from '../../../../../shared/models';
 import {
     defaultAcceptedLandingUrlsPattern,
     siteSubIdLimit,
     ADDITIONAL_SUB_ID
-    
+
 } from '../../../../../shared/constants';
+import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
 @Component( {
     templateUrl: 'list-custom-creatives.component.html',
-    styleUrls: ['list-custom-creatives.component.css']
+    styleUrls: ['list-custom-creatives.component.css'],
+    encapsulation: ViewEncapsulation.None
 } )
 
 export class ListCustomCreativesComponent {
@@ -28,8 +31,11 @@ export class ListCustomCreativesComponent {
     hasInvalidSubId = false;
     campaignId: number;
     siteId: number;
+    isCustomCreativeAvailable: boolean;
     newCustomCreative: CustomCreative = new CustomCreative();
     selectedCustomCreative: CustomCreative = new CustomCreative();
+    originalCreatives: ItemGroup[] = [];
+    selectedOriginalCreative: Item;
     copiedLink: string;
     customCreatives: CustomCreative[] = [];
     subIdTabSelected: number = 0;
@@ -62,6 +68,13 @@ export class ListCustomCreativesComponent {
         this.isCreativeLinksDisplay = false;
         this.creativeLinks = new CreativeLinks();
         this.siteId = this.siteService.getCurrentSiteId();
+
+        if (!this.isCustomCreativeAvailable) {
+            this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
+                this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
+            });
+        }
+
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
@@ -123,7 +136,12 @@ export class ListCustomCreativesComponent {
         this.selectedCustomCreative = customCreative;
         this.showCreativeLinksModal();
     }
-    
+
+    generateByOriginalCreative( creativeNameValidation: boolean ) {
+        this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
+        this.generate(null, creativeNameValidation, null);
+    }
+
     generate( landingUrlValidation: boolean, creativeNameValidation: boolean, imageUrlValidation: boolean ) {
         if( !this.validate( landingUrlValidation, creativeNameValidation, imageUrlValidation ) ){
             this.isLoading = true;
@@ -295,6 +313,10 @@ export class ListCustomCreativesComponent {
         } );
     }
 
+    onOriginalCreativeChanged(selectedOriginalCreative) {
+        this.selectedOriginalCreative = selectedOriginalCreative;
+    }
+
     private showFailedAlert() {
         this.alertFailSwitch = !this.alertFailSwitch;
     }
@@ -305,7 +327,6 @@ export class ListCustomCreativesComponent {
 
     private closeCreativeLinks() {
         this.isCreativeLinksDisplay = false;
-        
     }
 
     private showCreativeLinksModal() {

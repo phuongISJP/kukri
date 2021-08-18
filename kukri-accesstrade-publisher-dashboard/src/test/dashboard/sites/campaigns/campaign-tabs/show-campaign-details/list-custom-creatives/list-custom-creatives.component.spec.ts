@@ -1,12 +1,13 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import {
-    CreativeService, CustomCreative, LocalizationService, SiteService, SubIdGroup, ListCustomCreativesComponent, SubId, AcceptedUrls, ADDITIONAL_SUB_ID, SubIdErrorMessage, AdditionalSubId
+    CreativeService, CustomCreative, LocalizationService, SiteService, SubIdGroup, ListCustomCreativesComponent, SubId, AcceptedUrls, ADDITIONAL_SUB_ID, SubIdErrorMessage, AdditionalSubId, Item
 } from '../../../../../../../app';
 
 import { Assert } from '../../../../../../assert';
 import { MatTabChangeEvent } from '@angular/material';
 import { AcceptedUrl } from './../../../../../../../app/shared/models/campaigns/creatives/accepted-url.model';
+import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
 class MockCreativeService {
     listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
         return null;
@@ -17,6 +18,10 @@ class MockCreativeService {
     }
 
     generateCustomCreative( siteId: number, campaignId: number , newCustomCreative: CustomCreative ): Observable<any> {
+        return null;
+    }
+
+    listOriginalCreatives( siteId: number, campaignId: number ): Observable<any> {
         return null;
     }
 }
@@ -39,7 +44,7 @@ class MockLocalizationService {
 
 describe( 'ListCustomCreativesComponent Test', () => {
     let underTest: ListCustomCreativesComponent;
-    const mockcreativeService = new MockCreativeService();
+    const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockLocalizationService = new MockLocalizationService();
     const maxLegthErrorMessage: string = 'Length should be less than 64 chars';
@@ -47,7 +52,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
-                { provide: CreativeService, useValue: mockcreativeService },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: LocalizationService, useValue: MockLocalizationService },
             ]
@@ -196,7 +201,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const errorMessages = new Set<SubIdErrorMessage>();
         underTest.errorMessages = errorMessages;
         spyOn( underTest, 'validatorAllFieldSubIdTabs' ).withArgs( landingUrlValidation, creativeNameValidation, imageUrlValidation ).and.returnValue( errorMessages );
-        
+
         // when
         const actual = underTest.validate( landingUrlValidation, creativeNameValidation, imageUrlValidation );
 
@@ -233,14 +238,14 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const creativeNameValidation = true;
         const imageUrlValidation = true;
         spyOn( underTest, 'validate' ).and.returnValue( true )
-        spyOn( mockcreativeService, 'generateCustomCreative' ).and.stub( );
+        spyOn( mockCreativeService, 'generateCustomCreative' ).and.stub( );
         spyOn( underTest, 'setAdditionalSubIdsItem' ).and.stub();
 
         // when
         underTest.generate( landingUrlValidation, creativeNameValidation, imageUrlValidation );
 
         // then
-        expect( mockcreativeService.generateCustomCreative ).not.toHaveBeenCalled( );
+        expect( mockCreativeService.generateCustomCreative ).not.toHaveBeenCalled( );
         expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.utms );
         expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.targets );
         expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.opts );
@@ -254,8 +259,8 @@ describe( 'ListCustomCreativesComponent Test', () => {
         spyOn( underTest, 'validate' ).and.returnValue(false);
         const customCreative:CustomCreative = new CustomCreative();
         const customCreatives: CustomCreative[] = [];
-        spyOn( mockcreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
-        spyOn( mockcreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
+        spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
         const setAdditionalSubIdsItemSpyOn = spyOn( underTest, 'setAdditionalSubIdsItem' );
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.utms ).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.targets ).and.stub();
@@ -404,9 +409,10 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const acceptedUrls: AcceptedUrls = {"landingUrls": landingUrls, "imageUrls": imageUrls};
         const siteId: number = 100;
         const subIdGroups: SubIdGroup =  new SubIdGroup();
+        underTest.isCustomCreativeAvailable = true;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
-        spyOn( mockcreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
-        spyOn( mockcreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
+        spyOn( mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn( mockSiteService, 'listSubIds' ).and.returnValue(Observable.of(subIdGroups));
         spyOn( underTest, 'setDefaultLabelCustomSubIds' ).and.stub();
 
@@ -420,8 +426,8 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.acceptedUrls ).not.toBeNull();
         expect( underTest.subIds ).not.toBeNull();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockcreativeService.listCustomCreatives ).toHaveBeenCalledWith(siteId, underTest.campaignId );
-        expect( mockcreativeService.getCustomCreativeAcceptedUrls ).toHaveBeenCalledWith(siteId, underTest.campaignId );
+        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith(siteId, underTest.campaignId );
+        expect( mockCreativeService.getCustomCreativeAcceptedUrls ).toHaveBeenCalledWith(siteId, underTest.campaignId );
         expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( siteId );
         expect( underTest.setDefaultLabelCustomSubIds ).toHaveBeenCalled();
     });
@@ -431,19 +437,27 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const siteId = 101;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         const error = new Error();
-        spyOn( mockcreativeService, 'listCustomCreatives' ).and.returnValue( Observable.throw( error ) );
+        const originalCreative = new OriginalCreativeDetails();
+        originalCreative.name = "name";
+        originalCreative.landingUrl = "landingUrl";
+        const originalCreatives: OriginalCreativeDetails[] = [originalCreative];
+        underTest.isCustomCreativeAvailable = false;
+        spyOn( mockCreativeService, 'listOriginalCreatives' ).and.returnValue(Observable.of(originalCreatives));
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'setDefaultLabelCustomSubIds').and.stub();
-        spyOn( mockcreativeService, 'getCustomCreativeAcceptedUrls' ).and.stub();
+        spyOn( mockCreativeService, 'getCustomCreativeAcceptedUrls' ).and.stub();
         spyOn( mockSiteService, 'listSubIds' ).and.stub();
-        
+
+
         // when
         underTest.ngOnInit();
 
         // then
+        expect( underTest.originalCreatives.length ).toBe( 1 );
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockcreativeService.listCustomCreatives ).toHaveBeenCalledWith( siteId, underTest.campaignId );
+        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith( siteId, underTest.campaignId );
         expect( underTest.isLoading ).toBe( false );
-        expect( mockcreativeService.getCustomCreativeAcceptedUrls ).not.toHaveBeenCalled();
+        expect( mockCreativeService.getCustomCreativeAcceptedUrls ).not.toHaveBeenCalled();
         expect( mockSiteService.listSubIds ).not.toHaveBeenCalled();
         expect( underTest.setDefaultLabelCustomSubIds ).not.toHaveBeenCalled();
     } );
@@ -541,7 +555,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
         addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `name: ${requiredErrorMessage}`).and.stub();
         addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `value: ${characterErrorMessage}`).and.stub();
-        
 
         //  when
         underTest.addCustomSubIdsMessage();
@@ -552,7 +565,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('มเปญที่ได้รับ');
         expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `name: ${requiredErrorMessage}`);
         expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `value: ${characterErrorMessage}`);
-        
     } );
 
     it('Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has name is a character not allowed and value has empty', () => {
@@ -569,7 +581,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
         addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `value: ${requiredErrorMessage}`).and.stub();
         addSubIdErrorMessageSpyOn.withArgs(tabName, 'label1', `name: ${characterErrorMessage}`).and.stub();
-        
 
         //  when
         underTest.addCustomSubIdsMessage();
@@ -580,7 +591,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('มเปญที่ได้รับ');
         expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `value: ${requiredErrorMessage}`);
         expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith(tabName, 'label1', `name: ${characterErrorMessage}`);
-        
     } );
 
     it('Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has name is valid and value is valid', () => {
@@ -592,7 +602,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         getErrorMessageBySpyOn.withArgs('name1').and.returnValue('');
         getErrorMessageBySpyOn.withArgs('value1').and.returnValue('');
         spyOn( underTest, 'addSubIdErrorMessage' ).and.stub();
-        
 
         //  when
         underTest.addCustomSubIdsMessage();
@@ -604,7 +613,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.getErrorMessageBy ).toHaveBeenCalledWith('value1');
         expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
         expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
-        
     } );
 
     it('Method validatorAllFieldSubIdTabs SHOULD work correctly WHEN called', () => {
@@ -621,7 +629,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         addAdditionalSubIdsMessageSpyOn.withArgs( underTest.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL ).and.stub( );
         addAdditionalSubIdsMessageSpyOn.withArgs( underTest.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL ).and.stub( );
         spyOn( underTest, 'addCustomSubIdsMessage' ).and.stub( );
-        
 
         // when
         underTest.validatorAllFieldSubIdTabs( landingUrlValidation, creativeNameValidation, imageUrlValidation );
@@ -655,7 +662,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         // given
         let input = '{}_++_{}-[]()[]()'
 
-        // when 
+        // when
         let actual = underTest.validatorCharacterOfSubId(input);
 
         // then
@@ -666,11 +673,25 @@ describe( 'ListCustomCreativesComponent Test', () => {
         // given
         let input = 'ký tự không phải english'
 
-        // when 
+        // when
         let actual = underTest.validatorCharacterOfSubId(input);
-        
+
         // then
         expect(actual).toBeTruthy();
+    } );
+
+    it('Method generateByOriginalCreative SHOULD set correct url and call generate WHEN called', () => {
+        // given
+        const item = new Item( "name", "landingPageUrl" );
+        underTest.selectedOriginalCreative = item;
+        spyOn( underTest, 'generate' ).and.stub();
+
+        // when
+        let actual = underTest.generateByOriginalCreative( true );
+
+        // then
+        expect( underTest.newCustomCreative.landingUrl ).toEqual( item.value.toString() );
+        expect( underTest.generate ).toHaveBeenCalledWith( null, true, null );
     } );
 
     function initSubIds(): Array<SubId> {

@@ -42,7 +42,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
         private creativeService: CreativeService,
         private siteService: SiteService,
         private translate: TranslateService,
-        protected localStorageService: LocalStorageService) { 
+        protected localStorageService: LocalStorageService) {
         super(localStorageService);
     }
 
@@ -102,6 +102,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
 
         if ( this.selectedCampaignTab == this.campaignTab.customCreatives ) {
             ( componentRef.instance ).newCustomCreative = this.newCustomCreative;
+            ( componentRef.instance ).isCustomCreativeAvailable = this.isCustomCreativeAvailable;
         }
 
         if ( this.selectedCampaignTab == this.campaignTab.details ) {

@@ -13,6 +13,7 @@ import {
     AcceptedUrls, 
     ProductFeed,
     QuickLink } from '../../models';
+import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 
 @Injectable()
 export class CreativeService {
@@ -34,10 +35,14 @@ export class CreativeService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom` );
     }
 
+    listOriginalCreatives( siteId: number, campaignId: number ): Observable<OriginalCreativeDetails[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/original` );
+    }
+
     generateCustomCreative( siteId: number, campaignId: number, customCreative: CustomCreative ): Observable<{isStatusOk: boolean, data: CustomCreative}> {
         return this.apiService.postDataAndExtractDataWithStatus( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom`, customCreative );
     }
-    
+
     getCustomCreativeAcceptedUrls( siteId: number, campaignId: number ): Observable<AcceptedUrls> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/custom/acceptedurls`);
     }
@@ -53,11 +58,11 @@ export class CreativeService {
             }
         );
     }
-    
+
     listCreativeAvailabilities( siteId: number, campaignId: number ): Observable<Campaign> {
         return this.apiService.getData( `/v1/campaigns/${campaignId}/creatives/special/availability?siteId=${siteId}` );
     }
-    
+
     getProductFeedUrl( siteId: number, campaignId: number ): Observable<ProductFeed> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/productfeed/url` );
     }
