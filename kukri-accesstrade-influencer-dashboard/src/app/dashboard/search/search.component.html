@@ -94,10 +94,10 @@
     <div class="main-content" role="main">
         <div class="container max-mob-size bg-medium-light px-0 pb-5">
             <section class="filter-cont sticky-top sticky-offset1 mb-3">
-                <div class="inner bg-white relative flex-rows d-flex">
+                <div class="inner bg-white relative flex-rows d-flex" *ngIf="!isSearching">
                     <div class="cat-side flex-fill input-group-prepend">
                         <ul class="list-unstyled text-center align-items-center mb-0 d-flex">
-                            <sort-drop-down *ngIf="!isSearching" [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
+                            <sort-drop-down [isShowProduct]="isShowProduct" [isShowCreative]="isShowCreative" [siteId]="siteId" [productSort]="productSort"></sort-drop-down>
                         </ul>
                     </div>
                     <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
