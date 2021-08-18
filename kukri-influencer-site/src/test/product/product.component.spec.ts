@@ -6,6 +6,7 @@ import { ProductComponent } from '../../app/product/product.component';
 import { ProductService } from '../../app/shared/services';
 import { LOGIN_GOOGLE_APP_ID } from '../../app/shared/constants';
 import { Product } from '../../app/shared/models';
+import { not } from '@angular/compiler/src/output/output_ast';
 
 export class MockMeta {
     addTag( tag: any ): any {
@@ -88,6 +89,7 @@ describe( 'ProductComponent Test', () => {
         const product: Product = new Product();
         spyOn( mockProductService, 'getProduct' ).and.returnValue( of( product ) );
         spyOn( underTest, 'prepareHeadTag' ).and.stub();
+        spyOn( underTest, 'alignCreativeImage' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -97,6 +99,7 @@ describe( 'ProductComponent Test', () => {
         // then
         expect( product ).toBe( underTest.product );
         expect( underTest.prepareHeadTag ).toHaveBeenCalled();
+        expect( underTest.alignCreativeImage ).toHaveBeenCalled();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
     }) );
@@ -104,7 +107,6 @@ describe( 'ProductComponent Test', () => {
     it( 'Method prepareProductData SHOULD route not found page WHEN occurred error', fakeAsync(() => {
         // given
         spyOn( mockProductService, 'getProduct' ).and.returnValue( throwError( new Error( '404' ) ) );
-        spyOn( underTest, 'prepareHeadTag' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
