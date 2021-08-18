@@ -10,3 +10,4 @@ export const CATEGORY_NAME_MAP = { "e-commerce": "ECOMMERCE", "financial": "FINA
 
 export const CATEGORY_CREATIVE_SIZE = 1;
 
+export const MAIN_CATEGORY_TYPES = [ "E-Commerce", "Financial", "Others" ];

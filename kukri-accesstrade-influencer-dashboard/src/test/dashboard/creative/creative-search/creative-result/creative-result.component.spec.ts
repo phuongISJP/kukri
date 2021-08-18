@@ -67,7 +67,8 @@ describe( 'CreativeResultComponent', () => {
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue(of(creativeSummaries));
         let campaigns = {"Others" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(of(campaigns));
-
+        spyOn( underTest, 'initScript' ).and.stub();
+        
         // when
         underTest.findData();
         tick();
