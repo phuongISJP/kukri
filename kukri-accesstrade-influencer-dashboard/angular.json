@@ -39,7 +39,8 @@
               "src/assets/css/slick.min.css",
               "src/assets/css/lobibox.min.css",
               "src/assets/css/ion.rangeSlider.min.css",
-              "src/assets/css/main_style.css"
+              "src/assets/css/main_style.css",
+              "src/assets/css/customized_main_style.scss"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.min.js",
