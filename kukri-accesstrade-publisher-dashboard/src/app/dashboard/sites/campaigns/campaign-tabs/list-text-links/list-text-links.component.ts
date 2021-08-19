@@ -48,6 +48,7 @@ export class ListTextLinksComponent {
             this.creativeLinks.trackingTemplate = selectedTextLink.trackingTemplate;
             this.creativeLinks.finalUrl = selectedTextLink.finalUrl;
             this.isCreativeLinksDisplay = true;
+            this.creativeLinks.affiliateLink = selectedTextLink.affiliateLink;
         } else {
             this.showFailedAlert();
         }

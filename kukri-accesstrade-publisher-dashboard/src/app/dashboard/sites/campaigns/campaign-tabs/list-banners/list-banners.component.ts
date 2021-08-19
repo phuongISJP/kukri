@@ -51,6 +51,7 @@ export class ListBannersComponent {
             this.creativeLinks.trackingTemplate = selectedBanner.trackingTemplate;
             this.creativeLinks.finalUrl = selectedBanner.finalUrl;
             this.isCreativeLinksDisplay = true;
+            this.creativeLinks.affiliateLink = selectedBanner.affiliateLink;
         } else {
             this.showFailedAlert();
         }
