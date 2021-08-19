@@ -5,13 +5,13 @@
             <!--Grid list start-->
             <div *ngFor="let creativeSummary of creativeSummaries" class="product-list px-3">
                 <div class="header text-center relative mb-3">
-                    <div class="imgCont py-1 px-2 d-inline-block" (click)="redirectBrand(creativeSummary.brandName)">
+                    <div class="imgCont py-1 px-2 d-inline-block">
                         <img *ngIf="brands.has(creativeSummary.brandName)" [src]="brands.get(creativeSummary.brandName)" alt="">
                         <div *ngIf="!brands.has(creativeSummary.brandName)">{{creativeSummary.brandName}}</div>
                     </div>
                 </div>
                 <div class="row mxm-2">
-                    <div *ngFor="let creative of creativeSummary.creatives" class="list col-12 col-sm-6 mb-3">
+                    <div *ngFor="let creative of creativeSummary.creatives" class="list col-12 col-sm-12 mb-3">
                         <a class="card h-100 d-block" (click)="redirectCreative(creative.documentId)">
                             <div class="imgCont rounded mb-3"><img [src]="creative.imageUrl" alt="" class="card-img"></div>
                             <div class="card-body py-0">
@@ -20,11 +20,16 @@
                         </a>
                     </div>
                 </div>
+                <div class="row mxm-2 text-center">
+                    <div class="col-12 col-sm-12 mb-3">
+                        <a (click)="redirectBrand(creativeSummary.brandName)" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                    </div>
+                </div>
             </div>
             <!--Grid list end-->
         </section>
         <!--Content End-->
-        <div *ngIf="!isShowCreative" class="container max-mob-size bg-medium-light px-0 pb-5">
+        <div *ngIf="isNoResult" class="container max-mob-size bg-medium-light px-0 pb-5">
             <section class="search-result-cont bg-white pt-6">
                 <div class="search-empty py-5">
                     <div class="header text-center px-3 mb-4">

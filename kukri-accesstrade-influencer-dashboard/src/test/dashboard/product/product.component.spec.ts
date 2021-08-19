@@ -192,7 +192,7 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( mockCampaignService.applyCampaigns ).not.toHaveBeenCalledWith();
-        expect( window.open ).toHaveBeenCalledWith( productDetails.landingUrl );
+        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
     });
 
     it( 'Method buyToEarn SHOULD call API WHEN campaign is not affiliated', () => {
@@ -238,21 +238,19 @@ describe( 'ProductComponent', () => {
         });
     });
 
-    it( 'Method processShareUrl SHOULD share url and file WHEN product is creative', () => {
+    it( 'Method processShareUrl SHOULD share url WHEN product is creative', () => {
         // given
         underTest.productDetails = initProductDetails();
-        const expectedShorterUrl: string = 'shorterUrl';
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedShorterUrl) );
+        const expectedUrl: string = underTest.productDetails.landingUrl;
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedUrl) );
         spyOn( underTest, 'share' ).and.stub;
         spyOn( underTest, 'isCreative' ).and.returnValue( true );
-        const file = [new File([], null)];
-        spyOn( underTest, 'convertToFile' ).and.returnValue(file);
 
         // when
         underTest.processShareUrl();
 
         // then
-        expect( underTest.share ).toHaveBeenCalledWith(expectedShorterUrl, file);
+        expect( underTest.share ).toHaveBeenCalledWith(expectedUrl, []);
     });
 
     it( 'Method processShareUrl SHOULD share url WHEN product is not creative', () => {

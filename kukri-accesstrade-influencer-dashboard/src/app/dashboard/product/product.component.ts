@@ -52,7 +52,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     buyToEarn() {
         if ( this.productDetails.isAffiliated ) {
-            this.openProductLandingUrl( this.productDetails.landingUrl );
+            this.openProductLandingUrl( this.productDetails.clickUrl );
         } else {
             this.applyCampaign( url => {
                 const newTab = window.open();
@@ -72,15 +72,14 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     processShareUrl() {
-        this.shorterUrlService.findShorterUrl( this.productDetails.clickUrl, this.productDetails.campaignId )
-        .subscribe( ( shorterUrl: string ) => {
-            if (this.isCreative()) {
-                var file = this.convertToFile(this.productDetails.base64EncodedImage);
-                this.share(shorterUrl, file);
-            } else {
-                this.share(shorterUrl, []);
-            }
-        });
+        if (this.isCreative()) {
+            this.share(this.productDetails.landingUrl, []);
+        } else {
+            this.shorterUrlService.findShorterUrl(this.productDetails.clickUrl, this.productDetails.campaignId)
+                .subscribe((shorterUrl: string) => {
+                    this.share(shorterUrl, []);
+                });
+        }
     }
 
     applyCampaign( next: ( url: string ) => void ) {
@@ -120,20 +119,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
             console.log( 'Error occurs while sharing in: ' + error );
         });
     }
-
-    convertToFile(base64EncodedImage) {
-        if (base64EncodedImage != null) {
-            const byteString = window.atob(base64EncodedImage);
-            const arrayBuffer = new ArrayBuffer(byteString.length);
-            const int8Array = new Uint8Array(arrayBuffer);
-            for (let i = 0; i < byteString.length; i++) {
-                int8Array[i] = byteString.charCodeAt(i);
-            }
-            const blob = new Blob([int8Array], { type: 'image/png' });
-            return [new File([blob], 'image.jpg', {type: 'image/jpeg'})];
-        }
-        return [];
-     }
 
      back() {
          this.location.back();

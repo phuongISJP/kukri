@@ -34,23 +34,12 @@ class MockSiteService {
     }
 }
 
-class MockLocalStorageService {
-    getStringItem(): string { return null; };
-    setItem( key: string, value: any ): void { };
-};
-
-class MockProductService {
-    getMaxPrice( ) {
-    }
-}
 describe( 'FilterComponent', () => {
     let underTest: FilterComponent;
     const mockRouter: MockRouter = new MockRouter();
     const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
-    const mockProductService = new MockProductService();
-    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -58,16 +47,14 @@ describe( 'FilterComponent', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: SiteService, useValue: mockSiteService },
-                { provide: ProductService, useValue: mockProductService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Router, CampaignService, SiteService, ProductService, LocalStorageService],
-        ( route: ActivatedRoute, router: Router, campaignService: CampaignService, siteService: SiteService, productService: ProductService, localStorageService: LocalStorageService ) => {
-            underTest = new FilterComponent( route, router, campaignService, siteService, productService, localStorageService );
+    beforeEach( inject( [ActivatedRoute, Router, CampaignService, SiteService],
+        ( route: ActivatedRoute, router: Router, campaignService: CampaignService, siteService: SiteService ) => {
+            underTest = new FilterComponent( route, router, campaignService, siteService );
         }) );
 
     it( 'Method ngOnInit SHOULD load all data WHEN page is search page', () => {
@@ -76,14 +63,12 @@ describe( 'FilterComponent', () => {
         
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
-        spyOn( underTest, 'getMaxPrice' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.getProductCategories ).toHaveBeenCalled();
-        expect( underTest.getMaxPrice ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD load all data WHEN page is brand page', () => {
@@ -92,7 +77,6 @@ describe( 'FilterComponent', () => {
         spyOn( underTest, 'setValueFromPathParams' ).and.stub();
         spyOn( underTest, 'getBrands' ).and.stub();
         spyOn( underTest, 'getProductCategories' ).and.stub();
-        spyOn( underTest, 'getMaxPrice' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -100,7 +84,6 @@ describe( 'FilterComponent', () => {
         // then
         expect( underTest.getBrands ).toHaveBeenCalled();
         expect( underTest.getProductCategories ).not.toHaveBeenCalled();
-        expect( underTest.getMaxPrice ).toHaveBeenCalled();
 
     });
 
@@ -114,7 +97,6 @@ describe( 'FilterComponent', () => {
         underTest.selectedCategories = [];
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( 'selectedBrand', 'undefined' ).and.returnValue(Observable.of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub;
 
         // when
         underTest.getProductCategories();
@@ -123,7 +105,6 @@ describe( 'FilterComponent', () => {
         expect( productCategories ).toEqual( underTest.productCategories );
         expect( productCategoriesTags ).toEqual( underTest.productCategoriesTags );
         expect( productCategoriesSearched ).toEqual( underTest.productCategoriesSearched );
-        expect( underTest.initScript ).toHaveBeenCalled();
     });
 
     it( 'Method getBrands SHOULD get brands of specify category WHEN selected campaign category is specify', () => {
@@ -135,7 +116,6 @@ describe( 'FilterComponent', () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(currentSiteId);
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( Observable.of( campaignCategories ) );
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, 'ECOMMERCE' ).and.returnValue(Observable.of(["Category1", "Category2"]));
-        spyOn( underTest, 'initScript' ).and.stub;
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         
         // when
@@ -156,7 +136,6 @@ describe( 'FilterComponent', () => {
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(Observable.of(campaignCategories));
         spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, undefined ).and.returnValue(Observable.of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
-        spyOn( underTest, 'initScript' ).and.stub;
 
         // when
         underTest.getBrands();

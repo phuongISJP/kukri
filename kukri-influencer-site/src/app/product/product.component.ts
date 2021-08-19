@@ -1,11 +1,11 @@
-import { Component, OnInit, Inject } from '@angular/core';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LOGIN_GOOGLE_APP_ID } from '../shared/constants';
 import { BaseComponent } from '../shared/components';
 import { ProductService } from '../shared/services';
 import { Product } from '../shared/models';
 import { Meta, Title } from '@angular/platform-browser';
-import { DOCUMENT } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 
 @Component( {
     selector: 'app-product',
@@ -18,6 +18,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     countryCode: string;
 
     public constructor( @Inject( DOCUMENT ) private document: any,
+        @Inject(PLATFORM_ID) private platformId: any,
         private route: ActivatedRoute,
         private productService: ProductService,
         private router: Router,
@@ -38,6 +39,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.productService.getProduct( subdomain, productId, countryCode ).subscribe(( product: Product ) => {
             this.product = product;
             this.prepareHeadTag();
+            this.alignCreativeImage();
             this.hideLoader();
         }, error => {
             this.router.navigate( ['/not-found'] );
@@ -75,5 +77,39 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     onNavigate() {
         window.open( this.product.trackingUrl );
+    }
+
+    get isCreative() {
+        return this.product && this.product.price === 0;
+    }
+
+    alignCreativeImage() {
+        if ( this.isCreative && isPlatformBrowser( this.platformId ) ) {
+            this.waitForElementsToBeRendered( ['product-img', 'product-footer'], () => {
+                const image = window.document.getElementById( 'product-img' );
+                const footer = window.document.getElementById( 'product-footer' );
+                if ( image && footer ) {
+                    const imageHeight = image.clientHeight;
+                    const footerHeight = footer.clientHeight;
+                    const windowHeight = window.innerHeight;
+                    const marginTop = ( windowHeight - footerHeight - imageHeight ) / 2;
+                    image.style.marginTop = marginTop + "px";
+                }
+            });
+        }
+    }
+
+    waitForElementsToBeRendered( ids: string[], next ) {
+        let retries = 0;
+        const interval = setInterval(() => {
+            retries++;
+            if ( retries > 50 ) {
+                clearInterval( interval );
+            }
+            if ( ids.every( id => !!window.document.getElementById( id ) ) ) {
+                clearInterval( interval );
+                next();
+            }
+        }, 100 )
     }
 }

@@ -26,7 +26,7 @@ export class CreativeSearchComponent {
 
   initCategoryTypes() {
     this.campaignCategoryTypes = [];
-    const categoryByPath = this.router.url.split('/').pop().split('?')[0]
+    const categoryByPath = this.router.url.split('/').pop().split('?')[0];
     for (const index in mainCategoryType) {
       const categoryType = mainCategoryType[index];
       this.campaignCategoryTypes.push(categoryType);
@@ -47,15 +47,27 @@ export class CreativeSearchComponent {
 
   redirectSearch(keyword: string) {
     let searchKeyword = keyword;
-    if (!keyword) {
-      searchKeyword = null;
+    if ( this.selectedCampaignCategoryType === mainCategoryType.ECOMMERCE ) {
+      if (keyword) {
+        this.router.navigate(['dashboard/search'], {
+          queryParams: {
+            keyword: keyword,
+            campaignCategoryType: this.selectedCampaignCategoryTypeIndex,
+            categoryPage: 1
+          }
+        });   
+      }
+    } else {
+      if ( !keyword ) {
+        searchKeyword = null;
+      }
+      this.router.navigate([], {
+        queryParams: {
+          keyword: searchKeyword
+        },
+        replaceUrl: true
+      });
     }
-    this.router.navigate([], {
-      queryParams: {
-        keyword: searchKeyword
-      },
-      replaceUrl: true
-    });   
   }
 
   back() {

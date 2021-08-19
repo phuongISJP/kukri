@@ -6,5 +6,8 @@ export module mainCategoryType {
 
 export const MAIN_CATEGORY_TYPE = { "ECOMMERCE": "E-Commerce", "FINANCIAL": "Financial", "OTHERS": "Others"};
 
-export const CATEGORY_NAME_MAP = { "e-commerce": "ECOMMERCE", "financial": "FINANCIAL", "others": "OTHERS" }
+export const CATEGORY_NAME_MAP = { "e-commerce": "ECOMMERCE", "financial": "FINANCIAL", "others": "OTHERS" };
 
+export const CATEGORY_CREATIVE_SIZE = 1;
+
+export const MAIN_CATEGORY_TYPES = [ "E-Commerce", "Financial", "Others" ];
