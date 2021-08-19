@@ -119,14 +119,23 @@ export class BaseComponent implements OnInit {
 
     addKeyword() {
         this.inputKeyword = this.inputKeyword.trim();
-        if ( this.inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( this.inputKeyword ) < 0 && this.inputKeyword.length != 0 ) {
-            this.brandBiddingSettingsDetails.keywords.push( this.inputKeyword );
-        }
+        this.inputKeyword.split('\n').forEach(keywordsByNewLine => {
+            keywordsByNewLine.trim().split(',').forEach(keywordsByComma => {
+                const inputKeyword = keywordsByComma.trim();
+                if ( inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( inputKeyword ) < 0 && inputKeyword.length > 0 ) {
+                    this.brandBiddingSettingsDetails.keywords.push( inputKeyword );
+                }
+            });
+        });
         this.inputKeyword = '';
     }
 
     isEnableAddButton() {
         return this.inputKeyword.trim().length != 0;
+    }
+
+    removeKeywords() {
+        this.brandBiddingSettingsDetails.keywords = [];
     }
 
     isValid() {
