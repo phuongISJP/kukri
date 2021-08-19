@@ -52,6 +52,7 @@ export class ListBannersComponent {
             this.creativeLinks.finalUrl = selectedBanner.finalUrl;
             this.creativeLinks.isGoogleAdsUrlsVisible = selectedBanner.isGoogleAdsUrlsVisible;
             this.isCreativeLinksDisplay = true;
+            this.creativeLinks.affiliateLink = selectedBanner.affiliateLink;
         } else {
             this.showFailedAlert();
         }

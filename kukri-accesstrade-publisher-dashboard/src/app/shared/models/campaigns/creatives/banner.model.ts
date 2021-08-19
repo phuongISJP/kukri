@@ -9,6 +9,7 @@ export class Banner {
     trackingTemplate: string;
     finalUrl: string;
     isGoogleAdsUrlsVisible: boolean = false;
+    affiliateLink: string;
 
     constructor() { }
 }
