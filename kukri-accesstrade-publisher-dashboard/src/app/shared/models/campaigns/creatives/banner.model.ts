@@ -8,8 +8,8 @@ export class Banner {
     imageLink: string;
     trackingTemplate: string;
     finalUrl: string;
-    affiliateLink: string;
     isGoogleAdsUrlsVisible: boolean = false;
+    affiliateLink: string;
 
     constructor() { }
 }

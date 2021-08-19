@@ -47,12 +47,12 @@ export class ListBannersComponent {
         if ( isSelected ) {
             this.creativeLinks = new CreativeLinks();
             this.creativeLinks.title = selectedBannerGroup.name;
-            this.creativeLinks.affiliateLink = selectedBanner.affiliateLink;
             this.creativeLinks.imageLink = selectedBanner.imageLink;
             this.creativeLinks.trackingTemplate = selectedBanner.trackingTemplate;
             this.creativeLinks.finalUrl = selectedBanner.finalUrl;
             this.creativeLinks.isGoogleAdsUrlsVisible = selectedBanner.isGoogleAdsUrlsVisible;
             this.isCreativeLinksDisplay = true;
+            this.creativeLinks.affiliateLink = selectedBanner.affiliateLink;
         } else {
             this.showFailedAlert();
         }
