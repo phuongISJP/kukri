@@ -5,9 +5,11 @@ import {
     availableLanguages,
     EMPTY,
     localStorageName,
-    siteStatus
+    siteStatus,
+    ResponseStatusCodes
 } from '../shared/constants';
 import { SignIn, Site } from '../shared/models';
+import { Response } from "@angular/http";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -18,6 +20,7 @@ export class SignInComponent {
     account: SignIn = new SignIn();
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
+    isSystemError: boolean = false;
     isRemembered: boolean = false;
     langAvailable: {};
 
@@ -57,8 +60,12 @@ export class SignInComponent {
                 this.jwtService.loadAuthInfo();
                 this.setCurrentSite();
             },
-            error => {
-                this.isAccountAuthFailed = true;
+            ( error: Response ) => {
+                if ( error.status == ResponseStatusCodes.unAuthorized ) {
+                    this.isAccountAuthFailed = true;
+                } else {
+                    this.isSystemError = true;
+                }
                 this.isLoading = false;
             }
         );
