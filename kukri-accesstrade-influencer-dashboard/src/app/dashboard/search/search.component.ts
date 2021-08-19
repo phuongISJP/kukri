@@ -156,8 +156,10 @@ export class SearchComponent extends BaseComponent implements OnInit {
         }
         this.router.navigate([], {
             relativeTo: this.route,
-            queryParams: { brand: switchBrand },
-            queryParamsHandling: 'merge',
+            queryParams: { keyword: this.keyword,
+                brand: switchBrand,
+                brandPage: this.isBrandPage,
+                campaignCategoryType: this.campaignCategoryType },
             replaceUrl: true
           });
     }
@@ -194,8 +196,9 @@ export class SearchComponent extends BaseComponent implements OnInit {
     selectMainCategoryType(type: string) {
         this.router.navigate([], {
             relativeTo: this.route,
-            queryParams: { campaignCategoryType: CATEGORY_NAME_MAP[type.toLowerCase()] },
-            queryParamsHandling: 'merge',
+            queryParams: { campaignCategoryType: CATEGORY_NAME_MAP[type.toLowerCase()],
+                keyword: this.searchedKeyword,
+                categoryPage: this.isCategoryPage },
             replaceUrl: true});
     }
 
