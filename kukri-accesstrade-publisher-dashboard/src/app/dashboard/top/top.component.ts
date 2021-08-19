@@ -117,7 +117,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.checkSite();
     this.endApplyCampaignTutorial();
     forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-        this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
             this.popUpNotifications = data[0];
