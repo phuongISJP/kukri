@@ -54,7 +54,6 @@ export class FilterComponent implements OnInit {
             }
             if ( queryParams.brand ) {
                 this.selectedBrand = queryParams.brand;
-                this.showCategoryAndPrice = true;
             }
             if ( queryParams.campaignCategoryType ) {
                 this.selectedCampaignCategoryType = queryParams.campaignCategoryType;
@@ -90,6 +89,7 @@ export class FilterComponent implements OnInit {
         }
         this.getProductCategoriesTags();
         this.productCategoriesSearched = this.productCategories;
+        this.setShowCategoryAndPrice();
     }
 
     getBrands() {
