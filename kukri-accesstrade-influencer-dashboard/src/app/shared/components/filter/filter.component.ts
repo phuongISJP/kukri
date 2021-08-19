@@ -57,11 +57,6 @@ export class FilterComponent implements OnInit {
             }
             if ( queryParams.campaignCategoryType ) {
                 this.selectedCampaignCategoryType = queryParams.campaignCategoryType;
-                if( this.selectedCampaignCategoryType  !== "ECOMMERCE" ) {
-                    this.showCategoryAndPrice = false;
-                } else {
-                    this.showCategoryAndPrice = true;
-                }
             }
             if ( queryParams.minPrice ) {
                 this.selectedMinPrice = queryParams.minPrice;
@@ -94,6 +89,7 @@ export class FilterComponent implements OnInit {
         }
         this.getProductCategoriesTags();
         this.productCategoriesSearched = this.productCategories;
+        this.setShowCategoryAndPrice();
     }
 
     getBrands() {
