@@ -1628,39 +1628,23 @@ describe( "Test TopComponent: ", () => {
         })
     });
 
-    it( "Method checkOnboardingTaskProgress SHOULD call updateOnboardingStatus method WHEN onboarding status is not affiliate link retrieved and creative is accessed", () => {
-            // given
-            underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
-            const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-            onboardingTaskProgress.isCreativeAccessed = true;
-            underTest.onboardingTaskProgress = onboardingTaskProgress;
-            spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue(of(onboardingTaskProgress));
-            spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
-    
-            // when
-            const actual = underTest.checkOnboardingTaskProgress();
-    
-            // then
-            actual.subscribe(()=>{
-                expect( underTest.updateOnboardingStatus ).toHaveBeenCalled();
-                expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
-            })
-        });
+    it( "Method checkOnboardingTaskProgress SHOULD call setOnboardingProgress and checkOnboardingStatus method and set onboardingTaskProgress WHEN called", () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue(of(onboardingTaskProgress));
+        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
 
-     it( "Method checkOnboardingTaskProgress SHOULD updateOnboardingStatus method and set isShowPublisherOnboardingTaskPanel to true WHEN onboarding task is not completed", () => {
-            // given
-            underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
-            spyOn( underTest, 'updateOnboardingStatus' ).and.stub();
-    
-            // when
-            const actual = underTest.checkOnboardingTaskProgress();
-            
-            // then
-            actual.subscribe(()=>{
-                expect( underTest.updateOnboardingStatus ).not.toHaveBeenCalled();
-                expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeTruthy();
-            });
-        });
+        // when
+        const actual = underTest.checkOnboardingTaskProgress();
+
+        // then
+        actual.subscribe(()=>{
+            expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
+            expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
+            expect( underTest.onboardingTaskProgress ).toEqual( onboardingTaskProgress );
+        })
+    });
 });
 
 function createNotification( id: number,

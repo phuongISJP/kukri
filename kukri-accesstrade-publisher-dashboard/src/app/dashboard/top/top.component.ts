@@ -116,18 +116,18 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
     this.endApplyCampaignTutorial();
-    forkJoin([this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
+    forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
         this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
-        ).flatMap(data => {
+        ).flatMap( data => {
             this.notifications = data[0];
             this.popUpNotifications = data[0];
-            this.popUpNotifications = this.popUpNotifications.filter(notification => {
-                return (notification.style == notificationStyle.popup_onece
-                    && !notification.isViewed) ||
-                    (notification.style == notificationStyle.popup_every_time
-                        && this.localStorageService.getBooleanItem(localStorageName.isReloaded));
+            this.popUpNotifications = this.popUpNotifications.filter( notification => {
+                return ( notification.style == notificationStyle.popup_onece
+                    && !notification.isViewed ) ||
+                    ( notification.style == notificationStyle.popup_every_time
+                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
             });
-            if (this.popUpNotifications.length > 0) {
+            if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
                 if (!this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup) {
                     this.openNotificationDialog();
@@ -136,8 +136,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
-            return this.reportService.getSummaryReport(this.conditions, this.zoneId);
-        }).subscribe((summaryReports: SummaryReports) => {
+            return this.reportService.getSummaryReport( this.conditions, this.zoneId );
+        }).subscribe(( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
             this.isLoading = false;
         }, error => {
