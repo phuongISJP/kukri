@@ -66,5 +66,9 @@ export const initialize = () => {
         maxVal.bind('change keyup paste', function () { //Input max val typed
             onslide.update({ to: this.value });
         });
+                
+        $('.modal').on('shown.bs.modal', function() {
+            $(this).find('[autofocus]').focus();
+        });
     });
 }
