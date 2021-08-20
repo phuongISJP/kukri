@@ -141,9 +141,9 @@ export class CreativeLinksComponent extends TutorialContainingPageBaseComponent 
         this.isGetAnAffiliateLinkPopupAllowed = false;
         this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(()=>{
             this.isLoading = false;
+            this.endApplyCampaignTutorial();
+            this.router.navigate( ['/dashboard'] );
         });
-        this.endApplyCampaignTutorial();
-        this.router.navigate( ['/dashboard'] );
     }
 
     isEnabledGoogleAdsLink() {
