@@ -22,6 +22,7 @@ export class SignInComponent {
     isAccountAuthFailed: boolean = false;
     isSystemError: boolean = false;
     isRemembered: boolean = false;
+    systemErrorMessage: string = '';
     langAvailable: {};
 
     constructor( private authService: AuthService,
@@ -61,10 +62,11 @@ export class SignInComponent {
                 this.setCurrentSite();
             },
             ( error: Response ) => {
-                if ( error.status == ResponseStatusCodes.unAuthorized ) {
+                if ( error.status == ResponseStatusCodes.unauthorized ) {
                     this.isAccountAuthFailed = true;
                 } else {
                     this.isSystemError = true;
+                    this.systemErrorMessage = localStorage.getItem( localStorageName.apiTimestampKey );
                 }
                 this.isLoading = false;
             }

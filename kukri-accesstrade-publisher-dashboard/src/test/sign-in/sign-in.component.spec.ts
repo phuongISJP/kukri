@@ -10,6 +10,10 @@ import {
 } from '../../app/shared/';
 import { Observable } from 'rxjs/Observable';
 import { SignInComponent } from "../../app/sign-in/sign-in.component";
+import {
+    Response,
+    ResponseOptions,
+} from '@angular/http'
 
 export class MockRouter {
     navigate(): void { }
@@ -103,6 +107,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect(underTest.isAccountAuthFailed).toBeFalsy();
+        expect( underTest.isSystemError ).toBeFalsy();
         expect(underTest.isLoading).toBeFalsy();
     });
 
@@ -111,7 +116,9 @@ describe( 'SignInComponent Test', () => {
         underTest.account.name = "Publisher1";
         underTest.account.password = "1134";
         underTest.isRemembered = true;
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 401;
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( responseMock ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
 
@@ -123,6 +130,30 @@ describe( 'SignInComponent Test', () => {
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
         expect( underTest.isAccountAuthFailed ).toBeTruthy();
+        expect( underTest.isSystemError ).toBeFalsy();
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( "Method signIn SHOULD not forward URL WHEN system error occured", () => {
+        // given
+        underTest.account.name = "Publisher1";
+        underTest.account.password = "1134";
+        underTest.isRemembered = true;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 402;
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
+
+        // when
+        underTest.signIn();
+
+        // then
+        expect( mockAuthService.signIn ).toHaveBeenCalled();
+        expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
+        expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
+        expect( underTest.isAccountAuthFailed ).toBeFalsy();
+        expect( underTest.isSystemError).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
