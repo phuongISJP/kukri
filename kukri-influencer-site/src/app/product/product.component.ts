@@ -50,7 +50,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     prepareHeadTag() {
         this.title.setTitle( this.product.name );
         this.meta.addTag( { name: 'robots', content: 'noindex' });
-        this.meta.addTag( { property: 'og:title', content: '[ad] ' + this.product.name });
+        this.meta.addTag( { property: 'og:title', content: this.product.name });
         this.meta.addTag( { property: 'og:type', content: 'website' });
         this.meta.addTag( { property: 'og:url', content: this.getPageUrl() });
         this.meta.addTag( { property: 'og:image', content: this.product.imageUrl });
