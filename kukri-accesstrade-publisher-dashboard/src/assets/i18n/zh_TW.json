@@ -423,6 +423,7 @@
   "Final URL": "最終到達網址",
   "Tracking Template": "追蹤範本",
   "For Google Ads only": "僅限於使用Google Ads的推廣",
+  "Original Creative": "原本的素材",
   "NOTICE: Please set both Tracking Template and Final URL to Google Ads. Only setting Final URL in Google Ads will not work.": "重要注意事項: 請在Google Ads中設定最終到達網址和追蹤範本。僅設定最終到達網址會導致交易追蹤無法正常運作。",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
