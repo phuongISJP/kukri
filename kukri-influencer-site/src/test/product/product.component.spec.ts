@@ -144,7 +144,7 @@ describe( 'ProductComponent Test', () => {
         // then
         expect( mockTitle.setTitle ).toHaveBeenCalledWith( productName );
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { name: 'robots', content: 'noindex' });
-        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:title', content: '[ad] productName' });
+        expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:title', content: 'productName' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:type', content: 'website' });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:url', content: pageUrl });
         expect( mockMeta.addTag ).toHaveBeenCalledWith( { property: 'og:image', content: imageUrl });
