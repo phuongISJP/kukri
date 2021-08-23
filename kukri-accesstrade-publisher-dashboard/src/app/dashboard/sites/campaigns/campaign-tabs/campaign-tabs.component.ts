@@ -34,6 +34,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
     isImageCreativeGroupAvailable: boolean;
     isTextLinksAvailable: boolean;
     isQuickLinkAvailable : boolean;
+    isCjAffiliateCampaign: boolean;
 
     constructor(
         private componentFactoryResolver: ComponentFactoryResolver,
@@ -107,6 +108,14 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
         if ( this.selectedCampaignTab == this.campaignTab.details ) {
             ( componentRef.instance ).isQuickLinkAvailable = this.isQuickLinkAvailable;
         }
+
+        if ( this.selectedCampaignTab != this.campaignTab.details ||
+             this.selectedCampaignTab != this.campaignTab.affiliateLink ||
+             this.selectedCampaignTab == this.campaignTab.textLinks ||
+             this.selectedCampaignTab == this.campaignTab.customCreatives ||
+             this.selectedCampaignTab == this.campaignTab.banners ) {
+                ( componentRef.instance ).isCjAffiliateCampaign = this.isCjAffiliateCampaign;
+             }
     }
 
     showTab( tab: string ) {
