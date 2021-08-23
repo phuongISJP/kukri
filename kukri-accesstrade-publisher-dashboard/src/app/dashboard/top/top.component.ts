@@ -42,6 +42,7 @@ import {
 import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { MatDialog } from '@angular/material/dialog';
+import { map, switchMap } from 'rxjs/operators';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -114,10 +115,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.initConditions();
     this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
     this.checkSite();
-    this.checkAccount();
     this.endApplyCampaignTutorial();
     forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-               this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId()]
+                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
             this.popUpNotifications = data[0];
@@ -129,7 +129,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             });
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
-                this.openNotificationDialog();
+                if (!this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup) {
+                    this.openNotificationDialog();
+                }
             }
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
@@ -276,24 +278,35 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       }
   }
 
-  checkAccount() {
-      this.publisherAccountService.getOnboardingStatus().subscribe(
-          ( currentOnboardingStatus ) => {
-              this.currentOnboardingStatus = currentOnboardingStatus;
+  checkAccount(): Observable<any> {
+    return this.publisherAccountService.getOnboardingStatus().pipe(
+        switchMap((currentOnboardingStatus) => {
+            this.currentOnboardingStatus = currentOnboardingStatus;
+            const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
+            return checkState ? this.checkAccountActivated() : this.checkOnboardingTaskProgress();
+        })
+    )
+}
 
-              if ( onboardingStatus.taskCompleted == this.currentOnboardingStatus ) {
-                  this.isAccountActivated();
-              } else {
-                  this.publisherAccountService.getOnboardingTaskProgress().subscribe(
-                      ( onboardingTaskProgress ) => {
-                          this.onboardingTaskProgress = onboardingTaskProgress;
+checkAccountActivated(): Observable<any>{
+   return this.publisherAccountService.isAccountActivated().pipe(
+        map(res => {
+            this.isShowEmailVerificationPopup = !res;
+            if (this.isShowEmailVerificationPopup) {
+                this.setEmailVerificationPopupConfiguration();
+            }
+        })
+    )
+}
 
-                          this.setOnboardingProgress();
-                          this.checkOnboardingStatus();
-                      });
-              }
-          });
-  }
+checkOnboardingTaskProgress(): Observable<any>{
+    return this.publisherAccountService.getOnboardingTaskProgress().pipe(
+        map(res => {
+            this.onboardingTaskProgress = res;
+            this.setOnboardingProgress();
+            this.checkOnboardingStatus();
+        }));
+}
 
   setOnboardingProgress() {
       this.onboardingProgress = progressForEachTask;
