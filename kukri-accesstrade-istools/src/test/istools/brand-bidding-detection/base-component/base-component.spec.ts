@@ -86,7 +86,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'loadCampaignDetails' ).and.stub();
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
-  
+
         // when
         underTest.ngOnInit();
 
@@ -279,6 +279,29 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.brandBiddingSettingsDetails.keywords ).toEqual( ['nike', 'adidas', 'puma'] );
+    });
+
+    it( 'Method addKeyword SHOULD set correct keywords WHEN given keyword has comma and newline', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true' );
+        underTest.inputKeyword = 'nike, adidas \n puma';
+
+        // when
+        underTest.addKeyword();
+
+        // then
+        expect( underTest.brandBiddingSettingsDetails.keywords ).toEqual( ['nike', 'adidas', 'puma'] );
+    });
+
+    it( 'Method removeKeywords SHOULD remove all keywords WHEN called', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true' );
+
+        // when
+        underTest.removeKeywords();
+
+        // then
+        expect( underTest.brandBiddingSettingsDetails.keywords ).toEqual( [] );
     });
 
     it( 'Method isValid SHOULD return true WHEN detectionStatus is disabled ', () => {

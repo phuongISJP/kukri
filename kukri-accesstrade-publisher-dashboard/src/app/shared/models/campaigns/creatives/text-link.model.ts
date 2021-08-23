@@ -5,6 +5,7 @@ export class TextLink {
     landingUrl: string;
     trackingTemplate: string;
     finalUrl: string;
+    isGoogleAdsUrlsVisible: boolean = false;
     affiliateLink: string;
 
     constructor() { }

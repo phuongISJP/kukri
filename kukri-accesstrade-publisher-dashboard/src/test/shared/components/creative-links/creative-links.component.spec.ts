@@ -300,9 +300,11 @@ describe( "CreativeLinksComponent Test", () => {
         expect( underTest.showCopiedFailedAlert ).toHaveBeenCalled();
     });
 
-    it( "Method handleGetAnAffiliateLinkPopupResult SHOULD call endApplyCampaignTutorial and navigate to dashboard WHEN called", () => {
+    it( "Method handleGetAnAffiliateLinkPopupResult SHOULD call updateOnboardingStatus is taskCompleted and call endApplyCampaignTutorial and navigate to dashboard WHEN called", () => {
         // given
         const isConfirmed = true;
+        const isStatusUpdated = true;
+        spyOn( mockPublisherAccountService, 'updateOnboardingStatus' ).and.returnValue(Observable.of(isStatusUpdated));
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
 
         // when
@@ -310,6 +312,7 @@ describe( "CreativeLinksComponent Test", () => {
 
         // then
         expect( underTest.isGetAnAffiliateLinkPopupAllowed ).toBeFalsy()
+        expect( mockPublisherAccountService.updateOnboardingStatus ).toHaveBeenCalled();
         expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [dashboard] );
     });

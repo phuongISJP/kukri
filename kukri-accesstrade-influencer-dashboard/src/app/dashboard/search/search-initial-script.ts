@@ -44,5 +44,9 @@ export const initialize = () => {
                 sortItem.addClass("active");
             } 
         });
+
+        $('.modal').on('shown.bs.modal', function() {
+            $(this).find('[autofocus]').focus();
+        });
     });
 }

@@ -1,7 +1,6 @@
-import { applySourceSpanToExpressionIfNeeded } from '@angular/compiler/src/output/output_ast';
 import { Component, Input } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { env } from 'src/environments/environment';
 import { localStorageName } from "./shared/constants";
 import { LocalizationService, LocalStorageService } from "./shared/services";
@@ -15,13 +14,16 @@ export class AppComponent {
     @Input()
     googleTagManagerUrl: string = 'https://www.googletagmanager.com/ns.html?id=' + env.googleTagManagerId;
     googleTagManagerUrlSafe: SafeResourceUrl;
+    metaTagDescription: string;
 
     constructor(
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService,
         private router: Router,
-        private sanitizer: DomSanitizer ) {
+        private sanitizer: DomSanitizer,
+        private route: ActivatedRoute ) {
             this.insertScriptForGoogleTagMamager();
+            this.initMetaTag();
     }
 
     ngOnInit() {
@@ -64,5 +66,19 @@ export class AppComponent {
             const e = document.getElementsByTagName( 'head' )[0];
             e.appendChild(s);
         }
+    }
+
+    initMetaTag() {
+        this.route.queryParams.subscribe((params) => {
+            const countryCode = params['country'] || '';
+            const localeCode = navigator.language.indexOf('-') >= 0 ? navigator.language.split('-')[0] : navigator.language;
+            if (localeCode.toLowerCase() == 'id' || countryCode.toLowerCase() == 'id') {
+                this.metaTagDescription = env.metaTagDescriptions['ID'];
+            } else if (localeCode.toLowerCase() == 'th' || countryCode.toLowerCase() == 'th') {
+                this.metaTagDescription = env.metaTagDescriptions['TH'];
+            } else {
+                this.metaTagDescription = env.metaTagDescriptions['EN'];
+            }
+        });
     }
 }

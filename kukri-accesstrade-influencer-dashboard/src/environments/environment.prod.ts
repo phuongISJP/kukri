@@ -18,4 +18,9 @@ export module env {
     };
     export const loginGoogleClientId: string = '766720148575-vhb83osd8piknkre6i65pvba1o6j48o2.apps.googleusercontent.com';
     export const googleTagManagerId = 'GTM-W6B3BGW';
+    export const metaTagDescriptions = {
+        ID : "ACCESSTRADE adalah platform afiliasi asal Jepang yang hadir di Indonesia. Saat ini ACCESSTRADE merupakan platform afiliasi terbaik dengan campaign terbanyak.",
+        TH : "หารายได้ออนไลน์ไม่ต้องลงทุนด้วย Affiliate โดยนำสินค้าจากแบรนด์ชั้นนำทั่วไทยไปโปรโมท มือใหม่ก็ทำเงินได้ จ่ายจริง! จ่ายตรงเวลา!",
+        EN : "No.1 Affiliate Marketing Platform in Japan and South East Asia"
+    }
 }

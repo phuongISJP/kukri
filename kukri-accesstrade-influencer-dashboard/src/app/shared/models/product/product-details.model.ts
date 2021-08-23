@@ -14,6 +14,5 @@ export class ProductDetails {
     rewards: RewardDetails[];
     isAffiliated: boolean;
     campaignLogoUrl: string;
-    base64EncodedImage: string;
     brandName: string;
 }

@@ -11,7 +11,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     creativeSummaries: CreativeSummary[];
     brands = new Map();
     isNoResult: boolean = false;
-
+    
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
         private siteService: SiteService,
