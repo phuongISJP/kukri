@@ -109,8 +109,8 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
             ( componentRef.instance ).isQuickLinkAvailable = this.isQuickLinkAvailable;
         }
 
-        if ( this.selectedCampaignTab != this.campaignTab.details ||
-             this.selectedCampaignTab != this.campaignTab.affiliateLink ||
+        if ( this.selectedCampaignTab == this.campaignTab.details ||
+             this.selectedCampaignTab == this.campaignTab.affiliateLink ||
              this.selectedCampaignTab == this.campaignTab.textLinks ||
              this.selectedCampaignTab == this.campaignTab.customCreatives ||
              this.selectedCampaignTab == this.campaignTab.banners ) {
