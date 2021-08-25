@@ -31,6 +31,7 @@ export class Campaign {
     isSelected: boolean = false;
     currency: string;
     quickLinkAvailable: boolean;
+    isCjAffiliateCampaign: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;

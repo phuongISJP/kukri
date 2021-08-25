@@ -17,8 +17,8 @@ export class CampaignSearchBaseComponent extends TutorialContainingPageBaseCompo
 
     ngOnInit() { };
 
-    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false ): void {
-        this.campaignTabService.selectCampaign( id, name, tab, isAffiliated );
+    showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false, isCjAffiliateCampaign: boolean = false ): void {
+        this.campaignTabService.selectCampaign( id, name, tab, isAffiliated, isCjAffiliateCampaign );
     }
 
     setCurrency(): void {

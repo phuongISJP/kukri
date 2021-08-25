@@ -62,12 +62,13 @@ describe( 'CampaignSearchBaseComponent Test', () => {
         const name = "test name";
         const tab = "tab";
         const isAffiliated = false;
+        const isCjAffiliateCampaign = false;
         spyOn( mockCampaignTabService, 'selectCampaign' ).and.stub();
 
         // when
-        underTest.showCampaign( id, name, tab, isAffiliated );
+        underTest.showCampaign( id, name, tab, isAffiliated, false );
 
         // then
-        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalledWith( id, name, tab, isAffiliated );
+        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalledWith( id, name, tab, isAffiliated, false );
     } );
 } );

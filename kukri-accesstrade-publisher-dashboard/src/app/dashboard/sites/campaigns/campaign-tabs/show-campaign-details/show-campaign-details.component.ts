@@ -41,6 +41,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     creativeLinks: CreativeLinks;
     isCreativeLinksDisplay: boolean;
     quickLink: QuickLink;
+    isCjAffiliateCampaign: boolean;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
             protected localStorageService: LocalStorageService, 
@@ -186,6 +187,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
                 this.creativeLinks.finalUrl = this.quickLink.finalUrl;
                 this.creativeLinks.isGoogleAdsUrlsVisible = this.quickLink.isGoogleAdsUrlsVisible;
                 this.isCreativeLinksDisplay = true;
+                this.creativeLinks.isCjAffiliateCampaign = this.isCjAffiliateCampaign;
             });
         
         } else {
