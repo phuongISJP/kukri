@@ -11,6 +11,9 @@ export class BankAccount {
     public bankPassbookImageName : string;
     public swiftBicCode: string;
     public currency: Currency;
+    public zipCode: string;
+    public ifsc: string;
+    public address: string;
 
     constructor() { }
 

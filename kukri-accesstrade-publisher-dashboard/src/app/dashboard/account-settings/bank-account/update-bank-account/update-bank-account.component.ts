@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { isNumeric } from "rxjs/internal/util/isNumeric";
 import { BankAccount, ItemGroup, Item, ImageFileModel, FileReaderEvent, Currency } from '../../../../shared/models';
 import { BankAccountService, CurrencyService, LocalizationService } from '../../../../shared/services';
 import { bankAccountTypes, otherBank } from '../../../../shared/constants';
@@ -27,6 +28,7 @@ export class UpdateBankAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isOtherBank: boolean = false;
+    isNumericZipcode: boolean = true;
 
     constructor( private router: Router, private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
@@ -131,6 +133,15 @@ export class UpdateBankAccountComponent {
                 imageFile.imageEncodedData = ( <FileReader>event.target ).result as string;
             };
             reader.readAsDataURL( event.target.files[0] );
+        }
+    }
+
+    validateZipcode() {
+        let bankZipcode = this.bankAccount.zipCode;
+        if ( bankZipcode == null || bankZipcode.length == 0 ) {
+            this.isNumericZipcode = true;
+        } else {
+            this.isNumericZipcode = isNumeric( bankZipcode );
         }
     }
 }
