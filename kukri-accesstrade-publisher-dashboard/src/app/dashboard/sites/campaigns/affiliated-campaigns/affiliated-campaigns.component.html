@@ -25,7 +25,7 @@
             <td class="col-sm-2 no-padding">
               <span class="image-logo bg-white" [class.layout-upper-relative]="first && isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
                 <a href="javascript:;"
-                (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated); goToStep(tutorialStep[tutorialStep.tapQuickLink])">
+                (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated, campaign.isCjAffiliateCampaign); goToStep(tutorialStep[tutorialStep.tapQuickLink])">
                   <img src="{{campaign.imageUrl || noImagePath}}">
                 </a>
               </span>
@@ -38,10 +38,10 @@
               <tutorial-overlay *ngIf="first" class="keep-open" [step]="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial">
               </tutorial-overlay>
             </td>
-            <td class="col-sm-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated)">{{campaign.name}}</a></td>
+            <td class="col-sm-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details, isAffiliated, campaign.isCjAffiliateCampaign)">{{campaign.name}}</a></td>
             <td class="col-sm-2 hidden-xs">
               <h3 *ngIf="campaign.quickLinkAvailable">
-                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.affiliateLink, isAffiliated)"></button>
+                <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.affiliateLink, isAffiliated, campaign.isCjAffiliateCampaign)"></button>
               </h3>
             </td>
             <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>

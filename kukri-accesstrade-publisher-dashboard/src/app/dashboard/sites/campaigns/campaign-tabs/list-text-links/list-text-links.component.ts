@@ -20,6 +20,7 @@ export class ListTextLinksComponent {
     isCustomCreativeAvailable: boolean = false;
     creativeLinks: CreativeLinks;
     isCreativeLinksDisplay: boolean;
+    isCjAffiliateCampaign: boolean;
 
     constructor( private creativeService: CreativeService,
                  private siteService: SiteService,
@@ -50,6 +51,7 @@ export class ListTextLinksComponent {
             this.creativeLinks.isGoogleAdsUrlsVisible = selectedTextLink.isGoogleAdsUrlsVisible;
             this.isCreativeLinksDisplay = true;
             this.creativeLinks.affiliateLink = selectedTextLink.affiliateLink;
+            this.creativeLinks.isCjAffiliateCampaign = this.isCjAffiliateCampaign;
         } else {
             this.showFailedAlert();
         }
@@ -57,7 +59,7 @@ export class ListTextLinksComponent {
 
     customize( landingUrl: string, anchorText: string ) {
         this.campaignTabService.closeTabs();
-        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, landingUrl, '', anchorText );
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, this.isCjAffiliateCampaign, landingUrl, '', anchorText );
     }
 
     private showFailedAlert(){
