@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, JwtService, SiteService } from '../shared/services';
+import { AuthService, JwtService, SiteService, LocalStorageService } from '../shared/services';
 import {
     availableLanguages,
     EMPTY,
@@ -22,12 +22,13 @@ export class SignInComponent {
     isAccountAuthFailed: boolean = false;
     isSystemError: boolean = false;
     isRemembered: boolean = false;
-    systemErrorMessage: string = '';
+    systemErrorTime: string = '';
     langAvailable: {};
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
-                 private router: Router, private siteService: SiteService ) {
+                 private router: Router, private siteService: SiteService,
+                 private localStorageService: LocalStorageService ) {
     }
 
     ngOnInit() {
@@ -42,6 +43,7 @@ export class SignInComponent {
 
     signIn() {
         this.isAccountAuthFailed = false;
+        this.isSystemError = false;
         this.isLoading = true;
 
         if ( !this.account.name || !this.account.password ) {
@@ -66,7 +68,7 @@ export class SignInComponent {
                     this.isAccountAuthFailed = true;
                 } else {
                     this.isSystemError = true;
-                    this.systemErrorMessage = localStorage.getItem( localStorageName.apiTimestampKey );
+                    this.systemErrorTime = this.localStorageService.getStringItem( localStorageName.apiTimestampKey );
                 }
                 this.isLoading = false;
             }

@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { AuthService, JwtService } from '../../app';
+import { AuthService, JwtService, LocalStorageService } from '../../app';
 import { Router } from '@angular/router';
 import {
     EMPTY,
@@ -50,12 +50,19 @@ export class MockSiteService {
     }
 }
 
+export class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return null;
+    }
+}
+
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter = new MockRouter();
     const mockAuthService = new MockAuthService();
     const mockJwtService = new MockJwtService();
     const mockSiteService = new MockSiteService();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach( () => {
         mockRouter = {
@@ -67,14 +74,15 @@ describe( 'SignInComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     });
 
-    beforeEach( inject( [AuthService, JwtService, Router, SiteService],
-        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService ) => {
-            underTest = new SignInComponent( authService, jwtService, router, mockSiteService );
+    beforeEach( inject( [AuthService, JwtService, Router, SiteService, LocalStorageService],
+        ( authService: AuthService, jwtService: JwtService, router: Router, mockSiteService, mockLocalStorageService ) => {
+            underTest = new SignInComponent( authService, jwtService, router, mockSiteService, mockLocalStorageService );
         } ) );
 
     it( "Method ngOnInit SHOULD call correct method WHEN called", () => {
