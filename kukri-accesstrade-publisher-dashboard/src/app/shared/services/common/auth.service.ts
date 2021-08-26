@@ -54,7 +54,7 @@ export class AuthService {
 
         return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers }).pipe(
             map( this.saveAuthInfo ),
-            catchError( this.handleError )
+            catchError( response => this.handleError( response ) )
         );
     }
 
@@ -138,6 +138,6 @@ export class AuthService {
     }
 
     private handleError( response: HttpResponse<any> | any ) {
-        return throwError( null );
+        return throwError( response );
     }
 }

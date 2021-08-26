@@ -53,6 +53,7 @@ export class ListCustomCreativesComponent {
 
     creativeLinks: CreativeLinks;
     isCreativeLinksDisplay: boolean;
+    isCjAffiliateCampaign: boolean;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
     }
@@ -318,6 +319,7 @@ export class ListCustomCreativesComponent {
         this.creativeLinks.finalUrl = this.selectedCustomCreative.finalUrl;
         this.creativeLinks.isGoogleAdsUrlsVisible = this.selectedCustomCreative.isGoogleAdsUrlsVisible;
         this.isCreativeLinksDisplay = true;
+        this.creativeLinks.isCjAffiliateCampaign = this.isCjAffiliateCampaign;
     }
 
     private generateSubIdAdditional(): void {

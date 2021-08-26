@@ -20,7 +20,6 @@ export class JwtService {
 	secretKey: string;
 	readonly timestampApiPath: string = env.apiUrl + "/timestamp";
 	readonly localTimestampKey: string = "theMomentOfGettingApiTimestamp";
-	readonly apiTimestampKey: string = "timestampApi";
 	readonly timestampCacheExpirationInSeconds: number = 3;
 
     constructor( private momentService: MomentService, private stringService: StringService, private http: HttpClient ) {
@@ -81,7 +80,7 @@ export class JwtService {
      */
     generateToken( userUid: string, cryptokey: CryptoKey ): Promise<string> {
         if ( this.isCachedTimestampValid() ) {
-            return this.encodeSignatureString( userUid, cryptokey, localStorage.getItem( this.apiTimestampKey ) );
+            return this.encodeSignatureString( userUid, cryptokey, localStorage.getItem( localStorageName.apiTimestampKey ) );
         } else {
             return this.getTimestampFromApi().then(
                 ( response: HttpResponse<string> ) => {
@@ -147,7 +146,7 @@ export class JwtService {
     }
 
     private saveApiTimestamp( timestamp: string ) {
-        localStorage.setItem( this.apiTimestampKey, String( timestamp ) );
+        localStorage.setItem( localStorageName.apiTimestampKey, String( timestamp ) );
     }
 
     private saveMomentOfGettingApiTimestamp() {

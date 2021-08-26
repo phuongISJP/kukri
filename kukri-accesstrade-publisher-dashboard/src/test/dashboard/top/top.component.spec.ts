@@ -1,6 +1,6 @@
 import { Component } from "@angular/core";
-import { Observable } from "rxjs";
-import { inject, TestBed, fakeAsync, tick } from "@angular/core/testing";
+import { Observable, of } from "rxjs";
+import { inject, TestBed, fakeAsync, tick, async } from "@angular/core/testing";
 import { MockBackend, MockConnection } from "@angular/http/testing";
 import { ErrorObservable } from "rxjs/observable/ErrorObservable";
 import {
@@ -741,7 +741,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -750,6 +749,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of(undefined) );
 
         // when
         underTest.ngOnInit();
@@ -782,7 +782,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -791,6 +790,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
 
         // when
         underTest.ngOnInit();
@@ -824,7 +824,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -833,6 +832,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
 
         // when
         underTest.ngOnInit();
@@ -866,7 +866,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -876,6 +875,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( Observable.of( isReloaded ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
 
         // when
         underTest.ngOnInit();
@@ -910,7 +910,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -920,6 +919,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
+        spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
 
         // when
         underTest.ngOnInit();
@@ -951,7 +951,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -960,6 +959,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
         
         // when
         underTest.ngOnInit();
@@ -979,6 +979,97 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
     }) );
 
+    it( "Method ngOnInit SHOULD set all data and don't show popup notification WHEN is show publisher onboarding task panel", fakeAsync(() => {
+        // given
+        const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
+        const notifications = [notification];
+        const popupNotifications = [];
+        const latestCampaigns = [new Campaign( 0, "" )];
+        const promotedCampaigns = [new Campaign( 1, "" )];
+        const zoneId = "Asia/Jakarta";
+        const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
+        const isReloaded = false;
+        underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
+        underTest.isShowPublisherOnboardingTaskPanel = true;
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "initDateRangePicker" ).and.stub();
+        spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'openNotificationDialog' ).and.stub();
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
+        spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
+        expect( underTest.zoneId ).toBe( zoneId );
+        expect( underTest.summaryReports ).toBe( summaryReports );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toEqual( popupNotifications );
+        expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
+    }) );
+
+    it( "Method ngOnInit SHOULD set all data and don't show popup notification WHEN don't show publisher onboarding task panel and show email verification popup", fakeAsync(() => {
+        // given
+        const notification = createNotification( 1, notificationStyle.popup_every_time, 'description', notificationType.event, false );
+        const notifications = [notification];
+        const popupNotifications = [];
+        const latestCampaigns = [new Campaign( 0, "" )];
+        const promotedCampaigns = [new Campaign( 1, "" )];
+        const zoneId = "Asia/Jakarta";
+        const summaryReports = new SummaryReports();
+        const activePopupNotificationId = 0;
+        const isReloaded = false;
+        underTest.conditions = new SummaryReportConditions( "2018-01-01", "2018-01-02", "", "" );
+        underTest.isShowPublisherOnboardingTaskPanel = false;
+        underTest.isShowEmailVerificationPopup = true;
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "initDateRangePicker" ).and.stub();
+        spyOn( underTest, "checkSite" ).and.stub();
+        spyOn( underTest, "setCurrency" ).and.stub();
+        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'openNotificationDialog' ).and.stub();
+        spyOn( mockNotificationService, "listNotifications" ).and.returnValue( Observable.of( notifications ) );
+        spyOn( mockCampaignService, "getLatestCampaigns" ).and.returnValue( Observable.of( latestCampaigns ) );
+        spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
+        spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
+        spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( mockLocalStorageService, "getBooleanItem" ).and.returnValue( isReloaded );
+        spyOn( underTest, "checkAccount" ).and.returnValue(Observable.of(  undefined ));
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.notifications ).toBe( notifications );
+        expect( underTest.latestCampaigns ).toBe( latestCampaigns );
+        expect( underTest.promotedCampaigns ).toBe( promotedCampaigns );
+        expect( underTest.zoneId ).toBe( zoneId );
+        expect( underTest.summaryReports ).toBe( summaryReports );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.popUpNotifications ).toEqual( popupNotifications );
+        expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
+        expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
+    }) );
+
     it( "Method ngOnInit SHOULD not set data WHEN occurred problem to get latest campaigns", fakeAsync(() => {
         // given
         const notifications = [new Notification()];
@@ -991,7 +1082,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -1000,6 +1090,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
         
         // when
         underTest.ngOnInit();
@@ -1031,7 +1122,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -1040,6 +1130,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.throw( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
         
         // when
         underTest.ngOnInit();
@@ -1071,7 +1162,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -1080,6 +1170,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.throw( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
         
         // when
         underTest.ngOnInit();
@@ -1113,7 +1204,6 @@ describe( "Test TopComponent: ", () => {
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
         spyOn( underTest, "checkSite" ).and.stub();
-        spyOn( underTest, "checkAccount" ).and.stub();
         spyOn( underTest, "setCurrency" ).and.stub();
         spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
         spyOn( underTest, 'openNotificationDialog' ).and.stub();
@@ -1122,6 +1212,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCampaignService, "getPromotedCampaigns" ).and.returnValue( Observable.of( promotedCampaigns ) );
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.throw( summaryReports ) );
+        spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of(undefined) );
         
         // when
         underTest.ngOnInit();
@@ -1183,51 +1274,40 @@ describe( "Test TopComponent: ", () => {
         expect( localStorage.getItem( localStorageName.summaryReport ) ).toBeNull();
     }) );
 
-    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is completed", () => {
+    it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is completed", async(() => {
         // given
         const expectedOnboardingStatus = onboardingStatus.taskCompleted;
-        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
-
-        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.stub();
-        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
-        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
-
-        spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( of( expectedOnboardingStatus ) );
+        spyOn( underTest, 'checkAccountActivated' ).and.returnValue( of() );
+        spyOn( underTest, 'checkOnboardingTaskProgress' ).and.returnValue( of() );
 
         // when
-        underTest.checkAccount();
+        const actual = underTest.checkAccount();
 
         // then
-        expect( underTest.isAccountActivated ).toHaveBeenCalled();
-
-        expect( mockPublisherAccountService.getOnboardingTaskProgress ).not.toHaveBeenCalled();
-        expect( underTest.setOnboardingProgress ).not.toHaveBeenCalled();
-        expect( underTest.checkOnboardingStatus ).not.toHaveBeenCalled();
-    });
+        actual.subscribe(() => {
+            expect( underTest.checkAccountActivated ).toHaveBeenCalled();
+            expect(underTest.checkOnboardingTaskProgress).not.toHaveBeenCalled();
+        });
+        expect(underTest.currentOnboardingStatus).toEqual(expectedOnboardingStatus);
+    }));
 
     it( "Method checkAccount SHOULD call correct methods and set correct data WHEN onboarding status is not completed", () => {
         // given
         const expectedOnboardingStatus = onboardingStatus.getAffiliateLink;
         spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( expectedOnboardingStatus ) );
-
-        const expectedOnboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
-        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue( Observable.of( expectedOnboardingTaskProgress ) );
-        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
-        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
-
-        spyOn( underTest, 'isAccountActivated' ).and.stub();
+        spyOn( underTest, 'checkAccountActivated' ).and.returnValue( of() );
+        spyOn( underTest, 'checkOnboardingTaskProgress' ).and.returnValue( of() );
 
         // when
-        underTest.checkAccount();
+        const actual = underTest.checkAccount();
 
         // then
-        expect( underTest.isAccountActivated ).not.toHaveBeenCalled();
-
-        expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
-        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-
-        expect( underTest.currentOnboardingStatus ).toEqual( expectedOnboardingStatus );
-        expect( underTest.onboardingTaskProgress ).toEqual( expectedOnboardingTaskProgress );
+        actual.subscribe(() => {
+            expect( underTest.checkAccountActivated ).not.toHaveBeenCalled();
+            expect(underTest.checkOnboardingTaskProgress).toHaveBeenCalled();
+        });
+        expect(underTest.currentOnboardingStatus).toEqual(expectedOnboardingStatus);
     });
 
     it( "Method setOnboardingProgress SHOULD set correct progress WHEN quick questions are answered", () => {
@@ -1517,6 +1597,54 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( actual ).toEqual( expectedViewedNotificationIds );
     } );
+
+    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated",  async(() => {
+            // given
+            spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( false ) );
+            spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+    
+            // when
+            const actual = underTest.checkAccountActivated();
+    
+            // then
+            actual.subscribe(()=>{
+                expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
+                expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
+            })
+        }));
+
+    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( of( true ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        const actual = underTest.checkAccountActivated();
+
+        // then
+        actual.subscribe(()=>{
+            expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
+            expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
+        })
+    });
+
+    it( "Method checkOnboardingTaskProgress SHOULD call setOnboardingProgress and checkOnboardingStatus method and set onboardingTaskProgress WHEN called", () => {
+        // given
+        const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
+        spyOn( mockPublisherAccountService, 'getOnboardingTaskProgress' ).and.returnValue(of(onboardingTaskProgress));
+        spyOn( underTest, 'setOnboardingProgress' ).and.stub();
+        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
+
+        // when
+        const actual = underTest.checkOnboardingTaskProgress();
+
+        // then
+        actual.subscribe(()=>{
+            expect( underTest.setOnboardingProgress ).toHaveBeenCalled();
+            expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
+            expect( underTest.onboardingTaskProgress ).toEqual( onboardingTaskProgress );
+        })
+    });
 });
 
 function createNotification( id: number,

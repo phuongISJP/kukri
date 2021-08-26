@@ -1,13 +1,15 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { AuthService, JwtService, SiteService } from '../shared/services';
+import { AuthService, JwtService, SiteService, LocalStorageService } from '../shared/services';
 import {
     availableLanguages,
     EMPTY,
     localStorageName,
-    siteStatus
+    siteStatus,
+    ResponseStatusCodes
 } from '../shared/constants';
 import { SignIn, Site } from '../shared/models';
+import { Response } from "@angular/http";
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -18,12 +20,15 @@ export class SignInComponent {
     account: SignIn = new SignIn();
     isLoading: boolean = false;
     isAccountAuthFailed: boolean = false;
+    isSystemError: boolean = false;
     isRemembered: boolean = false;
+    systemErrorTime: string = '';
     langAvailable: {};
 
     constructor( private authService: AuthService,
                  private jwtService: JwtService,
-                 private router: Router, private siteService: SiteService ) {
+                 private router: Router, private siteService: SiteService,
+                 private localStorageService: LocalStorageService ) {
     }
 
     ngOnInit() {
@@ -38,6 +43,7 @@ export class SignInComponent {
 
     signIn() {
         this.isAccountAuthFailed = false;
+        this.isSystemError = false;
         this.isLoading = true;
 
         if ( !this.account.name || !this.account.password ) {
@@ -57,8 +63,13 @@ export class SignInComponent {
                 this.jwtService.loadAuthInfo();
                 this.setCurrentSite();
             },
-            error => {
-                this.isAccountAuthFailed = true;
+            ( error: Response ) => {
+                if ( error.status == ResponseStatusCodes.unauthorized ) {
+                    this.isAccountAuthFailed = true;
+                } else {
+                    this.isSystemError = true;
+                    this.systemErrorTime = this.localStorageService.getStringItem( localStorageName.apiTimestampKey );
+                }
                 this.isLoading = false;
             }
         );
