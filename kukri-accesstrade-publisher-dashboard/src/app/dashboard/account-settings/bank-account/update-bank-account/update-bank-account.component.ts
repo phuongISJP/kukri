@@ -138,10 +138,11 @@ export class UpdateBankAccountComponent {
 
     validateZipCode() {
         let bankZipCode = this.bankAccount.zipCode;
+        var regex = new RegExp( '(^$|^\\d+$)' );
         if ( bankZipCode == null || bankZipCode.length == 0 ) {
             this.isNumericZipCode = true;
         } else {
-            this.isNumericZipCode = isNumeric( bankZipCode );
+            this.isNumericZipCode = regex.test( bankZipCode );
         }
     }
 }
