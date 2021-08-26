@@ -46,7 +46,9 @@ export const initialize = () => {
         });
 
         $('.modal').on('shown.bs.modal', function() {
-            $(this).find('[autofocus]').focus();
+            setInterval(() => {
+                $(this).find('[autofocus]').focus();
+            }, 500);
         });
     });
 }
