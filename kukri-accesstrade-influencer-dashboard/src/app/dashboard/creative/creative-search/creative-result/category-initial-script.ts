@@ -5,7 +5,7 @@ export const initialize = () => {
     });
             
     $('.modal').on('shown.bs.modal', function() {
-        setInterval(() => {
+        setTimeout(() => {
             $(this).find('[autofocus]').focus();
         }, 500);
     });
