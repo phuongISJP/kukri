@@ -185,52 +185,52 @@ describe( 'UpdateBankAccountComponent Test', () => {
         expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup( " ", undefined ) );
     } );
 
-    it( 'Method validate SHOULD set isNumericZipcode as true WHEN zipcode is null', () => {
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is null', () => {
         // given
         underTest.bankAccount.zipCode = null;
-        underTest.isNumericZipcode = false;
+        underTest.isNumericZipCode = false;
 
         // when
-        underTest.validateZipcode();
+        underTest.validateZipCode();
 
         // then
-        expect( underTest.isNumericZipcode ).toBeTruthy();
+        expect( underTest.isNumericZipCode ).toBeTruthy();
     } );
 
-    it( 'Method validate SHOULD set isNumericZipcode as true WHEN zipcode is empty', () => {
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is empty', () => {
         // given
         underTest.bankAccount.zipCode = '';
-        underTest.isNumericZipcode = false;
+        underTest.isNumericZipCode = false;
 
         // when
-        underTest.validateZipcode();
+        underTest.validateZipCode();
 
         // then
-        expect( underTest.isNumericZipcode ).toBeTruthy();
+        expect( underTest.isNumericZipCode ).toBeTruthy();
     } );
 
-    it( 'Method validate SHOULD set isNumericZipcode as true WHEN zipcode is numeric', () => {
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is numeric', () => {
         // given
         underTest.bankAccount.zipCode = '123465';
-        underTest.isNumericZipcode = false;
+        underTest.isNumericZipCode = false;
 
         // when
-        underTest.validateZipcode();
+        underTest.validateZipCode();
 
         // then
-        expect( underTest.isNumericZipcode ).toBeTruthy();
+        expect( underTest.isNumericZipCode ).toBeTruthy();
     } );
 
 
-    it( 'Method validate SHOULD set isNumericZipcode as false WHEN zipcode is not numeric', () => {
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is not numeric', () => {
         // given
         underTest.bankAccount.zipCode = 'test';
-        underTest.isNumericZipcode = true;
+        underTest.isNumericZipCode = true;
 
         // when
-        underTest.validateZipcode();
+        underTest.validateZipCode();
 
         // then
-        expect( underTest.isNumericZipcode ).toBeFalsy();
+        expect( underTest.isNumericZipCode ).toBeFalsy();
     } );
 } );
