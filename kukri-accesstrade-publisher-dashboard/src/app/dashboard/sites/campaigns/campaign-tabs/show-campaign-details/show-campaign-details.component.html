@@ -31,7 +31,7 @@
           </div>
         </div>
     </div>
-  
+
   </div>
   <div class="form-group display-only">
     <label class="col-md-2 control-label">{{"Categories" | translate}}</label>
@@ -44,16 +44,16 @@
         <label *ngSwitchCase="selfConversionRestriction.notAllowed" class="label mr5 label-danger">
           <i class="fa fa-close"></i>
           {{"Self Conversion" | translate}}
-        </label> 
+        </label>
         <label *ngSwitchCase="selfConversionRestriction.allowed" class="label mr5 label-success">
           <i class="fa fa-check"></i>
           {{"Self Conversion" | translate}}
-        </label> 
+        </label>
         <label *ngSwitchCase="selfConversionRestriction.allowedOnce" class="label mr5 label-info">
           <i class="fa fa-check"></i>
           {{"Self Conversion (only once)" | translate}}
-        </label> 
-        <br> 
+        </label>
+        <br>
         <label class="label mr5" [class.label-danger]="!campaign.pointBack" [class.label-success]="campaign.pointBack">
           <i class="fa" [class.fa-check]="campaign.pointBack" [class.fa-close]="!campaign.pointBack"></i>
           {{"Reward Site" | translate}}
@@ -81,7 +81,7 @@
       <p class="text-left" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></p>
     </div>
   </div>
-  <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" class="form-group display-only">
+  <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0 && campaign.isRewardsByCategoriesVisible" class="form-group display-only">
     <label class="col-md-2 control-label">{{"Rewards (by categories)" | translate}}</label>
     <div class="col-md-6 control-label">
       <pre class="text-left" [innerHtml]="campaign.categoryRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>

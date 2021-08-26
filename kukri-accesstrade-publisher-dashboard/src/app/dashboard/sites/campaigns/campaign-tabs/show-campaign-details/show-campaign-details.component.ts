@@ -44,9 +44,9 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     isCjAffiliateCampaign: boolean;
 
     constructor( private campaignService: CampaignService, private siteService: SiteService,
-            protected localStorageService: LocalStorageService, 
+            protected localStorageService: LocalStorageService,
             private publisherAccountService: PublisherAccountService,
-            private creativeService: CreativeService, 
+            private creativeService: CreativeService,
             private router: Router, private translate: TranslateService) {
         super(localStorageService);
     }
@@ -62,7 +62,7 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
         this.campaignService.getCampaignDetails(this.siteService.getCurrentSiteId(), this.campaignId)
             .subscribe((campaign: Campaign) => {
                 this.campaign = campaign;
-                this.campaign.displayDescription = this.getDisplayDescription( 
+                this.campaign.displayDescription = this.getDisplayDescription(
                         this.campaign.description, this.campaign.englishDescription );
                 this.removeCategoryRewardWithoutName();
                 this.setCurrency();
@@ -189,12 +189,12 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
                 this.isCreativeLinksDisplay = true;
                 this.creativeLinks.isCjAffiliateCampaign = this.isCjAffiliateCampaign;
             });
-        
+
         } else {
             this.showFailedAlert();
         }
     }
-    
+
     showFailedAlert(){
         this.alertFailSwitch = !this.alertFailSwitch;
     }
