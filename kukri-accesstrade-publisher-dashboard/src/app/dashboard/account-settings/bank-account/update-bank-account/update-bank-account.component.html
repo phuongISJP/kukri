@@ -39,7 +39,7 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"Address" | translate}}</label>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="256" name="address" [(ngModel)]="bankAccount.address" #address="ngModel" required>
+                        <input type="text" class="form-control" maxlength="512" name="address" [(ngModel)]="bankAccount.address" #address="ngModel" required>
                         <p *ngIf="address.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
