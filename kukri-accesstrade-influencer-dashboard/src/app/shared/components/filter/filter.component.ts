@@ -5,6 +5,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignService, SiteService } from '../../services';
 import { commaJoining, mainCategoryType } from '../../constants';
 import { forkJoin } from 'rxjs';
+import { initialize as initializeScript } from './filter-initial-script'
 
 @Component( {
     selector: 'app-filter',
@@ -90,6 +91,7 @@ export class FilterComponent implements OnInit {
         this.getProductCategoriesTags();
         this.productCategoriesSearched = this.productCategories;
         this.setShowCategoryAndPrice();
+        this.initScript();
     }
 
     getBrands() {
@@ -187,6 +189,10 @@ export class FilterComponent implements OnInit {
         } else {
             this.productCategories.forEach( category => category.checked = false );
         }
+    }
+    
+    initScript() {
+        initializeScript();
     }
     
     private getFilterRequest(): FilterRequest {
