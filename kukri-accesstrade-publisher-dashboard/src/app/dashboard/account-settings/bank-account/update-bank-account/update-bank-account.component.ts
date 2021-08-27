@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { isNumeric } from "rxjs/internal/util/isNumeric";
 import { BankAccount, ItemGroup, Item, ImageFileModel, FileReaderEvent, Currency } from '../../../../shared/models';
 import { BankAccountService, CurrencyService, LocalizationService } from '../../../../shared/services';
 import { bankAccountTypes, otherBank } from '../../../../shared/constants';
@@ -138,7 +137,7 @@ export class UpdateBankAccountComponent {
 
     validateZipCode() {
         let bankZipCode = this.bankAccount.zipCode;
-        var regex = new RegExp( '(^$|^\\d+$)' );
+        const regex = new RegExp( '(^$|^\\d+$)' );
         if ( bankZipCode == null || bankZipCode.length == 0 ) {
             this.isNumericZipCode = true;
         } else {
