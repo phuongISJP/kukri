@@ -138,7 +138,6 @@ export class ListCustomCreativesComponent {
     }
 
     generateByOriginalCreative( creativeNameValidation: boolean ) {
-        this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
         this.generate(null, creativeNameValidation, null);
     }
 
@@ -271,6 +270,7 @@ export class ListCustomCreativesComponent {
 
     validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any) {
         this.errorMessages = new Set();
+        this.validateOriginalCreative();
         this.addCreativeMessage(landingUrlValidation, ADDITIONAL_SUB_ID.LANDING_URL);
         this.addCreativeMessage(creativeNameValidation, ADDITIONAL_SUB_ID.CREATIVE_NAME);
         this.addCreativeMessage(imageUrlValidation, ADDITIONAL_SUB_ID.IMG_URL);
@@ -278,6 +278,18 @@ export class ListCustomCreativesComponent {
         this.addAdditionalSubIdsMessage(this.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL)
         this.addAdditionalSubIdsMessage(this.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL)
         this.addCustomSubIdsMessage();
+    }
+
+    validateOriginalCreative() {
+        if (!this.isCustomCreativeAvailable) {
+            if (this.selectedOriginalCreative) {
+                this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
+            } else {
+                const labelNameLocalization = this.localizeTextBy( ADDITIONAL_SUB_ID.ORIGINAL_CREATIVE );
+                const requiredErrorMessage = this.localizeTextBy( ADDITIONAL_SUB_ID.REQUIRED_ERROR_MESSAGE );
+                this.addSubIdErrorMessage( labelNameLocalization, '', requiredErrorMessage );
+            }
+        }
     }
 
     getErrorMessageBy(text: string): string[] {

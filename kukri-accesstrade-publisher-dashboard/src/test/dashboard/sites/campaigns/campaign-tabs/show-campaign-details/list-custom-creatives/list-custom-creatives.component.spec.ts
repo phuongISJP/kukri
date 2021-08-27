@@ -629,6 +629,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         addAdditionalSubIdsMessageSpyOn.withArgs( underTest.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL ).and.stub( );
         addAdditionalSubIdsMessageSpyOn.withArgs( underTest.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL ).and.stub( );
         spyOn( underTest, 'addCustomSubIdsMessage' ).and.stub( );
+        spyOn( underTest, 'validateOriginalCreative' ).and.stub( );
 
         // when
         underTest.validatorAllFieldSubIdTabs( landingUrlValidation, creativeNameValidation, imageUrlValidation );
@@ -641,6 +642,46 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.targets, ADDITIONAL_SUB_ID.TARGET_SUB_ID_LABEL );
         expect( underTest.addAdditionalSubIdsMessage ).toHaveBeenCalledWith( underTest.opts, ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL );
         expect( underTest.addCustomSubIdsMessage ).toHaveBeenCalled( );
+    } );
+
+    it('Method validateOriginalCreative SHOULD do nothing WHEN isCustomCreativeAvailable is true', () => {
+        // given
+        underTest.isCustomCreativeAvailable = true;
+
+        // when
+        underTest.validateOriginalCreative();
+
+        // then
+        expect( underTest.newCustomCreative.landingUrl ).toEqual( '' );
+        expect( underTest.errorMessages.size ).toBe( 0 );
+    } );
+
+    it('Method validateOriginalCreative SHOULD set landing url WHEN isCustomCreativeAvailable is false and selectedOriginalCreative is not null', () => {
+        // given
+        underTest.isCustomCreativeAvailable = false;
+        const landingUrl = 'landingUrl';
+        underTest.selectedOriginalCreative = new Item( 'name', landingUrl );
+
+        // when
+        underTest.validateOriginalCreative();
+
+        // then
+        expect( underTest.newCustomCreative.landingUrl ).toBe( landingUrl );
+        expect( underTest.errorMessages.size ).toBe( 0 );
+    } );
+
+    it('Method validateOriginalCreative SHOULD set error message WHEN isCustomCreativeAvailable is false and selectedOriginalCreative is null', () => {
+        // given
+        underTest.isCustomCreativeAvailable = false;
+        spyOn( underTest, 'addSubIdErrorMessage' ).and.stub();
+        spyOn( underTest, 'localizeTextBy' ).and.returnValues( 'labelNameLocalization', 'requiredErrorMessage' );
+
+        // when
+        underTest.validateOriginalCreative();
+
+        // then
+        expect( underTest.newCustomCreative.landingUrl ).toEqual( '' );
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( 'labelNameLocalization', '', 'requiredErrorMessage' );
     } );
 
     it('Method setAdditionalSubIdsItem SHOULD work correctly WHEN called', () => {
@@ -680,17 +721,14 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect(actual).toBeTruthy();
     } );
 
-    it('Method generateByOriginalCreative SHOULD set correct url and call generate WHEN called', () => {
+    it('Method generateByOriginalCreative SHOULD call generate WHEN called', () => {
         // given
-        const item = new Item( "name", "landingPageUrl" );
-        underTest.selectedOriginalCreative = item;
         spyOn( underTest, 'generate' ).and.stub();
 
         // when
         let actual = underTest.generateByOriginalCreative( true );
 
         // then
-        expect( underTest.newCustomCreative.landingUrl ).toEqual( item.value.toString() );
         expect( underTest.generate ).toHaveBeenCalledWith( null, true, null );
     } );
 
