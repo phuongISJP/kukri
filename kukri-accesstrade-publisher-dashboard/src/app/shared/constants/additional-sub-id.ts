@@ -46,6 +46,7 @@ export module ADDITIONAL_SUB_ID {
     export const CHARACTER_ERROR_MESSAGE = 'Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed';
     export const LANDING_URL = 'Landing URL';
     export const CREATIVE_NAME = 'Creative Name';
+    export const ORIGINAL_CREATIVE = "Original Creative";
     export const IMG_URL = 'Image URL';
     export const REQUIRED_ERROR_MESSAGE = 'Required';
     export const URL_NOT_CORRECT_ERROR_MESSAGE = 'URL is not correct';

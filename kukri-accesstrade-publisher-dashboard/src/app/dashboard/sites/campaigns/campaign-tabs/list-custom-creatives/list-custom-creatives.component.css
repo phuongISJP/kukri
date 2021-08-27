@@ -34,3 +34,7 @@ padding-top: 10px;
   list-style-type:none;
   padding-inline-start: 10px;
 }
+
+div.ng-star-inserted {
+  text-align: left;
+}
