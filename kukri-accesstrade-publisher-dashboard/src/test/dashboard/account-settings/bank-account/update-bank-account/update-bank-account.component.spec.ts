@@ -184,4 +184,101 @@ describe( 'UpdateBankAccountComponent Test', () => {
         expect( underTest.selectedBank ).toEqual( new ItemGroup( " ", undefined ) );
         expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup( " ", undefined ) );
     } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is null', () => {
+        // given
+        underTest.bankAccount.zipCode = null;
+        underTest.isNumericZipCode = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is empty', () => {
+        // given
+        underTest.bankAccount.zipCode = '';
+        underTest.isNumericZipCode = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is numeric', () => {
+        // given
+        underTest.bankAccount.zipCode = '123465';
+        underTest.isNumericZipCode = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+    } );
+
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is not numeric', () => {
+        // given
+        underTest.bankAccount.zipCode = 'test';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is negative', () => {
+        // given
+        underTest.bankAccount.zipCode = '-123465';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is decimal', () => {
+        // given
+        underTest.bankAccount.zipCode = '3.141562';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is hexadecimal numerical system', () => {
+        // given
+        underTest.bankAccount.zipCode = '0xFF';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is exponential ', () => {
+        // given
+        underTest.bankAccount.zipCode = '8e5';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
 } );
