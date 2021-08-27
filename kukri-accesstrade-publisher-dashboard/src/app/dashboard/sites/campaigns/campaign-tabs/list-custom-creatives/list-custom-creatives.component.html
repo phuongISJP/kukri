@@ -38,6 +38,7 @@
                 <label class="col-md-2 control-label">{{"Original Creative" | translate}}</label>
                 <div class="col-md-10 control-label">
                   <single-autocomplete name="originalCreatives" [hasChildren]="false" [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives" (onItemChanged)="onOriginalCreativeChanged($event)" ></single-autocomplete>
+                  <p *ngIf="!selectedOriginalCreative" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                 </div>
               </div>
               <div class="col-md-12 mat-tab-content">
