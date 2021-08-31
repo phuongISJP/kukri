@@ -10,5 +10,7 @@
 	"Can't find what you looking for?": "Can't find what you looking for?",
 	"Try using a different search key.": "Try using a different search key.",
 	"No more results at the moment.": "No more results at the moment.",
-	"No results for key at the moment.": "No results for {{keyword}} at the moment."
+	"No results for key at the moment.": "No results for {{keyword}} at the moment.",
+	"Zip Code": "郵便番号",
+	"Address": "住所（その他）"
 }

@@ -20,6 +20,7 @@ export class BankAccountEditorComponent extends BaseComponent {
     selectedBank: Item<string> = new Item<string>();
     bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
     selectedBankAccountType: Item<string> = new Item<string>();
+    isNumericZipCode: boolean = true;
 
     constructor(private location: Location,
                 private bankAccountService: BankAccountService) {
@@ -86,5 +87,15 @@ export class BankAccountEditorComponent extends BaseComponent {
 
     public back() {
         this.location.back();
+    }
+
+    validateZipCode() {
+        let bankZipCode = this.bankAccount.zipCode;
+        const regex = new RegExp( '(^$|^\\d+$)' );
+        if ( bankZipCode == null || bankZipCode.length == 0 ) {
+            this.isNumericZipCode = true;
+        } else {
+            this.isNumericZipCode = regex.test( bankZipCode );
+        }
     }
 }

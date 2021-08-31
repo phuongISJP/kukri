@@ -162,6 +162,90 @@ describe('BankAccountEditorComponent', () => {
         expect( mockLocation.back ).toHaveBeenCalledWith();
     });
 
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is null', () => {
+        // given
+        underTest.bankAccount.zipCode = null;
+        underTest.isNumericZipCode = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is empty', () => {
+        // given
+        underTest.bankAccount.zipCode = '';
+        underTest.isNumericZipCode = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is numeric', () => {
+        // given
+        underTest.bankAccount.zipCode = '123465';
+        underTest.isNumericZipCode = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is negative', () => {
+        // given
+        underTest.bankAccount.zipCode = '-123465';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is decimal', () => {
+        // given
+        underTest.bankAccount.zipCode = '3.141562';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is hexadecimal numerical system', () => {
+        // given
+        underTest.bankAccount.zipCode = '0xFF';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is exponential ', () => {
+        // given
+        underTest.bankAccount.zipCode = '8e5';
+        underTest.isNumericZipCode = true;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeFalsy();
+    } );
+
     function initBankAccount(): BankAccount {
         const bankAccount = new BankAccount();
         bankAccount.bankId = 1;
