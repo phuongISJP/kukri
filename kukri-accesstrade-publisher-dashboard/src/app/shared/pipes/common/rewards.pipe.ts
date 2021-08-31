@@ -17,17 +17,17 @@ export class RewardsPipe implements PipeTransform {
         }
         const sortedRewards = rewards.map(( reward: Reward ) => {
             let name = reward.name;
-            if ( reward.customerType ) {
-                name = `${reward.customerType} - ${reward.name}`;
+            if ( reward.customerTypeName ) {
+                name = `${reward.customerTypeName} - ${reward.name}`;
             }
             return new Reward( reward.id, name, reward.reward,
-                reward.rewardByPublisherCurrency, reward.type, reward.customerType );
+                reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName );
         }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
         return sortedRewards.map(( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             let name = reward.name;
-            if ( reward.customerType ) {
+            if ( reward.customerTypeName ) {
                 name = `${customerTypeLabel}: ${reward.name}`;
             }
             if ( reward.type == rewardType.cpaSales ) {
