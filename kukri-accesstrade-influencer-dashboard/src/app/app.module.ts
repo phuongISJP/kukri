@@ -39,6 +39,7 @@ import {
     CreativeService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
+import { PagenotfoundComponent } from './pagenotfound/pagenotfound.component';
 
 @NgModule( {
     imports: [
@@ -59,7 +60,7 @@ import { SignInModule } from './sign-in/sign-in.module';
         BrowserAnimationsModule
     ],
     declarations: [
-        AppComponent, LoaderComponent
+        AppComponent, LoaderComponent, PagenotfoundComponent
     ],
     exports: [AppComponent],
     providers: [
