@@ -68,27 +68,34 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
         let componentFactory: ComponentFactory<any>;
         switch ( this.selectedCampaignTab ) {
             case this.campaignTab.details:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
                 break;
             case this.campaignTab.banners:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListBannersComponent );
                 break;
             case this.campaignTab.textLinks:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListTextLinksComponent );
                 break;
             case this.campaignTab.customCreatives:
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ListCustomCreativesComponent );
                 break;
             case this.campaignTab.productFeed:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowProductFeedComponent );
                 break;
             case this.campaignTab.seoContent:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowSeoContentComponent );
                 break;
             case this.campaignTab.affiliateLink:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowQuickLinkComponent );
                 break;
             default:
+                this.clearNewCustomCreative();
                 componentFactory = this.componentFactoryResolver.resolveComponentFactory( ShowCampaignDetailsComponent );
                 break;
         }
@@ -128,5 +135,9 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
         this.scrollService.enable();
         this.campaignTabService.closeTabs();
         this.endApplyCampaignTutorial();
+    }
+
+    private clearNewCustomCreative(){
+        this.newCustomCreative = new CustomCreative();
     }
 }

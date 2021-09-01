@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { QuickLink, PopupConfiguration, CreativeLinks } from '../../../../../shared/models';
-import { CreativeService, SiteService, LocalStorageService } from '../../../../../shared/services';
+import { CreativeService, SiteService, LocalStorageService, CampaignTabService } from '../../../../../shared/services';
 import { TutorialContainingPageBaseComponent } from "../../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { TranslateService } from '@ngx-translate/core';
+import { campaignTab } from 'src/app/shared/constants/campaigns';
 
 @Component( {
     templateUrl: 'show-quick-link.component.html'
@@ -19,7 +20,8 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
     isCjAffiliateCampaign: boolean;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService,
-                 protected localStorageService: LocalStorageService, private translate: TranslateService) {
+                 protected localStorageService: LocalStorageService, private translate: TranslateService,
+                 private campaignTabService: CampaignTabService) {
         super(localStorageService);
     }
 
@@ -44,6 +46,11 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
         } else {
             this.showFailedAlert();
         }
+    }
+
+    customize() {
+        this.campaignTabService.closeTabs();
+        this.campaignTabService.selectCampaign( this.campaignId, '', campaignTab.customCreatives, true, this.isCjAffiliateCampaign, '', '', '' , null, true);
     }
 
     private showFailedAlert(){

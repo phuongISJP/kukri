@@ -4,7 +4,7 @@ import {
     CreativeService,
     SiteService
 } from '../../../../../shared/services';
-import { TextLink, CreativeLinks } from '../../../../../shared/models';
+import { TextLink, CreativeLinks, Item, ItemGroup } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
 
 @Component( {
@@ -59,7 +59,8 @@ export class ListTextLinksComponent {
 
     customize( landingUrl: string, anchorText: string ) {
         this.campaignTabService.closeTabs();
-        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, this.isCjAffiliateCampaign, landingUrl, '', anchorText );
+        const selectedOriginalCreative:Item = new ItemGroup(anchorText, landingUrl);
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, this.isCjAffiliateCampaign, landingUrl, '', anchorText , selectedOriginalCreative);
     }
 
     private showFailedAlert(){
