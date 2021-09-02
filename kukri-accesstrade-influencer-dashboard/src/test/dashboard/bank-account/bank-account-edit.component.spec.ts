@@ -162,88 +162,102 @@ describe('BankAccountEditorComponent', () => {
         expect( mockLocation.back ).toHaveBeenCalledWith();
     });
 
-    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is null', () => {
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true and isOverMaxZipCodeLength as false WHEN zipCode is null', () => {
         // given
         underTest.bankAccount.zipCode = null;
         underTest.isNumericZipCode = false;
+        underTest.isOverMaxZipCodeLength = true;
 
         // when
         underTest.validateZipCode();
 
         // then
         expect( underTest.isNumericZipCode ).toBeTruthy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeFalsy();
     } );
 
-    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is empty', () => {
-        // given
-        underTest.bankAccount.zipCode = '';
-        underTest.isNumericZipCode = false;
-
-        // when
-        underTest.validateZipCode();
-
-        // then
-        expect( underTest.isNumericZipCode ).toBeTruthy();
-    } );
-
-    it( 'Method validateZipCode SHOULD set isNumericZipCode as true WHEN zipCode is numeric', () => {
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true and isOverMaxZipCodeLength as false WHEN zipCode is numeric and length is not over the max length', () => {
         // given
         underTest.bankAccount.zipCode = '123465';
         underTest.isNumericZipCode = false;
+        underTest.isOverMaxZipCodeLength = true;
 
         // when
         underTest.validateZipCode();
 
         // then
         expect( underTest.isNumericZipCode ).toBeTruthy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeFalsy();
+    } );
+
+    it( 'Method validateZipCode SHOULD set isNumericZipCode as true and isOverMaxZipCodeLength as true WHEN zipCode is numeric and length is over the max length', () => {
+        // given
+        underTest.bankAccount.zipCode = '123465678910';
+        underTest.isNumericZipCode = false;
+        underTest.isOverMaxZipCodeLength = false;
+
+        // when
+        underTest.validateZipCode();
+
+        // then
+        expect( underTest.isNumericZipCode ).toBeTruthy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeTruthy();
     } );
 
     it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is negative', () => {
         // given
         underTest.bankAccount.zipCode = '-123465';
         underTest.isNumericZipCode = true;
+        underTest.isOverMaxZipCodeLength = true;
 
         // when
         underTest.validateZipCode();
 
         // then
         expect( underTest.isNumericZipCode ).toBeFalsy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeFalsy();
     } );
 
     it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is decimal', () => {
         // given
         underTest.bankAccount.zipCode = '3.141562';
         underTest.isNumericZipCode = true;
+        underTest.isOverMaxZipCodeLength = true;
 
         // when
         underTest.validateZipCode();
 
         // then
         expect( underTest.isNumericZipCode ).toBeFalsy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeFalsy();
     } );
 
     it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is hexadecimal numerical system', () => {
         // given
         underTest.bankAccount.zipCode = '0xFF';
         underTest.isNumericZipCode = true;
+        underTest.isOverMaxZipCodeLength = true;
 
         // when
         underTest.validateZipCode();
 
         // then
         expect( underTest.isNumericZipCode ).toBeFalsy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeFalsy();
     } );
 
     it( 'Method validateZipCode SHOULD set isNumericZipCode as false WHEN zipCode is exponential ', () => {
         // given
         underTest.bankAccount.zipCode = '8e5';
         underTest.isNumericZipCode = true;
+        underTest.isOverMaxZipCodeLength = true;
 
         // when
         underTest.validateZipCode();
 
         // then
         expect( underTest.isNumericZipCode ).toBeFalsy();
+        expect( underTest.isOverMaxZipCodeLength ).toBeFalsy();
     } );
 
     function initBankAccount(): BankAccount {

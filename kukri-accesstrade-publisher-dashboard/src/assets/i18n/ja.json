@@ -147,6 +147,7 @@
   "Your Bank Name": "あなたの銀行の名前",
   "SWIFT/BIC Code": "SWIFT/BICコード",
   "Currency": "通貨",
+  "Length should be less than 10 chars": "10文字以下でご入力ください",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "銀行口座の編集に失敗しました。",

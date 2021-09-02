@@ -147,6 +147,7 @@
   "Your Bank Name": "Nama Bank Anda",
   "SWIFT/BIC Code": "kode SWIFT/BIC",
   "Currency": "Mata Uang",
+  "Length should be less than 10 chars": "Batas panjang 10 huruf",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Update akun bank tidak berhasil",

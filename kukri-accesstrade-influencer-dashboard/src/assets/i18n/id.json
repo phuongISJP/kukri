@@ -67,7 +67,7 @@
 	"Edit": "Edit",
 	"Zip Code": "Kode pos",
 	"Address": "Alamat",
-  
+	"Length should be less than 10 chars": "Batas panjang 10 huruf",
 
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Diharuskan",

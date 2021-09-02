@@ -21,6 +21,8 @@ export class BankAccountEditorComponent extends BaseComponent {
     bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
     selectedBankAccountType: Item<string> = new Item<string>();
     isNumericZipCode: boolean = true;
+    maxZipCodeLength: number = 10;
+    isOverMaxZipCodeLength: boolean = false;
 
     constructor(private location: Location,
                 private bankAccountService: BankAccountService) {
@@ -92,10 +94,16 @@ export class BankAccountEditorComponent extends BaseComponent {
     validateZipCode() {
         let bankZipCode = this.bankAccount.zipCode;
         const regex = new RegExp( '(^$|^\\d+$)' );
-        if ( bankZipCode == null || bankZipCode.length == 0 ) {
+        if ( bankZipCode == null ) {
             this.isNumericZipCode = true;
+            this.isOverMaxZipCodeLength = false;
         } else {
             this.isNumericZipCode = regex.test( bankZipCode );
+            if ( bankZipCode.toString().length > this.maxZipCodeLength ) {
+                this.isOverMaxZipCodeLength = true;
+            } else {
+                this.isOverMaxZipCodeLength = false;
+            }
         }
     }
 }

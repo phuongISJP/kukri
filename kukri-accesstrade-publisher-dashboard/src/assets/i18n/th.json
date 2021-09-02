@@ -147,6 +147,7 @@
   "Your Bank Name": "ชื่อธนาคาร",
   "SWIFT/BIC Code": "รหัส SWIFT/BIC",
   "Currency": "สกุลเงิน",
+  "Length should be less than 10 chars": "ความยาวไม่น้อยกว่า 10 ตัวอักษร",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "การอัพเดทบัญชีธนาคารล้มเหลว",
