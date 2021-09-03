@@ -12,7 +12,7 @@ export class BankAccount {
      public address: string;
 
      constructor( bankId?: number, bankName?: string, branchName?: string, accountNumber?: string,
-         accountHolderName?: string, accountType?: string, bankPassbookImageName?: string, accountEmail?: string, zipCode?: string, ifsc?: string, address?: string ) {
+         accountHolderName?: string, accountType?: string, bankPassbookImageName?: string, accountEmail?: string, zipCode?: string, address?: string ) {
          this.bankId = bankId;
          this.bankName = bankName;
          this.branchName = branchName;
