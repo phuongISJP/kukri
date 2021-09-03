@@ -67,7 +67,6 @@
   	"Edit": "Chỉnh sửa",
 	"Zip Code": "Mã bưu điện",
 	"Address": "Địa chỉ",
-	"Length should be less than 10 chars": "Độ dài nên ít hơn 10 ký tự",
 
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Bắt buộc",

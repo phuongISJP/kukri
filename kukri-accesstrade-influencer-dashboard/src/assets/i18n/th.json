@@ -67,7 +67,6 @@
 	"Edit": "แก้ไข",
 	"Zip Code": "รหัสไปรษณีย์",
 	"Address": "ที่อยู่",
-	"Length should be less than 10 chars": "ความยาวไม่น้อยกว่า 10 ตัวอักษร",
 
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "ต้องการ",

@@ -90,20 +90,4 @@ export class BankAccountEditorComponent extends BaseComponent {
     public back() {
         this.location.back();
     }
-
-    validateZipCode() {
-        let bankZipCode = this.bankAccount.zipCode;
-        const regex = new RegExp( '(^$|^\\d+$)' );
-        if ( bankZipCode == null ) {
-            this.isNumericZipCode = true;
-            this.isOverMaxZipCodeLength = false;
-        } else {
-            this.isNumericZipCode = regex.test( bankZipCode );
-            if ( bankZipCode.toString().length > this.maxZipCodeLength ) {
-                this.isOverMaxZipCodeLength = true;
-            } else {
-                this.isOverMaxZipCodeLength = false;
-            }
-        }
-    }
 }
