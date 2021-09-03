@@ -147,7 +147,6 @@
   "Your Bank Name": "Tên ngân hàng của bạn",
   "SWIFT/BIC Code": "Mã SWIFT/BIC",
   "Currency": "Đơn vị tiền tệ",
-  "Length should be less than 10 chars": "Độ dài nên ít hơn 10 ký tự",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Phát sinh lỗi khi cập nhật tài khoản ngân hàng",

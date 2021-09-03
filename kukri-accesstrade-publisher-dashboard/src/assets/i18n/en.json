@@ -147,7 +147,6 @@
   "Your Bank Name": "Your Bank Name",
   "SWIFT/BIC Code": "SWIFT/BIC Code",
   "Currency": "Currency",
-  "Length should be less than 10 chars": "Length should be less than 10 chars",
 
   "__UPDATE BANK ACCOUNT__": "update-bank-account.component.html",
   "Failed to update the bank account.": "Failed to update the bank account.",

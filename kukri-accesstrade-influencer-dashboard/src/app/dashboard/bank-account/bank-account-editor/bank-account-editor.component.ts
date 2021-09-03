@@ -20,9 +20,6 @@ export class BankAccountEditorComponent extends BaseComponent {
     selectedBank: Item<string> = new Item<string>();
     bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
     selectedBankAccountType: Item<string> = new Item<string>();
-    isNumericZipCode: boolean = true;
-    maxZipCodeLength: number = 10;
-    isOverMaxZipCodeLength: boolean = false;
 
     constructor(private location: Location,
                 private bankAccountService: BankAccountService) {
