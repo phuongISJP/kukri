@@ -50,7 +50,7 @@ export class ShowQuickLinkComponent extends TutorialContainingPageBaseComponent 
 
     customize() {
         this.campaignTabService.closeTabs();
-        this.campaignTabService.selectCampaign( this.campaignId, '', campaignTab.customCreatives, true, this.isCjAffiliateCampaign, '', '', '' , null, true);
+        this.campaignTabService.selectCampaign( this.campaignId, '', campaignTab.customCreatives, true, this.isCjAffiliateCampaign, this.quickLink.landingUrl, '', '' , null, true);
     }
 
     private showFailedAlert(){

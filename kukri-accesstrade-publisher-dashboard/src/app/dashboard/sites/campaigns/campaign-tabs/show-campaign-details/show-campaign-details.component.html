@@ -28,7 +28,7 @@
           </div>
           <div class = "col-xs-5">
             <button *ngIf="quickLinkUrl" class="btn btn-info fa fa-link icon" title='{{"Get Code" | translate}}' type="button" (click)="showCreativeLinks($event)"></button>
-            <button class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize()"></button>
+            <button *ngIf="quickLinkUrl" class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize()"></button>
           </div>
         </div>
     </div>
