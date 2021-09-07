@@ -150,13 +150,14 @@ export class SearchComponent extends BaseComponent implements OnInit {
     }
 
     switchBrand(brand: string) {
+        let switchBrand = brand;
         if (brand === ALL) {
-            brand = null;
+            switchBrand = null;
         }
         this.router.navigate([], {
             relativeTo: this.route,
             queryParams: { keyword: this.keyword,
-                brand: brand,
+                brand: switchBrand,
                 brandPage: this.isBrandPage,
                 campaignCategoryType: this.campaignCategoryType },
             replaceUrl: true
