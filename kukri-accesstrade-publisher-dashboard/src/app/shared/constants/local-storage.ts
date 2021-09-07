@@ -25,4 +25,5 @@ export module localStorageName {
 
     export const aiOptimizer: string = 'aiOptimizer';
     export const isReloaded: string = 'isReloaded';
+    export const apiTimestampKey: string = 'timestampApi';
 };

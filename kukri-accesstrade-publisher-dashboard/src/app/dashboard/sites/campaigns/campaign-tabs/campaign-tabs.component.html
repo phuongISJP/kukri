@@ -38,7 +38,7 @@
               <span class="hidden-xs">{{"Banners" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="isCustomCreativeAvailable" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
+          <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
             <a href="javascript:;" (click)="showTab(campaignTab.customCreatives)">
               <i class="fa fa-gears">&nbsp;</i>
               <span class="hidden-xs">{{"Custom Creatives" | translate}}</span>

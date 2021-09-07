@@ -27,6 +27,7 @@ export class UpdateBankAccountComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isOtherBank: boolean = false;
+    isNumericZipCode: boolean = true;
 
     constructor( private router: Router, private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
@@ -131,6 +132,16 @@ export class UpdateBankAccountComponent {
                 imageFile.imageEncodedData = ( <FileReader>event.target ).result as string;
             };
             reader.readAsDataURL( event.target.files[0] );
+        }
+    }
+
+    validateZipCode() {
+        let bankZipCode = this.bankAccount.zipCode;
+        const regex = new RegExp( '(^$|^\\d+$)' );
+        if ( bankZipCode == null || bankZipCode.length == 0 ) {
+            this.isNumericZipCode = true;
+        } else {
+            this.isNumericZipCode = regex.test( bankZipCode );
         }
     }
 }
