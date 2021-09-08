@@ -65,6 +65,8 @@
 	"Account Holder Name": "Account Holder Name",
 	"Account Number": "Account Number",
 	"Edit": "Edit",
+	"Zip Code": "Zip Code",
+	"Address": "Address",
 
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Required",
