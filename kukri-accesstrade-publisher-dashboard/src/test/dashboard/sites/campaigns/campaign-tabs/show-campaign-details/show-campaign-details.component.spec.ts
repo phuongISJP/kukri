@@ -53,8 +53,8 @@ class MockCreativeService {
 };
 
 class MockCampaignTabService {
-    selectedCampaign: Observable<any> = Observable.of("");;
-    closedTabs: Observable<any> = Observable.of("");
+    selectCampaign(): void { };
+    closeTabs(): void { };
 }
 
 describe( 'ShowCampaignDetailsComponent Test', () => {
@@ -76,7 +76,6 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: Router, useValue: mockRouter },
-                { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: CampaignTabService, useValue: mockCampaignTabService }
@@ -469,6 +468,20 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.setMessageAfterApplyCampaign ).not.toHaveBeenCalled();
         expect( underTest.ngOnInit ).not.toHaveBeenCalled();
         expect( underTest.reloadPage ).toHaveBeenCalled();
+    } );
+
+    it( 'Method customize SHOULD call closeTabs and selectCampaign WHEN call', () => {
+        // given
+        spyOn(mockCampaignTabService, 'closeTabs').and.callThrough();
+        spyOn(mockCampaignTabService, 'selectCampaign').and.callThrough();
+        underTest.quickLink = new QuickLink();
+
+        // when
+        underTest.customize();
+
+        // then
+        expect( mockCampaignTabService.closeTabs ).toHaveBeenCalled();
+        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalled();
     } );
 
     function assertEmptyString( actual: string ) {

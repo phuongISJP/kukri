@@ -17,8 +17,8 @@ export class CampaignsComponent {
 
     constructor( private componentFactoryResolver: ComponentFactoryResolver, private campaignTabService: CampaignTabService ) {
         this.subscriptionSelectedCampaign = campaignTabService.selectedCampaign.subscribe(
-            ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLinkCustom: boolean }) => {
-                this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.isCjAffiliateCampaign, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.anchorText, selectedCampaign.selectedOriginalCreative, selectedCampaign.isQuickLinkCustom );
+            ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean }) => {
+                this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated, selectedCampaign.isCjAffiliateCampaign, selectedCampaign.landingUrl, selectedCampaign.imageUrl, selectedCampaign.anchorText, selectedCampaign.selectedOriginalCreative, selectedCampaign.isQuickLink );
             });
 
         this.subscriptionClosedTabs = campaignTabService.closedTabs.subscribe(
@@ -27,7 +27,7 @@ export class CampaignsComponent {
             });
     }
 
-    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLinkCustom: boolean ) {
+    showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean, isCjAffiliateCampaign: boolean, landingUrl: string, imageUrl: string, anchorText: string, selectedOriginalCreative: Item, isQuickLink: boolean ) {
         if ( this.viewContainerRef.get( 0 ) ) {
             this.closeCampaignTabs();
         }
@@ -40,7 +40,7 @@ export class CampaignsComponent {
         ( componentRef.instance ).isCjAffiliateCampaign = isCjAffiliateCampaign;
 
         if ( tab == campaignTab.customCreatives ) {
-            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, anchorText, selectedOriginalCreative, false, isQuickLinkCustom );
+            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, anchorText, selectedOriginalCreative, false, isQuickLink );
         }
     }
 

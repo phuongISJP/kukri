@@ -15,15 +15,15 @@ export class CustomCreative {
     finalUrl: string;
     isGoogleAdsUrlsVisible: boolean;
     selectedOriginalCreative: Item;
-    isQuickLinkCustom: boolean;
+    isQuickLink: boolean;
 
     constructor(landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
-        selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLinkCustom: boolean = false) {
+        selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLink: boolean = false) {
         this.landingUrl = landingUrl;
         this.imageUrl = imageUrl;
         this.anchorText = anchorText;
         this.isGoogleAdsUrlsVisible = isGoogleAdsUrlsVisible;
         this.selectedOriginalCreative = selectedOriginalCreative;
-        this.isQuickLinkCustom = isQuickLinkCustom;
+        this.isQuickLink = isQuickLink;
     }
 }
