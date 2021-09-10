@@ -1,11 +1,10 @@
 import { Pipe, PipeTransform, Injectable } from '@angular/core';
 import { RewardSummary } from '../../models'
 import { rewardType } from '../../constants';
-import * as moment from 'moment';
 import { ThousandsSeparatorPipe } from './thousands-separator.pipe';
 
 /**
- * Join names of an reward array by a separator.
+ * Join names of an reward summary by a separator.
  */
 @Pipe( { name: 'rewardSummary' } )
 @Injectable()
