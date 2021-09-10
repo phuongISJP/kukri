@@ -18,6 +18,7 @@
         <h3 *ngIf="quickLinkUrl" class="mb0 mt0">
           <button class="btn btn-info fa fa-link icon" title='{{"Get Code" | translate}}' type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapCopy])"
               [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapGetCode])"></button>
+          <button class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize()"></button>
         </h3>
         <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapGetCode]"
             [message]="'Click Get Code button.'" [additionalClass]="'tooltip-lg'"></tutorial-tooltip>
@@ -27,8 +28,9 @@
     <tr class="visible-xs">
       <td class="border-top-0-xs">
         <div class="text-center">
-          <button class="btn btn-primary w100-xs" type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapCopy])"
+          <button class="btn btn-primary mr5 left" [class.w47-xs]="true" type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapCopy])"
               [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapGetCode])">{{"Get Code" | translate}}</button>
+              <button class="btn btn-success w47-xs padding-left-right-3 ml5 right" type="button" (click)="customize()">{{"customize" | translate}}</button>
           <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapGetCode]"
             [message]="'Tap Get Code button.'">
           </tutorial-tooltip>

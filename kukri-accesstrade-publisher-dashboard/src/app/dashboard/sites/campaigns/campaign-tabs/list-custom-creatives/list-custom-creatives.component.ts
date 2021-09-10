@@ -73,6 +73,11 @@ export class ListCustomCreativesComponent {
         if (!this.isCustomCreativeAvailable) {
             this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
                 this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
+                if(this.newCustomCreative.isQuickLink){
+                    this.selectedOriginalCreative = this.originalCreatives[0];
+                } else {
+                    this.selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
+                }
             });
         }
 

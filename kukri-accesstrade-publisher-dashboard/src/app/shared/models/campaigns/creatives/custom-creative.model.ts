@@ -14,12 +14,16 @@ export class CustomCreative {
     trackingTemplate: string;
     finalUrl: string;
     isGoogleAdsUrlsVisible: boolean;
+    selectedOriginalCreative: Item;
+    isQuickLink: boolean;
 
-    constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
-            isGoogleAdsUrlsVisible: boolean = false) {
+    constructor(landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
+        selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLink: boolean = false) {
         this.landingUrl = landingUrl;
         this.imageUrl = imageUrl;
         this.anchorText = anchorText;
         this.isGoogleAdsUrlsVisible = isGoogleAdsUrlsVisible;
+        this.selectedOriginalCreative = selectedOriginalCreative;
+        this.isQuickLink = isQuickLink;
     }
 }

@@ -4,7 +4,7 @@ import {
     CreativeService,
     SiteService
 } from '../../../../../shared/services';
-import { Banner, BannerGroup, CreativeLinks } from '../../../../../shared/models';
+import { Banner, BannerGroup, CreativeLinks, Item, ItemGroup } from '../../../../../shared/models';
 import { campaignTab } from '../../../../../shared/constants';
 
 @Component( {
@@ -60,9 +60,10 @@ export class ListBannersComponent {
         }
     }
     
-    customize( landingUrl: string, imageUrl: string ) {
+    customize( landingUrl: string, imageUrl: string , bannerGroupName: string) {
         this.campaignTabService.closeTabs();
-        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, this.isCjAffiliateCampaign, landingUrl, imageUrl, '' );
+        const selectedOriginalCreative:Item = new ItemGroup(bannerGroupName, landingUrl);
+        this.campaignTabService.selectCampaign( this.campaignId, this.campaignName, campaignTab.customCreatives, true, this.isCjAffiliateCampaign, landingUrl, imageUrl, '', selectedOriginalCreative );
     }
 
     private showFailedAlert(){
