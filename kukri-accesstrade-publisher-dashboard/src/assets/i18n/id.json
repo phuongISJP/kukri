@@ -18,6 +18,7 @@
   "CustomReport {}": "Laporan Custom {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Laporan Konversi {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Laporan Anggota {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "Laporan Sub ID {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Ya",
   "no-dialog": "Tidak",
 
@@ -567,6 +568,10 @@
   "Monthly Report": "Laporan bulanan",
   "Monthly Device": "Perlengkapan bulanan",
   "Monthly": "Bulanan",
+
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "Laporan Sub ID",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Laporan",

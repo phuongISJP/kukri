@@ -46,6 +46,7 @@ export module exportFileLocalizationNames{
     export const customReport: string = "CustomReport {}";
     export const conversionReport: string = "ConversionReport {}";
     export const refereeReport: string = "RefereeReport {}";
+    export const subIdReport: string = "SubIdReport {}";
 }
 export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";

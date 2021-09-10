@@ -18,6 +18,7 @@
   "CustomReport {}": "รายงานกำหนดเอง {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "รายงานคอนเวอร์ชั่น {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "รายงานการเชิญชวนเพื่อนเข้าร่วมทำอะฟิลิเอต {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "รายงาน Sub ID {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "ใช่",
   "no-dialog": "ไม่ใช่",
 
@@ -568,6 +569,10 @@
   "Monthly Report": "รายงานรายเดือน",
   "Monthly Device": "Device รายเดือน",
   "Monthly": "รายเดือน",
+
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "รายงาน Sub ID",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "รายงาน",
