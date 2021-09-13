@@ -125,6 +125,10 @@
     margin-top: 20px;
   }
 
+  .padding-btm-10-xs {
+    padding-bottom: 10px !important;
+  }
+
   .w500px-xs {
     width: 500px;
   }
@@ -144,10 +148,6 @@
   .icon-text {
     display: block;
     text-align: center;
-  }
-
-  .d-block-xs {
-    display: block !important;
   }
 
   .icon-text > i.ion {
@@ -187,5 +187,9 @@
   .hatori-xs {
     width: 90px;
     height: 100px;
+  }
+
+  .visible-xs-block {
+    display: block;
   }
 }
