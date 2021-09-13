@@ -146,6 +146,10 @@
     text-align: center;
   }
 
+  .d-block-xs {
+    display: block !important;
+  }
+
   .icon-text > i.ion {
     float: none;
     margin: 0;
