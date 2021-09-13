@@ -1,4 +1,4 @@
-<div class="modal full-page fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+<div class="modal full-page fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true" >
   <div class="modal-dialog bg-white " [hidden] = "isHiddenDialog">
       <div class="modal-content border-0 rounded-0">
           <div class="modal-header align-items-center border-bottom py-0 px-2 px-md-3">
@@ -16,13 +16,13 @@
                   <!--Brands-->
                   <div class="column mb-4" *ngIf="showBrandFilter">
                       <div class="mb-1 d-flex">
-                          <h5>Brand</h5>
+                          <h5>{{"Brand" | translate}}</h5>
                           <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
-                              href="#collapBrand" role="button" aria-expanded="false" aria-controls="collapBrand"></a>
+                              href="#collapBrand" role="button" aria-expanded="false" aria-controls="collapBrand" [attr.data-show]="'Show All' | translate" [attr.data-hide]="'Hide All' | translate"></a>
                       </div>
                       <div class="checked-list" id="brandChecked">
                           <span class="checked-list btn btn-sm font-md rounded-circle mb-1"
-                              data-id="checkBrand1">{{selectedBrand}}</span>
+                              data-id="checkBrand1">{{selectedBrand | translate}}</span>
                       </div>
                       <div class="collapse" id="collapBrand">
                           <div class="pt-1 pb-3">
@@ -39,7 +39,7 @@
                                   <div class="custom-control custom-radio py-2">
                                       <input type="radio" name="brandList" value="" class="custom-control-input"
                                           id="checkBrandAll" checked  (change)="checkAllBrand()">
-                                      <label class="custom-control-label" for="checkBrandAll">All</label>
+                                      <label class="custom-control-label" for="checkBrandAll">{{"All" | translate}}</label>
                                   </div>
                                   <div class="custom-control custom-radio py-2" *ngFor="let brand of searchedBrands; let index = index">
                                       <input type="radio" name="brandList" [value]="brand" class="custom-control-input"
@@ -50,7 +50,7 @@
                               <div>
                                   <a class="collapse-btn font-md font-weight-medium ml-auto d-inline-block"
                                       data-toggle="collapse" href="#collapBrand" role="button" aria-expanded="true"
-                                      aria-controls="collapBrand"></a>
+                                      aria-controls="collapBrand" [attr.data-show]="'Show All' | translate" [attr.data-hide]="'Hide All' | translate"></a>
                               </div>
                           </div>
                       </div>
@@ -59,9 +59,9 @@
                   <!--Categories-->
                   <div class="column mb-4" *ngIf="showCategoryAndPrice">
                       <div class="mb-1 d-flex">
-                          <h5>Category</h5>
+                          <h5>{{"Category" | translate}}</h5>
                           <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
-                              href="#collapCat" role="button" aria-expanded="false" aria-controls="collapCat"></a>
+                              href="#collapCat" role="button" aria-expanded="false" aria-controls="collapCat" [attr.data-show]="'Show All' | translate" [attr.data-hide]="'Hide All' | translate"></a>
                       </div>
                       <div class="checked-list" id="catChecked">
                           <span class="checked-all btn btn-sm font-md rounded-circle mb-1"
@@ -82,13 +82,13 @@
                               <div class="all-checklist category-checklist px-1 pb-3">
                                   <div class="custom-control custom-checkbox py-2" *ngFor="let productCategory of productCategoriesSearched;">
                                       <input type="checkbox" class="custom-control-input ml-auto" id="checkCat{{productCategory.id}}" [checked]="productCategory.checked" (change)="controlCategoryFilter(productCategory.id, $event)">
-                                      <label class="custom-control-label" for="checkCat{{productCategory.id}}">{{productCategory.categoryName}}</label>
+                                      <label class="custom-control-label" for="checkCat{{productCategory.id}}">{{productCategory.categoryName | translate}}</label>
                                   </div>
                               </div>
                               <div>
                                   <a class="collapse-btn font-md font-weight-medium ml-auto d-inline-block"
                                       data-toggle="collapse" href="#collapCat" role="button" aria-expanded="true"
-                                      aria-controls="collapCat"></a>
+                                      aria-controls="collapCat" [attr.data-show]="'Show All' | translate" [attr.data-hide]="'Hide All' | translate"></a>
                               </div>
                           </div>
                       </div>
@@ -97,16 +97,16 @@
 
                   <!--Price-->
                   <div class="column mb-4" *ngIf="showCategoryAndPrice">
-                      <h5 class="mb-0">Price</h5>
+                      <h5 class="mb-0">{{"Price" | translate}}</h5>
                       <div class="range-slider-content">
                           <div class="values d-flex">
                               <div class="box mr-3">
-                                  <small>Min Price</small>
+                                  <small>{{"Min Price" | translate}}</small>
                                   <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
                                           type="text" class="min-value" id="min-price-input" [value]="selectedMinPrice"></div>
                               </div>
                               <div class="box ml-3">
-                                  <small>Max Price</small>
+                                  <small>{{"Max Price" | translate}}</small>
                                   <div class="h5 font-weight-medium align-items-center mb-0 d-flex">$ <input
                                           type="text" class="max-value" id="max-price-input" [value]="selectedMaxPrice"></div>
                               </div>
@@ -116,7 +116,7 @@
               </form>
           </div>
           <div class="modal-footer bg-white fixed-bottom py-2">
-              <a (click)="redirectSearch()" class="btn btn-block btn-primary rounded-circle" data-dismiss="modal">Show Results</a>
+              <a (click)="redirectSearch()" class="btn btn-block btn-primary rounded-circle" data-dismiss="modal">{{"Show Results" | translate}}</a>
           </div>
       </div>
   </div>
