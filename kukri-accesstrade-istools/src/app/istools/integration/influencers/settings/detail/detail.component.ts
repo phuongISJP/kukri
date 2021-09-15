@@ -3,7 +3,6 @@ import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     CampaignService,
-    CreativeService,
     PermissionService,
     ProductFeedSynchronizationService
 } from "../../../../../shared/services/";
@@ -13,13 +12,12 @@ import { SettingBaseComponent } from "../base-component/setting-base.component";
 } )
 export class DetailComponent extends SettingBaseComponent{
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
-        super( route, campaignService, creativeService , permissionService, router, productFeedSynchronizationService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
+        super( route, campaignService, permissionService, router, productFeedSynchronizationService );
     }
 
     ngOnInit() {
         this.loadCampaignParameter();
         this.loadSettings( this.campaignId );
-        this.loadCampaignProductFeedCrativeId( this.campaignId );
     }
 }
