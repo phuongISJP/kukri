@@ -48,3 +48,7 @@
 .pb-30 {
   padding-bottom: 1.875rem !important;
 }
+
+.navbar-brand {
+  margin-right: 0rem !important;
+}
