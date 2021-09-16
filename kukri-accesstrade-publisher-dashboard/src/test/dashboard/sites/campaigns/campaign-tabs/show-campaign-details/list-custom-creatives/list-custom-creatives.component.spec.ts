@@ -251,7 +251,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.opts );
     } );
 
-    it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
+    it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid and there is no duplicate subIds', () => {
         // given
         const landingUrlValidation = true;
         const creativeNameValidation = true;
@@ -259,8 +259,10 @@ describe( 'ListCustomCreativesComponent Test', () => {
         spyOn( underTest, 'validate' ).and.returnValue(false);
         const customCreative:CustomCreative = new CustomCreative();
         const customCreatives: CustomCreative[] = [];
+        underTest.newCustomCreative.subIds = [];
         spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
+        spyOn( underTest, 'hasDuplicates' ).and.returnValue( underTest.duplicates );
         const setAdditionalSubIdsItemSpyOn = spyOn( underTest, 'setAdditionalSubIdsItem' );
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.utms ).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.targets ).and.stub();
@@ -270,10 +272,10 @@ describe( 'ListCustomCreativesComponent Test', () => {
         underTest.generate(landingUrlValidation, creativeNameValidation, imageUrlValidation);
 
         // then
-       
         expect( underTest.selectedCustomCreative ).not.toBeNull();
         expect( underTest.customCreatives ).not.toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.hasDuplicates ).toHaveBeenCalledWith( underTest.newCustomCreative.subIds );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.utms );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.targets );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.opts );
