@@ -10,6 +10,7 @@ import {
 import { ProductDetails, RewardDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { ImageService } from "../../shared/services/common/image.service";
 
 @Component( {
     selector: 'app-product',
@@ -28,7 +29,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private router: Router,
         private siteService: SiteService,
         private ngNavigatorShareService: NgNavigatorShareService,
-        private shorterUrlService: ShorterUrlService ) {
+        private shorterUrlService: ShorterUrlService,
+        private imageService: ImageService) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
         this.canShare = this.ngNavigatorShareService.canShare();
@@ -90,6 +92,18 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productDetails.isAffiliated = true;
             next( this.productDetails.landingUrl );
         });
+    }
+
+    copyImageLink($isCopied: boolean) {
+        console.log( "copy image link" );
+    }
+
+    downloadImage( imageUrl: string ): void {
+        this.imageService.downloadImage( imageUrl );
+    }
+
+    copyAffiliationLink( $isCopied: boolean, link: string ) {
+        console.log( "copy affiliation link", link );
     }
 
     openProductLandingUrl( productLandingUrl: string ) {
