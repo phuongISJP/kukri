@@ -117,7 +117,7 @@
                   <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
                   <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                  <span *ngIf="duplicates.includes(i) && hasDuplicate === true" class="text-danger medium">{{"Name already exists" | translate}}</span>
+                  <span *ngIf="duplicates.includes(i) && hasDuplicate === true" class="text-danger medium">{{"Parameter already exists" | translate}}</span>
                 </div>
                 <div class="col-md-4 control-label">
                   <input type="text" placeholder="value" class="form-control"
