@@ -317,6 +317,7 @@
   "Name is required": "Tên bắt buộc",
   "Value is required": "Giá trị bắt buộc",
   "Failed to update Sub IDs.": "Cập nhật Sub IDs thất bại.",
+  "Parameter already exists": "Thông số đã tồn tại",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "Thanh toán",

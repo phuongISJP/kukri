@@ -163,6 +163,7 @@ export class ListCustomCreativesComponent {
             }
             if ( this.duplicates.length != 0 ) {
                 this.duplicates = [];
+                this.hasDuplicate = false;
             }
             this.duplicates = this.hasDuplicates( this.newCustomCreative.subIds );
             if ( this.duplicates.length == 0 ) {

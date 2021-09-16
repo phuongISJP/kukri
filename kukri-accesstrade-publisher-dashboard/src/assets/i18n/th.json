@@ -317,6 +317,7 @@
   "Name is required": "กรอกชื่อ",
   "Value is required": "กรอกค่า",
   "Failed to update Sub IDs.": "การอัพเดท Sub IDs ล้มเหลว",
+  "Parameter already exists": "มีพารามิเตอร์นี้แล้ว",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "การชำระเงิน",
@@ -478,7 +479,8 @@
   "Failed to show/apply campaigns.": "การแสดง/สมัครแคมเปญล้มเหลว",
   "There are no campaigns available at the moment.": "ไม่พบแคมเปญที่พร้อมใช้ในขณะนี้",
   "You have successfully applied for an affiliation with the selected campaigns.": "คุณได้สมัครแอฟฟิลิเอทกับแคมเปญที่เลือกสำเร็จแล้ว",
-  "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "คุณได้สมัครแอฟฟิลิเอทกับแคมเปญที่เลือกสำเร็จแล้ว creative ของแคมเปญที่ได้รับการอนุมัติอัติโนมัติจะพร้อมใช้ใน 10 นาที",
+  "You have successfully applied for an affiliation with the selected campaigns. The creatives of the campaigns that were approved automatically will be available for your use in 10 minutes.": "คุณได้สมัครแอฟฟิลิเอทกับแคมเปญที่เลือกสำเร็จแล้ว creative ของแค
+การอนุมัติอัติโนมัติจะพร้อมใช้ใน 10 นาที",
   "Some of the selected campaigns were invalid. Please double-check the campaigns you have selected and resend the application request.": "มีแคมเปญที่เลือกไม่ถูกต้อง กรุณาทบทวนแคมเปญที่คุณเลือก และส่งการขอใหม่อีกครั้ง",
   "Failed to apply for an affiliation with the selected campaigns.": "การสมัครแอฟฟิลิเอทกับแคมเปญที่ท่านเลือกล้มเหลว",
 
