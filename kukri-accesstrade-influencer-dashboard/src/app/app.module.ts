@@ -22,7 +22,7 @@ import {
     CustomErrorHandler,
     ErrorLogService,
     GuardService,
-    ImageService,
+    FileService,
     JwtService,
     LocalizationService,
     LocalStorageService,
@@ -89,7 +89,7 @@ import { SignInModule } from './sign-in/sign-in.module';
         CryptoService,
         ShorterUrlService,
         CreativeService,
-        ImageService
+        FileService
     ],
     bootstrap: [AppComponent]
 })

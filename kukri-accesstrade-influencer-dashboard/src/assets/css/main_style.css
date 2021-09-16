@@ -1396,6 +1396,28 @@ form input {
     cursor: pointer;
 }
 
+.product-success-message {
+    position: absolute;
+    top: 30px;
+    left: 10px;
+    right: 10px;
+    border-radius: 5px;
+    background: #efe;
+    padding: 0.5rem;
+    z-index: 99;
+    color: #363;
+    font-size: 18px;
+}
+
+.product-success-message .fas {
+    display: inline-block;
+    padding: 0.5rem;
+}
+
+.product-success-message .fa-times {
+    float: right;
+}
+
 /*PSEUDO*/
 /*input:not(:placeholder-shown) {*/
 /*    border-color: green;*/
@@ -1404,9 +1426,6 @@ form input {
 /*input:placeholder-shown {*/
 /*    border-color: red;*/
 /*}*/
-
-
-
 
 /*Responsive*/
 @media (max-width: 576px) {

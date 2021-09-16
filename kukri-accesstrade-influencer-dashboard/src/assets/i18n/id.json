@@ -45,6 +45,11 @@
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "Beli untuk<br>menghasilkan",
 	"Share to earn": "Bagi untuk<br>menghasilkan",
+	"Affiliate link": "Affiliate link",
+	"Share image": "Share image",
+	"Download image": "Download image",
+	"Link copied successful!": "Link copied successful!",
+	"Image downloaded successful!": "Image downloaded successful!",
 	
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Tanggal",
