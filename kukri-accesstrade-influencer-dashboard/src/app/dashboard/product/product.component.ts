@@ -1,16 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 import {
     CampaignService,
+    FileService,
     ProductService,
-    SiteService,
-    ShorterUrlService
+    ShorterUrlService,
+    SiteService
 } from '../../shared/services';
-import { ProductDetails, RewardDetails } from '../../shared/models';
+import { ProductDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { ImageService } from "../../shared/services/common/image.service";
 
 @Component( {
     selector: 'app-product',
@@ -22,6 +22,9 @@ export class ProductComponent extends BaseComponent implements OnInit {
     siteId: string = '';
     productId: string = '';
     canShare: boolean = false;
+    canShowSuccessImage: boolean = false;
+    successMessage: string = "";
+
     constructor( private route: ActivatedRoute,
         private location: Location,
         private productService: ProductService,
@@ -30,7 +33,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private siteService: SiteService,
         private ngNavigatorShareService: NgNavigatorShareService,
         private shorterUrlService: ShorterUrlService,
-        private imageService: ImageService) {
+        private fileService: FileService) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
         this.canShare = this.ngNavigatorShareService.canShare();
@@ -94,16 +97,22 @@ export class ProductComponent extends BaseComponent implements OnInit {
         });
     }
 
-    copyImageLink($isCopied: boolean) {
-        console.log( "copy image link" );
-    }
-
     downloadImage( imageUrl: string ): void {
-        this.imageService.downloadImage( imageUrl );
     }
 
-    copyAffiliationLink( $isCopied: boolean, link: string ) {
-        console.log( "copy affiliation link", link );
+    copyLink( $isCopied: boolean ) {
+        if ( $isCopied ) {
+            this.showSuccessMessage( 'Link copied successful!' )
+        }
+    }
+
+    showSuccessMessage( message ) {
+        this.successMessage = message;
+        this.canShowSuccessImage = true;
+    }
+
+    closeSuccessMessage() {
+        this.canShowSuccessImage = false;
     }
 
     openProductLandingUrl( productLandingUrl: string ) {

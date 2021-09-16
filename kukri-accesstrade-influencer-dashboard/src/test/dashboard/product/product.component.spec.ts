@@ -12,6 +12,7 @@ import {
     ShorterUrlService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { FileService } from "../../../app/shared/services/common/file.service";
 
 class MockLocation {
     back(): void { }
@@ -54,6 +55,10 @@ class MockShorterUrlService {
     findShorterUrl(): Observable<string> { return null };
 };
 
+class MockFileService {
+    downloadBinaryFile(): void { };
+};
+
 describe( 'ProductComponent', () => {
     let underTest: ProductComponent;
     const mockLocation = new MockLocation();
@@ -64,6 +69,7 @@ describe( 'ProductComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
     const mockShorterUrlService = new MockShorterUrlService();
+    const mockFileService = new MockFileService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -81,12 +87,13 @@ describe( 'ProductComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
-                { provide: ShorterUrlService, useValue: mockShorterUrlService }
+                { provide: ShorterUrlService, useValue: mockShorterUrlService },
+                { provide: FileService, useValue: mockFileService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService, FileService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
@@ -94,8 +101,9 @@ describe( 'ProductComponent', () => {
             router: Router,
             siteService: SiteService,
             ngNavigatorShareService: NgNavigatorShareService,
-            shorterUrlService: ShorterUrlService) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService );
+            shorterUrlService: ShorterUrlService,
+            fileService: FileService ) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
