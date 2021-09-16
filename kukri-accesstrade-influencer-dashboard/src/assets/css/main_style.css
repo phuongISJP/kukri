@@ -1331,7 +1331,70 @@ form input {
     position: relative;
 }
 
+.image-product-menu-container {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    text-align: right;
+    display: inline-block;
+    width: 90%;
+    padding: 0;
+    margin: 0;
+}
 
+.image-product-menu-container div.dropdown-menu{
+    border-radius: 5px;
+    border: 1px solid #cdcdcd;
+    box-shadow: #cdcdcd;
+}
+
+.image-product-menu-container div.dropdown-menu .dropdown-item {
+    padding: 0.25rem 1rem;
+}
+
+.image-product-menu-container div.dropdown-menu .dropdown-item .fas {
+    padding-right: 1rem;
+}
+
+.image-product-menu {
+    color: #fff;
+    cursor: pointer;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: rgba(80,80,80,.9);
+    border-radius: 8px;
+    text-align: center;
+    padding-top: 10px;
+    font-size: 20px;
+}
+
+.image-product-affiliation-link{
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: inline-block;
+    width: 100%;
+    height: 3rem;
+    background: rgba(150,190,190,.5);
+    padding: .7rem 1rem;
+    color: white;
+}
+.affiliation-link-shortened {
+    padding-right: 10px;
+    width: 80%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: inline-block;
+    margin: 0;
+}
+
+.image-product-affiliation-link .fa-copy {
+    float: right;
+    font-size: 24px;
+    cursor: pointer;
+}
 
 /*PSEUDO*/
 /*input:not(:placeholder-shown) {*/
