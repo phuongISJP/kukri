@@ -1356,7 +1356,7 @@ form input {
 }
 
 .image-product-menu {
-    color: #fff;
+    color: #F2F2F2;
     cursor: pointer;
     display: inline-block;
     width: 40px;
@@ -1379,7 +1379,7 @@ form input {
     background: #202124;
     opacity: 0.6;
     padding: .7rem 1rem;
-    color: white;
+    color: #F2F2F2;
 }
 .affiliation-link-shortened {
     padding-right: 10px;
