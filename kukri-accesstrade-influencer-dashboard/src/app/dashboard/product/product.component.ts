@@ -98,7 +98,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     downloadImage( productDetails: ProductDetails ): void {
-        const nameWithExtension = 'image' + productDetails.id + '.jpg';
+        const nameWithExtension = 'image-' + productDetails.id + '.jpg';
         if ( this.fileService.downloadImageFileFromBase64Data( productDetails.base64EncodedImage, nameWithExtension ) ) {
             this.showSuccessMessage( 'Image downloaded successful!' )
         }
