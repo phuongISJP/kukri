@@ -34,6 +34,21 @@
             <p *ngIf="!formCampaignPeriod?.errors?.required && !isValidPeriod(referralCampaignSetting.period)" class="text-danger text-center xsmall">Period should be between {{minValueAllowed}} and {{maxValueForPeriod}}</p>
         </div>
     </div>
+    <div class="col-xs-12 form-group">
+        <div class="col-xs-4 text-bold col-lg-2">Influencer referral</div>
+        <div class="col-xs-8 col-lg-10">
+            <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                    <input type="radio" name="isInfluencerReferralEnabled" [value]="true" [checked]="isInfluencerReferralEnabled == true" [(ngModel)]="referralCampaignSetting.isInfluencerReferralEnable">
+                    <span>Enable</span>
+                </label>
+                <label class="ui-radio-inline">
+                    <input type="radio" name="isInfluencerReferralEnabled" [value]="false" [checked]="isInfluencerReferralEnabled == false" [(ngModel)]="referralCampaignSetting.isInfluencerReferralEnable">
+                    <span>Disable</span>
+                </label>
+            </div>
+        </div>
+    </div>
 </div>
 <hr>
 <div class="row">

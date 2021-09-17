@@ -10,6 +10,13 @@
             <div class="col-xs-4 col-lg-2 text-bold">Period (days from registration)</div>
             <div class="col-xs-8 ">{{referralCampaignSetting.period}}</div>
         </div>
+        <div class="col-xs-12 form-group">
+            <div class="col-xs-4 text-bold col-lg-2">Influencer referral</div>
+            <div class="col-xs-8 ">
+                <span *ngIf="referralCampaignSetting.isInfluencerReferralEnable" class="badge badge-success">{{"Enabled" | translate}}</span>
+                <span *ngIf="!referralCampaignSetting.isInfluencerReferralEnable" class="badge badge-danger">{{"Disabled" | translate}}</span>
+            </div>
+        </div>
     </div>
     <hr>
     <div class="row">
