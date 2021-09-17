@@ -17,7 +17,8 @@ export class FileService {
             for ( let i = 0; i < byteString.length; i++ ) {
                 int8Array[i] = byteString.charCodeAt( i );
             }
-            this.downloadFile( int8Array, 'image.jpg', 'jpg' );
+            const name = 'image' + new Date().getTime() + '.jpg';
+            this.downloadFile( int8Array, name, 'jpg' );
         }
     }
 
