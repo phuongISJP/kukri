@@ -734,11 +734,24 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.generate ).toHaveBeenCalledWith( null, true, null );
     } );
 
+    it( 'Method hasDuplicate SHOULD return correct data WHEN duplicate name exists', () => {
+        // given
+        underTest.subIds = initSubIds();
+
+        // when 
+        underTest.hasDuplicates(underTest.subIds);
+
+        // then
+        expect( underTest.duplicates.length ).toEqual(1);
+    });
+
     function initSubIds(): Array<SubId> {
         const subIds: Array<SubId> = Array(
             {"label": "", "name": "name1", "value": "value1"},
             {"label": "", "name": "name2", "value": "value2"},
-            {"label": "", "name": "name3", "value": "value3"});
+            {"label": "", "name": "name3", "value": "value3"},
+            {"label": "", "name": "name1", "value": "value1"},
+            );
         return subIds;
     }
 
