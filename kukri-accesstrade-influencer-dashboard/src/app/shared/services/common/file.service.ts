@@ -4,6 +4,24 @@ import {Injectable} from '@angular/core';
 export class FileService {
 
     /**
+     * Download an image file by given base64 encoded data.
+     *
+     * @param base64EncodedImage
+     *      given base 64 encoded data
+     */
+    downloadImageFileFromBase64Data( base64EncodedImage ) {
+        if ( base64EncodedImage != null ) {
+            const byteString = window.atob( base64EncodedImage );
+            const arrayBuffer = new ArrayBuffer( byteString.length );
+            const int8Array = new Uint8Array( arrayBuffer );
+            for ( let i = 0; i < byteString.length; i++ ) {
+                int8Array[i] = byteString.charCodeAt( i );
+            }
+            this.downloadFile( int8Array, 'image.jpg', 'jpg' );
+        }
+    }
+
+    /**
      * Download a file with received blob data type
      * @param {any} data
      * @param {string} fileName
