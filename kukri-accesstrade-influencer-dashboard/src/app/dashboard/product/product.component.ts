@@ -97,7 +97,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         });
     }
 
-    downloadImage( imageUrl: string ): void {
+    downloadImage( data: any ): void {
+        this.fileService.downloadImageFileFromBase64Data( data );
     }
 
     copyLink( $isCopied: boolean ) {
