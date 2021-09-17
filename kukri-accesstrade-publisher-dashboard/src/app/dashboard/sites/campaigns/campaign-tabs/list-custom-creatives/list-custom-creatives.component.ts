@@ -160,9 +160,6 @@ export class ListCustomCreativesComponent {
                     this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
                 }
             }
-            if ( this.duplicates.length != 0 ) {
-                this.duplicates = [];
-            }
             this.duplicates = this.hasDuplicates( this.subIds );
             if ( this.duplicates.length == 0 ) {
                 this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
