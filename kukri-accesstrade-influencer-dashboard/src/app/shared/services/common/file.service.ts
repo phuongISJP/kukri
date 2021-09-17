@@ -8,8 +8,11 @@ export class FileService {
      *
      * @param base64EncodedImage
      *      given base 64 encoded data
+     * @param nameWithExtension
+     *      given file name to download with extension
+     * @return true if download successfully or else false
      */
-    downloadImageFileFromBase64Data( base64EncodedImage ) {
+    downloadImageFileFromBase64Data( base64EncodedImage, nameWithExtension ): boolean {
         if ( base64EncodedImage != null ) {
             const byteString = window.atob( base64EncodedImage );
             const arrayBuffer = new ArrayBuffer( byteString.length );
@@ -17,9 +20,10 @@ export class FileService {
             for ( let i = 0; i < byteString.length; i++ ) {
                 int8Array[i] = byteString.charCodeAt( i );
             }
-            const name = 'image' + new Date().getTime() + '.jpg';
-            this.downloadFile( int8Array, name, 'jpg' );
+            this.downloadFile( int8Array, nameWithExtension, 'jpg' );
+            return true;
         }
+        return false;
     }
 
     /**
