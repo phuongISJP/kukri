@@ -259,7 +259,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         spyOn( underTest, 'validate' ).and.returnValue(false);
         const customCreative:CustomCreative = new CustomCreative();
         const customCreatives: CustomCreative[] = [];
-        underTest.newCustomCreative.subIds = [];
+        underTest.subIds = [];
         spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
         spyOn( underTest, 'hasDuplicates' ).and.returnValue( underTest.duplicates );
@@ -275,7 +275,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.selectedCustomCreative ).not.toBeNull();
         expect( underTest.customCreatives ).not.toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.hasDuplicates ).toHaveBeenCalledWith( underTest.newCustomCreative.subIds );
+        expect( underTest.hasDuplicates ).toHaveBeenCalledWith( underTest.subIds );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.utms );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.targets );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.opts );

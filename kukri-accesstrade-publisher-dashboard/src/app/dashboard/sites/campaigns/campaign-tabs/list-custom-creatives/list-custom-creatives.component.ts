@@ -60,7 +60,6 @@ export class ListCustomCreativesComponent {
     creativeLinks: CreativeLinks;
     isCreativeLinksDisplay: boolean;
     isCjAffiliateCampaign: boolean;
-    hasDuplicate : boolean;
     duplicates: number[] = [];
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
@@ -163,9 +162,8 @@ export class ListCustomCreativesComponent {
             }
             if ( this.duplicates.length != 0 ) {
                 this.duplicates = [];
-                this.hasDuplicate = false;
             }
-            this.duplicates = this.hasDuplicates( this.newCustomCreative.subIds );
+            this.duplicates = this.hasDuplicates( this.subIds );
             if ( this.duplicates.length == 0 ) {
                 this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
                     .flatMap(( response: { isStatusOk: boolean, data: CustomCreative }) => {
@@ -182,7 +180,6 @@ export class ListCustomCreativesComponent {
                         this.isLoading = false;
                     });
             } else {
-                this.hasDuplicate = true;
                 this.isLoading = false;
             }
         }
@@ -226,7 +223,7 @@ export class ListCustomCreativesComponent {
             case 4:
                 this.subIds = this.subIds.map(item => new SubId());
                 this.setDefaultLabelCustomSubIds();
-                this.hasDuplicate = false;
+                this.duplicates = [];
                 break;
             default:
                 break;
@@ -349,10 +346,13 @@ export class ListCustomCreativesComponent {
     }
 
     hasDuplicates( subIds: Item[] ) {
+        this.duplicates = [];
         for ( var i = 0; i < subIds.length; i++ ) {
             for ( var x = i + 1; x < subIds.length; x++ ) {
-                if ( subIds[i].name == subIds[x].name ) {
-                    this.duplicates.push( x );
+                if ( subIds[x].name !== "" ) {
+                    if ( subIds[i].name == subIds[x].name ) {
+                        this.duplicates.push( x );
+                    }
                 }
             }
         }
