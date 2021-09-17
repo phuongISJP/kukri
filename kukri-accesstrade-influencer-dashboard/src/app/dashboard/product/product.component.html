@@ -22,7 +22,7 @@
                     <i class="fas fa-ellipsis-v image-product-menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ></i>
                     <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
                         <a (click)="$event.preventDefault();" [clip]="productDetails.imageUrl" (onClip)="copyLink($event)" class="dropdown-item" href="#"><i class="fas fa-link"></i>{{'Share image' | translate}}</a>
-                        <a (click)="$event.preventDefault(); downloadImage(productDetails.base64EncodedImage)" class="dropdown-item" href="#"><i class="fas fa-download"></i>{{'Download image' | translate}}
+                        <a (click)="$event.preventDefault(); downloadImage(productDetails)" class="dropdown-item" href="#"><i class="fas fa-download"></i>{{'Download image' | translate}}
                         </a>
                     </div>
                 </div>
