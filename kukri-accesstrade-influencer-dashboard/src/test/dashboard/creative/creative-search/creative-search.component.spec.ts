@@ -7,7 +7,7 @@ import { CreativeSearchComponent } from 'src/app/dashboard/creative/creative-sea
 class MockRouter {
     navigate(): void { }
     navigateByUrl(): Promise<boolean> { return Promise.resolve(true); }
-    url: string = '/dashboard/others';
+    readonly url: string = '/dashboard/others';
 };
 
 class MockLocation {
@@ -72,37 +72,5 @@ describe( 'CreativeSearchComponent', () => {
 
         // then
         expect( mockRouter.navigate ).toHaveBeenCalled();
-    });
-
-    it( 'Method back SHOULD navigate correct url WHEN url includes keyword', () => {
-        // given
-        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
-        spyOn( underTest, 'getCurrentRouterUrl' ).and.returnValue("/dashboard/financial?keyword");
-        underTest.categoryByPath = "financial";
-        // when
-        underTest.back();
-
-        // then
-        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/financial')
-    });
-
-    it( 'Method back SHOULD navigate correct url WHEN url not includes keyword', () => {
-        // given
-        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
-        spyOn( underTest, 'getCurrentRouterUrl' ).and.returnValue("/dashboard/financial");
-
-        // when
-        underTest.back();
-
-        // then
-        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard');
-    });
-
-    it( 'Method getCurrentRouterUrl SHOULD return correct url WHEN called', () => {
-        // when
-        const actualUrl = underTest.getCurrentRouterUrl();
-
-        // then
-        expect( '/dashboard/others' ).toEqual(actualUrl);
     });
 });

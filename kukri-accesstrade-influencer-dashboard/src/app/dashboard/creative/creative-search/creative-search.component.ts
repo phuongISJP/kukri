@@ -72,14 +72,6 @@ export class CreativeSearchComponent {
   }
 
   back() {
-    if (this.getCurrentRouterUrl().includes("keyword")) {
-      this.router.navigateByUrl(`/dashboard/${this.categoryByPath}`);
-    } else {
-      this.router.navigateByUrl(`/dashboard`);
-    }
-  }
-
-  getCurrentRouterUrl(){
-    return this.router.url;
+    this.location.back();
   }
 }
