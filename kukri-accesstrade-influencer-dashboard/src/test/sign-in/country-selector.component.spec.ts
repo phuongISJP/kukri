@@ -3,6 +3,7 @@ import { async, ComponentFixture, TestBed, inject } from '@angular/core/testing'
 
 import { CountrySelectorComponent } from '../../app/sign-in/country-selector/country-selector.component';
 import { Country } from 'src/app/shared';
+import { TranslateModule } from '@ngx-translate/core';
 
 export class MockMatDialogRef {
     close(): void { }
@@ -21,7 +22,8 @@ describe( 'CountrySelectorComponent Test', () => {
                 { provide: MAT_DIALOG_DATA, useValue: activeCountries },
                 { provide: MatDialogRef, useValue: mockMatDialogRef },
             ],
-            declarations: [CountrySelectorComponent]
+            declarations: [CountrySelectorComponent],
+            imports: [TranslateModule.forRoot()]
         } )
             .compileComponents();
     } ) );
