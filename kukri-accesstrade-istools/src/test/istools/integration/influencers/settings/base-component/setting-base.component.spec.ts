@@ -55,7 +55,7 @@ describe( 'Component: SettingBaseComponent test', () => {
     const campaignId : number = 123;
     const error : string = 'error';
     const campaignName : string = 'canpaignName';
-    const settingsDetails : SettingsDetails = new SettingsDetails( campaignName, '1', 'brandName' );
+    const settingsDetails : SettingsDetails = new SettingsDetails( campaignName, '1', 'brandName', 'callToActionButtonName' );
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
