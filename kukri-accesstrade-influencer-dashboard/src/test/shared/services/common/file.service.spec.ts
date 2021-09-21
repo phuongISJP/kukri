@@ -14,45 +14,17 @@ describe( 'FileService Test', () => {
         underTest = fileService;
     } ) );
 
-    it( 'Method downloadImageFileFromBase64Data SHOULD not call downloadFile and return false WHEN given base64EncodedImage is null', () => {
-        // given
-        const base64EncodedImage = null;
-        let fileName = 'fileName';
-        spyOn( underTest, 'downloadFile' );
-
-        // when
-        const actual = underTest.downloadImageFileFromBase64Data( base64EncodedImage, fileName );
-
-        // then
-        expect(actual).toBeFalsy();
-        expect( underTest.downloadFile ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method downloadImageFileFromBase64Data SHOULD call downloadFile and return true WHEN given base64EncodedImage is not null', () => {
+    it( 'Method downloadImageFileFromBase64Data SHOULD call downloadFile WHEN called', () => {
         // given
         const base64EncodedImage = 'base64EncodedImage data';
-        let fileName = 'fileName';
-        spyOn( underTest, 'downloadFile' );
-
-        // when
-        const actual = underTest.downloadImageFileFromBase64Data( base64EncodedImage, fileName );
-
-        // then
-        expect(actual).toBeTruthy();
-        expect( underTest.downloadFile ).toHaveBeenCalled();
-    } );
-
-    it( 'Method downloadBinaryFile SHOULD call downloadFile WHEN called', () => {
-        // given
-        const blob = new Blob();
         const fileName = 'fileName';
-        const fileType = 'fileType';
+        const fileExtension = 'jpg';
         spyOn( underTest, 'downloadFile' );
 
         // when
-        underTest.downloadBinaryFile( blob, fileName, fileType );
+        underTest.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
 
         // then
-        expect( underTest.downloadFile ).toHaveBeenCalledWith( blob, fileName, fileType );
+        expect( underTest.downloadFile ).toHaveBeenCalled();
     } );
 } );
