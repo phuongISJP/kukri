@@ -127,6 +127,8 @@
 	"Show All": "แสดงผลทั้งหมด",
 	"Hide All": "ซ่อนทั้งหมด",
 	"Show Results": "แสดงผลลัพธ์",
-	"results": "ผลลัพธ์"
-
+	"results": "ผลลัพธ์",
+	"Filter": "คัดกรอง",
+	"Search brands": "ค้นหาจากยี่ห้อ",
+	"Search categories": "ค้นหาจากประเภท"
 }

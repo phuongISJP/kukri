@@ -8,7 +8,7 @@
                       <i class="fa fa-arrow-left"></i>
                   </span>
 
-                  <span class="h5 text-center mb-0">Filter</span>
+                  <span class="h5 text-center mb-0">{{"Filter" | translate}}</span>
               </div>
           </div>
           <div class="modal-body over-hidden-x">
@@ -29,7 +29,7 @@
                               <div class="custom-search-cont w-100 rounded-circle mb-3">
                                   <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                                   <div class="search-side relative align-items-center px-3 d-flex">
-                                      <input type="text" name="searchResultBrand" value="" placeholder="Search brands"
+                                      <input type="text" name="searchResultBrand" value="" placeholder="{{ 'Search brands' | translate }}"
                                           class="form-control pl-0" autofocus (keyup)="searchBrand($event)">
                                       <i class="ico fas fa-search ml-auto"></i>
                                       <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
@@ -73,7 +73,7 @@
                                   <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                                   <div class="search-side relative align-items-center px-3 d-flex">
                                       <input type="text" name="searchResultCat" value=""
-                                          placeholder="Search categories" class="form-control pl-0" autofocus (keyup)="searchCategory($event)">
+                                          placeholder="{{ 'Search categories' | translate }}" class="form-control pl-0" autofocus (keyup)="searchCategory($event)">
                                       <i class="ico fas fa-search ml-auto"></i>
                                       <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
                                   </div>
