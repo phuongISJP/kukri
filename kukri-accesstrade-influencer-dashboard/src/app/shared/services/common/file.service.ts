@@ -8,32 +8,19 @@ export class FileService {
      *
      * @param base64EncodedImage
      *      given base 64 encoded data
-     * @param nameWithExtension
-     *      given file name to download with extension
-     * @return true if download successfully or else false
+     * @param fileName
+     *      given file name to download
+     * @param fileExtension
+     *      given extension of the file to download
      */
-    downloadImageFileFromBase64Data( base64EncodedImage, nameWithExtension ): boolean {
-        if ( base64EncodedImage != null ) {
-            const byteString = window.atob( base64EncodedImage );
-            const arrayBuffer = new ArrayBuffer( byteString.length );
-            const int8Array = new Uint8Array( arrayBuffer );
-            for ( let i = 0; i < byteString.length; i++ ) {
-                int8Array[i] = byteString.charCodeAt( i );
-            }
-            this.downloadFile( int8Array, nameWithExtension, 'jpg' );
-            return true;
+    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ) {
+        const byteString = window.atob( base64EncodedImage );
+        const arrayBuffer = new ArrayBuffer( byteString.length );
+        const int8Array = new Uint8Array( arrayBuffer );
+        for ( let i = 0; i < byteString.length; i++ ) {
+            int8Array[i] = byteString.charCodeAt( i );
         }
-        return false;
-    }
-
-    /**
-     * Download a file with received blob data type
-     * @param {any} data
-     * @param {string} fileName
-     * @param {string} fileType - actually it's MIME type
-     */
-    downloadBinaryFile(data: any, fileName: string, fileType: string): void {
-        this.downloadFile(data, fileName, fileType);
+        this.downloadFile( int8Array, fileName + '.' + fileExtension, fileExtension );
     }
 
     downloadFile(data: any, fileName: string, fileType: string) {

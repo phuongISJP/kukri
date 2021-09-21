@@ -45,6 +45,11 @@
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "Mua<br>để kiếm tiền",
 	"Share to earn": "Chia sẻ<br>để kiếm tiền",
+	"Affiliate link": "Affiliate link",
+	"Share image": "Share image",
+	"Download image": "Download image",
+	"Link copied successful!": "Link copied successful!",
+	"Image downloaded successful!": "Image downloaded successful!",
 
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "Ngày",

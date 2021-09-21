@@ -5,6 +5,7 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 import {
     CampaignService,
     FileService,
+    LocalizationService,
     ProductService,
     ShorterUrlService,
     SiteService
@@ -33,7 +34,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private siteService: SiteService,
         private ngNavigatorShareService: NgNavigatorShareService,
         private shorterUrlService: ShorterUrlService,
-        private fileService: FileService) {
+        private fileService: FileService,
+        private localizationService: LocalizationService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
         this.canShare = this.ngNavigatorShareService.canShare();
@@ -98,9 +100,12 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     downloadImage( productDetails: ProductDetails ): void {
-        const nameWithExtension = 'image-' + productDetails.id + '.jpg';
-        if ( this.fileService.downloadImageFileFromBase64Data( productDetails.base64EncodedImage, nameWithExtension ) ) {
-            this.showSuccessMessage( 'Image downloaded successful!' )
+        const base64EncodedImage = productDetails.base64EncodedImage;
+        if ( base64EncodedImage != null ) {
+            const fileName = 'image-' + productDetails.id;
+            const fileExtension = productDetails.imageUrl.split('.').pop();
+            this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
+            this.showSuccessMessage( 'Image downloaded successful!' );
         }
     }
 
@@ -111,7 +116,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     showSuccessMessage( message ) {
-        this.successMessage = message;
+        this.successMessage = this.localizationService.localize( message );
         this.canShowSuccessImage = true;
     }
 

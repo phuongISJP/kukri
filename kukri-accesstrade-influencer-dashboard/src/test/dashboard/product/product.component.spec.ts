@@ -6,6 +6,7 @@ import {
     ProductComponent,
     ProductService,
     CampaignService,
+    LocalizationService,
     ProductDetails,
     RewardDetails,
     SiteService,
@@ -56,7 +57,13 @@ class MockShorterUrlService {
 };
 
 class MockFileService {
-    downloadBinaryFile(): void { };
+    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ): void { };
+};
+
+class MockLocalizationService {
+    localize( message: string ) {
+        return null;
+    }
 };
 
 describe( 'ProductComponent', () => {
@@ -70,6 +77,7 @@ describe( 'ProductComponent', () => {
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
     const mockShorterUrlService = new MockShorterUrlService();
     const mockFileService = new MockFileService();
+    const mockLocalizationService = new MockLocalizationService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -88,12 +96,13 @@ describe( 'ProductComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
                 { provide: ShorterUrlService, useValue: mockShorterUrlService },
-                { provide: FileService, useValue: mockFileService }
+                { provide: FileService, useValue: mockFileService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService, FileService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService, FileService, LocalizationService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
@@ -102,8 +111,9 @@ describe( 'ProductComponent', () => {
             siteService: SiteService,
             ngNavigatorShareService: NgNavigatorShareService,
             shorterUrlService: ShorterUrlService,
-            fileService: FileService ) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService );
+            fileService: FileService,
+            localizationService: LocalizationService ) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService, localizationService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -297,6 +307,47 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
+        // given
+        const productDetails = initProductDetails();
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+
+        // when
+        underTest.downloadImage( productDetails );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
+        expect( underTest.canShowSuccessImage ).toBeFalsy();
+    });
+
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
+        // given
+        const productDetails = initProductDetails();
+        productDetails.base64EncodedImage = 'base64EncodedImage';
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+
+        // when
+        underTest.downloadImage( productDetails );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalled();
+        expect( underTest.canShowSuccessImage ).toBeTruthy();
+    });
+
+    it( 'Method showSuccessMessage SHOULD set correct values WHEN called', () => {
+        // given
+        const message = 'คัดลอกลิงก์สำเร็จแล้ว';
+        const localizedMessage = 'Link copied successful!';
+        spyOn( mockLocalizationService, 'localize' ).and.returnValue( localizedMessage );
+
+        // when
+        underTest.showSuccessMessage( message );
+
+        // then
+        expect( localizedMessage ).toBe( underTest.successMessage );
+        expect( underTest.canShowSuccessImage ).toBeTruthy();
     });
 
     function initProductDetails(): ProductDetails {
