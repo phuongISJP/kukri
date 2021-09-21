@@ -1,19 +1,19 @@
 <div class="menuCont fixed-bottom">
   <div class="bg-white container max-mob-size border-top">
       <ul class="nav nav-fill font-md text-center">
-          <li class="nav-item active">
+          <li class="nav-item" [class.active]="isActiveHome" >
               <a href="" class="py-2">
                   <i class="fa fa-home mb-1"></i>
                   <span>Home</span>
               </a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" [class.active]="isActiveReport" >
               <a [routerLink]="['/dashboard/reports']" class="py-2">
                   <i class="fa fa-bar-chart mb-1"></i>
                   <span>Report</span>
               </a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" [class.active]="isActiveAccount" >
               <a [routerLink]="['/dashboard/bank-account']" class="py-2">
                   <i class="fa fa-user mb-1"></i>
                   <span>Account</span>
