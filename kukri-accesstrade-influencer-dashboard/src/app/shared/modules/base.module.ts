@@ -9,6 +9,7 @@ import { PipesModule } from './pipes.module';
 import { SingleSelectorModule } from './single-selector.module';
 import { PageTitleModule } from './page-title.module';
 import { SortDropDownModule } from './sort-drop-down.module';
+import { FooterModule } from './footer.module';
 
 @NgModule( {
     exports: [
@@ -21,7 +22,8 @@ import { SortDropDownModule } from './sort-drop-down.module';
         DirectivesModule,
         SingleSelectorModule,
         PageTitleModule,
-        SortDropDownModule
+        SortDropDownModule,
+        FooterModule
     ]
 })
 
