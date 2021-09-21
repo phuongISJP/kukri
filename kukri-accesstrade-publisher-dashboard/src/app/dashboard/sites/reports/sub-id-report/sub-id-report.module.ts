@@ -5,7 +5,7 @@ import { BaseModule, DateRangePickerModule, SingleAutocompleteModule, SingleSele
 import { SubIdReportComponent } from "./sub-id-report.component";
 @NgModule( {
     imports: [
-        BaseModule ,
+        BaseModule,
         FormsModule,
         Ng2GoogleChartsModule,
         SingleAutocompleteModule,
@@ -14,4 +14,4 @@ import { SubIdReportComponent } from "./sub-id-report.component";
     ],
     declarations: [SubIdReportComponent],
 })
-export class SubIdReportModule{}
+export class SubIdReportModule {}
