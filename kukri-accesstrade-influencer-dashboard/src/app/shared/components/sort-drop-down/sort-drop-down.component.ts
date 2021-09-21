@@ -49,10 +49,10 @@ export class SortDropDownComponent {
             this.router.navigate([], { relativeTo: this.route, queryParams: productSort, queryParamsHandling: 'merge', replaceUrl: true });
         } else {
             let sortTypeValue: string = sortType.value;
-            this.translate.get(sortType.value).subscribe((sortTypeValueTranslate:string)=> {
+            this.translate.get('- '+sortType.value).subscribe((sortTypeValueTranslate:string)=> {
                 sortTypeValue =  sortTypeValueTranslate;
             });
-            this.sortName = [sortByValue, '-', sortTypeValue].join(' ');
+            this.sortName = [sortByValue, sortTypeValue].join(' ');
             const productSort: ProductSort = new ProductSort(this.productSort.keyword, this.productSort.brand, this.productSort.campaignCategoryType, sortBy.name, sortType.name);
             this.router.navigate([], { relativeTo: this.route, queryParams: productSort, queryParamsHandling: 'merge', replaceUrl: true });
             this.localStorageService.setItem(localStorageName.sortType, sortType.name);
@@ -88,10 +88,10 @@ export class SortDropDownComponent {
             this.router.navigate([], { relativeTo: this.route, queryParams: { sortBy: null, sortType: null }, queryParamsHandling: 'merge', replaceUrl: true });
         } else {
             let sortTypeValue: string = sortType.value;
-            this.translate.get(sortType.value).subscribe((sortTypeValueTranslate:string)=> {
+            this.translate.get('- '+sortType.value).subscribe((sortTypeValueTranslate:string)=> {
                 sortTypeValue =  sortTypeValueTranslate;
             });
-            this.sortName = [sortByValue, '-', sortTypeValue].join(' ');
+            this.sortName = [sortByValue, sortTypeValue].join(' ');
             this.router.navigate([], { relativeTo: this.route, queryParams: { sortBy: sortBy.name, sortType: sortType.name }, queryParamsHandling: 'merge', replaceUrl: true });
         }
     }

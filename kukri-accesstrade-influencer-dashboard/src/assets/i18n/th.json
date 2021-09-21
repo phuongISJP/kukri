@@ -44,8 +44,8 @@
 
 	"__SORT__": "sort-drop-down.component.html",
 	"Recommended": "แนะนำ",
-	"highest first": "สูง-ต่ำ",
-	"lowest first": "ต่ำ-สูง",
+	"- highest first": "สูง-ต่ำ",
+	"- lowest first": "ต่ำ-สูง",
 	"Reward drop down": "ผลตอบแทน",
 
 	"__SEARCH RESULT__": "search.component.html",
@@ -113,7 +113,6 @@
 	"Copy": "คัดลอกลิงก์",
 
 	"__PAGE NOT FOUND": "page-not-found.component.html",
-	"404": "",
 	"Sorry we couldn’t find this page.": "ขออภัย ไม่พบหน้าที่คุณต้องการ",
 	"But don’t worry, you can find plenty of other things on our homepage": "กรุณาเลือกสิ่งอื่นจากหน้าหลัก",
 

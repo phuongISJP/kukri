@@ -9,10 +9,10 @@
         <div class="inner over-hidden">
             <div class="inner-content dropdown-sort-item">
                 <a  class="dropdown-item" (click)="sortProductCreative(sortBys.DEFAULT, null)" >{{"Recommended" | translate}}</a>
-                <a *ngIf="(isShowProduct) || (!isShowProduct && !isShowCreative)" class="dropdown-item" (click)="sortProductCreative(sortBys.PRICE, sortTypes.DESC)"><span>{{sortBys.PRICE.value | translate}}</span> - {{sortTypes.DESC.value | translate}}</a>
-                <a *ngIf="(isShowProduct) || (!isShowProduct && !isShowCreative)" class="dropdown-item" (click)="sortProductCreative(sortBys.PRICE, sortTypes.ASC)"><span>{{sortBys.PRICE.value | translate}}</span> - {{sortTypes.ASC.value | translate}}</a>
-                <a class="dropdown-item" (click)="sortProductCreative(sortBys.REWARD, sortTypes.DESC)"><span>{{sortBys.REWARD.value | translate}}</span> - {{sortTypes.DESC.value | translate}}</a>
-                <a class="dropdown-item" (click)="sortProductCreative(sortBys.REWARD, sortTypes.ASC)"><span>{{sortBys.REWARD.value | translate}}</span> - {{sortTypes.ASC.value | translate}}</a>
+                <a *ngIf="(isShowProduct) || (!isShowProduct && !isShowCreative)" class="dropdown-item" (click)="sortProductCreative(sortBys.PRICE, sortTypes.DESC)"><span>{{sortBys.PRICE.value | translate}}</span> {{("- "+sortTypes.DESC.value) | translate}}</a>
+                <a *ngIf="(isShowProduct) || (!isShowProduct && !isShowCreative)" class="dropdown-item" (click)="sortProductCreative(sortBys.PRICE, sortTypes.ASC)"><span>{{sortBys.PRICE.value | translate}}</span> {{("- "+sortTypes.ASC.value) | translate}}</a>
+                <a class="dropdown-item" (click)="sortProductCreative(sortBys.REWARD, sortTypes.DESC)"><span>{{sortBys.REWARD.value | translate}}</span> {{("- "+sortTypes.DESC.value) | translate}}</a>
+                <a class="dropdown-item" (click)="sortProductCreative(sortBys.REWARD, sortTypes.ASC)"><span>{{sortBys.REWARD.value | translate}}</span> {{("- "+sortTypes.ASC.value) | translate}}</a>
             </div>
         </div>
     </div>
