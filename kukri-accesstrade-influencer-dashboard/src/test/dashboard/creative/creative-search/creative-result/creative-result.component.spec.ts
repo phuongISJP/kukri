@@ -102,4 +102,16 @@ describe( 'CreativeResultComponent', () => {
         // then
         expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/details/c_123');
     });
+
+    it( 'Method back SHOULD navigate to correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+        underTest.categoryByPath = "orthers";
+
+        // when
+        underTest.back();
+
+        // then
+        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/orthers');
+    });
 });

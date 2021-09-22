@@ -63,6 +63,7 @@
 	"Broaden your search by using fewer or more general words": "ขยายการค้นหาของคุณโดยใช้คำทั่วไปให้น้อยลงหรือมากขึ้น",
 	"You can also search by brand": "สามารถค้นหาด้วยชื่อแบรนด์",
 	"Go back Home": "กลับไปหน้าหลัก",
+	"Continue to":"ดำเนินการต่อด้วย",
 
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "ซื้อเพื่อรับ<br>รายได้",
