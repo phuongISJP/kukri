@@ -24,7 +24,7 @@ export class FileService {
     }
 
     downloadFile(data: any, fileName: string, fileType: string) {
-        const blob = new Blob( [data], { type: fileType });
+        const blob = new Blob( [data], { type: 'image/png' });
         const url = window.URL.createObjectURL( blob );
         const aTag: HTMLElement = document.createElement( "a" );
         document.body.appendChild( aTag );
