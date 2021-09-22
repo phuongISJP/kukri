@@ -160,7 +160,7 @@ export class ListCustomCreativesComponent {
                     this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
                 }
             }
-            this.duplicates = this.hasDuplicates( this.subIds );
+            this.duplicates = this.hasDuplicates();
             if ( this.duplicates.length == 0 ) {
                 this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
                     .flatMap(( response: { isStatusOk: boolean, data: CustomCreative }) => {
@@ -342,18 +342,10 @@ export class ListCustomCreativesComponent {
         this.selectedOriginalCreative = selectedOriginalCreative;
     }
 
-    hasDuplicates( subIds: Item[] ) {
-        this.duplicates = [];
-        for ( var i = 0; i < subIds.length; i++ ) {
-            for ( var x = i + 1; x < subIds.length; x++ ) {
-                if ( subIds[x].name !== "" ) {
-                    if ( subIds[i].name == subIds[x].name ) {
-                        this.duplicates.push( x );
-                    }
-                }
-            }
-        }
-        return this.duplicates;
+    hasDuplicates() {
+        alert('enter to hasDuplicates method change');
+        let names = this.subIds.map( subId => subId.name );
+        return names.filter( ( name, index ) => names.indexOf( name ) !== index && name.length != 0 ).map( name => names.lastIndexOf( name ) );
     }
 
     private showFailedAlert() {

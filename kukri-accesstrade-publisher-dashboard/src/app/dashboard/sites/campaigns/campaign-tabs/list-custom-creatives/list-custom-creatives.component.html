@@ -27,7 +27,7 @@
                   </span>
                 </label>
                 <div class="col-md-10 control-label">
-                  <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
+                  <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern" >
                   <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                   <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
                   <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern"
@@ -98,7 +98,7 @@
             </mat-tab>
             <mat-tab class="font-weight-700" label="{{optTabLabel}}">
               <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let opt of opts; let i = index;">
-                  <label class="col-md-2 col-sm-2 control-label">{{opt.label}}</label>
+                  <label class="col-md-2 col-sm-2 control-label">{{opt.label}}</label>f
                   <div class="col-md-10 col-sm-10 control-label">
                     <input type="text" class="form-control"
                       [class.ng-invalid]="validatorMaxlengthOfSubId(opts[i].value) || validatorCharacterOfSubId(opts[i].value)" [name]="'opt' + i" [(ngModel)]="opts[i].value">
@@ -111,13 +111,13 @@
               <div class="col-md-6 col-sm-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
                 <label class="col-md-4 control-label">{{subIds[i].label}}</label>
                 <div class="col-md-4 control-label">
-                  <input type="text" placeholder="name" class="form-control"
+                  <input type="text" class="form-control"
                     [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
-                    [name]="'name' + i" [(ngModel)]="subIds[i].name">
+                    [name]="'name' + i" [(ngModel)]="subIds[i].name" (change)="hasDuplicates()">
                   <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
                   <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
-                  <span *ngIf="duplicates.includes(i) && duplicates.length > 0" class="text-danger medium">{{"Parameter already exists" | translate}}</span>
+                  <span *ngIf="hasDuplicates() === false" class="text-danger medium">{{"Parameter already exists" | translate}}</span>
                 </div>
                 <div class="col-md-4 control-label">
                   <input type="text" placeholder="value" class="form-control"
