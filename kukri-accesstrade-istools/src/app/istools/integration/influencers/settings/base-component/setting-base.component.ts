@@ -17,16 +17,15 @@ import {
 export class SettingBaseComponent {
     campaignId: number;
     campaignName: string;
-    productfeedCreativeId: number = 0;
     errorMessage: string = '';
     doesCampaignExist: boolean = true;
     isLoading: boolean = false;
     isNew: boolean = false;
     isCampaignPermissibleToEdit = false;
-    settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '');
+    settingDetails: SettingsDetails = new SettingsDetails('', statusValues.disable, '', '');
     states = states;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService: CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isCampaignPermissibleToEdit = hasPermission;
@@ -48,21 +47,11 @@ export class SettingBaseComponent {
             ( settingsDetails: SettingsDetails ) => {
                 this.campaignName = settingsDetails.campaignName;
                 this.settingDetails = settingsDetails;
-                if ( this.settingDetails.brandName == undefined ) {
+                if ( this.settingDetails.brandName == undefined) {
                     this.settingDetails.brandName = '';
                 }
-            },
-            error => {
-                this.handleError( error );
-            });
-    }
-
-    loadCampaignProductFeedCrativeId( campaignId: number ) {
-        this.creativeService.getEnabledProductFeedCreativeId( campaignId ).subscribe(
-            ( creativeId: number ) => {
-                this.productfeedCreativeId = creativeId;
-                if ( creativeId === 0 ) {
-                    this.handleError( null, noProductfeedCreativeIdErrorMessage );
+                if ( this.settingDetails.callToActionButtonName == undefined) {
+                    this.settingDetails.callToActionButtonName = '';
                 }
             },
             error => {
@@ -79,7 +68,8 @@ export class SettingBaseComponent {
         this.campaignService.updateInfluencersIntegrationSetting(
                 this.campaignId,
                 this.settingDetails.brandName,
-                Number.parseInt( this.settingDetails.state ) ).subscribe(
+                Number.parseInt( this.settingDetails.state ),
+                this.settingDetails.callToActionButtonName ).subscribe(
                     () => {
                         this.isLoading = false;
                         this.moveToDetailPage();
