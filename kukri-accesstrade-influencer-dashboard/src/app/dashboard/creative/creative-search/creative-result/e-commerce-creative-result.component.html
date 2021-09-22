@@ -50,7 +50,7 @@
                     </div>
                     <div class="buttonCont fixed-bottom">
                         <div class="share-cont bg-white max-mob-size p-3 mx-auto">
-                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"back to home" | translate}}</a>
+                            <a (click)="back()" class="btn btn-block btn-primary rounded-circle">{{"Continue to" | translate}} {{selectedCampaignCategoryType | translate}}</a>
                         </div>
                     </div>
                 </div>

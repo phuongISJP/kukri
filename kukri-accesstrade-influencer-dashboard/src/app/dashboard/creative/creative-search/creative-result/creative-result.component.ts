@@ -8,6 +8,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;
     @Input() selectedCampaignCategoryTypeIndex: string;
     @Input() keyword: string;
+    @Input() categoryByPath: string;
     creativeSummaries: CreativeSummary[];
     brands = new Map();
     isNoResult: boolean = false;
@@ -53,5 +54,9 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     
     initScript() {
       initializeScript();
+    }
+
+    back() {
+      this.router.navigateByUrl(`/dashboard/${this.categoryByPath}`);
     }
 }

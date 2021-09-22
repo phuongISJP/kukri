@@ -41,6 +41,7 @@
 	"Please check if you have misspelt something or try searching with other words.": "โปรดตรวจสอบการสะกดคำผิด หรือลองค้นหาด้วยคำค้นอื่น ๆ",
 	"No more results at the moment.": "ไม่พบผลลัพธ์เพิ่มเติมในขณะนี้",
 	"No results for key at the moment.": "ไม่พบผลลัพธ์สำหรับ {{keyword}} ในขณะนี้",
+	"Continue to":"ดำเนินการต่อด้วย",
 
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "ซื้อเพื่อรับ<br>รายได้",
