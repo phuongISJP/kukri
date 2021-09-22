@@ -17,7 +17,8 @@ import {
     ConversionStatusIconClassPipe,
     SubIdErrorMessagesPipe,
     SafeHtmlPipe,
-    DecodeStringPipe
+    DecodeStringPipe,
+    RewardSummaryPipe
 
 } from '../pipes';
 
@@ -39,7 +40,8 @@ import {
         ConversionStatusIconClassPipe,
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
-        DecodeStringPipe],
+        DecodeStringPipe,
+        RewardSummaryPipe],
 
     exports: [
         RewardsPipe,
@@ -58,7 +60,8 @@ import {
         ConversionStatusIconClassPipe,
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
-        DecodeStringPipe]
+        DecodeStringPipe,
+        RewardSummaryPipe]
 
 })
 

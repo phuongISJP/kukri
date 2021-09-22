@@ -14,10 +14,6 @@ class MockActivatedRoute {
 
 class MockCampaignService {
 }
-
-class MockCreativeService {
-}
-
 class MockPermissionService {
     hasPermission(): Observable<any> {
         return of( null );
@@ -35,7 +31,6 @@ describe( 'Component: EditComponent test', () => {
     let underTest: EditComponent;
     const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
-    const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
     const mockProductFeedSynchronizationService = new MockProductFeedSynchronizationService();
@@ -45,7 +40,6 @@ describe( 'Component: EditComponent test', () => {
             providers: [ EditComponent,
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService }

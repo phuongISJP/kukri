@@ -17,9 +17,17 @@
           {{settingDetails.brandName}}
       </div>
   </div>
+  <div class="col-xs-12 pd20 text-bold">
+    <div class="col-xs-1 col-md-1">
+        Call-to-action button name
+    </div>
+    <div class="col-xs-1 col-md-1">
+        {{settingDetails.callToActionButtonName}}
+    </div>
+  </div>
 </ng-container>
 <div class="col-xs-12 pd20" *ngIf="doesCampaignExist">
-    <button *ngIf="settingDetails.brandName.length == 0 && isCampaignPermissibleToEdit && productfeedCreativeId != 0" routerLink="/istools/influencers/settings/new/{{campaignId}}" class="btn btn-success">New</button>
-    <button *ngIf="settingDetails.brandName.length > 0 && isCampaignPermissibleToEdit && productfeedCreativeId != 0" routerLink="/istools/influencers/settings/edit/{{campaignId}}" class="btn btn-success">Edit</button>
+    <button *ngIf="settingDetails.brandName.length == 0 && isCampaignPermissibleToEdit" routerLink="/istools/influencers/settings/new/{{campaignId}}" class="btn btn-success">New</button>
+    <button *ngIf="settingDetails.brandName.length > 0 && isCampaignPermissibleToEdit" routerLink="/istools/influencers/settings/edit/{{campaignId}}" class="btn btn-success">Edit</button>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
