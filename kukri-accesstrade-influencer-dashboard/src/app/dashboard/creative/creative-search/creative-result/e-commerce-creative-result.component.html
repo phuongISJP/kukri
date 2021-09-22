@@ -22,7 +22,7 @@
                 </div>
                 <div class="row mxm-2 text-center">
                     <div class="col-12 col-sm-12 mb-3">
-                        <a (click)="redirectBrand(creativeSummary.brandName)" class="btn btn-block btn-primary rounded-circle">Explore all <i class="fas fa-arrow-right ml-2"></i></a>
+                        <a (click)="redirectBrand(creativeSummary.brandName)" class="btn btn-block btn-primary rounded-circle">{{"Explore all" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
                     </div>
                 </div>
             </div>
@@ -33,19 +33,19 @@
             <section class="search-result-cont bg-white pt-6">
                 <div class="search-empty py-5">
                     <div class="header text-center px-3 mb-4">
-                        <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
+                        <h1 class="h4 mb-0">{{"We’re sorry!" | translate}} <br />{{"We couldn’t find results for" | translate}} “<span
                                 class="text-orangered">{{keyword}}</span>”.</h1>
                     </div>
                     <div class="content pt-3 pb-5">
                         <div class="imgCont hatory mx-auto mb-4">
                             <img src="assets/images/AT_hatori_8.svg" alt="">
                         </div>
-                        <p class="h4 text-center">Search tips</p>
+                        <p class="h4 text-center">{{"Search tips" | translate}}</p>
                         <ul>
-                            <li>Try searching by product name or brand.</li>
-                            <li>Please double check your spelling.</li>
-                            <li>Broaden your search by using fewer or more general words.</li>
-                            <li>You can also search by brand.</li>
+                            <li>{{"Try searching by product name or brand" | translate}}.</li>
+                            <li>{{"Please double check your spelling" | translate}}.</li>
+                            <li>{{"Broaden your search by using fewer or more general words" | translate}}.</li>
+                            <li>{{"You can also search by brand" | translate}}.</li>
                         </ul>
                     </div>
                     <div class="buttonCont fixed-bottom">

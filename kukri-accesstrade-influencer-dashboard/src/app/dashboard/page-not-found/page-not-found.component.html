@@ -14,8 +14,8 @@
       <section class="no-page-cont align-middle relative text-center pt-6">
           <div class="inner w-75 absolute">
               <div class="text-center px-3 mb-5">
-                  <h1 class="heading">404</h1>
-                  <h5 class="text-secondary">Sorry we couldn’t find this page. <br/>But don’t worry, you can find plenty of other things on our homepage.</h5>
+                  <h1 class="heading">{{"404" | translate}}</h1>
+                  <h5 class="text-secondary">{{"Sorry we couldn’t find this page." | translate}} <br/>{{"But don’t worry, you can find plenty of other things on our homepage" | translate}}.</h5>
               </div>
               <div class="hatory imgCont text-center mx-auto d-inline-block">
                   <img src="assets/images/AT_hatori_404.svg" alt="">
@@ -23,7 +23,7 @@
           </div>
           <div class="buttonCont fixed-bottom">
               <div class="bg-white max-mob-size p-3 mx-auto">
-                  <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">Go back Home</a>
+                  <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"Go back Home" | translate}}</a>
               </div>
           </div>
       </section>
