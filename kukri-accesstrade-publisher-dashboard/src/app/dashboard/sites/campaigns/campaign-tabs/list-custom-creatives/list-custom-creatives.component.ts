@@ -60,7 +60,7 @@ export class ListCustomCreativesComponent {
     creativeLinks: CreativeLinks;
     isCreativeLinksDisplay: boolean;
     isCjAffiliateCampaign: boolean;
-    duplicates: number[] = [];
+    isDuplicateExist: boolean;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
     }
@@ -155,13 +155,18 @@ export class ListCustomCreativesComponent {
             this.setAdditionalSubIdsItem( this.utms );
             this.setAdditionalSubIdsItem( this.targets );
             this.setAdditionalSubIdsItem( this.opts );
+            this.isDuplicateExist = false;
             for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-                if ( this.subIds[ i ] && this.subIds[ i ].name && this.subIds[ i ].value ) {
-                    this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
+                if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
+                    this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
+                    this.isDuplicateExist = this.hasDuplicates( this.subIds[i].name, i );
+                    if ( this.isDuplicateExist ) {
+                        break;
+                    }
                 }
             }
-            this.duplicates = this.hasDuplicates();
-            if ( this.duplicates.length == 0 ) {
+
+            if ( !this.isDuplicateExist ) {
                 this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
                     .flatMap(( response: { isStatusOk: boolean, data: CustomCreative }) => {
                         this.selectedCustomCreative = response.data;
@@ -220,7 +225,6 @@ export class ListCustomCreativesComponent {
             case 4:
                 this.subIds = this.subIds.map(item => new SubId());
                 this.setDefaultLabelCustomSubIds();
-                this.duplicates = [];
                 break;
             default:
                 break;
@@ -342,11 +346,10 @@ export class ListCustomCreativesComponent {
         this.selectedOriginalCreative = selectedOriginalCreative;
     }
 
-    hasDuplicates() {
-        alert('enter to hasDuplicates method change');
+    hasDuplicates( name: string, index: number ) {
         let names = this.subIds.map( subId => subId.name );
-        return names.filter( ( name, index ) => names.indexOf( name ) !== index && name.length != 0 ).map( name => names.lastIndexOf( name ) );
-    }
+        return name !== "" && names.indexOf( name ) !== index;
+     }
 
     private showFailedAlert() {
         this.alertFailSwitch = !this.alertFailSwitch;

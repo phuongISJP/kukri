@@ -262,7 +262,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         underTest.subIds = [];
         spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
-        spyOn( underTest, 'hasDuplicates' ).and.returnValue( underTest.duplicates );
+        spyOn( underTest, 'hasDuplicates' ).and.returnValue( underTest.isDuplicateExist );
         const setAdditionalSubIdsItemSpyOn = spyOn( underTest, 'setAdditionalSubIdsItem' );
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.utms ).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.targets ).and.stub();
@@ -275,7 +275,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.selectedCustomCreative ).not.toBeNull();
         expect( underTest.customCreatives ).not.toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.hasDuplicates ).toHaveBeenCalledWith( underTest.subIds );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.utms );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.targets );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.opts );
@@ -734,15 +733,15 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.generate ).toHaveBeenCalledWith( null, true, null );
     } );
 
-    it( 'Method hasDuplicate SHOULD return correct data WHEN duplicate name exists', () => {
+    it( 'Method hasDuplicate SHOULD return true WHEN duplicate name exists', () => {
         // given
         underTest.subIds = initSubIds();
 
         // when 
-        underTest.hasDuplicates(underTest.subIds);
+        underTest.hasDuplicates("name1", 2);
 
         // then
-        expect( underTest.duplicates.length ).toEqual(1);
+        expect( underTest.hasDuplicates ).toBeTruthy();
     });
 
     function initSubIds(): Array<SubId> {
