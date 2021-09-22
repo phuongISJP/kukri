@@ -1,4 +1,4 @@
-<h6 mat-dialog-title><b>Your country</b></h6>
+<h6 mat-dialog-title><b>{{"Your country" | translate}}</b></h6>
 <div mat-dialog-content>
   <div *ngFor="let country of countries">
     <button type="button" (click)="chooseCountry(country.code)" class="btn btn-block text-white">

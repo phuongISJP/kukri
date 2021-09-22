@@ -6,6 +6,7 @@ import {ActivatedRoute, Router, Params } from '@angular/router';
 import { LocalStorageService } from '../../../../app/shared/services';
 import { localStorageName, sortBys, sortTypes } from '../../../../app/shared/constants';
 import { ProductSort } from '../../../../app/shared/models'
+import { TranslateService } from '@ngx-translate/core';
 
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
@@ -20,10 +21,17 @@ class MockLocalStorageService {
     setItem(): void { };
 };
 
+class MockTranslateService {
+    get(key: string | Array<string>, interpolateParams?: Object): Observable<string | any> {
+        return of(key);
+    }
+};
+
 describe( 'SortDropDownComponent', () => {
     let underTest: SortDropDownComponent;
     let mockActivatedRoute = new MockActivatedRoute();
     let mockRouter = new MockRouter();
+    const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
     const keywordParam = 'nike';
     const brandParam = 'lazada';
@@ -44,13 +52,14 @@ describe( 'SortDropDownComponent', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: Router, useValue: mockRouter },
+                { provide: TranslateService, useValue: mockTranslateService },
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Router, LocalStorageService],
-        (route: ActivatedRoute, router: Router, localStorageService: LocalStorageService ) => {
-            underTest = new SortDropDownComponent( route, router, localStorageService );
+    beforeEach( inject( [ActivatedRoute, Router, LocalStorageService, TranslateService],
+        (route: ActivatedRoute, router: Router, localStorageService: LocalStorageService, translate: TranslateService ) => {
+            underTest = new SortDropDownComponent( route, router, localStorageService, translate );
         }) );
 
     it( 'Method initSortElementFromLocalStorage SHOULD work correctly WHEN called', () => {

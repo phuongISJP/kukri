@@ -6,11 +6,12 @@
 
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "ยินดีต้อนรับสู่",
-	"Sign in with": "เข้าสู่ระบบด้วย",
+	"Sign in with": "เข้าสู่ระบบโดย",
 	"By continuing, you agree to our": "หากคุณดำเนินการต่อ แสดงว่าคุณตกลงรับ",
 	"Terms of Service": "เงื่อนไขการให้บริการ",
 	"and": "และ",
 	"Privacy Policy": "นโยบายความเป็นส่วนตัว",
+	"Your country": "ประเทศของคุณ",
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "การมีส่วนร่วม",
@@ -30,9 +31,22 @@
 	"Search": "ค้นหา",
 	"Report": "รายงาน",
 	"Account": "บัญชี",
+	"Search products, brands": "ค้นหาผลิตภัณฑ์ , แบรนด์",
+	"Explore all": "ดูทั้งหมด",
+	"E-commerce": "การซื้อขายออนไลน์",
+	"E-Commerce": "การซื้อขายออนไลน์",
+	"Financial": "การเงิน",
+	"Others": "อื่นๆ",
 
 	"__SEARCH__": "product-search.component.html",
 	"Brands": "ยี่ห้อ",
+	"Search in": "ค้นหาโดย",
+
+	"__SORT__": "sort-drop-down.component.html",
+	"Recommended": "แนะนำ",
+	"- highest first": "สูง-ต่ำ",
+	"- lowest first": "ต่ำ-สูง",
+	"Reward drop down": "ผลตอบแทน",
 
 	"__SEARCH RESULT__": "search.component.html",
 	"BEST MATCH": "ที่ตรงกันมากที่สุด",
@@ -41,6 +55,14 @@
 	"Please check if you have misspelt something or try searching with other words.": "โปรดตรวจสอบการสะกดคำผิด หรือลองค้นหาด้วยคำค้นอื่น ๆ",
 	"No more results at the moment.": "ไม่พบผลลัพธ์เพิ่มเติมในขณะนี้",
 	"No results for key at the moment.": "ไม่พบผลลัพธ์สำหรับ {{keyword}} ในขณะนี้",
+	"We’re sorry!": "ขออภัย!",
+	"We couldn’t find results for": "ไม่พบผลลัพธ์การค้นหา",
+	"Search tips": "เคล็ดลับการค้นหา",
+	"Try searching by product name or brand": "ค้นหาด้วยชื่อผลิตภัณฑ์หรือแบรนด์",
+	"Please double check your spelling": "โปรดตรวจสอบการสะกดคำ",
+	"Broaden your search by using fewer or more general words": "ขยายการค้นหาของคุณโดยใช้คำทั่วไปให้น้อยลงหรือมากขึ้น",
+	"You can also search by brand": "สามารถค้นหาด้วยชื่อแบรนด์",
+	"Go back Home": "กลับไปหน้าหลัก",
 
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "ซื้อเพื่อรับ<br>รายได้",
@@ -81,5 +103,30 @@
 	"Unit Price": "ราคาต่อหน่วย",
 	"Quantity": "ปริมาณ",
 	"Product ID": "ไอดีของผลิตภัณฑ์",
-	"Product List": "รายการสินค้า"
+	"Product List": "รายการสินค้า",
+
+	"__USER REDIRECTION__": "user-redirection.component.html",
+	"You’re almost there!": "ใกล้จะสำเร็จแล้ว!",
+	"To make sure you have the best experience, please copy the link below then open it in Chrome or Safari instead.": "เพื่อให้มั่นใจว่าคุณจะได้รับประสบการณ์ที่ดี, กรุณาคัดลอกลิงก์ข้างล่างนี้แล้วเปิดใน Chrome หรือ Safari",
+	"Copy": "คัดลอกลิงก์",
+
+	"__PAGE NOT FOUND": "page-not-found.component.html",
+	"Sorry we couldn’t find this page.": "ขออภัย ไม่พบหน้าที่คุณต้องการ",
+	"But don’t worry, you can find plenty of other things on our homepage": "กรุณาเลือกสิ่งอื่นจากหน้าหลัก",
+
+	"__FILTER__": "filter.component.html",
+	"Brand": "แบรนด์สินค้า",
+	"Category": "ประเภท",
+	"Price": "ราคา",
+	"Min Price": "ราคาต่ำสุด",
+	"Max Price": "ราคาสูงสุด",
+	"Clear": "ล้าง",
+	"All": "ทั้งหมด",
+	"Show All": "แสดงผลทั้งหมด",
+	"Hide All": "ซ่อนทั้งหมด",
+	"Show Results": "แสดงผลลัพธ์",
+	"results": "ผลลัพธ์",
+	"Filter": "คัดกรอง",
+	"Search brands": "ค้นหาจากยี่ห้อ",
+	"Search categories": "ค้นหาจากประเภท"
 }
