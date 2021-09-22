@@ -208,7 +208,9 @@
                     </div>
                     <div class="buttonCont fixed-bottom">
                         <div class="share-cont bg-white max-mob-size p-3 mx-auto">
-                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"Go back Home" | translate}}</a>
+                            <a class="btn btn-block btn-primary rounded-circle" (click)="back()" *ngIf="!isBrandPage && !isCategoryPage">{{"Go back Home" | translate}}</a>
+                            <a class="btn btn-block btn-primary rounded-circle" (click)="back()" *ngIf="isBrandPage">{{"Continue to" | translate}} {{selectedBrand}}</a>
+                            <a class="btn btn-block btn-primary rounded-circle" (click)="back()" *ngIf="isCategoryPage">{{"Continue to" | translate}} {{selectedCampaignCategory | translate}}</a>
                         </div>
                     </div>
                 </div>
