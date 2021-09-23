@@ -334,7 +334,7 @@ describe( 'CampaignSettingBaseComponent test', () => {
         expectedCampaignReferralSettingDetail.campaignId = 123;
         expectedCampaignReferralSettingDetail.countryCode = 'VN';
         expectedCampaignReferralSettingDetail.period = 345;
-        expectedCampaignReferralSettingDetail.isInfluencerReferralEnable = true;
+        expectedCampaignReferralSettingDetail.isInfluencerReferralEnabled = true;
         expectedCampaignReferralSettingDetail.refereeActions = [
             referralActionsClick,
             referralActionsApprovedConversions,
