@@ -35,9 +35,6 @@ class MockDateRangePickerService {
 }
 
 class MockMomentService {
-    getDateToday(): string {
-        return '';
-    }
     getDateDaysBefore(momentDate: any) {
         return '';
     }
@@ -147,9 +144,12 @@ describe('Test SubIdReportComponent: ', () => {
         // given
         const fromDate = '2018-10-01';
         const toDate = '2018-10-17';
+        const prieodFromDate = 6;
+        const prieodToDate = 1;
+        const getDateDaysBeforeBySpyOn = spyOn( mockMomentService, 'getDateDaysBefore' );
+        getDateDaysBeforeBySpyOn.withArgs( prieodFromDate ).and.returnValue( fromDate );
+        getDateDaysBeforeBySpyOn.withArgs( prieodToDate ).and.returnValue( toDate );
         const conditions = new SubIdReportConditions(fromDate, toDate);
-        spyOn(mockMomentService, 'getDateDaysBefore').and.returnValue(fromDate);
-        spyOn(mockMomentService, 'getDateToday').and.returnValue(toDate);
 
         // when
         underTest.initConditions();
@@ -159,7 +159,6 @@ describe('Test SubIdReportComponent: ', () => {
         expect(toDate).toBe(underTest.conditions.toDate);
 
         expect(mockMomentService.getDateDaysBefore).toHaveBeenCalled();
-        expect(mockMomentService.getDateToday).toHaveBeenCalled();
         expect(underTest.conditions).toEqual(conditions);
     });
 
@@ -194,7 +193,7 @@ describe('Test SubIdReportComponent: ', () => {
         const expected: SubIdReport[] = [subIdReportItem1, subIdReportItem2];
         const response: Observable<SubIdReport[]> = Observable.of(expected);
         const expectedSelectedSubIdType: string = 'UTM_SOURCE';
-        const expectSubIdReportTableColumnNames: string[] = ['subIdType', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
+        const expectSubIdReportTableColumnNames: string[] = ['subId', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
         const expectSubIdReportTableColumnNamesDispayed: string[] = ['UTM_SOURCE', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
         underTest.conditions = new SubIdReportConditions('', '');
         spyOn(mockReportService, 'getSubIdReport').and.returnValue(response);
@@ -222,7 +221,7 @@ describe('Test SubIdReportComponent: ', () => {
         const expected: SubIdReport[] = [];
         const response: Observable<SubIdReport[]> = Observable.of(expected);
         const expectedSelectedSubIdType: string = 'UTM_SOURCE';
-        const expectSubIdReportTableColumnNames: string[] = ['subIdType', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
+        const expectSubIdReportTableColumnNames: string[] = ['subId', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
         const expectSubIdReportTableColumnNamesDispayed: string[] = ['UTM_SOURCE', 'campaignId', 'campaignName', 'clicks', 'conversions', 'conversionRate', 'transactionAmount', 'reward', 'earningsPerClick'];
         underTest.conditions = new SubIdReportConditions('', '');
         spyOn(mockReportService, 'getSubIdReport').and.returnValue(response);
