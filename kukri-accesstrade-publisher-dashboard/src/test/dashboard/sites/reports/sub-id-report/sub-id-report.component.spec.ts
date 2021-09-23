@@ -1,8 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup } from '../../../../../app/shared/models/common';
-import { ActivatedRoute, Params } from '@angular/router';
-import { Observable, of, throwError } from "rxjs";
-import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
+import { Observable} from "rxjs";
 import {
     CampaignService,
     CountryService,
@@ -22,8 +20,6 @@ import { SubIdReportComponent } from "src/app/dashboard/sites/reports/sub-id-rep
 import { TranslateService } from "@ngx-translate/core";
 import { SubIdReport } from "src/app/shared/models/reports/sub-report/sub-id-report.model";
 import { SubIdReportConditions } from "src/app/shared/models/reports/sub-report/sub-id-report-conditions.model";
-import { EventEmitter } from "events";
-
 class MockCreativeService {
 
 }
@@ -380,11 +376,11 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.drawBarChart).not.toHaveBeenCalled();
     })
 
-    function createSubIdReport(subIdType, campaignId, reward: number): SubIdReport {
+    function createSubIdReport(subId, campaignId, reward: number): SubIdReport {
         let suIdReport: SubIdReport = new SubIdReport();
         suIdReport.reward = reward;
         suIdReport.campaignId = campaignId;
-        suIdReport.subIdType = subIdType;
+        suIdReport.subId = subId;
         suIdReport.campaignName = 'campaignName';
         return suIdReport;
     }

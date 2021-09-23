@@ -299,7 +299,7 @@ export class ReportService {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
-            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
+            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId),
             `subIdType=${conditions.selectedSubIdType}`];
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {

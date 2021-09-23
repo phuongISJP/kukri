@@ -572,6 +572,7 @@
   "__SUB ID REPORT__": "sub-id-report.component.html",
   "Sub ID": "サブID",
   "Sub ID report": "サブIDレポート",
+  "sorted by": "指標: ",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "レポート",

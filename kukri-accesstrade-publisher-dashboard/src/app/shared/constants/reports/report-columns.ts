@@ -20,7 +20,7 @@ export enum reportColumnName {
     refereeId,
     refereeStatus,
     subIdDisplayedName,
-    subIdType
+    subId
 };
 
 export const reportTableColumnNames: string[] = [

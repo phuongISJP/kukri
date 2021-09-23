@@ -573,6 +573,7 @@
   "__SUB ID REPORT__": "sub-id-report.component.html",
   "Sub ID": "Sub ID",
   "Sub ID report": "รายงาน Sub ID",
+  "sorted by": "เรียงจาก",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "รายงาน",

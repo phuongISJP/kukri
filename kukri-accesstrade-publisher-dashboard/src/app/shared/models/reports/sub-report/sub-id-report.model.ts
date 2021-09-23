@@ -2,7 +2,7 @@ import { BaseReport } from "../base-report.model";
 
 export class SubIdReport {
     public subIdDisplayedName: string;
-    public subIdType: string;
+    public subId: string;
     public campaignId: string;
     public campaignName: string;
     public clicks: number;

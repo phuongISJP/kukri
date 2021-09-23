@@ -16,6 +16,7 @@ import {
     localStorageName,
     MomentService,
     periodBase,
+    periodToDateForSubIdReport,
     PublisherAccountService,
     reportColumnName,
     reportColumnType,
@@ -85,7 +86,7 @@ export class SubIdReportComponent extends DateBasedReportComponent {
 
     initConditions() {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
-        let toDate: string = this.momentService.getDateToday();
+        let toDate: string = this.momentService.getDateDaysBefore(periodToDateForSubIdReport);
         this.conditions = new SubIdReportConditions( fromDate, toDate );
     }
     updateReportTableAndChartOnLanguageChange() {
@@ -109,17 +110,18 @@ export class SubIdReportComponent extends DateBasedReportComponent {
         if ( this.isFullChartShown ) {
             maxBarNumber = this.report.length;
         }
-        this.report.forEach( subId => {
-            subId.subIdDisplayedName = subId.subIdType.length > this.maxCharsCanBeDisplayed ?
-                subId.subIdType.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' : subId.subIdType;
+        this.report.forEach( item => {
+            item.subIdDisplayedName = item.subId.length > this.maxCharsCanBeDisplayed ?
+            item.subId.substring( 0, this.numberOfCharsToBeDisplayed ) + '...' : item.subId;
         });
         this.chartOptions = this.googleChartsService.getBarChartOptions( this.report, this.chartMajorAxis, this.chartSeriesName, isColumnPercentageType, maxBarNumber );
     }
 
     showReport() {
+        console.log(this.conditions);
         this.isLoading = true;
         this.conditions.selectedSubIdType = this.selectedSubIdType.name;
-        this.subIdReportTableColumnNames = [reportColumnName[reportColumnName.subIdType]].concat( subIdReportTableColumnNames );
+        this.subIdReportTableColumnNames = [reportColumnName[reportColumnName.subId]].concat( subIdReportTableColumnNames );
         this.subIdReportTableColumnNamesDispayed = [this.conditions.selectedSubIdType].concat( subIdReportTableColumnNames );
         this.chartSeriesNames = subIdReportChartSeriesNames;
         this.reportService.getSubIdReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(

@@ -572,6 +572,7 @@
   "__SUB ID REPORT__": "sub-id-report.component.html",
   "Sub ID": "追蹤標籤",
   "Sub ID report": "追蹤標籤報表",
+  "sorted by": "指標: ",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "報表",

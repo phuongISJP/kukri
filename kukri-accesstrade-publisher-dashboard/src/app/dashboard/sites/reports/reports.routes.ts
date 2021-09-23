@@ -81,7 +81,7 @@ export const ReportsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'sub',
+                path: 'sub-id',
                 component: SubIdReportComponent,
                 pathMatch: 'full'
             }
