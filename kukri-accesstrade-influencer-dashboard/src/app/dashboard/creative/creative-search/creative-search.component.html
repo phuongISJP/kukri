@@ -6,19 +6,19 @@
             </a>
             <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
                 <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
-                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategoryType}}</span>
+                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategoryType | translate}}</span>
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
                         <div class="inner over-hidden">
                             <div class="inner-content">
-                                <div *ngFor="let type of campaignCategoryTypes" [ngClass]="{'dropdown-item':true, 'active':type == selectedCampaignCategoryType}" (click)="selectMainCategoryType(type)">{{type}}</div>
+                                <div *ngFor="let type of campaignCategoryTypes" [ngClass]="{'dropdown-item':true, 'active':type == selectedCampaignCategoryType}" (click)="selectMainCategoryType(type)">{{type | translate}}</div>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
-                        {{"Search in " + selectedCampaignCategoryType}}
+                        {{"Search in" | translate}} {{selectedCampaignCategoryType | translate}}
                     </div>
                     <div class="limit-text-1 text-muted relative" *ngIf="keyword">
                         {{keyword}}
@@ -44,7 +44,7 @@
                         <div class="custom-search-cont w-100 rounded-circle">
                             <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
                             <div class="search-side relative align-items-center px-3 d-flex">
-                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="Search in {{selectedCampaignCategoryType}}" class="form-control pl-0" autofocus>
+                                <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="{{'Search in' | translate}} {{selectedCampaignCategoryType | translate}}" class="form-control pl-0" autofocus>
                                 <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
                                 <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
                             </div>
@@ -55,4 +55,4 @@
         </div>
     </div>
 </div>
-<app-e-commerce-creative-result [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" #result></app-e-commerce-creative-result>
+<app-e-commerce-creative-result [selectedCampaignCategoryTypeIndex]="selectedCampaignCategoryTypeIndex" [selectedCampaignCategoryType]="selectedCampaignCategoryType" [keyword]="keyword" [categoryByPath]="categoryByPath" #result></app-e-commerce-creative-result>

@@ -859,10 +859,10 @@ a {
     display: block;
 }
 #filterModal .collapse-btn[aria-expanded="false"]::before {
-    content: 'Show All';
+    content: attr(data-show);
 }
 #filterModal .collapse-btn[aria-expanded="true"]::before {
-    content: 'Hide All';
+    content: attr(data-hide);
 }
 #filterModal .collapse-btn::after {
     font-family: FontAwesome;

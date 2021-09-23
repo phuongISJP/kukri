@@ -53,7 +53,7 @@
                 </div>
                 <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
-                        {{"Search in " + selectedCampaignCategory}}
+                        {{"Search in  | translate" + selectedCampaignCategory}}
                     </div>
                     <div class="limit-text-1 text-muted relative" *ngIf="keyword">
                         {{searchedKeyword}}
@@ -103,7 +103,7 @@
                     <div class="filter-side flex-fill input-group-prepend dropdown dropdown-masked">
                         <span class="label bg-white w-100 text-center pointer" data-toggle="modal"
                             data-target="#filterModal">
-                            <i class="fas fa-filter fa-fw"></i>Filter
+                            <i class="fas fa-filter fa-fw"></i>{{"Filter" | translate}}
                         </span>
                     </div>
                 </div>
@@ -113,7 +113,7 @@
                     <div class="search-found py-5">
                         <div class="text-center my-4">
                             <h3 class="heading mb-0">"{{searchedKeyword}}"</h3>
-                            <small class="font-sm pt-1 d-block">{{searchCount}} results</small>
+                            <small class="font-sm pt-1 d-block">{{searchCount}} {{"results" | translate}}</small>
                         </div>
                         <div *ngIf="isShowCreative">
                             <div class="slide-medium-grid slide-padding">
@@ -191,24 +191,26 @@
             <section *ngIf="!isShowCreative && !isShowProduct && !isSearching" class="search-result-cont bg-white pt-6">
                 <div class="search-empty py-5">
                     <div class="header text-center px-3 mb-4">
-                        <h1 class="h4 mb-0">We’re sorry! <br />We couldn’t find results for “<span
+                        <h1 class="h4 mb-0">{{"We’re sorry!" | translate}} <br />{{"We couldn’t find results for" | translate}} “<span
                                 class="text-orangered">{{keyword}}</span>”.</h1>
                     </div>
                     <div class="content pt-3 pb-5">
                         <div class="imgCont hatory mx-auto mb-4">
                             <img src="assets/images/AT_hatori_8.svg" alt="">
                         </div>
-                        <p class="h4 text-center">Search tips</p>
+                        <p class="h4 text-center">{{"Search tips" | translate}}</p>
                         <ul>
-                            <li>Try searching by product name or brand.</li>
-                            <li>Please double check your spelling.</li>
-                            <li>Broaden your search by using fewer or more general words.</li>
-                            <li>You can also search by brand.</li>
+                            <li>{{"Try searching by product name or brand" | translate}}.</li>
+                            <li>{{"Please double check your spelling" | translate}}.</li>
+                            <li>{{"Broaden your search by using fewer or more general words" | translate}}.</li>
+                            <li>{{"You can also search by brand" | translate}}.</li>
                         </ul>
                     </div>
                     <div class="buttonCont fixed-bottom">
                         <div class="share-cont bg-white max-mob-size p-3 mx-auto">
-                            <a [routerLink]="['/dashboard']" class="btn btn-block btn-primary rounded-circle">{{"Go back Home" | translate}}</a>
+                            <a class="btn btn-block btn-primary rounded-circle" (click)="back()" *ngIf="!isBrandPage && !isCategoryPage">{{"Go back Home" | translate}}</a>
+                            <a class="btn btn-block btn-primary rounded-circle" (click)="back()" *ngIf="isBrandPage">{{"Continue to" | translate}} {{selectedBrand}}</a>
+                            <a class="btn btn-block btn-primary rounded-circle" (click)="back()" *ngIf="isCategoryPage">{{"Continue to" | translate}} {{selectedCampaignCategory | translate}}</a>
                         </div>
                     </div>
                 </div>

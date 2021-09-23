@@ -17,6 +17,7 @@ export class CreativeSearchComponent {
   selectedCampaignCategoryTypeIndex: string;
   keyword: string = "";
   creativeSummaries: CreativeSummary[];
+  categoryByPath: string = "";
   constructor(private router: Router, private location: Location, private activatedRoute: ActivatedRoute) {
     this.activatedRoute.queryParams.subscribe(queryParams => {
       this.keyword = queryParams.keyword;
@@ -26,11 +27,11 @@ export class CreativeSearchComponent {
 
   initCategoryTypes() {
     this.campaignCategoryTypes = [];
-    const categoryByPath = this.router.url.split('/').pop().split('?')[0];
+    this.categoryByPath = this.router.url.split('/').pop().split('?')[0];
     for (const index in mainCategoryType) {
       const categoryType = mainCategoryType[index];
       this.campaignCategoryTypes.push(categoryType);
-      if ( categoryByPath.toLowerCase() == categoryType.toLowerCase() ) {
+      if ( this.categoryByPath.toLowerCase() == categoryType.toLowerCase() ) {
         this.selectedCampaignCategoryType = categoryType;
         this.selectedCampaignCategoryTypeIndex = index;
       }
