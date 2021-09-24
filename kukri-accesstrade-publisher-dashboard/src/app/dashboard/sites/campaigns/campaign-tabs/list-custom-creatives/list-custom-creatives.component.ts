@@ -155,17 +155,16 @@ export class ListCustomCreativesComponent {
             this.setAdditionalSubIdsItem( this.targets );
             this.setAdditionalSubIdsItem( this.opts );
             for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-                if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
-                    this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
+                if ( this.subIds[ i ] && this.subIds[ i ].name && this.subIds[ i ].value ) {
+                    this.newCustomCreative.subIds.push( new Item(this.subIds[ i ].name, this.subIds[ i ].value) );
                 }
             }
-
             this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
-                .flatMap(( response: { isStatusOk: boolean, data: CustomCreative }) => {
+                .flatMap( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                     this.selectedCustomCreative = response.data;
                     this.showCreativeLinksModal();
                     return this.creativeService.listCustomCreatives( this.siteId, this.campaignId );
-                }).subscribe(( customCreatives: CustomCreative[] ) => {
+                } ).subscribe( ( customCreatives: CustomCreative[] ) => {
                     this.customCreatives = customCreatives;
                     this.isLoading = false;
                     this.showWarningAlert();
@@ -173,8 +172,7 @@ export class ListCustomCreativesComponent {
                 error => {
                     this.showFailedAlert();
                     this.isLoading = false;
-                });
-
+                } );
         }
     }
 
@@ -255,27 +253,27 @@ export class ListCustomCreativesComponent {
         }
     }
 
-    addCustomSubIdsMessage( ) {
+    addCustomSubIdsMessage() {
         let index = 0;
-        for (let subId of this.subIds) {
+        for ( let subId of this.subIds ) {
             const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
             const fieldLabel = subId.label;
-            if (!subId.name && subId.value) {
-                this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy('Name is required')}` );
+            if ( !subId.name && subId.value ) {
+                this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy( 'Name is required' )}` );
             }
-            const messageName = this.getErrorMessageBy(subId.name);
-            if (messageName.length != 0) {
+            const messageName = this.getErrorMessageBy( subId.name );
+            if ( messageName.length != 0 ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${messageName}` );
             }
-            if (subId.name && !subId.value) {
-                this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${this.localizeTextBy('Value is required')}`  );
+            if ( subId.name && !subId.value ) {
+                this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${this.localizeTextBy( 'Value is required' )}` );
             }
-            const messageValue = this.getErrorMessageBy(subId.value);
-            if (messageValue.length != 0) {
+            const messageValue = this.getErrorMessageBy( subId.value );
+            if ( messageValue.length != 0 ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${messageValue}` );
             }
-            if (this.hasDuplicates(subId.name, index)) {
-                this.addSubIdErrorMessage(tabName, fieldLabel, `name: ${this.localizeTextBy('Parameter already exists')}`);
+            if ( this.hasDuplicates( subId.name, index)) {
+                this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy( 'Parameter already exists' )}` );
             }
             index++;
         }
@@ -343,9 +341,9 @@ export class ListCustomCreativesComponent {
     }
 
     hasDuplicates( name: string, index: number ) {
-        let names = this.subIds.map( subId => subId.name );
-        return name !== "" && names.indexOf( name ) !== index;
-     }
+        return name !== "" && this.subIds.some(( item, itemIndex ) => item.name === name && itemIndex < index );
+    }
+
 
     private showFailedAlert() {
         this.alertFailSwitch = !this.alertFailSwitch;

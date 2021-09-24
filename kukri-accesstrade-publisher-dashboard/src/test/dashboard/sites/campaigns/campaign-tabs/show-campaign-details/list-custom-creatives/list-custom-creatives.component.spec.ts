@@ -764,7 +764,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
             {"label": "", "name": "name1", "value": "value1"},
             {"label": "", "name": "name2", "value": "value2"},
             {"label": "", "name": "name3", "value": "value3"},
-            {"label": "", "name": "name1", "value": "value1"},
+            {"label": "", "name": "name1", "value": "value1"}
             );
         return subIds;
     }
