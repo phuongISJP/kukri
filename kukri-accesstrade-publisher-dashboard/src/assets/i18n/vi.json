@@ -18,6 +18,7 @@
   "CustomReport {}": "Báo cáo tự chọn {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Báo cáo thành quả {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Báo cáo của tuyến dưới {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "Sub ID báo cáo {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Đồng ý",
   "no-dialog": "Không",
 
@@ -568,6 +569,10 @@
   "Monthly Report": "Báo cáo tháng",
   "Monthly Device": "Thiết bị hàng tháng",
   "Monthly": "Hàng tháng",
+
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "Sub ID báo cáo",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Báo cáo",

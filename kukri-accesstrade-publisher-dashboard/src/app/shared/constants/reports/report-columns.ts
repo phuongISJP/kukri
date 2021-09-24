@@ -18,7 +18,9 @@ export enum reportColumnName {
     creativeDisplayedName,
     campaignDisplayedName,
     refereeId,
-    refereeStatus
+    refereeStatus,
+    subIdDisplayedName,
+    subId
 };
 
 export const reportTableColumnNames: string[] = [
@@ -85,4 +87,13 @@ export const reportChartSeriesByConfirmationDate: string[] = [
     reportColumnName[reportColumnName.transactionItems],
     reportColumnName[reportColumnName.transactionAmount],
     reportColumnName[reportColumnName.reward]
+];
+
+export const reportChartSeriesBySubID: string[] = [
+    reportColumnName[reportColumnName.clicks],
+    reportColumnName[reportColumnName.conversions],
+    reportColumnName[reportColumnName.conversionRate],
+    reportColumnName[reportColumnName.transactionAmount],
+    reportColumnName[reportColumnName.reward],
+    reportColumnName[reportColumnName.earningsPerClick]
 ];

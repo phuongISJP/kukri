@@ -47,6 +47,7 @@ import {
 import { LocalizationService } from './localization.service';
 import * as moment from 'moment';
 import { BaseReport } from '../../models/reports/base-report.model';
+import { SubIdReport } from '../../models/reports/sub-report/sub-id-report.model';
 
 @Injectable()
 export class GoogleChartsService {
@@ -589,6 +590,22 @@ export class GoogleChartsService {
     }
 
     /**
+     * Transform a json array to an array in google charts data table format for sub id report.
+     * @param {SubIdReport[]} subIdReport - A json array.
+     * @param {string[]} subIdReportTableColumnNames - A json array.
+     * @return {any[][]} An array in google charts data table format.
+     */
+     jsonArrayToSubIdDataTable( subIdReports: SubIdReport[], subIdReportTableColumnNames: string[] ): any[][] {
+         return subIdReports.map( (element) => {
+              const row = [];
+              subIdReportTableColumnNames.forEach(columName =>{
+                 row.push(element[columName]);
+             });
+             return row;
+         });
+         }
+
+    /**
      * Generate chart options for comparison chart.
      * @param {any[][]} An array in google charts chart data format.
      * @param {boolean} Whether the column is percentage type or not.
@@ -637,6 +654,28 @@ export class GoogleChartsService {
         this.setBarChartOptions( options );
 
         return options;
+    }
+
+    /**
+     * Get google charts sub id table options.
+     * @param {SubIdReport[]} reports - A json array.
+     * @param {string[]} subIdReportTableColumnNames - A json array.
+     * @return {GoogleTableOptions}  Generated google charts sub id table options.
+     */
+     getSubIdTableOptions( reports: SubIdReport[], subIdReportTableColumnNames: string[], subIdReportTableColumnNamesDispayed: string[] ): GoogleTableOptions {
+        const data: any[][] = this.jsonArrayToSubIdDataTable( reports, subIdReportTableColumnNames );
+        const percentageColumnIndexNumbers: number[] = this.getPercentageColumnIndexes( subIdReportTableColumnNames );
+        this.formatToPercentageForTable( data, percentageColumnIndexNumbers );
+        const stringIndexNumbers: number[] = this.getStringColumnIndexes( subIdReportTableColumnNames );
+        this.formatToStringForTable( data, stringIndexNumbers )
+        const translatedTableColumnNames = subIdReportTableColumnNamesDispayed.slice();
+        this.localizationService.localizeMultiple( translatedTableColumnNames );
+        data.unshift( translatedTableColumnNames );
+        return {
+            chartType: googleChartsTable.chartType,
+            dataTable: data,
+            options: googleChartsTable.options
+        };
     }
 
     /**

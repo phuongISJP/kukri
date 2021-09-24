@@ -18,6 +18,7 @@
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Referee Report {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "Sub Id Report {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "yes",
   "no-dialog": "no",
 
@@ -568,6 +569,11 @@
   "Monthly Report": "Monthly Report",
   "Monthly Device": "Monthly Device",
   "Monthly": "Monthly",
+
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "Sub ID report",
+  "sorted by": "sorted by",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Reports",

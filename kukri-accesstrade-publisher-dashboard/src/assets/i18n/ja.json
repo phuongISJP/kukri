@@ -18,6 +18,7 @@
   "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "成果レポート {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Referee Report{{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "サブIDレポート {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "はい",
   "no-dialog": "いいえ",
 
@@ -567,6 +568,11 @@
   "Monthly Report": "月別レポート",
   "Monthly Device": "月別デバイス",
   "Monthly": "月別",
+
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "サブID",
+  "Sub ID report": "サブIDレポート",
+  "sorted by": "指標: ",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "レポート",

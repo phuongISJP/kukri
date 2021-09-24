@@ -165,4 +165,39 @@ export class DateRangePickerService {
             range: this.momentService.generateDateRange( startDate, endDate, this.momentService.longDateFormat )
         };
     }
+
+    /**
+     Generate the date range picker options.
+     * @param {string} Start date in format 'YYYY-MM-DD'. 
+     * @param {string} End date in format 'YYYY-MM-DD'.
+     * @param {number} periodFrom period day from
+     * @param {number} periodTo period day to
+     * @return {any} Date range picker settings
+     */
+    generateDateRangePickerOptions(startDate: string, endDate: string, periodTo: number, maxPeriodDays: number ): any {
+        let momentDateToday: any = this.momentService.getMoment();
+        const ranges = this.getDateRanges();
+        return {
+            options: {
+                autoApply: true,
+                startDate: this.momentService.getMomentDate(startDate),
+                endDate: this.momentService.getMomentDate(endDate),
+                minDate: this.momentService.getMomentDate(reportMinDate),
+                maxDate: this.momentService.getMomentDateDaysBefore(periodTo),
+                dateLimit: {
+                    days: maxPeriodDays
+                },
+                ranges: ranges,
+                opens: "center",
+                buttonClasses: ["btn"],
+                format: this.momentService.defaultDateFormat,
+                separator: this.momentService.dateRangeSeparator,
+                locale: {
+                    format: this.momentService.longDateFormat
+                },
+                alwaysShowCalendars: true
+            },
+            range: this.momentService.generateDateRange(startDate, endDate, this.momentService.longDateFormat)
+        };
+    }
 }

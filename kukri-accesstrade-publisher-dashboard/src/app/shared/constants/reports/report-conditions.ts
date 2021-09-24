@@ -33,6 +33,7 @@ export const monthlyReportMaxDays: number = 365;
 export const monthlyReportDefaultFromMonthsBefore: number = 11;
 export const reportMinDate: string = '2013-01-01';
 export const maximumNumberOfFutureMonths: number = 2;
+export const periodToDateForSubIdReport: number = 1;
 
 export const tablePageSizes:number[] = [10, 20, 30, 50, 100];
 export module exportFileLocalizationNames{
@@ -46,6 +47,7 @@ export module exportFileLocalizationNames{
     export const customReport: string = "CustomReport {}";
     export const conversionReport: string = "ConversionReport {}";
     export const refereeReport: string = "RefereeReport {}";
+    export const subIdReport: string = "SubIdReport {}";
 }
 export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";

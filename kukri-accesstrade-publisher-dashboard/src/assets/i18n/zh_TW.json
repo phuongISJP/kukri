@@ -18,6 +18,7 @@
   "CustomReport {}": "訂製報表 {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "交易報表 {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "受邀會員報表 {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "追蹤標籤報表 {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "是",
   "no-dialog": "否",
 
@@ -567,6 +568,11 @@
   "Monthly Report": "每月總結",
   "Monthly Device": "客戶終端每月總結",
   "Monthly": "每月",
+
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "追蹤標籤",
+  "Sub ID report": "追蹤標籤報表",
+  "sorted by": "指標: ",
 
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "報表",
