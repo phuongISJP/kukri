@@ -51,4 +51,5 @@ export module ADDITIONAL_SUB_ID {
     export const REQUIRED_ERROR_MESSAGE = 'Required';
     export const URL_NOT_CORRECT_ERROR_MESSAGE = 'URL is not correct';
     export const URL_NOT_ACCEPTED_FORMATS_ERROR_MESSAGE = 'URL is not in accepted URL formats';
+    export const PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = 'Parameter already exists';
 }

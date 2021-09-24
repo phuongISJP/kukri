@@ -265,6 +265,7 @@ export class ListCustomCreativesComponent {
     }
 
     addCustomSubIdsMessage( ) {
+        let index = 0;
         for (let subId of this.subIds) {
             const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
             const fieldLabel = subId.label;
@@ -282,6 +283,10 @@ export class ListCustomCreativesComponent {
             if (messageValue.length != 0) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${messageValue}` );
             }
+            if (this.hasDuplicates(subId.name, index)) {
+                this.addSubIdErrorMessage(tabName, fieldLabel, `name: ${this.localizeTextBy('Parameter already exists')}`);
+            }
+            index++;
         }
     }
 
@@ -348,7 +353,8 @@ export class ListCustomCreativesComponent {
 
     hasDuplicates( name: string, index: number ) {
         let names = this.subIds.map( subId => subId.name );
-        return name !== "" && names.indexOf( name ) !== index;
+        this.isDuplicateExist = name !== "" && names.indexOf( name ) !== index;
+        return this.isDuplicateExist;
      }
 
     private showFailedAlert() {
