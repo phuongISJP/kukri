@@ -343,7 +343,6 @@ export class ListCustomCreativesComponent {
         return name !== "" && this.subIds.some(( item, itemIndex ) => item.name === name && itemIndex < index );
     }
 
-
     private showFailedAlert() {
         this.alertFailSwitch = !this.alertFailSwitch;
     }
