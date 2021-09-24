@@ -254,8 +254,7 @@ export class ListCustomCreativesComponent {
     }
 
     addCustomSubIdsMessage() {
-        let index = 0;
-        for ( let subId of this.subIds ) {
+        this.subIds.forEach(( subId, index ) => {
             const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
             const fieldLabel = subId.label;
             if ( !subId.name && subId.value ) {
@@ -272,11 +271,11 @@ export class ListCustomCreativesComponent {
             if ( messageValue.length != 0 ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${messageValue}` );
             }
-            if ( this.hasDuplicates( subId.name, index)) {
+            if ( this.hasDuplicates( subId.name, index ) ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy( 'Parameter already exists' )}` );
             }
             index++;
-        }
+        });
     }
 
     validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any) {
