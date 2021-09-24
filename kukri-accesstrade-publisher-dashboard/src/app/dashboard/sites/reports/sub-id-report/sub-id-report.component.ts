@@ -24,7 +24,7 @@ import {
     SiteService
 } from 'src/app/shared';
 import { TranslateService } from '@ngx-translate/core';
-import { subIdReportChartSeriesNames, subIdReportTableColumnNames, subIdTypes } from 'src/app/shared/constants/reports/sub-id-report';
+import { maxDaysReport, periodTo, subIdReportChartSeriesNames, subIdReportTableColumnNames, subIdTypes } from 'src/app/shared/constants/reports/sub-id-report';
 import { SubIdReportConditions } from 'src/app/shared/models/reports/sub-report/sub-id-report-conditions.model';
 import { SubIdReport } from 'src/app/shared/models/reports/sub-report/sub-id-report.model';
 import { ItemGroup, fractionalDigitCountInExportedReport, periodExportLocalizationNames } from "src/app";
@@ -118,7 +118,6 @@ export class SubIdReportComponent extends DateBasedReportComponent {
     }
 
     showReport() {
-        console.log(this.conditions);
         this.isLoading = true;
         this.conditions.selectedSubIdType = this.selectedSubIdType.name;
         this.subIdReportTableColumnNames = [reportColumnName[reportColumnName.subId]].concat( subIdReportTableColumnNames );
@@ -171,26 +170,25 @@ export class SubIdReportComponent extends DateBasedReportComponent {
         }
     }
 
-    exportSubIdTableToCSV( report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string, reportPropertyNameToFlatten: string = "" ): void {
+    exportSubIdTableToCSV(report: any[], reportHeader: string[], periodFrom: string, periodTo: string, exportFileName: string): void {
         const reportHeaderClone: string[] = reportHeader.slice();
-
         let reportToExport: string[][] = [];
-        if ( reportPropertyNameToFlatten ) {
-            const flattenedData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport( report, reportPropertyNameToFlatten );
-            reportToExport = this.reportService.addHeadersToExportData( flattenedData, this.subIdReportTableColumnNames.slice() );
-        } else {
-            reportToExport = this.googleChartsService.jsonArrayToDataTable( report, this.subIdReportTableColumnNames.slice() );
-            this.localizationService.localizeMultiple( reportHeaderClone );
-            reportToExport.unshift( reportHeaderClone );
-        }
-        this.reportService.roundNumericReportData( reportToExport, fractionalDigitCountInExportedReport );
+
+        reportToExport = this.googleChartsService.jsonArrayToDataTable(report, this.subIdReportTableColumnNames.slice());
+        this.localizationService.localizeMultiple(reportHeaderClone);
+        reportToExport.unshift(reportHeaderClone);
+        this.reportService.roundNumericReportData(reportToExport, fractionalDigitCountInExportedReport);
 
         let localizationParameters: { [key: string]: string } = {};
         localizationParameters[periodExportLocalizationNames.periodFrom] = periodFrom;
         localizationParameters[periodExportLocalizationNames.periodTo] = periodTo;
-        this.localizationService.localizeWithParameters( exportFileName, localizationParameters ).subscribe(
+        this.localizationService.localizeWithParameters(exportFileName, localizationParameters).subscribe(
             fileName => {
-                this.fileService.downloadCSVFile( reportToExport, fileName );
+                this.fileService.downloadCSVFile(reportToExport, fileName);
             });
+    }
+
+    initDateRangePicker( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateDateRangePickerOptions( fromDate, toDate, periodTo, maxDaysReport );
     }
 }

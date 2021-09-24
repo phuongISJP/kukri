@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup } from '../../../../../app/shared/models/common';
-import { Observable} from "rxjs";
+import { Observable, of} from "rxjs";
 import {
     CampaignService,
     CountryService,
@@ -23,40 +23,47 @@ import { SubIdReportConditions } from "src/app/shared/models/reports/sub-report/
 class MockCreativeService {
 
 }
-
 class MockCampaignService {
 
     listAffiliatedCampaignsName(siteId: number): Observable<ItemGroup[]> {
         return null;
     }
 }
-
 class MockDateRangePickerService {
+    generateDateRangePickerOptions(fromDate: any, todate: any, maxDaysreport: number): any{
+        return '';
+    }
 }
-
 class MockMomentService {
     getDateDaysBefore(momentDate: any) {
         return '';
     }
 }
-
 class MockGoogleChartsService {
     getBarChartOptions() { }
     getSubIdTableOptions() { }
+    jsonArrayToDataTable( jsonArray: any[], columnNames: string[] ): any[][]{
+        return [];
+    }
 }
-
 class MockReportService {
     getSubIdReport() { }
+    roundNumericReportData(report: any[][], fractionalDigitCount: number){}
 }
-
 class MockLocalizationService {
+    localizeMultiple(reportHeaderClone: string[]):void{
+        return;
+    }
 
+    localizeWithParameters(exportFileName : string, parameters = {}):Observable<string> {
+        return of( "" );
+    }
 }
-
 class MockFileService {
-
+    downloadCSVFile(data: (string[][] | {}), fileName: string): void{
+        return ;
+    }
 }
-
 class MockCountryService {
 
 }
@@ -90,6 +97,7 @@ describe('Test SubIdReportComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     let mockTranslateService: MockTranslateService = new MockTranslateService();
+    const fractionalDigitCountInExportedReport = 4;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -374,6 +382,48 @@ describe('Test SubIdReportComponent: ', () => {
         expect(underTest.drawTable).not.toHaveBeenCalled();
         expect(underTest.drawBarChart).not.toHaveBeenCalled();
     })
+
+    it('Method initDateRangePicker SHOULD generate date range picker options WHEN fromDate and toDate have been selected ', () => {
+        // given
+        const fromDate = '2018-10-01';
+        const toDate = '2018-10-17';
+        const periodTo = 1;
+        const maxDaysReport = 180;
+        spyOn(mockDateRangePickerService, 'generateDateRangePickerOptions').withArgs(fromDate, toDate, periodTo, maxDaysReport).and.returnValue(1);
+
+        // when
+        underTest.initDateRangePicker(fromDate, toDate);
+
+        // then
+        expect(mockDateRangePickerService.generateDateRangePickerOptions).toHaveBeenCalledWith(fromDate, toDate, periodTo, maxDaysReport);
+        expect(underTest.dateRangePicker).toBe(1);
+    });
+
+    it('Method exportSubIdTableToCSV SHOULD call exportSubIdTableToCSV WHEN called', () => {
+        // give
+        const reportItems: SubIdReport[] = [createSubIdReport('facebook', 1, 200), createSubIdReport('email', 2, 300)];
+        const expectedJsonDataTable: any[][] = [['facebook', 1, 200], ['email', 2, 300]];
+        underTest.report = reportItems;
+        const subIdReportTableColumnNamesDispayed = ['UTM_SOURCE', 'campaignId', 'campaignName', 'reward',];
+        const exportFileName = 'Sub ID report';
+        const periodFrom = '2021-01-01';
+        const periodTo = '2021-05-01';
+        const expectedFileName = 'Sub ID report 2018-01-01-2018-01-01';
+        const expectSubIdReportTableColumnNames = ['subId', 'campaignId', 'campaignName', 'reward'];
+        underTest.subIdReportTableColumnNames = expectSubIdReportTableColumnNames;
+        spyOn(underTest, 'exportTableToCSV').and.stub();
+        spyOn(mockGoogleChartsService, 'jsonArrayToDataTable').and.returnValue(expectedJsonDataTable);
+        spyOn(mockReportService, 'roundNumericReportData').and.stub();
+        spyOn(mockLocalizationService, 'localizeMultiple').and.stub();
+        spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of(expectedFileName));
+        spyOn(mockFileService, 'downloadCSVFile').and.stub();
+
+        // when
+        underTest.exportSubIdTableToCSV(reportItems, subIdReportTableColumnNamesDispayed, periodFrom, periodTo, exportFileName);
+
+        // then
+        expect(mockFileService.downloadCSVFile).toHaveBeenCalled();
+    });
 
     function createSubIdReport(subId, campaignId, reward: number): SubIdReport {
         let suIdReport: SubIdReport = new SubIdReport();

@@ -42,3 +42,5 @@ export const subIdReportTableColumnNames: string[] = ([
 ]);
 
 export const subIdReportChartSeriesNames: string[] = reportChartSeriesBySubID;
+export const periodTo: number = 1;
+export const maxDaysReport: number = 180;
