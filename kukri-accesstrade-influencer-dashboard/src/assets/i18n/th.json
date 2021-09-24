@@ -71,8 +71,8 @@
 	"Affiliate link": "ลิงก์สำหรับโปรโมท",
 	"Share image": "แชร์รูปภาพ",
 	"Download image": "ดาวน์โหลดรูปภาพ",
-	"Link copied successful!": "คัดลอกลิงก์สำเร็จแล้ว",
-	"Image downloaded successful!": "ดาวน์โหลดรูปภาพสำเร็จแล้ว",
+	"Link copied successful!": "คัดลอกลิงก์สำเร็จแล้ว!",
+	"Image downloaded successful!": "ดาวน์โหลดรูปภาพสำเร็จแล้ว!",
 
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "วันที่",
