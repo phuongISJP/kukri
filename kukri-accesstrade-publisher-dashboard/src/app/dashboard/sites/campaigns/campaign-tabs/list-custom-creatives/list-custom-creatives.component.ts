@@ -60,7 +60,6 @@ export class ListCustomCreativesComponent {
     creativeLinks: CreativeLinks;
     isCreativeLinksDisplay: boolean;
     isCjAffiliateCampaign: boolean;
-    isDuplicateExist: boolean;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService ) {
     }
@@ -155,35 +154,27 @@ export class ListCustomCreativesComponent {
             this.setAdditionalSubIdsItem( this.utms );
             this.setAdditionalSubIdsItem( this.targets );
             this.setAdditionalSubIdsItem( this.opts );
-            this.isDuplicateExist = false;
             for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
                 if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
                     this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
-                    this.isDuplicateExist = this.hasDuplicates( this.subIds[i].name, i );
-                    if ( this.isDuplicateExist ) {
-                        break;
-                    }
                 }
             }
 
-            if ( !this.isDuplicateExist ) {
-                this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
-                    .flatMap(( response: { isStatusOk: boolean, data: CustomCreative }) => {
-                        this.selectedCustomCreative = response.data;
-                        this.showCreativeLinksModal();
-                        return this.creativeService.listCustomCreatives( this.siteId, this.campaignId );
-                    }).subscribe(( customCreatives: CustomCreative[] ) => {
-                        this.customCreatives = customCreatives;
-                        this.isLoading = false;
-                        this.showWarningAlert();
-                    },
-                    error => {
-                        this.showFailedAlert();
-                        this.isLoading = false;
-                    });
-            } else {
-                this.isLoading = false;
-            }
+            this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
+                .flatMap(( response: { isStatusOk: boolean, data: CustomCreative }) => {
+                    this.selectedCustomCreative = response.data;
+                    this.showCreativeLinksModal();
+                    return this.creativeService.listCustomCreatives( this.siteId, this.campaignId );
+                }).subscribe(( customCreatives: CustomCreative[] ) => {
+                    this.customCreatives = customCreatives;
+                    this.isLoading = false;
+                    this.showWarningAlert();
+                },
+                error => {
+                    this.showFailedAlert();
+                    this.isLoading = false;
+                });
+
         }
     }
 
@@ -353,8 +344,7 @@ export class ListCustomCreativesComponent {
 
     hasDuplicates( name: string, index: number ) {
         let names = this.subIds.map( subId => subId.name );
-        this.isDuplicateExist = name !== "" && names.indexOf( name ) !== index;
-        return this.isDuplicateExist;
+        return name !== "" && names.indexOf( name ) !== index;
      }
 
     private showFailedAlert() {

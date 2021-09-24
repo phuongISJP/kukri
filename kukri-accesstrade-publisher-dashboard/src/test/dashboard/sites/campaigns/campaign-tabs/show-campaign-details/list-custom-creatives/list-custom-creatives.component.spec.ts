@@ -251,7 +251,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.setAdditionalSubIdsItem ).not.toHaveBeenCalledWith( underTest.opts );
     } );
 
-    it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid and there is no duplicate subIds', () => {
+    it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
         // given
         const landingUrlValidation = true;
         const creativeNameValidation = true;
@@ -259,10 +259,8 @@ describe( 'ListCustomCreativesComponent Test', () => {
         spyOn( underTest, 'validate' ).and.returnValue(false);
         const customCreative:CustomCreative = new CustomCreative();
         const customCreatives: CustomCreative[] = [];
-        underTest.subIds = [];
         spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
-        spyOn( underTest, 'hasDuplicates' ).and.returnValue( underTest.isDuplicateExist );
         const setAdditionalSubIdsItemSpyOn = spyOn( underTest, 'setAdditionalSubIdsItem' );
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.utms ).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.targets ).and.stub();
@@ -615,6 +613,23 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
         expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
     } );
+
+    it( 'Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has duplicate name parameter', () => {
+        // given
+        underTest.subIds = [{ "label": "label1", "name": "name1", "value": "value1" }, { "label": "label2", "name": "name1", "value": "value2" }];
+        const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
+        const localizeSpyOn = spyOn( underTest, 'localizeTextBy' );
+        const parameterExistErrorMessage = 'Parameter already exists';
+        localizeSpyOn.withArgs( 'Parameter already exists' ).and.returnValue( parameterExistErrorMessage );
+        const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
+        addSubIdErrorMessageSpyOn.withArgs( tabName, 'label2', `name: ${parameterExistErrorMessage}` ).and.stub();
+
+        // when
+        underTest.addCustomSubIdsMessage();
+
+        // then
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label2', `name: ${parameterExistErrorMessage}` );
+    });
 
     it('Method validatorAllFieldSubIdTabs SHOULD work correctly WHEN called', () => {
         // given
