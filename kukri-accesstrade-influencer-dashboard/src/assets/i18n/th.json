@@ -68,6 +68,11 @@
 	"__PRODUCT DETAIL__": "product.component.html",
 	"Buy to earn": "ซื้อเพื่อรับ<br>รายได้",
 	"Share to earn": "แชร์เพื่อรับ<br>รายได้",
+	"Affiliate link": "ลิงก์สำหรับโปรโมท",
+	"Share image": "แชร์รูปภาพ",
+	"Download image": "ดาวน์โหลดรูปภาพ",
+	"Link copied successful!": "คัดลอกลิงก์สำเร็จแล้ว!",
+	"Image downloaded successful!": "ดาวน์โหลดรูปภาพสำเร็จแล้ว!",
 
 	"__REPORT__": "lastest-report.component.html",
 	"Date": "วันที่",

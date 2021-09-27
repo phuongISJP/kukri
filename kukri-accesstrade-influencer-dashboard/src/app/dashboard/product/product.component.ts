@@ -1,15 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 import {
     CampaignService,
+    FileService,
     ProductService,
-    SiteService,
-    ShorterUrlService
+    ShorterUrlService,
+    SiteService
 } from '../../shared/services';
-import { ProductDetails, RewardDetails } from '../../shared/models';
+import { ProductDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
-import { NgNavigatorShareService } from 'ng-navigator-share';
 
 @Component( {
     selector: 'app-product',
@@ -21,6 +22,9 @@ export class ProductComponent extends BaseComponent implements OnInit {
     siteId: string = '';
     productId: string = '';
     canShare: boolean = false;
+    canShowSuccessMessage: boolean = false;
+    successMessage: string = "";
+
     constructor( private route: ActivatedRoute,
         private location: Location,
         private productService: ProductService,
@@ -28,7 +32,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private router: Router,
         private siteService: SiteService,
         private ngNavigatorShareService: NgNavigatorShareService,
-        private shorterUrlService: ShorterUrlService ) {
+        private shorterUrlService: ShorterUrlService,
+        private fileService: FileService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
         this.canShare = this.ngNavigatorShareService.canShare();
@@ -90,6 +95,31 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productDetails.isAffiliated = true;
             next( this.productDetails.landingUrl );
         });
+    }
+
+    downloadImage( productDetails: ProductDetails ): void {
+        const base64EncodedImage = productDetails.base64EncodedImage;
+        if ( base64EncodedImage != null ) {
+            const fileName = 'image-' + productDetails.id;
+            const fileExtension = productDetails.imageUrl.split('.').pop();
+            this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
+            this.showSuccessMessage( 'Image downloaded successful!' );
+        }
+    }
+
+    copyLink( $isCopied: boolean ) {
+        if ( $isCopied ) {
+            this.showSuccessMessage( 'Link copied successful!' )
+        }
+    }
+
+    showSuccessMessage( message ) {
+        this.successMessage = message;
+        this.canShowSuccessMessage = true;
+    }
+
+    closeSuccessMessage() {
+        this.canShowSuccessMessage = false;
     }
 
     openProductLandingUrl( productLandingUrl: string ) {
