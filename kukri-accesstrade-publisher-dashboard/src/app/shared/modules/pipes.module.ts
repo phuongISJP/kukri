@@ -17,8 +17,8 @@ import {
     ConversionStatusIconClassPipe,
     SubIdErrorMessagesPipe,
     SafeHtmlPipe,
-    DecodeStringPipe
-
+    DecodeStringPipe,
+    UnescapePipe
 } from '../pipes';
 
 @NgModule( {
@@ -39,7 +39,8 @@ import {
         ConversionStatusIconClassPipe,
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
-        DecodeStringPipe],
+        DecodeStringPipe,
+        UnescapePipe],
 
     exports: [
         RewardsPipe,
@@ -58,7 +59,8 @@ import {
         ConversionStatusIconClassPipe,
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
-        DecodeStringPipe]
+        DecodeStringPipe,
+        UnescapePipe]
 
 })
 

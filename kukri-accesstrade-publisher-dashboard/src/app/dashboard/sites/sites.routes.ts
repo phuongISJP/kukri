@@ -3,6 +3,7 @@ import { SitesComponent } from './sites.component';
 import { CampaignsRoutes } from './campaigns/campaigns.routes';
 import { ReportsRoutes } from './reports/reports.routes';
 import { AiOptimizerRoutes } from './ai-optimizer/ai-optimizer.routes';
+import { CreativesRoutes } from './creatives/creatives.routes';
 
 export const SitesRoutes: Routes = [
     {
@@ -11,7 +12,8 @@ export const SitesRoutes: Routes = [
         children: [
             ...CampaignsRoutes,
             ...ReportsRoutes,
-            ...AiOptimizerRoutes
+            ...AiOptimizerRoutes,
+            ...CreativesRoutes
         ]
     }
 ];
