@@ -6,7 +6,6 @@ import {
     ProductComponent,
     ProductService,
     CampaignService,
-    LocalizationService,
     ProductDetails,
     RewardDetails,
     SiteService,
@@ -60,12 +59,6 @@ class MockFileService {
     downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ): void { };
 };
 
-class MockLocalizationService {
-    localize( message: string ) {
-        return null;
-    }
-};
-
 describe( 'ProductComponent', () => {
     let underTest: ProductComponent;
     const mockLocation = new MockLocation();
@@ -77,7 +70,6 @@ describe( 'ProductComponent', () => {
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
     const mockShorterUrlService = new MockShorterUrlService();
     const mockFileService = new MockFileService();
-    const mockLocalizationService = new MockLocalizationService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -96,13 +88,12 @@ describe( 'ProductComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
                 { provide: ShorterUrlService, useValue: mockShorterUrlService },
-                { provide: FileService, useValue: mockFileService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: FileService, useValue: mockFileService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService, FileService, LocalizationService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService, FileService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
@@ -111,9 +102,8 @@ describe( 'ProductComponent', () => {
             siteService: SiteService,
             ngNavigatorShareService: NgNavigatorShareService,
             shorterUrlService: ShorterUrlService,
-            fileService: FileService,
-            localizationService: LocalizationService ) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService, localizationService );
+            fileService: FileService ) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService);
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -339,14 +329,12 @@ describe( 'ProductComponent', () => {
     it( 'Method showSuccessMessage SHOULD set correct values WHEN called', () => {
         // given
         const message = 'คัดลอกลิงก์สำเร็จแล้ว';
-        const localizedMessage = 'Link copied successful!';
-        spyOn( mockLocalizationService, 'localize' ).and.returnValue( localizedMessage );
 
         // when
         underTest.showSuccessMessage( message );
 
         // then
-        expect( localizedMessage ).toBe( underTest.successMessage );
+        expect( message ).toBe( underTest.successMessage );
         expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
 
