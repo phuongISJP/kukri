@@ -5,7 +5,6 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 import {
     CampaignService,
     FileService,
-    LocalizationService,
     ProductService,
     ShorterUrlService,
     SiteService
@@ -34,8 +33,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         private siteService: SiteService,
         private ngNavigatorShareService: NgNavigatorShareService,
         private shorterUrlService: ShorterUrlService,
-        private fileService: FileService,
-        private localizationService: LocalizationService ) {
+        private fileService: FileService ) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
         this.canShare = this.ngNavigatorShareService.canShare();
@@ -116,7 +114,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     showSuccessMessage( message ) {
-        this.successMessage = this.localizationService.localize( message );
+        this.successMessage = message;
         this.canShowSuccessMessage = true;
     }
 
