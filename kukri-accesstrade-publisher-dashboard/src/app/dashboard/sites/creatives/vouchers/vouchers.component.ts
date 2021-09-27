@@ -175,7 +175,7 @@ export class VouchersComponent implements OnInit {
     }
 
     downloadImage( url: string, campaignName: string ) {
-        fetch( url )
+        fetch( url.replace('https://', 'https://s3.ap-southeast-1.amazonaws.com/') )
             .then( resp => resp.blob() )
             .then( resp => this.fileService.downloadBinaryFile( resp, campaignName, resp.type ) );
     }
