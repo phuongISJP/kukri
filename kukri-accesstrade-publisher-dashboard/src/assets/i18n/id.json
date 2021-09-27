@@ -418,7 +418,7 @@
   "Banners": "Banner",
   "Clear Sub IDs": "Kosongkan semua Sub ID",
   "Length should be less than 64 chars": "Batas panjang 64 huruf",
-  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "Hanya bisa pakai A~Z, a~z, 0~9, +, -, _,{},[],()",
+  "Only A~Z, a~z, 0~9, +, -, _,{},[],(),$ are allowed": "Hanya bisa pakai A~Z, a~z, 0~9, +, -, _,{},[],(),$",
   "(Google Ads)": "(Iklan Google)",
   "Final URL": "URL Final",
   "Tracking Template": "Template Pelacakan",
