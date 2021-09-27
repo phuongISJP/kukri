@@ -418,7 +418,7 @@
   "Banners": "圖片",
   "Clear Sub IDs": "重設追蹤標籤",
   "Length should be less than 64 chars": "請輸入32個字元以下的字串",
-  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "請輸入以下字元A~Z, a~z, 0~9, +, -, _,{},[],()",
+  "Only A~Z, a~z, 0~9, +, -, _,{},[],(),$ are allowed": "請輸入以下字元A~Z, a~z, 0~9, +, -, _,{},[],(),$",
   "(Google Ads)": "（Google Ads）",
   "Final URL": "最終到達網址",
   "Tracking Template": "追蹤範本",
