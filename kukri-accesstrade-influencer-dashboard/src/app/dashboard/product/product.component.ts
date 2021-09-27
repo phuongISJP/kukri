@@ -23,7 +23,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     siteId: string = '';
     productId: string = '';
     canShare: boolean = false;
-    canShowSuccessImage: boolean = false;
+    canShowSuccessMessage: boolean = false;
     successMessage: string = "";
 
     constructor( private route: ActivatedRoute,
@@ -117,11 +117,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     showSuccessMessage( message ) {
         this.successMessage = this.localizationService.localize( message );
-        this.canShowSuccessImage = true;
+        this.canShowSuccessMessage = true;
     }
 
     closeSuccessMessage() {
-        this.canShowSuccessImage = false;
+        this.canShowSuccessMessage = false;
     }
 
     openProductLandingUrl( productLandingUrl: string ) {
