@@ -112,6 +112,22 @@
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
+              <i class="fa fa-link creatives-icon-link"></i>
+                <span class="text">{{"Creatives Menu" | translate}}</span>
+                <span class="badge badge-xs badge-success" style="margin-left:110px">new</span> 
+              <i class="arrow ion-chevron-left"></i>
+            </a>
+            <ul class="inner-drop list-unstyled">
+              <li>
+                <a routerLink="/dashboard/sites/creatives/vouchers">
+                  <i class="ion ion-ios-pricetag"></i>
+                  {{"Vouchers" | translate}}
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li *ngIf="hasApprovedSite" class="dropdown">
+            <a href="javascript:;" data-toggle="dropdown">
               <i class="ion ion-pie-graph"></i>
               <span class="text">{{"Reports" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>

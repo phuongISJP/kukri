@@ -1,0 +1,250 @@
+import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions } from '../../../../../app/shared/models/voucher/voucher.model';
+import { VouchersComponent } from '../../../../../app/dashboard/sites/creatives/vouchers/vouchers.component';
+import { inject, TestBed } from "@angular/core/testing";
+import { ItemGroup } from '../../../../../app/shared/models/common';
+import { Observable, of } from "rxjs";
+import {
+    CampaignService,
+    FileService,
+    SiteService
+} from "../../../../../app/shared/services";
+import { LocalizationService, localStorageName, VoucherService } from "../../../../../app/shared";
+import { NgNavigatorShareService } from 'ng-navigator-share';
+
+class MockCampaignService {
+
+    getCampaignsAvailableForPromos( siteId: number ): Observable<ItemGroup[]> {
+        return null;
+    }
+}
+
+class MockLocalizationService {
+    localize( message: string ): string {
+        return "";
+    }
+}
+
+class MockFileService {
+    downloadCSVFile( data: ( string[][] | {} ), fileName: string ): void { }
+}
+
+class MockSiteService {
+
+    getCurrentSiteId() {
+    }
+}
+
+class MockNgNavigatorShareService {
+    canShare(): boolean { return false };
+    share(): Promise<any> {
+        return new Promise(() => { } );
+    }
+};
+
+class MockVoucherService {
+    getPromoCategories( conditions: VoucherConditions ): Observable<PromoCategory> {
+        return null;
+    }
+
+    getPromos( siteId: number, conditions: VoucherConditions, promoCategory: string, size: number, startIndex: number ): Observable<Promo> {
+        return null;
+    }
+}
+describe( 'VouchersComponent Test: ', () => {
+    let underTest: VouchersComponent;
+    let mockCampaignService: MockCampaignService = new MockCampaignService();
+    let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
+    let mockFileService: MockFileService = new MockFileService();
+    let mockSiteService: MockSiteService = new MockSiteService();
+    let mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
+    let mockVoucherService: MockVoucherService = new MockVoucherService();
+
+    beforeEach(() => {
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: VoucherService, useValue: mockVoucherService },
+                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
+                { provide: FileService, useValue: mockFileService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
+            ]
+        } );
+    } );
+
+    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService],
+        ( campaignService: CampaignService,
+            siteService: SiteService,
+            voucherService: VoucherService,
+            ngNavigatorShareService: NgNavigatorShareService,
+            fileService: FileService,
+            localizationService: LocalizationService
+        ) => {
+            underTest = new VouchersComponent( campaignService,
+                siteService,
+                voucherService,
+                ngNavigatorShareService,
+                fileService,
+                localizationService );
+        } ) );
+
+    it( 'Method ngOnInit SHOULD load all data WHEN called', () => {
+        // given
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "loadConditions" ).withArgs( localStorageName.voucher ).and.stub();
+        spyOn( underTest, "loadCampaigns" ).and.stub();
+        spyOn( underTest, "loadPromoCategories" ).and.stub();
+        spyOn( underTest, "loadPromos" ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.initConditions ).toHaveBeenCalled();
+        expect( underTest.loadConditions ).toHaveBeenCalledWith( localStorageName.voucher );
+        expect( underTest.loadCampaigns ).toHaveBeenCalled();
+        expect( underTest.loadPromoCategories ).toHaveBeenCalled();
+        expect( underTest.loadPromos ).toHaveBeenCalled();
+    } );
+
+    it( 'Method initConditions SHOULD init conditions WHEN called', () => {
+        // given
+        underTest.conditions = null;
+        const conditions = new VoucherConditions();
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect( underTest.conditions ).toEqual( conditions );
+    } );
+
+    it( 'Method loadCampaigns SHOULD set campaign for selector WHEN called', () => {
+        // given
+        const campaigns: ItemGroup[] = [new ItemGroup( 'test', 1 )];
+        spyOn( mockCampaignService, 'getCampaignsAvailableForPromos' ).and.returnValue( of( campaigns ) );
+
+        // when
+        underTest.loadCampaigns();
+
+        // then
+        expect( mockCampaignService.getCampaignsAvailableForPromos ).toHaveBeenCalled();
+        expect( underTest.campaignsForSelector ).toEqual( campaigns );
+    } );
+
+    it( 'Method loadPromoCategories SHOULD load promo categories WHEN called', () => {
+        // given
+        const promoCategories: PromoCategory[] = [new PromoCategory( 'cat1', 1 )];
+        spyOn( mockVoucherService, 'getPromoCategories' ).and.returnValue( of( promoCategories ) );
+
+        // when
+        underTest.loadPromoCategories();
+
+        // then
+        expect( mockVoucherService.getPromoCategories ).toHaveBeenCalled();
+        expect( underTest.promoCategories ).toEqual( promoCategories );
+    } );
+
+    it( 'Method loadPromos SHOULD load promos WHEN called', () => {
+        // given
+        underTest.promos = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )]
+        const promos: Promo[] = [new Promo( 2, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )];
+        spyOn( mockVoucherService, 'getPromos' ).and.returnValue( of( promos ) );
+
+        // when
+        underTest.loadPromos();
+
+        // then
+        expect( mockVoucherService.getPromos ).toHaveBeenCalled();
+        expect( underTest.promos ).toEqual( promos );
+    } );
+
+    it( 'Method loadMorePromos SHOULD load promos WHEN called', () => {
+        // given
+        underTest.promos = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )]
+        const promos: Promo[] = [new Promo( 2, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )];
+        const expected = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) ),
+            new Promo( 2, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )];
+        spyOn( mockVoucherService, 'getPromos' ).and.returnValue( of( promos ) );
+
+        // when
+        underTest.loadMorePromos();
+
+        // then
+        expect( mockVoucherService.getPromos ).toHaveBeenCalled();
+        expect( underTest.promos ).toEqual( expected );
+    } );
+
+    it( 'Method search SHOULD reset data search WHEN called', () => {
+        // given
+        underTest.conditions = new VoucherConditions();
+        spyOn( underTest, 'loadPromoCategories' ).and.stub();
+        spyOn( underTest, 'loadPromos' ).and.stub();
+
+        // when
+        underTest.search();
+
+        // then
+        expect( underTest.loadPromoCategories ).toHaveBeenCalled();
+        expect( underTest.loadPromos ).toHaveBeenCalled();
+    } );
+
+    it( 'Method changeTab SHOULD tab changed WHEN called', () => {
+        // given
+        underTest.startIndex = 2;
+        underTest.selectedPromoCategory = "CAT1";
+        const promos: Promo[] = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )];
+        spyOn( mockVoucherService, 'getPromos' ).and.returnValue( of( promos ) );
+
+        // when
+        underTest.changeTab( "CAT2" );
+
+        // then
+        expect( underTest.startIndex ).toEqual( 1 );
+        expect( underTest.selectedPromoCategory ).toEqual( "CAT2" );
+        expect( underTest.promos ).toEqual( promos );
+        expect( mockVoucherService.getPromos ).toHaveBeenCalled();
+    } );
+
+    it( 'Method share SHOULD call service correctly WHEN called', () => {
+        // given
+        spyOn( mockNgNavigatorShareService, 'share' ).and.returnValue( Promise.resolve( "UNKNOWN" ) );
+
+        // when
+        underTest.share( 'shorterUrl' );
+
+        // then
+        expect( mockNgNavigatorShareService.share ).toHaveBeenCalledWith( {
+            title: '',
+            url: 'shorterUrl',
+            files: []
+        } );
+    } );
+
+    it( 'Method exportCSVFile SHOULD export data WHEN called', () => {
+        // given
+        const promos: Promo[] = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( '2021-09-20T01:00:00' ), new Date( '2021-09-20T05:00:00' ) )];
+        let exportData: string[][] = [];
+        exportData.push( promoCSVColumnNames );
+        exportData.push( ["1", "campaignName", "imageUrl", "affiliateLink", "", "title", "description", "code", "2021-09-20 01:00:00", "2021-09-20 05:00:00"] );
+        spyOn( mockVoucherService, 'getPromos' ).and.returnValue( of( promos ) );
+        spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
+        spyOn( mockLocalizationService, 'localize' ).withArgs( 'Image Url' ).and.returnValue( 'Image Url' )
+            .withArgs( 'Campaign Id' ).and.returnValue( 'Campaign Id' )
+            .withArgs( 'Campaign Name' ).and.returnValue( 'Campaign Name' )
+            .withArgs( 'Affiliate Link' ).and.returnValue( 'Affiliate Link' )
+            .withArgs( 'Categories Name' ).and.returnValue( 'Categories Name' )
+            .withArgs( 'Title' ).and.returnValue( 'Title' )
+            .withArgs( 'Description' ).and.returnValue( 'Description' )
+            .withArgs( 'Code' ).and.returnValue( 'Code' )
+            .withArgs( 'Start Date' ).and.returnValue( 'Start Date' )
+            .withArgs( 'End Date' ).and.returnValue( 'End Date' )
+        spyOn( underTest, 'getCurrentDate' ).and.returnValue( "2021-09-21" );
+
+        // when
+        underTest.exportCSVFile();
+
+        // then
+        expect( mockFileService.downloadCSVFile ).toHaveBeenCalledWith( exportData, "Promo_List_2021-09-21" );
+    } );
+} );
