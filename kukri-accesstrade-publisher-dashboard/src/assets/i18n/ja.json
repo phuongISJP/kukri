@@ -419,7 +419,7 @@
   "Banners": "バナー",
   "Clear Sub IDs": "サブIDをクリア",
   "Length should be less than 64 chars": "64文字以下でご入力ください",
-  "Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed": "A~Z, a~z, 0~9, +, -, _,{},[],()のみが入力できる",
+  "Only A~Z, a~z, 0~9, +, -, _,{},[],(),$ are allowed": "A~Z, a~z, 0~9, +, -, _,{},[],(),$のみが入力できる",
   "(Google Ads)": "（Google広告）",
   "Final URL": "最終ページURL",
   "Tracking Template": "トラッキングテンプレート",

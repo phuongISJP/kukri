@@ -41,9 +41,9 @@ export module ADDITIONAL_SUB_ID {
     export const TARGET_SUB_ID_LABEL = 'Target Sub ID';
     export const OPT_SUB_ID_LABEL = 'Opt Sub ID';
     export const CUSTOM_SUB_ID_LABEL = 'Custom Sub ID';
-    export const CUSTOM_SUB_ID_REGEX = /^[a-zA-Z0-9\_\+\-\{\}\[\]\(\)]*$/;
+    export const CUSTOM_SUB_ID_REGEX = /^[a-zA-Z0-9\_\+\-\{\}\[\]\(\)\$]*$/;
     export const MAX_LENGTH_ERROR_MESSAGE = 'Length should be less than 64 chars';
-    export const CHARACTER_ERROR_MESSAGE = 'Only A~Z, a~z, 0~9, +, -, _,{},[],() are allowed';
+    export const CHARACTER_ERROR_MESSAGE = 'Only A~Z, a~z, 0~9, +, -, _,{},[],(),$ are allowed';
     export const LANDING_URL = 'Landing URL';
     export const CREATIVE_NAME = 'Creative Name';
     export const ORIGINAL_CREATIVE = "Original Creative";
