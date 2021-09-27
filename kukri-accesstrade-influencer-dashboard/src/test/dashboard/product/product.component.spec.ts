@@ -319,7 +319,7 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
-        expect( underTest.canShowSuccessImage ).toBeFalsy();
+        expect( underTest.canShowSuccessMessage ).toBeFalsy();
     });
 
     it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
@@ -333,7 +333,7 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalled();
-        expect( underTest.canShowSuccessImage ).toBeTruthy();
+        expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
 
     it( 'Method showSuccessMessage SHOULD set correct values WHEN called', () => {
@@ -347,7 +347,7 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( localizedMessage ).toBe( underTest.successMessage );
-        expect( underTest.canShowSuccessImage ).toBeTruthy();
+        expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
 
     function initProductDetails(): ProductDetails {
