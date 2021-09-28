@@ -1,0 +1,303 @@
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 13px 0px;
+    height: 45px;
+    width: 90%;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+ul::-webkit-scrollbar {
+    display: none;
+}
+
+li {
+    display: inline;
+    margin: 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+ul li a {
+    text-decoration: none;
+    padding: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    color: inherit;
+}
+
+.last-category-tab {
+    margin-right: 50px;
+}
+
+:host >>> .dropdown-select-button {
+    border: none;
+    border-bottom: 1px solid #E0E0E0;
+    box-shadow: none;
+    text-align: left;
+}
+
+.promo-number {
+    color: #555555;
+    font-weight: normal;
+}
+
+ul a:hover {
+    border-bottom: 2px solid red;
+}
+
+.search-block {
+    padding: 15px 15px 0px 15px;
+}
+
+.active {
+    border-bottom: 2px solid red;
+}
+
+.search-button {
+    top: 4px;
+}
+
+.csv-download-button {
+    position: absolute;
+    top: 23%;
+    right: 30px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 2px;
+}
+
+img {
+    max-height: 250px;
+}
+
+.download-image-button {
+    width: 34px;
+    height: 34px;
+    position: absolute;
+    background-color: #202124;
+    opacity: 0.6;
+    color: #FFFFFF;
+    top: 2%;
+    right: 2%;
+    border-radius: 2px;
+    border: none;
+}
+
+.download-image-icon {
+    font-size: 20px;
+}
+
+.promo-image {
+    position: relative;
+    width: 25%;
+    max-height: 250px;
+    float: left;
+    height: 250px;
+    text-align: center;
+}
+
+.promo-image img {
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.promo-detail {
+    padding: 16px 20px 5px 16px;
+    float: left;
+    width: 75%;
+    min-height: 250px;
+    background-color: #FFFFFF;
+    border-left: 0.5px solid #EFEFEF;
+}
+
+.campaign {
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.title {
+    font-size: 18px;
+    font-weight: 500;
+}
+
+.description {
+    font-size: 14px;
+    font-weight: 400;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 24px;
+    max-height: 48px;
+    min-height: 34px;
+}
+
+.promo-part {
+    border-right: 2px solid #E0E0E0;
+}
+
+.promo-left {
+    height: 36px;
+    border-radius: 2px;
+}
+
+.has-code {
+    border: 2px dashed #E91E63;
+    background-color: rgba(233, 30, 99, 0.1);
+}
+
+.has-no-code {
+    border: 2px dashed #E0E0E0;
+    background-color: #F7F7F7;
+}
+
+.promo-right {
+    height: 36px;
+    border: 1px solid #E0E0E0;
+    border-radius: 2px;
+    color: #3F51D5;
+}
+
+.affiliate-link-area {
+    border: none;
+    width: 100%;
+    resize: none;
+    overflow: hidden;
+    height: 22px;
+    word-break: break-all;
+}
+
+.promo-code {
+    color: #E91E63;
+    font-size: 18px;
+    margin-top: -3px;
+    float: left;
+}
+
+.expires-in {
+    float: left;
+    margin-right: 3px;
+}
+
+.copy-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.expired-bar {
+    height: 15px;
+    margin: 3px;
+    background-color: #FAFAFA;
+    border: 1px solid rgba(224, 224, 224, 0.5);
+    border-radius: 2px;
+}
+
+.expired-days {
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.promo-code-link {
+    margin-top: 45px;
+}
+
+.promo-block {
+    background-color: white;
+    margin-left: 10px;
+    width: 98.4%;
+    padding: 0;
+}
+
+.promo-block:hover {
+    box-shadow: 0px 0px 6px rgb(0 0 0 / 10%);
+}
+
+.title-description {
+    padding-left: 0;
+    padding-right: 5px;
+    box-shadow: none;
+    height: fit-content !important;
+    min-height: 48px;
+}
+
+.expansion-panel {
+    box-shadow: none;
+}
+
+:host >>> .mat-expansion-panel-body {
+    padding: 0;
+}
+
+.expand {
+    float: right;
+}
+
+.chevron-up {
+    width: 40px;
+    height: 40px;
+    background-color: #3F51B5;
+    color: #F7F7F7;
+    border: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    border-radius: 2px;
+}
+
+@media screen and (max-width: 768px) {
+    .promo-image {
+        width: 100%;
+    }
+
+    .promo-detail {
+        width: 100%;
+        padding-right: 16px;
+    }
+
+    .promo-part {
+        border: none;
+    }
+
+    .promo-left {
+        width: 88%;
+    }
+
+    .promo-block {
+        width: 94.4%;
+    }
+
+    .promo-code-link {
+        margin-top: 25px;
+    }
+
+    .description {
+        font-size: 14px;
+        font-weight: 400;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+        line-height: 30px;
+    }
+}
+
+.search-results {
+    padding-left: 0;
+    padding-right: 0;
+    float: left;
+}
+
+div.no-coupons {
+    color: #2E5AAC;
+    padding: 10px;
+    background-color: #EEF2FA;
+    border-radius: 2px;
+}
