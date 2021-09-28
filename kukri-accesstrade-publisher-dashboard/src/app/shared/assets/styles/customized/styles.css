@@ -823,6 +823,7 @@ p .pr5 {
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.open > a i.fa {
   border-color: #3f51b5;
   background: #3f51b5;
+  color: #fff;
 }
 
 .creatives-icon-link {
