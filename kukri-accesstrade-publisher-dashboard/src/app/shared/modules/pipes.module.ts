@@ -18,8 +18,8 @@ import {
     SubIdErrorMessagesPipe,
     SafeHtmlPipe,
     DecodeStringPipe,
-    RewardSummaryPipe
-
+    RewardSummaryPipe,
+    UnescapePipe
 } from '../pipes';
 
 @NgModule( {
@@ -41,7 +41,8 @@ import {
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
         DecodeStringPipe,
-        RewardSummaryPipe],
+        RewardSummaryPipe,
+        UnescapePipe],
 
     exports: [
         RewardsPipe,
@@ -61,7 +62,8 @@ import {
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
         DecodeStringPipe,
-        RewardSummaryPipe]
+        RewardSummaryPipe,
+        UnescapePipe]
 
 })
 

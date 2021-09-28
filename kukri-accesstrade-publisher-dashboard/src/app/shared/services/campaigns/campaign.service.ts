@@ -145,4 +145,8 @@ export class CampaignService {
     isAffiliated( campaignId: number, siteId: number ): Observable<boolean> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/sites/${siteId}/is-affiliated` );
     }
+
+    getCampaignsAvailableForPromos(siteId: number): Observable<ItemGroup[]> {
+        return this.apiService.getData( `/v1/publishers/me/campaigns/promos-available/names?siteId=${siteId}` );
+    }
 }
