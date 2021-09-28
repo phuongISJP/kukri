@@ -318,6 +318,7 @@
   "Name is required": "Wajib memasukan nama",
   "Value is required": "Wajib memasukan value",
   "Failed to update Sub IDs.": "Sub ID tidak berhasil diperbaharui",
+  "Parameter already exists": "Parameter sudah ada",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "Pembayaran",

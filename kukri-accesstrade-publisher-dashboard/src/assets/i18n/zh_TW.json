@@ -317,6 +317,7 @@
   "Name is required": "請輸入名稱",
   "Value is required": "請輸入標籤",
   "Failed to update Sub IDs.": "無法更新追蹤標籤",
+  "Parameter already exists": "標籤已存在",
 
    "__PAYMENTS__": "payments.component.html",
   "Payments": "款項",

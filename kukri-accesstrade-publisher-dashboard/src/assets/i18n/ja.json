@@ -317,6 +317,7 @@
   "Name is required": "名前は必須です。",
   "Value is required": "値は必須です。",
   "Failed to update Sub IDs.": "サブIDの編集に失敗しました。",
+  "Parameter already exists": "パラメータはすでに存在します",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "支払い",
