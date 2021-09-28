@@ -271,7 +271,7 @@ export class ListCustomCreativesComponent {
             if ( messageValue.length != 0 ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${messageValue}` );
             }
-            if ( this.hasDuplicates( subId.name, index ) ) {
+            if ( this.hasDuplicates( subId.name ) ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy( 'Parameter already exists' )}` );
             }
             index++;
@@ -339,8 +339,8 @@ export class ListCustomCreativesComponent {
         this.selectedOriginalCreative = selectedOriginalCreative;
     }
 
-    hasDuplicates( name: string, index: number ) {
-        return name !== "" && this.subIds.some(( item, itemIndex ) => item.name === name && itemIndex < index );
+    hasDuplicates( name: string ) {
+        return name !== "" && this.subIds.filter( subId => subId.name == name ).length > 1;
     }
 
     private showFailedAlert() {

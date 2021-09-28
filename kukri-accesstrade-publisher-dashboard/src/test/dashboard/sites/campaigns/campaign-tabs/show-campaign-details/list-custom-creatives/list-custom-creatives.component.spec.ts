@@ -622,12 +622,14 @@ describe( 'ListCustomCreativesComponent Test', () => {
         const parameterExistErrorMessage = 'Parameter already exists';
         localizeSpyOn.withArgs( 'Parameter already exists' ).and.returnValue( parameterExistErrorMessage );
         const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
+        addSubIdErrorMessageSpyOn.withArgs( tabName, 'label1', `name: ${parameterExistErrorMessage}` ).and.stub();
         addSubIdErrorMessageSpyOn.withArgs( tabName, 'label2', `name: ${parameterExistErrorMessage}` ).and.stub();
 
         // when
         underTest.addCustomSubIdsMessage();
 
         // then
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label1', `name: ${parameterExistErrorMessage}` );
         expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label2', `name: ${parameterExistErrorMessage}` );
     });
 
@@ -753,7 +755,7 @@ describe( 'ListCustomCreativesComponent Test', () => {
         underTest.subIds = initSubIds();
 
         // when 
-        underTest.hasDuplicates("name1", 2);
+        underTest.hasDuplicates("name1");
 
         // then
         expect( underTest.hasDuplicates ).toBeTruthy();
