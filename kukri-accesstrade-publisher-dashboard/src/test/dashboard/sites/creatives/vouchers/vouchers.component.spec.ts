@@ -161,6 +161,8 @@ describe( 'VouchersComponent Test: ', () => {
 
     it( 'Method loadMorePromos SHOULD load promos WHEN called', () => {
         // given
+        underTest.isSearching = true;
+        underTest.stopScrollLoading = false;
         underTest.promos = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )]
         const promos: Promo[] = [new Promo( 2, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) )];
         const expected = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 10, 3, new Date( 2021, 9, 20, 1, 0, 0 ), new Date( 2021, 9, 20, 5, 0, 0 ) ),
@@ -173,6 +175,9 @@ describe( 'VouchersComponent Test: ', () => {
         // then
         expect( mockVoucherService.getPromos ).toHaveBeenCalled();
         expect( underTest.promos ).toEqual( expected );
+        expect( underTest.isSearching ).toBeFalsy();
+        expect( underTest.stopScrollLoading ).toBeTruthy();
+
     } );
 
     it( 'Method search SHOULD reset data search WHEN called', () => {

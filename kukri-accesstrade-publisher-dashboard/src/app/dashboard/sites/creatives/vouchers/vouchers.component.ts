@@ -118,6 +118,7 @@ export class VouchersComponent implements OnInit {
                     this.isNoMoreResult = true;
                 }
                 this.isSearching = false;
+                this.stopScrollLoading = ( this.promos.length - this.startIndex + 1 ) < maxRecordPerPage;
             }
         );
     }
@@ -228,7 +229,6 @@ export class VouchersComponent implements OnInit {
             if ( !this.isSearching && !this.stopScrollLoading ) {
                 this.startIndex += maxRecordPerPage;
                 this.loadMorePromos();
-                this.stopScrollLoading = ( this.promos.length - this.startIndex + 1 ) < maxRecordPerPage;
             }
         }
     }
