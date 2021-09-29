@@ -60,9 +60,9 @@
                         <div class="col-md-11 col-xs-11 pd6 promo-left" [ngClass]="{'has-code': promo.code !== '', 'has-no-code': promo.code === ''}">
                             <div class="promo-code">{{promo.code ? promo.code : "NO CODE" | translate}}</div>
                             <p class="ml10 ml8-xs expires-in">{{'Expires in' | translate}}</p>
-                            <p *ngIf="promo.remainDays > 1" [ngStyle]="{'color': promo.remainDays > 5 ? '#4CAF50' : '#F44336'}"><b>{{promo.remainDays}} {{'Days' | translate}}</b></p>
-                            <p *ngIf="promo.remainDays == 1" style="color: #F44336;"><b>1 {{'Day' | translate}}</b></p>
-                            <p *ngIf="promo.remainDays == 0" style="color: #F44336;"><b>{{'TODAY' | translate}}</b></p>
+                            <p *ngIf="promo.remainDays > 1" [ngStyle]="{'color': promo.remainDays > 5 ? '#4CAF50' : '#F44336'}"><b>{{promo.remainDays}} {{'Days' | translate | uppercase}}</b></p>
+                            <p *ngIf="promo.remainDays == 1" style="color: #F44336;"><b>1 {{'Day' | translate | uppercase}}</b></p>
+                            <p *ngIf="promo.remainDays == 0" style="color: #F44336;"><b>{{'TODAY' | translate | uppercase}}</b></p>
                         </div>
                         <div class="col-md-1 col-xs-1 ml10-xs pd5 text-center">
                             <i class="ion ion-ios-copy copy-icon" clip="{{promo.code}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()" [ngStyle]="{'color': promo.code ? '#464646' : '#919194'}"></i>
