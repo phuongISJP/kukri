@@ -46,6 +46,8 @@ export class VouchersComponent implements OnInit {
     isScrolled = false;
     stopScrollLoading = false;
     isLoading = true;
+    alertCopiedLink: boolean;
+    alertCopiedPromoCode: boolean;
 
     constructor( private campaignService: CampaignService,
         private siteService: SiteService,
@@ -250,6 +252,14 @@ export class VouchersComponent implements OnInit {
     
     decodeMessege(message: string) {
         return new UnescapePipe().transform(message);
+    }
+
+    onCopyPromoCode( ) {
+        this.alertCopiedPromoCode = !this.alertCopiedPromoCode;
+    }
+
+    onCopyLink( ) {
+        this.alertCopiedLink = !this.alertCopiedLink;
     }
     
     private setConditions() {
