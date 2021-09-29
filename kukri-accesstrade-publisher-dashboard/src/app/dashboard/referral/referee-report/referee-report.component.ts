@@ -15,7 +15,8 @@ import {
     reportChartSeriesByConfirmationDate,
     reportColumnName,
     reportColumnType,
-    googleChartsBarChart
+    googleChartsBarChart,
+    refereeType
 } from '../../../shared/constants';
 
 import {
@@ -78,6 +79,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     totalConversionsCount: number = 0;
     totalReward: number = 0;
     currencyCode: string = '';
+    refereeType = refereeType;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
