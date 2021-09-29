@@ -133,7 +133,11 @@ describe( 'SignUpComponent Test', () => {
     const countryCode: string = 'VN';
     const siteUrlScheme: string = 'siteUrlScheme';
     const agencyId: string = 'agencyId';
-    const utmSource: string = 'utmSource';
+    const utmSource: string = 'utm_source';
+    const utmMedium = 'utm_medium';
+    const utmContent = 'utm_content';
+    const utmCampaign = 'utm_campaign';
+    const utmTerm = 'utm_term';
     const token: string = 'token';
     const firstName = 'firstName';
     const lastName = 'lastName';
@@ -404,6 +408,10 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = countryCode;
         account.token = token;
         account.utmSource = utmSource;
+        account.utmMedium = utmMedium;
+        account.utmContent = utmContent;
+        account.utmCampaign = utmCampaign;
+        account.utmTerm = utmTerm;
         account.referralId = referralId;
         account.referralUrl = referralUrl;
 
@@ -439,6 +447,10 @@ describe( 'SignUpComponent Test', () => {
         account.countryCode = countryCode;
         account.token = token;
         account.utmSource = utmSource;
+        account.utmMedium = utmMedium;
+        account.utmContent = utmContent;
+        account.utmCampaign = utmCampaign;
+        account.utmTerm = utmTerm;
         account.referralId = referralId;
         account.referralUrl = referralUrl;
 
@@ -1296,7 +1308,6 @@ describe( 'SignUpComponent Test', () => {
         expect( actual ).toBeTruthy();
     } );
 
-    
     it( 'Method isUrlAccessibleValidationEnabled SHOULD return false WHEN selected country is not enabled for the url accessible validation', () => {
         // given
         underTest.countries = activeCountries;
@@ -1346,7 +1357,13 @@ describe( 'SignUpComponent Test', () => {
         spyOn( mockStringService, 'hashMd5' ).and.returnValue( hashedPassword );
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( referralUrl );
         spyOn( underTest, 'getAgencyId' ).and.returnValue( agencyId );
-        spyOn( underTest, 'getUtmSource' ).and.returnValue( utmSource );
+        let utmParameters = new Map<string, string>();
+        utmParameters.set(utmSource, utmSource);
+        utmParameters.set(utmMedium, utmMedium);
+        utmParameters.set(utmContent, utmContent);
+        utmParameters.set(utmCampaign, utmCampaign);
+        utmParameters.set(utmTerm, utmTerm);
+        spyOn( underTest, 'getUtmParameters' ).and.returnValue( utmParameters );
         spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
     }
 
