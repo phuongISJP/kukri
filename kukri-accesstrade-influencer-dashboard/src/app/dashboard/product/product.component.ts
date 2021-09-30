@@ -11,7 +11,7 @@ import {
 } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
-const navigator = window.navigator as any;
+
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
@@ -47,11 +47,17 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
                     this.productDetails = response;
                     this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
-                    this.shorterUrlService.findShorterUrl(this.productDetails.clickUrl, this.productDetails.campaignId)
-                        .subscribe((shorterUrl: string) => {
-                            this.shortedUrl = shorterUrl;
-                            this.hideLoader();
-                        });
+                    this.shorterUrlService.findShorterUrl( this.productDetails.clickUrl, this.productDetails.campaignId )
+                        .subscribe(
+                            ( shorterUrl: string ) => {
+                                this.shortedUrl = shorterUrl;
+                                this.hideLoader();
+                            },
+                            ( error: any ) => {
+                                this.hideLoader();
+                                console.log( "Couldn't load the shorted Url", error );
+                            }
+                        );
                 },
                 error => {
                     this.hideLoader();
@@ -99,36 +105,12 @@ export class ProductComponent extends BaseComponent implements OnInit {
         });
     }
 
-    downloadImage( productDetails: ProductDetails ): void {
-        const base64EncodedImage = productDetails.base64EncodedImage;
+    downloadImage( ): void {
+        const base64EncodedImage = this.productDetails.base64EncodedImage;
         if ( base64EncodedImage != null ) {
-            const fileName = 'image-' + productDetails.id;
-            const fileExtension = productDetails.imageUrl.split('.').pop();
+            const fileName = 'image-' + this.productDetails.id;
+            const fileExtension = this.productDetails.imageUrl.split('.').pop();
             this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
-            this.showSuccessMessage( 'Image downloaded successful!' );
-        }
-    }
-
-    processShareImage() {
-        const fileName = 'image-' + this.productDetails.id;
-        const fileExtension = "image/jpeg";
-        console.log( "fileName", fileName );
-        console.log( "fileExtension", fileExtension );
-        if ( this.productDetails.base64EncodedImage ) {
-
-            let file = this.fileService.createFileFromBase64Data( this.productDetails.base64EncodedImage, fileName, fileExtension );
-            console.log( "file", file );
-            //this.share( this.shortedUrl, [file] );
-            if ( navigator.share ) {
-                navigator.share( {
-                    title: 'share image',
-                    files: [file]
-                } )
-                    .then( () => console.log( 'Successful share' ) )
-                    .catch( error => console.log( 'Error sharing', error ) );
-            } else {
-                console.log( 'share not supported' );
-            }
         }
     }
 

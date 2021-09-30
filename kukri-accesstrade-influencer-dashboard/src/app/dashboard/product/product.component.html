@@ -19,16 +19,11 @@
                     <i class="fas fa-times" ></i>
                 </div>
                 <div class="image-product-menu-container">
-                    <i class="fas fa-ellipsis-v image-product-menu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" ></i>
-                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuLink">
-                        <a (click)="$event.preventDefault(); processShareImage()" class="dropdown-item" href="#"><i class="fas fa-link"></i>{{'Share image' | translate}}</a>
-                        <a (click)="$event.preventDefault(); downloadImage(productDetails)" class="dropdown-item" href="#"><i class="fas fa-download"></i>{{'Download image' | translate}}
-                        </a>
-                    </div>
+                    <i class="image-product-menu fas fa-download" (click)="downloadImage()"></i>
                 </div>
 
                 <img [src]="productDetails.imageUrl" alt="Card image cap">
-                <div class="image-product-affiliation-link">
+                <div class="image-product-affiliation-link " >
                     <span class="affiliation-link-shortened">
                         <strong>{{'Affiliate link' | translate}}: </strong> {{shortedUrl}}
                     </span>
