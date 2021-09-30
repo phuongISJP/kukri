@@ -24,6 +24,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     canShare: boolean = false;
     canShowSuccessMessage: boolean = false;
     successMessage: string = "";
+    shortedUrl: string = "";
 
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -46,7 +47,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
                     this.productDetails = response;
                     this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
-                    this.hideLoader();
+                    this.shorterUrlService.findShorterUrl(this.productDetails.clickUrl, this.productDetails.campaignId)
+                        .subscribe((shorterUrl: string) => {
+                            this.shortedUrl = shorterUrl;
+                            this.hideLoader();
+                        });
                 },
                 error => {
                     this.hideLoader();
@@ -80,10 +85,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         if (this.isCreative()) {
             this.share(this.productDetails.landingUrl, []);
         } else {
-            this.shorterUrlService.findShorterUrl(this.productDetails.clickUrl, this.productDetails.campaignId)
-                .subscribe((shorterUrl: string) => {
-                    this.share(shorterUrl, []);
-                });
+            this.share( this.shortedUrl, [] );
         }
     }
 
@@ -104,6 +106,19 @@ export class ProductComponent extends BaseComponent implements OnInit {
             const fileExtension = productDetails.imageUrl.split('.').pop();
             this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
             this.showSuccessMessage( 'Image downloaded successful!' );
+        }
+    }
+
+    processShareImage() {
+        const fileName = 'image-' + this.productDetails.id;
+        const fileExtension = "image/jpeg";
+        console.log( "fileName", fileName );
+        console.log( "fileExtension", fileExtension );
+        if ( this.productDetails.base64EncodedImage ) {
+
+            let file = this.fileService.createFileFromBase64Data( this.productDetails.base64EncodedImage, fileName, fileExtension );
+            console.log( "file", file );
+            this.share( this.shortedUrl, [file] );
         }
     }
 
@@ -138,16 +153,16 @@ export class ProductComponent extends BaseComponent implements OnInit {
         return this.productDetails.price == 0;
     }
 
-    share(shorterUrl: string, files: any[]) {
-        this.ngNavigatorShareService.share({
+    share( shorterUrl: string, files: any[] ) {
+        this.ngNavigatorShareService.share( {
             title: '',
             url: shorterUrl,
             files: files
-        }).then(() => {
-            return;
-        }).catch((error) => {
-            console.log( 'Error occurs while sharing in: ' + error );
-        });
+        } ).then( () => {
+            return console.log( "shared" );
+        } ).catch( ( error ) => {
+            console.log( 'Error occurs while sharing in: ', error );
+        } );
     }
 
      back() {
