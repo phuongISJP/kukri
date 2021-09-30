@@ -37,6 +37,7 @@ class MockCampaignService {
     getCampaignDetails() {};
     isAffiliated() {};
     findCampaignStatus() {};
+    isEnabledInfluencerReferral() {};
 }
 
 class MockCampaignTabService {
@@ -104,16 +105,20 @@ describe( 'InvitationUrlComponent Test', () => {
         const countryCode = 'MY';
         const currentUrl = 'http://localhost:4200';
         const appendParameterUrl = 'country=my&referral_id=hashedPublisherId';
-        const expectedInvitationLinkUrl = 'http://localhost:4200/#/sign-up?country=my&referral_id=hashedPublisherId';
+        const expectedPublisherInvitationLinkUrl = 'http://localhost:4200/#/sign-up?country=my&referral_id=hashedPublisherId';
+        const expectedInfluencerInvitationLinkUrl = 'http://localhost:5202/#/sign-in?country=my&referral_id=hashedPublisherId';
+        
         spyOn( underTest, 'initSubScription' ).and.stub();
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( referralCampaignId ) );
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
         spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
+        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.of( true ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.of( hashedPublisherId ) );
-        spyOn( underTest, 'generateInvitationLinkUrl' ).and.returnValue( expectedInvitationLinkUrl );
+        spyOn( underTest, 'generatePublisherInvitationLinkUrl' ).and.returnValue( expectedPublisherInvitationLinkUrl );
+        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' ).and.returnValue( expectedInfluencerInvitationLinkUrl );
         spyOn( underTest, 'checkAlertAffiliatedSwitch' );
         spyOn( underTest, 'showFailedAlert' );
 
@@ -123,8 +128,9 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect( underTest.campaign ).toEqual( campaign );
         expect( underTest.isAffiliated ).toBeTruthy();
-        expect( underTest.invitationLinkUrl ).toBe( expectedInvitationLinkUrl );
-        expect( underTest.generateInvitationLinkUrl ).toHaveBeenCalledWith( 'my', hashedPublisherId );
+        expect( underTest.publisherInvitationLinkUrl ).toBe( expectedPublisherInvitationLinkUrl );
+        expect( underTest.influencerInvitationLinkUrl ).toBe( expectedInfluencerInvitationLinkUrl );
+        expect( underTest.generatePublisherInvitationLinkUrl ).toHaveBeenCalledWith( 'my', hashedPublisherId );
         expect( underTest.checkAlertAffiliatedSwitch ).toHaveBeenCalled();
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
     });
@@ -142,9 +148,11 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
         spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
+        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.of( true ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( countryCode ) );
         spyOn( mockPublisherAccountService, 'getHashedPublisherId' ).and.returnValue( Observable.throwError("") );
-        spyOn( underTest, 'generateInvitationLinkUrl' );
+        spyOn( underTest, 'generatePublisherInvitationLinkUrl' );
+        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' );
         spyOn( underTest, 'showFailedAlert' );
 
         // when
@@ -153,7 +161,8 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect( underTest.campaign ).toEqual( campaign );
         expect( underTest.isAffiliated ).toBeTruthy();
-        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalledWith( 'my', hashedPublisherId );
+        expect( underTest.generatePublisherInvitationLinkUrl ).not.toHaveBeenCalledWith( 'my', hashedPublisherId );
+        expect( underTest.generateInfluencerInvitationLinkUrl ).not.toHaveBeenCalled();
         expect( underTest.showFailedAlert ).toHaveBeenCalled();
     });
 
@@ -168,7 +177,9 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( true ) );
         spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'PAUSED' ) );
-        spyOn( underTest, 'generateInvitationLinkUrl' );
+        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'generatePublisherInvitationLinkUrl' );
+        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' );
         spyOn( underTest, 'showFailedAlert' );
 
         // when
@@ -177,7 +188,8 @@ describe( 'InvitationUrlComponent Test', () => {
         // then
         expect( underTest.campaign ).toBeUndefined();
         expect( underTest.isAffiliated ).toBeUndefined();
-        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.generatePublisherInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.generateInfluencerInvitationLinkUrl ).not.toHaveBeenCalled();
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
     });
 
@@ -192,7 +204,9 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( false ) );
         spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( 'RUNNING' ) );
-        spyOn( underTest, 'generateInvitationLinkUrl' );
+        spyOn( mockCampaignService, 'isEnabledInfluencerReferral' ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, 'generatePublisherInvitationLinkUrl' );
+        spyOn( underTest, 'generateInfluencerInvitationLinkUrl' );
         spyOn( underTest, 'showFailedAlert' );
         spyOn( underTest, 'showCampaign');
 
@@ -203,11 +217,12 @@ describe( 'InvitationUrlComponent Test', () => {
         expect( underTest.campaign ).toEqual( campaign );
         expect( underTest.isAffiliated ).toBeFalsy();
         expect( underTest.showCampaign ).toHaveBeenCalled();
-        expect( underTest.generateInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.generatePublisherInvitationLinkUrl ).not.toHaveBeenCalled();
+        expect( underTest.generateInfluencerInvitationLinkUrl ).not.toHaveBeenCalled();
         expect( underTest.showFailedAlert ).not.toHaveBeenCalled();
     });
 
-    it( 'Method generateInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is true', () => {
+    it( 'Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is true', () => {
         // given
         const hashedPublisherId = 'hashedPublisherId';
         const countryCode = 'sg';
@@ -219,7 +234,7 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( underTest, 'appendParameters' ).and.returnValue( appendParameterUrl );
 
         // when
-        let actual = underTest.generateInvitationLinkUrl( countryCode, hashedPublisherId );
+        let actual = underTest.generatePublisherInvitationLinkUrl( countryCode, hashedPublisherId );
 
         // then
         expect( expected ).toEqual( actual );
@@ -227,7 +242,7 @@ describe( 'InvitationUrlComponent Test', () => {
         expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
     });
 
-    it( 'Method generateInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is false', () => {
+    it( 'Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN isProductionGlobalDashboard is false', () => {
         // given
         const hashedPublisherId = 'hashedPublisherId';
         const countryCode = 'id';
@@ -239,11 +254,29 @@ describe( 'InvitationUrlComponent Test', () => {
         spyOn( underTest, 'appendParameters' ).and.returnValue( appendParameterUrl );
 
         // when
-        let actual = underTest.generateInvitationLinkUrl( countryCode, hashedPublisherId );
+        let actual = underTest.generatePublisherInvitationLinkUrl( countryCode, hashedPublisherId );
 
         // then
         expect( expected ).toEqual( actual );
         expect( underTest.isProductionGlobalDashboard ).toHaveBeenCalled();
+        expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
+    });
+
+    it( 'Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN called', () => {
+        // given
+        const hashedPublisherId = 'hashedPublisherId';
+        const countryCode = 'sg';
+        const appendParameterUrl = 'country=sg&referral_id=hashedPublisherId';
+        const influencerDashboardUrl = 'https://localhost:5202';
+        const expected = 'https://localhost:5202/#/sign-in?country=sg&referral_id=hashedPublisherId';
+        spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( influencerDashboardUrl );
+        spyOn( underTest, 'appendParameters' ).and.returnValue( appendParameterUrl );
+
+        // when
+        let actual = underTest.generateInfluencerInvitationLinkUrl( countryCode, hashedPublisherId );
+
+        // then
+        expect( expected ).toEqual( actual );
         expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
     });
 
