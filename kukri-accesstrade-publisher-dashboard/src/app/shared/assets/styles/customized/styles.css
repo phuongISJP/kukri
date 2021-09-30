@@ -834,3 +834,19 @@ p .pr5 {
   transition: 0.2s ease-in;
   display: inline-block;
 }
+
+.voucher-alert > .alert-constant {
+  position: fixed;
+  top: 65px;
+  width: 83.5%;
+  margin-left: 10px;
+  margin-left: 10px;
+  border-radius: 2px;
+}
+
+@media (max-width: 768px) {
+  .voucher-alert > .alert-constant {
+    margin-left: 30px;
+    margin-right: 30px;
+  }
+}
