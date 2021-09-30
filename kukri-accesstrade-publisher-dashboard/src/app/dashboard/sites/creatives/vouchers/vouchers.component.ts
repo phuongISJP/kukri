@@ -44,8 +44,11 @@ export class VouchersComponent implements OnInit {
     isNoMoreResult: boolean = false;
     promos = [];
     isScrolled = false;
+    isScrollUp = false;
     stopScrollLoading = false;
     isLoading = true;
+    alertCopiedLink: boolean;
+    alertCopiedPromoCode: boolean;
 
     constructor( private campaignService: CampaignService,
         private siteService: SiteService,
@@ -116,6 +119,7 @@ export class VouchersComponent implements OnInit {
                     this.isNoMoreResult = true;
                 }
                 this.isSearching = false;
+                this.stopScrollLoading = ( this.promos.length - this.startIndex + 1 ) < maxRecordPerPage;
             }
         );
     }
@@ -154,7 +158,7 @@ export class VouchersComponent implements OnInit {
 
     getProgress( remainDays: number ): number {
         if ( remainDays <= 5 ) {
-            return 40;
+            return 50;
         } else if ( remainDays <= 100 ) {
             return 75;
         } else {
@@ -214,6 +218,7 @@ export class VouchersComponent implements OnInit {
         return new Date().toISOString().split( 'T' )[0];
     }
 
+    lastScrollTop = 0;
     @HostListener( 'window:scroll', [] )
     onScroll() {
         this.showBackToTop();
@@ -226,13 +231,19 @@ export class VouchersComponent implements OnInit {
             if ( !this.isSearching && !this.stopScrollLoading ) {
                 this.startIndex += maxRecordPerPage;
                 this.loadMorePromos();
-                this.stopScrollLoading = ( this.promos.length - this.startIndex + 1 ) < maxRecordPerPage;
             }
         }
     }
 
     showBackToTop() {
         this.isScrolled = document.body.scrollTop > 20 || document.documentElement.scrollTop > 20;
+        const nowScrollTop = document.body.scrollTop;
+        if (nowScrollTop > this.lastScrollTop) {
+            this.isScrollUp = false;
+        } else {
+            this.isScrollUp = true;
+        }
+        this.lastScrollTop = nowScrollTop;
     }
 
     backToTop() {
@@ -251,7 +262,29 @@ export class VouchersComponent implements OnInit {
     decodeMessege(message: string) {
         return new UnescapePipe().transform(message);
     }
+
+    onCopyPromoCode( ) {
+        this.alertCopiedPromoCode = !this.alertCopiedPromoCode;
+    }
+
+    onCopyLink( ) {
+        this.alertCopiedLink = !this.alertCopiedLink;
+    }
     
+    getHasCodeClass(code: string): any {
+        return {
+            'has-code': code !== '',
+            'has-no-code': code === ''
+        }
+    }
+
+    getProgressBarClass(remainDays: number): any {
+        return {
+            'progress-bar-success': remainDays > 5,
+            'progress-bar-danger': remainDays <= 5
+        }
+    }
+
     private setConditions() {
         if (this.selectedCampaign != null) {
             this.conditions.selectedCampaignId = Number(this.selectedCampaign.value);
