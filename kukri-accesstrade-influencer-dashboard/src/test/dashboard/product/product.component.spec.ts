@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { 
+import {
     ProductComponent,
     ProductService,
     CampaignService,
@@ -122,13 +122,17 @@ describe( 'ProductComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
+        const expectedShortedUrl = "shortedUrl";
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
-        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect(underTest.shortedUrl).toBe(expectedShortedUrl);
     });
 
     it( 'Method close SHOULD close the window WHEN called', () => {
@@ -264,8 +268,7 @@ describe( 'ProductComponent', () => {
     it( 'Method processShareUrl SHOULD share url WHEN product is not creative', () => {
         // given
         underTest.productDetails = initProductDetails();
-        const expectedShorterUrl: string = 'shorterUrl';
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedShorterUrl) );
+        underTest.shortedUrl = 'shorterUrl';
         spyOn( underTest, 'share' ).and.stub;
         spyOn( underTest, 'isCreative' ).and.returnValue( false );
 
@@ -273,7 +276,7 @@ describe( 'ProductComponent', () => {
         underTest.processShareUrl();
 
         // then
-        expect( underTest.share ).toHaveBeenCalledWith( expectedShorterUrl, [] );
+        expect( underTest.share ).toHaveBeenCalledWith( underTest.shortedUrl, [] );
     });
 
     it( 'Method isCreative SHOULD return false WHEN price is not zero', () => {
@@ -301,29 +304,27 @@ describe( 'ProductComponent', () => {
 
     it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
         // given
-        const productDetails = initProductDetails();
+        underTest.productDetails = initProductDetails();
         spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
 
         // when
-        underTest.downloadImage( productDetails );
+        underTest.downloadImage( );
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
-        expect( underTest.canShowSuccessMessage ).toBeFalsy();
     });
 
     it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
         // given
-        const productDetails = initProductDetails();
-        productDetails.base64EncodedImage = 'base64EncodedImage';
+        underTest.productDetails = initProductDetails();
+        underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
         spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
 
         // when
-        underTest.downloadImage( productDetails );
+        underTest.downloadImage( );
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalled();
-        expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
 
     it( 'Method showSuccessMessage SHOULD set correct values WHEN called', () => {
