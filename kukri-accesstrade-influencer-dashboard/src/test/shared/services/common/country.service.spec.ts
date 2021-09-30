@@ -124,4 +124,20 @@ describe( 'CheckboxService Test', () => {
         // then
         expect( actual ).toBe( expected );
     } );
+
+    it( 'Method getPublisherCountryCode SHOULD return correct value WHEN called', () => {
+        // given
+        const expected: string = "CountryCode";
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getPublisherCountryCode();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
 } );
