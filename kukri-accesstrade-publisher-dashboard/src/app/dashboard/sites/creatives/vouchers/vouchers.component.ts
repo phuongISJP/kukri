@@ -157,7 +157,7 @@ export class VouchersComponent implements OnInit {
 
     getProgress( remainDays: number ): number {
         if ( remainDays <= 5 ) {
-            return 40;
+            return 50;
         } else if ( remainDays <= 100 ) {
             return 75;
         } else {
@@ -262,6 +262,27 @@ export class VouchersComponent implements OnInit {
         this.alertCopiedLink = !this.alertCopiedLink;
     }
     
+    getHasCodeClass(code: string): any {
+        return {
+            'has-code': code !== '',
+            'has-no-code': code === ''
+        }
+    }
+
+    getProgressBarClass(remainDays: number): any {
+        return {
+            'progress-bar-success': remainDays > 5,
+            'progress-bar-danger': remainDays <= 5
+        }
+    }
+
+    getRemainDaysStyle(remainDays: number): any {
+        console.log(remainDays)
+        return {
+            'color': remainDays > 5 ? '#4CAF50' : '#F44336'
+        }
+    }
+
     private setConditions() {
         if (this.selectedCampaign != null) {
             this.conditions.selectedCampaignId = Number(this.selectedCampaign.value);
