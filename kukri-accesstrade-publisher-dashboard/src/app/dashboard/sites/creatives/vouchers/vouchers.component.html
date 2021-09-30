@@ -69,9 +69,9 @@
                                     </div>
                                 </div>
                                 <div class="visible-xs">
-                                    <p class="promo-remain" *ngIf="promo.remainDays > 1" [ngStyle]="getRemainDaysStyle(promo.remainDays)"><b>{{promo.remainDays}} {{'Days' | translate | uppercase}}</b></p>
-                                    <p class="promo-remain" *ngIf="promo.remainDays == 1" [ngStyle]="getRemainDaysStyle(promo.remainDays)"><b>1 {{'Day' | translate | uppercase}}</b></p>
-                                    <p class="promo-remain" *ngIf="promo.remainDays == 0" [ngStyle]="getRemainDaysStyle(promo.remainDays)"><b>{{'TODAY' | translate | uppercase}}</b></p>
+                                    <p class="promo-remain" *ngIf="promo.remainDays > 1" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>{{promo.remainDays}} {{'Days' | translate | uppercase}}</b></p>
+                                    <p class="promo-remain" *ngIf="promo.remainDays == 1" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>1 {{'Day' | translate | uppercase}}</b></p>
+                                    <p class="promo-remain" *ngIf="promo.remainDays == 0" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>{{'TODAY' | translate | uppercase}}</b></p>
                                 </div>
                             </div>
                         </div>
@@ -98,7 +98,7 @@
         </div>
     </div>
 </div>
-<button class="chevron-up" [style.display]="isScrolled ? 'block' : 'none'" (click)="backToTop()"><i class="ion ion-chevron-up"></i></button>
+<button class="chevron-up" [style.display]="isScrolled && isScrollUp ? 'block' : 'none'" (click)="backToTop()"><i class="ion ion-chevron-up"></i></button>
 <loader [isLoaderVisible]="isSearching || isLoading"></loader>
 <alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
 <alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedPromoCode" messages="{{'Promo code copied' | translate }}"></alert>

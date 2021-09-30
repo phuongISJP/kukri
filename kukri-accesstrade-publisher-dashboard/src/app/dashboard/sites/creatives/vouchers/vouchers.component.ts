@@ -44,6 +44,7 @@ export class VouchersComponent implements OnInit {
     isNoMoreResult: boolean = false;
     promos = [];
     isScrolled = false;
+    isScrollUp = false;
     stopScrollLoading = false;
     isLoading = true;
     alertCopiedLink: boolean;
@@ -217,6 +218,7 @@ export class VouchersComponent implements OnInit {
         return new Date().toISOString().split( 'T' )[0];
     }
 
+    lastScrollTop = 0;
     @HostListener( 'window:scroll', [] )
     onScroll() {
         this.showBackToTop();
@@ -235,6 +237,13 @@ export class VouchersComponent implements OnInit {
 
     showBackToTop() {
         this.isScrolled = document.body.scrollTop > 20 || document.documentElement.scrollTop > 20;
+        const nowScrollTop = document.body.scrollTop;
+        if (nowScrollTop > this.lastScrollTop) {
+            this.isScrollUp = false;
+        } else {
+            this.isScrollUp = true;
+        }
+        this.lastScrollTop = nowScrollTop;
     }
 
     backToTop() {
@@ -273,13 +282,6 @@ export class VouchersComponent implements OnInit {
         return {
             'progress-bar-success': remainDays > 5,
             'progress-bar-danger': remainDays <= 5
-        }
-    }
-
-    getRemainDaysStyle(remainDays: number): any {
-        console.log(remainDays)
-        return {
-            'color': remainDays > 5 ? '#4CAF50' : '#F44336'
         }
     }
 
