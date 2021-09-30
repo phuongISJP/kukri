@@ -151,7 +151,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
             url: shorterUrl,
             files: files
         } ).then( () => {
-            return console.log( "shared" );
+            return;
         } ).catch( ( error ) => {
             console.log( 'Error occurs while sharing in: ', error );
         } );
