@@ -11,7 +11,7 @@ import {
 } from '../../shared/services';
 import { ProductDetails } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
-
+const navigator = window.navigator as any;
 @Component( {
     selector: 'app-product',
     templateUrl: './product.component.html',
@@ -118,7 +118,19 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
             let file = this.fileService.createFileFromBase64Data( this.productDetails.base64EncodedImage, fileName, fileExtension );
             console.log( "file", file );
-            this.share( this.shortedUrl, [file] );
+            //this.share( this.shortedUrl, [file] );
+            if ( navigator.share ) {
+                navigator.share( {
+                    title: 'Google',
+                    text: 'Save',
+                    url: 'https://google.com',
+                    files: [file]
+                } )
+                    .then( () => console.log( 'Successful share' ) )
+                    .catch( error => console.log( 'Error sharing', error ) );
+            } else {
+                console.log( 'share not supported' );
+            }
         }
     }
 

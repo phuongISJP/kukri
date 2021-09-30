@@ -21,7 +21,8 @@ export class FileService {
         for ( let i = 0; i < byteString.length; i++ ) {
             int8Array[i] = byteString.charCodeAt( i );
         }
-        return new File( [int8Array], fileName, { type: fileExtension } );
+        const blob = new Blob( [int8Array], { type: fileExtension });
+        return new File( [blob], fileName, { type: blob.type } );
     }
 
     /**
