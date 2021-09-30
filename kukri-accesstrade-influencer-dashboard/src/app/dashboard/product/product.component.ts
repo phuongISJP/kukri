@@ -121,9 +121,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
             //this.share( this.shortedUrl, [file] );
             if ( navigator.share ) {
                 navigator.share( {
-                    title: 'Google',
-                    text: 'Save',
-                    url: 'https://google.com',
+                    title: 'share image',
                     files: [file]
                 } )
                     .then( () => console.log( 'Successful share' ) )
