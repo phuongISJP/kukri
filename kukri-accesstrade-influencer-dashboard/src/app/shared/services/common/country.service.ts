@@ -46,4 +46,8 @@ export class CountryService {
     getCountryCode(): string {
         return localStorage.getItem(localStorageName.countryCode)
     }
+
+    getPublisherCountryCode(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/country/country-code' );
+    }
 }
