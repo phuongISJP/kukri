@@ -336,3 +336,11 @@ div.no-coupons {
     background-color: #EEF2FA;
     border-radius: 2px;
 }
+
+.on-going {
+    color: #4CAF50;
+}
+
+.ending-soon {
+    color: #F44336;
+}
