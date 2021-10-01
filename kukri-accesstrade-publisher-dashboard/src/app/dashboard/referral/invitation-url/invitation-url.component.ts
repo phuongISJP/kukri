@@ -21,7 +21,7 @@ export class InvitationUrlComponent {
     hashedPublisherId: string;
     invitationLinkUrl: string;
     publisherInvitationLinkUrl: string;
-    influencerInvitationLinkUrl = "http://influencer:4200/#/sign-up?country=id&referral_id=%2B9sb4v6ZPt0L7GRnBM%2F%2FxA%3D%3D";
+    influencerInvitationLinkUrl: string;
     isEnabledInfluencerReferral: boolean;
     campaign: Campaign;
     noImagePath = 'assets/images/no-image.png';

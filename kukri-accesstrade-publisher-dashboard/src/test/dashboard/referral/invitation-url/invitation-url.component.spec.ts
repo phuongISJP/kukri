@@ -262,7 +262,7 @@ describe( 'InvitationUrlComponent Test', () => {
         expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
     });
 
-    it( 'Method generatePublisherInvitationLinkUrl SHOULD return correct url WHEN called', () => {
+    it( 'Method generateInfluencerInvitationLinkUrl SHOULD return correct url WHEN called', () => {
         // given
         const hashedPublisherId = 'hashedPublisherId';
         const countryCode = 'sg';
