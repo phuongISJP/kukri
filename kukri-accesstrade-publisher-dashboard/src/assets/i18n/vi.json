@@ -587,7 +587,10 @@
   "Referee Registration Date": "Ngày đăng ký của tuyến dưới",
   "ACTIVATED": "Đã kích hoạt",
   "NOT_ACTIVATED": "Chưa kích hoạt",
-  "Referee type": "Loại giới thiệu",
+  "Referee type": "Referee type",
+  "Publisher": "Publisher",
+  "Influencer": "Influencer",
+  "All Referee Type": "All",
 
   "Referee": "Người giới thiệu",
   "Performance by": "Hiệu suất của",

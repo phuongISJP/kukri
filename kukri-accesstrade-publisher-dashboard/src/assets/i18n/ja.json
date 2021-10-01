@@ -588,6 +588,9 @@
   "ACTIVATED": "認証済み",
   "NOT_ACTIVATED": "認証待ち",
   "Referee type": "招待された方のタイプ",
+  "Publisher": "パートナー",
+  "Influencer": "インフルエンサー",
+  "All Referee Type": "すべて",
 
   "Referee": "招待された方別",
   "Performance by": "パフォーマンス",

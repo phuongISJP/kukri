@@ -590,6 +590,9 @@
   "ACTIVATED": "เปิดใช้งานแล้ว",
   "NOT_ACTIVATED": "ไม่เปิดใช้งาน",
   "Referee type": "ประเภทผู้ถูกแนะนำ",
+  "Publisher": "พับพลิชเชอร์",
+  "Influencer": "อินฟลูเอนเซอร์",
+  "All Referee Type": "ทั้งหมด",
 
   "Referee": "แยกตามผู้ถูกแนะนำ",
   "Performance by": "ผลงาน",
