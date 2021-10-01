@@ -317,14 +317,35 @@ describe( 'ProductComponent', () => {
     it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
         // given
         underTest.productDetails = initProductDetails();
+        underTest.productDetails.id = "123";
+        underTest.productDetails.imageUrl = "https://google.com/image.png";
         underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
+        let expectedFileName = "image-123";
+        let expectedFileExtension = "png";
         spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
 
         // when
         underTest.downloadImage( );
 
         // then
-        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalled();
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
+    });
+
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        underTest.productDetails.id = "123";
+        underTest.productDetails.imageUrl = "https://google.com/123123123";
+        underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
+        let expectedFileName = "image-123";
+        let expectedFileExtension = "jpg";
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+
+        // when
+        underTest.downloadImage( );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
     });
 
     it( 'Method showSuccessMessage SHOULD set correct values WHEN called', () => {
