@@ -105,7 +105,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         });
     }
 
-    downloadImage( ): void {
+    downloadImage(): void {
         const base64EncodedImage = this.productDetails.base64EncodedImage;
         if ( base64EncodedImage != null ) {
             const fileName = 'image-' + this.productDetails.id;
