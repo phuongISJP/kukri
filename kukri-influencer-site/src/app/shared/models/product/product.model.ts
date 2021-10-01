@@ -10,4 +10,5 @@ export class Product {
     public price: number;
     public discountedPrice: number;
     public campaignLogoUrl: string;
+    public callToActionButtonName: string;
 }
