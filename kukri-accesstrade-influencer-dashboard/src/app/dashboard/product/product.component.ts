@@ -109,7 +109,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
         const base64EncodedImage = this.productDetails.base64EncodedImage;
         if ( base64EncodedImage != null ) {
             const fileName = 'image-' + this.productDetails.id;
-            const fileExtension = this.productDetails.imageUrl.split('.').pop();
+            let fileExtension = this.productDetails.imageUrl.split('.').pop();
+            let allowedImageExtensions = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
+            if ( allowedImageExtensions.indexOf(fileExtension.toLowerCase()) < 0 ) {
+                fileExtension = "jpg";
+            }
             this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
         }
     }
