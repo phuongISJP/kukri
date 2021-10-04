@@ -6,7 +6,6 @@ import { SettingBaseComponent } from "../../../../../../app/istools/integration/
 import { SettingsDetails } from "../../../../../../app/shared/models/";
 import {
     CampaignService,
-    CreativeService,
     PermissionService,
     ProductFeedSynchronizationService
 } from "../../../../../../app/shared/services/";
@@ -24,13 +23,6 @@ class MockCampaignService {
         return null;
     }
 }
-
-class MockCreativeService {
-    getEnabledProductFeedCreativeId( campaignId: number ) : Observable<number> {
-        return null;
-    }
-}
-
 class MockPermissionService {
     hasPermission() : Observable<any> {
         return of( null );
@@ -47,7 +39,6 @@ describe( 'Component: SettingBaseComponent test', () => {
     let underTest: SettingBaseComponent;
     const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
-    const mockCreativeService = new MockCreativeService();
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
     const mockProductFeedSynchronizationService = new MockProductFeedSynchronizationService();
@@ -55,14 +46,13 @@ describe( 'Component: SettingBaseComponent test', () => {
     const campaignId : number = 123;
     const error : string = 'error';
     const campaignName : string = 'canpaignName';
-    const settingsDetails : SettingsDetails = new SettingsDetails( campaignName, '1', 'brandName' );
+    const settingsDetails : SettingsDetails = new SettingsDetails( campaignName, '1', 'brandName', 'callToActionButtonName' );
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService }
@@ -70,15 +60,14 @@ describe( 'Component: SettingBaseComponent test', () => {
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute, CampaignService, CreativeService, PermissionService, Router, ProductFeedSynchronizationService ],
+    beforeEach( inject( [ ActivatedRoute, CampaignService, PermissionService, Router, ProductFeedSynchronizationService ],
         (
             activatedRoute: ActivatedRoute,
             campaignService: CampaignService,
-            creativeService: CreativeService,
             permissionService: PermissionService,
             router: Router,
             productFeedSynchronizationService: ProductFeedSynchronizationService) => {
-                underTest = new SettingBaseComponent( activatedRoute, campaignService, creativeService, permissionService, router, productFeedSynchronizationService );
+                underTest = new SettingBaseComponent( activatedRoute, campaignService, permissionService, router, productFeedSynchronizationService );
             }
     ) );
 
@@ -115,46 +104,6 @@ describe( 'Component: SettingBaseComponent test', () => {
 
         // when
         underTest.loadSettings( campaignId );
-
-        // then
-        expect( underTest.handleError ).toHaveBeenCalledWith( error );
-    } );
-
-    it( 'Method loadCampaignProductFeedCrativeId SHOULD set creative ID WHEN creative ID is not zero', () => {
-        // given
-        const creativeId : number = 1234;
-        spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( of( creativeId ) );
-        spyOn( underTest, 'handleError' ).and.stub();
-
-        // when
-        underTest.loadCampaignProductFeedCrativeId( campaignId );
-
-        // then
-        expect( underTest.productfeedCreativeId ).toBe( creativeId );
-        expect( underTest.handleError ).not.toHaveBeenCalledWith( error );
-    } );
-
-    it( 'Method loadCampaignProductFeedCrativeId SHOULD call handleError method WHEN creative ID is zero', () => {
-        // given
-        const creativeId : number = 0;
-        spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( of( creativeId ) );
-        spyOn( underTest, 'handleError' ).and.stub();
-
-        // when
-        underTest.loadCampaignProductFeedCrativeId( campaignId );
-
-        // then
-        expect( underTest.productfeedCreativeId ).toBe( creativeId );
-        expect( underTest.handleError ).toHaveBeenCalledWith( null, 'Please prepare and enable the product feed first before integrating the campaign with ACCESSTRADE influencers.' );
-    } );
-
-    it( 'Method loadCampaignProductFeedCrativeId SHOULD call handleError method WHEN error occurred', () => {
-        // given
-        spyOn( mockCreativeService, 'getEnabledProductFeedCreativeId' ).and.returnValue( throwError( error ) );
-        spyOn( underTest, 'handleError' ).and.stub();
-
-        // when
-        underTest.loadCampaignProductFeedCrativeId( campaignId );
 
         // then
         expect( underTest.handleError ).toHaveBeenCalledWith( error );
