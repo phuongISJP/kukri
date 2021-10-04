@@ -20,4 +20,5 @@ export module env {
     export const googleChartApiKey = '';
     export const localMetaTagDescription = "";
     export const globalMetaTagDescription = "";
+    export const influencerDashboardUrl = "";
 }

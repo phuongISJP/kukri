@@ -22,4 +22,5 @@ export module env {
     export const googleChartApiKey = 'AIzaSyDx05BfMNE80VBqrUMD8ykIS4cXZDhl8-w';
     export const localMetaTagDescription = "";
     export const globalMetaTagDescription = "";
+    export const influencerDashboardUrl = "https://influencer.accesstrade.global";
 }

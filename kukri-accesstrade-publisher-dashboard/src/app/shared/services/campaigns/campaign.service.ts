@@ -149,4 +149,8 @@ export class CampaignService {
     getCampaignsAvailableForPromos(siteId: number): Observable<ItemGroup[]> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/promos-available/names?siteId=${siteId}` );
     }
+
+    isEnabledInfluencerReferral ( campaignId: number ): Observable<boolean> {
+        return this.apiService.getData( `/v1/publishers/me/referral/referral-setting/is-enabled-influencer?campaignId=${campaignId}` );
+    }
 }

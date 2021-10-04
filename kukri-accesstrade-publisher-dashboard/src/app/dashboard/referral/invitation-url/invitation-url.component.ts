@@ -20,6 +20,9 @@ export class InvitationUrlComponent {
     alertAffiliatedSwitch: boolean;
     hashedPublisherId: string;
     invitationLinkUrl: string;
+    publisherInvitationLinkUrl: string;
+    influencerInvitationLinkUrl: string;
+    isEnabledInfluencerReferral: boolean;
     campaign: Campaign;
     noImagePath = 'assets/images/no-image.png';
 
@@ -63,15 +66,18 @@ export class InvitationUrlComponent {
         this.referralService.findReferralCampaignId().subscribe( referralCampaignId => {
             forkJoin( [this.campaignService.getCampaignDetails( currentSiteId, referralCampaignId ),
                        this.campaignService.isAffiliated(referralCampaignId, currentSiteId),
-                       this.campaignService.findCampaignStatus( referralCampaignId )] ).subscribe( campaignData => {
+                       this.campaignService.findCampaignStatus( referralCampaignId ),
+                       this.campaignService.isEnabledInfluencerReferral( referralCampaignId )] ).subscribe( campaignData => {
                if ( campaignData[2] == campaignStatus.running ) {
                    this.campaign = campaignData[0];
                    this.isAffiliated = campaignData[1];
+                   this.isEnabledInfluencerReferral = campaignData[3];
                    if ( this.isAffiliated ) {
                        forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
                            .subscribe( data => {
                                this.checkAlertAffiliatedSwitch();
-                               this.invitationLinkUrl = this.generateInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
+                               this.publisherInvitationLinkUrl = this.generatePublisherInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
+                               this.influencerInvitationLinkUrl = this.generateInfluencerInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
                                this.isLoading = false;
                            }, error => {
                                this.showFailedAlert();
@@ -95,7 +101,7 @@ export class InvitationUrlComponent {
         } );
     }
 
-    generateInvitationLinkUrl( countryCode: String, encodedHashedPublisherId: string ) {
+    generatePublisherInvitationLinkUrl( countryCode: String, encodedHashedPublisherId: string ) {
         let referralInvitationURL: string = EMPTY;
         if ( this.isProductionGlobalDashboard() ) {
             let countryReferralInvitationURL: Item = referralInvitationURLByCountryCode.find( item => item.name === countryCode );
@@ -106,12 +112,26 @@ export class InvitationUrlComponent {
         return referralInvitationURL + "/#/sign-up?" + this.appendParameters( countryCode, encodedHashedPublisherId );
     }
 
+    generateInfluencerInvitationLinkUrl( countryCode: String, encodedHashedPublisherId: string ) {
+        return this.getInfluencerDashboardUrl() + "/#/sign-in?" + this.appendParameters( countryCode, encodedHashedPublisherId );
+    }
+
     appendParameters( countryCode: String, encodedHashedPublisherId: string ) {
         let countryParameter: string = EMPTY;
         if ( this.isCountrySelectionEnabled() ) {
             countryParameter = "country=" + countryCode.toLowerCase() + "&";
         }
         return countryParameter + "referral_id=" + encodedHashedPublisherId;
+    }
+
+    onCopyPublisherLink(isCopied: boolean) {
+        this.invitationLinkUrl = this.publisherInvitationLinkUrl;
+        this.onCopy(isCopied);
+    }
+
+    onCopyInfluencerLink(isCopied: boolean) {
+        this.invitationLinkUrl = this.influencerInvitationLinkUrl;
+        this.onCopy(isCopied);
     }
 
     onCopy( isCopied: boolean ) {
@@ -145,6 +165,10 @@ export class InvitationUrlComponent {
 
     isProductionGlobalDashboard(): boolean {
         return env.isProductionGlobalDashboard;
+    }
+
+    getInfluencerDashboardUrl() {
+        return env.influencerDashboardUrl;
     }
 
     showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean ) {
