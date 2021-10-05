@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
-import { 
+import {
     ProductComponent,
     ProductService,
     CampaignService,
@@ -12,6 +12,7 @@ import {
     ShorterUrlService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { FileService } from "../../../app/shared/services/common/file.service";
 
 class MockLocation {
     back(): void { }
@@ -54,6 +55,10 @@ class MockShorterUrlService {
     findShorterUrl(): Observable<string> { return null };
 };
 
+class MockFileService {
+    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ): void { };
+};
+
 describe( 'ProductComponent', () => {
     let underTest: ProductComponent;
     const mockLocation = new MockLocation();
@@ -64,6 +69,7 @@ describe( 'ProductComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
     const mockShorterUrlService = new MockShorterUrlService();
+    const mockFileService = new MockFileService();
     beforeEach(() => {
         mockActivatedRoute = {
             'params': Observable.from( [{ 'productId': '1' }] )
@@ -81,12 +87,13 @@ describe( 'ProductComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
-                { provide: ShorterUrlService, useValue: mockShorterUrlService }
+                { provide: ShorterUrlService, useValue: mockShorterUrlService },
+                { provide: FileService, useValue: mockFileService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService],
+    beforeEach( inject( [ActivatedRoute, Location, ProductService, CampaignService, Router, SiteService, NgNavigatorShareService, ShorterUrlService, FileService],
         ( route: ActivatedRoute,
             location: Location,
             productService: ProductService,
@@ -94,8 +101,9 @@ describe( 'ProductComponent', () => {
             router: Router,
             siteService: SiteService,
             ngNavigatorShareService: NgNavigatorShareService,
-            shorterUrlService: ShorterUrlService) => {
-            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService );
+            shorterUrlService: ShorterUrlService,
+            fileService: FileService ) => {
+            underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService);
         }) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -114,13 +122,17 @@ describe( 'ProductComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
+        const expectedShortedUrl = "shortedUrl";
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
-        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect(underTest.shortedUrl).toBe(expectedShortedUrl);
     });
 
     it( 'Method close SHOULD close the window WHEN called', () => {
@@ -256,8 +268,7 @@ describe( 'ProductComponent', () => {
     it( 'Method processShareUrl SHOULD share url WHEN product is not creative', () => {
         // given
         underTest.productDetails = initProductDetails();
-        const expectedShorterUrl: string = 'shorterUrl';
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedShorterUrl) );
+        underTest.shortedUrl = 'shorterUrl';
         spyOn( underTest, 'share' ).and.stub;
         spyOn( underTest, 'isCreative' ).and.returnValue( false );
 
@@ -265,7 +276,7 @@ describe( 'ProductComponent', () => {
         underTest.processShareUrl();
 
         // then
-        expect( underTest.share ).toHaveBeenCalledWith( expectedShorterUrl, [] );
+        expect( underTest.share ).toHaveBeenCalledWith( underTest.shortedUrl, [] );
     });
 
     it( 'Method isCreative SHOULD return false WHEN price is not zero', () => {
@@ -289,6 +300,64 @@ describe( 'ProductComponent', () => {
 
         // then
         expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+
+        // when
+        underTest.downloadImage( );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        underTest.productDetails.id = "123";
+        underTest.productDetails.imageUrl = "https://google.com/image.png";
+        underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
+        let expectedFileName = "image-123";
+        let expectedFileExtension = "png";
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+
+        // when
+        underTest.downloadImage( );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
+    });
+
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        underTest.productDetails.id = "123";
+        underTest.productDetails.imageUrl = "https://google.com/123123123";
+        underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
+        let expectedFileName = "image-123";
+        let expectedFileExtension = "jpg";
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+
+        // when
+        underTest.downloadImage( );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
+    });
+
+    it( 'Method showSuccessMessage SHOULD set correct values WHEN called', () => {
+        // given
+        const message = 'คัดลอกลิงก์สำเร็จแล้ว';
+
+        // when
+        underTest.showSuccessMessage( message );
+
+        // then
+        expect( message ).toBe( underTest.successMessage );
+        expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
 
     function initProductDetails(): ProductDetails {

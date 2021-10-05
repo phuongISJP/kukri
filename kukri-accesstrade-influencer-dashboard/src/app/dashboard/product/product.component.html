@@ -12,23 +12,40 @@
 <div class="main-content active height-100" role="main">
     <div class="container max-mob-size bg-medium-light px-0 pb-5 height-100">
         <section class="detail-cont bg-white py-5" *ngIf="productDetails">
-            <div class="imgCont"><img [src]="productDetails.imageUrl" alt="Card image cap"></div>
+            <div class="imgCont p-relative">
+                <div class="product-success-message" *ngIf="canShowSuccessMessage" (click)="closeSuccessMessage()" >
+                    <i class="fas fa-check"></i>
+                        {{successMessage | translate}}
+                    <i class="fas fa-times" ></i>
+                </div>
+                <div class="image-product-menu-container">
+                    <i class="image-product-menu fas fa-download" (click)="downloadImage()"></i>
+                </div>
+
+                <img [src]="productDetails.imageUrl" alt="Card image cap">
+                <div class="image-product-affiliation-link">
+                    <span class="affiliation-link-shortened">
+                        <strong>{{'Affiliate link' | translate}}: </strong> {{shortedUrl}}
+                    </span>
+                    <i class="fas fa-copy" [clip]="shortedUrl" (onClip)="copyLink($event)"></i>
+                </div>
+            </div>
             <div class="detail-info p-3">
                 <h1 class="h4">{{productDetails.name | unescape}}</h1>
                 <span class="merchant font-weight-medium text-orangered">{{productDetails.brandName}}</span>
                 <div class="price h5 my-2">
-					<span class="new-price" *ngIf="productDetails.price && !productDetails.discountedPrice">
-						{{productDetails.price | price:productDetails.countryCode}}
-					</span>
+                    <span class="new-price" *ngIf="productDetails.price && !productDetails.discountedPrice">
+                        {{productDetails.price | price:productDetails.countryCode}}
+                    </span>
                     <span class="new-price" *ngIf="productDetails.discountedPrice">
-						{{productDetails.discountedPrice | price:productDetails.countryCode}}
-					</span>
-                    <small class="old-price text-muted strikethrought" *ngIf="productDetails.price && productDetails.discountedPrice 
-					&& ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
-						{{productDetails.price | price:productDetails.countryCode}}
+                        {{productDetails.discountedPrice | price:productDetails.countryCode}}
+                    </span>
+                    <small class="old-price text-muted strikethrought" *ngIf="productDetails.price && productDetails.discountedPrice
+                    && ((productDetails.price | price:productDetails.countryCode) != (productDetails.discountedPrice | price:productDetails.countryCode))">
+                        {{productDetails.price | price:productDetails.countryCode}}
                     </small>
                 </div>
-                <span class="badge badge-success"*ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate"></span>
+                <span class="badge badge-success" *ngIf="productDetails.rewards" [innerHtml]="productDetails.rewards | rewardBoundary:productDetails.countryCode:'Reward' | translate"></span>
                 <div class="desc my-3 pb-20">
                     <p [innerHtml]="productDetails.description"></p>
                 </div>
@@ -37,14 +54,14 @@
                 <div class="bg-white max-mob-size border-top mx-auto">
                     <ul class="nav nav-fill font-md text-center py-3">
                         <li class="nav-item px-2">
-							<button type="button" (click)="buyToEarn()" [innerHTML]="'Buy to earn' | translate"
-								class="btn btn-outline-secondary btn-block rounded-circle shadow-sm">
-							</button>
+                            <button type="button" (click)="buyToEarn()" [innerHTML]="'Buy to earn' | translate"
+                                    class="btn btn-outline-secondary btn-block rounded-circle shadow-sm">
+                            </button>
                         </li>
                         <li class="nav-item px-2">
-							<button type="button" (click)="shareToEarn()" *ngIf="canShare" [innerHTML]="'Share to earn' | translate"
-								class="btn btn-block btn-primary rounded-circle">
-							</button>
+                            <button type="button" (click)="shareToEarn()" *ngIf="canShare" [innerHTML]="'Share to earn' | translate"
+                                    class="btn btn-block btn-primary rounded-circle">
+                            </button>
                         </li>
                     </ul>
                 </div>

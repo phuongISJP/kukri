@@ -1,42 +1,39 @@
-import { NgModule, ErrorHandler } from '@angular/core';
+import { ErrorHandler, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { APP_BASE_HREF } from '@angular/common';
 import { RouterModule } from '@angular/router';
-import { HttpClientModule, HttpClient } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { AppComponent } from './app.component';
 import { LoaderComponent } from './shared/components';
 import { routes } from './app.routes';
-import {
-    TranslateLoader,
-    TranslateModule,
-    TranslateService
-} from '@ngx-translate/core';
+import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { UserRedirectionModule } from './user-redirection/user-redirection.module';
 import {
-    CustomErrorHandler,
-    ErrorLogService,
-    LocalizationService,
-    LocalStorageService,
     ApiService,
     AuthService,
+    BankAccountService,
+    CampaignService,
+    CountryService,
+    CreativeService,
+    CryptoService,
+    CustomErrorHandler,
+    ErrorLogService,
     GuardService,
+    FileService,
     JwtService,
+    LocalizationService,
+    LocalStorageService,
     MomentService,
     NumberService,
-    StringService,
-    CountryService,
-    BankAccountService,
-    PublisherAccountService,
     ProductService,
-    CampaignService,
+    PublisherAccountService,
     ReportService,
-    SiteService,
-    CryptoService,
     ShorterUrlService,
-    CreativeService
+    SiteService,
+    StringService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
 
@@ -91,7 +88,8 @@ import { SignInModule } from './sign-in/sign-in.module';
         SiteService,
         CryptoService,
         ShorterUrlService,
-        CreativeService
+        CreativeService,
+        FileService
     ],
     bootstrap: [AppComponent]
 })
