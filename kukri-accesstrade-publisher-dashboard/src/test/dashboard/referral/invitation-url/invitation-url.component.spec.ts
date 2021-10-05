@@ -270,14 +270,14 @@ describe( 'InvitationUrlComponent Test', () => {
         const influencerDashboardUrl = 'https://localhost:5202';
         const expected = 'https://localhost:5202/#/sign-in?country=sg&referral_id=hashedPublisherId';
         spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( influencerDashboardUrl );
-        spyOn( underTest, 'appendParameters' ).and.returnValue( appendParameterUrl );
+        spyOn( underTest, 'appendParametersForInfluencerReferral' ).and.returnValue( appendParameterUrl );
 
         // when
         let actual = underTest.generateInfluencerInvitationLinkUrl( countryCode, hashedPublisherId );
 
         // then
         expect( expected ).toEqual( actual );
-        expect( underTest.appendParameters ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
+        expect( underTest.appendParametersForInfluencerReferral ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
     });
 
     it( 'Method appendParameters SHOULD return parameter with country code WHEN isCountrySelectionEnabled is true', () => {
@@ -289,6 +289,19 @@ describe( 'InvitationUrlComponent Test', () => {
 
         // when
         let actual = underTest.appendParameters( countryCode, hashedPublisherId );
+
+        // then
+        expect( expected ).toEqual( actual );
+    });
+
+    it( 'Method appendParametersForInfluencerReferral SHOULD return correct data WHEN called', () => {
+        // given
+        const hashedPublisherId = 'hashedPublisherId';
+        const countryCode = 'SG';
+        const expected = 'country=sg&referral_id=hashedPublisherId';
+
+        // when
+        let actual = underTest.appendParametersForInfluencerReferral( countryCode, hashedPublisherId );
 
         // then
         expect( expected ).toEqual( actual );
