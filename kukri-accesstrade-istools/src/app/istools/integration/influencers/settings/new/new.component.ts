@@ -17,8 +17,8 @@ export class NewComponent extends SettingBaseComponent {
     buttonName: string = 'Create';
     isNew: boolean = true;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected creativeService : CreativeService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
-        super( route, campaignService, creativeService, permissionService, router, productFeedSynchronizationService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router, protected productFeedSynchronizationService: ProductFeedSynchronizationService ) {
+        super( route, campaignService, permissionService, router, productFeedSynchronizationService );
     }
 
     ngOnInit() {

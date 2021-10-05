@@ -159,7 +159,7 @@ describe('CampaignService Test', () => {
       // given
       const campaignId : number = 123;
       const url : string = '/v1/staff/campaign/influencers-integration-setting/123';
-      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName' );
+      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -177,6 +177,7 @@ describe('CampaignService Test', () => {
       // given
       const campaignId : number = 123;
       const brandName : string = 'brandName';
+      const callToActionButtonName : string = 'actionName';
       const state : number = 0;
       const url : string = '/v1/staff/campaign/influencers-integration-setting/update';
       const expected : number = 1;
@@ -184,10 +185,10 @@ describe('CampaignService Test', () => {
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
-      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state );
+      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName );
 
       // then
-      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state } );
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName } );
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       } );
