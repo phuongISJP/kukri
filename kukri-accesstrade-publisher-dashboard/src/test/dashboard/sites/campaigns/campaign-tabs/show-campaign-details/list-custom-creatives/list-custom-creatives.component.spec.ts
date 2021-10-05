@@ -270,7 +270,6 @@ describe( 'ListCustomCreativesComponent Test', () => {
         underTest.generate(landingUrlValidation, creativeNameValidation, imageUrlValidation);
 
         // then
-       
         expect( underTest.selectedCustomCreative ).not.toBeNull();
         expect( underTest.customCreatives ).not.toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
@@ -615,6 +614,25 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.addSubIdErrorMessage ).not.toHaveBeenCalledWith( );
     } );
 
+    it( 'Method addCustomSubIdsMessage SHOULD work correctly WHEN sub id has duplicate name parameter', () => {
+        // given
+        underTest.subIds = [{ "label": "label1", "name": "name1", "value": "value1" }, { "label": "label2", "name": "name1", "value": "value2" }];
+        const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
+        const localizeSpyOn = spyOn( underTest, 'localizeTextBy' );
+        const parameterExistErrorMessage = 'Parameter already exists';
+        localizeSpyOn.withArgs( 'Parameter already exists' ).and.returnValue( parameterExistErrorMessage );
+        const addSubIdErrorMessageSpyOn = spyOn( underTest, 'addSubIdErrorMessage' );
+        addSubIdErrorMessageSpyOn.withArgs( tabName, 'label1', `name: ${parameterExistErrorMessage}` ).and.stub();
+        addSubIdErrorMessageSpyOn.withArgs( tabName, 'label2', `name: ${parameterExistErrorMessage}` ).and.stub();
+
+        // when
+        underTest.addCustomSubIdsMessage();
+
+        // then
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label1', `name: ${parameterExistErrorMessage}` );
+        expect( underTest.addSubIdErrorMessage ).toHaveBeenCalledWith( tabName, 'label2', `name: ${parameterExistErrorMessage}` );
+    });
+
     it('Method validatorAllFieldSubIdTabs SHOULD work correctly WHEN called', () => {
         // given
         const landingUrlValidation = true;
@@ -732,11 +750,24 @@ describe( 'ListCustomCreativesComponent Test', () => {
         expect( underTest.generate ).toHaveBeenCalledWith( null, true, null );
     } );
 
+    it( 'Method hasDuplicate SHOULD return true WHEN duplicate name exists', () => {
+        // given
+        underTest.subIds = initSubIds();
+
+        // when 
+        underTest.hasDuplicates("name1");
+
+        // then
+        expect( underTest.hasDuplicates ).toBeTruthy();
+    });
+
     function initSubIds(): Array<SubId> {
         const subIds: Array<SubId> = Array(
             {"label": "", "name": "name1", "value": "value1"},
             {"label": "", "name": "name2", "value": "value2"},
-            {"label": "", "name": "name3", "value": "value3"});
+            {"label": "", "name": "name3", "value": "value3"},
+            {"label": "", "name": "name1", "value": "value1"}
+            );
         return subIds;
     }
 

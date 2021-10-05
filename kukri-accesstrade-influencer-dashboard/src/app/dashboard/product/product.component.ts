@@ -24,6 +24,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     canShare: boolean = false;
     canShowSuccessMessage: boolean = false;
     successMessage: string = "";
+    shortedUrl: string = "";
 
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -46,7 +47,17 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
                     this.productDetails = response;
                     this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
-                    this.hideLoader();
+                    this.shorterUrlService.findShorterUrl( this.productDetails.clickUrl, this.productDetails.campaignId )
+                        .subscribe(
+                            ( shorterUrl: string ) => {
+                                this.shortedUrl = shorterUrl;
+                                this.hideLoader();
+                            },
+                            ( error: any ) => {
+                                this.hideLoader();
+                                console.log( "Couldn't load the shorted Url", error );
+                            }
+                        );
                 },
                 error => {
                     this.hideLoader();
@@ -80,10 +91,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         if (this.isCreative()) {
             this.share(this.productDetails.landingUrl, []);
         } else {
-            this.shorterUrlService.findShorterUrl(this.productDetails.clickUrl, this.productDetails.campaignId)
-                .subscribe((shorterUrl: string) => {
-                    this.share(shorterUrl, []);
-                });
+            this.share( this.shortedUrl, [] );
         }
     }
 
@@ -97,13 +105,16 @@ export class ProductComponent extends BaseComponent implements OnInit {
         });
     }
 
-    downloadImage( productDetails: ProductDetails ): void {
-        const base64EncodedImage = productDetails.base64EncodedImage;
+    downloadImage(): void {
+        const base64EncodedImage = this.productDetails.base64EncodedImage;
         if ( base64EncodedImage != null ) {
-            const fileName = 'image-' + productDetails.id;
-            const fileExtension = productDetails.imageUrl.split('.').pop();
+            const fileName = 'image-' + this.productDetails.id;
+            let fileExtension = this.productDetails.imageUrl.split('.').pop();
+            let allowedImageExtensions = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
+            if ( allowedImageExtensions.indexOf(fileExtension.toLowerCase()) < 0 ) {
+                fileExtension = "jpg";
+            }
             this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
-            this.showSuccessMessage( 'Image downloaded successful!' );
         }
     }
 
@@ -138,16 +149,16 @@ export class ProductComponent extends BaseComponent implements OnInit {
         return this.productDetails.price == 0;
     }
 
-    share(shorterUrl: string, files: any[]) {
-        this.ngNavigatorShareService.share({
+    share( shorterUrl: string, files: any[] ) {
+        this.ngNavigatorShareService.share( {
             title: '',
             url: shorterUrl,
             files: files
-        }).then(() => {
+        } ).then( () => {
             return;
-        }).catch((error) => {
-            console.log( 'Error occurs while sharing in: ' + error );
-        });
+        } ).catch( ( error ) => {
+            console.log( 'Error occurs while sharing in: ', error );
+        } );
     }
 
      back() {

@@ -11,7 +11,7 @@
       </span>
     </span>
   </div>
-  <input *ngIf="!selectedItem" type="text" autocomplete="off" spellcheck="false" class="form-control" data-toggle="dropdown" tabindex="0" [(ngModel)]="keyword">
+  <input [placeholder]="placeHolder" *ngIf="!selectedItem" type="text" autocomplete="off" spellcheck="false" class="form-control" data-toggle="dropdown" tabindex="0" [(ngModel)]="keyword">
   <ul *ngIf="hasChildren && !selectedItem" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div *ngFor="let itemGroup of itemGroups">
       <li class="ui-select-choices-group">

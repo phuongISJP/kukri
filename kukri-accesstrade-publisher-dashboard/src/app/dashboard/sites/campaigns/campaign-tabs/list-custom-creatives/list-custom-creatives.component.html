@@ -112,11 +112,12 @@
                 <label class="col-md-4 control-label">{{subIds[i].label}}</label>
                 <div class="col-md-4 control-label">
                   <input type="text" placeholder="name" class="form-control"
-                    [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name)"
+                    [class.ng-invalid]="(!subIds[i].name && subIds[i].value) || validatorMaxlengthOfSubId(subIds[i].name) || validatorCharacterOfSubId(subIds[i].name) || hasDuplicates(subIds[i].name)"
                     [name]="'name' + i" [(ngModel)]="subIds[i].name">
                   <span *ngIf="!subIds[i].name && subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
                   <span *ngIf="validatorMaxlengthOfSubId(subIds[i].name)" class="text-danger medium">{{maxLegthErrorMessage | translate}}<br></span>
                   <span *ngIf="validatorCharacterOfSubId(subIds[i].name)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
+                  <span *ngIf="hasDuplicates(subIds[i].name)" class="text-danger medium">{{"Parameter already exists" | translate}}</span>
                 </div>
                 <div class="col-md-4 control-label">
                   <input type="text" placeholder="value" class="form-control"

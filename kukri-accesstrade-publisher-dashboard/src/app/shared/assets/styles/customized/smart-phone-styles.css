@@ -34,6 +34,10 @@
     width: 90%;
   }
 
+  .w11-xs {
+    width: 11%;
+  }
+
   .w100-xs {
     width: 100%;
   }
@@ -89,6 +93,15 @@
     overflow: scroll !important;
   }
 
+  
+  .pdt20-xs {
+    padding-top: 20px !important;
+  }
+
+  .pdb0-xs {
+    padding-bottom: 0px !important;
+  }
+
   .padding-left-right-3 {
     padding-left: 3px;
     padding-right: 3px;
@@ -104,6 +117,14 @@
 
   .border-top-0-xs {
     border-top: 0 !important;
+  }
+
+  .ml8-xs {
+    margin-left: 8px !important;
+  }
+
+  .ml10-xs {
+    margin-left: 10px !important;
   }
   
   .mb12-xs {
@@ -164,8 +185,20 @@
     font-size: large;
   }
 
+  .p0-xs {
+    padding: 0;
+  }
+
   .padding-top-3px {
     padding-top: 3px;
+  }
+
+  .pt5-xs {
+    padding-top: 5px;
+  }
+
+  .pl10-xs {
+    padding-left: 10px;
   }
 
   .button-5px-6px {

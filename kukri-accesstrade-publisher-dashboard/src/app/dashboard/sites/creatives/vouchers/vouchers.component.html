@@ -1,0 +1,104 @@
+<div class="col-md-12">
+    <div class="panel pd15 search-block">
+        <div>
+            <h4 class="mb5">{{"VOUCHERS AND PROMOS CODE" | translate | uppercase}}</h4>
+        </div>
+        <div>
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                    <div class="row form-group">
+                        <div class="col-md-5 ng-valid ng-dirty ng-valid-parse">
+                            <single-autocomplete name="campaign" [itemGroups]="campaignsForSelector" [selectedItem]="selectedCampaign" (onItemChanged)="onCampaignChanged($event)" placeHolder="{{'All Campaigns' | translate}}"></single-autocomplete>
+                        </div>
+                        <div class="col-md-1"></div>
+                        <div class="col-md-5">
+                            <single-selector name="type" [selectedItem]="selectedType" [itemGroups]="types" (onItemChanged)="onTypeChanged($event)"></single-selector>
+                        </div>
+                        <div class="col-md-1">
+                            <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
+                        </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 mt10">
+    <div class="panel">
+        <ul>
+            <li *ngFor="let promoCategory of promoCategories; let last = last" [ngClass]="{'last-category-tab': last}"><a [ngClass]="{'active': promoCategory.categoryId === selectedPromoCategory}" (click)="changeTab(promoCategory.categoryId)">{{promoCategory.categoryId | translate | uppercase}}<span class="promo-number">&nbsp;({{promoCategory.numberOfPromos}})</span></a></li>
+            <button class="csv-download-button" title="{{'Download All' | translate}}" (click)="exportCSVFile()"><i class="ion ion-archive"></i>&nbsp;&nbsp;CSV</button>
+        </ul>
+    </div>
+</div>
+<div class="search-results col-md-12 col-xs-12" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="50" (scrolled)="onScrollDown()" [scrollWindow]="true">
+    <div class="col-md-12 col-xs-12 promo-block mt10 no-coupons" *ngIf="!isLoading && promos.length == 0">There are no coupons available at the moment.</div>
+    <div class="col-md-12 col-xs-12 promo-block mt10" *ngFor="let promo of promos; let i = index">
+        <div class="promo-image">
+            <img [src]="promo.imageUrl" alt="promo-image">
+            <button class="download-image-button">
+                <i class="ion ion-archive download-image-icon" title="{{'Download image' | translate}}" (click)="downloadImage(promo.imageUrl, promo.campaignName)"></i>
+            </button>
+        </div>
+        <div class="promo-detail">
+            <div class="campaign" *ngIf="selectedPromoCategory == 'All'"><span [innerHtml]="promo.campaignName"></span> - {{getCategoriesName(promo.categoryIds)}}</div>
+            <div class="campaign" *ngIf="selectedPromoCategory != 'All'"><span [innerHtml]="promo.campaignName"></span></div>
+            <mat-accordion>
+                <mat-expansion-panel class="expansion-panel" (opened)="panelOpenState[i] = true" (closed)="panelOpenState[i] = false">
+                    <mat-expansion-panel-header class="title-description">
+                        <mat-panel-title class="title">
+                            <span [innerHtml]="promo.title | unescape | safeHtml"></span>
+                        </mat-panel-title>
+                    </mat-expansion-panel-header>
+                    <p [innerHtml]="promo.description | unescape | safeHtml"></p>
+                </mat-expansion-panel>
+            </mat-accordion>
+            <p class="description promo-description" *ngIf="!panelOpenState[i]" [innerHtml]="promo.description | unescape | safeHtml"></p>
+            <div class="row promo-code-link">
+                <div class="col-md-6 col-xs-12 promo-part">
+                    <label>{{"Promo code" | translate}}</label>
+                    <div class="row h50 pd10 pt5-xs">
+                        <div class="col-md-11 col-xs-11 pd6 promo-left" [ngClass]="getHasCodeClass(promo.code)">
+                            <div class="promo-code">{{promo.code ? promo.code : "NO CODE" | translate}}</div>
+                            <div class="expired-part">
+                                <p class="ml10 ml8-xs expires-in">{{'Expires in' | translate}}</p>
+                                <div class="progress expired-bar hidden-xs">
+                                    <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass(promo.remainDays)"
+                                        role="progressbar" [style.width.%]="getProgress(promo.remainDays)" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
+                                        <p class="expired-days" *ngIf="promo.remainDays > 0">{{promo.remainDays}} {{'Days' | translate | uppercase}}</p>
+                                        <p class="expired-days" *ngIf="promo.remainDays == 0">{{'TODAY' | translate}}</p>
+                                    </div>
+                                </div>
+                                <div class="visible-xs">
+                                    <p class="promo-remain" *ngIf="promo.remainDays > 1" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>{{promo.remainDays}} {{'Days' | translate | uppercase}}</b></p>
+                                    <p class="promo-remain" *ngIf="promo.remainDays == 1" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>1 {{'Day' | translate | uppercase}}</b></p>
+                                    <p class="promo-remain" *ngIf="promo.remainDays == 0" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>{{'TODAY' | translate | uppercase}}</b></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-1 col-xs-1 ml10-xs pd5 text-center">
+                            <i class="ion ion-ios-copy copy-icon" clip="{{promo.code}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()" [ngStyle]="{'color': promo.code ? '#464646' : '#919194'}"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xs-12 pdl20 mt20-xs p0-xs pl10-xs">
+                    <label>{{"Affiliate link" | translate}}</label>
+                    <div class="row pd10">
+                        <div class="col-md-10 col-xs-9 d-flex pd8 promo-right">
+                            <textarea class="affiliate-link-area">{{promo.affiliateLink}}</textarea>
+                        </div>
+                        <div class="col-md-1 col-xs-1 w11-xs pd5 text-right">
+                            <i class="ion ion-ios-copy copy-icon" clip="{{promo.affiliateLink}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink()"></i>
+                        </div>
+                        <div class="col-md-1 col-xs-1 w11-xs pd5 text-right">
+                            <i class="ion ion-android-share-alt copy-icon" (click)="share(promo.affiliateLink)"  title="{{'Share link' | translate}}"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<button class="chevron-up" [style.display]="isScrolled && isScrollUp ? 'block' : 'none'" (click)="backToTop()"><i class="ion ion-chevron-up"></i></button>
+<loader [isLoaderVisible]="isSearching || isLoading"></loader>
+<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
+<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedPromoCode" messages="{{'Promo code copied' | translate }}"></alert>

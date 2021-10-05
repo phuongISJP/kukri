@@ -11,6 +11,7 @@ export class SingleAutocompleteComponent {
     @Input() selectedItem: Item;
     @Input() hasChildren: boolean;
     @Input() showId: boolean = false;
+    @Input() placeHolder: string;
     @Output() onItemChanged: EventEmitter<Item> = new EventEmitter<Item>();
     keyword: string;
     maxItemNameLength: number = 32;
