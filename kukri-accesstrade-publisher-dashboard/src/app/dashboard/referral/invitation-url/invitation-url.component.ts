@@ -113,7 +113,7 @@ export class InvitationUrlComponent {
     }
 
     generateInfluencerInvitationLinkUrl( countryCode: String, encodedHashedPublisherId: string ) {
-        return this.getInfluencerDashboardUrl() + "/#/sign-in?" + this.appendParameters( countryCode, encodedHashedPublisherId );
+        return this.getInfluencerDashboardUrl() + "/#/sign-in?" + this.appendParametersForInfluencerReferral( countryCode, encodedHashedPublisherId );
     }
 
     appendParameters( countryCode: String, encodedHashedPublisherId: string ) {
@@ -122,6 +122,10 @@ export class InvitationUrlComponent {
             countryParameter = "country=" + countryCode.toLowerCase() + "&";
         }
         return countryParameter + "referral_id=" + encodedHashedPublisherId;
+    }
+
+    appendParametersForInfluencerReferral( countryCode: String, encodedHashedPublisherId: string ) {
+        return "country=" + countryCode.toLowerCase() + "&" + "referral_id=" + encodedHashedPublisherId;
     }
 
     onCopyPublisherLink(isCopied: boolean) {
