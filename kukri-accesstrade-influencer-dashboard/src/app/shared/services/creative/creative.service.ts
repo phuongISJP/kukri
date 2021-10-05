@@ -9,7 +9,7 @@ export class CreativeService {
 
     constructor(private apiService: ApiService) { }
 
-    findCreatives(keyword: string, brand: string, campaignCategoryType: string, sortBy: string, sortType: string, size: number = 1000): Observable<CreativeSummary[]> {
+    findCreatives(keyword: string, brand: string, campaignCategoryType: string, sortBy: string, sortType: string, size: number = 10): Observable<CreativeSummary[]> {
         const parameters: string[] = [];
         if(size){
             parameters.push(`size=${size}`);
