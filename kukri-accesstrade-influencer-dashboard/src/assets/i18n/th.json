@@ -93,6 +93,7 @@
 	"Account Holder Name": "ชื่อบัญชี",
 	"Account Number": "เลขบัญชี",
 	"Edit": "แก้ไข",
+	"View": "มุมมอง",
 
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "ต้องการ",
