@@ -11,6 +11,8 @@ import { Brand } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 
+const maxNumberOfCreativesPerBrand = 1000;
+
 @Component({
   selector: 'app-brand',
   templateUrl: './brand.component.html',
@@ -44,7 +46,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
       this.searchedKeyword = queryParams.keyword;
       this.showLoader();
       forkJoin([
-        this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName, null, null, null),
+        this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName, null, null, null, maxNumberOfCreativesPerBrand),
         this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
       ]).subscribe(
         ([brandDetails, categoryDetails]) => {
