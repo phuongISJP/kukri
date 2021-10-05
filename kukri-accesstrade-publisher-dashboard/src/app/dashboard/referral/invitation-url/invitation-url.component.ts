@@ -125,7 +125,7 @@ export class InvitationUrlComponent {
     }
 
     appendParametersForInfluencerReferral( countryCode: String, encodedHashedPublisherId: string ) {
-        return "country=" + countryCode + "&" + "referral_id=" + encodedHashedPublisherId;
+        return "country=" + countryCode.toLowerCase() + "&" + "referral_id=" + encodedHashedPublisherId;
     }
 
     onCopyPublisherLink(isCopied: boolean) {
