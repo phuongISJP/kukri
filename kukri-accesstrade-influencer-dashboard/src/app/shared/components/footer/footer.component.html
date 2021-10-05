@@ -4,19 +4,19 @@
           <li class="nav-item" [class.active]="isActiveHome" >
               <a [routerLink]="['/dashboard']" class="py-2">
                   <i class="fa fa-home mb-1"></i>
-                  <span>Home</span>
+                  <span>{{"Home" | translate}}</span>
               </a>
           </li>
           <li class="nav-item" [class.active]="isActiveReport" >
               <a [routerLink]="['/dashboard/reports']" class="py-2">
                   <i class="fa fa-bar-chart mb-1"></i>
-                  <span>Report</span>
+                  <span>{{"Report" | translate}}</span>
               </a>
           </li>
           <li class="nav-item" [class.active]="isActiveAccount" >
               <a [routerLink]="['/dashboard/bank-account']" class="py-2">
                   <i class="fa fa-user mb-1"></i>
-                  <span>Account</span>
+                  <span>{{"Account" | translate}}</span>
               </a>
           </li>
       </ul>
