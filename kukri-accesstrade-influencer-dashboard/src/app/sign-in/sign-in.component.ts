@@ -12,7 +12,12 @@ import {
     siteStatus,
     aes256IV,
     aes256Key,
-    defaultLanguageByCountryCode
+    defaultLanguageByCountryCode,
+    utmSource,
+    utmMedium,
+    utmContent,
+    utmCampaign,
+    utmTerm
 } from '../shared/constants';
 import { InfluencerUser, Site, Country } from '../shared/models';
 import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService, CountryService, LocalizationService } from '../shared/services';
@@ -125,6 +130,12 @@ export class SignInComponent extends BaseComponent implements OnInit {
         influencerUser.profilePictureUrl = this.socialUser.photoUrl;
         influencerUser.referralId = this.getReferralId();
         influencerUser.agencyId = this.getParameter( agencyIdParam );
+        const utmParameters = this.getUtmParameters();
+        influencerUser.utmSource = utmParameters.get(utmSource) || null;
+        influencerUser.utmMedium = utmParameters.get(utmMedium) || null;
+        influencerUser.utmContent = utmParameters.get(utmContent) || null;
+        influencerUser.utmCampaign = utmParameters.get(utmCampaign) || null;
+        influencerUser.utmTerm = utmParameters.get(utmTerm) || null;
         return influencerUser;
     }
 
@@ -134,6 +145,16 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     get privacyPolicyUrl(): string {
         return `${documentUrl}pp/ACCESSTRADE_${this.selectedCountry.code}_PRIVACY_POLICY.pdf`;
+    }
+
+    getUtmParameters(): Map<string, string> {
+        let parameters = new Map();
+        parameters.set(utmSource, this.route.snapshot.queryParams[ utmSource ]);
+        parameters.set(utmMedium, this.route.snapshot.queryParams[ utmMedium ]);
+        parameters.set(utmContent, this.route.snapshot.queryParams[ utmContent ]);
+        parameters.set(utmCampaign, this.route.snapshot.queryParams[ utmCampaign ]);
+        parameters.set(utmTerm, this.route.snapshot.queryParams[ utmTerm ]);
+        return parameters;
     }
 
     setCurrentSite( doNext ) {
