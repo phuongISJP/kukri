@@ -13,6 +13,7 @@ export class BankAccountInfoComponent extends BaseComponent {
     bankAccount: BankAccount;
     account: Account;
     isBankAccountFullFilled: boolean = false;
+    superPointPageLink: string = '';
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService) { 
         super();
