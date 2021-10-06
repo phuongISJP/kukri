@@ -239,6 +239,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.isRefereeReportShowing = false;
 
         spyOn( underTest, 'getRefereeReport' ).and.stub();
+        spyOn( underTest, 'saveConditions' ).and.stub();
 
         // when
         underTest.showReport();
@@ -246,6 +247,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         // then
         expect( underTest.getRefereeReport ).toHaveBeenCalled();
         expect( underTest.isRefereeReportShowing ).toBeTruthy();
+        expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
     } );
 
     it( 'Method showReport SHOULD get campaign report WHEN performance by campaign', () => {
@@ -255,6 +257,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         underTest.isRefereeReportShowing = true;
 
         spyOn( underTest, 'getRefereeCampaignReport' ).and.stub();
+        spyOn( underTest, 'saveConditions' ).and.stub();
 
         // when
         underTest.showReport();
@@ -262,6 +265,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         // then
         expect( underTest.getRefereeCampaignReport ).toHaveBeenCalled();
         expect( underTest.isRefereeReportShowing ).toBeFalsy();
+        expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
     } );
 
     it( 'Method getRefereeReport SHOULD set report and report count and call some methods WHEN API call is successful and report size is not 0', () => {
@@ -275,7 +279,6 @@ describe( 'Test RefereeReportComponent: ', () => {
         spyOn( mockReportService, 'getRefereeReport' ).and.returnValue( of( refereeReportDetails ) );
 
         spyOn( underTest, 'setReportTableColumnNames' ).and.stub();
-        spyOn( underTest, 'saveConditions' ).and.stub();
         spyOn( underTest, 'drawRefereeTable' ).and.stub();
         spyOn( underTest, 'resetSummaryData' ).and.stub();
         spyOn( underTest, 'setIdToString' ).and.stub();
@@ -293,7 +296,6 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         expect( mockReportService.getRefereeReport ).toHaveBeenCalledWith( conditions, zoneId );
         expect( underTest.setReportTableColumnNames ).toHaveBeenCalled();
-        expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawRefereeTable ).toHaveBeenCalled();
         expect( underTest.resetSummaryData ).toHaveBeenCalled();
     } );
@@ -352,7 +354,6 @@ describe( 'Test RefereeReportComponent: ', () => {
         const reportItems: CampaignReport[] = [campaignReport];
         spyOn( mockReportService, 'getRefereeCampaignReport' ).and.returnValue( of( reportItems ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( underTest, 'saveConditions' ).and.stub();
 
         spyOn( underTest, 'drawCampaignTable' ).and.stub();
         spyOn( underTest, 'drawBarChart' ).and.stub();
@@ -366,7 +367,6 @@ describe( 'Test RefereeReportComponent: ', () => {
         expect( reportItems ).toBe( underTest.campaignReport );
 
         expect( mockReportService.getRefereeCampaignReport ).toHaveBeenCalledWith( conditions, zoneId );
-        expect( underTest.saveConditions ).toHaveBeenCalledWith( localStorageName.refereeReport );
         expect( underTest.drawCampaignTable ).toHaveBeenCalled();
         expect( underTest.drawBarChart ).toHaveBeenCalled();
     } );

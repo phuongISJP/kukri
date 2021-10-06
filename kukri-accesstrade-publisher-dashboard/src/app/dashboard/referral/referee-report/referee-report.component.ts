@@ -15,7 +15,8 @@ import {
     reportChartSeriesByConfirmationDate,
     reportColumnName,
     reportColumnType,
-    googleChartsBarChart
+    googleChartsBarChart,
+    refereeType
 } from '../../../shared/constants';
 
 import {
@@ -78,6 +79,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     totalConversionsCount: number = 0;
     totalReward: number = 0;
     currencyCode: string = '';
+    refereeType = refereeType;
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -138,6 +140,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.saveConditions( localStorageName.refereeReport );
         if ( this.conditions.performanceBy == performanceBy.referee ) {
             this.getRefereeReport();
             this.isRefereeReportShowing = true;
@@ -160,7 +163,6 @@ export class RefereeReportComponent extends DateBasedReportComponent {
             ( campaignReports: CampaignReport[] ) => {
                 this.campaignReport = campaignReports;
                 this.setCampaignNamesForReport( this.campaignReport );
-                this.saveConditions( localStorageName.refereeReport );
                 if ( !this.campaignReport || this.campaignReport.length == 0 ) {
                     this.isLoading = false;
                     return;
@@ -192,7 +194,6 @@ export class RefereeReportComponent extends DateBasedReportComponent {
                     return;
                 }
 
-                this.saveConditions( localStorageName.refereeReport );
                 this.setReportTableColumnNames();
                 this.drawRefereeTable();
                 this.isLoading = false;
