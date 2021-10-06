@@ -115,12 +115,14 @@ describe( 'ProductComponent', () => {
         reward.rate = 0.01;
         reward.customerType = 'new';
         expectedProductDetails.rewards = [reward];
+        expectedProductDetails.isAffiliated = true;
 
         const siteId = 2;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'applyCampaign' ).and.stub();
 
         const expectedShortedUrl = "shortedUrl";
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
@@ -132,6 +134,40 @@ describe( 'ProductComponent', () => {
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
         expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect(underTest.shortedUrl).toBe(expectedShortedUrl);
+        expect( underTest.applyCampaign ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method ngOnInit SHOULD set correct product details and call applyCampaign WHEN API call is successful', () => {
+        // given
+        const expectedProductDetails = initProductDetails();
+        const reward = new RewardDetails();
+        reward.rank = 5;
+        reward.price = 250;
+        reward.rate = 0.01;
+        reward.customerType = 'new';
+        expectedProductDetails.rewards = [reward];
+        expectedProductDetails.isAffiliated = false;
+
+        const siteId = 2;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, 'applyCampaign' ).and.callThrough();
+
+        const expectedShortedUrl = "shortedUrl";
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.productDetails ).toEqual( expectedProductDetails );
+        expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.applyCampaign ).toHaveBeenCalled();
         expect(underTest.shortedUrl).toBe(expectedShortedUrl);
     });
 
@@ -172,54 +208,6 @@ describe( 'ProductComponent', () => {
         expect( underTest.showLoader ).toHaveBeenCalledWith();
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
         expect( underTest.productDetails.isAffiliated ).toEqual(true);
-    });
-
-    it( 'Method shareToEarn SHOULD call applyCampaign and share landing page WHEN campaign is not affiliated', () => {
-        // given
-        const productDetails = initProductDetails();
-        underTest.productDetails = productDetails;
-        const siteId = '2';
-        underTest.siteId = siteId;
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'applyCampaign' ).and.stub();
-        spyOn( window, 'open' );
-
-        // when
-        underTest.shareToEarn();
-
-        // then
-        expect( underTest.applyCampaign ).toHaveBeenCalled();
-    });
-
-    it( 'Method buyToEarn SHOULD not call API and navigate to landing page WHEN campaign is already affiliated', () => {
-        // given
-        const productDetails = initProductDetails();
-        productDetails.isAffiliated = true;
-        underTest.productDetails = productDetails;
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( window, 'open' );
-
-        // when
-        underTest.buyToEarn();
-
-        // then
-        expect( mockCampaignService.applyCampaigns ).not.toHaveBeenCalledWith();
-        expect( window.open ).toHaveBeenCalledWith( productDetails.clickUrl );
-    });
-
-    it( 'Method buyToEarn SHOULD call API WHEN campaign is not affiliated', () => {
-        // given
-        const productDetails = initProductDetails();
-        underTest.productDetails = productDetails;
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( window, 'open' );
-        spyOn( underTest, 'applyCampaign' ).and.stub();
-
-        // when
-        underTest.buyToEarn();
-
-        // then
-        expect( underTest.applyCampaign ).toHaveBeenCalled();
     });
 
     it( 'Method openProductLandingUrl SHOULD navigate to landing page WHEN called', () => {
