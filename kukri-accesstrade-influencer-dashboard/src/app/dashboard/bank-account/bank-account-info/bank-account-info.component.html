@@ -6,13 +6,13 @@
       </div>
       <div class="col">
         <div class="mt-2 mb-2">
-          <h5 class="font-weight-700 font-size-18 mb-0">{{account.firstName}} {{account.lastName}}</h5>
+          <h5 class="font-weight-700 font-size-18 mb-0 text-nowrap">{{account.firstName}} {{account.lastName}}</h5>
         </div>
         <div class="mb-2">
-          <span class="text-soft-gray text-nowrap"><i class="fa fa-envelope"></i> {{account.email}}</span>
+          <span class="text-soft-gray text-nowrap" style="font-size: 14px;"><i class="fa fa-envelope"></i> {{account.email}}</span>
         </div>
         <div class="mb-2">
-          <span class="text-soft-gray"><i class="fa fa-star"></i> Super point</span>
+          <span class="text-soft-gray" style="font-size: 14px;"><i class="fa fa-star"></i> Super point</span>
           <a [href]="superPointPageLink" target="_blank" class="float-right">
             <span class="text-orangered">{{"View" | translate}}</span>
           </a>
