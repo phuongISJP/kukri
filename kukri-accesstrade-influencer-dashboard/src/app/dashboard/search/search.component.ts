@@ -1,6 +1,6 @@
 import { CATEGORY_NAME_MAP } from './../../shared/constants/category';
-import { ALL, FilterRequest } from './../../shared/models/filter/category-filter.model';
-import { ActivatedRoute, Router, Scroll } from '@angular/router';
+import { ALL } from './../../shared/models/filter/category-filter.model';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
