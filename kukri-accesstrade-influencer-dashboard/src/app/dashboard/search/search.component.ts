@@ -13,7 +13,7 @@ import { CreativeSummary, CreativeDetails, ProductSort } from '../../shared/mode
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
-const maxNumberOfCreativesPerBrand = 1000;
+const maxNumberOfCreativesPerBrand = 100;
 
 @Component( {
     selector: 'app-search',
