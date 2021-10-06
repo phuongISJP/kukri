@@ -22,5 +22,6 @@ export module env {
         ID : "ACCESSTRADE adalah platform afiliasi asal Jepang yang hadir di Indonesia. Saat ini ACCESSTRADE merupakan platform afiliasi terbaik dengan campaign terbanyak.",
         TH : "หารายได้ออนไลน์ไม่ต้องลงทุนด้วย Affiliate โดยนำสินค้าจากแบรนด์ชั้นนำทั่วไทยไปโปรโมท มือใหม่ก็ทำเงินได้ จ่ายจริง! จ่ายตรงเวลา!",
         EN : "No.1 Affiliate Marketing Platform in Japan and South East Asia"
-    }
+    };
+    export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
 }
