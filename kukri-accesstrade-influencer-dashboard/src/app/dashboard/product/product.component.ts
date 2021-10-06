@@ -47,17 +47,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
                     this.productDetails = response;
                     this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
-                    this.shorterUrlService.findShorterUrl( this.productDetails.clickUrl, this.productDetails.campaignId )
-                        .subscribe(
-                            ( shorterUrl: string ) => {
-                                this.shortedUrl = shorterUrl;
-                                this.hideLoader();
-                            },
-                            ( error: any ) => {
-                                this.hideLoader();
-                                console.log( "Couldn't load the shorted Url", error );
-                            }
-                        );
+                    if ( this.productDetails.isAffiliated ) {
+                        this.setShortedUrl();
+                    } else {
+                        this.applyCampaign( url => this.setShortedUrl() )
+                    }
                 },
                 error => {
                     this.hideLoader();
@@ -66,30 +60,31 @@ export class ProductComponent extends BaseComponent implements OnInit {
         } );
     }
 
+    setShortedUrl(): void {
+        this.shorterUrlService.findShorterUrl( this.productDetails.clickUrl, this.productDetails.campaignId )
+            .subscribe(
+                ( shorterUrl: string ) => {
+                    this.shortedUrl = shorterUrl;
+                    this.hideLoader();
+                },
+                ( error: any ) => {
+                    this.hideLoader();
+                    console.log( "Couldn't load the shorted Url", error );
+                }
+            )
+    }
+
     buyToEarn() {
-        if ( this.productDetails.isAffiliated ) {
-            this.openProductLandingUrl( this.productDetails.clickUrl );
-        } else {
-            this.applyCampaign( url => {
-                const newTab = window.open();
-                newTab.location.href = url;
-            });
-        }
+        this.openProductLandingUrl( this.productDetails.clickUrl );
     }
 
     shareToEarn() {
-        if ( this.productDetails.isAffiliated ) {
-            this.processShareUrl();
-        } else {
-            this.applyCampaign( url => {
-                this.processShareUrl();
-            });
-        }
+        this.processShareUrl();
     }
 
     processShareUrl() {
-        if (this.isCreative()) {
-            this.share(this.productDetails.landingUrl, []);
+        if ( this.isCreative() ) {
+            this.share( this.productDetails.landingUrl, [] );
         } else {
             this.share( this.shortedUrl, [] );
         }
