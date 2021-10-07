@@ -6,7 +6,7 @@ import {
     monthlyReportMaxDays,
     maximumNumberOfFutureMonths
 } from '../../constants';
-import { aiOptimizerMinDate } from '../../constants/ai-optimizer/ai-optimizer';
+import { aiOptimizerMinDays } from '../../constants/ai-optimizer/ai-optimizer';
 import { MomentService } from '../../services/common/moment.service';
 
 @Injectable()
@@ -138,7 +138,7 @@ export class DateRangePickerService {
                 autoApply: true,
                 startDate: this.momentService.getMomentDate( startDate ),
                 endDate: this.momentService.getMomentDate( endDate ),
-                minDate: this.momentService.getMomentDate(aiOptimizerMinDate),
+                minDate: this.momentService.getMomentDateDaysBefore( aiOptimizerMinDays ),
                 maxDate: this.momentService.getMomentDateDaysBefore( periodTo ),
                 dateLimit: {
                     days: periodFrom
