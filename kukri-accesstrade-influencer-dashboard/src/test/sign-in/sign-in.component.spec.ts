@@ -103,6 +103,11 @@ describe( 'SignInComponent Test', () => {
     const activeCountries: Country[] = [country1, country2, country3];
     const agencyId = "9";
     const language = 'en';
+    const utmSource: string = 'utm_source';
+    const utmMedium = 'utm_medium';
+    const utmContent = 'utm_content';
+    const utmCampaign = 'utm_campaign';
+    const utmTerm = 'utm_term';
 
     beforeEach(() => {
         mockRouter = {
@@ -280,9 +285,17 @@ describe( 'SignInComponent Test', () => {
         underTest.socialUser.photoUrl = "profilePictureUrl";
         underTest.socialUser.name = "firstName MiddleName LastName";
         const middleName = "MiddleName";
+        let utmParameters = new Map<string, string>();
+        utmParameters.set(utmSource, utmSource);
+        utmParameters.set(utmMedium, utmMedium);
+        utmParameters.set(utmContent, utmContent);
+        utmParameters.set(utmCampaign, utmCampaign);
+        utmParameters.set(utmTerm, utmTerm);
+        spyOn( underTest, 'getUtmParameters' ).and.returnValue( utmParameters );
         spyOn( underTest, 'getMiddleNameFromName' ).and.returnValue( middleName );
         spyOn( underTest, 'getReferralId' ).and.returnValue( referralId );
         spyOn( underTest, 'getParameter' ).and.returnValue( agencyId );
+
         // when
         const actual = underTest.createUser();
 
@@ -298,6 +311,11 @@ describe( 'SignInComponent Test', () => {
         expect( actual.middleName ).toEqual( middleName );
         expect( actual.referralId ).toEqual( referralId );
         expect( actual.agencyId ).toEqual( agencyId );
+        expect( actual.utmSource ).toEqual( utmSource );
+        expect( actual.utmMedium ).toEqual( utmMedium );
+        expect( actual.utmContent ).toEqual( utmContent );
+        expect( actual.utmCampaign ).toEqual( utmCampaign );
+        expect( actual.utmTerm ).toEqual( utmTerm );
     } );
 
     it( 'Method termsOfServiceUrl SHOULD return correct URL WHEN called', () => {

@@ -11,6 +11,10 @@ import {
     SCHEME_HTTPS,
     termsOfServiceUrl,
     utmSource,
+    utmMedium,
+    utmContent,
+    utmCampaign,
+    utmTerm,
     facebookDomains,
 } from '../shared/constants';
 import {
@@ -168,11 +172,16 @@ export class SignUpComponent {
             account.agencyId = this.getAgencyId();
             account.countryCode = this.selectedCountryCode;
             account.token = token;
-            account.utmSource = this.getUtmSource();
             account.referralId = this.getReferralId();
             account.siteUrl = this.fullSiteUrl;
             account.siteName = this.siteName;
             account.referralUrl = this.localStorageService.getStringItem( localStorageName.referralUrl );
+            const utmParameters = this.getUtmParameters();
+            account.utmSource = utmParameters.get(utmSource) || null;
+            account.utmMedium = utmParameters.get(utmMedium) || null;
+            account.utmContent = utmParameters.get(utmContent) || null;
+            account.utmCampaign = utmParameters.get(utmCampaign) || null;
+            account.utmTerm = utmParameters.get(utmTerm) || null;
 
             this.authService.signUpCorporation( account ).subscribe(
                 ( isSignedUp: boolean ) => {
@@ -352,8 +361,14 @@ export class SignUpComponent {
         }
     }
 
-    getUtmSource(): string {
-        return this.route.snapshot.queryParams[ utmSource ];
+    getUtmParameters(): Map<string, string> {
+        let parameters = new Map();
+        parameters.set(utmSource, this.route.snapshot.queryParams[ utmSource ]);
+        parameters.set(utmMedium, this.route.snapshot.queryParams[ utmMedium ]);
+        parameters.set(utmContent, this.route.snapshot.queryParams[ utmContent ]);
+        parameters.set(utmCampaign, this.route.snapshot.queryParams[ utmCampaign ]);
+        parameters.set(utmTerm, this.route.snapshot.queryParams[ utmTerm ]);
+        return parameters;
     }
 
     getReferralId(): number {
@@ -378,9 +393,14 @@ export class SignUpComponent {
         account.agencyId = this.getAgencyId();
         account.countryCode = this.selectedCountryCode;
         account.token = token;
-        account.utmSource = this.getUtmSource();
         account.referralId = this.getReferralId();
         account.referralUrl = this.localStorageService.getStringItem( localStorageName.referralUrl );
+        const utmParameters = this.getUtmParameters();
+        account.utmSource = utmParameters.get(utmSource) || null;
+        account.utmMedium = utmParameters.get(utmMedium) || null;
+        account.utmContent = utmParameters.get(utmContent) || null;
+        account.utmCampaign = utmParameters.get(utmCampaign) || null;
+        account.utmTerm = utmParameters.get(utmTerm) || null;
 
         if ( !this.hasWebsiteOrBlog() ) {
             account.firstName = this.firstName;
