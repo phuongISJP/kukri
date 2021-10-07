@@ -3,10 +3,6 @@ import { DateRangePickerService, MomentService } from '../../../../app';
 import * as moment from 'moment';
 
 describe('DateRangePickerService Test', () => {
-  const reportMinDate = '2013-01-01';
-  const dailyReportMaxDays = 180;
-  const monthlyReportMaxDays = 365;
-
   let underTest: DateRangePickerService;
   let momentService: MomentService;
 
