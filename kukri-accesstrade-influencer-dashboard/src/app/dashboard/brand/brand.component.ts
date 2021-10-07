@@ -11,7 +11,7 @@ import { Brand } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 
-const maxNumberOfCreativesPerBrand = 1000;
+const maxNumberOfCreativesPerBrand = 100;
 
 @Component({
   selector: 'app-brand',
