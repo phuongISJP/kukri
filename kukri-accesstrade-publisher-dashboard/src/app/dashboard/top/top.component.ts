@@ -52,7 +52,8 @@ const progressForEachTask: number = 25;
 declare let $: any;
 
 @Component({
-  templateUrl: 'top.component.html'
+  templateUrl: 'top.component.html',
+  styleUrls: ['top.component.css']
 })
 
 export class TopComponent extends TutorialContainingPageBaseComponent {
@@ -89,6 +90,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   onboardingProgress: number = 0;
   currentOnboardingStatus: string = '';
   activePopupNotificationId: number = 0;
+  activeNotificationId: number = 0;
+  hasCarouselStyle: boolean = false;
 
   constructor(
     private reportService: ReportService,
@@ -120,11 +123,15 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                 this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
+            if (this.notifications.length > 0) {
+                this.activeNotificationId = this.notifications[0].id;
+            }
+            this.hasCarouselStyle = this.notifications.filter( notification => notification.style.startsWith(notificationStyle.carousel)).length > 0;
             this.popUpNotifications = data[0];
             this.popUpNotifications = this.popUpNotifications.filter( notification => {
-                return ( notification.style == notificationStyle.popup_onece
+                return ( (notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece )
                     && !notification.isViewed ) ||
-                    ( notification.style == notificationStyle.popup_every_time
+                    ( (notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time )
                         && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
             });
             if ( this.popUpNotifications.length > 0 ) {

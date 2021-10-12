@@ -18,6 +18,7 @@
   "CustomReport {}": "訂製報表 {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "交易報表 {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "受邀會員報表 {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "追蹤標籤報表 {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "是",
   "no-dialog": "否",
 
@@ -316,6 +317,7 @@
   "Name is required": "請輸入名稱",
   "Value is required": "請輸入標籤",
   "Failed to update Sub IDs.": "無法更新追蹤標籤",
+  "Parameter already exists": "標籤已存在",
 
    "__PAYMENTS__": "payments.component.html",
   "Payments": "款項",
@@ -568,6 +570,11 @@
   "Monthly Device": "客戶終端每月總結",
   "Monthly": "每月",
 
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "追蹤標籤",
+  "Sub ID report": "追蹤標籤報表",
+  "sorted by": "指標: ",
+
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "報表",
   "Rejected Campaigns": "審核未過的品牌活動",
@@ -581,6 +588,10 @@
   "Referee Registration Date": "推薦會員註冊日期",
   "ACTIVATED": "帳號已啟動",
   "NOT_ACTIVATED": "帳號未啟動",
+  "Referee type": "推薦會員類型",
+  "Publisher": "推廣者",
+  "Influencer": "網紅",
+  "All Referee Type": "全部",
   "Publisher referral campaign": "推廣者會員推薦活動",
   "Influencer referral campaign": "網紅會員推薦活動",
 

@@ -1,5 +1,5 @@
 export class SignUpCorporation {
-    
+
     public corporateName: string = '';
     public siteName: string = '';
     public siteUrl: string = '';
@@ -9,6 +9,10 @@ export class SignUpCorporation {
     public countryCode: string;
     public token: string = '';
     public utmSource: string = '';
+    public utmMedium: string = '';
+    public utmContent: string = '';
+    public utmCampaign: string = '';
+    public utmTerm: string = '';
     public referralId: number;
     public referralUrl: string = '';
 

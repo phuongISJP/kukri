@@ -1,6 +1,6 @@
 import { ConversionReportAsyncExport } from './../../../../app/shared/models/reports/conversion-report/conversion-report-async-export.model';
 import { inject, TestBed } from '@angular/core/testing';
-import { conversionStatus, periodBase } from '../../../../app/shared/constants';
+import { conversionStatus, periodBase, refereeType } from '../../../../app/shared/constants';
 import {
     ConversionReport,
     ConversionReportConditions,
@@ -74,7 +74,7 @@ describe( 'ReportService Test', () => {
         // given
         const fromDate = 'fromDate';
         const toDate = 'toDate';
-        const conditions: RefereeReportConditions = createRefereeReportConditions( fromDate, toDate, periodBase.confirmationDate, conversionStatus.approved, '11' );
+        const conditions: RefereeReportConditions = createRefereeReportConditions( fromDate, toDate, periodBase.confirmationDate, conversionStatus.approved, '11', refereeType.publisher );
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
 
@@ -88,7 +88,7 @@ describe( 'ReportService Test', () => {
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/referee?fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONFIRMATION_DATE&refereeRegistrationFromDate=2020-01-19&refereeRegistrationToDate=2020-01-19&conversionStatus=APPROVED&campaignId=11' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/referee?fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONFIRMATION_DATE&refereeRegistrationFromDate=2020-01-19&refereeRegistrationToDate=2020-01-19&conversionStatus=APPROVED&campaignId=11&refereeType=PUBLISHER' );
 
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
@@ -100,7 +100,7 @@ describe( 'ReportService Test', () => {
         // given
         const fromDate = 'fromDate';
         const toDate = 'toDate';
-        const conditions: RefereeReportConditions = createRefereeReportConditions( fromDate, toDate, periodBase.confirmationDate, conversionStatus.all, '0' );
+        const conditions: RefereeReportConditions = createRefereeReportConditions( fromDate, toDate, periodBase.confirmationDate, conversionStatus.all, '0', refereeType.influencer );
 
         spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2020-01-19' );
 
@@ -116,7 +116,7 @@ describe( 'ReportService Test', () => {
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/referee?fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONFIRMATION_DATE&refereeRegistrationFromDate=2020-01-19&refereeRegistrationToDate=2020-01-19' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/referee?fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONFIRMATION_DATE&refereeRegistrationFromDate=2020-01-19&refereeRegistrationToDate=2020-01-19&refereeType=INFLUENCER' );
 
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
@@ -288,13 +288,14 @@ describe( 'ReportService Test', () => {
         expect( expected ).toBe( actual );
     });
 
-    function createRefereeReportConditions( fromDate: string, toDate: string, periodBase: string, conversionStatus: string, campaignId: string ): RefereeReportConditions {
+    function createRefereeReportConditions( fromDate: string, toDate: string, periodBase: string, conversionStatus: string, campaignId: string, refereeType: string ): RefereeReportConditions {
         const conditions: RefereeReportConditions = new RefereeReportConditions( fromDate, toDate );
         conditions.periodBase = periodBase;
         conditions.selectedConversionStatus = conversionStatus;
         conditions.selectedCampaignId = campaignId;
         conditions.refereeRegistrationFromDate = refereeRegistrationFromDate;
         conditions.refereeRegistrationToDate = refereeRegistrationToDate;
+        conditions.selectedRefereeType = refereeType;
         return conditions;
     }
 

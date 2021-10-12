@@ -73,6 +73,11 @@ export class ListCustomCreativesComponent {
         if (!this.isCustomCreativeAvailable) {
             this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
                 this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
+                if(this.newCustomCreative.isQuickLink){
+                    this.selectedOriginalCreative = this.originalCreatives[0];
+                } else {
+                    this.selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
+                }
             });
         }
 
@@ -248,25 +253,29 @@ export class ListCustomCreativesComponent {
         }
     }
 
-    addCustomSubIdsMessage( ) {
-        for (let subId of this.subIds) {
+    addCustomSubIdsMessage() {
+        this.subIds.forEach(( subId, index ) => {
             const tabName = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
             const fieldLabel = subId.label;
-            if (!subId.name && subId.value) {
-                this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy('Name is required')}` );
+            if ( !subId.name && subId.value ) {
+                this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy( 'Name is required' )}` );
             }
-            const messageName = this.getErrorMessageBy(subId.name);
-            if (messageName.length != 0) {
+            const messageName = this.getErrorMessageBy( subId.name );
+            if ( messageName.length != 0 ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${messageName}` );
             }
-            if (subId.name && !subId.value) {
-                this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${this.localizeTextBy('Value is required')}`  );
+            if ( subId.name && !subId.value ) {
+                this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${this.localizeTextBy( 'Value is required' )}` );
             }
-            const messageValue = this.getErrorMessageBy(subId.value);
-            if (messageValue.length != 0) {
+            const messageValue = this.getErrorMessageBy( subId.value );
+            if ( messageValue.length != 0 ) {
                 this.addSubIdErrorMessage( tabName, fieldLabel, `value: ${messageValue}` );
             }
-        }
+            if ( this.hasDuplicates( subId.name ) ) {
+                this.addSubIdErrorMessage( tabName, fieldLabel, `name: ${this.localizeTextBy( 'Parameter already exists' )}` );
+            }
+            index++;
+        });
     }
 
     validatorAllFieldSubIdTabs(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any) {
@@ -328,6 +337,10 @@ export class ListCustomCreativesComponent {
 
     onOriginalCreativeChanged(selectedOriginalCreative) {
         this.selectedOriginalCreative = selectedOriginalCreative;
+    }
+
+    hasDuplicates( name: string ) {
+        return name !== "" && this.subIds.filter( subId => subId.name == name ).length > 1;
     }
 
     private showFailedAlert() {

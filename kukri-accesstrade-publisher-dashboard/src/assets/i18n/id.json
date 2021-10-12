@@ -18,6 +18,7 @@
   "CustomReport {}": "Laporan Custom {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Laporan Konversi {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Laporan Anggota {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "Laporan Sub ID {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "Ya",
   "no-dialog": "Tidak",
 
@@ -317,6 +318,7 @@
   "Name is required": "Wajib memasukan nama",
   "Value is required": "Wajib memasukan value",
   "Failed to update Sub IDs.": "Sub ID tidak berhasil diperbaharui",
+  "Parameter already exists": "Parameter sudah ada",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "Pembayaran",
@@ -568,6 +570,11 @@
   "Monthly Device": "Perlengkapan bulanan",
   "Monthly": "Bulanan",
 
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "Laporan Sub ID",
+  "sorted by": "dipilah berdasarkan",
+
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Laporan",
   "Rejected Campaigns": "Campaign Ditolak",
@@ -581,6 +588,10 @@
   "Referee Registration Date": "Tanggal Registrasi Anggota",
   "ACTIVATED": "aktif",
   "NOT_ACTIVATED": "tidak aktif",
+  "Referee type": "Tipe Anggota",
+  "Publisher": "Publisher",
+  "Influencer": "Influencer",
+  "All Referee Type": "Semua",
   "Publisher referral campaign": "Campaign Referral Publisher",
   "Influencer referral campaign": "Campaign Referral Influencer",
 

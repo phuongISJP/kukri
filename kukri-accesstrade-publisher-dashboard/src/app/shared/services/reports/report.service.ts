@@ -30,9 +30,12 @@ import {
     conversionStatus,
     deviceType,
     exportConversionHeaderKeys,
-    periodBase
+    periodBase,
+    refereeType
 } from '../../constants';
 import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
+import { SubIdReport } from '../../models/reports/sub-report/sub-id-report.model';
+import { SubIdReportConditions } from '../../models/reports/sub-report/sub-id-report-conditions.model';
 
 @Injectable()
 export class ReportService {
@@ -275,6 +278,10 @@ export class ReportService {
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
             parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
+
+        if (conditions.selectedRefereeType != refereeType.all) {
+            parameters.push( `refereeType=${conditions.selectedRefereeType}` );
+        }
         return this.apiService.getData( `/v1/publishers/me/reports/referee?${parameters.join( apiParamSeparator )}` );
     }
 
@@ -290,7 +297,24 @@ export class ReportService {
             parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
         }
 
+        if (conditions.selectedRefereeType != refereeType.all) {
+            parameters.push( `refereeType=${conditions.selectedRefereeType}` );
+        }
         return this.apiService.getData( `/v1/publishers/me/reports/referee-campaign?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getSubIdReport( siteId: number, conditions: SubIdReportConditions, zoneId: string ): Observable<SubIdReport[]> {
+        let parameters: string[] = [
+            `siteId=${siteId}`,
+            `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
+            `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId),
+            `subIdType=${conditions.selectedSubIdType}`];
+            parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
+        }
+
+        return this.apiService.getData( `/v1/publishers/me/reports/sub-id?${parameters.join( apiParamSeparator )}` );
     }
     
     /**

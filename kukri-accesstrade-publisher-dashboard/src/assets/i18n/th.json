@@ -18,6 +18,7 @@
   "CustomReport {}": "รายงานกำหนดเอง {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "รายงานคอนเวอร์ชั่น {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "รายงานการเชิญชวนเพื่อนเข้าร่วมทำอะฟิลิเอต {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "รายงาน Sub ID {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "ใช่",
   "no-dialog": "ไม่ใช่",
 
@@ -317,6 +318,7 @@
   "Name is required": "กรอกชื่อ",
   "Value is required": "กรอกค่า",
   "Failed to update Sub IDs.": "การอัพเดท Sub IDs ล้มเหลว",
+  "Parameter already exists": "มีพารามิเตอร์นี้แล้ว",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "การชำระเงิน",
@@ -569,6 +571,11 @@
   "Monthly Device": "Device รายเดือน",
   "Monthly": "รายเดือน",
 
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "รายงาน Sub ID",
+  "sorted by": "เรียงจาก",
+
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "รายงาน",
   "Rejected Campaigns": "แคมเปญที่ถูกปฏิเสธ",
@@ -583,6 +590,10 @@
   "Conversion Report": "รายงานคอนเวอร์ชั่น",
   "ACTIVATED": "เปิดใช้งานแล้ว",
   "NOT_ACTIVATED": "ไม่เปิดใช้งาน",
+  "Referee type": "ประเภทผู้ถูกแนะนำ",
+  "Publisher": "พับพลิชเชอร์",
+  "Influencer": "อินฟลูเอนเซอร์",
+  "All Referee Type": "ทั้งหมด",
   "Publisher referral campaign": "แนะนำเพื่อนมาเป็นพับพลิชเชอร์",
   "Influencer referral campaign": "แนะนำเพื่อนมาเป็นอินฟลูเอนเซอร์",
 

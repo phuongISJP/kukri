@@ -1,5 +1,6 @@
 import { Item } from '../common/item.model';
 import { Reward } from './reward.model';
+import { RewardSummary } from './reward-summary.model';
 
 export class Campaign {
     id: number;
@@ -33,6 +34,7 @@ export class Campaign {
     quickLinkAvailable: boolean;
     isRewardsByCategoriesVisible: boolean;
     isCjAffiliateCampaign: boolean;
+    rewardSummary:RewardSummary;
 
     constructor( id: number, name: string ) {
         this.id = id;

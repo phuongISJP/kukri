@@ -18,6 +18,7 @@
   "CustomReport {}": "Custom Report {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "Conversion Report {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Referee Report {{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "Sub Id Report {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "yes",
   "no-dialog": "no",
 
@@ -317,6 +318,7 @@
   "Name is required": "Name is required",
   "Value is required": "Value is required",
   "Failed to update Sub IDs.": "Failed to update Sub IDs.",
+  "Parameter already exists": "Paramter already exists",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "Payments",
@@ -569,6 +571,11 @@
   "Monthly Device": "Monthly Device",
   "Monthly": "Monthly",
 
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "Sub ID",
+  "Sub ID report": "Sub ID report",
+  "sorted by": "sorted by",
+
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "Reports",
   "Rejected Campaigns": "Rejected Campaigns",
@@ -582,6 +589,10 @@
   "Referee Registration Date": "Referee Registration Date",
   "ACTIVATED": "activated",
   "NOT_ACTIVATED": "not activated",
+  "Referee type": "Referee type",
+  "Publisher": "Publisher",
+  "Influencer": "Influencer",
+  "All Referee Type": "All",
   "Publisher referral campaign": "Publisher referral campaign",
   "Influencer referral campaign": "Influencer referral campaign",
 

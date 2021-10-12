@@ -21,13 +21,14 @@
     <label class="col-md-2 control-label" *ngIf="!quickLinkUrl">{{"URL" | translate}}</label>
     <div class="col-md-3 control-label word-wrap-break">
       <div class = "row">
-          <div class = "col-xs-10">
+          <div class = "col-xs-7">
             <p class="text-left">
               <a href="{{quickLinkUrl ? quickLinkUrl : campaign.url}}" target="_blank">{{quickLinkUrl ? quickLinkUrl : campaign.url}}</a>
             </p>
           </div>
-          <div class = "col-xs-2">
+          <div class = "col-xs-5">
             <button *ngIf="quickLinkUrl" class="btn btn-info fa fa-link icon" title='{{"Get Code" | translate}}' type="button" (click)="showCreativeLinks($event)"></button>
+            <button *ngIf="quickLinkUrl" class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize()"></button>
           </div>
         </div>
     </div>

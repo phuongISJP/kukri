@@ -15,12 +15,12 @@
         <td class="col-md-7 col-sm-7 col-xs-12 border-top-0-md">{{textLink.text}}</td>
         <td class="col-md-3 col-sm-3 border-top-0-md hidden-xs">
             <button class="btn btn-info fa fa-link icon" title="Get Code" type="button" (click)="showCreativeLinks( $event, textLink )"></button>
-            <button  *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
+            <button class="btn btn-success fa fa-gears icon ml5" title="customize" type="button" (click)="customize( textLink.landingUrl, textLink.text )"></button>
         </td>
       </tr>
       <tr class="col-xs-12 border-top-0-xs visible-xs">
-          <button class="btn btn-primary mr5 left" [class.w47-xs]="isCustomCreativeAvailable" [class.w100-xs]="!isCustomCreativeAvailable" type="button" (click)="showCreativeLinks( $event, textLink )">{{"Get Code" | translate}}</button>
-          <button *ngIf="isCustomCreativeAvailable" class="btn btn-success w47-xs padding-left-right-3 ml5 right" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"customize" | translate}}</button>
+          <button class="btn btn-primary mr5 left" [class.w47-xs]="true" type="button" (click)="showCreativeLinks( $event, textLink )">{{"Get Code" | translate}}</button>
+          <button class="btn btn-success w47-xs padding-left-right-3 ml5 right" type="button" (click)="customize( textLink.landingUrl, textLink.text )">{{"customize" | translate}}</button>
       </tr> 
     </ng-container>
     <tr *ngIf="textLinks?.length == 0">

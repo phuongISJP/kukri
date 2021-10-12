@@ -39,3 +39,9 @@ export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';
 
 export const commaJoining: string = ',';
+
+export const utmSource = 'utm_source';
+export const utmMedium = 'utm_medium';
+export const utmContent = 'utm_content';
+export const utmCampaign = 'utm_campaign';
+export const utmTerm = 'utm_term';

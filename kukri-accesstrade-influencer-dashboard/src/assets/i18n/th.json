@@ -3,6 +3,9 @@
 	"PRICE": "PRICE",
 	"back to home": "back to home",
 	"Payment": "Payment",
+	"Home": "หน้าหลัก",
+	"Report": "รายงาน",
+	"Account": "บัญชี",
 
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "ยินดีต้อนรับสู่",
@@ -93,6 +96,8 @@
 	"Account Holder Name": "ชื่อบัญชี",
 	"Account Number": "เลขบัญชี",
 	"Edit": "แก้ไข",
+	"Zip Code": "รหัสไปรษณีย์",
+	"Address": "ที่อยู่",
 	"View": "มุมมอง",
 
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",

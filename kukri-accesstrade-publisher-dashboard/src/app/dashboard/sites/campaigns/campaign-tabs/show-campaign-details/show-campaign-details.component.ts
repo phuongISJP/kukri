@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { env } from '../../../../../../environments/environment';
-import { localStorageName, defaultPopupOptions, defaultPopupActionsButtonName } from "../../../../../shared/constants/";
+import { localStorageName, defaultPopupOptions, defaultPopupActionsButtonName, campaignTab } from "../../../../../shared/constants/";
 import { Campaign, PopupConfiguration, QuickLink, CreativeLinks } from '../../../../../shared/models';
-import { CampaignService, SiteService, LocalStorageService, PublisherAccountService, CreativeService } from '../../../../../shared/services';
+import { CampaignService, SiteService, LocalStorageService, PublisherAccountService, CreativeService, CampaignTabService } from '../../../../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
 import {
     affiliationStatus,
@@ -47,7 +47,8 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
             protected localStorageService: LocalStorageService,
             private publisherAccountService: PublisherAccountService,
             private creativeService: CreativeService,
-            private router: Router, private translate: TranslateService) {
+            private router: Router, private translate: TranslateService,
+            private campaignTabService: CampaignTabService) {
         super(localStorageService);
     }
 
@@ -230,6 +231,11 @@ export class ShowCampaignDetailsComponent extends TutorialContainingPageBaseComp
     reloadPage() {
         location.href += '?alertAffiliatedSwitch';
         location.reload();
+    }
+
+    customize() {
+        this.campaignTabService.closeTabs();
+        this.campaignTabService.selectCampaign( this.campaignId, '', campaignTab.customCreatives, true, this.isCjAffiliateCampaign, this.quickLink.landingUrl, '', '' , null, true);
     }
 
     private closeCreativeLinks() {

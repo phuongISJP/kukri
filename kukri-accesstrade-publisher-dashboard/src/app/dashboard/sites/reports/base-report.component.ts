@@ -37,6 +37,8 @@ export class BaseReportComponent {
     creativesForSelector: ItemGroup[] = [];
     hasCreativeChildren: boolean = false;
     selectedCreative: Item;
+    
+    selectedSubIdType: Item;
 
     // Others
     conditions: any;
@@ -82,6 +84,10 @@ export class BaseReportComponent {
 
         if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
             this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
+        }
+
+        if(this.conditions.selectedSubIdType){
+            this.selectedSubIdType = new Item(this.conditions.selectedSubIdType);
         }
     }
 

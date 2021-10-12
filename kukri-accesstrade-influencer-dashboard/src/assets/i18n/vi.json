@@ -71,7 +71,9 @@
 	"Account Holder Name": "Tên tài khoản",
 	"Account Number": "Số tài khoản",
   	"Edit": "Chỉnh sửa",
-  
+	"Zip Code": "Mã bưu điện",
+	"Address": "Địa chỉ",
+
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Bắt buộc",
 	"Cancel": "Hủy",

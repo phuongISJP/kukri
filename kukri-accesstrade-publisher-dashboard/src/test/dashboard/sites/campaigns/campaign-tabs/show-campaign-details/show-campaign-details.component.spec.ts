@@ -9,7 +9,8 @@ import {
     CreativeService,
     QuickLink,
     affiliationStatus,
-    PublisherAccountService
+    PublisherAccountService,
+    CampaignTabService
 } from '../../../../../../app';
 import { Assert } from '../../../../../assert';
 import { Router } from '@angular/router';
@@ -51,6 +52,11 @@ class MockCreativeService {
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> { return null };
 };
 
+class MockCampaignTabService {
+    selectCampaign(): void { };
+    closeTabs(): void { };
+}
+
 describe( 'ShowCampaignDetailsComponent Test', () => {
     let underTest: ShowCampaignDetailsComponent;
     const mockCampaignService = new MockCampaignService();
@@ -60,6 +66,7 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
     const mockRouter = new MockRouter();
     const mockTranslateService = new MockTranslateService();
     const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockCampaignTabService = new MockCampaignTabService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -69,21 +76,22 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: Router, useValue: mockRouter },
-                { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: CampaignTabService, useValue: mockCampaignTabService }
             ]
         } );
     } );
 
-    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService , CreativeService , Router, TranslateService, PublisherAccountService],
+    beforeEach( inject( [ CampaignService, SiteService, LocalStorageService , CreativeService , Router, TranslateService, PublisherAccountService, CampaignTabService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             localStorageService: LocalStorageService,
             creativeService: CreativeService,
             router: Router,
             translateService: TranslateService,
-            publisherAccountService: PublisherAccountService) => {
+            publisherAccountService: PublisherAccountService,
+            campaignTabService: CampaignTabService) => {
             underTest = new ShowCampaignDetailsComponent(
                     campaignService,
                     siteService,
@@ -91,7 +99,8 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
                     publisherAccountService,
                     creativeService,
                     router,
-                    translateService);
+                    translateService,
+                    campaignTabService);
         } ) );
 
     it( 'Method ngOnInit SHOULD set campaign details and display description WHEN not occurred error', () => {
@@ -459,6 +468,20 @@ describe( 'ShowCampaignDetailsComponent Test', () => {
         expect( underTest.setMessageAfterApplyCampaign ).not.toHaveBeenCalled();
         expect( underTest.ngOnInit ).not.toHaveBeenCalled();
         expect( underTest.reloadPage ).toHaveBeenCalled();
+    } );
+
+    it( 'Method customize SHOULD call closeTabs and selectCampaign WHEN call', () => {
+        // given
+        spyOn(mockCampaignTabService, 'closeTabs').and.callThrough();
+        spyOn(mockCampaignTabService, 'selectCampaign').and.callThrough();
+        underTest.quickLink = new QuickLink();
+
+        // when
+        underTest.customize();
+
+        // then
+        expect( mockCampaignTabService.closeTabs ).toHaveBeenCalled();
+        expect( mockCampaignTabService.selectCampaign ).toHaveBeenCalled();
     } );
 
     function assertEmptyString( actual: string ) {

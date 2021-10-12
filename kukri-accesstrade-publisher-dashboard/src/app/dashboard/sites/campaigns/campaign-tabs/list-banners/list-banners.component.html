@@ -24,7 +24,7 @@
       </td>
       <td class="col-sm-3 border-top-0-md hidden-xs">
         <button class="btn btn-info fa fa-link icon" title="Get Code" type="button" (click)="showCreativeLinks($event, selectedBanners[i], bannerGroup)"></button>
-        <button *ngIf="isCustomCreativeAvailable" class="btn btn-success fa fa-gears icon ml5" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl )"></button>
+        <button class="btn btn-success fa fa-gears icon ml5" title="{{'customize' | translate}}" type="button" (click)="customize( selectedBanners[i].landingUrl, selectedBanners[i].imageUrl, bannerGroup.name )"></button>
       </td>
     </tr>
     <tr class="mb12-xs visible-xs">

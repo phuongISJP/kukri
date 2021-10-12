@@ -18,6 +18,7 @@
   "CustomReport {}": "カスタムレポート {{periodFrom}}-{{periodTo}}",
   "ConversionReport {}": "成果レポート {{periodFrom}}-{{periodTo}}",
   "RefereeReport {}": "Referee Report{{periodFrom}}-{{periodTo}}",
+  "SubIdReport {}": "サブIDレポート {{periodFrom}}-{{periodTo}}",
   "yes-dialog": "はい",
   "no-dialog": "いいえ",
 
@@ -316,6 +317,7 @@
   "Name is required": "名前は必須です。",
   "Value is required": "値は必須です。",
   "Failed to update Sub IDs.": "サブIDの編集に失敗しました。",
+  "Parameter already exists": "パラメータはすでに存在します",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "支払い",
@@ -568,6 +570,11 @@
   "Monthly Device": "月別デバイス",
   "Monthly": "月別",
 
+  "__SUB ID REPORT__": "sub-id-report.component.html",
+  "Sub ID": "サブID",
+  "Sub ID report": "サブIDレポート",
+  "sorted by": "指標: ",
+
   "__DASHBOARD__": "dashboard.component.html",
   "Reports": "レポート",
   "Rejected Campaigns": "却下済み",
@@ -581,6 +588,10 @@
   "Referee Registration Date": "招待された方の登録日",
   "ACTIVATED": "認証済み",
   "NOT_ACTIVATED": "認証待ち",
+  "Referee type": "招待された方のタイプ",
+  "Publisher": "パートナー",
+  "Influencer": "インフルエンサー",
+  "All Referee Type": "すべて",
   "Publisher referral campaign": "パートナー紹介キャンペーン",
   "Influencer referral campaign": "インフルエンサー紹介キャンペーン",
 

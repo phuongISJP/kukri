@@ -18,6 +18,7 @@ import {
     SubIdErrorMessagesPipe,
     SafeHtmlPipe,
     DecodeStringPipe,
+    RewardSummaryPipe,
     UnescapePipe
 } from '../pipes';
 
@@ -40,6 +41,7 @@ import {
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
         DecodeStringPipe,
+        RewardSummaryPipe,
         UnescapePipe],
 
     exports: [
@@ -60,6 +62,7 @@ import {
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
         DecodeStringPipe,
+        RewardSummaryPipe,
         UnescapePipe]
 
 })

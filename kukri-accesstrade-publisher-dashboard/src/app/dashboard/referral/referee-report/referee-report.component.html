@@ -50,8 +50,25 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
+            <label class="col-md-2 control-label">{{"Referee type" | translate}}</label>
             <div class="col-md-4 control-label">
+              <div class="ui-radio ui-radio-success text-left">
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedRefereeType" value="{{refereeType.all}}" [(ngModel)]="conditions.selectedRefereeType">
+                  <span>{{"All Referee Type" | translate}}</span>  
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedRefereeType" value="{{refereeType.publisher}}" [(ngModel)]="conditions.selectedRefereeType">
+                  <span>{{"Publisher" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline">
+                  <input type="radio" name="selectedRefereeType" value="{{refereeType.influencer}}" [(ngModel)]="conditions.selectedRefereeType">
+                  <span>{{"Influencer" | translate}}</span>
+                </label>
+              </div>
+            </div>
+            <label class="col-md-1 control-label">{{"Conversion status" | translate}}</label>
+            <div class="col-md-3 control-label">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
@@ -71,7 +88,6 @@
                 </label>
               </div>
             </div>
-            <div class="col-md-4"></div>
             <div class="col-md-1 control-label mt20-xs">
               <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
             </div>
