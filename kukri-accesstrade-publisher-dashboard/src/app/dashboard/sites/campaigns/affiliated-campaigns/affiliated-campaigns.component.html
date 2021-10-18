@@ -44,7 +44,7 @@
                 <button type="button" class="btn btn-primary fa fa-link icon" title='{{"Quick Link" | translate}}'  (click)="showCampaign(campaign.id, campaign.name, campaignTab.affiliateLink, isAffiliated, campaign.isCjAffiliateCampaign)"></button>
               </h3>
             </td>
-           <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.rewardSummary| rewardSummary: campaign.currency:currencyCode"></td>
+            <td class="col-sm-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
             <td class="col-sm-2 hidden-xs">{{campaign.categories | itemNames}}</td>
             <td class="col-sm-2 hidden-xs">{{campaign.affiliatedDate | date}}</td>
           </tr>

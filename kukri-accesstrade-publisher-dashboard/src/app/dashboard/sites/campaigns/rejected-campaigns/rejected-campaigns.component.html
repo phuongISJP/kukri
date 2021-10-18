@@ -37,7 +37,7 @@
                 </a>
               </span></td>
             <td class="col-md-2 hidden-xs"><a href="javascript:;" (click)="showCampaign(campaign.id, campaign.name, campaignTab.details)">{{campaign.name}}</a></td>
-            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.rewardSummary| rewardSummary: campaign.currency:currencyCode"></td>
+            <td class="col-md-2 hidden-xs" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></td>
             <td class="col-md-2 hidden-xs">{{campaign.categories | itemNames}}</td>
             <td class="col-md-2 hidden-xs">{{campaign.rejectedDate | date}}</td>
           </tr>

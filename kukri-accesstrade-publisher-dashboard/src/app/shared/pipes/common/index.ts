@@ -8,5 +8,4 @@ export * from './checkbox-filter.pipe';
 export * from './thousands-separator.pipe';
 export * from './safe-html.pipe';
 export * from './decode-string.pipe';
-export * from './reward-summary.pipe';
 export * from './unescape.pipe';
