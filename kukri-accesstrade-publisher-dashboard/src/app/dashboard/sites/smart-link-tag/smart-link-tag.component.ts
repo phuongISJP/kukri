@@ -10,7 +10,6 @@ import { PublisherAccountService } from "../../../shared/services/account-settin
 export class SmartLinkTagComponent implements OnInit {
     isLoading: boolean = false;
     isFailed: boolean = false;
-    isCopied: boolean = false;
     isSmartLinkTagEnabled: boolean = false;
     currentSmartLinkTagKey: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
     generatedScript: string;
@@ -75,8 +74,7 @@ export class SmartLinkTagComponent implements OnInit {
     }
 
     onCopy( isCopied: boolean ) {
-        if ( this.isCopied ) {
-            this.isCopied = true;
+        if ( isCopied ) {
             this.alertCopySwitch = !this.alertCopySwitch;
         }
     }
