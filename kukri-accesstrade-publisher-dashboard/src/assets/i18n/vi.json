@@ -604,6 +604,12 @@
   "Email Success": "Cám ơn bạn, chúng tôi sẽ trả lời cho bạn sớm nhất có thể, trung bình thời gian là 1 ngày.",
   "Email Failed": "Phát sinh lỗi trong quá trình gửi mail.",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "Smart Link Tag",
+  "Smart link tag feature is not available.": "Tính năng Smart link tag chưa khả dụng.",
+  "The script has been copied to clipboard.": "Mã đã được sao chép.",
+  "The script is not available, please choose site and click generate button.": "Mã chưa được tạo, vui lòng chọn site rồi nhấn nút tạo để tạo mã.",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",

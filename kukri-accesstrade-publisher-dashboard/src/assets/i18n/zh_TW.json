@@ -604,6 +604,12 @@
   "Email Success": "非常感謝您連繫我們。 我們將會在1個工作日之內聯繫您。",
   "Email Failed": "系統錯誤。無法送出電子郵件。",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "智慧網址標籤",
+  "Smart link tag feature is not available.": "無法使用智慧網址標籤。",
+  "The script has been copied to clipboard.": "已成功複製智慧網址標籤。",
+  "The script is not available, please choose site and click generate button.": "智慧網址標籤無效。請選擇網站並輕敲\"建立\"按鈕。",
+
   "FAQ": "常見問題",
   "faqQuestionSymbol": "問題：",
   "faqAnswerSymbol": "解答：",

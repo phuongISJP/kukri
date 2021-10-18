@@ -6,14 +6,16 @@ import { ReportsModule } from './reports/reports.module';
 import { BaseModule  } from '../../shared/modules';
 import { AiOptimizerModule } from './ai-optimizer/ai-optimizer.module';
 import { CreativesModule } from './creatives/creatives.module';
+import { SmartLinkTagModule } from "./smart-link-tag/smart-link-tag.module";
 
 @NgModule({
     imports: [
-        BaseModule ,
+        BaseModule,
         CampaignsModule,
         ReportsModule,
         AiOptimizerModule,
-        CreativesModule
+        CreativesModule,
+        SmartLinkTagModule
     ],
     declarations: [SitesComponent],
     exports: [SitesComponent]

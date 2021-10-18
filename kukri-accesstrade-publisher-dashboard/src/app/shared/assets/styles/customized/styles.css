@@ -646,6 +646,10 @@ pre.pre-wrapped {
   width: 95%
 }
 
+.m-top-10 {
+    margin-top: 10px;
+}
+
 form.form-horizontal {
     margin: 0;
 }
@@ -849,4 +853,13 @@ p .pr5 {
     margin-left: 30px;
     margin-right: 30px;
   }
+}
+
+.script-container {
+    position: relative;
+}
+.script-container .fa-copy {
+    position: absolute;
+    top: 5px;
+    right: 5px;
 }

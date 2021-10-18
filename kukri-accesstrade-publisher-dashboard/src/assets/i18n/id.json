@@ -604,6 +604,12 @@
   "Email Success": "Terima kasih untuk pertanyaan anda. Kami akan membalas pertanyaan anda segera, sekurang-kurangnya 1 hari kerja.",
   "Email Failed": "Terjadi error pada saat mengirimkan pesan. Silahkan kirimkan kebali pertanyaan anda.",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "Tag Tautan Pintar",
+  "Smart link tag feature is not available.": "Fitur tag Tautan Pintar tidak tersedia.",
+  "The script has been copied to clipboard.": "Script telah disalin ke clipboard.",
+  "The script is not available, please choose site and click generate button.": "Script tidak tersedia, silahkan pilih situs dan klik tombol Hasilkan.",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",

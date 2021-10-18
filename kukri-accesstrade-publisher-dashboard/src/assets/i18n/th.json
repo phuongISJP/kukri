@@ -606,6 +606,12 @@
   "Email Success": "สขอขอบคุณสำหรับการติดต่อ ทางทีมงานจะพยายามดำเนินการตอบข้อซักถามของคุณอย่างเร็วที่สุด ภายใน 1 วันทำการ",
   "Email Failed": "เกิดข้อผิดพลาด ไม่สามารถส่งข้อความได้",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "แท็กสมาร์ทลิงก์",
+  "Smart link tag feature is not available.": "แท็กสมาร์ทลิงก์ยังไม่พร้อมใช้งาน",
+  "The script has been copied to clipboard.": "สคริปต์ถูกคัดลอกไปยังคลิปบอร์ดแล้ว",
+  "The script is not available, please choose site and click generate button.": "สคริปต์ยังไม่พร้อมใช้งาน โปรดเลือกไซต์และคลิกปุ่มสร้าง",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",

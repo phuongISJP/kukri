@@ -604,6 +604,12 @@
   "Email Success": "お問い合わせいただきありがとうございます。 できるだけ早く返答いたしますが、通常1営業日ほどお時間をいただきます。",
   "Email Failed": "エラーが発生したため、メッセージが送信されませんでした。",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "スマートリンクタグ",
+  "Smart link tag feature is not available.": "スマートリンクタグ機能は利用できません。",
+  "The script has been copied to clipboard.": "スクリプトがクリップボードにコピーされました。",
+  "The script is not available, please choose site and click generate button.": "スクリプトはまだ存在していません。サイトを選択して[生成]ボタンをクリックしてください。",
+
   "FAQ": "よくある質問",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",

@@ -13,3 +13,4 @@ export * from './support';
 export * from './about-us';
 export * from './ai-optimizer';
 export * from './voucher';
+export * from './smart-link-tag';
