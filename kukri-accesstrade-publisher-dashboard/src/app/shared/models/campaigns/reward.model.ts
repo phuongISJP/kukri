@@ -6,10 +6,10 @@ export class Reward {
     type: string;
     customerType: string;
     customerTypeName: string;
-    isMultipleRewards:boolean;
+    isAllSameRewardAmount:boolean;
 
     constructor( id: string, name: string, reward: number,
-        rewardByPublisherCurrency: number, type: string, customerType: string, customerTypeName: string, isMultipleRewards:boolean ) {
+        rewardByPublisherCurrency: number, type: string, customerType: string, customerTypeName: string, isAllSameRewardAmount:boolean ) {
         this.id = id;
         this.name = name;
         this.reward = reward;
@@ -17,6 +17,6 @@ export class Reward {
         this.type = type;
         this.customerType = customerType;
         this.customerTypeName = customerTypeName;
-        this.isMultipleRewards = isMultipleRewards
+        this.isAllSameRewardAmount = isAllSameRewardAmount
     }
 }
