@@ -21,7 +21,7 @@ export class RewardsPipe implements PipeTransform {
                 name = `${reward.customerTypeName} - ${reward.name}`;
             }
             return new Reward( reward.id, name, reward.reward,
-                reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName, reward.isMultipleRewards );
+                reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName, reward.isAllSameRewardAmount );
         }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
         return sortedRewards.map(( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
@@ -31,7 +31,7 @@ export class RewardsPipe implements PipeTransform {
                 name = `${customerTypeLabel}: ${reward.name}`;
             }
             let below = '';
-            if ( reward.isMultipleRewards ) {
+            if ( !reward.isAllSameRewardAmount ) {
                 below = '~';
             }
             if ( reward.type == rewardType.cpaSales ) {
