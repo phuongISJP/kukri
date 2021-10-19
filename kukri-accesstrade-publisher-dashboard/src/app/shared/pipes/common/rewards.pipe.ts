@@ -30,9 +30,9 @@ export class RewardsPipe implements PipeTransform {
             if ( reward.customerTypeName ) {
                 name = `${customerTypeLabel}: ${reward.name}`;
             }
-            let below = '';
-            if ( !reward.isAllSameRewardAmount ) {
-                below = '~';
+            let below = '~';
+            if ( reward.isAllSameRewardAmount ) {
+                below = '';
             }
             if ( reward.type == rewardType.cpaSales ) {
                 return `${name}(${below}${rewardAmount}%)`;
