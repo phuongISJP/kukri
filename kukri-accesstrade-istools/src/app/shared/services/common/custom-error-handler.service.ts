@@ -81,6 +81,6 @@ export class CustomErrorHandlerService implements ErrorHandler {
 
     private logError( errorMessage: string ): Observable<number> {
         let customError: CustomError = new CustomError( errorMessage );
-        return this.apiService.postDataAndGetResponseStatus( '/v2/logs/frontend/error', customError );
+        return this.apiService.postDataAndGetResponseStatus( '/logs/frontend/error', customError );
     }
 }

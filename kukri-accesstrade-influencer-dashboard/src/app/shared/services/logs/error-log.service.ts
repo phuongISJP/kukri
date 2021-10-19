@@ -64,7 +64,7 @@ export class ErrorLogService {
     public sendErrorLog( errorMessage: string ): Observable<number> {
         this.setApiService();
         let customError: CustomError = new CustomError( errorMessage );
-        return this.apiService.postDataAndGetResponseStatusWithoutCatchError( '/v2/logs/frontend/error', customError );
+        return this.apiService.postDataAndGetResponseStatusWithoutCatchError( '/logs/frontend/error', customError );
     }
 
     public commitAvailableErrorLog(): void {
