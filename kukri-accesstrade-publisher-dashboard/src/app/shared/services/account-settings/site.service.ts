@@ -3,11 +3,17 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService, LocalizationService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item, PostbackSubId } from '../../models';
-import { localStorageName } from '../../constants';
 import {
-    postbackParameterTypeName,
-} from '../../constants/account-settings';
+    Item,
+    Postback,
+    PostbackParameter,
+    PostbackSubId,
+    Site,
+    SmartLinkTagKeyModel,
+    SubId,
+    SubIdGroup
+} from '../../models';
+import { localStorageName, postbackParameterTypeName } from '../../constants';
 
 @Injectable()
 export class SiteService {
@@ -92,6 +98,20 @@ export class SiteService {
         }
 
         return trackingUrl;
+    }
+
+    getSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyModel> {
+        let dummyResult: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
+        //dummyResult.atsltk = "ASDFASDFSD" + siteId;
+        dummyResult.url = "https://script-staging.accesstrade.co.id/slt.js";
+        return Observable.of( dummyResult );
+    }
+
+    generateSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyModel> {
+        let dummyResult: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
+        dummyResult.atsltk = "ASDFASDFSD" + siteId;
+        dummyResult.url = "https://script-staging.accesstrade.co.id/slt.js";
+        return Observable.of( dummyResult );
     }
 
     isAccessibleUrl( siteUrl: string ): Observable<boolean> {
