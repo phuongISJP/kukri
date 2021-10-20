@@ -46,17 +46,17 @@ export class SmartLinkTagComponent implements OnInit {
     }
 
     createScript() {
-        return "<script>\n" +
-            "    (function (w, d) {\n" +
-            `        w.__atsltk = \"${this.currentSmartLinkTagKey.atsltk}";\n` +
-            "        var timestamp = new Date().getTime();\n" +
-            "        var s = d.createElement('script');\n" +
-            `        s.src = '${this.currentSmartLinkTagKey.url}?cb=' + timestamp;\n` +
-            "        s.async = true;\n" +
-            "        var e = d.getElementsByTagName('script')[0];\n" +
-            "        e.parentNode.insertBefore(s, e);\n" +
-            "    })(window, document);\n" +
-            "</script>";
+        return `            <script> 
+                (function (w, d) { 
+                    w.__atsltk = "${this.currentSmartLinkTagKey.atsltk}"; 
+                    var timestamp = new Date().getTime(); 
+                    var s = d.createElement('script'); 
+                    s.src = '${this.currentSmartLinkTagKey.url}?cb=' + timestamp; 
+                    s.async = true; 
+                    var e = d.getElementsByTagName('script')[0]; 
+                    e.parentNode.insertBefore(s, e); 
+                })(window, document); 
+            </script>`;
     }
 
     generateScript() {
