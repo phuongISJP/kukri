@@ -46,7 +46,7 @@ export class SmartLinkTagComponent implements OnInit {
     }
 
     convertToBoolean( input: any ): boolean {
-        return input && input.toLowerCase() == 'true';
+        return input == true || input && input.toLowerCase() === 'true';
     }
 
     createScript() {
