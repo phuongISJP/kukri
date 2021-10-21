@@ -318,7 +318,7 @@
   "Name is required": "Name is required",
   "Value is required": "Value is required",
   "Failed to update Sub IDs.": "Failed to update Sub IDs.",
-  "Parameter already exists": "Paramter already exists",
+  "Parameter already exists": "Parameter already exists",
 
   "__PAYMENTS__": "payments.component.html",
   "Payments": "Payments",
@@ -440,7 +440,7 @@
   "Campaign Name": "Campaign Name",
   "Start Date": "Start Date",
   "End Date": "End Date",
-  "Rewards (by default)": "Rewards (by default)",
+  "Rewards": "Rewards",
   "Rewards (by categories)": "Rewards (by categories)",
   "Budget Type": "Budget Type",
   "Budget Cap": "Budget Cap",

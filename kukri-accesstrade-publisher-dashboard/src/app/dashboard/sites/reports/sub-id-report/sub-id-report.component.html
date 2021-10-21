@@ -13,8 +13,8 @@
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options"
                 [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
             </div>
-            <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
-            <div class="col-md-3">
+            <label class="col-md-2 control-label">{{"Campaign" | translate}}</label>
+            <div class="col-md-4">
               <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign"
                 [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
             </div>
@@ -28,7 +28,7 @@
                 (onItemChanged)="onSubIdTypeChanged($event)"></single-selector>
             </div>
             <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
-            <div class="col-md-3 control-label">
+            <div class="col-md-4">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline">
                   <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}"

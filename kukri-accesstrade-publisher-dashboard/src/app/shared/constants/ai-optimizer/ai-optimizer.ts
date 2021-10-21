@@ -1,4 +1,3 @@
-export const aiOptimizerMinDate: string = '2021-06-01';
 export const periodFrom: number = 30;
 export const periodTo: number = 1;
 export const decisionTreeMaxFontSize: number = 20;
@@ -6,6 +5,7 @@ export const decisionTreeWidth: number = 1450;
 export const minutesIncrement: number = 60;
 export const sizeWithHeader = 1;
 export const sizeWithOneNode = 3;
+export const aiOptimizerMinDays: number = 90;
 
 export module kpiBase {
     export const cvr: string = 'CVR';
