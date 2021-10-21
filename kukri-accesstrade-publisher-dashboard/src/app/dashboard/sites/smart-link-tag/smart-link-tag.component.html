@@ -9,8 +9,8 @@
             <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopySwitch"
                    messages="{{'The script has been copied to clipboard.' | translate}}"></alert>
             <span *ngIf="!isSmartLinkTagEnabled">{{"Smart link tag feature is not available." | translate }}</span>
-            <span *ngIf="isSmartLinkTagEnabled && !currentSmartLinkTagKey.atsltk">{{"The script is not available, please choose site and click generate button." | translate }}</span>
-            <div *ngIf="isSmartLinkTagEnabled && currentSmartLinkTagKey.atsltk"
+            <span *ngIf="isSmartLinkTagEnabled && !currentSmartLinkTagKeyDetails.key">{{"The script is not available, please choose site and click generate button." | translate }}</span>
+            <div *ngIf="isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key"
                  class="script-container">
                 <button class="btn btn-info fa fa-copy icon" title="Copy"
                         type="button" [clip]="generatedScript"
@@ -20,7 +20,7 @@
             </div>
             <div *ngIf="isSmartLinkTagEnabled" class="form-group m-top-10">
                 <button class="btn btn-success"
-                        [disabled]="(isSmartLinkTagEnabled && currentSmartLinkTagKey.atsltk)"
+                        [disabled]="(isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key)"
                         (click)="generateScript()"
                         type="button">
                     {{"Generate" | translate}}

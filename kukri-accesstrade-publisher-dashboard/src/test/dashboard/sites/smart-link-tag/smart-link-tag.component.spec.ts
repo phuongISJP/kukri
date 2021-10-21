@@ -3,7 +3,7 @@ import { SiteService } from "../../../../app/shared/services/account-settings/si
 import { SmartLinkTagComponent } from "../../../../app/dashboard/sites/smart-link-tag/smart-link-tag.component";
 import { PublisherAccountService } from "../../../../app/shared/services/account-settings/publisher-account.service";
 import { Observable, of } from 'rxjs';
-import { SmartLinkTagKeyModel } from "../../../../app/shared/models/smart-link-tag/smart-link-tag.model";
+import { SmartLinkTagKeyDetailsModel } from "../../../../app/shared/models/smart-link-tag/smart-link-tag.model";
 
 class MockSiteService {
     getSmartLinkTagKey(): Observable<boolean> {
@@ -48,8 +48,8 @@ describe( 'Smart Link Tag Component Test: ', () => {
         spyOn( mockSiteService, "getCurrentSiteId" ).and.returnValue( expectedCurrentSiteId );
         spyOn( mockPublisherAccountService, "getIsSmartLinkTagIsEnabled" ).and.returnValue( of( true ) );
 
-        let expectedSmartLinkTagKey: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
-        expectedSmartLinkTagKey.atsltk = "ASDFASDFSD123";
+        let expectedSmartLinkTagKey: SmartLinkTagKeyDetailsModel = new SmartLinkTagKeyDetailsModel();
+        expectedSmartLinkTagKey.key = "ASDFASDFSD123";
         expectedSmartLinkTagKey.url = "https://script-staging.accesstrade.co.id/slt.js";
         spyOn( mockSiteService, "getSmartLinkTagKey" ).and.returnValue( of( expectedSmartLinkTagKey ) );
 
@@ -62,7 +62,7 @@ describe( 'Smart Link Tag Component Test: ', () => {
         // then
         expect( underTest.isSmartLinkTagEnabled ).toBeTruthy();
         expect( underTest.currentSiteId ).toEqual( expectedCurrentSiteId );
-        expect( underTest.currentSmartLinkTagKey ).toEqual( expectedSmartLinkTagKey );
+        expect( underTest.currentSmartLinkTagKeyDetails ).toEqual( expectedSmartLinkTagKey );
         expect( underTest.generatedScript ).toEqual( expectedScript );
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockPublisherAccountService.getIsSmartLinkTagIsEnabled ).toHaveBeenCalled();
@@ -75,7 +75,7 @@ describe( 'Smart Link Tag Component Test: ', () => {
         spyOn( mockSiteService, "getCurrentSiteId" ).and.returnValue( expectedCurrentSiteId );
         spyOn( mockPublisherAccountService, "getIsSmartLinkTagIsEnabled" ).and.returnValue( of( true ) );
 
-        let expectedSmartLinkTagKey: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
+        let expectedSmartLinkTagKey: SmartLinkTagKeyDetailsModel = new SmartLinkTagKeyDetailsModel();
         spyOn( mockSiteService, "getSmartLinkTagKey" ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         spyOn( underTest, "createScript" ).and.stub();
@@ -86,7 +86,7 @@ describe( 'Smart Link Tag Component Test: ', () => {
         // then
         expect( underTest.isSmartLinkTagEnabled ).toBeTruthy();
         expect( underTest.currentSiteId ).toEqual( expectedCurrentSiteId );
-        expect( underTest.currentSmartLinkTagKey ).toEqual( expectedSmartLinkTagKey );
+        expect( underTest.currentSmartLinkTagKeyDetails ).toEqual( expectedSmartLinkTagKey );
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockPublisherAccountService.getIsSmartLinkTagIsEnabled ).toHaveBeenCalled();
         expect( mockSiteService.getSmartLinkTagKey ).toHaveBeenCalled();
@@ -107,8 +107,8 @@ describe( 'Smart Link Tag Component Test: ', () => {
         // then
         expect( underTest.isSmartLinkTagEnabled ).toBeFalsy();
         expect( underTest.currentSiteId ).toBeUndefined();
-        expect( underTest.currentSmartLinkTagKey.atsltk ).toBeUndefined();
-        expect( underTest.currentSmartLinkTagKey.url ).toBeUndefined();
+        expect( underTest.currentSmartLinkTagKeyDetails.key ).toBeUndefined();
+        expect( underTest.currentSmartLinkTagKeyDetails.url ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockPublisherAccountService.getIsSmartLinkTagIsEnabled ).toHaveBeenCalled();
         expect( mockSiteService.getSmartLinkTagKey ).not.toHaveBeenCalled();
@@ -129,8 +129,8 @@ describe( 'Smart Link Tag Component Test: ', () => {
         // then
         expect( underTest.isSmartLinkTagEnabled ).toBeFalsy();
         expect( underTest.currentSiteId ).toBeUndefined();
-        expect( underTest.currentSmartLinkTagKey.atsltk ).toBeUndefined();
-        expect( underTest.currentSmartLinkTagKey.url ).toBeUndefined();
+        expect( underTest.currentSmartLinkTagKeyDetails.key ).toBeUndefined();
+        expect( underTest.currentSmartLinkTagKeyDetails.url ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockPublisherAccountService.getIsSmartLinkTagIsEnabled ).toHaveBeenCalled();
         expect( mockSiteService.getSmartLinkTagKey ).not.toHaveBeenCalled();
