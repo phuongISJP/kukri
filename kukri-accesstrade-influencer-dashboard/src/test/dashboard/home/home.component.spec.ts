@@ -203,4 +203,15 @@ describe( 'HomeComponent', () => {
         // then
         expect( mockRouter.navigateByUrl ).not.toHaveBeenCalled();
     });
+
+    it( 'Method redirectBrand SHOULD navigate correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigate' ).and.stub();
+
+        // when
+        underTest.redirectBrand('e-commerce','BigC');
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ 'dashboard', 'e-commerce', 'brand-details' ], Object({ queryParams: Object({ brand: 'BigC'})}));
+    });
 });

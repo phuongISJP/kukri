@@ -117,6 +117,10 @@ export class HomeComponent extends BaseComponent implements OnInit {
         }
     }
 
+    redirectBrand(categoryName: string, brandName: string){
+        this.router.navigate(['dashboard', categoryName, 'brand-details'], {queryParams: {brand: this.encodeURIComponent(brandName)}});
+    }
+
     private sortBrands(brands: Brand[]): Brand[] {
         return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
     }
