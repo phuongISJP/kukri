@@ -54,7 +54,7 @@
                 <div class="bg-white max-mob-size border-top mx-auto">
                     <ul class="nav nav-fill font-md text-center py-3">
                         <li class="nav-item px-2">
-                            <button type="button" (click)="buyToEarn()" [innerHTML]="isEcommerceCampaign ? 'Buy to earn' : 'Apply to earn' | translate"
+                            <button type="button" (click)="buyToEarn()" [innerHTML]="isEcommerceCampaign ? ('Buy to earn' | translate) : ('Apply to earn' | translate)"
                                     class="btn btn-outline-secondary btn-block rounded-circle shadow-sm">
                             </button>
                         </li>
