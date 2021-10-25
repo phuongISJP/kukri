@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { apiParamSeparator, } from '../../constants';
 import { ApiService } from '../common/api.service';
-import { ALL } from '../../models';
+import { ALL, Campaign } from '../../models';
 
 @Injectable()
 export class CampaignService {
@@ -31,5 +31,9 @@ export class CampaignService {
             parameters.push(`campaignCategoryType=${campaignCategoryType}`);
         }
         return this.apiService.getData(`/v1/campaigns/productCategories?${parameters.join( apiParamSeparator )}`);
+    }
+
+    getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> {
+        return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
     }
 }
