@@ -42,7 +42,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.setCurrentCategoryNameFromPathParams();
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
-      this.currentBrandName = decodeURIComponent( queryParams.brand);
+      this.currentBrandName = decodeURIComponent(queryParams.brand);
       this.searchedKeyword = queryParams.keyword;
       this.showLoader();
       forkJoin([
