@@ -21,8 +21,8 @@ export class SmartLinkTagComponent implements OnInit {
     ngOnInit() {
         this.isLoading = true;
         this.publisherAccountService.getIsSmartLinkTagIsEnabled().subscribe(
-            ( result: any ) => {
-                this.isSmartLinkTagEnabled = this.convertToBoolean( result );
+            ( response: boolean ) => {
+                this.isSmartLinkTagEnabled = response;
                 if ( this.isSmartLinkTagEnabled ) {
                     this.currentSiteId = this.siteService.getCurrentSiteId();
                     this.siteService.getSmartLinkTagKey( this.currentSiteId ).subscribe(
@@ -45,21 +45,17 @@ export class SmartLinkTagComponent implements OnInit {
         );
     }
 
-    convertToBoolean( input: any ): boolean {
-        return input == true || input && input.toLowerCase() === 'true';
-    }
-
     createScript() {
         return `            <script>
                 (function (w, d) {
                     w.__atsltk = "${this.currentSmartLinkTagKeyDetails.key}";
                     var timestamp = new Date().getTime();
-                    var s = d.createElement('script'); 
-                    s.src = '${this.currentSmartLinkTagKeyDetails.url}?cb=' +  timestamp; 
-                    s.async = true; 
-                    var e = d.getElementsByTagName('script')[0]; 
-                    e.parentNode.insertBefore(s, e); 
-                })(window, document); 
+                    var s = d.createElement('script');
+                    s.src = '${this.currentSmartLinkTagKeyDetails.url}?cb=' + timestamp;
+                    s.async = true;
+                    var e = d.getElementsByTagName('script')[0];
+                    e.parentNode.insertBefore(s, e);
+                })(window, document);
             </script>`;
     }
 
