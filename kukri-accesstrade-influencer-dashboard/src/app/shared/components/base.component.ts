@@ -9,4 +9,8 @@ export abstract class BaseComponent {
     hideLoader() {
         LoaderComponent.hide();
     }
+
+    encodeURIComponent(str: string) {
+        return encodeURIComponent(str).replace(/[- _.!~*'()]/g, c => '%' + c.charCodeAt(0).toString(16));
+    }
 }

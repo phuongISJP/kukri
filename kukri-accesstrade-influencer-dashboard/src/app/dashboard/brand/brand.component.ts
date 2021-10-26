@@ -42,7 +42,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.setCurrentCategoryNameFromPathParams();
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
-      this.currentBrandName = queryParams.brand;
+      this.currentBrandName = decodeURIComponent(queryParams.brand);
       this.searchedKeyword = queryParams.keyword;
       this.showLoader();
       forkJoin([
@@ -94,7 +94,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   }
 
   switchBrand(brand: string) {
-    this.router.navigate(['dashboard', this.currentCategoryName, 'brand-details'], {queryParams: {brand: brand}, replaceUrl: true});
+    this.router.navigate(['dashboard', this.currentCategoryName, 'brand-details'], {queryParams: {brand: this.encodeURIComponent(brand)}, replaceUrl: true});
   }
 
   back() {
