@@ -3,8 +3,9 @@ import { Observable, of } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import { SearchComponent } from '../../../app/dashboard/search/search.component';
-import { LocalStorageService, ProductService, CreativeService, SiteService, CampaignService } from '../../../app/shared/services';
-import { ProductSummary, CreativeSummary, CreativeDetails } from '../../../app/shared/models';
+import { LocalStorageService, ProductService, CreativeService, SiteService, CampaignService, CacheService } from '../../../app/shared/services';
+import { ProductSummary, CreativeSummary, CreativeDetails, ProductDetails, ScrollCacheData, SearchCacheData } from '../../../app/shared/models';
+import { otherBank } from '../../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
 };
@@ -52,6 +53,12 @@ class MockSiteService {
     }
 }
 
+class MockCacheService {
+    set(key: string, value: any): void {};
+    pop(key: string): any { return null };
+    has(key: string): boolean { return false };
+}
+
 describe( 'SearchComponent', () => {
     let underTest: SearchComponent;
     let mockActivatedRoute = new MockActivatedRoute();
@@ -62,6 +69,7 @@ describe( 'SearchComponent', () => {
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockCampaignService = new MockCampaignService();
+    const mockCacheService = new MockCacheService();
 
     const keywordParam = 'nike';
     const brandParam = 'lazada';
@@ -86,12 +94,13 @@ describe( 'SearchComponent', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: CreativeService, useValue: mockCreativeService, },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: CacheService, useValue: mockCacheService }
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, Location, LocalStorageService, ProductService, Router, CreativeService, CampaignService, SiteService],
+    beforeEach( inject( [ActivatedRoute, Location, LocalStorageService, ProductService, Router, CreativeService, CampaignService, SiteService, CacheService],
         ( route: ActivatedRoute,
             location: Location,
             localStorageService: LocalStorageService,
@@ -99,20 +108,21 @@ describe( 'SearchComponent', () => {
             router: Router,
             creativeService: CreativeService,
             campaignService: CampaignService,
-            siteService: SiteService ) => {
-            underTest = new SearchComponent( route, location, localStorageService, productService, router, creativeService, campaignService, siteService );
+            siteService: SiteService,
+            cacheService: CacheService ) => {
+            underTest = new SearchComponent( route, location, localStorageService, productService, router, creativeService, campaignService, siteService, cacheService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct parameter keyword and call getProductSummaries WHEN called', () => {
         // given
-        spyOn( underTest, 'getCreativeProductSummaries' ).and.stub();
+        spyOn( underTest, 'getData' ).and.stub();
         spyOn( underTest, 'getBrands' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.getCreativeProductSummaries ).toHaveBeenCalled();
+        expect( underTest.getData ).toHaveBeenCalled();
         expect( underTest.getBrands ).toHaveBeenCalled();
         expect( underTest.keyword ).toEqual( keywordParam );
         expect( underTest.selectedBrand ).toEqual( brandParam );
@@ -120,6 +130,62 @@ describe( 'SearchComponent', () => {
         expect( underTest.sortBy ).toEqual( sortByParam );
         expect( underTest.sortType ).toEqual( sortTypeParam );
         expect( underTest.campaignCategoryType ).toEqual( campaignCategoryTypeParam );
+    });
+
+    it( 'Method getData SHOULD call cache method WHEN creative search has cache', () => {
+        // given
+        spyOn(mockCacheService, 'has').and.returnValue(true);
+        spyOn(underTest, 'getCacheCreativeProductSummaries').and.stub();
+        spyOn(underTest, 'getCreativeProductSummaries').and.stub();
+
+        // when
+        underTest.getData();
+
+        // then
+        expect(underTest.getCacheCreativeProductSummaries).toHaveBeenCalled();
+        expect(underTest.getCreativeProductSummaries).not.toHaveBeenCalled();
+    });
+
+    it( 'Method getData SHOULD call no cache method WHEN creative search has not cache', () => {
+        // given
+        spyOn(mockCacheService, 'has').and.returnValue(false);
+        spyOn(underTest, 'getCacheCreativeProductSummaries').and.stub();
+        spyOn(underTest, 'getCreativeProductSummaries').and.stub();
+
+        // when
+        underTest.getData();
+
+        // then
+        expect(underTest.getCacheCreativeProductSummaries).not.toHaveBeenCalled();
+        expect(underTest.getCreativeProductSummaries).toHaveBeenCalled();
+    });
+
+    it( 'Mthod getCacheCreativeProductSummaries SHOULD set correct data WHEN called', () => {
+        // given
+        const searchedKeyword = "keywrod";
+        const products = [new ProductDetails()];
+        const creatives = [new CreativeDetails()];
+        const searchCount = 10;
+        const startIndex = 5;
+        const searchCacheData = new SearchCacheData(searchedKeyword, products, creatives, searchCount, startIndex);
+        const scrollY = 150;
+        const scrollCacheData = new ScrollCacheData(searchCacheData, scrollY);
+        spyOn(mockCacheService, 'pop').and.returnValue(scrollCacheData);
+        spyOn(underTest, 'changeDefaultSortBy').and.stub();
+        spyOn(underTest, 'initScript').and.stub();
+        spyOn(underTest, 'scrollTo').and.stub();
+
+        // when
+        underTest.getCacheCreativeProductSummaries();
+
+        // then
+        expect(underTest.searchedKeyword).toBe(searchedKeyword);
+        expect(underTest.products).toBe(products);
+        expect(underTest.creatives).toBe(creatives);
+        expect(underTest.searchCount).toBe(searchCount);
+        expect(underTest.startIndex).toBe(startIndex);
+        expect(underTest.changeDefaultSortBy).toHaveBeenCalledWith(true, true);
+        expect(underTest.scrollTo).toHaveBeenCalledWith(scrollY);
     });
 
     it( 'Method switchBrand SHOULD navigate correct url WHEN key word is not null', () => {
@@ -296,5 +362,32 @@ describe( 'SearchComponent', () => {
         expect( underTest.isSearching ).toBeFalsy();
         expect( underTest.initScript ).toHaveBeenCalled();
         expect( underTest.changeDefaultSortBy ).toHaveBeenCalled();
+    });
+
+    it( 'Method redirectTo should set cache data and navigate correct uri WHEN called', () => {
+        // given
+        const id = 'id';
+        const scrollY = 150;
+        spyOn(underTest, 'getScrollElement').and.returnValue({'scrollTop':scrollY});
+        const searchedKeyword = "keywrod";
+        underTest.searchedKeyword = searchedKeyword;
+        const products = [new ProductDetails()];
+        underTest.products = products;
+        const creatives = [new CreativeDetails()];
+        underTest.creatives = creatives;
+        const searchCount = 10;
+        underTest.searchCount = searchCount;
+        const startIndex = 5;
+        underTest.startIndex = startIndex;
+        spyOn(mockCacheService, 'set').and.stub();
+        const searchCacheData: SearchCacheData = new SearchCacheData(searchedKeyword, products, creatives, searchCount, startIndex);
+        const scrollCacheData: ScrollCacheData = new ScrollCacheData(searchCacheData, scrollY);
+
+        // when
+        underTest.redirectTo(id);
+
+        // then
+        expect(mockCacheService.set).toHaveBeenCalledWith('search', scrollCacheData);
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/details/', id]);
     });
 });

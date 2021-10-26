@@ -119,7 +119,7 @@
                             <div class="slide-medium-grid slide-padding">
                                 <div id="cat-slider-1" class="my-list-slider mb-4">
                                     <div *ngFor="let creative of creatives;" class="list mb-2">
-                                        <a [routerLink]="['/dashboard/details/', creative.documentId]">
+                                        <a [routerLink]="" (click)="redirectTo(creative.documentId)">
                                             <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                                     class="card-img"></div>
                                             <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}
@@ -132,7 +132,7 @@
                         <div class="product-list px-3">
                             <div class="row mxm-2">
                                 <div *ngFor="let product of products" class="list col-6 col-sm-4">
-                                    <a [routerLink]="['/dashboard/details/', product.documentId]"
+                                    <a [routerLink]="" (click)="redirectTo(product.documentId)"
                                         class="card h-100 d-block">
                                         <div class="imgCont">
                                             <img src="{{product.imageUrl}}" alt="" class="card-img">
@@ -166,7 +166,7 @@
                     <div class="product-list px-3">
                         <div class="row mxm-2">
                             <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
-                                <a [routerLink]="['/dashboard/details/', creative.documentId]" class="card h-100 d-block">
+                                <a [routerLink]="" (click)="redirectTo(creative.documentId)" class="card h-100 d-block">
                                     <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                             class="card-img"></div>
                                     <div class="card-body py-0">

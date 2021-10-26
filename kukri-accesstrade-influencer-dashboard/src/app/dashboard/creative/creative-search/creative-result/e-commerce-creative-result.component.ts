@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignService, CreativeService, SiteService } from 'src/app/shared';
+import { CampaignService, CreativeService, SiteService, CacheService } from 'src/app/shared';
 import { CreativeResultComponent } from './creative-result.component';
 
 @Component({
@@ -13,7 +13,8 @@ export class ECommerceCreativeResultComponent extends CreativeResultComponent {
     campaignService: CampaignService,
     siteService: SiteService,
     router: Router,
-    route: ActivatedRoute ) {
-      super(creativeService, campaignService, siteService, router, route);
+    route: ActivatedRoute,
+    cacheService: CacheService ) {
+      super(creativeService, campaignService, siteService, router, route, cacheService);
     }
 }
