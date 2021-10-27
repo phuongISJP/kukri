@@ -9,7 +9,7 @@ import {
     PostbackParameter,
     PostbackSubId,
     Site,
-    SmartLinkTagKeyModel,
+    SmartLinkTagKeyDetailsModel,
     SubId,
     SubIdGroup
 } from '../../models';
@@ -100,18 +100,12 @@ export class SiteService {
         return trackingUrl;
     }
 
-    getSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyModel> {
-        let dummyResult: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
-        //dummyResult.atsltk = "ASDFASDFSD" + siteId;
-        dummyResult.url = "https://script-staging.accesstrade.co.id/slt.js";
-        return Observable.of( dummyResult );
+    getSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyDetailsModel> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/smart-link-tag-key` )
     }
 
-    generateSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyModel> {
-        let dummyResult: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
-        dummyResult.atsltk = "ASDFASDFSD" + siteId;
-        dummyResult.url = "https://script-staging.accesstrade.co.id/slt.js";
-        return Observable.of( dummyResult );
+    generateSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyDetailsModel> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/generate-smart-link-tag-key` )
     }
 
     isAccessibleUrl( siteUrl: string ): Observable<boolean> {

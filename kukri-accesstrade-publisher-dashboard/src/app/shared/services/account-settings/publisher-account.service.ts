@@ -66,6 +66,6 @@ export class PublisherAccountService {
     }
 
     getIsSmartLinkTagIsEnabled(): Observable<boolean> {
-        return Observable.of( true );
+        return this.apiService.getData( '/v1/publishers/me/is-smart-link-tag-enabled' );
     }
 }

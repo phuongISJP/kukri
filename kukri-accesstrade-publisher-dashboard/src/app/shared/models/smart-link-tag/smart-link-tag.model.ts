@@ -1,6 +1,6 @@
-export class SmartLinkTagKeyModel {
+export class SmartLinkTagKeyDetailsModel {
 
-    public atsltk: string;
+    public key: string;
     public url: string;
 
     constructor() {

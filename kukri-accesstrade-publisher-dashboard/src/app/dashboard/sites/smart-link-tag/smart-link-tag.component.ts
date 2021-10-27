@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { SiteService } from '../../../shared/services';
-import { SmartLinkTagKeyModel } from "../../../shared/models/smart-link-tag/smart-link-tag.model";
+import { SmartLinkTagKeyDetailsModel } from "../../../shared/models/smart-link-tag/smart-link-tag.model";
 import { PublisherAccountService } from "../../../shared/services/account-settings/publisher-account.service";
 
 @Component( {
@@ -11,7 +11,7 @@ export class SmartLinkTagComponent implements OnInit {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isSmartLinkTagEnabled: boolean = false;
-    currentSmartLinkTagKey: SmartLinkTagKeyModel = new SmartLinkTagKeyModel();
+    currentSmartLinkTagKeyDetails: SmartLinkTagKeyDetailsModel = new SmartLinkTagKeyDetailsModel();
     generatedScript: string;
     currentSiteId: number;
     alertCopySwitch: boolean;
@@ -21,13 +21,13 @@ export class SmartLinkTagComponent implements OnInit {
     ngOnInit() {
         this.isLoading = true;
         this.publisherAccountService.getIsSmartLinkTagIsEnabled().subscribe(
-            ( result: boolean ) => {
-                this.isSmartLinkTagEnabled = Boolean( result );
+            ( response: boolean ) => {
+                this.isSmartLinkTagEnabled = response;
                 if ( this.isSmartLinkTagEnabled ) {
                     this.currentSiteId = this.siteService.getCurrentSiteId();
                     this.siteService.getSmartLinkTagKey( this.currentSiteId ).subscribe(
                         response => {
-                            this.currentSmartLinkTagKey = response;
+                            this.currentSmartLinkTagKeyDetails = response;
                             this.generatedScript = this.createScript();
                             this.isLoading = false;
                         },
@@ -46,16 +46,16 @@ export class SmartLinkTagComponent implements OnInit {
     }
 
     createScript() {
-        return `            <script> 
-                (function (w, d) { 
-                    w.__atsltk = "${this.currentSmartLinkTagKey.atsltk}"; 
-                    var timestamp = new Date().getTime(); 
-                    var s = d.createElement('script'); 
-                    s.src = '${this.currentSmartLinkTagKey.url}?cb=' + timestamp; 
-                    s.async = true; 
-                    var e = d.getElementsByTagName('script')[0]; 
-                    e.parentNode.insertBefore(s, e); 
-                })(window, document); 
+        return `            <script>
+                (function (w, d) {
+                    w.__atsltk = "${this.currentSmartLinkTagKeyDetails.key}";
+                    var timestamp = new Date().getTime();
+                    var s = d.createElement('script');
+                    s.src = '${this.currentSmartLinkTagKeyDetails.url}?cb=' + timestamp;
+                    s.async = true;
+                    var e = d.getElementsByTagName('script')[0];
+                    e.parentNode.insertBefore(s, e);
+                })(window, document);
             </script>`;
     }
 
@@ -63,7 +63,7 @@ export class SmartLinkTagComponent implements OnInit {
         this.isLoading = true;
         this.siteService.generateSmartLinkTagKey( this.currentSiteId ).subscribe(
             response => {
-                this.currentSmartLinkTagKey = response;
+                this.currentSmartLinkTagKeyDetails = response;
                 this.generatedScript = this.createScript();
                 this.isLoading = false;
             },
