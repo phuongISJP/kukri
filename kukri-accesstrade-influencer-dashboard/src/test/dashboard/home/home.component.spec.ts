@@ -203,4 +203,15 @@ describe( 'HomeComponent', () => {
         // then
         expect( mockRouter.navigateByUrl ).not.toHaveBeenCalled();
     });
+
+    it( 'Method redirectBrand SHOULD navigate correct url WHEN called', () => {
+        // given
+        spyOn( mockRouter, 'navigate' ).and.stub();
+
+        // when
+        underTest.redirectBrand('e-commerce','AXA(Cancer-Insurance-Online&[]=+-.*^%$pattern#@!)');
+
+        // then
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ 'dashboard', 'e-commerce', 'brand-details' ], Object({ queryParams: Object({ brand: 'AXA%28Cancer%2dInsurance%2dOnline%26%5B%5D%3D%2B%2d%2e%2a%5E%25%24pattern%23%40%21%29'})}));
+    });
 });

@@ -4,6 +4,7 @@ import { CampaignsRoutes } from './campaigns/campaigns.routes';
 import { ReportsRoutes } from './reports/reports.routes';
 import { AiOptimizerRoutes } from './ai-optimizer/ai-optimizer.routes';
 import { CreativesRoutes } from './creatives/creatives.routes';
+import { SmartLinkTagRoutes } from "./smart-link-tag/smart-link-tag.routes";
 
 export const SitesRoutes: Routes = [
     {
@@ -13,7 +14,8 @@ export const SitesRoutes: Routes = [
             ...CampaignsRoutes,
             ...ReportsRoutes,
             ...AiOptimizerRoutes,
-            ...CreativesRoutes
+            ...CreativesRoutes,
+            ...SmartLinkTagRoutes
         ]
     }
 ];

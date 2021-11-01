@@ -605,6 +605,12 @@
   "Email Success": "Thank you for your inquiry. Our team will respond to you as quickly as possible, normally within 1 business day.",
   "Email Failed": "An error has occurred. Your inquiry was not sent.",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "Smart Link Tag",
+  "Smart link tag feature is not available.": "Smart link tag feature is not available.",
+  "The script has been copied to clipboard.": "The script has been copied to clipboard.",
+  "The script is not available, please choose site and click generate button.": "The script is not available, please choose site and click generate button.",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",

@@ -3,11 +3,17 @@ import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 
 import { ApiService, LocalizationService } from '../common';
-import { Site, SubId, SubIdGroup, Postback, PostbackParameter, Item, PostbackSubId } from '../../models';
-import { localStorageName } from '../../constants';
 import {
-    postbackParameterTypeName,
-} from '../../constants/account-settings';
+    Item,
+    Postback,
+    PostbackParameter,
+    PostbackSubId,
+    Site,
+    SmartLinkTagKeyDetailsModel,
+    SubId,
+    SubIdGroup
+} from '../../models';
+import { localStorageName, postbackParameterTypeName } from '../../constants';
 
 @Injectable()
 export class SiteService {
@@ -92,6 +98,14 @@ export class SiteService {
         }
 
         return trackingUrl;
+    }
+
+    getSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyDetailsModel> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/smart-link-tag-key` )
+    }
+
+    generateSmartLinkTagKey( siteId: number ): Observable<SmartLinkTagKeyDetailsModel> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/generate-smart-link-tag-key` )
     }
 
     isAccessibleUrl( siteUrl: string ): Observable<boolean> {

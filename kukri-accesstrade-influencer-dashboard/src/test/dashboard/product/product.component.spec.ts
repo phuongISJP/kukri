@@ -28,6 +28,7 @@ class MockProductService {
 
 class MockCampaignService {
     applyCampaigns(): Observable<boolean> { return null };
+    getCampaignDetails( siteId: number, campaignId: number ): Observable<any> { return null };
 };
 
 class MockActivatedRoute {
@@ -123,9 +124,13 @@ describe( 'ProductComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'applyCampaign' ).and.stub();
+        spyOn( underTest, 'isECommerce' ).and.stub();
 
         const expectedShortedUrl = "shortedUrl";
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+
+        const campaign = { 'campaign' : 'campaign' };
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
 
         // when
         underTest.ngOnInit();
@@ -134,8 +139,9 @@ describe( 'ProductComponent', () => {
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
         expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect(underTest.shortedUrl).toBe(expectedShortedUrl);
+        expect( underTest.shortedUrl ).toBe( expectedShortedUrl );
         expect( underTest.applyCampaign ).not.toHaveBeenCalled();
+        expect( underTest.isECommerce ).toHaveBeenCalledWith( campaign );
     });
 
     it( 'Method ngOnInit SHOULD set correct product details and call applyCampaign WHEN API call is successful', () => {
