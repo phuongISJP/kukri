@@ -1,3 +1,4 @@
+import { CampaignClosureModule } from './campaign-closure/campaign-closure.module';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TopModule } from './top/top.module';
@@ -23,7 +24,8 @@ import { ProductFeedModule } from "./product-feed/product-feed.module";
         ReferralModule,
         AffiliationMassRestrictionModule,
         BiddingDetectionModule,
-        ProductFeedModule
+        ProductFeedModule,
+        CampaignClosureModule
     ],
     providers: [],
     declarations: [IstoolsComponent],
