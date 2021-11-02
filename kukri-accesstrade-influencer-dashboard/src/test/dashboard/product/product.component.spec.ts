@@ -249,7 +249,7 @@ describe( 'ProductComponent', () => {
         underTest.productDetails = initProductDetails();
         const expectedUrl: string = underTest.productDetails.landingUrl;
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedUrl) );
-        spyOn( underTest, 'share' ).and.stub;
+        spyOn( underTest, 'share' ).and.stub();
         spyOn( underTest, 'isCreative' ).and.returnValue( true );
 
         // when
@@ -263,7 +263,7 @@ describe( 'ProductComponent', () => {
         // given
         underTest.productDetails = initProductDetails();
         underTest.shortedUrl = 'shorterUrl';
-        spyOn( underTest, 'share' ).and.stub;
+        spyOn( underTest, 'share' ).and.stub();
         spyOn( underTest, 'isCreative' ).and.returnValue( false );
 
         // when
@@ -299,7 +299,7 @@ describe( 'ProductComponent', () => {
     it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
         // given
         underTest.productDetails = initProductDetails();
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
         underTest.downloadImage( );
@@ -316,7 +316,7 @@ describe( 'ProductComponent', () => {
         underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
         let expectedFileName = "image-123";
         let expectedFileExtension = "png";
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
         underTest.downloadImage( );
@@ -333,7 +333,7 @@ describe( 'ProductComponent', () => {
         underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
         let expectedFileName = "image-123";
         let expectedFileExtension = "jpg";
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
         underTest.downloadImage( );

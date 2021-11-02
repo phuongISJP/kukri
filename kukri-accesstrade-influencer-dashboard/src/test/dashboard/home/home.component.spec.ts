@@ -170,7 +170,7 @@ describe( 'HomeComponent', () => {
         const brandMap = { 'E-Commerce': ecommerceBrands, 'Financial': financialBrands, 'Others': othersBrands };
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '1' );
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue( Observable.of( brandMap ) );
-        spyOn( underTest, 'initScript' ).and.stub;
+        spyOn( underTest, 'initScript' ).and.stub();
 
         // when
         underTest.getCategoryCampaigns();

@@ -74,7 +74,7 @@ describe( 'SortDropDownComponent', () => {
         localStorageServiceSpyOn.withArgs(localStorageName.sortType).and.returnValue( sortTypeStorage );
         spyOn( underTest, 'getSortBy' ).withArgs(sortByStorage).and.returnValue( sortBy );
         spyOn( underTest, 'getSortType' ).withArgs(sortTypeStorage).and.returnValue( sortType );
-        spyOn( underTest, 'initSortUrlParameter').withArgs(sortBy, sortType).and.stub;
+        spyOn( underTest, 'initSortUrlParameter').withArgs(sortBy, sortType).and.stub();
 
         // when
         underTest.initSortElementFromLocalStorage();
