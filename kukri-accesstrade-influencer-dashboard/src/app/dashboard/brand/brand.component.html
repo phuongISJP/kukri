@@ -68,7 +68,7 @@
             </div>
             <div class="row mxm-2" *ngIf="creatives">
                 <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
-                    <a *ngIf="creative" [routerLink]="['/dashboard/details/', creative.documentId]" class="card h-100 d-block">
+                    <a *ngIf="creative" [routerLink]="" (click)="redirectTo(creative.documentId)" class="card h-100 d-block">
                         <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                 class="card-img"></div>
                         <div class="card-body py-0">

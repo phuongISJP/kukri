@@ -15,6 +15,7 @@ import {
     ApiService,
     AuthService,
     BankAccountService,
+    CacheService,
     CampaignService,
     CountryService,
     CreativeService,
@@ -89,7 +90,8 @@ import { SignInModule } from './sign-in/sign-in.module';
         CryptoService,
         ShorterUrlService,
         CreativeService,
-        FileService
+        FileService,
+        CacheService
     ],
     bootstrap: [AppComponent]
 })
