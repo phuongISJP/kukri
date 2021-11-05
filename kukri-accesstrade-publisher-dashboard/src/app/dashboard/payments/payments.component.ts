@@ -57,7 +57,6 @@ export class PaymentsComponent {
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
-        private localizationService: LocalizationService,
         private dialog: MatDialog) {
     }
 
