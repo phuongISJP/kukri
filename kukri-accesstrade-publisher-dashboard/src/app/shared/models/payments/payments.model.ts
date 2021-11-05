@@ -1,43 +1,28 @@
 export class Payment {
 
-    public rewardApprovedMonth: string;
-    public wht: number;
-    public vat: number;
-    public totalAmount: number;
-    public amount: number;
-    public unpaidAmount: number;
-    public paidAmount: number;
-    public status: string;
-    public paymentDate: string;
-    public isLastUnpaid: boolean;
-    public isLastPaid: boolean;
     public invoiceNumber: string;
+    public approvedMonth: string;
+    public rewardApproved: number;
+    public vat: number;
+    public wht: number;
+    public paidAmount: number;
+    public paidDate: string;
     public currency: string;
 
-    constructor(rewardApprovedMonth: string,
-            wht: number,
-            vat: number,
-            totalAmount: number,
-            amount: number,
-            unpaidAmount: number,
-            paidAmount: number,
-            status: string,
-            paymentDate: string,
-            isLastUnpaid: boolean,
-            isLastPaid: boolean,
-            invoiceNumber: string ) {
-        this.rewardApprovedMonth = rewardApprovedMonth;
+    constructor(invoiceNumber: string,
+        approvedMonth: string,
+        rewardApproved: number,
+        wht: number,
+        vat: number,
+        paidAmount: number,
+        paidDate: string,
+    ) {
         this.wht = wht;
-        this.totalAmount = totalAmount;
-        this.amount = amount;
-        this.unpaidAmount = unpaidAmount;
         this.paidAmount = paidAmount;
-        this.status = status;
-        this.paymentDate = paymentDate;
-        this.isLastUnpaid = isLastUnpaid;
-        this.isLastPaid = isLastPaid;
+        this.paidDate = paidDate;
         this.invoiceNumber = invoiceNumber;
         this.vat = vat;
+        this.approvedMonth = approvedMonth;
+        this.rewardApproved = rewardApproved;
     }
-
 }

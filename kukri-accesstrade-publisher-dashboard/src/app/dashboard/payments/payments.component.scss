@@ -1,0 +1,76 @@
+.separator{
+    display:flex;
+    align-items: center;
+    .line{
+        height: 1px;
+        flex: 1;
+        background-color: #e9e1e1;
+    }
+    .dot{
+        width:10px;
+        height:10px;
+        background-color: #f7cb11;
+        border-radius: 50%;
+    }
+}
+.inline-process{
+    display:flex;
+    justify-content: space-between;
+    
+}
+.progress{
+    margin: 0 7px;
+    width: 80%;
+}
+
+ul{
+    list-style-type: none;
+    padding: 0
+}
+ul li {
+    text-align: center;
+}
+ul .title-item{
+    padding: 0 5px;
+}
+.process-stage ul{
+    flex: 1
+}
+.alert-bank-account{
+    margin:  0 22px;
+    padding: 7px 0;
+}
+.panel-alert{
+    background-color: f5f0c7;
+}
+.csv-download-button {
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 2px;
+}
+
+.minimum-progress{
+    align-items: center;
+}
+@media screen and (max-width: 990px) {
+    .minimum-progress{
+        align-items: center;
+        width: 190px;
+    }
+}
+@media screen and (max-width: 990px) {
+    ul li {
+        text-align: center;
+        width: 120px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .search-button{
+        margin-top: 15px;
+    }
+}
+@media screen and (min-width: 990px) {
+    .bdright{
+        border-right: solid 1px #E0E0E0;
+    }
+}

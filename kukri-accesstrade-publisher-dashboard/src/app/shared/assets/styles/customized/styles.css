@@ -850,3 +850,34 @@ p .pr5 {
     margin-right: 30px;
   }
 }
+
+.script-container {
+    position: relative;
+}
+.script-container .fa-copy {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+}
+.scrollx-hide-scrollbar{
+  overflow-x: scroll;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollx-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.download-alert {
+  position: fixed;
+  width: 200px;
+  background-color: #FEEFEF;
+  border-color: #f3c3c7;
+  color: #E86666;
+  font-weight: bold;
+  text-align: center;
+  top: 80px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

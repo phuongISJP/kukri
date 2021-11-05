@@ -1,91 +1,209 @@
 <div class="page page-dashboard ng-scope">
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default panel-hovered panel-stacked mb20">
-                <div class="panel-body">
-                  <h3>{{"Payments" | translate}}</h3>
-                  <hr>
-                  <div *ngIf="errorMessage" class="alert alert-danger">*{{errorMessage}}</div>
-                  <div *ngIf="isFailed" class="alert alert-danger">{{"The action is failed." | translate}} {{"Please try again." | translate}}</div>
-                  <div *ngIf="hasReportedProblem" class="alert alert-danger" >{{"transReportedProblemMonth" | translate:{transReportedProblemMonth : (reportedProblemMonth | date: datePipeMonthFormat)} }}</div>
-                  <form role="form" class="form-horizontal ng-pristine ng-valid">
-                    <div class="form-group text-right">
-                      <span class="col-md-12 text-danger">*{{"payment_minimum_amount_request" | translate:{payment_minimum_amount_request : (paymentMinimumAmount | currency:publisherCurrency)} }}</span>
-                    </div>
-                    <div class="form-group">
-                      <label class="col-md-1 control-label">{{"Period" | translate}}</label>
-                      <div class="col-md-3">
-                        <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
-                      </div>
-                      <label class="col-md-1 control-label">{{"Invoice Number" | translate}}</label>
-                      <div class="col-md-4">
-                          <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="invoiceNumber">
-                      </div>
-                      <div class="col-md-1">
-                        <button class="btn btn-success mt5 w100-xs" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
-                      </div>
-
-                    </div>
-                    <div class="panel-body table-responsive static-table-scroll">
-                    <table class="table table-striped">
-
-                        <thead>
-                        <tr>
-                          <th class="text-center">
-                            <button class="btn btn-success hidden-xs" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
-                          </th>
-                          <th class="text-right">{{"Month" | translate}}</th>
-                          <th class="text-right">{{"Reward" | translate}}</th>
-                          <th class="text-left">{{"Invoice Number" | translate}}</th>
-                          <th class="text-right">{{"Total Amount" | translate}}</th>
-                          <th class="text-right">{{"VAT" | translate}}</th>
-                          <th class="text-right">{{"WHT" | translate}}</th>
-                          <th class="text-right">{{"Paid Amount" | translate}}</th>
-                          <th class="text-right">{{"Paid Date" | translate}}</th>
-                          <th class="text-right">{{"Status" | translate}}</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        <tr *ngFor="let payment of payments"> 
-                          <td class="text-center">
-                            <div class="ui-checkbox ui-checkbox-success" *ngIf="payment.status != paymentStatus.unpaid && payment.paidAmount > 0">
-                              <label class="ui-checkbox-inline">
-                                <input type="checkbox" (change)="toggleCheckItem(payment.invoiceNumber, $event)" >
-                                <span></span>
-                              </label>
-                            </div>
-                          </td>
-                          <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
-                          <td align="right">{{payment.amount | thousandsSeparator}}</td>
-                          <td align="left"><a routerLink="/dashboard/sites/reports/conversion/{{payment.invoiceNumber}}/{{payment.paymentDate}}">{{payment.invoiceNumber}}</a></td>
-                          <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
-                          <td align="right">{{payment.vat | thousandsSeparator}}</td>
-                          <td align="right">{{payment.wht | thousandsSeparator}}</td>
-                          <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
-                          <td align="right">
-                            <div *ngIf="payment.status == paymentStatus.paid || payment.status == paymentStatus.confirmed">{{payment.paymentDate | date: datePipeDateFormat}}</div>
-                          </td>
-                          <td align="right">
-                            <button type="button" *ngIf="payment.status != paymentStatus.unpaid" class="btn ion btn-icon-circle icon {{payment.status | paymentStatusIconClass}}" title="{{payment.status}}"></button>
-                          </td>
-                        </tr>
-                        </tbody>
-                        <tbody *ngIf="payments?.length == 0">
-                          <tr>
-                            <td colspan="7">{{"No payment data is available for this period." | translate}}</td>
-                          </tr>
-                        </tbody>
-                    </table>
-                    </div>
-                    <div class="row">
-                      <div class="visible-xs center">
-                        <button class="col-xs-12 btn btn-success" type="button" [disabled]="!isDownloadAllow" (click)="download()">{{"Download" | translate}}</button>
-                      </div>
-                    </div>
-                  </form>
+    <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
+        <div class="alert-bank-account">
+            <span style="color:#806839; font-size: 12px;">{{"Fill in your billing details to ensure prompt payments." | translate}} <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold" style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
+                <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
+                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
+                </button>
+            </span>
+        </div>
+    </div>
+    <div class="panel panel-default mb20 mini-box panel-hovered">
+        <div class="panel-heading">
+            <div class="row">
+                <div class="col-lg-8 col-md-4">
+                    <h4>{{"Payments" | translate}}</h4>
                 </div>
+                <div class="col-lg-2 col-md-4 bdright">
+                    <span class="text-bold" style="text-transform: none;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
+                    <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
+                    <span class="text-primary" style="font-size: 14px;">0.00</span>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <span class="text-bold" style="text-transform: none;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
+                    <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
+                    <div class="inline-process minimum-progress">
+                        <div class="text-primary" style="font-size: 14px;">{{confirmedRewardAmount | thousandsSeparator}}</div>
+                        <div class="progress mb0">
+                            <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass()"
+                                role="progressbar" [style.width.%]="getProgress()" aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
+                            </div>
+                        </div>
+                        <div class="text-primary" style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="clearfix">
+            <div>
+                <span class="mt0 text-bold">
+                    {{"PROCESS STAGES" | translate}} ({{publisherCurrency}})
+                </span>
+                <!-- <i class="fa fa-question-circle" aria-hidden="true"></i> -->
+                <div class="process-stage inline-process scrollx-hide-scrollbar">
+                    <ul>
+                        <li><a href="javascript:void(0);" (click)="showPopupRewardPendingDetails()">1,750.81 </a></li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Reward Pending for Approval" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">618.10</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Reward Pending for Merchant's Payment" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">215.86</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Pending for Invoice Confirmation" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">10.16</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot"  style="background-color: #3D50B6;"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Balance Forwarded from {Month}" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">15</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot" style="background-color: #4BB04F"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Reward Approved Last Month" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">0</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot" style="background-color: #4BB04F"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Reward Being Processed For Payment" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">0</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot" style="background-color: #4BB04F"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Reward Paid This Month" | translate}}</li>
+                    </ul>
+                    <ul>
+                        <li class="text-primary">25.16</li>
+                        <li>
+                            <div class="separator">
+                                <div class="line"></div>
+                                <div class="dot"  style="background-color: #3D50B6;"></div>
+                                <div class="line"></div>
+                            </div>
+                        </li>
+                        <li class="title-item">{{"Balance Forwarding To Next Month" | translate}}</li>
+                    </ul>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+    <div class="panel mb20 mini-box panel-hovered">
+        <div class="panel-heading">
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row form-group">
+                    <div class="col-md-5">
+                        <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
+                    </div>
+                    <div class="col-md-1"></div>
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="invoiceNumber" placeholder="{{'Invoice Number' | translate}}">
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-success w100-xs search-button right" type="button" (click)="searchPayments()">{{"Show Report" | translate}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="panel-body">
+            <div>
+                <span class="text-bold">{{"INVOICE LIST" | translate}}</span>
+                <button class="csv-download-button right">EXCEL</button>
+                <button class="csv-download-button right mr5">PDF</button>
+            </div>
+            <br/>
+            <div class="scrollx-hide-scrollbar">
+                <table class="table table-striped"  style="white-space: nowrap;">
+                    <thead>
+                        <tr>
+                            <th class="text-center">
+                                <label class="ui-checkbox-inline">
+                                    <input type="checkbox">
+                                    <span></span>
+                                </label>
+                            </th>
+                            <th class="text-left">{{"Invoice Number" | translate}}</th>
+                            <th class="text-right">{{"Approved Month" | translate}}</th>
+                            <th class="text-right">{{"Reward Approved" | translate}}</th>
+                            <th class="text-right">{{"VAT" | translate}}</th>
+                            <th class="text-right">{{"WHT" | translate}}</th>
+                            <th class="text-right">{{"Paid Amount" | translate}}</th>
+                            <th class="text-right">{{"Paid Date" | translate}}</th>
+                            </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let payment of payments"> 
+                            <td class="text-center">
+                                <label class="ui-checkbox-inline">
+                                    <input type="checkbox">
+                                    <span></span>
+                                </label>
+                            </td>
+                            <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails()">{{payment.invoiceNumber}}</a></td>
+                            <td align="right">{{payment.approvedMonth | date: datePipeMonthFormat}}</td>
+                            <td align="right">{{payment.rewardApproved | thousandsSeparator}}</td>
+                            <td align="right">{{payment.vat | thousandsSeparator}}</td>
+                            <td align="right">{{payment.wht | thousandsSeparator}}</td>
+                            <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
+                            <td align="right">{{payment.paidDate | date: datePipeDateFormat}}</td>
+                        </tr>
+                    </tbody>
+                    <tbody *ngIf="payments?.length == 0">
+                    <tr>
+                        <td colspan="7">{{"No payment data is available for this period." | translate}}</td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 </div>
+<alert [alertClassName]="'download-alert'" class="" [alertSwitch]="isFailed" messages="{{'Failed to download invoice' | translate }}"></alert>
 <loader [isLoaderVisible]="isLoading"></loader>
