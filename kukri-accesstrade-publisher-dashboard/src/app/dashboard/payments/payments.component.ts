@@ -50,6 +50,7 @@ export class PaymentsComponent {
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
+    isCheckedAll: boolean;
 
     isShowPopupInvoiceItem: boolean = false;
     constructor(
@@ -159,5 +160,14 @@ export class PaymentsComponent {
         } else {
             return 0;
         }
+    }
+
+    checkUncheckAll(event: any): void{
+        if(event.target.checked == true){
+            this.isCheckedAll = true;
+        }else{
+            this.isCheckedAll = false;
+        }
+        
     }
 }

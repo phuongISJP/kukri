@@ -52,6 +52,15 @@ ul .title-item{
 .minimum-progress{
     align-items: center;
 }
+.search-button{
+    padding: 6px 12px;
+}
+.table .ui-checkbox{
+    margin: 0;
+}
+.available-payments{
+    text-align: right;
+}
 @media screen and (max-width: 990px) {
     .minimum-progress{
         align-items: center;
@@ -62,6 +71,9 @@ ul .title-item{
     ul li {
         text-align: center;
         width: 120px;
+    }
+    .available-payments{
+        text-align: left;
     }
 }
 @media screen and (max-width: 768px) {

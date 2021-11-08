@@ -871,11 +871,13 @@ p .pr5 {
 
 .download-alert {
   position: fixed;
-  width: 200px;
+  width: 204px;
+  height:40px;
+  padding: 10px 14px;
   background-color: #FEEFEF;
   border-color: #f3c3c7;
   color: #E86666;
-  font-weight: bold;
+  font-weight: 400;
   text-align: center;
   top: 80px;
   left: 50%;

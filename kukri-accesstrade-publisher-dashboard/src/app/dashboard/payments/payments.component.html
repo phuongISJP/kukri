@@ -1,7 +1,8 @@
 <div class="page page-dashboard ng-scope">
+    <div class="mb20" style="font-weight: 500; font-size: 10px; line-height: 20px; text-transform: uppercase;"><span>{{"home" |translate}} </span> <span class="ion-android-arrow-forward"> </span><span class="text-primary"> {{"Payments" |translate}}</span></div>
     <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
         <div class="alert-bank-account">
-            <span style="color:#806839; font-size: 12px;">{{"Fill in your billing details to ensure prompt payments." | translate}} <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold" style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
+            <span style="color:#785F33; font-size: 12px;">{{"Fill in your billing details to ensure prompt payments." | translate}} <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold" style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
                 <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
                     <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
                 </button>
@@ -11,16 +12,16 @@
     <div class="panel panel-default mb20 mini-box panel-hovered">
         <div class="panel-heading">
             <div class="row">
-                <div class="col-lg-8 col-md-4">
+                <div class="col-lg-7 col-md-4">
                     <h4>{{"Payments" | translate}}</h4>
                 </div>
-                <div class="col-lg-2 col-md-4 bdright">
-                    <span class="text-bold" style="text-transform: none;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
+                <div class="col-lg-3 col-md-4 bdright available-payments">
+                    <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
                     <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
-                    <span class="text-primary" style="font-size: 14px;">0.00</span>
+                   <div><span class="text-primary" style="font-size: 14px;">0.00</span></div> 
                 </div>
                 <div class="col-lg-2 col-md-4">
-                    <span class="text-bold" style="text-transform: none;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
+                    <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
                     <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
                     <div class="inline-process minimum-progress">
                         <div class="text-primary" style="font-size: 14px;">{{confirmedRewardAmount | thousandsSeparator}}</div>
@@ -37,9 +38,7 @@
         <div class="panel-body">
             <div class="clearfix">
             <div>
-                <span class="mt0 text-bold">
-                    {{"PROCESS STAGES" | translate}} ({{publisherCurrency}})
-                </span>
+                <h6 ><span style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}})</span></h6> 
                 <!-- <i class="fa fa-question-circle" aria-hidden="true"></i> -->
                 <div class="process-stage inline-process scrollx-hide-scrollbar">
                     <ul>
@@ -164,10 +163,12 @@
                     <thead>
                         <tr>
                             <th class="text-center">
-                                <label class="ui-checkbox-inline">
-                                    <input type="checkbox">
-                                    <span></span>
-                                </label>
+                                <div class="ui-checkbox ui-checkbox-success">
+                                    <label class="ui-checkbox-inline">
+                                        <input type="checkbox" (change)="checkUncheckAll($event)">
+                                        <span></span>
+                                    </label>
+                                </div>
                             </th>
                             <th class="text-left">{{"Invoice Number" | translate}}</th>
                             <th class="text-right">{{"Approved Month" | translate}}</th>
@@ -181,10 +182,12 @@
                     <tbody>
                         <tr *ngFor="let payment of payments"> 
                             <td class="text-center">
-                                <label class="ui-checkbox-inline">
-                                    <input type="checkbox">
-                                    <span></span>
-                                </label>
+                                <div class="ui-checkbox ui-checkbox-success">
+                                    <label class="ui-checkbox-inline">
+                                        <input type="checkbox" [checked]="isCheckedAll">
+                                        <span></span>
+                                    </label>
+                                </div>
                             </td>
                             <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails()">{{payment.invoiceNumber}}</a></td>
                             <td align="right">{{payment.approvedMonth | date: datePipeMonthFormat}}</td>
