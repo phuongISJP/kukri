@@ -11,6 +11,16 @@
     </div>
     <div class="col-xs-12 pd20">
         <div class="col-sm-2 text-bold">
+            City
+        </div>
+        <div class="col-sm-3 col-md-2">
+            <ul class="no-padding">
+                <li *ngFor="let location of brandBiddingSettingsDetails.locations">{{location.city}}, {{location.country}}</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-xs-12 pd20">
+        <div class="col-sm-2 text-bold">
             Brand Keyword List
         </div>
         <div class="col-sm-3 col-md-2">

@@ -2,7 +2,11 @@ import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
-import { SettingsDetails, BrandBiddingSettingsDetails } from "../../../../app/shared/models/";
+import {
+    BrandBiddingSettingsDetails,
+    CityLocation,
+    SettingsDetails
+} from "../../../../app/shared/models/";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -198,7 +202,8 @@ describe('CampaignService Test', () => {
       // given
       const campaignId: number = 123;
       const url: string = '/v1/staff/campaigns/brand-bidding-detection/123';
-      const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false' );
+      const locations: CityLocation[] = [ new CityLocation( '', '', 1.11, 2.22 ) ];
+      const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', locations );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -215,20 +220,21 @@ describe('CampaignService Test', () => {
   it( 'Method upsertBrandBiddingDetectionSettingDetail SHOULD send correct conditions and return correct data WHEN called', () => {
       // given
       const campaignId: number = 123;
-      const keywords: string[] = ["nike", "puma"];
+      const keywords: string[] = [ "nike", "puma" ];
       const detectionStatus: string = "true";
+      const cities: string[] = [ "Tokyo", "Jakarta" ];
       const url: string = '/v1/staff/campaigns/brand-bidding-detection/upsert';
       const expected: boolean = true;
 
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
-      const actual = underTest.upsertBrandBiddingDetectionSettingDetail( campaignId, keywords,
+      const actual = underTest.upsertBrandBiddingDetectionSettingDetail( campaignId, keywords, cities,
               Boolean(JSON.parse(detectionStatus)));
 
       // then
       expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url,
-              { campaignId: campaignId, keywords: keywords, detectionStatus: true } );
+              { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: true } );
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       });

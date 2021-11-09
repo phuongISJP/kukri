@@ -3,15 +3,20 @@ import { ActivatedRoute, Router, Params } from "@angular/router";
 import { Observable, of, throwError } from 'rxjs'
 import { HttpErrorResponse } from "@angular/common/http";
 import {
+    BrandBiddingSettingsDetails,
+    CampaignNameAndCountryCode,
     CampaignService,
+    CityLocation,
+    Item,
     PermissionService,
-    BrandBiddingSettingsDetails
+    WorldCityDetails,
+    WorldCityDetailsService
 } from '../../../../app';
 import { BaseComponent } from 'src/app/istools/brand-bidding-detection/base-component';
 import { Response, ResponseOptions } from "@angular/http";
 
 class MockCampaignService {
-    getCampaignName( campaignId: number ): Observable<string> {
+    getCampaignNameAndCountryCode( campaignId: number ): Observable<CampaignNameAndCountryCode> {
         return null;
     }
 
@@ -30,23 +35,31 @@ class MockPermissionService {
     }
 };
 
+class MockWorldCityDetailsService {
+    getWorldCitiesAndCountries( city: string ): Observable<any> {
+        return null;
+    }
+};
+
 class MockRouter {
     navigate(): void { }
-}
+};
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
-}
+};
 
 describe( 'BaseComponent Test', () => {
     let underTest: BaseComponent;
     const mockCampaignService = new MockCampaignService();
     const mockPermissionService = new MockPermissionService();
+    const mockWorldCityDetailsService = new MockWorldCityDetailsService();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
     let mockActivatedParameter: ActivatedRoute;
     let mockCampaignParameter: CampaignService;
     let mockPermissionParameter: PermissionService;
+    let mockWorldCityDetailsParameter: WorldCityDetailsService;
     let mockRouterParameter: Router;
 
     const prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again. ';
@@ -61,23 +74,26 @@ describe( 'BaseComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: PermissionService, useValue: mockPermissionService },
+                { provide: WorldCityDetailsService, useValue: mockWorldCityDetailsService },
                 { provide: Router, useValue: mockRouter },
             ]
         });
     });
 
-    beforeEach( inject( [ActivatedRoute, CampaignService, PermissionService, Router],
+    beforeEach( inject( [ActivatedRoute, CampaignService, PermissionService, WorldCityDetailsService, Router],
         ( activatedRoute: ActivatedRoute,
             campaignService: CampaignService,
             permissionService: PermissionService,
+            worldCityDetailsService: WorldCityDetailsService,
             router: Router
         ) => {
             mockActivatedParameter = activatedRoute;
             mockCampaignParameter = campaignService;
             mockPermissionParameter = permissionService;
+            mockWorldCityDetailsParameter = worldCityDetailsService;
             mockRouterParameter = router;
             underTest = new BaseComponent( activatedRoute, campaignService,
-                    permissionService, router );
+                    permissionService, worldCityDetailsService, router );
         }) );
 
     it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit to true WHEN staff has permission', () => {
@@ -146,13 +162,16 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + '<br><br>' + expectedErrorMessage );
     } );
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and isNew flag is false', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name and country code is found and isNew flag is false', () => {
         // given
         const urlParams = { 'campaignId': 123 };
         underTest.isNew = false;
         mockActivatedParameter.params = of( urlParams );
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
-        spyOn( underTest, 'setKeywordDetails' ).and.stub();
+        const campaignName = 'campaignName';
+        const countryCode = 'SG';
+        const campaignNameAndCountryCode: CampaignNameAndCountryCode = new CampaignNameAndCountryCode( campaignName, countryCode );
+        spyOn( mockCampaignService, 'getCampaignNameAndCountryCode' ).and.returnValue( of( campaignNameAndCountryCode ) );
+        spyOn( underTest, 'setBrandBiddingDetectionSettingDetail' ).and.stub();
 
         // when
         underTest.loadCampaignDetails();
@@ -161,7 +180,32 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( 123 );
-        expect( underTest.setKeywordDetails ).toHaveBeenCalled();
+        expect( underTest.setBrandBiddingDetectionSettingDetail ).toHaveBeenCalled();
+        expect( underTest.selectedCities.length ).toBe( 0 );
+    });
+
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name and country code is found and isNew flag is true', () => {
+        // given
+        const urlParams = { 'campaignId': 123 };
+        underTest.isNew = true;
+        mockActivatedParameter.params = of( urlParams );
+        const campaignName = 'campaignName';
+        const countryCode = 'SG';
+        const campaignNameAndCountryCode: CampaignNameAndCountryCode = new CampaignNameAndCountryCode( campaignName, countryCode );
+        spyOn( mockCampaignService, 'getCampaignNameAndCountryCode' ).and.returnValue( of( campaignNameAndCountryCode ) );
+        spyOn( underTest, 'setBrandBiddingDetectionSettingDetail' ).and.stub();
+
+        // when
+        underTest.loadCampaignDetails();
+
+        // then
+        expect( underTest.errorMessage ).toBe( '' );
+        expect( underTest.campaignName ).toBe( 'campaignName' );
+        expect( underTest.campaignId ).toBe( 123 );
+        expect( underTest.setBrandBiddingDetectionSettingDetail ).not.toHaveBeenCalled();
+        expect( underTest.selectedCities.length ).toBe( 1 );
+        expect( underTest.selectedCities[0].name ).toBe( 'Singapore,Singapore' );
+        expect( underTest.selectedCities[0].value ).toBe( 'Singapore' );
     });
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number but getting campaign by id get error ', () => {
@@ -169,8 +213,8 @@ describe( 'BaseComponent Test', () => {
         const urlParams = { 'campaignId': 123 };
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
-        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( throwError( errorResponse ) );
-        spyOn( underTest, 'setKeywordDetails' ).and.stub();
+        spyOn( mockCampaignService, 'getCampaignNameAndCountryCode' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'setBrandBiddingDetectionSettingDetail' ).and.stub();
         spyOn( underTest, 'handleError' ).and.stub();
 
         // when
@@ -181,18 +225,23 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign Name not found ' + '<br><br>' + expectedErrorMessage );
     });
 
-    it( 'Method setKeywordDetails SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful and there is no error', () => {
+    it( 'Method setBrandBiddingDetectionSettingDetail SHOULD set correct data to BrandBiddingSettingsDetails WHEN API call is successful and there is no error', () => {
         // given
         const expectedBrandBiddingSettingDetails = initBrandBiddingSetting();
+        const cities: Item[] = [
+            new Item( 'Tokyo,Japan',  'Tokyo' ),
+            new Item( 'Jakarta,Indonesia',  'Jakarta' )
+        ];
         spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
         // when
-        underTest.setKeywordDetails();
+        underTest.setBrandBiddingDetectionSettingDetail();
 
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
         expect( underTest.brandBiddingSettingsDetails ).toEqual( expectedBrandBiddingSettingDetails );
+        expect( underTest.selectedCities ).toEqual( cities );
         expect( underTest.handleError ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
     });
@@ -204,7 +253,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( underTest, 'handleError' ).and.stub();
 
         // when
-        underTest.setKeywordDetails();
+        underTest.setBrandBiddingDetectionSettingDetail();
 
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
@@ -219,7 +268,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( underTest, 'handleError' ).and.stub();
 
         // when
-        underTest.setKeywordDetails();
+        underTest.setBrandBiddingDetectionSettingDetail();
 
         // then
         expect( mockCampaignService.getBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith( underTest.campaignId );
@@ -230,11 +279,17 @@ describe( 'BaseComponent Test', () => {
     it( 'Method submitBrandBiddingKeywords SHOULD set correct function WHEN called', () => {
         // given
         underTest.campaignId = 12;
-        let keywords: string[] = ['nike', 'adidas'];
+        let keywords: string[] = [ 'nike', 'adidas' ];
+        let selectedCities: Item[] = [
+            new Item( 'Tokyo,Japan', 'Tokyo' ),
+            new Item( 'Jakarta,Indonesia', 'Jakarta' )
+        ];
+        let cities: string[] = [ 'Tokyo', 'Jakarta' ];
         let detectionStatus: string = "true";
 
         underTest.brandBiddingSettingsDetails =
-            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [] );
+        underTest.selectedCities = selectedCities;
         spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
@@ -243,7 +298,7 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
-                underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
+                underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords, cities,
                 Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )));
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     });
@@ -251,11 +306,17 @@ describe( 'BaseComponent Test', () => {
     it( 'Method submitBrandBiddingKeywords SHOULD call handleError method WHEN error occurs', () => {
         // given
         underTest.campaignId = 12;
-        let keywords: string[] = ['nike', 'adidas'];
+        let keywords: string[] = [ 'nike', 'adidas' ];
+        let selectedCities: Item[] = [
+            new Item( 'Tokyo,Japan', 'Tokyo' ),
+            new Item( 'Jakarta,Indonesia', 'Jakarta' )
+        ];
+        let cities: string[] = [ 'Tokyo', 'Jakarta' ];
         let detectionStatus: string = "true";
 
         underTest.brandBiddingSettingsDetails =
-            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus );
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [] );
+        underTest.selectedCities = selectedCities;
         spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -264,14 +325,18 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
-            underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords,
+            underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords, cities,
             Boolean( JSON.parse( underTest.brandBiddingSettingsDetails.detectionStatus ) ) );
         expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + ' <br><br>' + expectedErrorMessage );
     });
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN called', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true' );
+        let locations: CityLocation[] = [
+            new CityLocation( 'Tokyo', 'Japan', 35.6897, 139.6922 ),
+            new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
+        ];
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations );
         underTest.inputKeyword = 'puma';
 
         // when
@@ -283,7 +348,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN given keyword has comma and newline', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true', [] );
         underTest.inputKeyword = 'nike, adidas \n puma';
 
         // when
@@ -295,7 +360,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method removeKeywords SHOULD remove all keywords WHEN called', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true', [] );
 
         // when
         underTest.removeKeywords();
@@ -304,41 +369,169 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.brandBiddingSettingsDetails.keywords ).toEqual( [] );
     });
 
-    it( 'Method isValid SHOULD return true WHEN detectionStatus is disabled ', () => {
+    it( 'Method isValid SHOULD return false WHEN isValidKeywords returns false and isValidCities returns true ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false' );
+        spyOn( underTest, 'isValidKeywords' ).and.returnValue( false );
+        spyOn( underTest, 'isValidCities' ).and.returnValue( true );
 
         // when
-        underTest.isValid();
+        const actual:boolean = underTest.isValid();
 
         // then
-        expect( underTest.isValid ).toBeTruthy();
+        expect( actual ).toBeFalsy();
+        expect( underTest.isValidKeywords ).toHaveBeenCalled();
+        expect( underTest.isValidCities ).not.toHaveBeenCalled();
     });
 
-    it( 'Method isValid SHOULD return true WHEN detectionStatus is disabled ', () => {
+    it( 'Method isValid SHOULD return false WHEN isValidKeywords returns true and isValidCities returns false ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false' );
+        spyOn( underTest, 'isValidKeywords' ).and.returnValue( true );
+        spyOn( underTest, 'isValidCities' ).and.returnValue( false );
 
         // when
-        underTest.isValid();
+        const actual:boolean = underTest.isValid();
 
         // then
-        expect( underTest.isValid ).toBeTruthy();
+        expect( actual ).toBeFalsy();
+        expect( underTest.isValidKeywords ).toHaveBeenCalled();
+        expect( underTest.isValidCities ).toHaveBeenCalled();
     });
 
-    it( 'Method isValid SHOULD return true WHEN detectionStatus is enabled AND length of keyword is greater than zero', () => {
+    it( 'Method isValid SHOULD return true WHEN isValidKeywords returns true and isValidCities returns true ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true' );
+        spyOn( underTest, 'isValidKeywords' ).and.returnValue( true );
+        spyOn( underTest, 'isValidCities' ).and.returnValue( true );
 
         // when
-        underTest.isValid();
+        const actual:boolean = underTest.isValid();
 
         // then
-        expect( underTest.isValid ).toBeTruthy();
+        expect( actual ).toBeTruthy();
+        expect( underTest.isValidKeywords ).toHaveBeenCalled();
+        expect( underTest.isValidCities ).toHaveBeenCalled();
+    });
+
+    it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is disabled ', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [] );
+
+        // when
+        const actual: boolean = underTest.isValidKeywords();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method isValidKeywords SHOULD return false WHEN detectionStatus is enabled AND length of keyword is zero ', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [] );
+
+        // when
+        const actual: boolean = underTest.isValidKeywords();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is enabled AND length of keyword is greater than zero', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [] );
+
+        // when
+        const actual: boolean = underTest.isValidKeywords();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method isValidCities SHOULD return true WHEN detectionStatus is disabled ', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'false', [] );
+
+        // when
+        const actual: boolean = underTest.isValidCities();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method isValidCities SHOULD return true WHEN detectionStatus is enabled AND length of cities is zero ', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [] );
+        underTest.selectedCities = [];
+
+        // when
+        const actual: boolean = underTest.isValidCities();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isValidCities SHOULD return true WHEN detectionStatus is enabled AND length of cities is greater than zero', () => {
+        // given
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [] );
+        underTest.selectedCities = [ new Item( 'Tokyo,Japan', 'Tokyo' ) ];
+
+        // when
+        const actual: boolean = underTest.isValidCities();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method loadCities SHOULD set correct data WHEN world city details is found', () => {
+        // given
+        const city = "kyo"
+        const worldCityDetails: WorldCityDetails[] = [
+            new WorldCityDetails( 'Tokyo,Japan', 'Tokyo' ),
+            new WorldCityDetails( 'Kyoto,Japan', 'Kyoto' )
+        ];
+        spyOn( mockWorldCityDetailsService, 'getWorldCitiesAndCountries' ).and.returnValue( of( worldCityDetails ) );
+
+        // when
+        underTest.loadCities( city );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockWorldCityDetailsService.getWorldCitiesAndCountries ).toHaveBeenCalledWith( city );
+        expect( underTest.cities.length ).toBe( 2 );
+        expect( underTest.cities[0].name ).toBe( 'Tokyo,Japan' );
+        expect( underTest.cities[0].value ).toBe( 'Tokyo' );
+        expect( underTest.cities[1].name ).toBe( 'Kyoto,Japan' );
+        expect( underTest.cities[1].value ).toBe( 'Kyoto' );
+    });
+
+    it( 'Method loadCities SHOULD call handleError WHEN error occurs', () => {
+        // given
+        const city = "kyo"
+        spyOn( mockWorldCityDetailsService, 'getWorldCitiesAndCountries' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.loadCities( city );
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.handleError ).toHaveBeenCalledWith( 'World city is not found ' + '<br><br>' + expectedErrorMessage );
+    });
+
+    it( 'Method onCityChanged SHOULD set correct data WHEN called', () => {
+        // given
+        const selectedCities: Item[] = [];
+
+        // when
+        underTest.onCityChanged( selectedCities );
+
+        // then
+        expect( underTest.selectedCities ).toBe( selectedCities );
     });
 
     function initBrandBiddingSetting(): BrandBiddingSettingsDetails {
-        const expectedBrandBiddingSettingDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true' );
+        const locations: CityLocation[] = [
+            new CityLocation( 'Tokyo', 'Japan', 35.6897, 139.6922 ),
+            new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
+        ];
+        const expectedBrandBiddingSettingDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations );
         return expectedBrandBiddingSettingDetails;
     }
 

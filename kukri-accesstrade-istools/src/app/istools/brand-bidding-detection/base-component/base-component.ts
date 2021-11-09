@@ -1,9 +1,27 @@
-import { ActivatedRoute, Router } from "@angular/router";
-import { HttpErrorResponse } from "@angular/common/http";
 import { OnInit } from "@angular/core";
-import { CampaignService, PermissionService } from "../../../shared/services/";
-import { newLineHtml, Permissions, statesBoolean, statusBooleanValues } from "../../../shared/constants/";
-import { BrandBiddingSettingsDetails } from "../../../shared/models/";
+import { HttpErrorResponse } from "@angular/common/http";
+import { ActivatedRoute, Router } from "@angular/router";
+import {
+    CampaignService,
+    PermissionService,
+    WorldCityDetailsService
+} from "../../../shared/services/";
+import {
+    cityElementId,
+    cityPlaceHolder,
+    defaultWorldCityDetails,
+    hasCityChildren,
+    hasSearchCityButton,
+    newLineHtml,
+    Permissions,
+    statesBoolean,
+    statusBooleanValues
+} from "../../../shared/constants/";
+import {
+    BrandBiddingSettingsDetails,
+    CampaignNameAndCountryCode,
+    Item
+} from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
 
@@ -25,7 +43,19 @@ export class BaseComponent implements OnInit {
     statusBooleanValues = statusBooleanValues;
     inputKeyword: string = '';
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
+    hasCityChildren: boolean = hasCityChildren;
+    selectedCities: Item[] = [];
+    cities: Item[] = [];
+    hasSearchCityButton: boolean = hasSearchCityButton;
+    cityElementId: string = cityElementId;
+    cityPlaceHolder: string = cityPlaceHolder;
+
+    constructor(
+        protected route: ActivatedRoute,
+        protected campaignService: CampaignService,
+        protected permissionService: PermissionService,
+        protected worldCityDetailsService: WorldCityDetailsService,
+        protected router: Router ) {
     }
 
     ngOnInit() {
@@ -50,28 +80,38 @@ export class BaseComponent implements OnInit {
             parameter => {
                 this.resetAll();
                 this.campaignId = parameter['campaignId'];
-
-                this.campaignService.getCampaignName( this.campaignId )
-                    .subscribe( ( campaignName: string ) => {
-                            this.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, [], statusBooleanValues.disable );
-                            this.campaignName = campaignName;
+                this.campaignService.getCampaignNameAndCountryCode( this.campaignId )
+                    .subscribe(
+                        campaignNameAndCountryCode => {
+                            this.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, [], statusBooleanValues.disable, [] );
+                            this.campaignName = campaignNameAndCountryCode.campaignName;
                             if ( !this.isNew ) {
-                                this.setKeywordDetails();
+                                this.setBrandBiddingDetectionSettingDetail();
+                            } else {
+                                this.selectedCities = defaultWorldCityDetails[ campaignNameAndCountryCode.countryCode ].map(
+                                    defaultWorldCity =>
+                                        new Item( defaultWorldCity.city + "," + defaultWorldCity.country,
+                                            defaultWorldCity.city )
+                                );
                             }
                             this.isLoading = false;
                         },
                         ( error: HttpErrorResponse ) => {
                             this.handleError( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                             this.isLoading = false;
-                        } )
+                        }
+                    )
             }
         )
     }
 
-    setKeywordDetails() {
+    setBrandBiddingDetectionSettingDetail() {
         this.campaignService.getBrandBiddingDetectionSettingDetail( this.campaignId )
             .subscribe(( response: BrandBiddingSettingsDetails ) => {
                 this.brandBiddingSettingsDetails = response;
+                this.selectedCities = this.brandBiddingSettingsDetails.locations.map(
+                        cityLocation => new Item( cityLocation.city + "," + cityLocation.country,
+                                cityLocation.city ) );
                 this.isLoading = false;
             },
             ( error: HttpErrorResponse ) => {
@@ -106,6 +146,7 @@ export class BaseComponent implements OnInit {
         this.campaignService.upsertBrandBiddingDetectionSettingDetail(
             this.campaignId,
             this.brandBiddingSettingsDetails.keywords,
+            this.selectedCities.map( selectedCity => selectedCity.value.toString() ),
             Boolean( JSON.parse( this.brandBiddingSettingsDetails.detectionStatus ) ) )
             .subscribe(() => {
                 this.isLoading = false;
@@ -139,9 +180,40 @@ export class BaseComponent implements OnInit {
     }
 
     isValid() {
+        return this.isValidKeywords() && this.isValidCities();
+    }
+
+    isValidKeywords() {
         return this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.disable
             || (this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.enable
                 && this.brandBiddingSettingsDetails.keywords.length > 0);
+    }
+
+    isValidCities() {
+        return this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.disable
+            || (this.brandBiddingSettingsDetails.detectionStatus == statusBooleanValues.enable
+                && this.selectedCities.length > 0);
+    }
+
+    loadCities( inputCondition: string ): void {
+        this.isLoading = true;
+        this.worldCityDetailsService.getWorldCitiesAndCountries( inputCondition )
+            .subscribe(
+                worldCitiesAndCountries => {
+                    this.cities = worldCitiesAndCountries.map(
+                        worldCityAndCounty => new Item( worldCityAndCounty.city, worldCityAndCounty.country ) 
+                    );
+                    this.isLoading = false;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `World city is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
+                }
+            );
+    }
+
+    onCityChanged( selectedCities: Item[] ): void {
+        this.selectedCities = selectedCities;
     }
 
     protected resetAll(): void {
