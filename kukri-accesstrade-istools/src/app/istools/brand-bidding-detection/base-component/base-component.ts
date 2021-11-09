@@ -201,7 +201,8 @@ export class BaseComponent implements OnInit {
             .subscribe(
                 worldCitiesAndCountries => {
                     this.cities = worldCitiesAndCountries.map(
-                        worldCityAndCounty => new Item( worldCityAndCounty.city, worldCityAndCounty.country ) 
+                        worldCityAndCounty => new Item( worldCityAndCounty.city + ',' + worldCityAndCounty.country,
+                                worldCityAndCounty.city )
                     );
                     this.isLoading = false;
                 },

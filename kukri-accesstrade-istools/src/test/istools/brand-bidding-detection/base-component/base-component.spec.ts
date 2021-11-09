@@ -483,8 +483,8 @@ describe( 'BaseComponent Test', () => {
         // given
         const city = "kyo"
         const worldCityDetails: WorldCityDetails[] = [
-            new WorldCityDetails( 'Tokyo,Japan', 'Tokyo' ),
-            new WorldCityDetails( 'Kyoto,Japan', 'Kyoto' )
+            new WorldCityDetails( 'Tokyo', 'Japan' ),
+            new WorldCityDetails( 'Kyoto', 'Japan' )
         ];
         spyOn( mockWorldCityDetailsService, 'getWorldCitiesAndCountries' ).and.returnValue( of( worldCityDetails ) );
 
