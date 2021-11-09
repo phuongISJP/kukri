@@ -52,8 +52,8 @@ describe( 'CampaignClosureComponent Test', () => {
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: CampaignService, useValue: mockCampaignService },
             ]
-        });
-    });
+        } );
+    } );
 
     beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService],
         ( countryService: CountryService,
@@ -61,7 +61,7 @@ describe( 'CampaignClosureComponent Test', () => {
             dateRangePickerService: DateRangePickerService,
             campaignService: CampaignService ) => {
             underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService );
-        }) );
+        } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
@@ -76,8 +76,8 @@ describe( 'CampaignClosureComponent Test', () => {
         // then
         expect( underTest.initCountryCode ).toHaveBeenCalled();
         expect( underTest.initDefaultCondition ).toHaveBeenCalled();
-        expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith(underTest.conditions.fromMonth, underTest.conditions.toMonth);
-    });
+        expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith( underTest.conditions.fromMonth, underTest.conditions.toMonth );
+    } );
 
     it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
         // given
@@ -92,7 +92,7 @@ describe( 'CampaignClosureComponent Test', () => {
         // then
         expect( underTest.selectedCountryCode ).toBe( 'countryCode' );
         expect( underTest.countries ).toEqual( countries );
-    });
+    } );
 
     it( "Method initCountryCode SHOULD set correct values for some variables WHEN error occurs", () => {
         // given
@@ -105,34 +105,32 @@ describe( 'CampaignClosureComponent Test', () => {
         // then
         expect( underTest.countries ).toEqual( [] );
         expect( underTest.selectedCountryCode ).toBe( "" );
-    });
+    } );
 
     it( 'Method initDefaultCondition SHOULD set data correctly WHEN called', () => {
         // given
-        const fromMonth = 'fromMonth';
-        const toMonth = 'toMonth';
-        spyOn( mockMomentService, 'getMonthMonthsBefore' ).and.returnValue( fromMonth );
-        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( toMonth );
-        
+        const lastMonth = 'lastMonth';
+        spyOn( mockMomentService, 'getMonthMonthsBefore' ).and.returnValue( lastMonth );
+
         // when
         underTest.initDefaultCondition();
 
         // then
-        expect( fromMonth ).toEqual( underTest.conditions.fromMonth );
-        expect( toMonth ).toEqual( underTest.conditions.toMonth );
-    });
+        expect( lastMonth ).toEqual( underTest.conditions.fromMonth );
+        expect( lastMonth ).toEqual( underTest.conditions.toMonth );
+    } );
 
     it( 'Method loadCampaigns SHOULD load campaigns correctly WHEN called', () => {
         // given
         const inputConditions = 'conditions';
-        const campaignNames = [new Item("campaign name", "")]
-        spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( of(campaignNames) );
-        
+        const campaignNames = [new Item( "campaign name", "" )]
+        spyOn( mockCampaignService, 'getCampaigns' ).and.returnValue( of( campaignNames ) );
+
         // when
-        underTest.loadCampaigns(inputConditions);
+        underTest.loadCampaigns( inputConditions );
 
         // then
         expect( campaignNames ).toEqual( underTest.campaignNames );
-    });
+    } );
 
-});
+} );

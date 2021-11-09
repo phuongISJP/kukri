@@ -25,5 +25,5 @@ import { CampaignClosureComponent } from './campaign-closure.component';
     providers: [CountryService, CampaignService],
     declarations: [CampaignClosureComponent],
     exports: [CampaignClosureComponent]
-})
+} )
 export class CampaignClosureModule { }
