@@ -94,7 +94,17 @@ ul .title-item{
     .bdright{
         border-right: solid 1px #E0E0E0;
     }
+    ::ng-deep .mat-typography{
+        width: 600px;
+    }
 }
 .panel-report .panel-body{
     padding: 0 22px;
+}
+::ng-deep .mat-typography {
+    .title{
+        display: flex!important;
+        flex-grow: 0;
+        align-items: flex-start;
+    }
 }

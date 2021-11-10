@@ -360,6 +360,8 @@
   "Validated Time":"承認日時",
   "Show":"表示",
   "Entries":"アイテム",
+  "Fill in your bank account details to ensure prompt payments":"報酬を受け取るためには、事前に銀行口座の詳細を入力してください.",
+  "Update details":"今すぐ詳細を更新 ",
 
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "提携済み",

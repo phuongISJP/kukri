@@ -361,7 +361,9 @@
   "Validated Time":"Waktu Divalidasi",
   "Show":"Tampilkan",
   "Entries":"Item",
-
+  "Fill in your bank account details to ensure prompt payments":"Isi detail rekening bank Anda untuk memastikan mempercepat proses pembayaran.",
+  "Update details":"Perbarui detail",
+  
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Campaign Afiliasi",
   "Failed to show affiliated campaigns.": "Tampilan campaign afiliasi tidak berhasil",

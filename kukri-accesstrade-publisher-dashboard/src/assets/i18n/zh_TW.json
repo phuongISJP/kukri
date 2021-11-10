@@ -360,6 +360,8 @@
   "Validated Time":"確認時間",
   "Show":"顯示",
   "Entries":"商品",
+  "Fill in your bank account details to ensure prompt payments":"請填寫銀行詳細資料以確保您可以收到獎金支付.",
+  "Update details":"編輯詳細資料",
 
    "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "已批准的品牌活動",

@@ -361,7 +361,8 @@
   "Validated Time":"ตรวจสอบเวลา",
   "Show":"แสดง",
   "Entries":"รายการ",
-
+  "Fill in your bank account details to ensure prompt payments":"กรอกรายละเอียดบัญชีธนาคารของคุณ เพื่อเตรียมพร้อมสำหรับการรับเงิน.",
+  "Update details":"อัปเดตรายละเอียด",
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "แคมเปญที่ได้รับการอนุมัติ",
   "Failed to show affiliated campaigns.": "การแสดงแคมเปญแอฟฟิลิเอทล้มเหลว",

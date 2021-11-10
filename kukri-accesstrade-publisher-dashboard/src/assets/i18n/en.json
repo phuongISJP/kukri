@@ -361,6 +361,8 @@
   "Validated Time":"Validated Time",
   "Show":"Show",
   "Entries":"Entries",
+  "Fill in your bank account details to ensure prompt payments":"Fill in your bank account details to ensure prompt payments.",
+  "Update details":"Update details",
   
   "__AFFILIATED CAMPAIGNS__": "affiliated-campaigns.component.html",
   "Affiliated Campaigns": "Affiliated Campaigns",

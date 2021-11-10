@@ -5,21 +5,17 @@ import {
     DateRangePickerService,
     MomentService,
     PaymentsService,
-    LocalizationService
 } from '../../shared/services';
 import {
     MinimumPaymentDetails,
     Payment,
-    PopupConfiguration
 } from '../../shared/models';
 import {
     datePipeMonthFormat,
     datePipeDateFormat,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
-    defaultPopupOptions
 } from '../../shared/constants'
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import { RewardPendingDetailsComponent } from './reward-pending-details/reward-pending-details.component';
