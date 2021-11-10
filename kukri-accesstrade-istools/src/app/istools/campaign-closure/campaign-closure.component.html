@@ -42,18 +42,18 @@
                 <label class="ui-radio-inline"> <input
                   type="radio" name="selectedCampaignClosureStatus"
                   value="{{campaignClosureStatus.validating}}"
-                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Validating"
+                  [(ngModel)]="conditions.selectedCampaignClosureStatus"> <span>{{"Validating"
                     | translate}}</span>
                 </label> <label class="ui-radio-inline"
                   *ngIf="hasApprovedAndPendingCountry()"> <input
                   type="radio" name="selectedCampaignClosureStatus"
                   value="{{campaignClosureStatus.approvedAndPendingForMerchantPayment}}"
-                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Approved
+                  [(ngModel)]="conditions.selectedCampaignClosureStatus"> <span>{{"Approved
                     and pending for merchant's payment" | translate}}</span>
                 </label> <label class="ui-radio-inline"> <input
                   type="radio" name="selectedCampaignClosureStatus"
                   value="{{campaignClosureStatus.closed}}"
-                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Closed"
+                  [(ngModel)]="conditions.selectedCampaignClosureStatus"> <span>{{"Closed"
                     | translate}}</span>
                 </label>
               </div>

@@ -155,8 +155,8 @@ export class CampaignClosureComponent implements OnInit {
 
     changeCountry( countryCode: any ) {
         this.selectedCountryCode = countryCode;
-        const selectedCampaignClosureStatus = this.selectedCampaignClosureStatus;
-        this.selectedCampaignClosureStatus = ( !this.hasApprovedAndPendingCountry()
+        const selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
+        this.conditions.selectedCampaignClosureStatus = ( !this.hasApprovedAndPendingCountry()
             && selectedCampaignClosureStatus === campaignClosureStatus.approvedAndPendingForMerchantPayment )
             ? campaignClosureStatus.validating : selectedCampaignClosureStatus;
     }
@@ -192,6 +192,7 @@ export class CampaignClosureComponent implements OnInit {
         this.setStatusToChange();
         this.setCurrentPageData();
         this.initCheckList();
+        this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
     }
 
     confirm() {
