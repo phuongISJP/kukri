@@ -231,7 +231,7 @@ export class CampaignClosureComponent implements OnInit {
     }
     private setStatusToChange() {
         this.statusToChange = this.hasApprovedAndPendingCountry()
-            ? ( this.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close )
+            ? ( this.conditions.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close )
             : statusToChanges.close;
     }
 
