@@ -51,8 +51,12 @@ export class PaymentsComponent {
     toMonth: string = "";
     invoiceNumber: string = "";
     isCheckedAll: boolean;
-
     isShowPopupInvoiceItem: boolean = false;
+    totalPaymentsCount: number = 0;
+    currentPageSize: number =  10;
+    currentPage: number = 1;
+    currentPageData: Payment[];
+    month: string = 'Month';
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -150,7 +154,7 @@ export class PaymentsComponent {
     }
 
     getProgress(): number {
-        if (0 < this.confirmedRewardAmount && this.confirmedRewardAmount < this.paymentMinimumAmount) {
+        if (this.confirmedRewardAmount > 0) {
             const percent = this.confirmedRewardAmount / this.paymentMinimumAmount * 100;
             if (percent > 5)
                 return percent;

@@ -3,10 +3,10 @@
     <div class="panel mb20 mini-box panel-hovered panel-alert" id="alert-bank-account">
         <div class="alert-bank-account">
             <span style="color:#785F33; font-size: 12px;">{{"Fill in your billing details to ensure prompt payments." | translate}} <a [routerLink]="['/dashboard/account-settings/bank-account/edit']" class="text-bold" style="text-decoration: underline; color:#806839">{{"Update details" | translate}}</a>
-                <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
-                    <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
-                </button>
             </span>
+            <button type="button" class="close" data-target="#alert-bank-account" data-dismiss="alert">
+                <span class="ion-android-close"></span>
+            </button>
         </div>
     </div>
     <div class="panel panel-default mb20 mini-box panel-hovered">
@@ -83,7 +83,7 @@
                                 <div class="line"></div>
                             </div>
                         </li>
-                        <li class="title-item">{{"Balance Forwarded from {Month}" | translate}}</li>
+                        <li class="title-item">{{"Balance Forwarded from" | translate:{month : month} }}</li>
                     </ul>
                     <ul>
                         <li class="text-primary">15</li>
@@ -105,7 +105,7 @@
                                 <div class="line"></div>
                             </div>
                         </li>
-                        <li class="title-item">{{"Reward Being Processed For Payment" | translate}}</li>
+                        <li class="title-item">{{"Reward Being Processed for Payment" | translate}}</li>
                     </ul>
                     <ul>
                         <li class="text-primary">0</li>
@@ -127,14 +127,14 @@
                                 <div class="line"></div>
                             </div>
                         </li>
-                        <li class="title-item">{{"Balance Forwarding To Next Month" | translate}}</li>
+                        <li class="title-item">{{"Balance Forwarding to Next Month" | translate}}</li>
                     </ul>
                 </div>
             </div>
             </div>
         </div>
     </div>
-    <div class="panel mb20 mini-box panel-hovered">
+    <div class="panel mb20 mini-box panel-hovered panel-report">
         <div class="panel-heading">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row form-group">
@@ -155,7 +155,7 @@
             <div>
                 <span class="text-bold">{{"INVOICE LIST" | translate}}</span>
                 <button class="csv-download-button right">EXCEL</button>
-                <button class="csv-download-button right mr5">PDF</button>
+                <button class="csv-download-button right">PDF</button>
             </div>
             <br/>
             <div class="scrollx-hide-scrollbar">
