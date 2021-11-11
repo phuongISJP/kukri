@@ -41,7 +41,8 @@
           <li *ngIf="isAffiliatedCampaign" [class.active]="selectedCampaignTab == campaignTab.customCreatives">
             <a href="javascript:;" (click)="showTab(campaignTab.customCreatives)">
               <i class="fa fa-gears">&nbsp;</i>
-              <span class="hidden-xs">{{"Custom Creatives" | translate}}</span>
+              <span class="hidden-xs" *ngIf="this.isCustomCreativeAvailable">{{"Custom Creatives" | translate}}</span>
+              <span class="hidden-xs" *ngIf="!this.isCustomCreativeAvailable">{{"Edit Creatives" | translate}}</span>
             </a>
           </li>
           <li *ngIf="isProductFeedAvailable" [class.active]="selectedCampaignTab == campaignTab.productFeed">
