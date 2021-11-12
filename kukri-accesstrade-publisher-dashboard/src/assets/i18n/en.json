@@ -545,6 +545,14 @@
   "Postback Error Count": "Postback Error Count",
   "Postback Time": "Postback Time",
   "Postback URL": "Postback URL",
+  "Conversions Occurred This Month": "Conversions Occurred This Month",
+  "Reward Approved Last Month": "Reward Approved Last Month",
+  "Show": "Show",
+  "entries": "entries",
+  "Validated Time": "Validated Time",
+  "All Status": "All Status",
+  "Showing {} to {} of {} entries": "Showing {{showFrom}} to {{showTo}} of {{allItemsCount}} entries",
+
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Creative Report",

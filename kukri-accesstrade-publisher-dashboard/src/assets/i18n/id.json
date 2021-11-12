@@ -544,6 +544,13 @@
   "Postback Error Count": "Hitungan Error Postback",
   "Postback Time": "Waktu Postback",
   "Postback URL": "URL Postback",
+  "Conversions Occurred This Month": "Konversi Terjadi Bulan Ini",
+  "Reward Approved Last Month": "Komisi Disetujui Bulan Lalu",
+  "Show": "Tampilkan",
+  "entries": "Item",
+  "Validated Time": "Waktu Divalidasi",
+  "All Status": "Semua Status",
+  "Showing {} to {} of {} entries": "Menampilkan {{showFrom}} sampai {{showTo}} dari {{allItemsCount}} entri",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",

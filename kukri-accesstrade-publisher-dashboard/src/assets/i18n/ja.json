@@ -544,6 +544,13 @@
   "Postback Error Count": "ポストバック送信エラー数",
   "Postback Time": "ポストバック送信時間",
   "Postback URL": "ポストバック送信URL",
+  "Conversions Occurred This Month": "今月の成果発生",
+  "Reward Approved Last Month": "先月承認済み",
+  "Show": "表示",
+  "entries": "アイテム",
+  "Validated Time": "承認日時",
+  "All Status": "すべてのステータス",
+  "Showing {} to {} of {} entries": "全{{allItemsCount}}件中　{{showFrom}}件から{{showTo}}件までを表示",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "クリエイティブレポート",
