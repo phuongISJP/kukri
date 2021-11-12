@@ -142,4 +142,45 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.locale.format).toBe('YYYY-MM-DD');
       expect(actual.date).toBe(expectedDate);
   });
+
+  it( 'Method generateMonthRangePickerCampaignClosureOptions SHOULD return correct options WHEN called', () => {
+      // given
+      const startDate = '2018-01-01';
+      const endDate = '2018-01-31';
+      const today = '2018-03-01';
+      const maxDate = '2018-05-01';
+      spyOn( momentService, 'getMoment' ).and.callFake( function() {
+          return moment( today );
+      } );
+      spyOn( momentService, 'getMomentOfAfterMonths' ).and.callFake( function() {
+          return moment( maxDate );
+      } );
+
+      // when
+      const actual = underTest.generateMonthRangePickerCampaignClosureOptions( startDate, endDate );
+
+      // then
+      expect( actual ).not.toBeNull();
+      const actualOptions = actual.options;
+      expect( actualOptions ).not.toBeNull();
+      expect( actualOptions.autoApply ).toBe( true );
+      expect( actualOptions.startDate.format() ).toBe( moment( startDate ).format() );
+      expect( actualOptions.endDate.format() ).toBe( moment( endDate ).format() );
+      expect( actualOptions.minDate.format() ).toBe( moment( reportMinDate ).format() );
+      expect( actualOptions.maxDate.format() ).toBe( moment( maxDate ).format() );
+      expect( actualOptions.dateLimit.days ).toBe( monthlyReportMaxDays );
+      expect( actualOptions.ranges['Last 12 months'][0].format() ).toBe( moment( '2017-04-01' ).format() );
+      expect( actualOptions.ranges['Last 12 months'][1].format() ).toBe( moment( today ).format() );
+      expect( actualOptions.ranges['This Year'][0].format() ).toBe( moment( '2018-01-01' ).format() );
+      expect( actualOptions.ranges['This Year'][1].format() ).toBe( moment( today ).format() );
+      expect( actualOptions.ranges['Last Year'][0].format() ).toBe( moment( '2017-01-01' ).format() );
+      expect( actualOptions.ranges['Last Year'][1].format() ).toBe( moment( '2017-12-31T23:59:59' ).format() );
+      expect( actualOptions.opens ).toBe( 'center' );
+      expect( actualOptions.buttonClasses ).toEqual( ['btn'] );
+      expect( actualOptions.format ).toBe( 'YYYY-MM' );
+      expect( actualOptions.separator ).toBe( ' ~ ' );
+      expect( actualOptions.locale.format ).toBe( 'MMM YYYY' );
+      expect( actualOptions.alwaysShowCalendars ).toBe( false );
+      expect( actual.range ).toBe( 'Jan 2018 ~ Jan 2018' );
+  } );
 });
