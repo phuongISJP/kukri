@@ -156,16 +156,6 @@ export class VouchersComponent implements OnInit {
         this.selectedType = selectedType;
     }
 
-    getProgress( remainDays: number ): number {
-        if ( remainDays <= 5 ) {
-            return 50;
-        } else if ( remainDays <= 100 ) {
-            return 75;
-        } else {
-            return 100;
-        }
-    }
-
     share( affiliateLink: string ) {
         this.ngNavigatorShareService.share( {
             title: '',
