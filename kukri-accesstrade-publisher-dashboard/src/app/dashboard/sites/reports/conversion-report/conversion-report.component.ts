@@ -52,7 +52,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         for (var i = 0; i < 250; i++) {
             let conversionSummary = new ConversionSummary();
             conversionSummary.completed = false;
-            conversionSummary.campaignName = "Nghia" + i;
+            conversionSummary.campaignName = "Campaign" + i;
             conversionSummary.transactionCount = 3;
             conversionSummary.customerType = "customerType1";
             conversionSummary.clickTimeCount = 3;
@@ -112,6 +112,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isPostbackEnabled: boolean = false;
     showFrom: number = 1;
     showTo: number = 10;
+    isDefaultResult: boolean = true;
     allItemsCount: number = this.conversionReportsTemp.length;
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup( 'Conversion Date' ),
@@ -183,6 +184,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
+        this.isDefaultResult = false;
 
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( conversionReportDetails: ConversionReportDetails ) => {

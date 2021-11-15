@@ -56,21 +56,21 @@
     </div>
 </div>
 <div class="col-md-12">
-    <div class="panel background mb20 table-responsive">
-        <div class="table-action">
+    <div *ngIf="!isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+    <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
+        <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
             <div class="show-option">
                 {{"Show" | translate}} <single-selector class="page-size-selector" name="pageSize" [selectedItem]="selectedPageSize" [itemGroups]="pageSizes" (onItemChanged)="onPageSizeChanged($event)"></single-selector> {{"entries" | translate}}
             </div>
             <div class="download">
-                <button (click)="exportConversionReportDataToCSV()"><i class="ion-archive"></i>&nbsp;Download</button>
+                <button (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;Download</button>
             </div>
         </div>
         <div class="panel-body table-responsive">
-            <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
-            <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-            <table *ngIf="currentPageData && currentPageData.length > 0" class="table table-hover">
+            <table class="table table-hover">
                 <thead>
-                  <tr class="top-border-grey">
+                  <tr>
                     <th class="text-left">
                         <mat-checkbox [checked]="allComplete" [indeterminate]="someComplete()" (change)="setAll($event.checked)">
                         </mat-checkbox>
@@ -85,52 +85,54 @@
                     <th class="text-left">{{"Status" | translate}}</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <ng-container *ngFor="let conversionSummary of currentPageData; let conversionIndex = index">
-                    <tr [class.clickable]="conversionSummary.conversionReports.length > 0" (click)="toggleConversion(conversionSummary)">
-                      <td class="text-left">
-                          <mat-checkbox [(ngModel)]="conversionSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
-                          </mat-checkbox>
-                      </td>
-                      <td class="text-left">{{conversionSummary.campaignName}}</td>
-                      <td class="text-left">{{conversionSummary.transactionCount}}</td>
-                      <td class="text-left">{{conversionSummary.customerType}}</td>
-                      <td class="text-left">{{conversionSummary.clickTimeCount}}</td>
-                      <td class="text-left">{{conversionSummary.conversionTimeCount}}</td>
-                      <td class="text-left">{{conversionSummary.validatedTimeCount}}</td>
-                      <td class="text-right">{{conversionSummary.reward | thousandsSeparator}}</td>
-                      <td class="text-left"></td>
-                    </tr>
-                    <ng-container *ngFor="let conversionReport of conversionSummary.conversionReports; let conversionReportIndex = index">
-                        <tr *ngIf="conversionSummary.expanded">
-                            <td class="text-left"></td>
-                            <td class="text-left"></td>
-                            <td class="text-left"><a href="javascript:void(0);" (click)="showConversionDetails()">{{conversionReport.verificationId}}</a></td>
-                            <td class="text-left">{{conversionReport.customerType}}</td>
-                            <td class="text-left">{{conversionReport.clickTime}}</td>
-                            <td class="text-left">{{conversionReport.conversionTime}}</td>
-                            <td class="text-left">{{conversionReport.confirmationTime}}</td>
-                            <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
-                            <td class="text-left">
-                                <button type="button" class="btn-status {{conversionReport.status | conversionStatusIconClass}}">{{conversionReport.status | translate}}</button>
-                            </td>
+                <ng-container *ngIf="currentPageData && currentPageData.length > 0">
+                    <tbody>
+                    <ng-container *ngFor="let conversionSummary of currentPageData; let conversionIndex = index">
+                        <tr [class.clickable]="conversionSummary.conversionReports.length > 0" (click)="toggleConversion(conversionSummary)">
+                        <td class="text-left">
+                            <mat-checkbox [(ngModel)]="conversionSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
+                            </mat-checkbox>
+                        </td>
+                        <td class="text-left">{{conversionSummary.campaignName}}</td>
+                        <td class="text-left">{{conversionSummary.transactionCount}}</td>
+                        <td class="text-left">{{conversionSummary.customerType}}</td>
+                        <td class="text-left">{{conversionSummary.clickTimeCount}}</td>
+                        <td class="text-left">{{conversionSummary.conversionTimeCount}}</td>
+                        <td class="text-left">{{conversionSummary.validatedTimeCount}}</td>
+                        <td class="text-right">{{conversionSummary.reward | thousandsSeparator}}</td>
+                        <td class="text-left"></td>
                         </tr>
+                        <ng-container *ngFor="let conversionReport of conversionSummary.conversionReports; let conversionReportIndex = index">
+                            <tr *ngIf="conversionSummary.expanded">
+                                <td class="text-left"></td>
+                                <td class="text-left"></td>
+                                <td class="text-left"><a href="javascript:void(0);" (click)="showConversionDetails()">{{conversionReport.verificationId}}</a></td>
+                                <td class="text-left">{{conversionReport.customerType}}</td>
+                                <td class="text-left">{{conversionReport.clickTime}}</td>
+                                <td class="text-left">{{conversionReport.conversionTime}}</td>
+                                <td class="text-left">{{conversionReport.confirmationTime}}</td>
+                                <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
+                                <td class="text-left">
+                                    <button type="button" class="btn-status {{conversionReport.status | conversionStatusIconClass}}">{{conversionReport.status | translate}}</button>
+                                </td>
+                            </tr>
+                        </ng-container>
                     </ng-container>
-                  </ng-container>
-                </tbody>
-                <tr class="report-bottom">
-                    <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
-                    <td colspan="6">
-                        <div class="pagination">
-                            <ng-pagination [totalItems]="totalConversionsCount"
-                                       [maxSize]="currentPageSize"
-                                       (pageChanged)="pageChanged($event)"
-                                       first-text="{{ firstText | translate }}"
-                                       last-text="{{ lastText | translate }}">
-                            </ng-pagination>
-                        </div>
-                    </td>
-                </tr>
+                    </tbody>
+                    <tr class="report-bottom">
+                        <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
+                        <td colspan="6">
+                            <div class="pagination">
+                                <ng-pagination [totalItems]="totalConversionsCount"
+                                        [maxSize]="currentPageSize"
+                                        (pageChanged)="pageChanged($event)"
+                                        first-text="{{ firstText | translate }}"
+                                        last-text="{{ lastText | translate }}">
+                                </ng-pagination>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
             </table>
         </div>
     </div>
