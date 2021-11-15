@@ -9,7 +9,7 @@
       </span>
     </span>
   </span>
-  <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search" data-toggle="dropdown" tabindex="0" readonly>
+  <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search" data-toggle="dropdown" [placeholder]="placeHolder" tabindex="0" readonly>
   <ul *ngIf="hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div *ngFor="let itemGroup of itemGroups">
       <li class="ui-select-choices-group">

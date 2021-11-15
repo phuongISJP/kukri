@@ -544,6 +544,13 @@
   "Postback Error Count": "Postback錯誤數",
   "Postback Time": "Postback日期",
   "Postback URL": "Postback網址",
+  "Conversions Occurred This Month": "本月發生的交易",
+  "Reward Approved Last Month": "上月已確認獎金",
+  "Show": "顯示",
+  "entries": "商品",
+  "Validated Time": "確認時間",
+  "All Status": "所有狀態",
+  "Showing {} to {} of {} entries": "共{{allItemsCount}}項　顯示第{{showFrom}}至{{showTo}}項結果",
 
    "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "素材報表",

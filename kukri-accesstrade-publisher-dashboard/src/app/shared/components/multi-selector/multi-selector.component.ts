@@ -11,6 +11,7 @@ export class MultiSelectorComponent {
     @Input() selectedItemGroup: Item[];
     @Input() maxItemNumber: number;
     @Input() hasChildren: boolean;
+    @Input() placeHolder: string = '';
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
     
     select(selectedItem: Item): void {
