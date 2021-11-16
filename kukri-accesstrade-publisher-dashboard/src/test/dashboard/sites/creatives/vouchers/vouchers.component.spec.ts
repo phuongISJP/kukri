@@ -226,7 +226,7 @@ describe( 'VouchersComponent Test: ', () => {
         const promos: Promo[] = [new Promo( 1, "imageUrl", "campaignName", "affiliateLink", [], "title", "description", "code", 3, new Date( '2021-09-20T01:00:00' ), new Date( '2021-09-20T05:00:00' ) )];
         let exportData: string[][] = [];
         exportData.push( promoCSVColumnNames );
-        exportData.push( ["1", "campaignName", "imageUrl", "affiliateLink", "", "title", "description", "code", "2021-09-20 01:00:00", "2021-09-20 05:00:00"] );
+        exportData.push( ["1", "campaignName", "imageUrl", "affiliateLink", "", "title", "description", "code", new Date( '2021-09-20T01:00:00' ).toString(), new Date( '2021-09-20T05:00:00' ).toString()] );
         spyOn( mockVoucherService, 'getPromos' ).and.returnValue( of( promos ) );
         spyOn( mockFileService, 'downloadCSVFile' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).withArgs( 'Image Url' ).and.returnValue( 'Image Url' )
