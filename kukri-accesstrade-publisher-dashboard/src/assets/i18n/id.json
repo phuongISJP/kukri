@@ -789,8 +789,6 @@
   "CAT-0006": "Makanan & Minuman",
   "Promo code": "Kode Promo",
   "NO CODE": "Tanpa Kode",
-  "Expires in {} DAYS": "Berakhir dalam {remainDays} hari",
-  "Expires in TODAY": "Berakhir hari ini",
   "Link copied": "Salin Tautan",
   "Image downloaded": "Gambar telah diunduh",
   "Share link": "Bagi Tautan",
@@ -802,11 +800,9 @@
   "Code": "Kode",
   "Title": "Judul",
   "Campaign Id": "ID Campaign",
-  "Expires in": "Berakhir dalam",
-  "Days": "Hari",
-  "TODAY": "Berakhir hari ini",
   "All": "Semua Kategori",
   "Creatives Menu": "Media Iklan",
   "Day": "Hari",
-  "Promo code copied": "Kode Promo Disalin"
+  "Promo code copied": "Kode Promo Disalin",
+  "Valid until": "Berlaku hingga"
 }

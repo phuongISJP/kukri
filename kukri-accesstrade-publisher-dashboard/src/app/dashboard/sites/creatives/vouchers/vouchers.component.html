@@ -60,23 +60,21 @@
                         <div class="col-md-11 col-xs-11 pd6 promo-left" [ngClass]="getHasCodeClass(promo.code)">
                             <div class="promo-code">{{promo.code ? promo.code : "NO CODE" | translate}}</div>
                             <div class="expired-part">
-                                <p class="ml10 ml8-xs expires-in">{{'Expires in' | translate}}</p>
+                                <p class="ml10 ml8-xs expires-in">{{'Valid until' | translate}}</p>
                                 <div class="progress expired-bar hidden-xs">
-                                    <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass(promo.remainDays)"
-                                        role="progressbar" [style.width.%]="getProgress(promo.remainDays)" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100">
-                                        <p class="expired-days" *ngIf="promo.remainDays > 0">{{promo.remainDays}} {{'Days' | translate | uppercase}}</p>
-                                        <p class="expired-days" *ngIf="promo.remainDays == 0">{{'TODAY' | translate}}</p>
+                                    <div class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass(promo.remainDays)"
+                                        role="progressbar" [style.width.%]="100" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
+                                        <p class="expired-days">{{promo.endDate | date:'MMM dd, yyyy'}}</p>
                                     </div>
                                 </div>
                                 <div class="visible-xs">
-                                    <p class="promo-remain" *ngIf="promo.remainDays > 1" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>{{promo.remainDays}} {{'Days' | translate | uppercase}}</b></p>
-                                    <p class="promo-remain" *ngIf="promo.remainDays == 1" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>1 {{'Day' | translate | uppercase}}</b></p>
-                                    <p class="promo-remain" *ngIf="promo.remainDays == 0" [ngClass]="promo.remainDays > 5 ? 'on-going' : 'ending-soon'"><b>{{'TODAY' | translate | uppercase}}</b></p>
+                                    <p class="promo-remain" [ngClass]="promo.remainDays >= 5 ? 'on-going' : 'ending-soon'"><b>{{promo.endDate | date:'MMM dd, yyyy'}}</b></p>
                                 </div>
                             </div>
+                            <div style="clear:both"></div>
                         </div>
                         <div class="col-md-1 col-xs-1 ml10-xs pd5 text-center">
-                            <i class="ion ion-ios-copy copy-icon" clip="{{promo.code}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()" [ngStyle]="{'color': promo.code ? '#464646' : '#919194'}"></i>
+                            <i class="ion ion-ios-copy copy-icon" clip="{{('Promo code' | translate) + ': ' + (promo.code ? promo.code : 'NO CODE' | translate) + '\n' + ('Valid until' | translate) + ': ' + (promo.endDate | date:'MMM dd, yyyy')}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()" [ngStyle]="{'color': promo.code ? '#464646' : '#919194'}"></i>
                         </div>
                     </div>
                 </div>

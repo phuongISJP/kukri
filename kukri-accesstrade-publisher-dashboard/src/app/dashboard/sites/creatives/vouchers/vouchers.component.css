@@ -297,6 +297,8 @@ img {
     
     .expired-part {
         padding: 6px;
+        padding-left: 0;
+        float: left;
     }
 
     .visible-xs {
@@ -321,6 +323,7 @@ img {
     .promo-code {
         margin-top: 2px;
         margin-left: 10px;
+        float: left;
     }
 }
 

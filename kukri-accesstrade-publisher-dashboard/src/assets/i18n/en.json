@@ -790,8 +790,6 @@
   "CAT-0006": "Food & Grocery",
   "Promo code": "Promo code",
   "NO CODE": "NO CODE",
-  "Expires in {} DAYS": "Expires in {remainDays} DAYS",
-  "Expires in TODAY": "Expires in TODAY",
   "Link copied": "Link copied",
   "Image downloaded": "Image downloaded",
   "Share link": "Share link",
@@ -803,11 +801,9 @@
   "Code": "Code",
   "Title": "Title",
   "Campaign Id": "Campaign Id",
-  "Expires in": "Expires in",
-  "Days": "Days",
-  "TODAY": "TODAY",
   "All": "All",
   "Creatives Menu": "Creatives",
   "Day": "Day",
-  "Promo code copied": "Promo code copied"
+  "Promo code copied": "Promo code copied",
+  "Valid until": "Valid until"
 }

@@ -790,8 +790,6 @@
   "CAT-0006": "Thực phẩm & Tạp hoá",
   "Promo code": "Mã giảm giá",
   "NO CODE": "KHÔNG CÓ MÃ",
-  "Expires in {} DAYS": "Hết hạn trong {remainDays} NGÀY",
-  "Expires in TODAY": "Hết hạn trong HÔM NAY",
   "Link copied": "Link đã được sao chép",
   "Image downloaded": "Hình ảnh đã được tải về",
   "Share link": "Chia sẻ link",
@@ -803,11 +801,9 @@
   "Code": "Mã giảm giá",
   "Title": "Tiêu đề",
   "Campaign Id": "ID Chiến dịch",
-  "Expires in": "Hết hạn trong",
-  "Days": "Ngày",
-  "TODAY": "HÔM NAY",
   "All": "Tất cả",
   "Creatives Menu": "Quảng cáo",
   "Day": "Ngày",
-  "Promo code copied": "Mã đã được sao chép"
+  "Promo code copied": "Mã đã được sao chép",
+  "Valid until": "Khả dụng tới"
 }
