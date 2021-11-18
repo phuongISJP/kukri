@@ -416,6 +416,7 @@
   "Text Link Code": "テキストリンクコード",
   "Banner Link Code": "バナーリンクコード",
   "Custom Creatives": "カスタムクリエイティブ",
+  "Edit Creatives": "クリエイティブ編集",
   "Text Links": "テキストリンク",
   "Banners": "バナー",
   "Clear Sub IDs": "サブIDをクリア",
@@ -788,8 +789,6 @@
   "CAT-0006": "食品",
   "Promo code": "クーポンコード",
   "NO CODE": "クーポンコード不要",
-  "Expires in {} DAYS": "あと{remainDays}日",
-  "Expires in TODAY": "本日最終日",
   "Link copied": "リンクはコピーされた",
   "Image downloaded": "画像はダウンロードされた",
   "Share link": "リンクをシェアする",
@@ -801,11 +800,9 @@
   "Code": "コード",
   "Title": "タイトル",
   "Campaign Id": "キャンペーンID",
-  "Expires in": "あと",
-  "Days": "日",
-  "TODAY": "本日最終日",
   "All": "すべてのタイプ",
   "Creatives Menu": "クリエイティブ",
   "Day": "日",
-  "Promo code copied": "クーポンコードがコピーされた"
+  "Promo code copied": "クーポンコードがコピーされた",
+  "Valid until": "有効期限"
 }

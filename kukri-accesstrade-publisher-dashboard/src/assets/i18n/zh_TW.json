@@ -416,6 +416,7 @@
   "Text Link Code": "文案推廣碼",
   "Banner Link Code": "圖片推廣碼",
   "Custom Creatives": "訂製素材",
+  "Edit Creatives": "編輯素材",
   "Text Links": "文案推廣碼",
   "Banners": "圖片",
   "Clear Sub IDs": "重設追蹤標籤",
@@ -788,8 +789,6 @@
   "CAT-0006": "美食",
   "Promo code": "優惠券",
   "NO CODE": "無需代碼",
-  "Expires in {} DAYS": "限時{remainDays}天",
-  "Expires in TODAY": "有效期最後一天",
   "Link copied": "已成功複製推廣網址",
   "Image downloaded": "已成功下載圖片",
   "Share link": "分享推廣網址",
@@ -801,11 +800,9 @@
   "Code": "代碼",
   "Title": "名稱",
   "Campaign Id": "品牌活動ID",
-  "Expires in": "限時",
-  "Days": "天",
-  "TODAY": "有效期最後一天",
   "All": "所有類型",
   "Creatives Menu": "素材",
   "Day": "天",
-  "Promo code copied": "已成功複製代碼"
+  "Promo code copied": "已成功複製代碼",
+  "Valid until": "有效期至"
 }
