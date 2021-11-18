@@ -1,18 +1,4 @@
 import { Injectable } from "@angular/core";
-import {
-    apiParamSeparator,
-    campaignInfluencersIntegrationSettingPath,
-    campaignNamePath,
-    campaignPath,
-    campaignReferralSettingPath,
-    campaignResultIdsPath,
-    campaignStatusesPath,
-    campaignTypesPath,
-    updateInfluencersIntegrationSettingPath,
-    upsertCampaignReferralSettingPath,
-    brandBiddingDetectionSettingPath,
-    upsertBrandBiddingDetectionSettingPath
-} from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
