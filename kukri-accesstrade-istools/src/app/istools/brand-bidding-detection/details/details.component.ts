@@ -1,6 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
-import { CampaignService, PermissionService } from "../../../shared/services/";
+import {
+    CampaignService,
+    PermissionService,
+    WorldCityDetailsService
+} from "../../../shared/services/";
 import { BaseComponent } from "../base-component/base-component";
 
 @Component( {
@@ -10,8 +14,13 @@ import { BaseComponent } from "../base-component/base-component";
 } )
 export class DetailsComponent extends BaseComponent {
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected permissionService: PermissionService, protected router: Router ) {
-        super( route, campaignService, permissionService, router );
+    constructor(
+            protected route: ActivatedRoute,
+            protected campaignService: CampaignService,
+            protected permissionService: PermissionService,
+            protected worldCityDetailsService: WorldCityDetailsService,
+            protected router: Router ) {
+        super( route, campaignService, permissionService, worldCityDetailsService, router );
         this.isDetailPage = true;
     }
 

@@ -14,6 +14,13 @@
         </div>
     </div>
     <div class="form-group col-xs-12">
+        <div class="col-sm-2 text-bold">City</div>
+        <div class="col-sm-4 col-md-3">
+            <multi-selector name="city" [itemGroups]="cities" [hasChildren]="hasCityChildren" [selectedItemGroup]="selectedCities.slice()" [hasSearchButton]="hasSearchCityButton" [elementId]="cityElementId" [placeHolder]="cityPlaceHolder" (onSearchItemGroup)="loadCities($event)" (onItemChanged)="onCityChanged($event)"></multi-selector>
+            <p *ngIf="!isValidCities()" class="text-danger text-right xsmall">Required</p>
+        </div>
+    </div>
+    <div class="form-group col-xs-12">
         <div class="col-sm-2 text-bold">Brand Keyword List</div>
         <div class="col-sm-4 col-md-3">
             <span *ngFor="let keyword of brandBiddingSettingsDetails.keywords; let index = index;">
@@ -33,7 +40,7 @@
         <div class="col-sm-2 text-bold">Keyword</div>
         <div class="col-sm-4 col-md-3">
             <textarea class="col-sm-4 form-control " [(ngModel)]="inputKeyword" [ngModelOptions]="{standalone: true}" ></textarea>
-            <p *ngIf="!isValid()" class="text-danger text-right xsmall">Required</p>
+            <p *ngIf="!isValidKeywords()" class="text-danger text-right xsmall">Required</p>
         </div>
         <div class="col-sm-2">
             <button type="button" [disabled]="!isEnableAddButton()" (click)="addKeyword()" class="btn btn-success float-left">Add</button>
