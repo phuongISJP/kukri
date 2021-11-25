@@ -42,7 +42,8 @@
         <div class="promo-detail">
             <div class="campaign" *ngIf="selectedPromoCategory == 'All'"><span [innerHtml]="promo.campaignName"></span> - {{getCategoriesName(promo.categoryIds)}}</div>
             <div class="campaign" *ngIf="selectedPromoCategory != 'All'"><span [innerHtml]="promo.campaignName"></span></div>
-            <mat-accordion>
+            <span class="title" *ngIf="!promo.description" [innerHtml]="promo.title | unescape | safeHtml"></span>
+            <mat-accordion *ngIf="promo.description">
                 <mat-expansion-panel class="expansion-panel" (opened)="panelOpenState[i] = true" (closed)="panelOpenState[i] = false">
                     <mat-expansion-panel-header class="title-description">
                         <mat-panel-title class="title">
@@ -64,17 +65,17 @@
                                 <div class="progress expired-bar hidden-xs">
                                     <div class="progress-bar progress-bar-success" [ngClass]="getProgressBarClass(promo.remainDays)"
                                         role="progressbar" [style.width.%]="100" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100">
-                                        <p class="expired-days">{{promo.endDate | date:'MMM dd, yyyy'}}</p>
+                                        <p class="expired-days">{{promo.endDate | customDate:'MMM DD, YYYY'}}</p>
                                     </div>
                                 </div>
                                 <div class="visible-xs">
-                                    <p class="promo-remain" [ngClass]="promo.remainDays >= 5 ? 'on-going' : 'ending-soon'"><b>{{promo.endDate | date:'MMM dd, yyyy'}}</b></p>
+                                    <p class="promo-remain" [ngClass]="promo.remainDays >= 5 ? 'on-going' : 'ending-soon'"><b>{{promo.endDate | customDate:'MMM DD, YYYY'}}</b></p>
                                 </div>
                             </div>
                             <div style="clear:both"></div>
                         </div>
                         <div class="col-md-1 col-xs-1 ml10-xs pd5 text-center">
-                            <i class="ion ion-ios-copy copy-icon" clip="{{('Promo code' | translate) + ': ' + (promo.code ? promo.code : 'NO CODE' | translate) + '\n' + ('Valid until' | translate) + ': ' + (promo.endDate | date:'MMM dd, yyyy')}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()" [ngStyle]="{'color': promo.code ? '#464646' : '#919194'}"></i>
+                            <i class="ion ion-ios-copy copy-icon" clip="{{('Promo code' | translate) + ': ' + (promo.code ? promo.code : 'NO CODE' | translate) + '\n' + ('Valid until' | translate) + ': ' + (promo.endDate | customDate:'MMM dd, yyyy')}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()"></i>
                         </div>
                     </div>
                 </div>

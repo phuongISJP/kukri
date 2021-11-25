@@ -18,7 +18,8 @@ import {
     SubIdErrorMessagesPipe,
     SafeHtmlPipe,
     DecodeStringPipe,
-    UnescapePipe
+    UnescapePipe,
+    CustomDatePipe
 } from '../pipes';
 
 @NgModule( {
@@ -40,7 +41,8 @@ import {
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
         DecodeStringPipe,
-        UnescapePipe],
+        UnescapePipe,
+        CustomDatePipe],
 
     exports: [
         RewardsPipe,
@@ -60,7 +62,8 @@ import {
         SubIdErrorMessagesPipe,
         SafeHtmlPipe,
         DecodeStringPipe,
-        UnescapePipe]
+        UnescapePipe,
+        CustomDatePipe]
 
 })
 
