@@ -75,7 +75,7 @@
                             <div style="clear:both"></div>
                         </div>
                         <div class="col-md-1 col-xs-1 ml10-xs pd5 text-center">
-                            <i class="ion ion-ios-copy copy-icon" clip="{{('Promo code' | translate) + ': ' + (promo.code ? promo.code : 'NO CODE' | translate) + '\n' + ('Valid until' | translate) + ': ' + (promo.endDate | date:'MMM dd, yyyy')}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()"></i>
+                            <i class="ion ion-ios-copy copy-icon" clip="{{('Promo code' | translate) + ': ' + (promo.code ? promo.code : 'NO CODE' | translate) + '\n' + ('Valid until' | translate) + ': ' + (promo.endDate | customDate:'MMM dd, yyyy')}}" title="{{'Copy code' | translate}}" (onClip)="onCopyPromoCode()"></i>
                         </div>
                     </div>
                 </div>
