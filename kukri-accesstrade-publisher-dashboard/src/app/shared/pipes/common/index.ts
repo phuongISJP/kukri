@@ -9,3 +9,4 @@ export * from './thousands-separator.pipe';
 export * from './safe-html.pipe';
 export * from './decode-string.pipe';
 export * from './unescape.pipe';
+export * from './custom-date.pipe';
