@@ -1,0 +1,78 @@
+<div class="col-md-12">
+    <div class="panel pd15 search-block">
+        <div>
+            <h4 class="mb5">{{"Campaigns" | translate | uppercase}}</h4>
+        </div>
+        <div>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                    <div class="row form-group">
+                        <div class="col-md-5">
+                            <input type="text" name="keyword" class="form-control" aria-invalid="false" [(ngModel)]="keyword">
+                        </div>
+                        <div class="col-md-5">
+                            <multi-checkbox name="category" placeHolder="{{'All Categories' | translate}}" [hasChildren]="hasCategoryChildren" [selectedItemGroup]="selectedCategories.slice()" [itemGroups]="categoryGroups" [maxItemNumber]="categoryGroups.length" (onItemChanged)="onCategoryChanged($event)"></multi-checkbox>
+                        </div>
+                        <!-- <div class="col-md-3">
+                            <multi-checkbox name="type" [selectedItem]="selectedTypes" [itemGroups]="types" (onItemChanged)="onTypeChanged($event)"></multi-checkbox>
+                        </div>
+                        <div class="col-md-2">
+                            <multi-checkbox name="country" [selectedItem]="selectedCountries" [itemGroups]="countries" (onItemChanged)="onCountryChanged($event)"></multi-checkbox>
+                        </div>
+                        -->
+                        <div class="col-md-2">
+                            <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
+                        </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div class="col-md-12 mt10">
+    <div class="panel">
+        <ul class= "campaign-tab">
+            <li><a href="#Recommended" class="active">{{"Recommended"| translate | uppercase}}<span class="promo-number">&nbsp;(240)</span></a></li>
+            <li><a href="#Available">{{"Available"| translate | uppercase}}<span class="promo-number">&nbsp;(29)</span></a></li>
+            <li><a href="#Applied">{{"Applied"| translate | uppercase}}<span class="promo-number">&nbsp;(54)</span></a></li>
+            <li><a href="#Affiliated">{{"Affiliated"| translate | uppercase}}<span class="promo-number">&nbsp;(54)</span></a></li>
+            <li><a href="#Rejected">{{"Rejected"| translate | uppercase}}<span class="promo-number">&nbsp;(102)</span></a></li>
+            <li><a href="#Paused">{{"Paused"| translate | uppercase}}<span class="promo-number">&nbsp;(1)</span></a></li>
+            <li><a href="#Terminated">{{"Terminated"| translate | uppercase}}<span class="promo-number">&nbsp;(360)</span></a></li>
+        </ul>
+
+        <ul class="m10">
+            <div *ngIf="countSelectedCampaign == '0'">{{"Select and apply the campaigns you are interested in"| translate}}</div>
+            <div *ngIf="countSelectedCampaign > 0">{{"You have selected"| translate}}  ('selectedCampaign') {{"campaigns"| translate}} 
+                <button class="btn btn-success mb5" type="button">{{"Apply All" | translate}}</button>
+            </div>
+        </ul>
+    </div>
+</div>
+<div class="col-md-12 mt10 control-label">
+    <h4 class="mb5">{{"Feature Campaigns of the Week"}}</h4>
+    <span></span>
+    <div class="col-md-2 col-xs-6 panel-body" *ngFor="let number of [0,1,2,3]; let i = index">
+        <div class="campaign-block bg-white ui-checkbox ui-checkbox-success text-right">
+            <label class="ui-checkbox-inline" (click)="CountSelectedCheckBox()" >
+            <input type="checkbox" class="campaign-checkbox">
+            <span>
+            <div class="mt3 campaign-logo">
+                <a href="javascript:void(0)">
+                    <img src="https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png">
+                </a>
+            </div>
+            <div class="col-md-12 col-xs-12 text-left category-name">Travel & Leisure</div>
+            <div class="col-md-12 col-xs-12 text-left campaign-name"> GSC Asset: Asakan Place Srinakrin BTS Grammy Award</div>
+
+            <div class="col-md-6 col-xs-6 text-left" >{{"Reward" | translate}}:</div>
+            <div class="col-md-6 col-xs-6 reward-value">10%</div>
+        </span>    
+        </label>
+            <button class="btn btn-success mt2 w100" type="button">{{"Apply now" | translate}}</button>
+        </div>
+    </div>
+</div>
+
+
+<loader [isLoaderVisible]="isLoading"></loader>
+<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
+<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedPromoCode" messages="{{'Promo code copied' | translate }}"></alert>

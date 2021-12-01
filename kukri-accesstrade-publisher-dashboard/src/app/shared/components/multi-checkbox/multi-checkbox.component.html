@@ -1,0 +1,51 @@
+<div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control" multiple="multiple"
+  tabindex="0" aria-invalid="false">
+  <span class="ui-select-match">
+    <span *ngFor="let selectedItem of selectedItemGroup">
+      <span style="margin-right: 3px;" class="ui-select-match-item btn btn-default btn-xs" tabindex="-1" type="button"
+        role="button">
+        <span class="close ui-select-match-close" role="button" tabindex="0"
+          (click)="remove(selectedItem)">&nbsp;x</span>
+        <span>
+          <span>{{selectedItem.name}}</span>
+        </span>
+      </span>
+    </span>
+  </span>
+  <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search" data-toggle="dropdown" tabindex="0"
+    readonly>
+  <ul *ngIf="hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+    <div *ngFor="let itemGroup of itemGroups">
+      <li class="ui-select-choices-group">
+        <div class="divider"></div>
+        <div class="ui-select-choices-group-label dropdown-header ui-checkbox ui-checkbox-success">
+          <label class="ui-checkbox-inline" (click)="select(itemGroup)">
+            <input type="checkbox" name="checkboxItems" value="{{itemGroup}}">
+            <span>
+              <a href="javascript:void(0)" (click)="select(itemGroup)">
+                {{itemGroup.name}}
+              </a>
+            </span>
+          </label>
+        </div>
+      </li>
+      <div class="ui-select-choices-row ui-checkbox ui-checkbox-success" role="button" tabindex="0"
+        *ngFor="let item of itemGroup.items">
+        <label class="ui-checkbox-inline" (click)="select(item)">
+          <input type="checkbox" name="checkboxItems" value="{{item}}">
+          <span>
+            <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(item)">
+              <div>{{item.name}}</div>
+            </a>
+          </span>
+        </label>
+      </div>
+    </div>
+  </ul>
+  <ul *ngIf="!hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
+    <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
+      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)"> {{itemGroup.name}}
+      </a>
+    </div>
+  </ul>
+</div>

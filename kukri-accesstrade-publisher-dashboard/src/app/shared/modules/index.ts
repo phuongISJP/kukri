@@ -13,3 +13,5 @@ export * from './tutorial-tooltip.module';
 export * from './tutorial-base.module';
 export * from './notifications.module';
 export * from './creative-links.module';
+export * from './multi-checkbox.module';
+export * from  './app-checkbox.module';

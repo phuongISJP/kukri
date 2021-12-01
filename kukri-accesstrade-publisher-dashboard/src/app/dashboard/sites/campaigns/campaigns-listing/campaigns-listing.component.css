@@ -1,0 +1,112 @@
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 13px 0px;
+    height: 45px;
+    width: 90%;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+ul::-webkit-scrollbar {
+    display: none;
+}
+
+li {
+    display: inline;
+    margin: 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+ul li a {
+    text-decoration: none;
+    padding: 14px;
+    font-size: 12px;
+    font-weight: bold;
+    color: inherit;
+}
+
+:host >>> .dropdown-select-button {
+    border: none;
+    border-bottom: 1px solid #E0E0E0;
+    box-shadow: none;
+    text-align: left;
+}
+
+ul a:hover {
+    border-bottom: 2px solid red;
+}
+
+.search-block {
+    padding: 15px 15px 0px 15px;
+}
+
+.active {
+    border-bottom: 2px solid red;
+}
+
+.search-button {
+    top: 6px;
+}
+
+.search-results {
+    padding-left: 0;
+    padding-right: 0;
+    float: left;
+}
+
+.panel-body{
+    padding: 5px;
+    box-shadow: rgb(0 0 0 / 30%);
+}
+
+.campaign-block {
+    padding: 10px;
+}
+
+.campaign-block:hover {
+    border: 2px solid #4CAF50;
+}
+
+.campaign-block div{
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.campaign-logo img{
+    width: 140px;
+    height: auto;
+}
+
+.campaign-logo {
+    -webkit-box-align:center;
+    -webkit-box-pack:center;
+    display:-webkit-box;
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+}
+
+.category-name{
+    margin-top: 8px;
+    text-overflow: ellipsis;
+    line-height: 20px;
+    color:#999;
+}
+
+.campaign-name {
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: bold;
+    color: inherit;
+    height: 130px;
+}
+
+.reward-value{
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.campaign-tab{
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+}
