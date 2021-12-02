@@ -1,21 +1,15 @@
-import { UnescapePipe } from '../../../../shared/pipes/common/unescape.pipe';
-import { LocalizationService } from '../../../../shared/services/common/localization.service';
-import { NgNavigatorShareService } from 'ng-navigator-share';
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
-import { campaignTabName, rewardType, campaignGroupName} from '../../../../shared/constants';
-import { Campaign, Reward, CampaignGroup } from '../../../../shared/models';
+import { campaignTabName,campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription} from '../../../../shared/constants';
+import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
     CampaignService,
     CampaignTabService,
-    SiteService,
+    MomentService,
     LocalStorageService,
     PublisherAccountService
 } from '../../../../shared/services';
-
-const maxNumberOfDocuments = 500;
-const startIndexInit = 1;
 
 @Component( {
     selector: 'app-campaigns-listing',
@@ -23,23 +17,26 @@ const startIndexInit = 1;
     styleUrls: ['./campaigns-listing.component.css']
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent{
+    campaignTab: any = campaignTab;
+    campaigns: Campaign[];
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
-
 
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
     countSelectedCampaign = 0;
     selectedCategories: ItemGroup[] = [];
     selectedTabName='';
-    hasMultipleCampaignGroup;
+    hasMultipleCampaignGroup=true;
     recommendedCampaigns: CampaignGroup[]= [];
-
+    campaignSingleGroups:CampaignGroup[]= [];
 
     campaignTabs: Item[];
+    campaignTabDescription:string='';
+    datePipeDateFormat: string = campaignDateFormat;
 
-    constructor( private campaignService: CampaignService,
+    constructor( private campaignService: CampaignService, private momentService: MomentService,
         protected campaignTabService: CampaignTabService, 
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
@@ -58,14 +55,19 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent{
     }
 
     changeTab( tabName: string ) {
-        console.log(tabName);
         this.isLoading = true;
         this.selectedTabName = tabName;
         if( this.selectedTabName == campaignTabName.recommended){
             this.hasMultipleCampaignGroup=true;
+            this.campaignTabDescription='';
         }else{
             this.hasMultipleCampaignGroup=false;
+            var selectedGroup = this.campaignSingleGroups.find( campaignGroup => campaignGroup.name == tabName );
+            this.campaigns = selectedGroup.campaigns;
+            this.campaignTabDescription=selectedGroup.description;
         }
+        this.countSelectedCampaign=0;
+        this.selectedCampaigns = {};
     }
 
     createCampaignTabItems() {
@@ -79,25 +81,34 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent{
         ]
     }
 
-    createCampaignsBy( totalCampaign: number ): Campaign[] {
-        let campaigns: Campaign[];
-        const campaign: Campaign = new Campaign( 1, 'GSC Asset: Asakan Place Srinakrin BTS Grammy Award' );
-        campaign.imageUrl = "https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png";
-        campaign.categories = [new Item( "Travel & Leisure", 1 )];
-        campaign.defaultRewards = [new Reward( 'id', 'name', 10, null, rewardType.cpaSales, null, null, true )];
-        for ( let i = 1; i < totalCampaign; i++ ) {
-            campaigns.push( campaign );
-        }
-        return campaigns;
-    }
-
     initializeCampaigns(){
         this.hasMultipleCampaignGroup=true;
         this.recommendedCampaigns= [
-            new CampaignGroup(campaignGroupName.featureCampaign, this.createCampaignsBy(4)),
-            new CampaignGroup(campaignGroupName.fastestCampaign, this.createCampaignsBy(3)),
-            new CampaignGroup(campaignGroupName.TopCampaign, this.createCampaignsBy(6)),
+            new CampaignGroup(campaignGroupName.featureCampaign, this.createTestCampaignsBy(4)),
+            new CampaignGroup(campaignGroupName.fastestCampaign, this.createTestCampaignsBy(3)),
+            new CampaignGroup(campaignGroupName.TopCampaign, this.createTestCampaignsBy(6)),
         ];
+        this.campaignSingleGroups = [
+            new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ),'' ),
+            new CampaignGroup( campaignTabName.applied, this.createTestCampaignsBy( 8 ), campaignTabDescription.applied ),
+            new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated),
+            new CampaignGroup( campaignTabName.rejected, this.createTestCampaignsBy( 6 ), campaignTabDescription.rejected ),
+            new CampaignGroup( campaignTabName.paused, this.createTestCampaignsBy( 1 ), campaignTabDescription.paused ),
+            new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ) , campaignTabDescription.terminated)
+        ];
+    }
 
+    createTestCampaignsBy( total: number ): Campaign[] {
+        var testDataCampaigns = [];
+        for ( var i = 0; i < total; i++ ) {
+            let testCampaign: Campaign = new Campaign( Math.random(), 'GSC Asset: Asakan Place Srinakrin BTS Grammy Award' );
+            testCampaign.imageUrl = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png';
+            testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+            testCampaign.affiliatedDate = new Date('2018-01-01 00:00:00');
+            testCampaign.appliedDate = new Date('2018-02-09 00:00:00');
+            testCampaign.rejectedDate = new Date('2018-06-06 00:00:00');
+            testDataCampaigns.push( testCampaign )
+        }
+        return testDataCampaigns;
     }
 }

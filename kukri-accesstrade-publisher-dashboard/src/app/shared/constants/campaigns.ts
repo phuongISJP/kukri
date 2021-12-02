@@ -110,3 +110,14 @@ export module campaignGroupName{
     export const fastestCampaign: string = 'Fastest Growing Campaigns';
     export const TopCampaign: string = 'Top Campaigns';
 }
+
+export const campaignDateFormat: string = 'MMM dd';
+
+
+export module campaignTabDescription{
+    export const applied: string = 'The campaigns which are waiting for approval';
+    export const affiliated: string = 'The campaigns which have been approved and ready for promotion now';
+    export const rejected: string = 'The campaigns which have been rejected';
+    export const paused: string = 'The campaigns which have been rejected';
+    export const terminated: string = 'The campaigns which have been rejected';
+}

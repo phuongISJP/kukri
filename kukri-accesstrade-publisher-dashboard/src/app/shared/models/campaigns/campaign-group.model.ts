@@ -1,12 +1,14 @@
 import { Campaign } from './campaign.model';
 
 export class CampaignGroup {
-    campaignGroupName: string;
+    name: string;
     campaigns: Campaign[];
+    description: string;
 
-    constructor( campaignGroupName: string, campaigns:Campaign[] ) {
-        this.campaignGroupName = campaignGroupName;
+    constructor( name: string, campaigns:Campaign[], description?:string ) {
+        this.name = name;
         this.campaigns = campaigns;
+        this.description = description;
     }
 }
 
