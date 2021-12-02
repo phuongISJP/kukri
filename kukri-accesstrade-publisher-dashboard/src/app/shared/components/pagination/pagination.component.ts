@@ -20,7 +20,7 @@ export class PaginationComponent implements OnInit {
     };
 
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
-    @Input( 'currentPage' ) currentPage: number;
+    currentPage: number;
     pageList: Array<number> = [];
     private totalItems: number;
     private pageSize: number;
