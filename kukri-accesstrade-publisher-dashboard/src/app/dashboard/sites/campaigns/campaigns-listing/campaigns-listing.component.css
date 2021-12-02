@@ -13,8 +13,8 @@ ul::-webkit-scrollbar {
     display: none;
 }
 
-li {
-    display: inline;
+.campaign-tab li {
+    display: inline !important;
     margin: 0;
     font-weight: bold;
     cursor: pointer;
@@ -33,6 +33,11 @@ ul li a {
     border-bottom: 1px solid #E0E0E0;
     box-shadow: none;
     text-align: left;
+}
+
+.campaign-number {
+    color: #555555;
+    font-weight: normal;
 }
 
 ul a:hover {

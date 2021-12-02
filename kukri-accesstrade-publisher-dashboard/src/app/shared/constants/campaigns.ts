@@ -94,3 +94,19 @@ export module campaignStatus {
     export const terminated: string = 'TERMINATED';
     export const running: string = 'RUNNING';
 };
+
+export module campaignTabName {
+    export const recommended: string = 'Recommended Campaigns';
+    export const available: string = 'Available';
+    export const applied: string = 'Applied';
+    export const affiliated: string = 'Affiliated';
+    export const rejected: string = 'Rejected';
+    export const paused: string = 'Paused';
+    export const terminated: string = 'Terminated';
+};
+
+export module campaignGroupName{
+    export const featureCampaign: string = 'Featured Campaigns of the Week';
+    export const fastestCampaign: string = 'Fastest Growing Campaigns';
+    export const TopCampaign: string = 'Top Campaigns';
+}
