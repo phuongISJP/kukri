@@ -386,4 +386,18 @@ describe('MomentService Test', () => {
       // then
       Assert.assertSame( expected, actual );
   });
+
+  it('Method addMonths SHOULD return correct date WHEN called', () => {
+    // given
+    const date: string = '2018-01';
+    const duration: number = 1;
+    const expectedDate = momentTz.parseZone("2018-02-01T00:00:00Z");
+
+    // when
+    const actual = underTest.addMonths(date, duration);
+
+    // then
+    expect(actual).not.toBeNull();
+    expect(actual.format()).toBe(expectedDate.format());
+});
 });

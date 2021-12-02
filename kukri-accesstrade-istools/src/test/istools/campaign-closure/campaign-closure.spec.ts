@@ -7,8 +7,13 @@ import {
     CampaignService,
     DateRangePickerService,
     CampaignClosureConditions,
-    Item
+    Item,
+    ItemValuesPipe,
+    CampaignClosureSummary,
+    CampaignClosure
 } from '../../../app';
+import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
+import { campaignClosureStatus, lastMonth, statusToChanges } from 'src/app/shared/constants/campaign-closure';
 
 class MockMomentService {
     getMonthToday(): string {
@@ -36,6 +41,27 @@ class MockCampaignService {
     }
 };
 
+class MockCampaignClosureService {
+    getPagingCampaignClosures(pagePath: string): Observable<any> {
+        return null;
+    }
+    getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any>{
+        return null;
+    }
+    getCampaignClosureSummary(conditions: CampaignClosureConditions): Observable<any>{
+        return null;
+    }
+    updateCampaignClosureStatus(campaignClosureIds: number[]): Observable<number> {
+        return null;
+    }
+};
+
+class MockItemValuesPipe {
+    transform(items: Item[], separator: string): string{
+        return null;
+    }
+};
+
 const countries = [{ code: "ID", name: "Indonesia", zoneId: "Asia/Jakarta" }, { code: "MY", name: "Malaysia", zoneId: "Asia/Kuala_Lumpur" }];
 describe( 'CampaignClosureComponent Test', () => {
     let underTest: CampaignClosureComponent;
@@ -43,6 +69,8 @@ describe( 'CampaignClosureComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockDateRangePickerService = new MockDateRangePickerService();
     const mockCampaignService = new MockCampaignService();
+    const mockCampaignClosureService = new MockCampaignClosureService();
+    const mockItemValuesPipe = new MockItemValuesPipe();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -51,16 +79,20 @@ describe( 'CampaignClosureComponent Test', () => {
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: DateRangePickerService, useValue: mockDateRangePickerService },
                 { provide: CampaignService, useValue: mockCampaignService },
+                { provide: CampaignClosureService, useValue: mockCampaignClosureService },
+                { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             ]
         } );
     } );
 
-    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService],
+    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService, CampaignClosureService, ItemValuesPipe],
         ( countryService: CountryService,
             momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
-            campaignService: CampaignService ) => {
-            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService );
+            campaignService: CampaignService,
+            campaignClosureService: CampaignClosureService,
+            itemValuesPipe: ItemValuesPipe ) => {
+            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
@@ -133,4 +165,131 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( campaignNames ).toEqual( underTest.campaignNames );
     } );
 
+    it( 'Method setPage SHOULD set data correctly WHEN called', () => {
+        // given
+        const campaignClosures = {"content":[]};
+        const expected = 1;
+        underTest.campaignClosurePages = {"1":"abc"}
+        spyOn( mockCampaignClosureService, 'getPagingCampaignClosures' ).and.returnValue( of(campaignClosures) );
+
+        // when
+        underTest.setPage( expected );
+
+        // then
+        expect( underTest.currentPage ).toBe( expected );
+        expect( underTest.campaignClosures ).toBe( campaignClosures.content );
+    } );
+
+    it( 'Method pageChanged SHOULD call set page and initCheckList WHEN called', () => {
+        // given
+        const event = { currentPage: 10 };
+        spyOn( underTest, 'setPage' ).and.stub();
+        spyOn( underTest, 'initCheckList' ).and.stub();
+
+        // when
+        underTest.pageChanged( event )
+
+        // then
+        expect( underTest.setPage ).toHaveBeenCalledWith( 10 );
+        expect( underTest.initCheckList ).toHaveBeenCalledWith();
+
+    } );
+
+    it( 'Method search SHOULD set data correctly WHEN called', () => {
+        // given
+        underTest.selectedCountryCode = 'MY';
+        let fromDate: string = "2021-11";
+        let toDate: string = "2021-11";
+        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
+        underTest.conditions = conditions;
+        
+        spyOn( mockItemValuesPipe, 'transform' ).and.returnValue( "1" );
+        const campaignClosures = {"content":[],"pages":{"1":"a"}};
+
+        const summary: CampaignClosureSummary = new CampaignClosureSummary();
+        const campaignClosureSummary = {"summary": summary,"currency":"MYR"};
+        spyOn( mockCampaignClosureService, 'getDefaultCampaignClosures' ).and.returnValue( of(campaignClosures));
+        spyOn( mockCampaignClosureService, 'getCampaignClosureSummary' ).and.returnValue( of(campaignClosureSummary));
+
+        // when
+        underTest.search();
+
+        // then
+        expect( underTest.selectedCampaignClosureStatus ).toBe( campaignClosureStatus.validating );
+        expect( underTest.conditions.countryCode ).toBe( 'MY' );
+        expect( underTest.conditions.selectedCampaigns ).toBe( "1" );
+        expect( underTest.campaignClosures ).toEqual( [] );
+        expect( underTest.campaignClosurePages ).toEqual( {"1":"a"} );
+        expect( underTest.totalItems ).toBe( 10 );
+        expect( underTest.campaignClosureSummary ).toEqual( summary );
+        expect( underTest.currencyCode ).toBe( 'MYR' );
+    } );
+
+    it( 'Method confirmPopup SHOULD call processUpdateStatus WHEN confirmed is true', () => {
+        // given
+        spyOn( underTest, 'processUpdateStatus' ).and.stub();
+
+        // when
+        underTest.confirmPopup( true )
+
+        // then
+        expect( underTest.processUpdateStatus ).toHaveBeenCalledWith();
+    } );
+
+    it( 'Method confirmPopup SHOULD set correct data and not call processUpdateStatus WHEN confirmed is false', () => {
+        // given
+        spyOn( underTest, 'processUpdateStatus' ).and.stub();
+
+        // when
+        underTest.confirmPopup( false )
+
+        // then
+        expect( underTest.processUpdateStatus ).not.toHaveBeenCalledWith();
+        expect( underTest.showCloseCampaignPopup ).toBe( false );
+        expect( underTest.showFinishValidatePopup ).toBe( false );
+    } );
+
+    it( 'Method processUpdateStatus SHOULD call search WHEN response is 200', () => {
+        // given
+        underTest.checkList = [true, true, false];
+        const campaignClosureItem1: CampaignClosure = new CampaignClosure(1, "2021-11", "2021-11", 1, "a");
+        const campaignClosureItem2: CampaignClosure = new CampaignClosure(2, "2021-11", "2021-11", 2, "a");
+        const campaignClosureItem3: CampaignClosure = new CampaignClosure(3, "2021-11", "2021-11", 3, "a");
+        const campaignClosures: CampaignClosure[] = [campaignClosureItem1, campaignClosureItem2, campaignClosureItem3];
+        underTest.campaignClosures = campaignClosures;
+        spyOn( mockCampaignClosureService, 'updateCampaignClosureStatus' ).and.returnValue( of(200));
+        spyOn( underTest, 'search' ).and.stub();
+
+        // when
+        underTest.processUpdateStatus()
+
+        // then
+        expect( underTest.search ).toHaveBeenCalledWith();
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.showCloseCampaignPopup ).toBe( false );
+        expect( underTest.showFinishValidatePopup ).toBe( false );
+    } );
+
+    it( 'Method processUpdateStatus SHOULD set correct data WHEN occurred error', () => {
+        // given
+        underTest.checkList = [true, true, false];
+        const campaignClosureItem1: CampaignClosure = new CampaignClosure(1, "2021-11", "2021-11", 1, "a");
+        const campaignClosureItem2: CampaignClosure = new CampaignClosure(2, "2021-11", "2021-11", 2, "a");
+        const campaignClosureItem3: CampaignClosure = new CampaignClosure(3, "2021-11", "2021-11", 3, "a");
+        const campaignClosures: CampaignClosure[] = [campaignClosureItem1, campaignClosureItem2, campaignClosureItem3];
+        underTest.campaignClosures = campaignClosures;
+        spyOn( mockCampaignClosureService, 'updateCampaignClosureStatus' ).and.returnValue( throwError( "" ));
+        spyOn( underTest, 'search' ).and.stub();
+
+        // when
+        underTest.processUpdateStatus()
+
+        // then
+        expect( underTest.search ).not.toHaveBeenCalledWith();
+        expect( underTest.isFailed ).toBe( true );
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.showCloseCampaignPopup ).toBe( false );
+        expect( underTest.showFinishValidatePopup ).toBe( false );
+    } );
 } );

@@ -1,0 +1,131 @@
+import { Injectable } from "@angular/core";
+import {
+    apiParamSeparator,
+    apiParamValueSeparator
+} from "../../constants";
+import { HttpResponse } from '@angular/common/http';
+import { Observable } from "rxjs";
+
+import {
+    CampaignClosureConditions
+} from '../../models';
+import { campaignClosurePath, campaignClosureSummaryPath } from "../../constants/campaign-closure";
+import { ApiService, MomentService } from "../common";
+
+
+/**
+ * Created by Nam.
+ */
+@Injectable()
+export class CampaignClosureService {
+    constructor(private apiService: ApiService,
+        private momentService: MomentService) { }
+
+    /**
+     * Get default campaign closures from Gurkha API.
+     * @returns {Observable<any>}
+     */
+    getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any> {
+        let parameters: string[] = [
+            `fromDate=${this.createDateParameterForMonths(conditions.fromMonth)}`,
+            `toDate=${this.createDateParameterForMonths(conditions.toMonth)}`,
+            `page=1&limit=10`
+        ];
+        if (conditions.countryCode) {
+            parameters.push(`countryCode=${conditions.countryCode}`);
+        }
+        if (conditions.selectedCampaignClosureStatus) {
+            parameters.push(`status=${conditions.selectedCampaignClosureStatus}`);
+        }
+        this.createCampaignIdsParameter(conditions.campaignIds, conditions.selectedCampaigns, parameters);
+        return this.apiService.getData(campaignClosurePath + `?${parameters.join(apiParamSeparator)}`);
+    }
+
+    /**
+     * Get paging campaign closures from Gurkha API.
+     * @returns {Observable<any>}
+     */
+    getPagingCampaignClosures(pagePath: string): Observable<any> {
+        return this.apiService.getData(pagePath);
+    }
+
+    /**
+     * Get campaign closure summary from Gurkha API.
+     * @returns {Observable<any>}
+     */
+    getCampaignClosureSummary (conditions: CampaignClosureConditions): Observable<any> {
+        let parameters: string[] = [
+            `fromDate=${this.createDateParameterForMonths(conditions.fromMonth)}`,
+            `toDate=${this.createDateParameterForMonths(conditions.toMonth)}`
+        ];
+        if (conditions.countryCode) {
+            parameters.push(`countryCode=${conditions.countryCode}`);
+        }
+        if (conditions.selectedCampaignClosureStatus) {
+            parameters.push(`status=${conditions.selectedCampaignClosureStatus}`);
+        }
+        this.createCampaignIdsParameter(conditions.campaignIds, conditions.selectedCampaigns, parameters);
+        return this.apiService.getData(campaignClosureSummaryPath + `?${parameters.join(apiParamSeparator)}`);
+    }
+
+    /**
+     * Update campaign closure status from Gurkha API.
+     * @param {campaignClosureIds} campaignClosureIds
+     * @returns {Observable<number>}
+     */
+    updateCampaignClosureStatus (campaignClosureIds: number[]): Observable<number> {
+        return this.apiService.postDataAndGetResponseStatus( `/v1/staff/campaign-closure/async-create`,
+            {
+                "actionType": "CLOSE_CAMPAIGN",
+                "ids": campaignClosureIds
+            }
+        );
+    }
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    encodeURIComponent(str: string): string {
+        return encodeURIComponent(str).replace(/[- _.!~*'()]/g, function (c) {
+            return '%' + c.charCodeAt(0).toString(16);
+        });
+    }
+
+    /**
+     * Create campaign IDs parameter
+     * @param {string} campaignIds - the campaign IDs
+     * @param {string} selectedCampaigns - the selected campaigns
+     * @param {string[]} parameters - the collected parameters
+     */
+    createCampaignIdsParameter(campaignIds: string, selectedCampaigns: string, parameters: string[]): void {
+        let formattedCampaignIds: string = '';
+        if (campaignIds && campaignIds.length > 0) {
+            formattedCampaignIds += campaignIds.replace(/\n/gi, apiParamValueSeparator);
+        }
+        if (selectedCampaigns && selectedCampaigns.length > 0) {
+            formattedCampaignIds += formattedCampaignIds.length > 0 ?
+                apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
+        }
+        if (formattedCampaignIds.length > 0) {
+            parameters.push(`campaignIds=${formattedCampaignIds}`);
+        }
+    }
+
+    /**
+     * Returns date parameter for month.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfMonths - number of months need to be added.
+     * @return encoded date with timezone
+     */
+    createDateParameterForMonths(date: string, numberOfMonths: number = 0) {
+        const dateTime = this.momentService.addMonths(date, numberOfMonths);
+        return this.encodeURIComponent(dateTime.format());
+    }
+
+    private createErrorResponse(errorMessage: string): HttpResponse<any> {
+        return new HttpResponse({ body: `{"errorMessage": "${errorMessage}"}` });
+    }
+}

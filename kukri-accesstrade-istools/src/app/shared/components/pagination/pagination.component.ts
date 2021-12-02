@@ -20,6 +20,9 @@ export class PaginationComponent implements OnInit {
     };
 
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
+    @Input( 'selectedPageNumber' ) set updateSelectedPage( selectedPage: number ){
+        this.selectedPage = selectedPage;
+    }
     currentPage: number;
     pageList: Array<number> = [];
     private totalItems: number;

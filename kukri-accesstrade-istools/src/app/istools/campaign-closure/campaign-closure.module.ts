@@ -1,5 +1,7 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
+
 import {
     BaseModule,
     DateRangePickerModule,
@@ -22,7 +24,7 @@ import { CampaignClosureComponent } from './campaign-closure.component';
         MultiSelectorModule,
         SingleAutocompleteModule,
         PipesModule],
-    providers: [CountryService, CampaignService],
+    providers: [CountryService, CampaignService, CampaignClosureService],
     declarations: [CampaignClosureComponent],
     exports: [CampaignClosureComponent]
 } )
