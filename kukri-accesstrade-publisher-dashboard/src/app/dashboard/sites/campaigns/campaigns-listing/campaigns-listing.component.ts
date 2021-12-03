@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
-import { Item, ItemGroup, localStorageName } from 'src/app';
+import { Item, ItemGroup } from 'src/app';
 import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription } from '../../../../shared/constants';
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
-    CampaignService,
     CampaignTabService,
-    MomentService,
     LocalStorageService,
     PublisherAccountService
 } from '../../../../shared/services';
