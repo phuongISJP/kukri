@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
-import { campaignTabName,campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription} from '../../../../shared/constants';
+import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription } from '../../../../shared/constants';
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
@@ -16,7 +16,7 @@ import {
     templateUrl: './campaigns-listing.component.html',
     styleUrls: ['./campaigns-listing.component.css']
 } )
-export class CampaignsListingComponent extends CampaignSearchBaseComponent{
+export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
     keyword: string;
@@ -27,46 +27,47 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent{
     categoryGroups: ItemGroup[] = [];
     countSelectedCampaign = 0;
     selectedCategories: ItemGroup[] = [];
-    selectedTabName='';
-    hasMultipleCampaignGroup=true;
-    recommendedCampaigns: CampaignGroup[]= [];
-    campaignSingleGroups:CampaignGroup[]= [];
+    selectedTabName = '';
+    hasMultipleCampaignGroup = true;
+    recommendedCampaigns: CampaignGroup[] = [];
+    campaignSingleGroups: CampaignGroup[] = [];
 
     campaignTabs: Item[];
-    campaignTabDescription:string='';
+    campaignTabDescription: string = '';
     datePipeDateFormat: string = campaignDateFormat;
 
-    constructor( private campaignService: CampaignService, private momentService: MomentService,
-        protected campaignTabService: CampaignTabService, 
+    constructor(
+        protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
-    super( campaignTabService , localStorageService, publisherAccountService);
-}
+        super( campaignTabService, localStorageService, publisherAccountService );
+    }
 
     ngOnInit() {
         this.createCampaignTabItems();
         this.selectedTabName = campaignTabName.recommended;
+        this.campaignTabDescription = campaignTabDescription.available;
         this.initializeCampaigns();
     }
 
     countSelectedCheckBox( i: number ) {
         this.selectedCampaigns[i] = !this.selectedCampaigns[i];
-        this.countSelectedCampaign = Object.keys(this.selectedCampaigns).filter(key => this.selectedCampaigns[key]).length;
+        this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
     }
 
     changeTab( tabName: string ) {
         this.isLoading = true;
         this.selectedTabName = tabName;
-        if( this.selectedTabName == campaignTabName.recommended){
-            this.hasMultipleCampaignGroup=true;
-            this.campaignTabDescription='';
-        }else{
-            this.hasMultipleCampaignGroup=false;
+        if ( this.selectedTabName == campaignTabName.recommended ) {
+            this.hasMultipleCampaignGroup = true;
+            this.campaignTabDescription = campaignTabDescription.available;
+        } else {
+            this.hasMultipleCampaignGroup = false;
             var selectedGroup = this.campaignSingleGroups.find( campaignGroup => campaignGroup.name == tabName );
             this.campaigns = selectedGroup.campaigns;
-            this.campaignTabDescription=selectedGroup.description;
+            this.campaignTabDescription = selectedGroup.description;
         }
-        this.countSelectedCampaign=0;
+        this.countSelectedCampaign = 0;
         this.selectedCampaigns = {};
     }
 
@@ -81,20 +82,20 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent{
         ]
     }
 
-    initializeCampaigns(){
-        this.hasMultipleCampaignGroup=true;
-        this.recommendedCampaigns= [
-            new CampaignGroup(campaignGroupName.featureCampaign, this.createTestCampaignsBy(4)),
-            new CampaignGroup(campaignGroupName.fastestCampaign, this.createTestCampaignsBy(3)),
-            new CampaignGroup(campaignGroupName.TopCampaign, this.createTestCampaignsBy(6)),
+    initializeCampaigns() {
+        this.hasMultipleCampaignGroup = true;
+        this.recommendedCampaigns = [
+            new CampaignGroup( campaignGroupName.featureCampaign, this.createTestCampaignsBy( 4 ) ),
+            new CampaignGroup( campaignGroupName.fastestCampaign, this.createTestCampaignsBy( 3 ) ),
+            new CampaignGroup( campaignGroupName.TopCampaign, this.createTestCampaignsBy( 6 ) ),
         ];
         this.campaignSingleGroups = [
-            new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ),'' ),
+            new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ), campaignTabDescription.available ),
             new CampaignGroup( campaignTabName.applied, this.createTestCampaignsBy( 8 ), campaignTabDescription.applied ),
-            new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated),
+            new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated ),
             new CampaignGroup( campaignTabName.rejected, this.createTestCampaignsBy( 6 ), campaignTabDescription.rejected ),
             new CampaignGroup( campaignTabName.paused, this.createTestCampaignsBy( 1 ), campaignTabDescription.paused ),
-            new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ) , campaignTabDescription.terminated)
+            new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ), campaignTabDescription.terminated )
         ];
     }
 
@@ -104,9 +105,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent{
             let testCampaign: Campaign = new Campaign( Math.random(), 'GSC Asset: Asakan Place Srinakrin BTS Grammy Award' );
             testCampaign.imageUrl = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png';
             testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
-            testCampaign.affiliatedDate = new Date('2018-01-01 00:00:00');
-            testCampaign.appliedDate = new Date('2018-02-09 00:00:00');
-            testCampaign.rejectedDate = new Date('2018-06-06 00:00:00');
+            testCampaign.affiliatedDate = new Date( '2018-01-01 00:00:00' );
+            testCampaign.appliedDate = new Date( '2018-02-09 00:00:00' );
+            testCampaign.rejectedDate = new Date( '2018-06-06 00:00:00' );
             testDataCampaigns.push( testCampaign )
         }
         return testDataCampaigns;

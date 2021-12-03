@@ -45,20 +45,18 @@
 </div>
 <div class="col-md-12">
     <div class="panel pd10">
-    <div *ngIf="campaignTabDescription==''">
-        <div *ngIf="countSelectedCampaign == '0'">{{"Select and apply the campaigns you are interested in"| translate}}</div>
+        <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
         <div class="row" *ngIf="countSelectedCampaign > 0">
-            <div class="col-md-2 pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div> 
-            <div class="col-md-1"><button class="btn btn-success" type="button">{{"Apply All" | translate}}</button></div>
+            <div class="col-md-2 pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
+            <div class="col-md-1"><button class="btn btn-success" type="button">{{"Apply All" | translate}}</button>
         </div>
-    </div>
-    <div *ngIf="campaignTabDescription!=''"> {{campaignTabDescription}}</div>
+        </div>
     </div>
 </div>
 <div *ngIf="hasMultipleCampaignGroup">
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
         <div class="col-md-12 mt10 control-label">
-            <h4 class="mb5">{{campaignsGroup.name}}</h4>
+            <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
             <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
                 <div class="col-md-2 col-xs-6 panel-body">
                     <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
@@ -74,8 +72,10 @@
                         <div class="col-md-12 col-xs-12 text-left category-name">{{campaign.categories | itemNames}}
                         </div>
                         <div class="col-md-12 col-xs-12 text-left campaign-name">{{campaign.name}}</div>
-                        <div class="col-md-8 col-xs-8 text-left">{{"Reward" | translate}}:</div>
-                        <div class="col-md-4 col-xs-4 text-right reward-value">10%</div>
+                        <div class="row">
+                            <div class="text-left">{{"Reward" | translate}}:</div>
+                            <div class="text-right reward-value">10%</div>
+                        </div>
                         <button class="btn btn-success my2 w100" type="button">{{"Apply Now" | translate}}</button>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
         <div *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
             <div class="col-md-2 col-xs-6 panel-body">
                 <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
-                    <div *ngIf="selectedTabName == 'Available'" class="ui-checkbox ui-checkbox-success text-right">
+                    <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
                             <input type="checkbox" class="campaign-checkbox"[(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
                             <span></span>
@@ -99,30 +99,34 @@
                     </div>
                     <div class="col-md-12 col-xs-12 text-left category-name">{{campaign.categories | itemNames}}</div>
                     <div class="col-md-12 col-xs-12 text-left campaign-name">{{campaign.name}}</div>
-                    <div class="col-md-8 col-xs-8 text-left">{{"Reward" | translate}}:</div>
-                    <div class="col-md-4 col-xs-4 text-right reward-value">10%</div>
+                    <div class="row">
+                        <div class="text-left">{{"Reward" | translate}}:</div>
+                        <div class="text-right reward-value">10%</div>
+                    </div>
                     <div *ngIf="selectedTabName == 'Available'">
                         <button class="btn btn-success w100" type="button">{{"Apply now" | translate}}</button>
                     </div>
-                    <div *ngIf="selectedTabName == 'Applied'">
-                        <div class="col-md-8 col-xs-8 text-left">{{"Applied on" | translate}}:</div>
-                        <div class="col-md-4 col-xs-4 text-right">{{campaign.appliedDate | date: datePipeDateFormat}}</div>
+                    <div *ngIf="selectedTabName == 'Applied'" class="row">
+                        <div class="text-left">{{"Applied On" | translate}}:</div>
+                        <div class="text-right">{{campaign.appliedDate | date: datePipeDateFormat}}</div>
                     </div>
                     <div *ngIf="selectedTabName == 'Affiliated'" class="text-center affiliated-link">
                         <a href="javascript:;">{{"Get Affiliated Link" | translate}}</a>
                     </div>
                     <div *ngIf="selectedTabName == 'Rejected'">
-                        <div class="col-md-8 col-xs-8 text-left">{{"Rejected on" | translate}}:</div>
-                        <div class="col-md-4 col-xs-4 text-right">{{campaign.rejectedDate | date: datePipeDateFormat}}</div>
+                        <div class="row">
+                            <div class="text-left">{{"Rejected On" | translate}}:</div>
+                            <div class="text-right">{{campaign.rejectedDate | date: datePipeDateFormat}}</div>
+                        </div>
                         <button class="btn btn-success w100" type="button">{{"Apply Again" | translate}}</button>
                     </div>
-                    <div *ngIf="selectedTabName == 'Paused'">
-                        <div class="col-md-8 col-xs-8 text-left">{{"Paused on" | translate}}:</div>
-                        <div class="col-md-4 col-xs-4 text-right">{{campaign.appliedDate | date: datePipeDateFormat}}</div>
+                    <div *ngIf="selectedTabName == 'Paused'" class="row">
+                        <div class="text-left">{{"Paused on" | translate}}:</div>
+                        <div class="text-right">{{campaign.appliedDate | date: datePipeDateFormat}}</div>
                     </div>
-                    <div *ngIf="selectedTabName == 'Terminated'">
-                        <div class="col-md-8 col-xs-8 text-left">{{"Terminated on" | translate}}:</div>
-                        <div class="col-md-4 col-xs-4 text-right">{{campaign.appliedDate | date: datePipeDateFormat}}</div>
+                    <div *ngIf="selectedTabName == 'Terminated'" class="row">
+                        <div class="text-left">{{"Terminated on" | translate}}:</div>
+                        <div class="text-right">{{campaign.appliedDate | date: datePipeDateFormat}}</div>
                     </div>
                 </div>
             </div>
