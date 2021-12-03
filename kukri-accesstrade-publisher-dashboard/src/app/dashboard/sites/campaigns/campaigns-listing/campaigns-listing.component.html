@@ -48,7 +48,7 @@
     <div *ngIf="campaignTabDescription==''">
         <div *ngIf="countSelectedCampaign == '0'">{{"Select and apply the campaigns you are interested in"| translate}}</div>
         <div class="row" *ngIf="countSelectedCampaign > 0">
-            <div class="col-md-2 pd5">{{"You have selected" | translate}} ({{countSelectedCampaign}}) {{"campaigns"| translate}}</div> 
+            <div class="col-md-2 pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div> 
             <div class="col-md-1"><button class="btn btn-success" type="button">{{"Apply All" | translate}}</button></div>
         </div>
     </div>

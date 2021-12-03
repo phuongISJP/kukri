@@ -805,5 +805,26 @@
   "Creatives Menu": "Quảng cáo",
   "Day": "Ngày",
   "Promo code copied": "Mã đã được sao chép",
-  "Valid until": "Khả dụng tới"
+  "Valid until": "Khả dụng tới",
+
+  "__CAMPAIGNS_LIST__": "campaigns-listing.component.html",
+  "All Categories":"Danh mục",
+  "All Countries":"Quốc gia",
+  "Multiple Categrories":"Nhiều danh mục",
+  "Paused":"Đã tạm dừng",
+  "Terminated":"Đã dừng",
+  "Featured Campaigns of the Week":"Chiến dịch nổi bật của tuần",
+  "Fastest Growing Campaigns":"Chiến dịch tăng nhanh nhất",
+  "Top Campaigns":"Top chiến dịch",
+  "Select and apply the campaigns you are interested in":"Chọn và đăng ký các chiến dịchbạn quan tâm",
+  "show_selected_campaign_count":"Bạn đã chọn ({{count_selected_campaign}}) chiến dịch",
+  "Apply All":"Đăng ký tất cả",
+  "The campaigns which are waiting for approval":"Chiến dịch đang chờ duyệt",
+  "The campaigns which have been approved and ready for promotion now":"Chiến dịch đã được duyệt và sẵn sàng cho quảng cáo ngay bây giờ",
+  "Get Affiliate Link":"Lấy link Affiliate",
+  "The campaigns which have been rejected":"Chiến dịch đã bị từ chối",
+  "The campaigns which have been paused":"Chiến dịch đã tạm dừng",
+  "Paused on":"Tạm dừng ngày",
+  "The campaigns which have been terminated":"Chiến dịch đã dừng",
+  "Terminated on":"Dừng ngày"
 }

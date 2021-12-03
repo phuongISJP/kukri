@@ -805,5 +805,26 @@
   "Creatives Menu": "Creatives",
   "Day": "Day",
   "Promo code copied": "Promo code copied",
-  "Valid until": "Valid until"
+  "Valid until": "Valid until",
+
+  "__CAMPAIGNS_LIST__": "campaigns-listing.component.html",
+  "All Categories":"All Categories",
+  "All Countries":"All Countries",
+  "Multiple Categories":"Multiple Categories",
+  "Paused":"Paused",
+  "Terminated":"Terminated",
+  "Featured Campaigns of the Week":"Featured Campaigns of the Week",
+  "Fastest Growing Campaigns":"Fastest Growing Campaigns",
+  "Top Campaigns":"Top Campaigns",
+  "Select and apply the campaigns you are interested in":"Select and apply the campaigns you are interested in",
+  "show_selected_campaign_count": "You have selected ({{count_selected_campaign}}) campaigns",
+  "Apply All":"Apply All",
+  "The campaigns which are waiting for approval":"The campaigns which are waiting for approval",
+  "The campaigns which have been approved and ready for promotion now":"The campaigns which have been approved and ready for promotion now",
+  "Get Affiliate Link":"Get Affiliate Link",
+  "The campaigns which have been rejected":"The campaigns which have been rejected",
+  "The campaigns which have been paused":"The campaigns which have been paused",
+  "Paused on":"Paused on",
+  "The campaigns which have been terminated":"The campaigns which have been terminated",
+  "Terminated on":"Terminated on"
 }
