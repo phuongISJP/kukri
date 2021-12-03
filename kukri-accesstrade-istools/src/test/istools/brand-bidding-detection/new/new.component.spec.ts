@@ -3,7 +3,8 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from 'rxjs'
 import {
     CampaignService,
-    PermissionService
+    PermissionService,
+    WorldCityDetailsService
 } from '../../../../app';
 import { NewComponent } from 'src/app/istools/brand-bidding-detection/new/new.component';
 
@@ -16,6 +17,9 @@ class MockPermissionService {
     }
 };
 
+class MockWorldCityDetailsService{
+}
+
 class MockRouter {
 }
 
@@ -27,6 +31,7 @@ describe( 'Component: NewComponent test', () => {
     const mockActivatedRoute = new MockActivatedRoute();
     const mockCampaignService = new MockCampaignService();
     const mockPermissionService = new MockPermissionService();
+    const mockWorldCityDetailsService = new MockWorldCityDetailsService();
     const mockRouter = new MockRouter();
 
     beforeEach(() => {
@@ -35,6 +40,7 @@ describe( 'Component: NewComponent test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: PermissionService, useValue: mockPermissionService },
+                { provide: WorldCityDetailsService, useValue: mockWorldCityDetailsService },
                 { provide: Router, useValue: mockRouter }
             ]
         });
