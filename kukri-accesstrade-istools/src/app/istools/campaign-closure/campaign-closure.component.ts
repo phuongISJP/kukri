@@ -5,7 +5,7 @@ import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
     CampaignService,
-    CountryService, DateRangePickerService, MomentService,
+    CountryService, DateRangePickerService, LocalizationService, MomentService, StaffAccountService,
 } from '../../shared/services';
 import {
     hasCampaignChildren,
@@ -13,7 +13,13 @@ import {
     campaignPlaceHolder,
     campaignElementId,
     tablePageSizes,
-    apiParamValueSeparator
+    apiParamValueSeparator,
+    conversionPopupTitleOptions,
+    conversionPopupActionsButtonClass,
+    defaultPopupActionsButtonName,
+    conversionUpdateMessages,
+    conversionUpdateEmailParamNames,
+    conversionLocalizationMessages
 } from '../../shared/constants';
 import {
     CampaignClosureConditions,
@@ -24,6 +30,7 @@ import {
 import { forkJoin } from "rxjs";
 import { ItemValuesPipe } from 'src/app/shared/pipes/common/item-values.pipe';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-campaign-closure',
@@ -65,6 +72,10 @@ export class CampaignClosureComponent implements OnInit {
     checkList: boolean[] = [];
     isAllChecked: boolean = false;
     campaignClosurePages: Record<string, string>;
+    email: string;
+    emailCheckPopupConfiguration = new PopupConfiguration();
+    isShowEmailCheckPopup: boolean = false;
+    pendingForMerchantPaymentConfigurations: PendingForMerchantPaymentConfiguration[] = [];
 
     constructor(
         private countryService: CountryService,
@@ -72,12 +83,15 @@ export class CampaignClosureComponent implements OnInit {
         private dateRangePickerService: DateRangePickerService,
         private campaignService: CampaignService,
         private campaignClosureService: CampaignClosureService,
-        protected itemValuesPipe: ItemValuesPipe) { }
+        protected itemValuesPipe: ItemValuesPipe,
+        protected staffAccountService: StaffAccountService,
+        protected localizationService: LocalizationService) { }
 
     ngOnInit(): void {
         this.initCountryCode();
         this.initDefaultCondition();
         this.initMonthRangePicker( this.conditions.fromMonth, this.conditions.toMonth );
+        this.setPendingForMerchantPaymentConfigurations();
         this.setStatusToChange();
     }
 
@@ -136,7 +150,21 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     hasApprovedAndPendingCountry(): boolean {
-        return this.selectedCountryCode == "MY" || this.selectedCountryCode == "SG";
+        return this.pendingForMerchantPaymentConfigurations.find(config => config.countryCode === this.selectedCountryCode).hasPendingMerchantPayment;
+    }
+
+    setPendingForMerchantPaymentConfigurations(): void {
+        this.isLoading = true;
+        this.campaignClosureService.getPendingForMerchantPaymentConfigurations().subscribe(
+            result => {
+                this.pendingForMerchantPaymentConfigurations = result;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            });
+        this.isLoading = false;
     }
 
     changeCountry( countryCode: any ) {
@@ -193,12 +221,22 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     confirm() {
-        if ( this.statusToChange === statusToChanges.close ) {
-            this.setCloseCampaignPopup();
-        } else {
-            this.setFinishValidationPopup();
-        }
-
+        this.staffAccountService.getEmail().subscribe(
+            ( email: string ) => {
+                if ( email ) {
+                    this.email = email;
+                    if ( this.statusToChange === statusToChanges.close ) {
+                        this.setCloseCampaignPopup();
+                    } else {
+                        this.setFinishValidationPopup();
+                    }
+                } else {
+                    this.setEmailCheckPopupConfiguration();
+                }
+            },
+            error => {
+                this.isFailed = true;
+            });
     }
 
     confirmPopup( confirmed: any ) {
@@ -256,7 +294,11 @@ export class CampaignClosureComponent implements OnInit {
         this.showFinishValidatePopup = false;
     }
 
-    private setStatusToChange() {
+    closeEmailCheckPopup() {
+        this.isShowEmailCheckPopup = false;
+    }
+
+    setStatusToChange() {
         this.statusToChange = this.hasApprovedAndPendingCountry()
             ? ( this.conditions.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close )
             : statusToChanges.close;
@@ -265,7 +307,7 @@ export class CampaignClosureComponent implements OnInit {
     private setCloseCampaignPopup() {
         this.showCloseCampaignPopup = true;
         this.closeConfirmationPopupConfiguration.title = "Close Campaign";
-        this.closeConfirmationPopupConfiguration.message = `Are you sure you'd like to close the selected campaigns?`;
+        this.closeConfirmationPopupConfiguration.message = "Are you sure you'd like to close the selected campaigns? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
         this.closeConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.closeConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.closeConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
@@ -275,10 +317,25 @@ export class CampaignClosureComponent implements OnInit {
     private setFinishValidationPopup() {
         this.showFinishValidatePopup = true;
         this.finishValidateConfirmationPopupConfiguration.title = "Finish validation";
-        this.finishValidateConfirmationPopupConfiguration.message = `Are you sure you'd like to finish validation and pend the selected campaigns for merchant's payment?`;
+        this.finishValidateConfirmationPopupConfiguration.message = "Are you sure you'd like to finish validation and pend the selected campaigns for merchant's payment? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
         this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.finishValidateConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.finishValidateConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+    }
+
+    private setEmailCheckPopupConfiguration() {
+        this.emailCheckPopupConfiguration.title = conversionPopupTitleOptions.updateTitle;
+        this.emailCheckPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+        this.emailCheckPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
+        this.emailCheckPopupConfiguration.isActionConfirmationButtonLeft = false;
+        const message: { [key: string]: string } = {};
+        message[conversionUpdateEmailParamNames.updateStaffEmailUrl] = env.istoolsUrl + conversionUpdateMessages.updateStaffEmailUrl;
+        this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateEmailMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.isShowEmailCheckPopup = true;
+                this.emailCheckPopupConfiguration.message = localizedString;
+            }
+        );
     }
 }

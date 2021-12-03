@@ -265,13 +265,21 @@ export class MomentService {
     }
 
     /**
-     * Get the incremented date by months with type 'moment.Moment'.
+     * Get start of months utc date by months with type 'moment.Moment'.
      * @param {string} Date in default format.
-     * @param {number} duration of months to add.
-     * @return the incremented date by months with type 'moment.Moment'.
+     * @return start of months utc date by months with type 'moment.Moment'.
      */
-    addMonths(date: string, duration: number): moment.Moment {
-        return momentTz.utc(date, 'YYYY-MM').add(duration, 'months').startOf("months");
+    getStartOfMonthsUtcBy(date: string): moment.Moment {
+        return momentTz.utc(date, 'YYYY-MM').startOf("months");
+    }
+
+    /**
+     * Get end of months utc date by months with type 'moment.Moment'.
+     * @param {string} Date in default format.
+     * @return end of months utc date by months with type 'moment.Moment'.
+     */
+    getEndOfMonthsUtcBy(date: string): moment.Moment {
+        return momentTz.utc(date, 'YYYY-MM').endOf("months");
     }
 
     /**

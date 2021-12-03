@@ -387,17 +387,29 @@ describe('MomentService Test', () => {
       Assert.assertSame( expected, actual );
   });
 
-  it('Method addMonths SHOULD return correct date WHEN called', () => {
+  it('Method getStartOfMonthsUtcBy SHOULD return correct date WHEN called', () => {
     // given
     const date: string = '2018-01';
-    const duration: number = 1;
-    const expectedDate = momentTz.parseZone("2018-02-01T00:00:00Z");
+    const expectedDate = momentTz.parseZone("2018-01-01T00:00:00Z");
 
     // when
-    const actual = underTest.addMonths(date, duration);
+    const actual = underTest.getStartOfMonthsUtcBy(date);
 
     // then
     expect(actual).not.toBeNull();
     expect(actual.format()).toBe(expectedDate.format());
-});
+  });
+
+  it('Method getEndOfMonthsUtcBy SHOULD return correct date WHEN called', () => {
+    // given
+    const date: string = '2018-01';
+    const expectedDate = momentTz.parseZone("2018-01-31T23:59:59Z");
+
+    // when
+    const actual = underTest.getEndOfMonthsUtcBy(date);
+
+    // then
+    expect(actual).not.toBeNull();
+    expect(actual.format()).toBe(expectedDate.format());
+  });
 });

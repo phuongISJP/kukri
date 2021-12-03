@@ -202,6 +202,7 @@
             <div class="form-group control-label">
               <div class="text-center">
                 <button class="btn btn-success" type="button"
+                  [disabled]="!checkList.includes(true)"
                   (click)="confirm()">{{ statusToChange |
                   translate}}</button>
               </div>
@@ -291,6 +292,7 @@
             <div class="form-group control-label">
               <div class="text-center">
                 <button class="btn btn-success" type="button"
+                  [disabled]="!checkList.includes(true)"
                   (click)="confirm()">{{ statusToChange |
                   translate}}</button>
               </div>
@@ -308,4 +310,8 @@
   [popupConfiguration]="finishValidateConfirmationPopupConfiguration"
   (confirmPopup)="confirmPopup($event)"
   [isVisible]="showFinishValidatePopup"></at-popup>
+<at-popup 
+  [popupConfiguration]="emailCheckPopupConfiguration" 
+  (confirmPopup)="closeEmailCheckPopup()" 
+  [isVisible]="isShowEmailCheckPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>

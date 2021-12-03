@@ -11,3 +11,4 @@ export module statusToChanges {
 export const lastMonth = 1;
 export const campaignClosurePath: string = "/v1/staff/campaign-closure";
 export const campaignClosureSummaryPath: string = "/v1/staff/campaign-closure/summary";
+export const pendingForMerchantPaymentConfigurationsPath: string = "/v1/staff/countries/find-pending-for-merchant-payment-configurations";

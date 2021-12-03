@@ -22,7 +22,10 @@ export class MockApiService {
 }
 
 export class MockMomentService {
-    addMonths( date: string, duration: number): moment.Moment {
+    getStartOfMonthsUtcBy(date: string): moment.Moment {
+        return null;
+    }
+    getEndOfMonthsUtcBy(date: string): moment.Moment {
         return null;
     }
 }
@@ -49,10 +52,12 @@ describe('CampaignClosureService Test', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
-        const expectedDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
-        const expected: string = '/v1/staff/campaign-closure?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d01T00%3A00%3A00Z&page=1&limit=10&status=VALIDATING';
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedDate );
+        const expected: string = '/v1/staff/campaign-closure?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&page=1&limit=10&status=VALIDATING';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
         const actual = underTest.getDefaultCampaignClosures(conditions);
@@ -67,11 +72,13 @@ describe('CampaignClosureService Test', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
-        const expectedDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.countryCode = "MY"
-        const expected: string = '/v1/staff/campaign-closure?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d01T00%3A00%3A00Z&page=1&limit=10&countryCode=MY&status=VALIDATING';
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedDate );
+        const expected: string = '/v1/staff/campaign-closure?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&page=1&limit=10&countryCode=MY&status=VALIDATING';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
         const actual = underTest.getDefaultCampaignClosures(conditions);
@@ -86,12 +93,14 @@ describe('CampaignClosureService Test', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
-        const expectedDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.countryCode = "MY"
         conditions.campaignIds = "1";
-        const expected: string = '/v1/staff/campaign-closure?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d01T00%3A00%3A00Z&page=1&limit=10&countryCode=MY&status=VALIDATING&campaignIds=1';
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedDate );
+        const expected: string = '/v1/staff/campaign-closure?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&page=1&limit=10&countryCode=MY&status=VALIDATING&campaignIds=1';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
         const actual = underTest.getDefaultCampaignClosures(conditions);
@@ -106,10 +115,12 @@ describe('CampaignClosureService Test', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
-        const expectedDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
-        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d01T00%3A00%3A00Z&status=VALIDATING';
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedDate );
+        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&status=VALIDATING';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
         const actual = underTest.getCampaignClosureSummary(conditions);
@@ -124,11 +135,13 @@ describe('CampaignClosureService Test', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
-        const expectedDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.countryCode = "MY"
-        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d01T00%3A00%3A00Z&countryCode=MY&status=VALIDATING';
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedDate );
+        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&countryCode=MY&status=VALIDATING';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
         const actual = underTest.getCampaignClosureSummary(conditions);
@@ -143,12 +156,14 @@ describe('CampaignClosureService Test', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
-        const expectedDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.countryCode = "MY"
         conditions.campaignIds = "1";
-        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d01T00%3A00%3A00Z&countryCode=MY&status=VALIDATING&campaignIds=1';
-        spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedDate );
+        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&countryCode=MY&status=VALIDATING&campaignIds=1';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
         const actual = underTest.getCampaignClosureSummary(conditions);

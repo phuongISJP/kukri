@@ -9,7 +9,7 @@ import { Observable } from "rxjs";
 import {
     CampaignClosureConditions
 } from '../../models';
-import { campaignClosurePath, campaignClosureSummaryPath } from "../../constants/campaign-closure";
+import { campaignClosurePath, campaignClosureSummaryPath, pendingForMerchantPaymentConfigurationsPath } from "../../constants/campaign-closure";
 import { ApiService, MomentService } from "../common";
 
 
@@ -27,8 +27,8 @@ export class CampaignClosureService {
      */
     getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any> {
         let parameters: string[] = [
-            `fromDate=${this.createDateParameterForMonths(conditions.fromMonth)}`,
-            `toDate=${this.createDateParameterForMonths(conditions.toMonth)}`,
+            `fromDate=${this.createDateParameterForFromMonths(conditions.fromMonth)}`,
+            `toDate=${this.createDateParameterForToMonths(conditions.toMonth)}`,
             `page=1&limit=10`
         ];
         if (conditions.countryCode) {
@@ -55,8 +55,8 @@ export class CampaignClosureService {
      */
     getCampaignClosureSummary (conditions: CampaignClosureConditions): Observable<any> {
         let parameters: string[] = [
-            `fromDate=${this.createDateParameterForMonths(conditions.fromMonth)}`,
-            `toDate=${this.createDateParameterForMonths(conditions.toMonth)}`
+            `fromDate=${this.createDateParameterForFromMonths(conditions.fromMonth)}`,
+            `toDate=${this.createDateParameterForToMonths(conditions.toMonth)}`
         ];
         if (conditions.countryCode) {
             parameters.push(`countryCode=${conditions.countryCode}`);
@@ -66,6 +66,14 @@ export class CampaignClosureService {
         }
         this.createCampaignIdsParameter(conditions.campaignIds, conditions.selectedCampaigns, parameters);
         return this.apiService.getData(campaignClosureSummaryPath + `?${parameters.join(apiParamSeparator)}`);
+    }
+
+    /**
+     * Get pending for merchant payment configurations from Gurkha API.
+     * @returns {Observable<any>}
+     */
+    getPendingForMerchantPaymentConfigurations(): Observable<any> {
+        return this.apiService.getData(pendingForMerchantPaymentConfigurationsPath);
     }
 
     /**
@@ -114,18 +122,23 @@ export class CampaignClosureService {
     }
 
     /**
-     * Returns date parameter for month.
+     * Returns date parameter for from month.
      * @param {string} date - the raw date.
-     * @param {string} zoneId of publisher's country.
-     * @param {number} numberOfMonths - number of months need to be added.
      * @return encoded date with timezone
      */
-    createDateParameterForMonths(date: string, numberOfMonths: number = 0) {
-        const dateTime = this.momentService.addMonths(date, numberOfMonths);
+    createDateParameterForFromMonths(date: string) {
+        const dateTime = this.momentService.getStartOfMonthsUtcBy(date);
         return this.encodeURIComponent(dateTime.format());
     }
 
-    private createErrorResponse(errorMessage: string): HttpResponse<any> {
-        return new HttpResponse({ body: `{"errorMessage": "${errorMessage}"}` });
+    /**
+     * Returns date parameter for to month.
+     * @param {string} date - the raw date.
+     * @return encoded date with timezone
+     */
+    createDateParameterForToMonths(date: string) {
+        const dateTime = this.momentService.getEndOfMonthsUtcBy(date);
+        return this.encodeURIComponent(dateTime.format());
     }
+
 }

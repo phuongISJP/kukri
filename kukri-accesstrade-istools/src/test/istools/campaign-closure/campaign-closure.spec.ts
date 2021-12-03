@@ -10,10 +10,13 @@ import {
     Item,
     ItemValuesPipe,
     CampaignClosureSummary,
-    CampaignClosure
+    CampaignClosure,
+    StaffAccountService,
+    LocalizationService
 } from '../../../app';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { campaignClosureStatus, lastMonth, statusToChanges } from 'src/app/shared/constants/campaign-closure';
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockMomentService {
     getMonthToday(): string {
@@ -54,10 +57,25 @@ class MockCampaignClosureService {
     updateCampaignClosureStatus(campaignClosureIds: number[]): Observable<number> {
         return null;
     }
+    getPendingForMerchantPaymentConfigurations(): Observable<any> {
+        return null;
+    }
 };
 
 class MockItemValuesPipe {
     transform(items: Item[], separator: string): string{
+        return null;
+    }
+};
+
+class MockStaffAccountService {
+    getEmail(): Observable<string> {
+        return null;
+    }
+};
+
+class MockLocalizationService {
+    localizeWithParameters( localizationString: string, parameters? ): Observable<string> {
         return null;
     }
 };
@@ -71,6 +89,8 @@ describe( 'CampaignClosureComponent Test', () => {
     const mockCampaignService = new MockCampaignService();
     const mockCampaignClosureService = new MockCampaignClosureService();
     const mockItemValuesPipe = new MockItemValuesPipe();
+    const mockStaffAccountService = new MockStaffAccountService();
+    const mockLocalizationService = new MockLocalizationService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -81,26 +101,33 @@ describe( 'CampaignClosureComponent Test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CampaignClosureService, useValue: mockCampaignClosureService },
                 { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
+                { provide: StaffAccountService, useValue: mockStaffAccountService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService, CampaignClosureService, ItemValuesPipe],
+    beforeEach( inject( [CountryService, MomentService, DateRangePickerService, CampaignService, CampaignClosureService, ItemValuesPipe, StaffAccountService, LocalizationService],
         ( countryService: CountryService,
             momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             campaignService: CampaignService,
             campaignClosureService: CampaignClosureService,
-            itemValuesPipe: ItemValuesPipe ) => {
-            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe );
+            itemValuesPipe: ItemValuesPipe,
+            staffAccountService: StaffAccountService,
+            localizationService: LocalizationService ) => {
+            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
         // given
         underTest.conditions = new CampaignClosureConditions( 'fromMonth', 'toMonth' );
+        underTest.pendingForMerchantPaymentConfigurations = [];
         spyOn( underTest, 'initCountryCode' ).and.stub();
         spyOn( underTest, 'initDefaultCondition' ).and.stub();
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
+        spyOn( underTest, 'setPendingForMerchantPaymentConfigurations' ).and.stub();
+        spyOn( underTest, 'setStatusToChange' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -109,6 +136,8 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.initCountryCode ).toHaveBeenCalled();
         expect( underTest.initDefaultCondition ).toHaveBeenCalled();
         expect( underTest.initMonthRangePicker ).toHaveBeenCalledWith( underTest.conditions.fromMonth, underTest.conditions.toMonth );
+        expect( underTest.setPendingForMerchantPaymentConfigurations ).toHaveBeenCalled();
+        expect( underTest.setStatusToChange ).toHaveBeenCalled();
     } );
 
     it( 'Method initCountryCode SHOULD set correct values for some variables WHEN error does not occurs and country selector is enabled', () => {
@@ -203,6 +232,8 @@ describe( 'CampaignClosureComponent Test', () => {
         let conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
+        const pendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": false}
+        underTest.pendingForMerchantPaymentConfigurations = [pendingForMerchantPaymentConfiguration];
         
         spyOn( mockItemValuesPipe, 'transform' ).and.returnValue( "1" );
         const campaignClosures = {"content":[],"pages":{"1":"a"}};
@@ -291,5 +322,35 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.showCloseCampaignPopup ).toBe( false );
         expect( underTest.showFinishValidatePopup ).toBe( false );
+    } );
+
+    it( 'Method setPendingForMerchantPaymentConfigurations SHOULD set correct data WHEN called', () => {
+        // given
+        const pendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": false}
+        spyOn( mockCampaignClosureService, 'getPendingForMerchantPaymentConfigurations' ).and.returnValue( of([pendingForMerchantPaymentConfiguration]));
+
+        // when
+        underTest.setPendingForMerchantPaymentConfigurations()
+
+        // then
+        expect( underTest.pendingForMerchantPaymentConfigurations ).toEqual( [pendingForMerchantPaymentConfiguration] );
+    } );
+
+    it( 'Method setStatusToChange SHOULD set correct data WHEN called', () => {
+        // given
+        const pendingForMerchantPaymentConfiguration: PendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": true}
+        let fromDate: string = "2021-11";
+        let toDate: string = "2021-11";
+        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
+        underTest.pendingForMerchantPaymentConfigurations = [pendingForMerchantPaymentConfiguration];
+        underTest.selectedCountryCode = "MY";
+        underTest.conditions = conditions;
+
+        // when
+        underTest.setStatusToChange()
+
+        // then
+        expect( underTest.statusToChange ).toBe( statusToChanges.finish );
     } );
 } );
