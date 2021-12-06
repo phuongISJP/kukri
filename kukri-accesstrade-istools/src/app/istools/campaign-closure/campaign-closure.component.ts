@@ -150,6 +150,9 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     hasApprovedAndPendingCountry(): boolean {
+        if (this.pendingForMerchantPaymentConfigurations.length === 0) {
+            return false;
+        }
         return this.pendingForMerchantPaymentConfigurations.find(config => config.countryCode === this.selectedCountryCode).hasPendingMerchantPayment;
     }
 
