@@ -1,8 +1,8 @@
 <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <form *ngIf="campaignBudget" #campaignBudgetform="ngForm" class="form-horizontal ng-pristine ng-valid">
     <div class="pd20">
-        <h4 class="text-uppercase" *ngIf="isNew">BUDGET NEW: [{{campaignId}}] {{campaignName}}</h4>
-        <h4 class="text-uppercase" *ngIf="!isNew">BUDGET EDIT: [{{campaignId}}] {{campaignName}}</h4>
+        <h4 class="text-uppercase" *ngIf="isNew">BUDGET > NEW: [{{campaignId}}] {{campaignName}}</h4>
+        <h4 class="text-uppercase" *ngIf="!isNew">BUDGET > EDIT: [{{campaignId}}] {{campaignName}}</h4>
     </div>
     <hr>
     <div class="form-group col-xs-10">
@@ -32,7 +32,7 @@
         </div>
         <div class="col-sm-6">
             <div class="col-sm-8 text-right">
-                <single-selector name="campaignBudget.type" [hasChildren]="hasbudgetTypeChildren" [selectedItem]=selectedBudgetType [itemGroups]="budgetTypes" (onItemChanged)="onBudgetTypeChanged($event)"></single-selector>
+                <single-selector name="campaignBudgetType" [hasChildren]="hasbudgetTypeChildren" [selectedItem]=selectedBudgetType [itemGroups]="budgetTypes" (onItemChanged)="onBudgetTypeChanged($event)"></single-selector>
             </div>
         </div>
     </div>
@@ -53,7 +53,7 @@
             <label class="text-bold control-label right">Send alert email</label>
         </div>
         <div class="col-sm-4">
-            <div class="col-sm-6 ui-radio ui-radio-success text-right">
+            <div class="col-sm-6 ui-radio ui-radio-success">
                 <label class="ui-radio-inline" *ngFor="let status of emailSenderStatus">
                     <input type="radio" name="status" value="{{status.value}}" [(ngModel)]="campaignBudget.status">
                     <span>{{status.name}}</span>

@@ -25,6 +25,7 @@ export class EditComponent extends BaseComponent {
 
     ngOnInit() {
         this.isNew = false;
+        this.isEdit = true;
         this.buttonName = 'Update';
         super.ngOnInit();
     }

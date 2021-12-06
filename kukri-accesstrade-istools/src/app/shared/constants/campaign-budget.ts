@@ -1,8 +1,8 @@
 export const campaignBudgetType = [
-    { "name": "Conversion Total Commissions", "value": "CONVERSION_TOTAL_COMMISSIONS" },
-    { "name": "Conversion Count", "value": "CONVERSION_COUNT" },
-    { "name": "Click Total Commissions", "value": "CLICK_TOTAL_COMMISSIONS" },
-    { "name": "Click Count", "value": "CLICK_COUNT" }
+    { "name": "Conversion total commissions", "value": "CONVERSION_TOTAL_COMMISSIONS" },
+    { "name": "Conversion count", "value": "CONVERSION_COUNT" },
+    { "name": "Click total commissions", "value": "CLICK_TOTAL_COMMISSIONS" },
+    { "name": "Click count", "value": "CLICK_COUNT" }
 ];
 
 export const emailSenderStatus = [

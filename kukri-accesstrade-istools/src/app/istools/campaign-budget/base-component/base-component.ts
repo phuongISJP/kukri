@@ -17,8 +17,8 @@ import {
 
 export class BaseComponent implements OnInit {
 
-    prefixErrorMessage: string = 'Failed to show the brand bidding settings. Please try again.';
-    submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again.';
+    prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
+    submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
     maxCap: number = 999999999999; 
     maxEmailSenderLimit: number = 999999999999;
 
@@ -27,6 +27,7 @@ export class BaseComponent implements OnInit {
     budgetId: number;
     isPermissibleToEdit: boolean = true;
     isNew: boolean = false;
+    isEdit: boolean = false;
     errorMessage: string = '';
     successMessage: string = '';
     isLoading: boolean = false;
@@ -83,14 +84,14 @@ export class BaseComponent implements OnInit {
                         this.campaignName = campaignName;
                         this.budgetId = parameter['budgetId'];
                         if ( this.isNew ) {
-                            this.campaignBudget = new CampaignBudget( 0, '', 'Nov 2021', campaignBudgetType[1].value, null, null, emailSenderStatus[0].value, null );
+                            this.campaignBudget = new CampaignBudget( 0, '', 'Nov 2021', campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
                         } else {
                             this.getCampaignBudget();
                         }
                         this.isLoading = false;
                     },
                     ( error: HttpErrorResponse ) => {
-                        this.handleError( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                        this.handleError( `Campaign name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                         this.isLoading = false;
                     }
                 );
@@ -99,8 +100,20 @@ export class BaseComponent implements OnInit {
     }
 
     getCampaignBudget(): void {
-        this.campaignBudget = new CampaignBudget( 457, 'Lazada CPI budget', 'Nov 2021', campaignBudgetType[2].value, 10000, 89.15, emailSenderStatus[1].value, 1000 );
+        let selectedBudgetType: string = campaignBudgetType[2].value;
+        let selectedBudgetTypeName: string = this.getCampaignBudgetTypeName( selectedBudgetType );
+        if ( this.isEdit ) {
+            this.onBudgetTypeChanged( new ItemGroup( selectedBudgetTypeName, selectedBudgetType ) );
+        } else {
+            selectedBudgetType = selectedBudgetTypeName;
+        }
+        this.campaignBudget = new CampaignBudget( 457, 'Lazada CPI budget', 'Nov 2021', selectedBudgetType, 10000, 89.15, emailSenderStatus[1].value, 1000 );
         this.isLoading = false;
+    }
+    
+    getCampaignBudgetTypeName( campaignBudgetTypeValue: string ): string {
+        let budgetType = campaignBudgetType.filter(campaignBudgetType => campaignBudgetType.value == campaignBudgetTypeValue );
+        return budgetType[0].name;
     }
 
     handleError( errorMessage: string = "" ): void {
@@ -125,7 +138,7 @@ export class BaseComponent implements OnInit {
             this.today,
             this.previousMonthAvailable,
             this.nextMonthAvailable,
-            this.momentService.longDateFormat
+            this.momentService.longMonthFormat
         );
     }
 

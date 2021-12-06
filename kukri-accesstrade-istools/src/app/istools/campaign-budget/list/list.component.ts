@@ -17,6 +17,7 @@ import { BaseComponent } from "../base-component/base-component";
 
 @Component( {
     templateUrl: './list.component.html',
+    styleUrls: [ './list-style.css' ]
 } )
 export class ListComponent extends BaseComponent {
 
@@ -29,6 +30,7 @@ export class ListComponent extends BaseComponent {
     monthRangePicker: any;
     fromMonth: string = "";
     toMonth: string = "";
+    fromMonthsBefore: number = 0;
 
     popupConfiguration = new PopupConfiguration();
     isVisible = false;
@@ -51,11 +53,11 @@ export class ListComponent extends BaseComponent {
     }
 
     initMonthRangePicker() {
-        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.fromMonth = this.momentService.getMonthMonthsBefore( this.fromMonthsBefore );
         this.toMonth = this.momentService.getMonthToday();
         this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
     }
-    
+
     loadCampaignBudgets() {
         this.campaignBudgets.push(new CampaignBudget( 782, 'Aug Regular budget', 'Aug 2021', campaignBudgetType[1].name, 10000, 85.64, emailSenderStatus[1].value, 9000 ));
         this.campaignBudgets.push(new CampaignBudget( 781, 'Aug Regular budget', 'Aug 2021', campaignBudgetType[0].name, 20000000, 34.54, emailSenderStatus[1].value, 19000000 ));
@@ -78,7 +80,7 @@ export class ListComponent extends BaseComponent {
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.cancellation;
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.deletion;
         this.popupConfiguration.isActionConfirmationButtonLeft = true;
-        this.popupConfiguration.dialogWidth = 150;
+        this.popupConfiguration.leftButtonStyle = 'btn-danger';
         let message: { [ key:string ]: string } = {};
         this.popupConfiguration.messageWithInnerHtml = `Delete ${this.breakLine}`
             + `- Campaign: [${this.campaignId}] ${this.campaignName} ${this.breakLine}`

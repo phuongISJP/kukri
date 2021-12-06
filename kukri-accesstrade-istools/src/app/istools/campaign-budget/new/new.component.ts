@@ -25,7 +25,8 @@ export class NewComponent extends BaseComponent {
 
     ngOnInit() {
         this.isNew = true;
-        this.buttonName = 'Create';
+        this.isEdit = false;
+        this.buttonName = 'Register';
         super.ngOnInit();
     }
 }

@@ -25,6 +25,7 @@ export class DetailsComponent extends BaseComponent {
 
     ngOnInit() {
         this.isNew = false;
+        this.isEdit = false;
         super.ngOnInit();
     }
 }
