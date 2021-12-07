@@ -1,6 +1,6 @@
 export class CampaignClosure {
     public id: number;
-    public closeMonth: string;
+    public closedMonth: string;
     public closedAt: string;
     public campaignId: number;
     public campaignName: string;
@@ -10,9 +10,9 @@ export class CampaignClosure {
     public conversions: number;
     public transactionItems: number;
 
-    constructor( id: number, closeMonth: string, closedAt: string, campaignId: number, campaignName: string ) {
+    constructor( id: number, closedMonth: string, closedAt: string, campaignId: number, campaignName: string ) {
         this.id = id;
-        this.closeMonth = closeMonth;
+        this.closedMonth = closedMonth;
         this.closedAt = closedAt;
         this.campaignId = campaignId;
         this.campaignName = campaignName;

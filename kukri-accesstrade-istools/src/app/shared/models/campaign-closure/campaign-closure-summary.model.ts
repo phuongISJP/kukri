@@ -1,5 +1,5 @@
 export class CampaignClosureSummary {
-    public campaigns: number;
+    public totalCampaigns: number;
     public totalCommission: number;
     public atCommission: number;
     public publisherReward: number;
@@ -7,7 +7,7 @@ export class CampaignClosureSummary {
     public transactionItems: number;
 
     constructor() {
-        this.campaigns = 0;
+        this.totalCampaigns = 0;
         this.totalCommission = 0;
         this.atCommission = 0;
         this.publisherReward = 0;

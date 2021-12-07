@@ -1,7 +1,7 @@
 export module campaignClosureStatus {
-    export const validating: string = 'Validating';
-    export const approvedAndPendingForMerchantPayment: string = `Approved and pending for merchant's payment`;
-    export const closed: string = 'Closed';
+    export const validating: string = 'VALIDATING';
+    export const approvedAndPendingForMerchantPayment: string = `PENDING_FOR_MERCHANT_PAYMENT`;
+    export const closed: string = 'CLOSED';
 }
 
 export module statusToChanges {
@@ -9,3 +9,6 @@ export module statusToChanges {
     export const close: string = 'Close';
 }
 export const lastMonth = 1;
+export const campaignClosurePath: string = "/v1/staff/campaign-closure";
+export const campaignClosureSummaryPath: string = "/v1/staff/campaign-closure/summary";
+export const pendingForMerchantPaymentConfigurationsPath: string = "/v1/staff/countries/find-pending-for-merchant-payment-configurations";

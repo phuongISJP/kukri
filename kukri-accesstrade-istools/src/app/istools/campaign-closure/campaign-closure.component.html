@@ -111,7 +111,7 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-info text-bold">{{campaignClosureSummary.campaigns}}</h4>
+                    <h4 class="mt0 text-info text-bold">{{campaignClosureSummary.totalCampaigns}}</h4>
                     <h5 class="text-light mb0">{{"Campaigns" |
                       translate}}</h5>
                   </div>
@@ -198,10 +198,11 @@
         </div>
         <form role="form" class="form-horizontal">
           <div class="row"
-            *ngIf="selectedCampaignClosureStatus !== 'Closed'">
+            *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
             <div class="form-group control-label">
               <div class="text-center">
                 <button class="btn btn-success" type="button"
+                  [disabled]="!checkList.includes(true)"
                   (click)="confirm()">{{ statusToChange |
                   translate}}</button>
               </div>
@@ -213,7 +214,7 @@
             <thead>
               <tr class="top-border-grey">
                 <th class="text-left"
-                  *ngIf="selectedCampaignClosureStatus !== 'Closed'">
+                  *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
                   <div class="ui-checkbox ui-checkbox-success">
                     <label class="ui-checkbox-inline"> <input
                       type="checkbox" [checked]="isAllChecked"
@@ -222,11 +223,11 @@
                   </div>
                 </th>
                 <th class="text-center"
-                  *ngIf="selectedCampaignClosureStatus === 'Closed'">{{"Campaign
+                  *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{"Campaign
                   Closure ID" | translate}}</th>
                 <th class="text-right">{{"Month" | translate}}</th>
                 <th class="text-right"
-                  *ngIf="selectedCampaignClosureStatus === 'Closed'">{{"Closed
+                  *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{"Closed
                   at" | translate}}</th>
                 <th class="text-right">{{"Campaign ID" |
                   translate}}</th>
@@ -245,10 +246,10 @@
             </thead>
             <tbody>
               <ng-container
-                *ngFor="let campaignClosure of currentPageData; let i = index">
+                *ngFor="let campaignClosure of campaignClosures; let i = index">
               <tr>
                 <td class="text-left"
-                  *ngIf="selectedCampaignClosureStatus !== 'Closed'">
+                  *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
                   <div class="ui-checkbox ui-checkbox-success">
                     <label class="ui-checkbox-inline"> <input
                       type="checkbox" [checked]="checkList[i]"
@@ -257,10 +258,10 @@
                   </div>
                 </td>
                 <td class="text-center"
-                  *ngIf="selectedCampaignClosureStatus === 'Closed'">{{campaignClosure.id}}</td>
-                <td class="text-left">{{campaignClosure.closeMonth}}</td>
+                  *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.id}}</td>
+                <td class="text-left">{{campaignClosure.closedMonth}}</td>
                 <td class="text-left"
-                  *ngIf="selectedCampaignClosureStatus === 'Closed'">{{campaignClosure.closedAt}}</td>
+                  *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.closedAt}}</td>
                 <td class="text-right">{{campaignClosure.campaignId}}</td>
                 <td class="text-left">{{campaignClosure.campaignName}}</td>
                 <td class="text-right">{{campaignClosure.totalCommission
@@ -276,6 +277,7 @@
             </tbody>
             <tr>
               <td colspan="37"><ng-pagination
+                  [selectedPageNumber]="currentPage"
                   [totalItems]="totalItems" [maxSize]="currentPageSize"
                   (pageChanged)="pageChanged($event)"
                   first-text="{{ firstText | translate }}"
@@ -286,10 +288,11 @@
         </div>
         <form role="form" class="form-horizontal">
           <div class="row"
-            *ngIf="selectedCampaignClosureStatus !== 'Closed'">
+            *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
             <div class="form-group control-label">
               <div class="text-center">
                 <button class="btn btn-success" type="button"
+                  [disabled]="!checkList.includes(true)"
                   (click)="confirm()">{{ statusToChange |
                   translate}}</button>
               </div>
@@ -307,4 +310,8 @@
   [popupConfiguration]="finishValidateConfirmationPopupConfiguration"
   (confirmPopup)="confirmPopup($event)"
   [isVisible]="showFinishValidatePopup"></at-popup>
+<at-popup 
+  [popupConfiguration]="emailCheckPopupConfiguration" 
+  (confirmPopup)="closeEmailCheckPopup()" 
+  [isVisible]="isShowEmailCheckPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
