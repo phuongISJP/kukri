@@ -48,9 +48,15 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.initializeCampaigns();
     }
 
-    countSelectedCheckBox( i: number ) {
-        this.selectedCampaigns[i] = !this.selectedCampaigns[i];
-        this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
+    countSelectedCheckBox( index: number ) {
+        if ( this.displayCheckbox() ) {
+            this.selectedCampaigns[index] = !this.selectedCampaigns[index];
+            this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
+        }
+    }
+
+    displayCheckbox() {
+        return [campaignTabName.recommended, campaignTabName.available, campaignTabName.rejected].includes( this.selectedTabName );
     }
 
     changeTab( tabName: string ) {

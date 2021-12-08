@@ -3,7 +3,7 @@ ul {
     margin: 0;
     padding: 13px 0px;
     height: 45px;
-    width: 90%;
+    width: 100%;
     white-space: nowrap;
     overflow-x: auto;
     overflow-y: hidden;
@@ -22,7 +22,7 @@ ul::-webkit-scrollbar {
 
 ul li a {
     text-decoration: none;
-    padding: 14px;
+    padding: 14px 14px 12px 14px;
     font-size: 12px;
     font-weight: bold;
     color: inherit;
@@ -57,6 +57,7 @@ ul a:hover {
 }
 
 .campaign-block {
+    border: 2px solid #c0c0c0;
     padding: 10px;
 }
 
