@@ -1,0 +1,86 @@
+<alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+<form *ngIf="campaignBudget" #campaignBudgetform="ngForm" class="form-horizontal ng-pristine ng-valid">
+    <div class="pd20">
+        <h4 class="text-uppercase" *ngIf="isNew">BUDGET > NEW: [{{campaignId}}] {{campaignName}}</h4>
+        <h4 class="text-uppercase" *ngIf="!isNew">BUDGET > EDIT: [{{campaignId}}] {{campaignName}}</h4>
+    </div>
+    <hr>
+    <div class="form-group col-xs-10">
+        <div class="col-sm-2">
+            <label class="text-bold control-label right">Name</label>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-8 text-right">
+                <input class="form-control" type="text" name="name" [(ngModel)]="campaignBudget.name" maxlength="128" #nameValidation="ngModel" required>
+                <p *ngIf="nameValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
+            </div>
+        </div>
+    </div>
+    <div class="form-group col-xs-10">
+        <div class="col-sm-2">
+            <label class="text-bold control-label right">Month</label>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-8 text-right">
+                <input *ngIf="isNew" daterangepicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date" (selected)="onMonthSelected($event)"/>
+                <input *ngIf="isEdit" daterangepicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date" (selected)="onMonthSelected($event)" readonly="readonly"/>
+            </div>
+        </div>
+    </div>
+    <div class="form-group col-xs-10">
+        <div class="col-sm-2">
+            <label class="text-bold control-label right">Type</label>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-8 text-right">
+                <single-selector name="campaignBudgetType" [hasChildren]="hasbudgetTypeChildren" [selectedItem]=selectedBudgetType [itemGroups]="budgetTypes" (onItemChanged)="onBudgetTypeChanged($event)"></single-selector>
+            </div>
+        </div>
+    </div>
+    <div class="form-group col-xs-10">
+        <div class="col-sm-2">
+            <label class="text-bold control-label right">Cap</label>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-8 text-right">
+                <input class="form-control" type="text" name="cap" [(ngModel)]="campaignBudget.cap" pattern="\d*" maxlength="12" #capValidation="ngModel" required>
+                <p *ngIf="capValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
+                <p *ngIf="capValidation.errors && !capValidation.errors.required" class="text-danger text-right xsmall">Not valid numbers</p>
+            </div>
+        </div>
+    </div>
+    <div class="form-group col-xs-10">
+        <div class="col-sm-2">
+            <label class="text-bold control-label right">Send alert email</label>
+        </div>
+        <div class="col-sm-4">
+            <div class="col-sm-6 ui-radio ui-radio-success">
+                <label class="ui-radio-inline" *ngFor="let status of emailSenderStatus">
+                    <input type="radio" name="status" value="{{status.value}}" [(ngModel)]="campaignBudget.status">
+                    <span>{{status.name}}</span>
+                </label>
+            </div>
+        </div>
+    </div>
+    <div class="form-group col-xs-10">
+        <div class="col-sm-2">
+            <label class="text-bold control-label right">Send alert email when ></label>
+        </div>
+        <div class="col-sm-6">
+            <div class="col-sm-8 text-right">
+                <input class="form-control" type="text" name="emailSenderLimit" [(ngModel)]="campaignBudget.emailSenderLimit" pattern="\d*" maxlength="12" #emailSenderLimitValidation="ngModel" required>
+                <p *ngIf="campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
+                <p *ngIf="emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required" class="text-danger text-right xsmall">Not valid numbers</p>
+                <p *ngIf="campaignBudget.status=='ENABLE' && !isEmailSenderLimit()" class="text-danger text-right xsmall">Cap must be greater than Send alert email when ></p>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-8 col-sm-9 col-md-7 pd20 text-right">
+        <button  type="button" routerLink="/istools/campaign-budget/list/{{campaignId}}" class="btn btn-danger">
+            Cancel
+        </button>
+        <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-success margin-left-5" [disabled]="!isValidCampaignBudget()" (click)="submitCampaignBudget()">
+            {{buttonName}}
+        </button>
+    </div>
+</form>

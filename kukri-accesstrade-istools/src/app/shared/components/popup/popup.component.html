@@ -10,17 +10,18 @@
                 <div class="modal-body">
                     <div class="row form-group">
                         <div class="col-sm-12 text-left">
-                            <div [innerHtml]="popupConfiguration.message"></div>
+                            <p *ngIf="popupConfiguration.message">{{popupConfiguration.message}}</p>
+                            <div *ngIf="popupConfiguration.messageWithInnerHtml" [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>
                         </div>
                     </div>
                     <div class="row form-group">
                         <div *ngIf="popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 text-right {{popupConfiguration.actionConfirmationButtonClass}}">
                             <div class="d-inline-block col-xs-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
-                                  <button class="btn btn-success col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName}}
+                                  <button class="btn {{popupConfiguration.leftButtonStyle}} col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName}}
                                   </button>
                             </div>
                             <div class="d-inline-block col-xs-6" *ngIf="popupConfiguration.actionCancellationButtonName">
-                                  <button class="btn btn-danger col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName}}
+                                  <button class="btn btn-primary col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName}}
                                   </button>
                             </div>
                        </div>
