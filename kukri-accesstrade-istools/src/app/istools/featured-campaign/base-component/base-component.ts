@@ -1,4 +1,5 @@
 import { HttpErrorResponse } from "@angular/common/http";
+import { ActivatedRoute } from "@angular/router";
 import {
     ComponentFactory,
     ComponentFactoryResolver,
@@ -28,19 +29,31 @@ export class BaseComponent implements OnInit {
     tabHeightCssName: string = '';
 
     constructor(
+        protected route: ActivatedRoute,
         protected componentFactoryResolver: ComponentFactoryResolver,
         protected countryService: CountryService ) {
     }
 
     ngOnInit() {
+        this.route.params.subscribe(
+            parameter => {
+                this.activeCountryCode = parameter['countryCode'];
+            }
+        );
         this.countryService.getActiveCountries().subscribe(
-                countries => {
+            countries => {
+                this.activeCountries = countries;
+                let country: Country = this.activeCountries.find(
+                    activeCountry => 
+                        activeCountry.code === this.activeCountryCode
+                );
+                if ( country == undefined ) {
                     this.activeCountryCode = countries[0].code;
-                    this.activeCountries = countries;
-                },
-                ( error: HttpErrorResponse ) => {
-                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 }
+            },
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+            }
         );
         this.loadFeaturedCampaigns( this.activeCountryCode );
         this.loadComponent();
@@ -58,6 +71,23 @@ export class BaseComponent implements OnInit {
         registeredFeaturedCampaigns.push( new FeaturedCampaign( 4, 207, 'Zataru The Most Compelete Perfume Store' ) );
         registeredFeaturedCampaigns.push( new FeaturedCampaign( 5, 0, '' ) );
         registeredFeaturedCampaigns.push( new FeaturedCampaign( 6, 0, '' ) );
+        if ( countryCode == 'SG' ) {
+            registeredFeaturedCampaigns = [];
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 1, 312, 'Bhinneka' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 2, 11, 'StarPrice Article Share Campaign' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 3, 17, 'Perfect Beauty - Solusi Produk Kecantikan Terlengkap di Indonesia' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 4, 0, '' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 5, 0, '' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 6, 0, '' ) );
+        } else if ( countryCode == 'MY' ) {
+            registeredFeaturedCampaigns = [];
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 1, 312, 'Bhinneka' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 2, 17, 'Perfect Beauty - Solusi Produk Kecantikan Terlengkap di Indonesia' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 3, 0, '' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 4, 0, '' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 5, 0, '' ) );
+            registeredFeaturedCampaigns.push( new FeaturedCampaign( 6, 0, '' ) );
+        }
 
         this.featuredCampaigns = [];
         registeredFeaturedCampaigns.forEach((registeredFeaturedCampaign, index) => {
@@ -83,9 +113,7 @@ export class BaseComponent implements OnInit {
 
         let componentRef = this.viewContainerRef.createComponent( componentFactory );
         ( componentRef.instance ).featuredCampaigns = this.featuredCampaigns;
-        if ( this.tabContent == 'edit' ) {
-            ( componentRef.instance ).selectedCountryCode = this.activeCountryCode;
-        }
+        ( componentRef.instance ).selectedCountryCode = this.activeCountryCode;
     }
 
     showTab( selectedCountryCode: string ) {

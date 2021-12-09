@@ -114,7 +114,7 @@ export class EditTabComponent {
     upsertFeaturedCampaign() {
          this.route.params.subscribe(
             parameter => {
-                this.router.navigate( ['../detail' ], { relativeTo: this.route } );
+                this.router.navigate( ['../../detail', this.selectedCountryCode ], { relativeTo: this.route } );
             }
         );
     }

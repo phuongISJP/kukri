@@ -8,6 +8,7 @@ import { FeaturedCampaign } from '../../../../shared/models/';
 export class DetailsTabComponent {
 
     featuredCampaigns: FeaturedCampaign[] = [];
+    selectedCountryCode: string = "";
 
     constructor(){
     }

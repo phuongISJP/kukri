@@ -47,8 +47,8 @@
     </tbody>
 </table>
 <div class="form-group col-xs-12 text-right">
-    <button routerLink="/istools/featured-campaign/edit" class="btn btn-success" (click)="upsertFeaturedCampaign()">Update</button>
-    <button routerLink="/istools/featured-campaign/detail" class="btn btn-danger margin-left-5">Cancel</button>
+    <button class="btn btn-success" (click)="upsertFeaturedCampaign()">Update</button>
+    <button routerLink="/istools/featured-campaign/detail/{{selectedCountryCode}}" class="btn btn-danger margin-left-5">Cancel</button>
 </div>
 </form>
 <loader [isLoaderVisible]="isLoading"></loader>
