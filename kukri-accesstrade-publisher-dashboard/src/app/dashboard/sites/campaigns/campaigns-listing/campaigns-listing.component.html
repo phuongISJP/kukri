@@ -3,35 +3,30 @@
         <div>
             <h4 class="mb5">{{"Campaigns" | translate | uppercase}}</h4>
         </div>
-    </div>
-</div>
-<div class="col-md-12 col-xs-12 mt1">
-    <div class="panel pd10">
-        <div>
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
-                    <div class="row form-group">
-                        <div class="p0-xs col-md-11 col-xs-11">
-                          <div class="p0-xs col-md-12 col-xs-12">
-                              <div class="col-md-3">
-                                  <input type="text" name="keyword" placeholder="{{'keyword' | translate}}" class="form-control">
-                              </div>
-                              <div class="col-md-3">
-                                  <input type="text" name="categories" placeholder="{{'All Categories' | translate}}" class="form-control">
-                              </div>
-                              <div class="col-md-3">
-                                  <input type="text" name="types" placeholder="{{'All Types' | translate}}" class="form-control">
-                              </div>
-                              <div class="col-md-3">
-                                  <input type="text" name="countries" placeholder="{{'All Countries' | translate}}" class="form-control">
-                              </div>
-                          </div>
+        <hr>
+        <form role="form" class="form-horizontal ng-pristine ng-valid">
+            <div class="row form-group">
+                <div class="col-md-11 p0-xs">
+                    <div class="col-md-11 p0-xs">
+                        <div class="col-md-3">
+                            <input type="text" name="keyword" placeholder="{{'keyword' | translate}}" class="form-control">
                         </div>
-                        <div class="mt20-xs col-md-1">
-                            <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
+                        <div class="col-md-3">
+                            <input type="text" name="categories" placeholder="{{'All Categories' | translate}}" class="form-control">
                         </div>
+                        <div class="col-md-3">
+                            <input type="text" name="types" placeholder="{{'All Types' | translate}}" class="form-control">
+                        </div>
+                        <div class="col-md-3">
+                            <input type="text" name="countries" placeholder="{{'All Countries' | translate}}" class="form-control">
+                        </div>
+                    </div>
                 </div>
-            </form>
-        </div>
+                <div class="col-md-1 mt20-xs">
+                    <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
+                </div>
+            </div>
+        </form>
     </div>
 </div>
 <div class="col-md-12 mt10">
