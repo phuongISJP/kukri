@@ -1,0 +1,54 @@
+<form role="form" class="form-horizontal ng-pristine ng-valid">
+<div *ngIf="isFailed" class="alert alert-danger">"Failed to show campaign. Please try again.</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th class="col-md-1 col-sm-1 hidden-xs edit-header">Order</th>
+            <th class="col-md-8 col-sm-8 hidden-xs edit-header">Campaign</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="mb12-xs">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs edit-contents">1</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md edit-contents">
+                <multi-selector name="campaignName0" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames[0].campaignNames.slice()" [itemGroups]="searchedCampaignNames[0].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId0" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, 0)" (onItemChanged)="onCampaignChanged($event, 0)"></multi-selector>
+            </td>
+        </tr>
+        <tr class="mb12-xs">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs edit-contents">2</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md edit-contents" >
+                <multi-selector name="campaignName1" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames[1].campaignNames.slice()" [itemGroups]="searchedCampaignNames[1].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId1" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, 1)" (onItemChanged)="onCampaignChanged($event, 1)"></multi-selector>
+            </td>
+        </tr>
+        <tr class="mb12-xs">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs edit-contents">3</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md edit-contents" >
+                <multi-selector name="campaignName2" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames[2].campaignNames.slice()" [itemGroups]="searchedCampaignNames[2].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId2" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, 2)" (onItemChanged)="onCampaignChanged($event, 2)"></multi-selector>
+            </td>
+        </tr>
+        <tr class="mb12-xs">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs edit-contents">4</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md edit-contents" >
+                <multi-selector name="campaignName3" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames[3].campaignNames.slice()" [itemGroups]="searchedCampaignNames[3].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId3" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, 3)" (onItemChanged)="onCampaignChanged($event, 3)"></multi-selector>
+            </td>
+        </tr>
+        <tr class="mb12-xs">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs edit-contents">5</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md edit-contents" >
+                <multi-selector name="campaignName4" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames[4].campaignNames.slice()" [itemGroups]="searchedCampaignNames[4].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId4" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, 4)" (onItemChanged)="onCampaignChanged($event, 4)"></multi-selector>
+            </td>
+        </tr>
+        <tr class="mb12-xs">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs edit-contents">6</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md edit-contents" >
+                <multi-selector name="campaignName5" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignNames[5].campaignNames.slice()" [itemGroups]="searchedCampaignNames[5].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId5" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, 5)" (onItemChanged)="onCampaignChanged($event, 5)"></multi-selector>
+            </td>
+        </tr>
+    </tbody>
+</table>
+<div class="form-group col-xs-12 text-right">
+    <button routerLink="/istools/featured-campaign/edit" class="btn btn-success" (click)="upsertFeaturedCampaign()">Update</button>
+    <button routerLink="/istools/featured-campaign/detail" class="btn btn-danger margin-left-5">Cancel</button>
+</div>
+</form>
+<loader [isLoaderVisible]="isLoading"></loader>

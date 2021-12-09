@@ -1,0 +1,17 @@
+<table class="table">
+    <thead>
+        <tr>
+            <th class="col-md-1 col-sm-1 hidden-xs details-header">Order</th>
+            <th class="col-md-8 col-sm-8 hidden-xs details-header">Campaign</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="mb12-xs" *ngFor="let featuredCampaign of featuredCampaigns">
+            <td class="col-md-1 col-sm-1 border-top-0-md hidden-xs details-contents">{{featuredCampaign.order}}</td>
+            <td class="col-md-8 col-sm-8 col-xs-12 border-top-0-md details-contents">{{featuredCampaign.campaignName}}</td>
+        </tr>
+    </tbody>
+</table>
+<div class="form-group col-xs-7">
+    <button routerLink="/istools/featured-campaign/edit" class="btn btn-success right">Update</button>
+</div>
