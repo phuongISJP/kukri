@@ -52,26 +52,30 @@
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
         <div class="col-md-12 col-xs-12 mt10 control-label">
             <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
-            <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
-                <div class="col-md-2 col-xs-6 panel-body">
-                    <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
-                        <div class="ui-checkbox ui-checkbox-success text-right">
-                            <label>
-                                <input type="checkbox" class="campaign-checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
-                                <span></span>
-                            </label>
+            <div class="overflow-x-auto">
+                <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
+                    <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
+                        <div class="col-md-2 col-xs-2 panel-body" [style.width]="campaignBoxWidthForMobile">
+                            <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
+                                <div class="ui-checkbox ui-checkbox-success text-right">
+                                    <label>
+                                        <input type="checkbox" class="campaign-checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                                        <span></span>
+                                    </label>
+                                </div>
+                                <div class="mt3 campaign-logo">
+                                    <a href="javascript:void(0)"> <img src="{{campaign.imageUrl || noImagePath}}"> </a>
+                                </div>
+                                <div class="col-md-12 col-xs-12 text-left category-name">{{campaign.categories | itemNames}}
+                                </div>
+                                <div class="col-md-12 col-xs-12 text-left campaign-name">{{campaign.name}}</div>
+                                <div class="row">
+                                    <div class="text-left">{{"Reward" | translate}}:</div>
+                                    <div class="text-right reward-value">10%</div>
+                                </div>
+                                <button class="btn btn-success my2 w100" type="button">{{"Apply Now" | translate}}</button>
+                            </div>
                         </div>
-                        <div class="mt3 campaign-logo">
-                            <a href="javascript:void(0)"> <img src="{{campaign.imageUrl || noImagePath}}"> </a>
-                        </div>
-                        <div class="col-md-12 col-xs-12 text-left category-name">{{campaign.categories | itemNames}}
-                        </div>
-                        <div class="col-md-12 col-xs-12 text-left campaign-name">{{campaign.name}}</div>
-                        <div class="row">
-                            <div class="text-left">{{"Reward" | translate}}:</div>
-                            <div class="text-right reward-value">10%</div>
-                        </div>
-                        <button class="btn btn-success my2 w100" type="button">{{"Apply Now" | translate}}</button>
                     </div>
                 </div>
             </div>
@@ -85,7 +89,7 @@
                 <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
-                            <input type="checkbox" class="campaign-checkbox"[(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                            <input type="checkbox" class="campaign-checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
                             <span></span>
                         </label>
                     </div>

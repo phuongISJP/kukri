@@ -33,7 +33,7 @@ ul li a {
     font-weight: normal;
 }
 
-ul a:hover {
+ul li a:hover {
     border-bottom: 2px solid red;
 }
 
@@ -113,15 +113,15 @@ ul a:hover {
 }
 
 .row .text-left{
-    display:inline-block;
     float: left;
     padding-left: 10px;
 }
 
 .row .text-right{
-    display:inline-block;
     float: right;
     padding-right: 10px;
 }
 
-
+.overflow-x-auto {
+    overflow-x: auto;
+}

@@ -34,6 +34,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignTabDescription: string = '';
     datePipeDateFormat: string = campaignDateFormat;
 
+    readonly maxCampaignBoxWidth = 320;
+    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.7;
+    campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
+
     constructor(
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
