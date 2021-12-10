@@ -38,11 +38,11 @@
         <div class="panel-body">
             <div class="clearfix">
             <div>
-                <h6 ><span style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}})</span></h6> 
-                <!-- <i class="fa fa-question-circle" aria-hidden="true"></i> -->
-                <div class="process-stage inline-process scrollx-hide-scrollbar">
+                <h6 ><span style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}})</span></h6>
+                <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && campaignConversionsPending">
                     <ul>
-                        <li><a href="javascript:void(0);" (click)="showPopupRewardPendingDetails()">1,750.81 </a></li>
+                        <li><a href="javascript:void(0);"
+                                (click)="showPopupRewardPendingDetails()">{{campaignConversionsPending.totalReward}}</a></li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -53,7 +53,7 @@
                         <li class="title-item">{{"Reward Pending for Approval" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">618.10</li>
+                        <li class="text-primary">{{paymentSummary.rewardPendingMerchantPayment}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -64,7 +64,7 @@
                         <li class="title-item">{{"Reward Pending for Merchant's Payment" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">215.86</li>
+                        <li class="text-primary">{{paymentSummary.rewardPendingInvoiceConfirmation}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -75,7 +75,7 @@
                         <li class="title-item">{{"Pending for Invoice Confirmation" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">10.16</li>
+                        <li class="text-primary">{{paymentSummary.balanceForwardedFrom}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -86,7 +86,7 @@
                         <li class="title-item">{{"Balance Forwarded from" | translate:{month : month} }}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">15</li>
+                        <li class="text-primary">{{paymentSummary.rewardApprovedLastMonth}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -97,7 +97,7 @@
                         <li class="title-item">{{"Reward Approved Last Month" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">0</li>
+                        <li class="text-primary">{{paymentSummary.rewardProcessedPayment}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -108,7 +108,7 @@
                         <li class="title-item">{{"Reward Being Processed for Payment" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">0</li>
+                        <li class="text-primary">{{paymentSummary.rewardPaidThisMonth}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -119,7 +119,7 @@
                         <li class="title-item">{{"Reward Paid This Month" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">25.16</li>
+                        <li class="text-primary">{{paymentSummary.balanceForwardingToNextMonth}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -154,7 +154,7 @@
         <div class="panel-body">
             <div>
                 <span class="text-bold">{{"INVOICE LIST" | translate}}</span>
-                <button class="csv-download-button right">EXCEL</button>
+                <button class="csv-download-button right" (click)="download()">EXCEL</button>
                 <button class="csv-download-button right">PDF</button>
             </div>
             <br/>
@@ -180,22 +180,22 @@
                             </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let payment of payments"> 
+                        <tr *ngFor="let payment of payments">
                             <td class="text-center">
                                 <div class="ui-checkbox ui-checkbox-success">
                                     <label class="ui-checkbox-inline">
-                                        <input type="checkbox" [checked]="isCheckedAll">
+                                        <input type="checkbox" [checked]="isCheckedAll" (click)="toggleCheckItem(payment.invoiceNumber, $event)">
                                         <span></span>
                                     </label>
                                 </div>
                             </td>
-                            <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails()">{{payment.invoiceNumber}}</a></td>
-                            <td align="right">{{payment.approvedMonth | date: datePipeMonthFormat}}</td>
-                            <td align="right">{{payment.rewardApproved | thousandsSeparator}}</td>
+                            <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails(payment)">{{payment.invoiceNumber}}</a></td>
+                            <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
+                            <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
                             <td align="right">{{payment.vat | thousandsSeparator}}</td>
                             <td align="right">{{payment.wht | thousandsSeparator}}</td>
                             <td align="right">{{payment.paidAmount | thousandsSeparator}}</td>
-                            <td align="right">{{payment.paidDate | date: datePipeDateFormat}}</td>
+                            <td align="right">{{payment.paymentDate | date: datePipeDateFormat}}</td>
                         </tr>
                     </tbody>
                     <tbody *ngIf="payments?.length == 0">

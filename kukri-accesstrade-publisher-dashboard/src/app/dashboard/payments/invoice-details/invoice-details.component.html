@@ -1,4 +1,4 @@
-<mat-dialog-content class="mat-typography" style="color: #464646;">
+<mat-dialog-content class="mat-typography" style="color: #464646;" *ngIf="payment">
     <div>
         <span style="font-size: 18px;">ATTH202009-97</span>
         <button type="button" class="close"  mat-dialog-close>
@@ -6,7 +6,7 @@
         </button>
     </div>
     <hr>
-    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">1,750.81</span></p>
+    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{payment.totalAmount}}</span></p>
     <hr style="margin: 0;">
     <div class="scrollx-hide-scrollbar">
         <table class="table table-striped mb0" style="white-space: nowrap;">
@@ -18,20 +18,10 @@
                 </tr>
             </thead>
             <tbody>
-                <tr> 
-                    <td align="left">[Web & app] YouBeli My CPS</td>
-                    <td align="left">Jul 2020</td>
-                    <td align="right">2,960.56</td>
-                </tr>
-                <tr> 
-                    <td align="left">[Web] PGMALL My CPS</td>
-                    <td align="left">Aug 2020</td>
-                    <td align="right">409.03</td>
-                </tr>
-                <tr> 
-                    <td align="left">[APP] LAZADA My CPS</td>
-                    <td align="left">Sep 2020</td>
-                    <td align="right">2,80.79</td>
+                <tr *ngFor="let campaignRewardDetail of payment.campaignRewardDetails">
+                    <td align="left">{{campaignRewardDetail.campaignName}}</td>
+                    <td align="left">{{campaignRewardDetail.rewardMonth | date: datePipeDateFormat}}</td>
+                    <td align="right">{{campaignRewardDetail.amount}}</td>
                 </tr>
             </tbody>
         </table>

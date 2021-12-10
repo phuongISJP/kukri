@@ -4,7 +4,10 @@ import {
     ApiService,
     LocalStorageService,
     MomentService,
-    PaymentsService
+    PaymentsService,
+    PaymentSummary,
+    CampaignConversionsPending,
+    CampaignReward
 } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
@@ -152,5 +155,35 @@ describe( "PaymentsService Test", () => {
 
         // then
         Assert.assertSame( 'Invoice_Receipt_20191115_publisher_12345.xls', actual );
+    });
+
+    it( "Method getPaymentSummary SHOULD return correct data WHEN called", () => {
+        // given
+        let expected: PaymentSummary = new PaymentSummary(100, 200, 300, 400, 500, 600, 700, 800);
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
+
+        // when
+        const actual = underTest.getPaymentSummary();
+
+        // then
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment-summary');
+        actual.subscribe(data => {
+            expect(data).toBe(expected);
+        });
+    });
+
+    it( "Method getCampaignConversionsPending SHOULD return correct data WHEN called", () => {
+        // given
+        let expected: CampaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
+
+        // when
+        const actual = underTest.getCampaignConversionsPending();
+
+        // then
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/campaign-conversions-pending');
+        actual.subscribe(data => {
+            expect(data).toBe(expected);
+        });
     });
 });

@@ -1,11 +1,11 @@
-<div class="mat-typography" style="color: #464646;">
+<div class="mat-typography" style="color: #464646;" *ngIf="campaignConversionsPending">
     <div class="mb20 title">
         <span style="font-size: 18px;">{{"Reward Pending for Approval" | translate}}</span>
         <button type="button" class="close"  mat-dialog-close>
             <span class="ion-android-close"></span>
         </button>
     </div>
-    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">1,750.81</span></p>
+    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{campaignConversionsPending.totalReward}}</span></p>
     <hr style="margin: 0;">
     <div class="scrollx-hide-scrollbar">
         <table class="table table-striped mb0" style="white-space: nowrap;">
@@ -16,17 +16,9 @@
                 </tr>
             </thead>
             <tbody>
-                <tr> 
-                    <td align="left">[Web & app] YouBeli My CPS</td>
-                    <td align="right">2,960.56</td>
-                </tr>
-                <tr> 
-                    <td align="left">[Web] PGMALL My CPS</td>
-                    <td align="right">409.03</td>
-                </tr>
-                <tr> 
-                    <td align="left">[APP] LAZADA My CPS</td>
-                    <td align="right">2,80.79</td>
+                <tr *ngFor="let campaignReward of campaignConversionsPending.campaignRewards">
+                    <td align="left">{{campaignReward.campaignName}}</td>
+                    <td align="right">{{campaignReward.reward}}</td>
                 </tr>
             </tbody>
         </table>
