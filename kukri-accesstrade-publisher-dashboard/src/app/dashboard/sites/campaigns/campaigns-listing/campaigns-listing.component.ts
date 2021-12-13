@@ -35,7 +35,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     datePipeDateFormat: string = campaignDateFormat;
 
     readonly maxCampaignBoxWidth = 320;
-    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.7;
+    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
     constructor(

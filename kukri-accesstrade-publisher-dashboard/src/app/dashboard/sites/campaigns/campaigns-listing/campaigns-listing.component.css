@@ -70,9 +70,11 @@ ul li a:hover {
     font-size: 14px;
 }
 
-.campaign-logo img{
-    width: 140px;
-    height: auto;
+.campaign-logo img {
+    /* width: 140px;
+    height: auto; */
+    max-width: 100%;
+    max-height: 100%;
 }
 
 .campaign-logo {
@@ -82,9 +84,9 @@ ul li a:hover {
     border-bottom: 1px solid rgba(224, 224, 224, 0.5);
 }
 
-.campaign-block .category-name{
+.campaign-block .category-name {
     margin-top: 8px;
-    font-size: 14px;
+    /* font-size: 14px; */
     text-overflow: ellipsis;
     line-height: 20px;
     color:#999;
@@ -92,10 +94,10 @@ ul li a:hover {
 
 .campaign-block .campaign-name {
     text-decoration: none;
-    font-size: 16px;
+    /* font-size: 16px; */
     font-weight: bold;
     color: inherit;
-    height: 130px;
+    height: 90px;
 }
 
 .reward-value{
