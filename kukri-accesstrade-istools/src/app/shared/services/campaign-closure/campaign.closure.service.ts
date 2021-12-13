@@ -81,10 +81,11 @@ export class CampaignClosureService {
      * @param {campaignClosureIds} campaignClosureIds
      * @returns {Observable<number>}
      */
-    updateCampaignClosureStatus (campaignClosureIds: number[]): Observable<number> {
+    updateCampaignClosureStatus (campaignClosureIds: number[], actionType: String, countryCode: string): Observable<number> {
         return this.apiService.postDataAndGetResponseStatus( `/v1/staff/campaign-closure/async-create`,
             {
-                "actionType": "CLOSE_CAMPAIGN",
+                "countryCode": countryCode,
+                "actionType": actionType,
                 "ids": campaignClosureIds
             }
         );
