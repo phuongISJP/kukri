@@ -55,19 +55,18 @@
             <div class="overflow-x-auto">
                 <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
                     <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
-                        <div class="col-md-2 col-xs-2 panel-body" [style.width]="campaignBoxWidthForMobile">
+                        <div class="col-md-2 col-xs-2 campaign-card" [style.width]="campaignBoxWidthForMobile">
                             <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
                                 <div class="ui-checkbox ui-checkbox-success text-right">
                                     <label>
-                                        <input type="checkbox" class="campaign-checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                                        <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
                                         <span></span>
                                     </label>
                                 </div>
                                 <div class="mt3 campaign-logo">
                                     <a href="javascript:void(0)"> <img src="{{campaign.imageUrl || noImagePath}}"> </a>
                                 </div>
-                                <div class="col-md-12 col-xs-12 text-left p0-xs category-name">{{campaign.categories | itemNames}}
-                                </div>
+                                <div class="col-md-12 col-xs-12 text-left p0-xs category-name">{{campaign.categories | itemNames}}</div>
                                 <div class="col-md-12 col-xs-12 text-left p0-xs campaign-name">{{campaign.name}}</div>
                                 <div class="row">
                                     <div class="text-left">{{"Reward" | translate}}:</div>
@@ -85,11 +84,11 @@
 <div *ngIf="!hasMultipleCampaignGroup">
     <div class="col-md-12 mt10 control-label">
         <div *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
-            <div class="col-md-2 col-xs-6 panel-body">
+            <div class="col-md-2 col-xs-6 campaign-card">
                 <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
-                            <input type="checkbox" class="campaign-checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
                             <span></span>
                         </label>
                     </div>
