@@ -6,7 +6,7 @@ import { CampaignService } from "../../../../shared/services/";
 
 @Component( {
     templateUrl: './edit-tab.component.html',
-    styleUrls: [ './edit-tab-style.css' ]
+    styleUrls: [ '../../base-component/base-style.css' ]
 } )
 export class EditTabComponent {
 
@@ -90,7 +90,6 @@ export class EditTabComponent {
                     this.selectedCampaignNames[index].campaignNames[0].value = selectedCampaignNames[1].value;
                     this.selectedCampaignNames[index].campaignNames[0].name = selectedCampaignNames[1].name;
                 }
-                this.loadCampaigns( this.inputConditions[index], index );
             } else {
                 this.selectedCampaignNames[index].campaignNames = [];
             }

@@ -3,7 +3,7 @@ import { FeaturedCampaign } from '../../../../shared/models/';
 
 @Component( {
     templateUrl: './details-tab.component.html',
-    styleUrls: [ './details-tab-style.css' ]
+    styleUrls: [ '../../base-component/base-style.css' ]
 } )
 export class DetailsTabComponent {
 

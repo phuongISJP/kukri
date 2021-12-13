@@ -6,7 +6,7 @@
             <li *ngFor="let country of activeCountries" [class.active]="activeCountryCode == country.code">
                 <a href="javascript:;" (click)="showTab(country.code);">
                     <i class="fa">&nbsp;</i>
-                    <span class="hidden-xs">{{country.name}}</span>
+                    <span>{{country.name}}</span>
                 </a>
             </li>
         </ul>
