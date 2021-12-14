@@ -1,7 +1,7 @@
 export const campaignBudgetType = [
-    { "name": "Conversion total commissions", "value": "CONVERSION_TOTAL_COMMISSIONS" },
+    { "name": "Conversion total commission", "value": "CONVERSION_TOTAL_COMMISSION" },
     { "name": "Conversion count", "value": "CONVERSION_COUNT" },
-    { "name": "Click total commissions", "value": "CLICK_TOTAL_COMMISSIONS" },
+    { "name": "Click total commission", "value": "CLICK_TOTAL_COMMISSION" },
     { "name": "Click count", "value": "CLICK_COUNT" }
 ];
 
