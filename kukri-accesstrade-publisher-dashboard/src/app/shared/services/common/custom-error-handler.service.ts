@@ -42,7 +42,6 @@ export class CustomErrorHandler implements ErrorHandler {
                     let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
                     if ( isAppRunning ) {
                         this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
-                        alert( this.localizationService.localize( appReloadingMessage ) );
                         this.reloadApp();
                     }
                 }
