@@ -111,7 +111,7 @@ export module campaignGroupName{
     export const TopCampaign: string = 'Top Campaigns';
 }
 
-export const campaignDateFormat: string = 'MMM dd';
+export const campaignDateFormat: string = 'MMM DD';
 
 export module campaignTabDescription{
     export const available: string = 'Select and apply the campaigns you are interested in'; 
