@@ -6,7 +6,6 @@ import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions, VoucherTy
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
 import { maxRecordPerPage } from 'src/app/shared/constants/voucher/voucher';
-import { DatePipe } from '@angular/common';
 
 const maxNumberOfDocuments = 500;
 const startIndexInit = 1;

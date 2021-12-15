@@ -190,6 +190,7 @@ img {
 .copy-icon {
     font-size: 24px;
     cursor: pointer;
+    color: #555555;
 }
 
 .expired-bar {
