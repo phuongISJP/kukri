@@ -9,7 +9,8 @@ ul {
     overflow-y: hidden;
 }
 
-ul::-webkit-scrollbar {
+ul::-webkit-scrollbar,
+.control-label ::-webkit-scrollbar {
     display: none;
 }
 
@@ -86,6 +87,7 @@ ul li a:hover {
     text-overflow: ellipsis;
     line-height: 20px;
     color:#777777;
+    font-size: 12px;
 }
 
 .campaign-block .campaign-name {
@@ -96,11 +98,14 @@ ul li a:hover {
     height: 90px;
 }
 
-.reward-value{
+.row .reward-value{
     list-style-type: none;
     color: #4CAF50;
-    font-weight: bold;
+    font-weight: 700;
     font-size: 14px;
+}
+.row .field-name{
+    font-size: 12px;
 }
 
 .campaign-tab{
