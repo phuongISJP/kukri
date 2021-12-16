@@ -36,7 +36,7 @@ export class MonthBasedReportComponent extends BaseReportComponent {
     initMonthRangePicker( fromMonth: string, toMonth: string ) {
         this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( fromMonth, toMonth );
     }
-    
+
     initComparisonMonthRangePicker( compareFromMonth: string, compareToMonth: string ) {
         this.compareMonthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( compareFromMonth, compareToMonth );
     }

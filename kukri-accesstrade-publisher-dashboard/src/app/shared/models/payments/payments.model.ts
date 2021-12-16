@@ -1,28 +1,32 @@
+import { CampaignRewardDetail } from "./campaign-reward-detail.model";
+
 export class Payment {
 
     public invoiceNumber: string;
-    public approvedMonth: string;
-    public rewardApproved: number;
+    public rewardApprovedMonth: string;
+    public totalAmount: number;
     public vat: number;
     public wht: number;
     public paidAmount: number;
-    public paidDate: string;
-    public currency: string;
+    public paymentDate: string;
+    public campaignRewardDetails: CampaignRewardDetail[];
 
     constructor(invoiceNumber: string,
-        approvedMonth: string,
-        rewardApproved: number,
+        rewardApprovedMonth: string,
+        totalAmount: number,
         wht: number,
         vat: number,
         paidAmount: number,
-        paidDate: string,
+        paymentDate: string,
+        campaignRewardDetails: CampaignRewardDetail[]
     ) {
         this.wht = wht;
         this.paidAmount = paidAmount;
-        this.paidDate = paidDate;
+        this.paymentDate = paymentDate;
         this.invoiceNumber = invoiceNumber;
         this.vat = vat;
-        this.approvedMonth = approvedMonth;
-        this.rewardApproved = rewardApproved;
+        this.rewardApprovedMonth = rewardApprovedMonth;
+        this.totalAmount = totalAmount;
+        this.campaignRewardDetails = campaignRewardDetails;
     }
 }

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CountryService,
     DateRangePickerService,
@@ -9,6 +9,8 @@ import {
 import {
     MinimumPaymentDetails,
     Payment,
+    PaymentSummary,
+    CampaignConversionsPending
 } from '../../shared/models';
 import {
     datePipeMonthFormat,
@@ -40,9 +42,11 @@ export class PaymentsComponent {
     publisherCurrency: string;
     paymentMinimumAmount: number;
     confirmedRewardAmount: number = 50000;
+    paymentSummary: PaymentSummary;
+    campaignConversionsPending: CampaignConversionsPending;
 
     isLoading: boolean;
-    isFailed: boolean = true;
+    isFailed: boolean;
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
@@ -62,19 +66,32 @@ export class PaymentsComponent {
     }
 
     ngOnInit() {
+        this.initPaymentData();
         this.initMonthRangePicker();
         this.getMinimumPaymentDetails();
         this.searchPayments();
     }
 
+    initPaymentData() {
+        forkJoin([this.paymentsService.getPaymentSummary(),
+            this.paymentsService.getCampaignConversionsPending()]).subscribe(
+                ([paymentSummary, campaignConversionsPending]: [any, any]) => {
+            this.paymentSummary = paymentSummary;
+            this.campaignConversionsPending = campaignConversionsPending;
+        });
+    }
+
     searchPayments(): void {
         this.isLoading = true;
-        this.payments = [new Payment('ATTH202009-97', '2020/05/01', 2960.56, 0, -320.44, -2960.56, 'Nov 18 2020'),
-        new Payment('ATTH202009-98', '2020/05/01', 2960.56, 0, -320.44, -2960.56, '2021/05/31'),
-        new Payment('ATTH202009-99', '2020/05/01', 2960.56, 0, -320.44, -2960.56, '2021/05/31')
-        ];
-        this.isLoading = false;
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency).subscribe(data => {
+            this.payments = data;
+            this.isLoading = false;
+        },
+        error => {
+            this.isLoading = false;
+        });
     }
+
     getMinimumPaymentDetails(): void {
         this.countryService.getMinimumPaymentDetails().subscribe(
             (minimumPaymentDetails: MinimumPaymentDetails) => {
@@ -109,6 +126,7 @@ export class PaymentsComponent {
             error => {
                 this.alertDownloadFailed = !this.alertDownloadFailed;
                 this.isLoading = false;
+                this.isFailed = true;
             }
         );
     }
@@ -135,11 +153,13 @@ export class PaymentsComponent {
         this.fromMonth = this.momentService.formatMonth(momentRange.start);
         this.toMonth = this.momentService.formatMonth(momentRange.end);
     }
-    showPopupInvoiceDetails() {
+    showPopupInvoiceDetails(payment) {
         const dialogRef = this.dialog.open(InvoiceDetailsComponent);
+        dialogRef.componentInstance.payment = payment;
     }
     showPopupRewardPendingDetails() {
         const dialogRef = this.dialog.open(RewardPendingDetailsComponent);
+        dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
     }
 
     getProgressBarClass(): any {
@@ -168,6 +188,17 @@ export class PaymentsComponent {
         }else{
             this.isCheckedAll = false;
         }
-        
+        this.toggleAllItem();
+    }
+
+    toggleAllItem(): void {
+        if (this.isCheckedAll) {
+            for (let payment of this.payments) {
+                this.checkOptions[payment.invoiceNumber] = true;
+            }
+            this.isDownloadAllow = true;
+        } else {
+            this.checkOptions = {};
+        }
     }
 }

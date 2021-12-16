@@ -6,8 +6,9 @@ import {
     LocalStorageService,
     MomentService
 } from '../common';
-import { Payment } from '../../models';
+import { Payment, PaymentSummary, CampaignConversionsPending, CampaignReward } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
+import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
 
 @Injectable()
 export class PaymentsService {
@@ -52,7 +53,7 @@ export class PaymentsService {
     createZipFileName(): string {
         let localDateTime = this.momentService.getDateTimeWithTimezone(
                 this.localStorageService.getStringItem('zoneId') );
-        let dateTime = this.momentService.formatDate( 
+        let dateTime = this.momentService.formatDate(
                 localDateTime, this.momentService.dateTimeFormat);
         return `Invoice_Receipt_${dateTime}.zip`;
     }
@@ -65,5 +66,23 @@ export class PaymentsService {
                 this.momentService.getMomentDate( targetDate ), this.momentService.dateFormat );
         let accountId = this.localStorageService.getStringItem( 'accountId' );
         return `Invoice_Receipt_${date}_publisher_${accountId}.xls`;
+    }
+
+    /**
+     * Finds a payment summary data.
+     *
+     * @returns a payment summary data
+     */
+    getPaymentSummary(): Observable<PaymentSummary> {
+        return this.apiService.getData( '/v1/publishers/me/payment-summary' );
+    }
+
+    /**
+     * Finds a campaign conversion pending data.
+     *
+     * @returns a campaign conversion pending data
+     */
+    getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
+        return this.apiService.getData( '/v1/publishers/me/payment/campaign-conversions-pending' );
     }
 }

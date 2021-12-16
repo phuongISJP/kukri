@@ -11,6 +11,9 @@ import {
     PaymentsComponent,
     PaymentsService,
     ThousandsSeparatorPipe,
+    PaymentSummary,
+    CampaignConversionsPending,
+    CampaignReward
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from "rxjs"
@@ -28,6 +31,14 @@ class MockPaymentsService {
     }
 
     getPayments( fromMonth: string, toMonth: string, invoiceNumber: string ): Observable<Payment[]> {
+        return null;
+    }
+
+    getPaymentSummary(): Observable<PaymentSummary> {
+        return null
+    }
+
+    getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
         return null;
     }
 };
@@ -98,6 +109,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
         spyOn( underTest, 'searchPayments' ).and.stub();
+        spyOn( underTest, 'initPaymentData').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -106,6 +118,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( underTest.searchPayments ).toHaveBeenCalled();
+        expect( underTest.initPaymentData ).toHaveBeenCalled();
     });
 
     it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include invoice number', () => {
@@ -113,7 +126,7 @@ describe( 'PaymentsComponent Test', () => {
         const invoiceNumber = 'InvoiceNumber1';
         const event = { target: { checked: false } };
         underTest.checkOptions = { 'InvoiceNumber': true };
-        underTest.payments = [ new Payment( 'InvoiceNumber', '2019-08', -10, 100, 0, 80, '2019-09') ];
+        underTest.payments = [ new Payment( 'InvoiceNumber', '2019-08', -10, 100, 0, 80, '2019-09', []) ];
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
@@ -127,7 +140,7 @@ describe( 'PaymentsComponent Test', () => {
         const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: false } };
         underTest.checkOptions = { 'InvoiceNumber1': true };
-        underTest.payments = [ new Payment( 'InvoiceNumber','2019-08', -10, 100, 0, 80, '2019-09') ];
+        underTest.payments = [ new Payment( 'InvoiceNumber','2019-08', -10, 100, 0, 80, '2019-09', []) ];
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
@@ -154,9 +167,9 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber1 = 'InvoiceNumber1';
         const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08'); 
-        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09');
-        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08', [] );
+        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09', [] );
+        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09', [] );
         underTest.payments  = [payment1, payment2, payment3];
         underTest.checkOptions = { 'InvoiceNumber1': true, 'InvoiceNumber2': true };
 
@@ -169,10 +182,47 @@ describe( 'PaymentsComponent Test', () => {
         expect( actual[1] ).toBe( invoiceNumber2 );
     });
 
-    function createMinimumPaymentDetails() {
-        const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
-        minimumPaymentDetails.currency = currency;
-        minimumPaymentDetails.minimumAmount = minimumAmount;
-        return minimumPaymentDetails;
-    }
+    it('Method initPaymentData SHOULD set correct data WHEN called', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 200, 300, 400, 500, 600, 700, 800);
+        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
+        const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
+        spyOn(mockPaymentsService, 'getCampaignConversionsPending').and.returnValue(Observable.of(campaignConversionsPending));
+
+        // when
+        underTest.initPaymentData();
+
+        // then
+        expect(underTest.paymentSummary).toBe(paymentSummary);
+        expect(underTest.campaignConversionsPending).toBe(campaignConversionsPending);
+    });
+
+    it('Method toggleAllItem SHOULD add all invoice number to check options WHEN checked all is true', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08', [] );
+        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09', [] );
+        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09', [] );
+        underTest.payments  = [payment1, payment2, payment3];
+        underTest.isCheckedAll = true;
+
+        // when
+        underTest.toggleAllItem();
+
+        // then
+        expect(underTest.checkOptions).toEqual({'InvoiceNumber1' : true, 'InvoiceNumber2' : true});
+    });
+
+    it('Method toggleAllItem SHOULD remove all invoice number from check options WHEN checked all is false', () => {
+        // given
+        underTest.isCheckedAll = false;
+        underTest.checkOptions = {'invoiceNumber1' : true, 'invoiceNumber2' : true};
+
+        // when
+        underTest.toggleAllItem();
+
+        // then
+        expect(underTest.checkOptions).toEqual({});
+    });
 });
