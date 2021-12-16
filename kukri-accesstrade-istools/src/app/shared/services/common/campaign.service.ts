@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import {
     apiParamSeparator,
+    campainBudgetPath,
     campaignInfluencersIntegrationSettingPath,
     campaignNamePath,
     campaignPath,
@@ -171,6 +172,16 @@ export class CampaignService {
                 campaignId, campaignBudget.name, campaignBudget.month, campaignBudget.type,
                 campaignBudget.cap, campaignBudget.status, campaignBudget.emailSenderLimit );
         return this.apiService.postDataAndExtractDataWithStatus( '/v1/staff/campaign/budget', request );
+    }
+
+    /**
+     * Gets a campaign budget from Gurkha API.
+     * @param budgetId
+     *          the ID of given campain budget
+     * @return {Observable<CampaignBudget>} by budget ID
+     */
+    getCampaignBudget( budgetId: number ): Observable<CampaignBudget> {
+        return this.apiService.getData( `${campainBudgetPath}/${budgetId}` );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {
