@@ -1,6 +1,6 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
-import { campaignClosureStatus, lastMonth, statusToChanges } from './../../shared/constants/campaign-closure';
+import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges } from './../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
@@ -76,6 +76,7 @@ export class CampaignClosureComponent implements OnInit {
     emailCheckPopupConfiguration = new PopupConfiguration();
     isShowEmailCheckPopup: boolean = false;
     pendingForMerchantPaymentConfigurations: PendingForMerchantPaymentConfiguration[] = [];
+    campaignClosureActionType: string = '';
 
     constructor(
         private countryService: CountryService,
@@ -277,7 +278,7 @@ export class CampaignClosureComponent implements OnInit {
                 campaignClosureIds.push(this.campaignClosures[index].id);
             }
         }
-        this.campaignClosureService.updateCampaignClosureStatus(campaignClosureIds).subscribe(
+        this.campaignClosureService.updateCampaignClosureStatus(campaignClosureIds, this.campaignClosureActionType, this.selectedCountryCode).subscribe(
             (responseStatus: number) => {
                 if (responseStatus) {
                     this.search();
@@ -315,6 +316,7 @@ export class CampaignClosureComponent implements OnInit {
         this.closeConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.closeConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.closeConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+        this.campaignClosureActionType = campaignClosureActionType.closeCampaign;
     }
 
     private setFinishValidationPopup() {
@@ -325,6 +327,7 @@ export class CampaignClosureComponent implements OnInit {
         this.finishValidateConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
         this.finishValidateConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+        this.campaignClosureActionType = campaignClosureActionType.finishVadidation;
     }
 
     private setEmailCheckPopupConfiguration() {

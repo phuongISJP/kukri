@@ -191,11 +191,13 @@ describe('CampaignClosureService Test', () => {
         // Given
         const expected = 200;
         const campaignClosureIds: number[] = [1];
+        const campaignClosureActionType: string = 'CLOSED_CAMPAIGN';
+        const countryCode = 'ID';
         spyOn( mockApiService, 'postDataAndGetResponseStatus' ).and.returnValue( of(200) );
 
         // when
-        const actual = underTest.updateCampaignClosureStatus(campaignClosureIds);
-        
+        const actual = underTest.updateCampaignClosureStatus(campaignClosureIds, campaignClosureActionType, countryCode);
+
         // then
         actual.subscribe(value => {
             expect(value).toBe(expected);
