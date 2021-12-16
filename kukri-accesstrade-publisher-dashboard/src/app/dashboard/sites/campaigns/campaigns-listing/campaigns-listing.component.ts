@@ -113,9 +113,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             let testCampaign: Campaign = new Campaign( Math.random(), 'GSC Asset: Asakan Place Srinakrin BTS Grammy Award' );
             testCampaign.imageUrl = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png';
             testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
-            testCampaign.affiliatedDate = new Date( '2018-01-01 00:00:00' );
-            testCampaign.appliedDate = new Date( '2018-02-09 00:00:00' );
-            testCampaign.rejectedDate = new Date( '2018-06-06 00:00:00' );
+            testCampaign.affiliatedDate = new Date( '2018-01-01' );
+            testCampaign.appliedDate = new Date( '2018-02-09' );
+            testCampaign.rejectedDate = new Date( '2018-06-06' );
             testDataCampaigns.push( testCampaign )
         }
         return testDataCampaigns;
