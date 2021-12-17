@@ -804,5 +804,26 @@
   "Creatives Menu": "Media Iklan",
   "Day": "Hari",
   "Promo code copied": "Kode Promo Disalin",
-  "Valid until": "Berlaku hingga"
+  "Valid until": "Berlaku hingga",
+
+  "__CAMPAIGNS_LIST__": "campaigns-listing.component.html",
+  "All Categories":"Semua Kategori",
+  "All Countries":"Semua Negara",
+  "Multiple Categrories":"Beberapa Kategori",
+  "Paused":"Dijeda",
+  "Terminated":"Dihentikan",
+  "Featured Campaigns of the Week":"Campaign Unggulan Minggu Ini",
+  "Fastest Growing Campaigns":"Campaign Pertumbuhan tercepat",
+  "Top Campaigns":"Campaign Teratas",
+  "Select and apply the campaigns you are interested in":"Pilih dan Daftar Campaign yang Anda Inginkan",
+  "show_selected_campaign_count":"Anda telah memilih ({{count_selected_campaign}}) Campaign",
+  "Apply All":"Daftarkan Smua",
+  "The campaigns which are waiting for approval":"Menunggu campaign disetujui",
+  "The campaigns which have been approved and ready for promotion now":"Campaign telah disetujui dan siap untuk dipromosikan",
+  "Get Affiliate Link":"Dapatkan Link Afiliasi",
+  "The campaigns which have been rejected":"Campaign telah ditolak",
+  "The campaigns which have been paused":"Campaign telah dijeda",
+  "Paused on":"Dijeda pada",
+  "The campaigns which have been terminated":"Campaign telah dihentikan",
+  "Terminated on":"Dihentikan pada"
 }

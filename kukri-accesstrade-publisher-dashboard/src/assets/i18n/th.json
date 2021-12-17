@@ -806,5 +806,26 @@
   "Creatives Menu": "สื่อโฆษณา",
   "Day": "วัน",
   "Promo code copied": "คัดลอกโค้ดส่วนลดแล้ว",
-  "Valid until": "ใช้ได้ถึงวันที่"
+  "Valid until": "ใช้ได้ถึงวันที่",
+
+  "__CAMPAIGNS_LIST__": "campaigns-listing.component.html",
+  "All Categories":"ทุกหมวดหมู่",
+  "All Countries":"ทุกประเทศ",
+  "Multiple Categrories":"หลายหมวดหมู่",
+  "Paused":"หยุดชั่วคราว",
+  "Terminated":"สิ้นสุดแล้ว",
+  "Featured Campaigns of the Week":"แคมเปญเด่นประจำสัปดาห์",
+  "Fastest Growing Campaigns":"แคมเปญที่เติบโตเร็วที่สุด",
+  "Top Campaigns":"แคมเปญยอดนิยม",
+  "Select and apply the campaigns you are interested in":"เลือกและสมัครร่วมแคมเปญที่คุณสนใจ",
+  "show_selected_campaign_count":"คุณได้เลือก ({{count_selected_campaign}})แคมเปญ",
+  "Apply All":"สมัครทั้งหมด",
+  "The campaigns which are waiting for approval":"แคมเปญที่รอการอนุมัติ",
+  "The campaigns which have been approved and ready for promotion now":"แคมเปญที่ได้รับการอนุมัติและพร้อมสำหรับโปรโมท",
+  "Get Affiliate Link":"รับลิงก์สำหรับโปรโมท",
+  "The campaigns which have been rejected":"แคมเปญที่ถูกปฏิเสธ",
+  "The campaigns which have been paused":"แคมเปญที่หยุดชั่วคราว",
+  "Paused on":"หยุดชั่วคราวเมื่อ",
+  "The campaigns which have been terminated":"แคมเปญที่ถูกยกเลิก",
+  "Terminated on":"สิ้นสุดเมื่อ"
 }

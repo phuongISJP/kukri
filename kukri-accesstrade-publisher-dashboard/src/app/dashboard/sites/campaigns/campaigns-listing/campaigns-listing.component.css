@@ -1,0 +1,131 @@
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 13px 0px;
+    height: 45px;
+    width: 100%;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+ul::-webkit-scrollbar,
+.control-label ::-webkit-scrollbar {
+    display: none;
+}
+
+.campaign-tab li {
+    display: inline !important;
+    margin: 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+ul li a {
+    text-decoration: none;
+    padding: 14px 14px 12px 14px;
+    font-size: 12px;
+    font-weight: bold;
+    color: inherit;
+}
+
+.campaign-number {
+    color: #858C94;
+    font-weight: normal;
+}
+
+ul li a:hover {
+    border-bottom: 2px solid red;
+}
+
+.active {
+    border-bottom: 2px solid red;
+}
+
+.search-button {
+    top: 6px;
+}
+
+.search-results {
+    padding-left: 0;
+    padding-right: 0;
+    float: left;
+}
+
+.campaign-card{
+    padding: 5px;
+}
+
+.campaign-block {
+    padding: 10px;
+    box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+.campaign-block:hover {
+    box-shadow: 0px 0px 4px #4CAF50;
+}
+
+.campaign-block div{
+    margin-bottom: 4px;
+}
+
+.campaign-logo img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+.campaign-logo {
+    -webkit-box-align:center;
+    -webkit-box-pack:center;
+    display:-webkit-box;
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+}
+
+.campaign-block .category-name {
+    margin-top: 8px;
+    text-overflow: ellipsis;
+    line-height: 20px;
+    color:#777777;
+    font-size: 12px;
+}
+
+.campaign-block .campaign-name {
+    font-size: 14px;
+    text-decoration: none;
+    font-weight: 500;
+    color: inherit;
+    height: 90px;
+}
+
+.row .reward-value{
+    list-style-type: none;
+    color: #4CAF50;
+    font-weight: 700;
+    font-size: 14px;
+}
+.row .field-name{
+    font-size: 12px;
+}
+
+.campaign-tab{
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+}
+
+.affiliated-link{
+    border-top: 1px solid rgba(224, 224, 224, 0.5);
+}
+
+.row .text-left{
+    float: left;
+    padding-left: 10px;
+}
+
+.row .text-right{
+    float: right;
+    padding-right: 10px;
+}
+
+.overflow-x-auto {
+    overflow-x: auto;
+}

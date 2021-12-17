@@ -6,6 +6,7 @@ import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns
 import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
 import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
 import { RecommendedCampaignsComponent } from './recommended-campaigns/recommended-campaigns.component';
+import { CampaignsListingComponent } from './campaigns-listing/campaigns-listing.component';
 
 export const CampaignsRoutes: Routes = [
     {
@@ -62,6 +63,11 @@ export const CampaignsRoutes: Routes = [
                 component: RecommendedCampaignsComponent,
                 pathMatch: 'full'
             },
+            {
+                path: 'listing',
+                component: CampaignsListingComponent,
+                pathMatch: 'full'
+            }
         ]
     }
 ];

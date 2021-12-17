@@ -804,5 +804,26 @@
   "Creatives Menu": "素材",
   "Day": "天",
   "Promo code copied": "已成功複製代碼",
-  "Valid until": "有效期至"
+  "Valid until": "有效期至",
+
+  "__CAMPAIGNS_LIST__": "campaigns-listing.component.html",
+  "All Categories":"全部品牌類別",
+  "All Countries":"全部國家",
+  "Multiple Categrories":"多個品牌類別",
+  "Paused":"已暫停",
+  "Terminated":"已結束",
+  "Featured Campaigns of the Week":"本週編輯推薦品牌活動",
+  "Fastest Growing Campaigns":"人氣急升品牌活動",
+  "Top Campaigns":"TOP品牌活動",
+  "Select and apply the campaigns you are interested in":"請選擇您感興趣的品牌活動並申請推廣",
+  "show_selected_campaign_count":"已選擇({{count_selected_campaign}})個品牌活動",
+  "Apply All":"申請推廣",
+  "The campaigns which are waiting for approval":"審核中的品牌活動",
+  "The campaigns which have been approved and ready for promotion now":"已批准的品牌活動。現在就可以開始推廣了。",
+  "Get Affiliate Link":"獲取推廣碼",
+  "The campaigns which have been rejected":"審核未過的品牌活動",
+  "The campaigns which have been paused":"已暫停的品牌活動",
+  "Paused on":"暫停於",
+  "The campaigns which have been terminated":"已結束的品牌活動",
+  "Terminated on":"結束於"
 }

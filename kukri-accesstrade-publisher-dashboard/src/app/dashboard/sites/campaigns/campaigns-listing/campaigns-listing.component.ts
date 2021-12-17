@@ -1,0 +1,123 @@
+import { Component } from '@angular/core';
+import { Item, ItemGroup } from 'src/app';
+import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription } from '../../../../shared/constants';
+import { Campaign, CampaignGroup } from '../../../../shared/models';
+import { CampaignSearchBaseComponent } from "../campaign-base";
+import {
+    CampaignTabService,
+    LocalStorageService,
+    PublisherAccountService
+} from '../../../../shared/services';
+
+@Component( {
+    selector: 'app-campaigns-listing',
+    templateUrl: './campaigns-listing.component.html',
+    styleUrls: ['./campaigns-listing.component.css']
+} )
+export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+    campaignTab: any = campaignTab;
+    campaigns: Campaign[];
+    keyword: string;
+    isLoading: boolean;
+    isFailed: boolean;
+
+    selectedCampaigns = {};
+    categoryGroups: ItemGroup[] = [];
+    countSelectedCampaign = 0;
+    selectedCategories: ItemGroup[] = [];
+    selectedTabName = '';
+    hasMultipleCampaignGroup = true;
+    recommendedCampaigns: CampaignGroup[] = [];
+    campaignSingleGroups: CampaignGroup[] = [];
+
+    campaignTabs: Item[];
+    campaignTabDescription: string = '';
+    datePipeDateFormat: string = campaignDateFormat;
+
+    readonly maxCampaignBoxWidth = 320;
+    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
+    campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
+
+    constructor(
+        protected campaignTabService: CampaignTabService,
+        protected localStorageService: LocalStorageService,
+        protected publisherAccountService: PublisherAccountService ) {
+        super( campaignTabService, localStorageService, publisherAccountService );
+    }
+
+    ngOnInit() {
+        this.createCampaignTabItems();
+        this.selectedTabName = campaignTabName.recommended;
+        this.campaignTabDescription = campaignTabDescription.available;
+        this.initializeCampaigns();
+    }
+
+    countSelectedCheckBox( index: number ) {
+        if ( this.displayCheckbox() ) {
+            this.selectedCampaigns[index] = !this.selectedCampaigns[index];
+            this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
+        }
+    }
+
+    displayCheckbox() {
+        return [campaignTabName.recommended, campaignTabName.available, campaignTabName.rejected].includes( this.selectedTabName );
+    }
+
+    changeTab( tabName: string ) {
+        this.isLoading = true;
+        this.selectedTabName = tabName;
+        if ( this.selectedTabName == campaignTabName.recommended ) {
+            this.hasMultipleCampaignGroup = true;
+            this.campaignTabDescription = campaignTabDescription.available;
+        } else {
+            this.hasMultipleCampaignGroup = false;
+            var selectedGroup = this.campaignSingleGroups.find( campaignGroup => campaignGroup.name == tabName );
+            this.campaigns = selectedGroup.campaigns;
+            this.campaignTabDescription = selectedGroup.description;
+        }
+        this.countSelectedCampaign = 0;
+        this.selectedCampaigns = {};
+    }
+
+    createCampaignTabItems() {
+        this.campaignTabs = [new Item( campaignTabName.recommended, 15 ),
+        new Item( campaignTabName.available, 149 ),
+        new Item( campaignTabName.applied, 27 ),
+        new Item( campaignTabName.affiliated, 14 ),
+        new Item( campaignTabName.rejected, 6 ),
+        new Item( campaignTabName.paused, 1 ),
+        new Item( campaignTabName.terminated, 5 )
+        ]
+    }
+
+    initializeCampaigns() {
+        this.hasMultipleCampaignGroup = true;
+        this.recommendedCampaigns = [
+            new CampaignGroup( campaignGroupName.featureCampaign, this.createTestCampaignsBy( 4 ) ),
+            new CampaignGroup( campaignGroupName.fastestCampaign, this.createTestCampaignsBy( 3 ) ),
+            new CampaignGroup( campaignGroupName.TopCampaign, this.createTestCampaignsBy( 6 ) ),
+        ];
+        this.campaignSingleGroups = [
+            new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ), campaignTabDescription.available ),
+            new CampaignGroup( campaignTabName.applied, this.createTestCampaignsBy( 8 ), campaignTabDescription.applied ),
+            new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated ),
+            new CampaignGroup( campaignTabName.rejected, this.createTestCampaignsBy( 6 ), campaignTabDescription.rejected ),
+            new CampaignGroup( campaignTabName.paused, this.createTestCampaignsBy( 1 ), campaignTabDescription.paused ),
+            new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ), campaignTabDescription.terminated )
+        ];
+    }
+
+    createTestCampaignsBy( total: number ): Campaign[] {
+        var testDataCampaigns = [];
+        for ( var i = 0; i < total; i++ ) {
+            let testCampaign: Campaign = new Campaign( Math.random(), 'GSC Asset: Asakan Place Srinakrin BTS Grammy Award' );
+            testCampaign.imageUrl = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png';
+            testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+            testCampaign.affiliatedDate = new Date( '2018-01-01' );
+            testCampaign.appliedDate = new Date( '2018-02-09' );
+            testCampaign.rejectedDate = new Date( '2018-06-06' );
+            testDataCampaigns.push( testCampaign )
+        }
+        return testDataCampaigns;
+    }
+}
