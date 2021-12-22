@@ -380,37 +380,37 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + '<br><br>' + expectedErrorMessage );
     });
 
-    it( 'Method isEmailSenderLimit SHOULD return true WHEN cap is greater than email sender limit', () => {
+    it( 'Method isValidEmailSenderLimit SHOULD return true WHEN cap is greater than email sender limit', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000, status, 999 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isEmailSenderLimit();
+        const actual: boolean = underTest.isValidEmailSenderLimit();
 
         // then
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isEmailSenderLimit SHOULD return true WHEN cap and email sender limit are same', () => {
+    it( 'Method isValidEmailSenderLimit SHOULD return true WHEN cap and email sender limit are same', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000, status, 1000 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isEmailSenderLimit();
+        const actual: boolean = underTest.isValidEmailSenderLimit();
 
         // then
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isEmailSenderLimit SHOULD return false WHEN email sender limit is greater than cap', () => {
+    it( 'Method isValidEmailSenderLimit SHOULD return false WHEN email sender limit is greater than cap', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000, status, 1001 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isEmailSenderLimit();
+        const actual: boolean = underTest.isValidEmailSenderLimit();
 
         // then
         expect( actual ).toBeFalsy();

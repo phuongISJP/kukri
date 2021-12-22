@@ -71,8 +71,8 @@
             <div class="col-sm-8 text-right">
                 <input class="form-control" type="text" name="emailSenderLimit" [(ngModel)]="campaignBudget.emailSenderLimit" pattern="\d*" maxlength="12" #emailSenderLimitValidation="ngModel" required>
                 <p *ngIf="campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
-                <p *ngIf="emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required" class="text-danger text-right xsmall">Not valid numbers</p>
-                <p *ngIf="campaignBudget.status=='ENABLE' && !isEmailSenderLimit()" class="text-danger text-right xsmall">Cap must be greater than Send alert email when ></p>
+                <p *ngIf="emailSenderLimitValidation.errors?.pattern" class="text-danger text-right xsmall">Not valid numbers</p>
+                <p *ngIf="campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()" class="text-danger text-right xsmall">Cap must be greater than Send alert email when ></p>
             </div>
         </div>
     </div>
@@ -85,7 +85,7 @@
                 || capValidation.errors?.required || capValidation.errors?.pattern
                 || campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required
                 || emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required
-                || campaignBudget.status=='ENABLE' && !isEmailSenderLimit()"
+                || campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()"
             (click)="submitCampaignBudget()">
             {{buttonName}}
         </button>
