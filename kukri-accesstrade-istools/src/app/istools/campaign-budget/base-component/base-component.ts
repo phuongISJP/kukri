@@ -19,9 +19,7 @@ export class BaseComponent implements OnInit {
 
     private prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
     private submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
-    private duplicateBudgetRrrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
-    private maxCap: number = 999999999999; 
-    private maxEmailSenderLimit: number = 999999999999;
+    private duplicateBudgetErrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
     private previousMonthAvailable: number = 0;
     private nextMonthAvailable: number = 0;
 
@@ -181,13 +179,16 @@ export class BaseComponent implements OnInit {
 
     createCampaignBudget(): void {
         this.isLoading = true;
+        if ( this.isOptionalEmailSenderLimit( this.campaignBudget.status, this.campaignBudget.emailSenderLimit ) ) {
+            this.campaignBudget.emailSenderLimit = 0;
+        }
         this.campaignService.insertCampaignBudget( this.campaignId, this.campaignBudget )
             .subscribe(
                 ( response ) => {
-                    if (response.data != 0) { 
+                    if ( response.data != 0 ) {
                         this.moveToDetailPage( response.data );
                     } else {
-                        this.handleError( `${this.duplicateBudgetRrrorMessage}` );
+                        this.handleError( `${this.duplicateBudgetErrorMessage}` );
                     }
                     this.isLoading = false;
                 },
@@ -201,15 +202,15 @@ export class BaseComponent implements OnInit {
         this.router.navigate( [ `../../detail/${this.campaignId}/${budgetId}` ], { relativeTo: this.route } );
     }
 
-    isEmailSenderLimit(): boolean {
+    isValidEmailSenderLimit(): boolean {
         return ( Number( this.campaignBudget.emailSenderLimit ) <= Number( this.campaignBudget.cap) );
     }
 
-    isValidCampaignBudget(): boolean {
-        return ( ( this.campaignBudget.name != null && this.campaignBudget.name.trim().length > 0 )
-                && ( this.campaignBudget.cap != null && ( this.campaignBudget.cap > 0 && this.campaignBudget.cap <= this.maxCap ) )
-                && ( this.campaignBudget.status == emailSenderStatus[1].value && this.campaignBudget.emailSenderLimit != null && ( this.campaignBudget.emailSenderLimit > 0 && this.campaignBudget.emailSenderLimit <= this.maxEmailSenderLimit ) 
-                        || ( this.campaignBudget.status == emailSenderStatus[0].value && ( this.campaignBudget.emailSenderLimit == null || ( this.campaignBudget.emailSenderLimit > 0 && this.campaignBudget.emailSenderLimit <= this.maxEmailSenderLimit ) ) ) )
-                && ( ( this.campaignBudget.status == emailSenderStatus[1].value && this.isEmailSenderLimit() ) || this.campaignBudget.status == emailSenderStatus[0].value ) );
+    isValidBudgetName(): boolean {
+        return this.campaignBudget.name.trim().length > 0;
+    }
+
+    isOptionalEmailSenderLimit( status: string, emailSenderLimit: number ): boolean {
+        return status == emailSenderStatus[0].value && emailSenderLimit == null;
     }
 }

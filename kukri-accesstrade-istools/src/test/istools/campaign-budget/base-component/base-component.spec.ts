@@ -89,7 +89,7 @@ describe( 'BaseComponent Test', () => {
 
     const prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again. ';
     const submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again. '
-    const duplicateBudgetRrrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
+    const duplicateBudgetErrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
     const expectedErrorMessage: string = ' "Error message"';
     const errorParameter: {} = { error: "Error message" };
     const errorResponse = new HttpErrorResponse( errorParameter );
@@ -208,7 +208,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToListPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and campaign name is found and isNew flag is true', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign id and campaign name is found and isNew flag is true', () => {
         // given
         const urlParams = { 'campaignId': campaignId };
         const thisMonth: string = 'Nov 2021';
@@ -276,7 +276,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.getCampaignBudget ).not.toHaveBeenCalledWith( budgetId );
     });
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has campaign id is a number and getting campaign by id get error ', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign id and getting campaign by id get error ', () => {
         // given
         const urlParams = { 'campaignId': campaignId };
         underTest.isNew = true;
@@ -447,15 +447,17 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockCampaignService.insertCampaignBudget ).toHaveBeenCalledWith( campaignId, campaignBudget );
-        expect( underTest.handleError ).toHaveBeenCalledWith( duplicateBudgetRrrorMessage );
+        expect( underTest.handleError ).toHaveBeenCalledWith( duplicateBudgetErrorMessage );
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     });
 
     it( 'Method createCampaignBudget SHOULD call insertCampaignBudget and moveToDetailPage method WHEN inserting campaign budget is successful and response data is not zero', () => {
         // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
+        const budgetStatus: string = 'DISABLE';
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, budgetStatus, null );
         const budgetId: number = 22;
         const response = { data: budgetId, isStatusOk: true };
+        const expectedCampaignBudget: CampaignBudget = createCampaignBudget( name, cap, budgetStatus, 0 );
 
         underTest.campaignId = campaignId;
         underTest.campaignBudget = campaignBudget;
@@ -467,6 +469,7 @@ describe( 'BaseComponent Test', () => {
         underTest.createCampaignBudget();
 
         // then
+        expect( mockCampaignService.insertCampaignBudget ).toHaveBeenCalledWith( campaignId, expectedCampaignBudget );
         expect( underTest.moveToDetailPage ).toHaveBeenCalledWith( budgetId )
         expect( underTest.handleError ).not.toHaveBeenCalled();
     });
@@ -489,193 +492,87 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + '<br><br>' + expectedErrorMessage );
     });
 
-    it( 'Method isEmailSenderLimit SHOULD return true WHEN cap is greater than email sender limit', () => {
+    it( 'Method isValidEmailSenderLimit SHOULD return true WHEN cap is greater than email sender limit', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000, status, 999 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isEmailSenderLimit();
+        const actual: boolean = underTest.isValidEmailSenderLimit();
 
         // then
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isEmailSenderLimit SHOULD return true WHEN cap and email sender limit are same', () => {
+    it( 'Method isValidEmailSenderLimit SHOULD return true WHEN cap and email sender limit are same', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000, status, 1000 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isEmailSenderLimit();
+        const actual: boolean = underTest.isValidEmailSenderLimit();
 
         // then
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isEmailSenderLimit SHOULD return false WHEN email sender limit is greater than cap', () => {
+    it( 'Method isValidEmailSenderLimit SHOULD return false WHEN email sender limit is greater than cap', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000, status, 1001 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isEmailSenderLimit();
+        const actual: boolean = underTest.isValidEmailSenderLimit();
 
         // then
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN budget name is null', () => {
+    it( 'Method isValidBudgetName SHOULD return false WHEN the triming budget name length is zero', () => {
         // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( null, cap, status, emailSenderLimit );
+        const budgetName = '   ';
+        const campaignBudget: CampaignBudget = createCampaignBudget( budgetName, 1000, status, 1001 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isValidCampaignBudget();
+        const actual: boolean = underTest.isValidBudgetName();
 
         // then
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN budget name length is zero', () => {
+    it( 'Method isValidBudgetName SHOULD return true WHEN the triming budget name length is not zero', () => {
         // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( ' ', cap, status, emailSenderLimit );
+        const budgetName = '   a';
+        const campaignBudget: CampaignBudget = createCampaignBudget( budgetName, 1000, status, 1001 );
         underTest.campaignBudget = campaignBudget;
 
         // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN cap is null', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, null, status, emailSenderLimit );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN cap is zero', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, 0, status, emailSenderLimit );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN cap is greater than max cap', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, 1000000000000, status, emailSenderLimit );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN status is ENABLE and email sender limit is null', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, 'ENABLE', null );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN status is ENABLE and email sender limit is zero', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, 'ENABLE', 0 );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN status is ENABLE and email sender limit is greater than max email sender limit ', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, 'ENABLE', 1000000000000 );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return true WHEN status is DISABLE and email sender limit is null', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, 'DISABLE', null );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
+        const actual: boolean = underTest.isValidBudgetName();
 
         // then
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN status is DISABLE and email sender limit is zero', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, 'DISABLE', 0 );
-        underTest.campaignBudget = campaignBudget;
-
+    it( 'Method isOptionalEmailSenderLimit SHOULD return false WHEN status is ENABLE', () => {
         // when
-        const actual: boolean = underTest.isValidCampaignBudget();
+        const actual: boolean = underTest.isOptionalEmailSenderLimit( status, emailSenderLimit );
 
         // then
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN status is DISABLE and email sender limit is greater than max email sender limit ', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, 'DISABLE', 1000000000000 );
-        underTest.campaignBudget = campaignBudget;
-
+    it( 'Method isOptionalEmailSenderLimit SHOULD return false WHEN status is DISABLE and emailSenderLimit is not null', () => {
         // when
-        const actual: boolean = underTest.isValidCampaignBudget();
+        const actual: boolean = underTest.isOptionalEmailSenderLimit( 'DISABLE', emailSenderLimit );
 
         // then
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isValidCampaignBudget SHOULD return false WHEN status is ENABLE and email sender limit is greater than cap', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, 100, 'ENABLE', 101 );
-        underTest.campaignBudget = campaignBudget;
-
+    it( 'Method isOptionalEmailSenderLimit SHOULD return true WHEN status is DISABLE and emailSenderLimit is null', () => {
         // when
-        const actual: boolean = underTest.isValidCampaignBudget();
-
-        // then
-        expect( actual ).toBeFalsy();
-    });
-
-    it( 'Method isValidCampaignBudget SHOULD return true WHEN status is ENABLE and cap is greater than email sender limit', () => {
-        // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, 100, 'ENABLE', 99 );
-        underTest.campaignBudget = campaignBudget;
-
-        // when
-        const actual: boolean = underTest.isValidCampaignBudget();
+        const actual: boolean = underTest.isOptionalEmailSenderLimit( 'DISABLE', null );
 
         // then
         expect( actual ).toBeTruthy();

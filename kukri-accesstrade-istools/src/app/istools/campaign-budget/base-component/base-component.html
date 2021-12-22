@@ -13,6 +13,7 @@
             <div class="col-sm-8 text-right">
                 <input class="form-control" type="text" name="name" [(ngModel)]="campaignBudget.name" maxlength="128" #nameValidation="ngModel" required>
                 <p *ngIf="nameValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
+                <p *ngIf="!nameValidation?.errors?.required && !isValidBudgetName()" class="text-danger text-right xsmall">Not valid budget names</p>
             </div>
         </div>
     </div>
@@ -45,7 +46,7 @@
             <div class="col-sm-8 text-right">
                 <input class="form-control" type="text" name="cap" [(ngModel)]="campaignBudget.cap" pattern="\d*" maxlength="12" #capValidation="ngModel" required>
                 <p *ngIf="capValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
-                <p *ngIf="capValidation.errors && !capValidation.errors.required" class="text-danger text-right xsmall">Not valid numbers</p>
+                <p *ngIf="capValidation.errors?.pattern" class="text-danger text-right xsmall">Not valid numbers</p>
             </div>
         </div>
     </div>
@@ -70,8 +71,8 @@
             <div class="col-sm-8 text-right">
                 <input class="form-control" type="text" name="emailSenderLimit" [(ngModel)]="campaignBudget.emailSenderLimit" pattern="\d*" maxlength="12" #emailSenderLimitValidation="ngModel" required>
                 <p *ngIf="campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
-                <p *ngIf="emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required" class="text-danger text-right xsmall">Not valid numbers</p>
-                <p *ngIf="campaignBudget.status=='ENABLE' && !isEmailSenderLimit()" class="text-danger text-right xsmall">Cap must be greater than Send alert email when ></p>
+                <p *ngIf="emailSenderLimitValidation.errors?.pattern" class="text-danger text-right xsmall">Not valid numbers</p>
+                <p *ngIf="campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()" class="text-danger text-right xsmall">Cap must be greater than Send alert email when ></p>
             </div>
         </div>
     </div>
@@ -79,7 +80,12 @@
         <button  type="button" routerLink="/istools/campaign-budget/list/{{campaignId}}" class="btn btn-danger">
             Cancel
         </button>
-        <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-success margin-left-5" [disabled]="!isValidCampaignBudget()" (click)="submitCampaignBudget()">
+        <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-success margin-left-5"
+            [disabled]="nameValidation.errors?.required || !isValidBudgetName() || capValidation.invalid
+                || campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required
+                || emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required
+                || campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()"
+            (click)="submitCampaignBudget()">
             {{buttonName}}
         </button>
     </div>
