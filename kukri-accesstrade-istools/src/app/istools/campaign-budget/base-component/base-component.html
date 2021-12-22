@@ -81,8 +81,7 @@
             Cancel
         </button>
         <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-success margin-left-5"
-            [disabled]="nameValidation.errors?.required || !nameValidation?.errors?.required && !isValidBudgetName() 
-                || capValidation.errors?.required || capValidation.errors?.pattern
+            [disabled]="nameValidation.errors?.required || !isValidBudgetName() || capValidation.invalid
                 || campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required
                 || emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required
                 || campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()"
