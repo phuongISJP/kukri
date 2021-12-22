@@ -105,13 +105,12 @@ export class BaseComponent implements OnInit {
     }
 
     getCampaignBudget(): void {
-        if ( this.budgetId != undefined ) {
+        if ( this.budgetId ) {
             this.isLoading = true;
             this.campaignService.getCampaignBudget( this.budgetId ).subscribe(
                 ( campaignBudget: CampaignBudget ) => {
                     this.campaignBudget = campaignBudget;
                     const campaignBudgetTypeName: string = this.getCampaignBudgetTypeName( campaignBudget.type );
-                    this.campaignBudget.month = this.momentService.formatDate( this.momentService.getMomentDate( campaignBudget.month ), this.momentService.longMonthFormat );
                     if ( this.isEdit ) {
                         this.onBudgetTypeChanged( new ItemGroup( campaignBudgetTypeName, campaignBudget.type ) );
                     } else {
@@ -149,9 +148,8 @@ export class BaseComponent implements OnInit {
     }
 
     setMonthPicker(): void {
-        this.today = this.momentService.getDateToday();
         this.monthPicker = this.dateRangePickerService.generateDateSinglePickerOptions(
-            this.today,
+            this.momentService.getDateToday(),
             this.previousMonthAvailable,
             this.nextMonthAvailable,
             this.momentService.longMonthFormat
