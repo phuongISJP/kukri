@@ -1,4 +1,5 @@
 import { Component, ComponentFactoryResolver } from '@angular/core';
+import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute, Router } from "@angular/router";
 import { Item } from '../../../../shared/models';
 import { FeaturedCampaign } from '../../../../shared/models/';
@@ -16,6 +17,7 @@ export class EditTabComponent {
     selectedCountryCode: string = "";
     isLoading: boolean = false;
     isFailed: boolean;
+    isUpsert: boolean = false;
 
     hasCampaignChildren: boolean = false;
     hasSearchCampaignButton: boolean = true;
@@ -111,7 +113,26 @@ export class EditTabComponent {
     }
 
     upsertFeaturedCampaign() {
-         this.route.params.subscribe(
+        this.isLoading = true;
+        let featuredCampaignIds: number[] = [];
+        for (let i = 0; i < this.maxCampaignNamesSize; i++ ) {
+            if ( this.selectedCampaignNames[i].campaignNames[0] != undefined ) {
+                featuredCampaignIds.push( this.selectedCampaignNames[i].campaignNames[0].value );
+            }
+        }
+        this.campaignService.upsertFeaturedCampaigns( featuredCampaignIds, this.selectedCountryCode ).subscribe(
+            isUpsert => {
+                if ( !isUpsert ) {
+                    this.isUpsert = false;
+                }
+                this.isLoading = false;
+            },
+            ( error: HttpErrorResponse ) => {
+                this.isUpsert = false;
+                this.isLoading = false;
+            }
+        );
+        this.route.params.subscribe(
             parameter => {
                 this.router.navigate( ['../../detail', this.selectedCountryCode ], { relativeTo: this.route } );
             }

@@ -1,6 +1,6 @@
 import { Component, ComponentFactoryResolver } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
-import { CountryService } from "../../../shared/services/";
+import { CountryService, PermissionService } from "../../../shared/services/";
 import { BaseComponent } from "../base-component/base-component";
 
 @Component( {
@@ -12,8 +12,9 @@ export class EditComponent extends BaseComponent {
     constructor(
             protected route: ActivatedRoute,
             protected componentFactoryResolver: ComponentFactoryResolver,
-            protected countryService: CountryService ) {
-        super( route, componentFactoryResolver, countryService );
+            protected countryService: CountryService,
+            protected permissionService: PermissionService ) {
+        super( route, componentFactoryResolver, countryService, permissionService );
     }
 
     ngOnInit() {

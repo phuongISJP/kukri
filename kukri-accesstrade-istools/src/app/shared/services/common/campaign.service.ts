@@ -12,7 +12,8 @@ import {
     updateInfluencersIntegrationSettingPath,
     upsertCampaignReferralSettingPath,
     brandBiddingDetectionSettingPath,
-    upsertBrandBiddingDetectionSettingPath
+    upsertBrandBiddingDetectionSettingPath,
+    upsertFeaturedCampaignsPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
@@ -163,6 +164,15 @@ export class CampaignService {
     upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], cities: string[], detectionStatus: boolean): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
                 { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: detectionStatus });
+    }
+
+    /**
+     * Upserts the featured campaigns.
+     * @param campaignIds
+     *          the IDs of given campaign
+     */
+    upsertFeaturedCampaigns( campaignIds: number[], countryCode: string ): Observable<any> {
+        return this.apiService.putDataAndExtractResult( upsertFeaturedCampaignsPath, { campaignIds: campaignIds, countryCode: countryCode } );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

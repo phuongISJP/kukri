@@ -1,5 +1,3 @@
-import { HttpErrorResponse } from "@angular/common/http";
-import { ActivatedRoute } from "@angular/router";
 import {
     ComponentFactory,
     ComponentFactoryResolver,
@@ -7,9 +5,12 @@ import {
     ViewChild,
     ViewContainerRef
 } from "@angular/core";
-import { newLineHtml } from '../../../shared/constants';
+import { HttpErrorResponse } from "@angular/common/http";
+import { ActivatedRoute } from "@angular/router";
+import { forkJoin } from "rxjs";
+import { newLineHtml, Permissions } from '../../../shared/constants';
 import { Country, FeaturedCampaign } from '../../../shared/models/';
-import { CountryService } from '../../../shared/services/';
+import { CountryService, PermissionService } from '../../../shared/services/';
 import { DetailsTabComponent } from '../tabs/details/details-tab.component';
 import { EditTabComponent } from '../tabs/edit/edit-tab.component';
 
@@ -18,10 +19,14 @@ export class BaseComponent implements OnInit {
     @ViewChild( 'featuredCampaignTabContent', { static: true, read: ViewContainerRef } )
     viewContainerRef: ViewContainerRef;
 
+    permissionErrorMessage: string = 'Failed to edit the featured campaign setting. Please try again.';
     prefixErrorMessage: string = 'Failed to show the active countries. Please try again.';
     errorMessage: string = '';
+    isPermissibleToEdit: boolean = true;
+    isDisplayedCountriesTab: boolean = false;
 
     activeCountries: Country[] = [];
+    selectedCountryCode: string = '';
     activeCountryCode: string = '';
     tabContent: string = '';
 
@@ -31,32 +36,52 @@ export class BaseComponent implements OnInit {
     constructor(
         protected route: ActivatedRoute,
         protected componentFactoryResolver: ComponentFactoryResolver,
-        protected countryService: CountryService ) {
+        protected countryService: CountryService,
+        protected permissionService: PermissionService ) {
     }
 
     ngOnInit() {
-        this.route.params.subscribe(
-            parameter => {
-                this.activeCountryCode = parameter['countryCode'];
-            }
-        );
-        this.countryService.getActiveCountries().subscribe(
-            countries => {
-                this.activeCountries = countries;
-                let country: Country = this.activeCountries.find(
-                    activeCountry => 
-                        activeCountry.code === this.activeCountryCode
+        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
+            hasPermission => {
+                this.isPermissibleToEdit = hasPermission;
+                this.route.params.subscribe(
+                    parameter => {
+                        this.selectedCountryCode = parameter[ 'countryCode' ];
+                    }
                 );
-                if ( country == undefined ) {
-                    this.activeCountryCode = countries[0].code;
-                }
+                forkJoin ( [ this.permissionService.isAllCountryDataAccessPermitted(), 
+                    this.countryService.getStaffCountryCode(),
+                    this.countryService.getActiveCountries() ] ).subscribe(
+                        ( data: any[] ) => {
+                            this.isDisplayedCountriesTab = data[0];
+                            this.activeCountryCode = data[1];
+                            if ( this.isDisplayedCountriesTab ) {
+                                this.activeCountries = data[2];
+                                if ( this.selectedCountryCode != undefined ) {
+                                    this.activeCountryCode = this.selectedCountryCode;
+                                }
+                            } else {
+                                const activeCountries: Country[] = [];
+                                activeCountries.push(
+                                    data[2].find(
+                                        activeCountry =>
+                                            activeCountry.code === this.activeCountryCode
+                                    ) 
+                                );
+                                this.activeCountries = activeCountries;
+                            }
+                            this.loadFeaturedCampaigns( this.activeCountryCode );
+                            this.loadComponent();
+                        },
+                        ( error: HttpErrorResponse ) => {
+                            this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                        }
+                    );
             },
             ( error: HttpErrorResponse ) => {
-                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                this.handleError( `${this.permissionErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
             }
         );
-        this.loadFeaturedCampaigns( this.activeCountryCode );
-        this.loadComponent();
     }
 
     handleError( errorMessage: string = "" ) {
