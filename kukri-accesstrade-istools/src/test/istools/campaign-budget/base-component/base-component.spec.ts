@@ -42,14 +42,6 @@ class MockMomentService {
     getDateToday(): string {
         return null;
     }
-
-    getMoment(): any {
-        return null;
-    }
-
-    formatDate( momentDate: any, dateFormat: string ): string {
-        return null;
-    }
 };
 
 class MockPermissionService {
@@ -203,15 +195,11 @@ describe( 'BaseComponent Test', () => {
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign id and campaign name is found and isNew flag is true', () => {
         // given
         const urlParams = { 'campaignId': campaignId };
-        const thisMonth: string = 'Nov 2021';
-        let now: moment.Moment = moment('2021-11-08T00:00:00');
 
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
-        spyOn( mockMomentService, 'getMoment' ).and.returnValue( now );
-        spyOn( mockMomentService, 'formatDate' ).and.returnValue( thisMonth );
         spyOn( underTest, 'getCampaignBudget' ).and.stub();
 
         // when
@@ -221,10 +209,9 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( campaignId );
-        expect( underTest.today ).toBe( today );
         expect( underTest.campaignBudget.id ).toBe( 0 );
         expect( underTest.campaignBudget.name ).toBe( '' );
-        expect( underTest.campaignBudget.month ).toBe( thisMonth );
+        expect( underTest.campaignBudget.month ).toBe( today );
         expect( underTest.campaignBudget.type ).toBe( 'CONVERSION_TOTAL_COMMISSION' );
         expect( underTest.campaignBudget.cap ).toBeNull();
         expect( underTest.campaignBudget.progress ).toBeNull();
@@ -233,8 +220,6 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
 
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-        expect( mockMomentService.getMoment ).toHaveBeenCalled();
-        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( now, 'MMM YYYY' );
         expect( underTest.getCampaignBudget ).not.toHaveBeenCalled();
     });
 
