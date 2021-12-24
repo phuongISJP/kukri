@@ -9,12 +9,12 @@ export const FeaturedCampaignRoutes: Routes = [
         component: FeaturedCampaignComponent,
         children: [
             {
-                path: 'detail/:countryCode',
+                path: 'detail',
                 component: DetailsComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'edit/:countryCode',
+                path: 'edit',
                 component: EditComponent,
                 pathMatch: 'full'
             }

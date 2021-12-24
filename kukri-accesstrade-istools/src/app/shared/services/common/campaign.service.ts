@@ -21,6 +21,7 @@ import { ApiService } from "./api.service";
 import {
     BrandBiddingSettingsDetails,
     CampaignNameAndCountryCode,
+    FeaturedCampaign,
     Item,
     ReferralCampaignSettingModel,
     SettingsDetails
@@ -164,6 +165,16 @@ export class CampaignService {
     upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], cities: string[], detectionStatus: boolean): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
                 { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: detectionStatus });
+    }
+
+    /**
+     * Gets the featured campaigns by country code from Gurkha API.
+     * @param countryCode
+     *          the given country code
+     * @return the featured campaigns by country code
+     */
+    getFeaturedCampaigns( countryCode: string ): Observable<Item[]> {
+        return this.apiService.getData( `/v1/staff/campaigns/featured-campaigns?countryCode=${countryCode}` );
     }
 
     /**

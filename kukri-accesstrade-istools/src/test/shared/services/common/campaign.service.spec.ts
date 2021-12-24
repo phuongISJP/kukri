@@ -5,6 +5,7 @@ import { ResponseOptions } from "@angular/http";
 import {
     BrandBiddingSettingsDetails,
     CityLocation,
+    Item,
     SettingsDetails
 } from "../../../../app/shared/models/";
 
@@ -238,5 +239,35 @@ describe('CampaignService Test', () => {
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       });
+  });
+
+  it( 'Method getFeaturedCampaigns SHOULD send correct parameter and return correct data WHEN called', () => {
+    // given
+    const countryCode: string = "MY";
+    const expected: Item[] = [];
+    spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.getFeaturedCampaigns( countryCode );
+
+    // then
+    expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaigns?countryCode=MY' );
+    actual.subscribe( value => {
+        expect( value ).toBe( expected );
+    });
+  });
+  
+  it( 'Method upsertFeaturedCampaigns SHOULD send correct condition WHEN called', () => {
+      // given
+      const campaignIds: number[] = [];
+      const countryCode: string = "SG";
+      spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( true ) );
+
+      // when
+      const actual = underTest.upsertFeaturedCampaigns( campaignIds, countryCode );
+
+      // then
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaign/upsert',
+              { campaignIds: campaignIds, countryCode: countryCode } );
   });
 });

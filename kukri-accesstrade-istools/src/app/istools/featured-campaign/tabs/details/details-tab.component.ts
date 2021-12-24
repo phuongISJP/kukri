@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { ActivatedRoute, Router } from "@angular/router";
 import { FeaturedCampaign } from '../../../../shared/models/';
 
 @Component( {
@@ -10,9 +11,13 @@ export class DetailsTabComponent {
     featuredCampaigns: FeaturedCampaign[] = [];
     selectedCountryCode: string = "";
 
-    constructor(){
+    constructor( protected router: Router ) {
     }
 
     ngOnInit() {
+    }
+
+    moveEditPage() {
+        this.router.navigate( ['istools/featured-campaign/edit'], { queryParams: { countryCode: this.selectedCountryCode } } );
     }
 }
