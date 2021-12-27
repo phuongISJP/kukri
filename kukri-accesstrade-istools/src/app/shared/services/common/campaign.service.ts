@@ -17,9 +17,11 @@ import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import {
+    BrandBiddingSettingsDetails,
+    CampaignBudget,
+    CampaignBudgetCreationRequest,
     Item,
     ReferralCampaignSettingModel,
-    BrandBiddingSettingsDetails,
     SettingsDetails
 } from '../../models';
 
@@ -154,6 +156,21 @@ export class CampaignService {
     upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus: boolean): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
                 { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus });
+    }
+
+    /**
+     * Creates new campaign budget via Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {CampaignBudget} campaignBudget
+     *          the budget of the given campaign
+     * @return {Observable<any>} the number of inserted count
+     */
+    insertCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
+        const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
+                campaignId, campaignBudget.name, campaignBudget.month, campaignBudget.type,
+                campaignBudget.cap, campaignBudget.status, campaignBudget.emailSenderLimit );
+        return this.apiService.postDataAndExtractDataWithStatus( '/v1/staff/campaign/budget', request );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

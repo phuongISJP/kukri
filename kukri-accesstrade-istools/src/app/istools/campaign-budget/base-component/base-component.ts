@@ -17,10 +17,11 @@ import {
 
 export class BaseComponent implements OnInit {
 
-    prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
-    submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
-    maxCap: number = 999999999999; 
-    maxEmailSenderLimit: number = 999999999999;
+    private prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
+    private submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
+    private duplicateBudgetErrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
+    private previousMonthAvailable: number = 0;
+    private nextMonthAvailable: number = 0;
 
     campaignId: number;
     campaignName: string;
@@ -29,15 +30,11 @@ export class BaseComponent implements OnInit {
     isNew: boolean = false;
     isEdit: boolean = false;
     errorMessage: string = '';
-    successMessage: string = '';
     isLoading: boolean = false;
     buttonName: string = '';
     campaignBudget: CampaignBudget = null;
 
     monthPicker: any;
-    today: string = "";
-    readonly previousMonthAvailable: number = 0;
-    readonly nextMonthAvailable: number = 0;
     budgetTypes: ItemGroup[] = [];
     selectedBudgetType: ItemGroup = new ItemGroup( campaignBudgetType[0].name, campaignBudgetType[0].value );
     hasbudgetTypeChildren: boolean = false;
@@ -53,17 +50,17 @@ export class BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.loadCampaignDetails();
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
                 this.isPermissibleToEdit = hasPermission;
                 if ( this.isPermissibleToEdit ) {
+                    this.loadCampaignDetails();
                     this.initPage();
                 } else {
                     this.route.params.subscribe(
                         parameter => {
                             this.campaignId = parameter['campaignId'];
-                            this.router.navigate( ['../../list', this.campaignId ], { relativeTo: this.route } );
+                            this.moveToListPage( this.campaignId );
                         }
                     );
                 }
@@ -74,6 +71,10 @@ export class BaseComponent implements OnInit {
         );
     }
 
+    moveToListPage( campaignId: number ): void {
+        this.router.navigate( ['../../list', campaignId ], { relativeTo: this.route } );
+    }
+
     loadCampaignDetails(): void {
         this.isLoading = true;
         this.route.params.subscribe(
@@ -82,9 +83,8 @@ export class BaseComponent implements OnInit {
                 this.campaignService.getCampaignName( this.campaignId ).subscribe(
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
-                        this.budgetId = parameter['budgetId'];
                         if ( this.isNew ) {
-                            this.campaignBudget = new CampaignBudget( 0, '', 'Nov 2021', campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
+                            this.campaignBudget = new CampaignBudget( 0, '', this.momentService.getMonthToday(), campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
                         } else {
                             this.getCampaignBudget();
                         }
@@ -110,7 +110,7 @@ export class BaseComponent implements OnInit {
         this.campaignBudget = new CampaignBudget( 457, 'Lazada CPI budget', 'Nov 2021', selectedBudgetType, 10000, 89.15, emailSenderStatus[1].value, 1000 );
         this.isLoading = false;
     }
-    
+
     getCampaignBudgetTypeName( campaignBudgetTypeValue: string ): string {
         let budgetType = campaignBudgetType.filter(campaignBudgetType => campaignBudgetType.value == campaignBudgetTypeValue );
         return budgetType[0].name;
@@ -125,52 +125,71 @@ export class BaseComponent implements OnInit {
         this.setMonthPicker();
 
         campaignBudgetType.forEach(type => {
-            this.budgetTypes.push(new ItemGroup(type.name, type.value));
+            this.budgetTypes.push( new ItemGroup( type.name, type.value ) );
         });
         emailSenderStatus.forEach(status => {
-            this.emailSenderStatus.push(new ItemGroup(status.name, status.value));
+            this.emailSenderStatus.push( new ItemGroup( status.name, status.value ) );
         });
     }
 
     setMonthPicker(): void {
-        this.today = this.momentService.getDateToday();
         this.monthPicker = this.dateRangePickerService.generateDateSinglePickerOptions(
-            this.today,
+            this.momentService.getDateToday(),
             this.previousMonthAvailable,
             this.nextMonthAvailable,
             this.momentService.longMonthFormat
         );
     }
 
-    onMonthSelected( momentRange: any ): void {
-        this.today = this.momentService.formatDate( momentRange.end );
-    }
-
     onBudgetTypeChanged( selectedBudgetType: ItemGroup ): void {
         this.selectedBudgetType = selectedBudgetType;
+        this.campaignBudget.type = selectedBudgetType.value.toString();
     }
 
     submitCampaignBudget(): void {
         this.isLoading = true;
-        this.isLoading = false;
-        let url: string = '';
         if ( this.isNew ) {
-            url = `../../detail/${this.campaignId}/${this.budgetId}`;
-        } else {
-            url = `../../../detail/${this.campaignId}/${this.budgetId}`;
+            this.createCampaignBudget();
+        } else if ( this.isEdit ){
+            this.isLoading = false;
+            this.router.navigate( [ `../../../detail/${this.campaignId}/${this.budgetId}` ], { relativeTo: this.route } );
         }
-        this.router.navigate( [url], { relativeTo: this.route } );
     }
 
-    isEmailSenderLimit(): boolean {
-        return ( Number( this.campaignBudget.emailSenderLimit ) <= Number( this.campaignBudget.cap ) );
+    createCampaignBudget(): void {
+        this.isLoading = true;
+        if ( this.isOptionalEmailSenderLimit( this.campaignBudget.status, this.campaignBudget.emailSenderLimit ) ) {
+            this.campaignBudget.emailSenderLimit = 0;
+        }
+        this.campaignService.insertCampaignBudget( this.campaignId, this.campaignBudget )
+            .subscribe(
+                ( response ) => {
+                    if ( response.data != 0 ) {
+                        this.moveToDetailPage( response.data );
+                    } else {
+                        this.handleError( `${this.duplicateBudgetErrorMessage}` );
+                    }
+                    this.isLoading = false;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                } 
+            );
     }
 
-    isValidCampaignBudget(): boolean {
-        return ( ( this.campaignBudget.name != null && this.campaignBudget.name.trim().length > 0 )
-                && ( this.campaignBudget.cap != null && ( this.campaignBudget.cap > 0 || this.campaignBudget.cap <= this.maxCap ) )
-                && ( this.campaignBudget.status == emailSenderStatus[1].value && this.campaignBudget.emailSenderLimit != null && ( this.campaignBudget.emailSenderLimit > 0 || this.campaignBudget.emailSenderLimit <= this.maxEmailSenderLimit ) 
-                        || ( this.campaignBudget.status == emailSenderStatus[0].value && ( this.campaignBudget.emailSenderLimit == null || ( this.campaignBudget.emailSenderLimit > 0 || this.campaignBudget.emailSenderLimit <= this.maxEmailSenderLimit ) ) ) )
-                && ( ( this.campaignBudget.status == emailSenderStatus[1].value && this.isEmailSenderLimit() ) || this.campaignBudget.status == emailSenderStatus[0].value ) );
+    moveToDetailPage( budgetId: number ): void {
+        this.router.navigate( [ `../../detail/${this.campaignId}/${budgetId}` ], { relativeTo: this.route } );
+    }
+
+    isValidEmailSenderLimit(): boolean {
+        return ( Number( this.campaignBudget.emailSenderLimit ) <= Number( this.campaignBudget.cap) );
+    }
+
+    isValidBudgetName(): boolean {
+        return this.campaignBudget.name.trim().length > 0;
+    }
+
+    isOptionalEmailSenderLimit( status: string, emailSenderLimit: number ): boolean {
+        return status == emailSenderStatus[0].value && emailSenderLimit == null;
     }
 }

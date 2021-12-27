@@ -2,7 +2,12 @@ import { TestBed, inject } from '@angular/core/testing';
 import { CampaignService, ApiService } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
-import { SettingsDetails, BrandBiddingSettingsDetails } from "../../../../app/shared/models/";
+import {
+    BrandBiddingSettingsDetails,
+    CampaignBudget,
+    CampaignBudgetCreationRequest,
+    SettingsDetails
+} from "../../../../app/shared/models/";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -14,6 +19,10 @@ export class MockApiService {
     }
 
     putDataAndExtractResult( path: string, data: any ): Observable<any> {
+        return null;
+    }
+
+    postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any>{
         return null;
     }
 }
@@ -232,5 +241,34 @@ describe('CampaignService Test', () => {
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       });
+  });
+
+  it( 'Method insertCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
+    // given
+    const campaignId: number = 123;
+    const id: number = 0;
+    const name: string = 'Test Budget name';
+    const month: string = 'Nov 2021';
+    const type: string = 'CONVERSION_COUNT';
+    const cap: number = 90000;
+    const progress: number = 11.11;
+    const status: string = 'ENABLE';
+    const emailSenderLimit: number = 85000;
+    const campaignBudget: CampaignBudget = new CampaignBudget( id, name, month, type, cap, progress, status, emailSenderLimit );
+    const url: string = '/v1/staff/campaign/budget';
+    const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
+            campaignId, name, month, type, cap, status, emailSenderLimit);
+
+    const expected = { data: 11, isStatusOk: true };
+    spyOn( mockApiService, 'postDataAndExtractDataWithStatus' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.insertCampaignBudget( campaignId, campaignBudget );
+
+    // then
+    expect( mockApiService.postDataAndExtractDataWithStatus ).toHaveBeenCalledWith( url, request );
+    actual.subscribe( value => {
+      expect( value ).toBe( expected );
+    });
   });
 });
