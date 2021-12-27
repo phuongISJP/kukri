@@ -36,7 +36,6 @@ export class BaseComponent implements OnInit {
     campaignBudgetTypeName: string = '';
 
     monthPicker: any;
-    today: string = '';
     budgetTypes: ItemGroup[] = [];
     selectedBudgetType: ItemGroup = new ItemGroup( campaignBudgetType[0].name, campaignBudgetType[0].value );
     hasbudgetTypeChildren: boolean = false;
@@ -85,10 +84,8 @@ export class BaseComponent implements OnInit {
                 this.campaignService.getCampaignName( this.campaignId ).subscribe(
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
-                        this.today = this.momentService.getDateToday();
                         if ( this.isNew ) {
-                            const thisMonth: string = this.momentService.formatDate( this.momentService.getMoment(), this.momentService.longMonthFormat );
-                            this.campaignBudget = new CampaignBudget( 0, '', thisMonth, campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
+                            this.campaignBudget = new CampaignBudget( 0, '', this.momentService.getMonthToday(), campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
                         } else {
                             this.budgetId = parameter[ 'budgetId' ];
                             this.getCampaignBudget();
@@ -154,10 +151,6 @@ export class BaseComponent implements OnInit {
             this.nextMonthAvailable,
             this.momentService.longMonthFormat
         );
-    }
-
-    onMonthSelected( momentRange: any ): void {
-        this.today = this.momentService.formatDate( momentRange.end );
     }
 
     onBudgetTypeChanged( selectedBudgetType: ItemGroup ): void {

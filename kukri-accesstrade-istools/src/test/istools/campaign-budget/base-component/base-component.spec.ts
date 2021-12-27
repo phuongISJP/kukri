@@ -47,15 +47,7 @@ class MockMomentService {
         return null;
     }
 
-    getMoment(): any {
-        return null;
-    }
-
-    formatDate( momentDate: any, dateFormat: string ): string {
-        return null;
-    }
-
-    getMomentDate( date: string ): any {
+    getMonthToday(): string {
         return null;
     }
 };
@@ -211,15 +203,11 @@ describe( 'BaseComponent Test', () => {
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign id and campaign name is found and isNew flag is true', () => {
         // given
         const urlParams = { 'campaignId': campaignId };
-        const thisMonth: string = 'Nov 2021';
-        const now: moment.Moment = moment( '2021-11-08T00:00:00' );
 
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
-        spyOn( mockMomentService, 'getMoment' ).and.returnValue( now );
-        spyOn( mockMomentService, 'formatDate' ).and.returnValue( thisMonth );
+        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( month );
         spyOn( underTest, 'getCampaignBudget' ).and.stub();
 
         // when
@@ -229,10 +217,9 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( campaignId );
-        expect( underTest.today ).toBe( today );
         expect( underTest.campaignBudget.id ).toBe( 0 );
         expect( underTest.campaignBudget.name ).toBe( '' );
-        expect( underTest.campaignBudget.month ).toBe( thisMonth );
+        expect( underTest.campaignBudget.month ).toBe( month );
         expect( underTest.campaignBudget.type ).toBe( 'CONVERSION_TOTAL_COMMISSION' );
         expect( underTest.campaignBudget.cap ).toBeNull();
         expect( underTest.campaignBudget.progress ).toBeNull();
@@ -240,23 +227,18 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignBudget.emailSenderLimit ).toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
 
-        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-        expect( mockMomentService.getMoment ).toHaveBeenCalled();
-        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( now, 'MMM YYYY' );
+        expect( mockMomentService.getMonthToday ).toHaveBeenCalled();
         expect( underTest.getCampaignBudget ).not.toHaveBeenCalled();
     });
 
     it( 'Method loadCampaignDetails SHOULD set correct data details and call getCampaignBudget method WHEN url parameters have numeric campaign ID and campaign name is found and isNew flag is false', () => {
         // given
         const urlParams = { 'campaignId': campaignId, 'budgetId': budgetId };
-        const thisMonth: string = 'Nov 2021';
         const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
         underTest.isNew = false;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
-        spyOn( mockMomentService, 'getMoment' ).and.stub();
-        spyOn( mockMomentService, 'formatDate' ).and.stub();
+        spyOn( mockMomentService, 'getMonthToday' ).and.stub;
         spyOn( underTest, 'getCampaignBudget' ).and.stub();
 
         // when
@@ -267,12 +249,9 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignName ).toBe( 'campaignName' );
         expect( underTest.campaignId ).toBe( campaignId );
         expect( underTest.budgetId ).toBe( budgetId );
-        expect( underTest.today ).toBe( today );
         expect( underTest.isLoading ).toBeFalsy();
 
-        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
-        expect( mockMomentService.getMoment ).not.toHaveBeenCalled();
-        expect( mockMomentService.formatDate ).not.toHaveBeenCalled();
+        expect( mockMomentService.getMonthToday ).not.toHaveBeenCalled();
         expect( underTest.getCampaignBudget ).toHaveBeenCalled();
     });
 
@@ -335,8 +314,6 @@ describe( 'BaseComponent Test', () => {
     it( 'Method getCampaignBudget SHOULD call handleError method WHEN budgetId is not undefined and getCampaignBudget method throws an exception', () => {
         // given
         spyOn( mockCampaignService, 'getCampaignBudget' ).and.returnValue( throwError( errorResponse ) );
-        spyOn( mockMomentService, 'getMomentDate' ).and.stub();
-        spyOn( mockMomentService, 'formatDate' ).and.stub();
         spyOn( underTest, 'getCampaignBudgetTypeName' ).and.stub();
         spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
         spyOn( underTest, 'handleError' ).and.stub();
@@ -349,8 +326,6 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockCampaignService.getCampaignBudget ).toHaveBeenCalledWith( budgetId );
         expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign budget is not found ' + '<br><br>' + expectedErrorMessage );
-        expect( mockMomentService.getMomentDate ).not.toHaveBeenCalled();;
-        expect( mockMomentService.formatDate ).not.toHaveBeenCalled();
         expect( underTest.getCampaignBudgetTypeName ).not.toHaveBeenCalled();
         expect( underTest.onBudgetTypeChanged ).not.toHaveBeenCalled();
     });
