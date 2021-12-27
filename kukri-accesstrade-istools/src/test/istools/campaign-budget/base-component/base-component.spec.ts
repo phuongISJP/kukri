@@ -42,6 +42,10 @@ class MockMomentService {
     getDateToday(): string {
         return null;
     }
+
+    getMonthToday(): string {
+        return null;
+    }
 };
 
 class MockPermissionService {
@@ -82,7 +86,7 @@ describe( 'BaseComponent Test', () => {
     const campaignId = 123;
     const id: number = 0;
     const name: string = 'Test Budget name';
-    const month: string = 'Nov 2021';
+    const month: string = '2021-11';
     const type: string = 'CONVERSION_COUNT';
     const cap: number = 90000;
     const progress: number = 11.11;
@@ -199,7 +203,7 @@ describe( 'BaseComponent Test', () => {
         underTest.isNew = true;
         mockActivatedParameter.params = of( urlParams );
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
+        spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( month );
         spyOn( underTest, 'getCampaignBudget' ).and.stub();
 
         // when
@@ -211,7 +215,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignId ).toBe( campaignId );
         expect( underTest.campaignBudget.id ).toBe( 0 );
         expect( underTest.campaignBudget.name ).toBe( '' );
-        expect( underTest.campaignBudget.month ).toBe( today );
+        expect( underTest.campaignBudget.month ).toBe( month );
         expect( underTest.campaignBudget.type ).toBe( 'CONVERSION_TOTAL_COMMISSION' );
         expect( underTest.campaignBudget.cap ).toBeNull();
         expect( underTest.campaignBudget.progress ).toBeNull();
@@ -219,7 +223,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignBudget.emailSenderLimit ).toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
 
-        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( mockMomentService.getMonthToday ).toHaveBeenCalled();
         expect( underTest.getCampaignBudget ).not.toHaveBeenCalled();
     });
 
