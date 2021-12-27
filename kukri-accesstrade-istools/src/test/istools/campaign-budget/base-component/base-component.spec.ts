@@ -297,6 +297,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
         underTest.budgetId = budgetId;
         underTest.isEdit = false;
+        underTest.errorMessage = expectedErrorMessage;
 
         // when
         underTest.getCampaignBudget();
@@ -305,6 +306,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignBudget ).toBe( campaignBudget );
         expect( underTest.campaignBudgetTypeName ).toBe( displayCampaignBudgetTypeName );
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.errorMessage ).toBe( '' );
 
         expect( mockCampaignService.getCampaignBudget ).toHaveBeenCalledWith( budgetId );
         expect( underTest.getCampaignBudgetTypeName ).toHaveBeenCalledWith( type );
@@ -334,6 +336,7 @@ describe( 'BaseComponent Test', () => {
         // given
         const errorMessage: string = '';
         underTest.isLoading = true;
+        underTest.campaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
 
         // when
         underTest.handleError( errorMessage );
@@ -341,6 +344,7 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.errorMessage ).toBe( errorMessage );
+        expect( underTest.campaignBudget ).toBeNull();
     });
 
     it( 'Method initPage SHOULD call setMonthPicker method and set correct data WHEN called', () => {

@@ -114,6 +114,7 @@ export class BaseComponent implements OnInit {
                         this.campaignBudgetTypeName = campaignBudgetTypeName;
                     }
                     this.isLoading = false;
+                    this.errorMessage = '';
                 },
                 ( error: HttpErrorResponse ) => {
                     this.handleError( `Campaign budget is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
@@ -131,6 +132,7 @@ export class BaseComponent implements OnInit {
     handleError( errorMessage: string = "" ): void {
         this.errorMessage = errorMessage;
         this.isLoading = false;
+        this.campaignBudget = null;
     }
 
     initPage(): void {
