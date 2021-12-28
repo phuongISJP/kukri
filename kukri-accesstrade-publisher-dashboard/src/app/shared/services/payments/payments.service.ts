@@ -9,6 +9,7 @@ import {
 import { Payment, PaymentSummary, CampaignConversionsPending, CampaignReward } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
+import { InvoiceDetail } from '../../models/payments/invoice-detail.model';
 
 @Injectable()
 export class PaymentsService {
@@ -84,5 +85,14 @@ export class PaymentsService {
      */
     getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
         return this.apiService.getData( '/v1/publishers/me/payment/campaign-conversions-pending' );
+    }
+
+    /**
+     * Finds a invoice detail data.
+     *
+     * @returns a invoice detail data
+     */
+    getInvoiceDetail(invoiceId: string): Observable<InvoiceDetail> {
+        return this.apiService.getData( '/v1/publishers/me/payment/invoice-detail/' + invoiceId );
     }
 }
