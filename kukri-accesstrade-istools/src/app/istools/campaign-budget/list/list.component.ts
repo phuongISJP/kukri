@@ -44,6 +44,7 @@ export class ListComponent extends BaseComponent {
             protected router: Router ) {
         super( route, campaignService, dateRangePickerService, momentService, permissionService, router );
         this.isNew = false;
+        this.isEdit = false;
     }
 
     ngOnInit() {

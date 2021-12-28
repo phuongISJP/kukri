@@ -33,6 +33,7 @@ export class BaseComponent implements OnInit {
     isLoading: boolean = false;
     buttonName: string = '';
     campaignBudget: CampaignBudget = null;
+    campaignBudgetTypeName: string = '';
 
     monthPicker: any;
     budgetTypes: ItemGroup[] = [];
@@ -79,19 +80,20 @@ export class BaseComponent implements OnInit {
         this.isLoading = true;
         this.route.params.subscribe(
             parameter => {
-                this.campaignId = parameter['campaignId'];
+                this.campaignId = parameter[ 'campaignId' ];
                 this.campaignService.getCampaignName( this.campaignId ).subscribe(
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
                         if ( this.isNew ) {
                             this.campaignBudget = new CampaignBudget( 0, '', this.momentService.getMonthToday(), campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
                         } else {
+                            this.budgetId = parameter[ 'budgetId' ];
                             this.getCampaignBudget();
                         }
                         this.isLoading = false;
                     },
                     ( error: HttpErrorResponse ) => {
-                        this.handleError( `Campaign name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                        this.handleError( `Campaign name is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                         this.isLoading = false;
                     }
                 );
@@ -100,25 +102,37 @@ export class BaseComponent implements OnInit {
     }
 
     getCampaignBudget(): void {
-        let selectedBudgetType: string = campaignBudgetType[2].value;
-        let selectedBudgetTypeName: string = this.getCampaignBudgetTypeName( selectedBudgetType );
-        if ( this.isEdit ) {
-            this.onBudgetTypeChanged( new ItemGroup( selectedBudgetTypeName, selectedBudgetType ) );
-        } else {
-            selectedBudgetType = selectedBudgetTypeName;
+        if ( this.budgetId ) {
+            this.isLoading = true;
+            this.campaignService.getCampaignBudget( this.budgetId ).subscribe(
+                ( campaignBudget: CampaignBudget ) => {
+                    this.campaignBudget = campaignBudget;
+                    const campaignBudgetTypeName: string = this.getCampaignBudgetTypeName( campaignBudget.type );
+                    if ( this.isEdit ) {
+                        this.onBudgetTypeChanged( new ItemGroup( campaignBudgetTypeName, campaignBudget.type ) );
+                    } else {
+                        this.campaignBudgetTypeName = campaignBudgetTypeName;
+                    }
+                    this.isLoading = false;
+                    this.errorMessage = '';
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `Campaign budget is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
+                }
+            );
         }
-        this.campaignBudget = new CampaignBudget( 457, 'Lazada CPI budget', 'Nov 2021', selectedBudgetType, 10000, 89.15, emailSenderStatus[1].value, 1000 );
-        this.isLoading = false;
     }
 
     getCampaignBudgetTypeName( campaignBudgetTypeValue: string ): string {
-        let budgetType = campaignBudgetType.filter(campaignBudgetType => campaignBudgetType.value == campaignBudgetTypeValue );
+        let budgetType = campaignBudgetType.filter( campaignBudgetType => campaignBudgetType.value == campaignBudgetTypeValue );
         return budgetType[0].name;
     }
 
     handleError( errorMessage: string = "" ): void {
         this.errorMessage = errorMessage;
         this.isLoading = false;
+        this.campaignBudget = null;
     }
 
     initPage(): void {

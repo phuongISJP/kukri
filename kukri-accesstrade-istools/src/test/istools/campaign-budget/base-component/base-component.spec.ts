@@ -27,6 +27,10 @@ class MockCampaignService {
     insertCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
         return null;
     }
+
+    getCampaignBudget( budgetId: number ): Observable<CampaignBudget> {
+        return null;
+    }
 };
 
 class MockDateRangePickerService {
@@ -84,9 +88,9 @@ describe( 'BaseComponent Test', () => {
 
     const today: string = '2021-11-08';
     const campaignId = 123;
-    const id: number = 0;
+    const budgetId: number = 22;
     const name: string = 'Test Budget name';
-    const month: string = '2021-11';
+    const month: string = '2021-12';
     const type: string = 'CONVERSION_COUNT';
     const cap: number = 90000;
     const progress: number = 11.11;
@@ -227,7 +231,31 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.getCampaignBudget ).not.toHaveBeenCalled();
     });
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign id and getting campaign by id get error ', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details and call getCampaignBudget method WHEN url parameters have numeric campaign ID and campaign name is found and isNew flag is false', () => {
+        // given
+        const urlParams = { 'campaignId': campaignId, 'budgetId': budgetId };
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
+        underTest.isNew = false;
+        mockActivatedParameter.params = of( urlParams );
+        spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
+        spyOn( mockMomentService, 'getMonthToday' ).and.stub;
+        spyOn( underTest, 'getCampaignBudget' ).and.stub();
+
+        // when
+        underTest.loadCampaignDetails();
+
+        // then
+        expect( underTest.errorMessage ).toBe( '' );
+        expect( underTest.campaignName ).toBe( 'campaignName' );
+        expect( underTest.campaignId ).toBe( campaignId );
+        expect( underTest.budgetId ).toBe( budgetId );
+        expect( underTest.isLoading ).toBeFalsy();
+
+        expect( mockMomentService.getMonthToday ).not.toHaveBeenCalled();
+        expect( underTest.getCampaignBudget ).toHaveBeenCalled();
+    });
+
+    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign ID and getting campaign by id get error ', () => {
         // given
         const urlParams = { 'campaignId': campaignId };
         underTest.isNew = true;
@@ -240,13 +268,75 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign name not found ' + '<br><br>' + expectedErrorMessage );
+        expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign name is not found ' + '<br><br>' + expectedErrorMessage );
+    });
+
+    it( 'Method getCampaignBudget SHOULD do nothing WHEN budgetId is undefined', () => {
+        // given
+        spyOn( mockCampaignService, 'getCampaignBudget' ).and.stub();
+        spyOn( underTest, 'getCampaignBudgetTypeName' ).and.stub();
+        spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
+        underTest.budgetId = undefined;
+
+        // when
+        underTest.getCampaignBudget();
+
+        // then
+        expect( mockCampaignService.getCampaignBudget ).not.toHaveBeenCalled();
+        expect( underTest.getCampaignBudgetTypeName ).not.toHaveBeenCalled();
+        expect( underTest.onBudgetTypeChanged ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method getCampaignBudget SHOULD set correct data WHEN budgetId is not undefined and isEdit flag is false and campaign budget is found', () => {
+        // given
+        const displayCampaignBudgetTypeName = 'Conversion count';
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
+
+        spyOn( mockCampaignService, 'getCampaignBudget' ).and.returnValue( of( campaignBudget ) );
+        spyOn( underTest, 'getCampaignBudgetTypeName' ).and.returnValue( displayCampaignBudgetTypeName );
+        spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
+        underTest.budgetId = budgetId;
+        underTest.isEdit = false;
+        underTest.errorMessage = expectedErrorMessage;
+
+        // when
+        underTest.getCampaignBudget();
+
+        // then
+        expect( underTest.campaignBudget ).toBe( campaignBudget );
+        expect( underTest.campaignBudgetTypeName ).toBe( displayCampaignBudgetTypeName );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.errorMessage ).toBe( '' );
+
+        expect( mockCampaignService.getCampaignBudget ).toHaveBeenCalledWith( budgetId );
+        expect( underTest.getCampaignBudgetTypeName ).toHaveBeenCalledWith( type );
+        expect( underTest.onBudgetTypeChanged ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method getCampaignBudget SHOULD call handleError method WHEN budgetId is not undefined and getCampaignBudget method throws an exception', () => {
+        // given
+        spyOn( mockCampaignService, 'getCampaignBudget' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'getCampaignBudgetTypeName' ).and.stub();
+        spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
+        spyOn( underTest, 'handleError' ).and.stub();
+        underTest.budgetId = budgetId;
+
+        // when
+        underTest.getCampaignBudget();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockCampaignService.getCampaignBudget ).toHaveBeenCalledWith( budgetId );
+        expect( underTest.handleError ).toHaveBeenCalledWith( 'Campaign budget is not found ' + '<br><br>' + expectedErrorMessage );
+        expect( underTest.getCampaignBudgetTypeName ).not.toHaveBeenCalled();
+        expect( underTest.onBudgetTypeChanged ).not.toHaveBeenCalled();
     });
 
     it( 'Method handleError SHOULD set correct data WHEN called', () => {
         // given
         const errorMessage: string = '';
         underTest.isLoading = true;
+        underTest.campaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
 
         // when
         underTest.handleError( errorMessage );
@@ -254,6 +344,7 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.errorMessage ).toBe( errorMessage );
+        expect( underTest.campaignBudget ).toBeNull();
     });
 
     it( 'Method initPage SHOULD call setMonthPicker method and set correct data WHEN called', () => {
@@ -456,6 +547,6 @@ describe( 'BaseComponent Test', () => {
     });
 
     function createCampaignBudget( name:string, cap:number, status:string, emailSenderLimit:number ): CampaignBudget {
-        return new CampaignBudget( id, name, month, type, cap, progress, status, emailSenderLimit );
+        return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit );
     }
 });

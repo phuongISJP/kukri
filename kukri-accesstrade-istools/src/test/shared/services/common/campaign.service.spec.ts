@@ -43,6 +43,15 @@ describe('CampaignService Test', () => {
       underTest = campaignService;
   }));
 
+  const id: number = 0;
+  const name: string = 'Test Budget name';
+  const month: string = 'Nov 2021';
+  const type: string = 'CONVERSION_COUNT';
+  const cap: number = 90000;
+  const progress: number = 11.11;
+  const status: string = 'ENABLE';
+  const emailSenderLimit: number = 85000;
+
     it('Method getCampaigns SHOULD return correct data WHEN country code is null', () => {
         // given
         const keyword: string = 'accesstrade';
@@ -246,15 +255,7 @@ describe('CampaignService Test', () => {
   it( 'Method insertCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
     // given
     const campaignId: number = 123;
-    const id: number = 0;
-    const name: string = 'Test Budget name';
-    const month: string = 'Nov 2021';
-    const type: string = 'CONVERSION_COUNT';
-    const cap: number = 90000;
-    const progress: number = 11.11;
-    const status: string = 'ENABLE';
-    const emailSenderLimit: number = 85000;
-    const campaignBudget: CampaignBudget = new CampaignBudget( id, name, month, type, cap, progress, status, emailSenderLimit );
+    const campaignBudget: CampaignBudget = createCampaignBudget();
     const url: string = '/v1/staff/campaign/budget';
     const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
             campaignId, name, month, type, cap, status, emailSenderLimit);
@@ -271,4 +272,24 @@ describe('CampaignService Test', () => {
       expect( value ).toBe( expected );
     });
   });
+
+  it( 'Method getCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
+    // given
+    const budgetId: number = 22;
+    const expected: CampaignBudget = createCampaignBudget();
+    spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.getCampaignBudget( budgetId );
+
+    // then
+    expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/campaign/budget/22' );
+    actual.subscribe( value => {
+        expect( value ).toBe( expected );
+    });
+  });
+
+  function createCampaignBudget(): CampaignBudget {
+    return new CampaignBudget( id, name, month, type, cap, progress, status, emailSenderLimit );
+  }
 });
