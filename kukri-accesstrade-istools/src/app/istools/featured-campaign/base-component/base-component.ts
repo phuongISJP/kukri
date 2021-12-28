@@ -103,10 +103,11 @@ export class BaseComponent implements OnInit {
         this.campaignService.getFeaturedCampaigns( countryCode ).subscribe(
             featuredCampaigns => {
                 featuredCampaigns.forEach( (featuredCampaign, index) => {
-                    let campaignName = '';
                     if ( featuredCampaign.name != '' ) {
-                        campaignName = `[${featuredCampaign.value}] ${featuredCampaign.name}`;
-                        this.featuredCampaigns.push( new FeaturedCampaign( index + 1, Number( featuredCampaign.value ), campaignName ) );
+                        this.featuredCampaigns.push( new FeaturedCampaign(
+                                index + 1,
+                                Number( featuredCampaign.value ),
+                                `[${featuredCampaign.value}] ${featuredCampaign.name}` ) );
                     }
                 })
                 this.isLoading = false;

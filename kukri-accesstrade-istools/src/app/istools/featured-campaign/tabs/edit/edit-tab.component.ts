@@ -91,12 +91,15 @@ export class EditTabComponent {
 
     onCampaignChanged( selectedCampaignNames: Item[], index: number ): void {
         if ( this.selectedCampaignNames[index].campaignNames.length == 0 ) {
-            this.selectedCampaignNames[index].campaignNames = selectedCampaignNames;
+            this.selectedCampaignNames[index].campaignNames = [
+                new Item( this.getSelectedCampaignName( selectedCampaignNames[0].value, selectedCampaignNames[0].name ),
+                    selectedCampaignNames[0].value )
+            ];
         } else {
             if ( selectedCampaignNames.length != 0 ) {
                 if( this.selectedCampaignNames[index].campaignNames[0].value != selectedCampaignNames[1].value ) {
                     this.selectedCampaignNames[index].campaignNames[0].value = selectedCampaignNames[1].value;
-                    this.selectedCampaignNames[index].campaignNames[0].name = selectedCampaignNames[1].name;
+                    this.selectedCampaignNames[index].campaignNames[0].name = this.getSelectedCampaignName( selectedCampaignNames[1].value, selectedCampaignNames[1].name );
                 }
             } else {
                 this.selectedCampaignNames[index].campaignNames = [];
@@ -142,7 +145,14 @@ export class EditTabComponent {
         );
     }
 
-    moveDetailPage() {
+    moveDetailPage( event: Event = null ) {
+        if ( event != null && event.type == 'click') {
+            return;
+        }
         this.router.navigate( ['istools/featured-campaign/detail'], { queryParams: { countryCode: this.selectedCountryCode } } );
+    }
+
+    private getSelectedCampaignName( campaignId: number | string, campaignName: string ): string {
+        return '[' + campaignId + '] ' + campaignName;
     }
 }

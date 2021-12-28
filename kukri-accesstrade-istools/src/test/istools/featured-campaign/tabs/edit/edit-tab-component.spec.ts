@@ -119,8 +119,7 @@ describe( 'BaseComponent Test', () => {
         const campaignId = 66;
         const campaingnName = 'campaignName6';
         const selectedCampaignName6: Item = new Item( campaingnName, campaignId );
-        const selectedCampaignNames6: Item[] = [];
-        selectedCampaignNames6.push( selectedCampaignName6 );
+        const selectedCampaignNames6: Item[] = [ selectedCampaignName6 ];
 
         underTest.selectedCampaignNames = createCampaignNames();
 
@@ -128,7 +127,8 @@ describe( 'BaseComponent Test', () => {
         underTest.onCampaignChanged( selectedCampaignNames6, index );
 
         // then
-        expect( underTest.selectedCampaignNames[index].campaignNames ).toBe( selectedCampaignNames6 );
+        expect( underTest.selectedCampaignNames[index].campaignNames[0].name ).toBe( '[66] campaignName6' );
+        expect( underTest.selectedCampaignNames[index].campaignNames[0].value ).toBe( campaignId );
     } );
 
     it( 'Method onCampaignChanged SHOULD set correct data WHEN existing campaignNames length is not zero existing selected campaign names value is not given selected campaign names value', () => {
@@ -144,7 +144,7 @@ describe( 'BaseComponent Test', () => {
         underTest.onCampaignChanged( selectedCampaignNames2, index );
 
         // then
-        expect( underTest.selectedCampaignNames[index].campaignNames[0].name ).toBe( campaignName222 );
+        expect( underTest.selectedCampaignNames[index].campaignNames[0].name ).toBe( '[222] campaignName222' );
         expect( underTest.selectedCampaignNames[index].campaignNames[0].value ).toBe( campaignId222 );
     } );
 
