@@ -1,5 +1,3 @@
-import { CampaignRewardDetail } from "./campaign-reward-detail.model";
-
 export class Payment {
 
     public invoiceNumber: string;
