@@ -1,3 +1,4 @@
+export * from './campaign';
 export * from './common';
 export * from './conversion';
 export * from './email-template';

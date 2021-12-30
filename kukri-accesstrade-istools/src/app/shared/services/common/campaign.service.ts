@@ -2,6 +2,7 @@ import { Injectable } from "@angular/core";
 import {
     apiParamSeparator,
     campaignInfluencersIntegrationSettingPath,
+    campaignNameAndCountryCodePath,
     campaignNamePath,
     campaignPath,
     campaignReferralSettingPath,
@@ -17,9 +18,10 @@ import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import {
+    BrandBiddingSettingsDetails,
+    CampaignNameAndCountryCode,
     Item,
     ReferralCampaignSettingModel,
-    BrandBiddingSettingsDetails,
     SettingsDetails
 } from '../../models';
 
@@ -51,6 +53,13 @@ export class CampaignService {
             return throwError( this.createErrorResponse( "Campaign Id is not a number!" ) );
         }
         return this.apiService.getPlainText( `${campaignNamePath}/${campaignId}` );
+    }
+
+    /**
+     * Gets campaign name and country code from Gurkha API.
+     */
+    getCampaignNameAndCountryCode( campaignId: number ): Observable<CampaignNameAndCountryCode> {
+        return this.apiService.getData( `${campaignNameAndCountryCodePath}/${campaignId}` );
     }
 
     /**
@@ -151,9 +160,9 @@ export class CampaignService {
      *          the detection status of the given campaign
      * @return the number of upsert count
      */
-    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], detectionStatus: boolean): Observable<any> {
+    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], cities: string[], detectionStatus: boolean): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
-                { campaignId: campaignId, keywords: keywords, detectionStatus: detectionStatus });
+                { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: detectionStatus });
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

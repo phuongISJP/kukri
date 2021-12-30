@@ -1,7 +1,7 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { Router, ActivatedRoute, Params } from '@angular/router';
 import { Observable, of } from 'rxjs';
-import { CampaignService, CreativeService, CreativeSummary, SiteService } from 'src/app';
+import { CacheService, CampaignService, CreativeService, CreativeSummary, SiteService, ScrollCacheData, CreativeSearchCacheData } from 'src/app';
 import { CreativeResultComponent } from 'src/app/dashboard/creative/creative-search/creative-result/creative-result.component';
 
 class MockCreativeService{
@@ -31,6 +31,12 @@ class MockActivatedRoute {
     queryParams: Observable<Params> = null;
 };
 
+class MockCacheService {
+    set(key: string, value: any): void {};
+    pop(key: string): any { return null };
+    has(key: string): boolean { return false };
+}
+
 describe( 'CreativeResultComponent', () => {
     let underTest: CreativeResultComponent;
     let mockCreativeService = new MockCreativeService();
@@ -38,6 +44,7 @@ describe( 'CreativeResultComponent', () => {
     let mockSiteService = new MockSiteService();
     let mockRouter = new MockRouter();
     let mockActivatedRoute = new MockActivatedRoute();
+    let mockCacheService = new MockCacheService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -47,18 +54,68 @@ describe( 'CreativeResultComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: CacheService, useValue: mockCacheService }
             ]
         });
     });
 
-    beforeEach( inject( [CreativeService, CampaignService, SiteService, Router, ActivatedRoute],
+    beforeEach( inject( [CreativeService, CampaignService, SiteService, Router, ActivatedRoute, CacheService],
         ( creativeService: CreativeService,
             campaignService: CampaignService,
-            siteService: SiteService, router: Router, activatedRoute: ActivatedRoute ) => {
-            underTest = new CreativeResultComponent( creativeService, campaignService, siteService, router, activatedRoute );
+            siteService: SiteService, router: Router, activatedRoute: ActivatedRoute, mockCacheService: CacheService ) => {
+            underTest = new CreativeResultComponent( creativeService, campaignService, siteService, router, activatedRoute, mockCacheService );
     }) );
 
-    it( 'Method findData SHOULD find correct data WHEN called', fakeAsync(() => {
+    it( 'Method findData SHOULD call cache method WHEN creative search has cache', () => {
+        // given
+        spyOn(mockCacheService, 'has').and.returnValue(true);
+        spyOn(underTest, 'findCacheCreativeData').and.stub();
+        spyOn(underTest, 'findCreativeData').and.stub();
+
+        // when
+        underTest.findData();
+
+        // then
+        expect(underTest.findCacheCreativeData).toHaveBeenCalled();
+        expect(underTest.findCreativeData).not.toHaveBeenCalled();
+    });
+
+    it( 'Method findData SHOULD call no cache method WHEN creative search has not cache', () => {
+        // given
+        spyOn(mockCacheService, 'has').and.returnValue(false);
+        spyOn(underTest, 'findCacheCreativeData').and.stub();
+        spyOn(underTest, 'findCreativeData').and.stub();
+
+        // when
+        underTest.findData();
+
+        // then
+        expect(underTest.findCacheCreativeData).not.toHaveBeenCalled();
+        expect(underTest.findCreativeData).toHaveBeenCalled();
+    });
+
+    it( 'Method findCacheCreativeData SHOULD set correct data WHEN called', () => {
+        // given
+        const creativeSummaries = [new CreativeSummary()];
+        const brands = new Map();
+        const creativeSearchCacheData = new CreativeSearchCacheData(creativeSummaries, brands);
+        const scrollY = 100;
+        const scrollCacheData = new ScrollCacheData(creativeSearchCacheData, scrollY);
+        spyOn(underTest, 'initScript').and.stub();
+        spyOn(underTest, 'scrollTo').and.stub();
+        spyOn(mockCacheService, 'pop').and.returnValue(scrollCacheData);
+
+        // when
+        underTest.findCacheCreativeData();
+
+        // then
+        expect(underTest.creativeSummaries).toBe(creativeSummaries);
+        expect(underTest.brands).toBe(brands);
+        expect(underTest.isNoResult).toBeFalsy();
+        expect(underTest.scrollTo).toHaveBeenCalledWith(scrollY);
+    });
+
+    it( 'Method findCreativeData SHOULD find correct data WHEN called', fakeAsync(() => {
         // given
         underTest.selectedCampaignCategoryType = "Others";
         spyOn( underTest, 'showLoader' ).and.stub();
@@ -68,9 +125,9 @@ describe( 'CreativeResultComponent', () => {
         let campaigns = {"Others" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(of(campaigns));
         spyOn( underTest, 'initScript' ).and.stub();
-        
+
         // when
-        underTest.findData();
+        underTest.findCreativeData();
         tick();
 
         // then
@@ -82,6 +139,7 @@ describe( 'CreativeResultComponent', () => {
     it( 'Method redirectBrand SHOULD navigate correct url WHEN called', () => {
         // given
         spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+        spyOn( underTest, 'setScrollCacheData' ).and.stub();
         underTest.selectedCampaignCategoryType = "Others";
 
         // when
@@ -94,6 +152,7 @@ describe( 'CreativeResultComponent', () => {
     it( 'Method redirectCreative SHOULD navigate correct url WHEN called', () => {
         // given
         spyOn( mockRouter, 'navigateByUrl' ).and.stub();
+        spyOn( underTest, 'setScrollCacheData' ).and.stub();
         underTest.selectedCampaignCategoryType = "Others";
 
         // when
@@ -113,5 +172,24 @@ describe( 'CreativeResultComponent', () => {
 
         // then
         expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/orthers');
+    });
+
+    it( 'Method setScrollCacheData SHOULD set correct data WHEN called', () => {
+        // given
+        const brands = new Map();
+        const creativeSummaries = [new CreativeSummary()];
+        underTest.brands = brands;
+        underTest.creativeSummaries = creativeSummaries;
+        const scrollY = 150;
+        spyOn(underTest, 'getScrollY').and.returnValue(scrollY);
+        spyOn(mockCacheService, 'set').and.stub();
+        const creativeSearchCacheData: CreativeSearchCacheData = new CreativeSearchCacheData(creativeSummaries, brands);
+        const scrollCacheData: ScrollCacheData = new ScrollCacheData(creativeSearchCacheData, scrollY);
+
+        // when
+        underTest.setScrollCacheData();
+
+        // then
+        expect(mockCacheService.set).toHaveBeenCalledWith('creativeSearch', scrollCacheData);
     });
 });

@@ -435,6 +435,7 @@
   "Text Link Code": "Kode teks link",
   "Banner Link Code": "Kode link banner ",
   "Custom Creatives": "Kreativitas Sendiri",
+  "Edit Creatives": "Ubah Kreativitas",
   "Text Links": "Link Teks",
   "Banners": "Banner",
   "Clear Sub IDs": "Kosongkan semua Sub ID",
@@ -630,6 +631,12 @@
   "Email Success": "Terima kasih untuk pertanyaan anda. Kami akan membalas pertanyaan anda segera, sekurang-kurangnya 1 hari kerja.",
   "Email Failed": "Terjadi error pada saat mengirimkan pesan. Silahkan kirimkan kebali pertanyaan anda.",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "Tag Tautan Pintar",
+  "Smart link tag feature is not available.": "Fitur tag Tautan Pintar tidak tersedia.",
+  "The script has been copied to clipboard.": "Script telah disalin ke clipboard.",
+  "The script is not available, please choose site and click generate button.": "Script tidak tersedia, silahkan pilih situs dan klik tombol Hasilkan.",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",
@@ -808,8 +815,6 @@
   "CAT-0006": "Makanan & Minuman",
   "Promo code": "Kode Promo",
   "NO CODE": "Tanpa Kode",
-  "Expires in {} DAYS": "Berakhir dalam {remainDays} hari",
-  "Expires in TODAY": "Berakhir hari ini",
   "Link copied": "Salin Tautan",
   "Image downloaded": "Gambar telah diunduh",
   "Share link": "Bagi Tautan",
@@ -821,11 +826,9 @@
   "Code": "Kode",
   "Title": "Judul",
   "Campaign Id": "ID Campaign",
-  "Expires in": "Berakhir dalam",
-  "Days": "Hari",
-  "TODAY": "Berakhir hari ini",
   "All": "Semua Kategori",
   "Creatives Menu": "Media Iklan",
   "Day": "Hari",
-  "Promo code copied": "Kode Promo Disalin"
+  "Promo code copied": "Kode Promo Disalin",
+  "Valid until": "Berlaku hingga"
 }

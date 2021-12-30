@@ -20,13 +20,12 @@ export class Promo {
     title: string;
     description: string;
     code: string;
-    periodDays: number;
     remainDays: number;
     startDate: Date;
     endDate: Date;
 
     constructor( campaignId: number, imageUrl: string, campaignName: string, affiliateLink: string, categoryIds: string[],
-        title: string, description: string, code: string, periodDays: number, remainDays: number, startDate: Date, endDate: Date ) {
+        title: string, description: string, code: string, remainDays: number, startDate: Date, endDate: Date ) {
         this.campaignId = campaignId;
         this.imageUrl = imageUrl;
         this.campaignName = campaignName;
@@ -35,7 +34,6 @@ export class Promo {
         this.title = title;
         this.description = description;
         this.code = code;
-        this.periodDays = periodDays;
         this.remainDays = remainDays;
         this.startDate = startDate;
         this.endDate = endDate;

@@ -6,7 +6,6 @@ import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions, VoucherTy
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
 import { maxRecordPerPage } from 'src/app/shared/constants/voucher/voucher';
-import { DatePipe } from '@angular/common';
 
 const maxNumberOfDocuments = 500;
 const startIndexInit = 1;
@@ -156,16 +155,6 @@ export class VouchersComponent implements OnInit {
         this.selectedType = selectedType;
     }
 
-    getProgress( remainDays: number ): number {
-        if ( remainDays <= 5 ) {
-            return 50;
-        } else if ( remainDays <= 100 ) {
-            return 75;
-        } else {
-            return 100;
-        }
-    }
-
     share( affiliateLink: string ) {
         this.ngNavigatorShareService.share( {
             title: '',
@@ -196,8 +185,6 @@ export class VouchersComponent implements OnInit {
                             promosTemp.push( value[key].map(
                                 categoryName => this.localizationService.localize( categoryName )
                             ).join( ", " ) );
-                        } else if ( key === "startDate" || key === "endDate" ) {
-                            promosTemp.push( this.getDateTimeFormat( value[key] ) );
                         } else if (key === "campaignName" || key === "title" || key === "description") {
                             promosTemp.push( this.decodeMessege( value[key] ) );
                         } else {
@@ -249,10 +236,6 @@ export class VouchersComponent implements OnInit {
     backToTop() {
         document.body.scrollTop = 0;
         document.documentElement.scrollTop = 0;
-    }
-
-    getDateTimeFormat( date: Date ): string {
-        return new DatePipe('en-US').transform(date, 'yyyy-MM-dd HH:mm:ss');
     }
 
     getCategoriesName(categoriesName: string[]): string {

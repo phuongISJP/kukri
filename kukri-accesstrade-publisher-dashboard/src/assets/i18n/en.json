@@ -436,6 +436,7 @@
   "Text Link Code": "Text Link Code",
   "Banner Link Code": "Banner Link Code",
   "Custom Creatives": "Custom Creatives",
+  "Edit Creatives": "Edit Creatives",
   "Text Links": "Text Links",
   "Banners": "Banners",
   "Clear Sub IDs": "Clear Sub IDs",
@@ -632,6 +633,12 @@
   "Email Success": "Thank you for your inquiry. Our team will respond to you as quickly as possible, normally within 1 business day.",
   "Email Failed": "An error has occurred. Your inquiry was not sent.",
 
+  "__SMART LINK TAG__" : "smart-link-tag.component.html",
+  "Smart Link Tag": "Smart Link Tag",
+  "Smart link tag feature is not available.": "Smart link tag feature is not available.",
+  "The script has been copied to clipboard.": "The script has been copied to clipboard.",
+  "The script is not available, please choose site and click generate button.": "The script is not available, please choose site and click generate button.",
+
   "FAQ": "FAQ",
   "faqQuestionSymbol": "Q :",
   "faqAnswerSymbol": "A :",
@@ -810,8 +817,6 @@
   "CAT-0006": "Food & Grocery",
   "Promo code": "Promo code",
   "NO CODE": "NO CODE",
-  "Expires in {} DAYS": "Expires in {remainDays} DAYS",
-  "Expires in TODAY": "Expires in TODAY",
   "Link copied": "Link copied",
   "Image downloaded": "Image downloaded",
   "Share link": "Share link",
@@ -823,11 +828,9 @@
   "Code": "Code",
   "Title": "Title",
   "Campaign Id": "Campaign Id",
-  "Expires in": "Expires in",
-  "Days": "Days",
-  "TODAY": "TODAY",
   "All": "All",
   "Creatives Menu": "Creatives",
   "Day": "Day",
-  "Promo code copied": "Promo code copied"
+  "Promo code copied": "Promo code copied",
+  "Valid until": "Valid until"
 }

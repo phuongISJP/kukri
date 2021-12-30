@@ -4,12 +4,14 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { ProductSummary } from '../../shared/models/product-result';
-import { CampaignService, CreativeService, LocalStorageService, ProductService, SiteService } from '../../shared/services';
-import { localStorageName, mainCategoryType, MAIN_CATEGORY_TYPES, sortBys, sortTypes } from '../../shared/constants';
+import { CampaignService, CreativeService, LocalStorageService, ProductService, SiteService, CacheService } from '../../shared/services';
+import { localStorageName, mainCategoryType, MAIN_CATEGORY_TYPES, sortBys, cacheName } from '../../shared/constants';
 import { initialize as initializeScript } from './search-initial-script';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { BaseComponent } from "src/app/shared";
 import { CreativeSummary, CreativeDetails, ProductSort } from '../../shared/models';
+import { ScrollCacheData } from 'src/app/shared/models/cache/scroll-cache-data.model';
+import { SearchCacheData } from 'src/app/shared/models/cache/search-cache-data.model';
 
 const maxRecordPerPage = 20;
 const maxNumberOfDocuments = 500;
@@ -46,7 +48,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
     ecommerceBrands: string[] = [];
     isBrandPage: number;
     searchedKeyword: string;
-    
+
     isCategoryPage: number;
     selectedCampaignCategory: string;
     readonly campaignCategoryTypes = MAIN_CATEGORY_TYPES ;
@@ -55,7 +57,8 @@ export class SearchComponent extends BaseComponent implements OnInit {
             private localStorageService: LocalStorageService,
             private productService: ProductService, private router: Router, private creativeService: CreativeService,
             private campaignService: CampaignService,
-            private siteService: SiteService ) {
+            private siteService: SiteService,
+            private cacheService: CacheService ) {
         super();
         this.siteId = this.localStorageService.getStringItem( localStorageName.currentSiteId );
     }
@@ -65,7 +68,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
             this.keyword = params.keyword;
             this.selectedBrand = params.brand;
             this.campaignCategoryType = params.campaignCategoryType;
-            this.selectedCampaignCategory = mainCategoryType[this.campaignCategoryType]; 
+            this.selectedCampaignCategory = mainCategoryType[this.campaignCategoryType];
             this.categories = params.categories;
             this.minPrice = params.minPrice;
             this.maxPrice = params.maxPrice;
@@ -74,8 +77,36 @@ export class SearchComponent extends BaseComponent implements OnInit {
             this.isBrandPage = params.brandPage;
             this.isCategoryPage = params.categoryPage;
             this.getBrands();
-            this.getCreativeProductSummaries();
+            this.getData();
         });
+    }
+
+    getData() {
+        if (this.cacheService.has(cacheName.search)) {
+            this.getCacheCreativeProductSummaries();
+        } else {
+            this.getCreativeProductSummaries();
+        }
+    }
+
+    getCacheCreativeProductSummaries() {
+        const scrollCacheData: ScrollCacheData = this.cacheService.pop(cacheName.search);
+        const searchCacheData: SearchCacheData = scrollCacheData.data;
+        this.searchedKeyword = searchCacheData.searchedKeyword;
+        this.products = searchCacheData.products;
+        this.creatives = searchCacheData.creatives;
+        this.searchCount = searchCacheData.searchCount;
+        this.isShowCreative = this.creatives.length > 0;
+        this.isShowProduct = this.products.length > 0;
+        this.isSearching = false;
+        this.startIndex = searchCacheData.startIndex;
+        this.changeDefaultSortBy(this.isShowProduct, this.isShowCreative);
+        this.initScript();
+        this.scrollTo(scrollCacheData.scrollY);
+    }
+
+    scrollTo(scrollY) {
+        setTimeout(() => { document.getElementsByClassName('product-area')[0].scrollTop = scrollY; }, 100);
     }
 
     back() {
@@ -204,5 +235,17 @@ export class SearchComponent extends BaseComponent implements OnInit {
 
     initScript() {
         initializeScript();
+    }
+
+    redirectTo(id: string) {
+        const scrollData = this.getScrollElement();
+        const searchCacheData: SearchCacheData = new SearchCacheData(this.searchedKeyword, this.products, this.creatives, this.searchCount, this.startIndex);
+        const scrollCacheData: ScrollCacheData = new ScrollCacheData(searchCacheData, scrollData.scrollTop);
+        this.cacheService.set(cacheName.search, scrollCacheData);
+        this.router.navigate(['/dashboard/details/', id]);
+    }
+
+    getScrollElement() {
+        return document.getElementsByClassName('product-area')[0];
     }
 }

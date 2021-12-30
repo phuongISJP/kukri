@@ -64,4 +64,8 @@ export class PublisherAccountService {
     getCurrency(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/currency' );
     }
+
+    getIsSmartLinkTagIsEnabled(): Observable<boolean> {
+        return this.apiService.getData( '/v1/publishers/me/is-smart-link-tag-enabled' );
+    }
 }

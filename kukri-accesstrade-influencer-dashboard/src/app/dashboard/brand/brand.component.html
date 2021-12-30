@@ -11,7 +11,7 @@
                         aria-haspopup="true" aria-expanded="false">{{currentBrandName}}</span>
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
-                        <div class="inner over-hidden">
+                        <div class="inner scrollbar scrollbar-sunny-morning thin">
                             <div class="inner-content" *ngFor="let brand of brands">
                                 <a class="dropdown-item active" *ngIf="(currentBrandName === brand.name) else loading"
                                     (click)="switchBrand(brand.name)">{{brand.name}}</a>
@@ -68,7 +68,7 @@
             </div>
             <div class="row mxm-2" *ngIf="creatives">
                 <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
-                    <a *ngIf="creative" [routerLink]="['/dashboard/details/', creative.documentId]" class="card h-100 d-block">
+                    <a *ngIf="creative" [routerLink]="" (click)="redirectTo(creative.documentId)" class="card h-100 d-block">
                         <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                 class="card-img"></div>
                         <div class="card-body py-0">

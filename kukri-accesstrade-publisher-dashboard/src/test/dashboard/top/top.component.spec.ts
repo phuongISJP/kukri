@@ -175,7 +175,6 @@ describe( "Test TopComponent: ", () => {
     const mockDateRangePickerService = new MockDateRangePickerService;
     const mockLocalizationService = new MockLocalizationService;
     const mockPublisherAccountService = new MockPublisherAccountService;
-    const periodDaysForComparation: number = 1;
     const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();

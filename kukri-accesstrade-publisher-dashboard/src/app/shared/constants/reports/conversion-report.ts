@@ -12,6 +12,7 @@ export module conversionStatusIconClass {
 
 export enum exportConversionHeaderKeys {
     siteName,
+    campaignId,
     campaignName,
     verificationId,
     status,
@@ -74,6 +75,7 @@ export enum exportConversionHeaderKeys {
 
 export const fixedExportHeaders: { [key: string]: string } = {
     'Site': exportConversionHeaderKeys[exportConversionHeaderKeys.siteName],
+    'campaignId': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignId],
     'Campaign Name': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName],
     'Transaction ID': exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId],
     'Customer Type': exportConversionHeaderKeys[exportConversionHeaderKeys.customerType],
@@ -129,6 +131,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
 
 export const fixedExportConversionPostbackHeaders: { [key: string]: string } = {
     'Site': exportConversionHeaderKeys[exportConversionHeaderKeys.siteName],
+    'campaignId': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignId],
     'Campaign Name': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName],
     'Transaction ID': exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId],
     'Customer Type': exportConversionHeaderKeys[exportConversionHeaderKeys.customerType],

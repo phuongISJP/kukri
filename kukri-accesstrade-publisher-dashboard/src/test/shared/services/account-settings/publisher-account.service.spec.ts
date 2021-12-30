@@ -10,6 +10,10 @@ export class MockApiService {
     getPlainText(): Observable<any> {
         return of( null );
     }
+
+    getData(): Observable<any> {
+        return of( null );
+    }
 }
 
 export class MockHttp {
@@ -43,6 +47,22 @@ describe( 'PublisherAccountService Test', () => {
 
         // then
         expect( mockApiService.getPlainText ).toHaveBeenCalledWith( url );
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+    } );
+
+    it( 'Method getIsSmartLinkTagIsEnabled SHOULD return correct hashed publisher id WHEN called', () => {
+        // given
+        const url: string = '/v1/publishers/me/is-smart-link-tag-enabled';
+        const expected: string = 'true';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getIsSmartLinkTagIsEnabled();
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
         actual.subscribe( value => {
             Assert.assertSame( expected, value );
         } );

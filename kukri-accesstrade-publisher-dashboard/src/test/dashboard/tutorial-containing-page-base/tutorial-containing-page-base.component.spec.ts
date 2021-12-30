@@ -27,8 +27,8 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
     it( 'Method goToStep SHOULD call correct method method WHEN called', () => {
         // given
         const step: string = 'tapYes';
-        spyOn( underTest, 'doSwitchTutorial' ).and.stub;
-        spyOn( underTest, 'setCurrentStep' ).and.stub;
+        spyOn( underTest, 'doSwitchTutorial' ).and.stub();
+        spyOn( underTest, 'setCurrentStep' ).and.stub();
         spyOn( underTest, 'isSubMenuExtended' ).and.returnValue(false);
 
         // when
@@ -54,8 +54,8 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         // given
         const step: string = 'tapMenuIcon';
         spyOn( underTest, 'isSmartPhone' ).and.returnValue( true );
-        spyOn( underTest, 'startCampaignTutorial' ).and.stub;
-        spyOn( underTest, 'setCurrentStep' ).and.stub;
+        spyOn( underTest, 'startCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'setCurrentStep' ).and.stub();
 
         // when
         underTest.startApplyCampaignTutorial();
@@ -70,8 +70,8 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         // given
         const step: string = 'tapCampaigns';
         spyOn( underTest, 'isSmartPhone' ).and.returnValue( false );
-        spyOn( underTest, 'startCampaignTutorial' ).and.stub;
-        spyOn( underTest, 'setCurrentStep' ).and.stub;
+        spyOn( underTest, 'startCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'setCurrentStep' ).and.stub();
 
         // when
         underTest.startApplyCampaignTutorial();
@@ -84,7 +84,7 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
 
     it( 'Method endApplyCampaignTutorial SHOULD call endCampaignTutorial WHEN called', () => {
         // given
-        spyOn( underTest, 'endCampaignTutorial' ).and.stub;
+        spyOn( underTest, 'endCampaignTutorial' ).and.stub();
 
         // when
         underTest.endApplyCampaignTutorial();
