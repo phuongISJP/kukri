@@ -126,7 +126,7 @@ describe( 'PaymentsComponent Test', () => {
         const invoiceNumber = 'InvoiceNumber1';
         const event = { target: { checked: false } };
         underTest.checkOptions = { 'InvoiceNumber': true };
-        underTest.payments = [ new Payment( 'InvoiceNumber', '2019-08', -10, 100, 0, 80, '2019-09', []) ];
+        underTest.payments = [ new Payment( 'InvoiceNumber', '2019-08', -10, 100, 0, 80, '2019-09') ];
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
@@ -140,7 +140,7 @@ describe( 'PaymentsComponent Test', () => {
         const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: false } };
         underTest.checkOptions = { 'InvoiceNumber1': true };
-        underTest.payments = [ new Payment( 'InvoiceNumber','2019-08', -10, 100, 0, 80, '2019-09', []) ];
+        underTest.payments = [ new Payment( 'InvoiceNumber','2019-08', -10, 100, 0, 80, '2019-09') ];
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
@@ -167,9 +167,9 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber1 = 'InvoiceNumber1';
         const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08', [] );
-        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09', [] );
-        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09', [] );
+        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
         underTest.payments  = [payment1, payment2, payment3];
         underTest.checkOptions = { 'InvoiceNumber1': true, 'InvoiceNumber2': true };
 
@@ -201,9 +201,9 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber1 = 'InvoiceNumber1';
         const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08', [] );
-        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09', [] );
-        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09', [] );
+        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
         underTest.payments  = [payment1, payment2, payment3];
         underTest.isCheckedAll = true;
 

@@ -1,5 +1,3 @@
-import { CampaignRewardDetail } from "./campaign-reward-detail.model";
-
 export class Payment {
 
     public invoiceNumber: string;
@@ -9,7 +7,6 @@ export class Payment {
     public wht: number;
     public paidAmount: number;
     public paymentDate: string;
-    public campaignRewardDetails: CampaignRewardDetail[];
 
     constructor(invoiceNumber: string,
         rewardApprovedMonth: string,
@@ -18,7 +15,6 @@ export class Payment {
         vat: number,
         paidAmount: number,
         paymentDate: string,
-        campaignRewardDetails: CampaignRewardDetail[]
     ) {
         this.wht = wht;
         this.paidAmount = paidAmount;
@@ -27,6 +23,5 @@ export class Payment {
         this.vat = vat;
         this.rewardApprovedMonth = rewardApprovedMonth;
         this.totalAmount = totalAmount;
-        this.campaignRewardDetails = campaignRewardDetails;
     }
 }
