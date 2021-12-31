@@ -80,7 +80,7 @@ class MockFileService {
 }
 
 class MockCountryService {
-    hasPendingAndAprrovedForMerchantPayment(){}
+    hasAprrovedAndPendingForMerchantPayment(){}
 }
 
 class MockSiteService {
@@ -565,7 +565,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conditions.selectedConversionStatus ).toBe( selectedStatus.name );
     });
     
-    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country has pending and approved merchant payment', () => {
+    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country has approved and pending for merchant payment', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         const result = true;
@@ -576,18 +576,18 @@ describe( 'Test ConversionReportComponent: ', () => {
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
-        spyOn( mockCountryService, 'hasPendingAndAprrovedForMerchantPayment' ).and.returnValue( of(result) );
+        spyOn( mockCountryService, 'hasAprrovedAndPendingForMerchantPayment' ).and.returnValue( of(result) );
 
         // when
         underTest.initConversionStatus();
 
         // then
         expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
-        expect( mockCountryService.hasPendingAndAprrovedForMerchantPayment ).toHaveBeenCalled();
+        expect( mockCountryService.hasAprrovedAndPendingForMerchantPayment ).toHaveBeenCalled();
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country do not  has pending and approved merchant payment', () => {
+    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country do not  has approved and pending for merchant payment', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         const result = false;
@@ -597,18 +597,18 @@ describe( 'Test ConversionReportComponent: ', () => {
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
-        spyOn( mockCountryService, 'hasPendingAndAprrovedForMerchantPayment' ).and.returnValue( of(result) );
+        spyOn( mockCountryService, 'hasAprrovedAndPendingForMerchantPayment' ).and.returnValue( of(result) );
 
         // when
         underTest.initConversionStatus();
 
         // then
         expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
-        expect( mockCountryService.hasPendingAndAprrovedForMerchantPayment ).toHaveBeenCalled();
+        expect( mockCountryService.hasAprrovedAndPendingForMerchantPayment ).toHaveBeenCalled();
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set value conversion status selector  WHEN conversion date is selected and publisher country has pending and approved merchant payment', () => {
+    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set value conversion status selector  WHEN conversion date is selected and publisher country has approved and pending for merchant payment', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.isPendingAndApprovedForMerchantPayment = true;
@@ -627,7 +627,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set value conversion status selector  WHEN conversion date is selected and publisher country do not has pending and approved merchant payment', () => {
+    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set value conversion status selector  WHEN conversion date is selected and publisher country do not has approved and pending for merchant payment', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.isPendingAndApprovedForMerchantPayment = false;
@@ -645,7 +645,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set value conversion status selector  WHEN confirmation date is selected and publisher country has pending and approved merchant payment', () => {
+    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set value conversion status selector  WHEN confirmation date is selected and publisher country has approved and pending for merchant payment', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.isPendingAndApprovedForMerchantPayment = true;
@@ -663,7 +663,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
 
-    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set value conversion status selector  WHEN conversion date is selected and publisher country do not has pending and approved merchant payment', () => {
+    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set value conversion status selector  WHEN conversion date is selected and publisher country do not has approved and pending for merchant payment', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
         underTest.isPendingAndApprovedForMerchantPayment = false;
