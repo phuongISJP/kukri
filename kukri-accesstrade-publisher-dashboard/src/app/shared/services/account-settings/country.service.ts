@@ -64,4 +64,8 @@ export class CountryService {
     getPublisherCountryCode(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/country/country-code' );
     }
+
+    hasAprrovedAndPendingForMerchantPayment(): Observable<boolean> {
+        return this.apiService.getData( '/countries/is-pending-for-merchant-payment-configurations' );
+    }
 }

@@ -5,7 +5,6 @@ import {
     cancel,
     conversionLocalizationMessages,
     conversionStatus,
-    deviceTypes,
     fractionalDigitCountInExportedReport,
     periodExportLocalizationNames,
     ResponseStatusCodes,
@@ -25,11 +24,17 @@ import {
 
 export class BaseReportComponent {
 
-    // Radio buttons
+    // Select
     conversionStatus = conversionStatus;
-    deviceTypes = deviceTypes;
+    deviceTypeForSelector: ItemGroup[] = [];
+    selectedSubIdType: Item;
     tablePageSizes = tablePageSizes;
-
+    conversionStatuses: ItemGroup[] = [];
+    dateTypeForSelector: ItemGroup[] = [];
+    selectedConversionStatus: Item;
+    selectedDateType: Item;
+    selectedDeviceType: Item;
+    selectedCampaigns: ItemGroup[] = [];
     // Autocomplete inputs
     campaignsForSelector: ItemGroup[] = [];
     hasCampaignChildren: boolean = false;
@@ -37,15 +42,13 @@ export class BaseReportComponent {
     creativesForSelector: ItemGroup[] = [];
     hasCreativeChildren: boolean = false;
     selectedCreative: Item;
-    
-    selectedSubIdType: Item;
-
     // Others
     conditions: any;
     isLoading: boolean;
     isFailed: boolean;
     zoneId: string;
     email: string;
+    isPendingAndApprovedForMerchantPayment: boolean;
 
     isShowDownloadConfirmationPopup: boolean = false;
     isShowDownloadInformationPopup: boolean = false;
@@ -88,6 +91,22 @@ export class BaseReportComponent {
 
         if(this.conditions.selectedSubIdType){
             this.selectedSubIdType = new Item(this.conditions.selectedSubIdType);
+        }
+
+        if(this.conditions.selectedConversionStatus){
+            this.selectedConversionStatus = new Item(this.conditions.selectedConversionStatus);
+        }
+
+        if(this.conditions.selectedPeriodBase){
+            this.selectedDateType = new Item(this.conditions.selectedPeriodBase);
+        }
+
+        if(this.conditions.selectedDeviceType){
+            this.selectedDeviceType = new Item(this.conditions.selectedDeviceType);
+        }
+
+        if(this.conditions.selectedCampaigns && this.conditions.selectedCampaigns.length > 0){
+            this.selectedCampaigns = this.conditions.selectedCampaigns;
         }
     }
 
@@ -258,5 +277,4 @@ export class BaseReportComponent {
         this.isLoading = false;
         this.isShowDownloadInformationPopup = false;
     }
-    
 }

@@ -9,18 +9,9 @@
         <div class="row">
           <div class="form-group">
               <label class="col-md-1 control-label">{{"Date Type" | translate}}</label>
-            <div class="col-md-4 control-label">
-              <div class="ui-radio ui-radio-success text-left">
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedPeriodBase" value="{{periodBase.conversionDate}}" [(ngModel)]="conditions.selectedPeriodBase">
-                  <span>{{"Conversion Date" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedPeriodBase" (click)="changePendingStatusToAll()" value="{{periodBase.confirmationDate}}" [(ngModel)]="conditions.selectedPeriodBase">
-                  <span>{{"Confirmation Date" | translate}}</span>
-                </label>
+              <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                <single-selector  [selectedItem]="selectedDateType" [itemGroups]="dateTypeForSelector" (onItemChanged)="onDateTypeChanged($event)"></single-selector>
               </div>
-            </div>
           </div>
         </div>
         <div class="row">
@@ -49,25 +40,8 @@
               <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="loadCreatives($event)"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
-            <div class="col-md-3 control-label">
-              <div class="ui-radio ui-radio-success text-left">
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"ALL" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"APPROVED" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline" *ngIf="periodBase.conversionDate == conditions.selectedPeriodBase">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"PENDING" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"REJECTED" | translate}}</span>
-                </label>
-              </div>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+              <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
             </div>
           </div>
         </div>
@@ -78,13 +52,8 @@
               <single-autocomplete name="creative" [hasChildren]="hasCreativeChildren" [selectedItem]="selectedCreative" [itemGroups]="creativesForSelector" (onItemChanged)="onCreativeChanged($event)"></single-autocomplete>
             </div>
             <label class="col-md-2 control-label">Device</label>
-            <div class="col-md-3 control-label">
-              <div class="ui-radio ui-radio-success text-left">
-                <label *ngFor="let deviceType of deviceTypes" class="ui-radio-inline">
-                  <input type="radio" name="selectedDeviceType" value="{{deviceType}}" [(ngModel)]="conditions.selectedDeviceType">
-                  <span>{{deviceType}}</span>
-                </label>
-              </div>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+              <single-selector [selectedItem]="selectedDeviceType" [itemGroups]="deviceTypeForSelector" (onItemChanged)="onDeviceTypChanged($event)"></single-selector>
             </div>
             <div class="col-md-1 control-label mt20-xs">
               <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>

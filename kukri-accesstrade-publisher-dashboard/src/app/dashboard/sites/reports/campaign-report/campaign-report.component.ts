@@ -2,7 +2,9 @@ import { Component } from '@angular/core';
 import {
     CampaignReport,
     CampaignReportConditions,
-    GoogleTableOptions
+    GoogleTableOptions,
+    Item,
+    ItemGroup
 } from '../../../../shared/models';
 import {
     googleChartsBarChart,
@@ -34,7 +36,8 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
-    templateUrl: 'campaign-report.component.html'
+    templateUrl: 'campaign-report.component.html',
+    styleUrls: ['./campaign-report.component.css']
 })
 
 export class CampaignReportComponent extends DateBasedReportComponent {
@@ -73,6 +76,12 @@ export class CampaignReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.dateTypeForSelector = [
+            new ItemGroup(periodBase.conversionDate),
+            new ItemGroup(periodBase.confirmationDate)
+        ];
+        this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        this.selectedDateType = new Item(periodBase.conversionDate);
     }
 
     ngOnInit() {
@@ -82,6 +91,7 @@ export class CampaignReportComponent extends DateBasedReportComponent {
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -184,6 +194,61 @@ export class CampaignReportComponent extends DateBasedReportComponent {
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
         }
+    }
+
+    initConversionStatus(){
+        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment =>{
+            this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+            if(this.isPendingAndApprovedForMerchantPayment ){
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            }
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        });
+    }
+
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
+    }
+
+    onDateTypeChanged(selectedDateType : Item){
+        this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+            this.changePendingStatusToAll();
+        } 
+    }
+
+    changeConversionStatusSelectorForConversionDate(){
+        this.conversionStatuses =[];
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+            if(this.isPendingAndApprovedForMerchantPayment ){
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            }
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+    }
+
+    changeConversionStatusSelectorForConfirmationDate(){
+        this.conversionStatuses = [];
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        if(this.isPendingAndApprovedForMerchantPayment ){
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+        }
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
     }
 }

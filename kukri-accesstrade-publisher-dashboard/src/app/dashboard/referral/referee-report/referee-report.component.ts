@@ -16,7 +16,8 @@ import {
     reportColumnName,
     reportColumnType,
     googleChartsBarChart,
-    refereeType
+    refereeType,
+    conversionStatus
 } from '../../../shared/constants';
 
 import {
@@ -24,7 +25,9 @@ import {
     RefereeReport,
     RefereeReportDetails,
     RefereeReportConditions,
-    CampaignReport
+    CampaignReport,
+    ItemGroup,
+    Item
 } from '../../../shared/models';
 
 import {
@@ -47,6 +50,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     templateUrl: 'referee-report.component.html',
+    styleUrls: ['./referee-report.component.css']
 } )
 
 export class RefereeReportComponent extends DateBasedReportComponent {
@@ -98,6 +102,12 @@ export class RefereeReportComponent extends DateBasedReportComponent {
 
         this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
+        this.dateTypeForSelector = [
+            new ItemGroup(periodBase.conversionDate),
+            new ItemGroup(periodBase.confirmationDate)
+        ];
+        this.selectedDateType = new Item(periodBase.conversionDate);
+        this.selectedConversionStatus = new Item(this.conversionStatus.all);
     }
 
     ngOnInit() {
@@ -108,6 +118,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
         this.setCurrency();
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -131,7 +142,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     }
 
     setReportTableColumnNames() {
-        if ( this.conditions.periodBase == this.periodBase.conversionDate ) {
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.refereeReportTableColumnNames = refereeReportTableColumnNames;
         } else {
             this.refereeReportTableColumnNames = refereeReportTableColumnNamesByConfirmationDate;
@@ -151,7 +162,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     }
 
     getRefereeCampaignReport() {
-        if ( this.conditions.periodBase == this.periodBase.conversionDate ) {
+        if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.campaignReportTableColumnNames = campaignReportTableColumnNames;
             this.chartSeriesNames = campaignReportChartSeriesNames;
         } else {
@@ -237,7 +248,62 @@ export class RefereeReportComponent extends DateBasedReportComponent {
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
         }
+    }
+
+    initConversionStatus(){
+        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment =>{
+            this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+            if( this.isPendingAndApprovedForMerchantPayment ){
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            }
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        });
+    }
+    
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
+    }
+
+    onDateTypeChanged(selectedDateType : Item){
+        this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+             this.changePendingStatusToAll();
+        }
+    }
+
+    changeConversionStatusSelectorForConversionDate(){
+        this.conversionStatuses =[];
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+            if(this.isPendingAndApprovedForMerchantPayment ){
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            }
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+    }
+
+    changeConversionStatusSelectorForConfirmationDate(){
+        this.conversionStatuses = [];
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        if(this.isPendingAndApprovedForMerchantPayment ){
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+        }
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
     }
 
     onRefereeRegistrationDateRangeSelected( momentRange: any ) {

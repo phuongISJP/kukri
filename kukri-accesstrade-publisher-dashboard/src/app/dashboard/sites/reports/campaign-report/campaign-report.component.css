@@ -1,0 +1,9 @@
+:host >>> .dropdown-select-button {
+    border: none;
+    border-bottom: 1px solid #E0E0E0;
+    box-shadow: none;
+    text-align: left;
+}
+:host >>> .dropdown-menu .ui-select-choices-row .ui-select-choices-row-inner{
+    white-space: normal;
+}
