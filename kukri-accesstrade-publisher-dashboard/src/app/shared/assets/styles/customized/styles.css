@@ -859,6 +859,10 @@ p .pr5 {
     top: 5px;
     right: 5px;
 }
+.show-scrollbar{
+  overflow-x: scroll;
+  -ms-overflow-style: none;
+}
 .scrollx-hide-scrollbar{
   overflow-x: scroll;
   -ms-overflow-style: none;

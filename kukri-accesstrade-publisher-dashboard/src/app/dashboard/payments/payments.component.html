@@ -189,7 +189,7 @@
                                     </label>
                                 </div>
                             </td>
-                            <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails(payment)">{{payment.invoiceNumber}}</a></td>
+                            <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails(payment.invoiceNumber)">{{payment.invoiceNumber}}</a></td>
                             <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
                             <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
                             <td align="right">{{payment.vat | thousandsSeparator}}</td>

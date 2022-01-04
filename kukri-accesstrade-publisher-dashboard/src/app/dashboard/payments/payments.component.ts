@@ -153,10 +153,22 @@ export class PaymentsComponent {
         this.fromMonth = this.momentService.formatMonth(momentRange.start);
         this.toMonth = this.momentService.formatMonth(momentRange.end);
     }
-    showPopupInvoiceDetails(payment) {
-        const dialogRef = this.dialog.open(InvoiceDetailsComponent);
-        dialogRef.componentInstance.payment = payment;
+
+    showPopupInvoiceDetails(invoiceNumber: string) {
+        this.isLoading = true;
+        this.paymentsService.getInvoiceDetail(invoiceNumber).subscribe(
+            result => {
+                this.isLoading = false;
+                const dialogRef = this.dialog.open(InvoiceDetailsComponent);
+                dialogRef.componentInstance.invoiceDetail = result;
+            },
+            error => {
+                this.isLoading = false;
+                this.isFailed = true;
+            }
+        );
     }
+
     showPopupRewardPendingDetails() {
         const dialogRef = this.dialog.open(RewardPendingDetailsComponent);
         dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;

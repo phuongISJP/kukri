@@ -11,6 +11,8 @@ import {
 } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
+import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
+import { CampaignRewardDetail } from "src/app/shared/models/payments/campaign-reward-detail.model";
 
 export class MockApiService {
     getData( path:string ): Observable<any> {
@@ -182,6 +184,21 @@ describe( "PaymentsService Test", () => {
 
         // then
         expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/campaign-conversions-pending');
+        actual.subscribe(data => {
+            expect(data).toBe(expected);
+        });
+    });
+
+    it( "Method getInvoiceDetail SHOULD return correct data WHEN called", () => {
+        // given
+        let expected: InvoiceDetail = new InvoiceDetail('invoiceId', 100, [new CampaignRewardDetail("test1", '2020-01', 40), new CampaignRewardDetail("test2", '2020-02', 60)]);
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
+
+        // when
+        const actual = underTest.getInvoiceDetail('invoiceId');
+
+        // then
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/invoice-detail/invoiceId');
         actual.subscribe(data => {
             expect(data).toBe(expected);
         });
