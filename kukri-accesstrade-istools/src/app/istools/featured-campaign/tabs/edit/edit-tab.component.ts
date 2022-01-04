@@ -25,13 +25,6 @@ export class EditTabComponent {
     searchedCampaignNames: any = [];
     selectedCampaignNames: any = [];
 
-    campaignElementId0: string = 'merchantCampaignMultiSelectId0';
-    campaignElementId1: string = 'merchantCampaignMultiSelectId2';
-    campaignElementId2: string = 'merchantCampaignMultiSelectId3';
-    campaignElementId3: string = 'merchantCampaignMultiSelectId4';
-    campaignElementId4: string = 'merchantCampaignMultiSelectId5';
-    campaignElementId5: string = 'merchantCampaignMultiSelectId6';
-
     inputConditions: string[] = [];
 
     constructor(
