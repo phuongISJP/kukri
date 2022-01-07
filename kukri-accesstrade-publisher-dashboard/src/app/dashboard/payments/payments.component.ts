@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    BankAccountService,
     CountryService,
     DateRangePickerService,
     MomentService,
@@ -10,7 +11,8 @@ import {
     MinimumPaymentDetails,
     Payment,
     PaymentSummary,
-    CampaignConversionsPending
+    CampaignConversionsPending,
+    BankAccount
 } from '../../shared/models';
 import {
     datePipeMonthFormat,
@@ -57,12 +59,14 @@ export class PaymentsComponent {
     currentPage: number = 1;
     currentPageData: Payment[];
     month: string = 'Month';
+    isUpdateBankAccount: boolean = false;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
-        private dialog: MatDialog) {
+        private dialog: MatDialog,
+        private bankAccountService: BankAccountService) {
     }
 
     ngOnInit() {
@@ -70,6 +74,7 @@ export class PaymentsComponent {
         this.initMonthRangePicker();
         this.getMinimumPaymentDetails();
         this.searchPayments();
+        this.checkBankAccount();
     }
 
     initPaymentData() {
@@ -78,6 +83,7 @@ export class PaymentsComponent {
                 ([paymentSummary, campaignConversionsPending]: [any, any]) => {
             this.paymentSummary = paymentSummary;
             this.campaignConversionsPending = campaignConversionsPending;
+            console.log(paymentSummary);
         });
     }
 
@@ -212,5 +218,15 @@ export class PaymentsComponent {
         } else {
             this.checkOptions = {};
         }
+    }
+
+    checkBankAccount() {
+        this.bankAccountService.getBankAccount().subscribe(
+            (bankAccount: BankAccount) => {
+                if (!bankAccount.bankId || !bankAccount.bankName || !bankAccount.branchName || !bankAccount.zipCode || !bankAccount.address || !bankAccount.currency || !bankAccount.accountHolderName || !bankAccount.accountNumber)
+                    this.isUpdateBankAccount = true;
+            },
+            error => { this.isUpdateBankAccount = true; }
+        );
     }
 }
