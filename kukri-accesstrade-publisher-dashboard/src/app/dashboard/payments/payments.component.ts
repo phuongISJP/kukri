@@ -83,7 +83,6 @@ export class PaymentsComponent {
                 ([paymentSummary, campaignConversionsPending]: [any, any]) => {
             this.paymentSummary = paymentSummary;
             this.campaignConversionsPending = campaignConversionsPending;
-            console.log(paymentSummary);
         });
     }
 
