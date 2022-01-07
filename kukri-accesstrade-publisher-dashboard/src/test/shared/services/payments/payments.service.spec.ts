@@ -195,10 +195,10 @@ describe( "PaymentsService Test", () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when
-        const actual = underTest.getInvoiceDetail('invoiceId');
+        const actual = underTest.getInvoiceDetail('invoiceId', 'USD');
 
         // then
-        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/invoice-detail/invoiceId');
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/invoice-detail?invoiceId=invoiceId&currency=USD');
         actual.subscribe(data => {
             expect(data).toBe(expected);
         });

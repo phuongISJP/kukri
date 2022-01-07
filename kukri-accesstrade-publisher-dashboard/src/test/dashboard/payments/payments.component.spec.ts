@@ -108,7 +108,6 @@ describe( 'PaymentsComponent Test', () => {
         // given
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
-        spyOn( underTest, 'searchPayments' ).and.stub();
         spyOn( underTest, 'initPaymentData').and.stub();
 
         // when
@@ -117,7 +116,6 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
-        expect( underTest.searchPayments ).toHaveBeenCalled();
         expect( underTest.initPaymentData ).toHaveBeenCalled();
     });
 

@@ -92,7 +92,7 @@ export class PaymentsService {
      *
      * @returns a invoice detail data
      */
-    getInvoiceDetail(invoiceId: string): Observable<InvoiceDetail> {
-        return this.apiService.getData( '/v1/publishers/me/payment/invoice-detail/' + invoiceId );
+    getInvoiceDetail(invoiceId: string, currency: string): Observable<InvoiceDetail> {
+        return this.apiService.getData( `/v1/publishers/me/payment/invoice-detail?invoiceId=${invoiceId}&currency=${currency}`);
     }
 }
