@@ -41,7 +41,7 @@ export class PaymentsComponent {
     monthRangePicker: any;
     publisherCurrency: string;
     paymentMinimumAmount: number;
-    confirmedRewardAmount: number = 50000;
+    availableRewardAmount: number = 0;
     paymentSummary: PaymentSummary;
     campaignConversionsPending: CampaignConversionsPending;
 
@@ -78,6 +78,7 @@ export class PaymentsComponent {
                 ([paymentSummary, campaignConversionsPending]: [any, any]) => {
             this.paymentSummary = paymentSummary;
             this.campaignConversionsPending = campaignConversionsPending;
+            this.availableRewardAmount = paymentSummary.availablePayment;
         });
     }
 
@@ -176,14 +177,14 @@ export class PaymentsComponent {
 
     getProgressBarClass(): any {
         return {
-            'progress-bar-success': this.confirmedRewardAmount >= this.paymentMinimumAmount,
-            'progress-bar-warning': this.confirmedRewardAmount < this.paymentMinimumAmount,
+            'progress-bar-success': this.availableRewardAmount >= this.paymentMinimumAmount,
+            'progress-bar-warning': this.availableRewardAmount < this.paymentMinimumAmount,
         }
     }
 
     getProgress(): number {
-        if (this.confirmedRewardAmount > 0) {
-            const percent = this.confirmedRewardAmount / this.paymentMinimumAmount * 100;
+        if (this.availableRewardAmount > 0) {
+            const percent = this.availableRewardAmount / this.paymentMinimumAmount * 100;
             if (percent > 5)
                 return percent;
             else {
