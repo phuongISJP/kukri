@@ -255,7 +255,6 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN get bank account occurred error', () => {
         // given
-        const bankAccount = new BankAccount();
         spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throwError(""));
 
         // when
