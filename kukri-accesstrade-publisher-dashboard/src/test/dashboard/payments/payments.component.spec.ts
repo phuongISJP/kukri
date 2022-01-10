@@ -15,7 +15,8 @@ import {
     CampaignConversionsPending,
     CampaignReward,
     BankAccountService,
-    BankAccount
+    BankAccount,
+    Currency
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from "rxjs"
@@ -105,15 +106,15 @@ describe( 'PaymentsComponent Test', () => {
             momentService: MomentService,
             paymentsService: PaymentsService,
             thousandsSeparatorPipe: ThousandsSeparatorPipe,
-            dialog: MatDialog,
-            bankAccountService: BankAccountService) => {
+            bankAccountService: BankAccountService,
+            dialog: MatDialog) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
                 dateRangePickerService,
                 countryService,
-                dialog,
-                bankAccountService);
+                bankAccountService,
+                dialog);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -249,7 +250,42 @@ describe( 'PaymentsComponent Test', () => {
         underTest.checkBankAccount();
 
         // then
-        expect(underTest.isUpdateBankAccount).toEqual( true );
-        expect(mockBankAccountService.getBankAccount()).toHaveBeenCalled();
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkBankAccount SHOULD alert update bank account WHEN get bank account occurred error', () => {
+        // given
+        const bankAccount = new BankAccount();
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.throwError("") );
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkBankAccount SHOULD do not alert update bank account WHEN  bank account infomation is full', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const currency = new Currency( "code1", "name1" );
+        bankAccount.currency = currency;
+        bankAccount.bankId = 1;
+        bankAccount.accountNumber='345432536';
+        bankAccount.address = 'A';
+        bankAccount.bankName = "BII";
+        bankAccount.branchName = "cipulir";
+        bankAccount.accountType = "SAVING";
+        bankAccount.accountHolderName = "iqbal mukmin";
+        bankAccount.accountNumber = "47605962945";
+        bankAccount.zipCode = "70000";
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeFalsy();
     });
 });

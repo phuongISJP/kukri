@@ -59,14 +59,14 @@ export class PaymentsComponent {
     currentPage: number = 1;
     currentPageData: Payment[];
     month: string = 'Month';
-    isUpdateBankAccount: boolean = false;
+    shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
-        private dialog: MatDialog,
-        private bankAccountService: BankAccountService) {
+        private bankAccountService: BankAccountService,
+        private dialog: MatDialog) {
     }
 
     ngOnInit() {
@@ -222,10 +222,10 @@ export class PaymentsComponent {
     checkBankAccount() {
         this.bankAccountService.getBankAccount().subscribe(
             (bankAccount: BankAccount) => {
-                if (!bankAccount.bankId || !bankAccount.bankName || !bankAccount.branchName || !bankAccount.zipCode || !bankAccount.address || !bankAccount.currency || !bankAccount.accountHolderName || !bankAccount.accountNumber)
-                    this.isUpdateBankAccount = true;
+                if (!bankAccount || !bankAccount.bankId || !bankAccount.bankName || !bankAccount.branchName || !bankAccount.zipCode || !bankAccount.address || !bankAccount.currency || !bankAccount.accountHolderName || !bankAccount.accountNumber)
+                    this.shouldShowUpdateBankAccountAlert  = true;
             },
-            error => { this.isUpdateBankAccount = true; }
+            error => { this.shouldShowUpdateBankAccountAlert  = true; }
         );
     }
 }
