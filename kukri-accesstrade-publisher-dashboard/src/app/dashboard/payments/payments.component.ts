@@ -83,7 +83,7 @@ export class PaymentsComponent {
 
     searchPayments(): void {
         this.isLoading = true;
-        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency).subscribe(data => {
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(data => {
             this.payments = data;
             this.isLoading = false;
         },

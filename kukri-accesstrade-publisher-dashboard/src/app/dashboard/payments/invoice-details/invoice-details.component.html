@@ -6,7 +6,7 @@
         </button>
     </div>
     <hr>
-    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{invoiceDetail.totalReward}}</span></p>
+    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{invoiceDetail.totalReward | thousandsSeparator}}</span></p>
     <hr style="margin: 0;">
     <div class="show-scrollbar">
         <table class="table table-striped mb0" style="white-space: nowrap;">
@@ -21,7 +21,7 @@
                 <tr *ngFor="let campaignRewardDetail of invoiceDetail.rewards">
                     <td align="left">{{campaignRewardDetail.campaignName}}</td>
                     <td align="left">{{campaignRewardDetail.rewardMonth | date: datePipeDateFormat}}</td>
-                    <td align="right">{{campaignRewardDetail.amount}}</td>
+                    <td align="right">{{campaignRewardDetail.amount | thousandsSeparator}}</td>
                 </tr>
             </tbody>
         </table>

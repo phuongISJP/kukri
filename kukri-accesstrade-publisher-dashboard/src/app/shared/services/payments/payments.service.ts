@@ -23,11 +23,10 @@ export class PaymentsService {
      * @param fromMonth string fromMonth - the start month of target payments
      * @param toMonth - the end month of target payments
      * @param invoiceNumber - the invoice number of target payments
-     * @param currency - the currency of target payments
      * @returns {Observable<any>} the publisher payments by parameter
      */
-    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string, currency: string): Observable<Payment[]> {
-        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}&currency=${currency}` );
+    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
     }
 
     /**
