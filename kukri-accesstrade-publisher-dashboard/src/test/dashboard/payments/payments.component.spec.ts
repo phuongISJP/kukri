@@ -13,7 +13,10 @@ import {
     ThousandsSeparatorPipe,
     PaymentSummary,
     CampaignConversionsPending,
-    CampaignReward
+    CampaignReward,
+    BankAccountService,
+    BankAccount,
+    Currency
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from "rxjs"
@@ -51,6 +54,11 @@ class MockTranslateService {
 
 class MockLocalStorageService {
 }
+class MockBankAccountService {
+    getBankAccount(): Observable<BankAccount>{
+        return null;
+    }
+}
 
 describe( 'PaymentsComponent Test', () => {
     let underTest: PaymentsComponent;
@@ -59,6 +67,7 @@ describe( 'PaymentsComponent Test', () => {
     const mockApiService = new MockApiService();
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockBankAccountService = new MockBankAccountService();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -77,7 +86,8 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: ApiService, useValue: mockApiService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: BankAccountService, useValue: mockBankAccountService }
             ]
         } );
     } );
@@ -88,19 +98,22 @@ describe( 'PaymentsComponent Test', () => {
         LocalizationService,
         MomentService,
         PaymentsService,
-        ThousandsSeparatorPipe],
+        ThousandsSeparatorPipe,
+        BankAccountService],
         ( countryService: CountryService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
             momentService: MomentService,
             paymentsService: PaymentsService,
             thousandsSeparatorPipe: ThousandsSeparatorPipe,
+            bankAccountService: BankAccountService,
             dialog: MatDialog) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
                 dateRangePickerService,
                 countryService,
+                bankAccountService,
                 dialog);
         } ) );
 
@@ -110,6 +123,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
         spyOn( underTest, 'searchPayments' ).and.stub();
         spyOn( underTest, 'initPaymentData').and.stub();
+        spyOn( underTest, 'checkBankAccount').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -119,6 +133,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( underTest.searchPayments ).toHaveBeenCalled();
         expect( underTest.initPaymentData ).toHaveBeenCalled();
+        expect( underTest.checkBankAccount ).toHaveBeenCalled();
     });
 
     it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include invoice number', () => {
@@ -224,5 +239,75 @@ describe( 'PaymentsComponent Test', () => {
 
         // then
         expect(underTest.checkOptions).toEqual({});
+    });
+
+    it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
+        // given
+        const bankAccount = new BankAccount();
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkBankAccount SHOULD alert update bank account WHEN get bank account occurred error', () => {
+        // given
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throwError(""));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkBankAccount SHOULD do not alert update bank account WHEN  bank account information is full', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const currency = new Currency("code1", "name1");
+        bankAccount.currency = currency;
+        bankAccount.bankId = 1;
+        bankAccount.accountNumber = '345432536';
+        bankAccount.address = 'A';
+        bankAccount.bankName = "BII";
+        bankAccount.branchName = "cipulir";
+        bankAccount.accountType = "SAVING";
+        bankAccount.accountHolderName = "iqbal mukmin";
+        bankAccount.accountNumber = "47605962945";
+        bankAccount.zipCode = "70000";
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeFalsy();
+    });
+
+    it('Method checkBankAccount SHOULD alert update bank account WHEN  one of the bank account information is missed', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const currency = new Currency("code1", "name1");
+        bankAccount.currency = currency;
+        bankAccount.bankId = 1;
+        bankAccount.accountNumber = '345432536';
+        bankAccount.address = 'A';
+        bankAccount.bankName = "BII";
+        bankAccount.branchName = "cipulir";
+        bankAccount.accountType = "SAVING";
+        bankAccount.accountHolderName = "iqbal mukmin";
+        bankAccount.accountNumber = "47605962945";
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
     });
 });

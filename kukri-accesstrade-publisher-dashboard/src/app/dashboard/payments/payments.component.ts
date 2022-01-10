@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    BankAccountService,
     CountryService,
     DateRangePickerService,
     MomentService,
@@ -10,7 +11,8 @@ import {
     MinimumPaymentDetails,
     Payment,
     PaymentSummary,
-    CampaignConversionsPending
+    CampaignConversionsPending,
+    BankAccount
 } from '../../shared/models';
 import {
     datePipeMonthFormat,
@@ -57,11 +59,13 @@ export class PaymentsComponent {
     currentPage: number = 1;
     currentPageData: Payment[];
     month: string = 'Month';
+    shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
+        private bankAccountService: BankAccountService,
         private dialog: MatDialog) {
     }
 
@@ -70,6 +74,7 @@ export class PaymentsComponent {
         this.initMonthRangePicker();
         this.getMinimumPaymentDetails();
         this.searchPayments();
+        this.checkBankAccount();
     }
 
     initPaymentData() {
@@ -212,5 +217,19 @@ export class PaymentsComponent {
         } else {
             this.checkOptions = {};
         }
+    }
+
+    checkBankAccount() {
+        this.bankAccountService.getBankAccount().subscribe(
+            (bankAccount: BankAccount) => {
+                if (bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
+                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber) {
+                    this.shouldShowUpdateBankAccountAlert = false;
+                } else {
+                    this.shouldShowUpdateBankAccountAlert = true;
+                }
+            },
+            error => { this.shouldShowUpdateBankAccountAlert = true; }
+        );
     }
 }
