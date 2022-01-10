@@ -12,6 +12,7 @@ import {
     ThousandsSeparatorPipe,
     TruncatePipe
 } from '../pipes';
+import { CustomDatePipe } from '../pipes/common/custom-date.pipe';
 
 @NgModule( {
     declarations: [
@@ -24,7 +25,8 @@ import {
         ThousandsSeparatorPipe,
         KeyValuePipe,
         SanitizeHtmlPipe,
-        TruncatePipe
+        TruncatePipe,
+        CustomDatePipe
     ],
     exports: [
         CurrencyPipe,
@@ -36,7 +38,8 @@ import {
         ThousandsSeparatorPipe,
         KeyValuePipe,
         SanitizeHtmlPipe,
-        TruncatePipe
+        TruncatePipe,
+        CustomDatePipe
     ]
 })
 
