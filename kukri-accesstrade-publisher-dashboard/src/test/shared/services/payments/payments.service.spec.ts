@@ -161,7 +161,7 @@ describe( "PaymentsService Test", () => {
 
     it( "Method getPaymentSummary SHOULD return correct data WHEN called", () => {
         // given
-        let expected: PaymentSummary = new PaymentSummary(100, 200, 300, 400, 500, 600, 700, 800);
+        let expected: PaymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when

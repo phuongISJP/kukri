@@ -184,7 +184,7 @@ describe( 'PaymentsComponent Test', () => {
 
     it('Method initPaymentData SHOULD set correct data WHEN called', () => {
         // given
-        const paymentSummary = new PaymentSummary(100, 200, 300, 400, 500, 600, 700, 800);
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
         const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
         spyOn(mockPaymentsService, 'getCampaignConversionsPending').and.returnValue(Observable.of(campaignConversionsPending));
@@ -195,6 +195,7 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect(underTest.paymentSummary).toBe(paymentSummary);
         expect(underTest.campaignConversionsPending).toBe(campaignConversionsPending);
+        expect(underTest.availableRewardAmount).toBe(paymentSummary.availablePayment);
     });
 
     it('Method toggleAllItem SHOULD add all invoice number to check options WHEN checked all is true', () => {
