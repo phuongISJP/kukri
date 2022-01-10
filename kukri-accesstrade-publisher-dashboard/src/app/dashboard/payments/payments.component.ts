@@ -69,6 +69,7 @@ export class PaymentsComponent {
         this.initPaymentData();
         this.initMonthRangePicker();
         this.getMinimumPaymentDetails();
+        this.searchPayments();
     }
 
     initPaymentData() {
@@ -82,7 +83,7 @@ export class PaymentsComponent {
 
     searchPayments(): void {
         this.isLoading = true;
-        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency).subscribe(data => {
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(data => {
             this.payments = data;
             this.isLoading = false;
         },
@@ -96,7 +97,6 @@ export class PaymentsComponent {
             (minimumPaymentDetails: MinimumPaymentDetails) => {
                 this.publisherCurrency = minimumPaymentDetails.currency;
                 this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
-                this.searchPayments();
             }
         );
     }
@@ -156,7 +156,7 @@ export class PaymentsComponent {
 
     showPopupInvoiceDetails(invoiceNumber: string) {
         this.isLoading = true;
-        this.paymentsService.getInvoiceDetail(invoiceNumber, this.publisherCurrency).subscribe(
+        this.paymentsService.getInvoiceDetail(invoiceNumber).subscribe(
             result => {
                 this.isLoading = false;
                 const dialogRef = this.dialog.open(InvoiceDetailsComponent);

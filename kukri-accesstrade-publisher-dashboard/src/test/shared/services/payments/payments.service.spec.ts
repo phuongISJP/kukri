@@ -82,15 +82,14 @@ describe( "PaymentsService Test", () => {
         const fromMonth: string = '2021-03';
         const toMonth: string = '2021-04';
         const invoiceNumber: string = 'testInvoiceNumber';
-        const currency: string = 'USD';
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of() );
 
         // when
-        const actual = underTest.getPayments( fromMonth, toMonth, invoiceNumber, currency );
+        const actual = underTest.getPayments( fromMonth, toMonth, invoiceNumber );
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith(
-                '/v1/publishers/me/payment?fromMonth=2021-03&toMonth=2021-04&invoiceNumber=testInvoiceNumber&currency=USD');
+                '/v1/publishers/me/payment?fromMonth=2021-03&toMonth=2021-04&invoiceNumber=testInvoiceNumber');
     });
 
     it( "Method downloadInvoice SHOULD return correct response WHEN target date size is greater than one", () => {
@@ -195,10 +194,10 @@ describe( "PaymentsService Test", () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when
-        const actual = underTest.getInvoiceDetail('invoiceId', 'USD');
+        const actual = underTest.getInvoiceDetail('invoiceId');
 
         // then
-        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/invoice-detail?invoiceId=invoiceId&currency=USD');
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/invoice-detail/invoiceId');
         actual.subscribe(data => {
             expect(data).toBe(expected);
         });
