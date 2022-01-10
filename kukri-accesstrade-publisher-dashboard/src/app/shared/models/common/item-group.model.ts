@@ -5,9 +5,10 @@ export class ItemGroup {
     name: string;
     items: Item[];
 
-    constructor( name?: string, value?: number | string ) {
+    constructor( name?: string, value?: number | string, items?: Item[] ) {
         this.name = name;
         this.value = value;
+        this.items = items;
     }
 }
 
