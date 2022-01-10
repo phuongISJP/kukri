@@ -195,7 +195,7 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect(underTest.paymentSummary).toBe(paymentSummary);
         expect(underTest.campaignConversionsPending).toBe(campaignConversionsPending);
-        expect(underTest.availableRewardAmount).toBe(paymentSummary.availablePayment);
+        expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
     });
 
     it('Method toggleAllItem SHOULD add all invoice number to check options WHEN checked all is true', () => {
