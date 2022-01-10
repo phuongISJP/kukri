@@ -222,10 +222,13 @@ export class PaymentsComponent {
     checkBankAccount() {
         this.bankAccountService.getBankAccount().subscribe(
             (bankAccount: BankAccount) => {
-                if (!bankAccount || !bankAccount.bankId || !bankAccount.bankName || !bankAccount.branchName || !bankAccount.zipCode || !bankAccount.address || !bankAccount.currency || !bankAccount.accountHolderName || !bankAccount.accountNumber)
-                    this.shouldShowUpdateBankAccountAlert  = true;
+                if (bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
+                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber)
+                    this.shouldShowUpdateBankAccountAlert = false;
+                else
+                    this.shouldShowUpdateBankAccountAlert = true;
             },
-            error => { this.shouldShowUpdateBankAccountAlert  = true; }
+            error => { this.shouldShowUpdateBankAccountAlert = true; }
         );
     }
 }
