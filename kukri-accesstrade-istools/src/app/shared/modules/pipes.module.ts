@@ -10,9 +10,9 @@ import {
     SanitizeHtmlPipe,
     SiteStatusIconClassPipe,
     ThousandsSeparatorPipe,
-    TruncatePipe
+    TruncatePipe,
+    CustomDatePipe
 } from '../pipes';
-import { CustomDatePipe } from '../pipes/common/custom-date.pipe';
 
 @NgModule( {
     declarations: [
