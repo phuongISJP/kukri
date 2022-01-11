@@ -10,7 +10,8 @@ import {
     SanitizeHtmlPipe,
     SiteStatusIconClassPipe,
     ThousandsSeparatorPipe,
-    TruncatePipe
+    TruncatePipe,
+    CustomDatePipe
 } from '../pipes';
 
 @NgModule( {
@@ -24,7 +25,8 @@ import {
         ThousandsSeparatorPipe,
         KeyValuePipe,
         SanitizeHtmlPipe,
-        TruncatePipe
+        TruncatePipe,
+        CustomDatePipe
     ],
     exports: [
         CurrencyPipe,
@@ -36,7 +38,8 @@ import {
         ThousandsSeparatorPipe,
         KeyValuePipe,
         SanitizeHtmlPipe,
-        TruncatePipe
+        TruncatePipe,
+        CustomDatePipe
     ]
 })
 
