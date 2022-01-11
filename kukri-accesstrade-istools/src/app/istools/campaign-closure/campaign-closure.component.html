@@ -65,11 +65,11 @@
             <label class="col-md-1 control-label">{{"Campaign
               ID" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input name="campaignIds"
+              <textarea name="campaignIds"
                 class="form-control resize-v overflow-auto"
                 placeholder="Campaign ID"
                 [(ngModel)]="conditions.campaignIds"
-                multilineNumberValidator #campaignIds="ngModel" />
+                multilineNumberValidator #campaignIds="ngModel"></textarea>
               <div
                 *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)"
                 class="alert alert-danger">
