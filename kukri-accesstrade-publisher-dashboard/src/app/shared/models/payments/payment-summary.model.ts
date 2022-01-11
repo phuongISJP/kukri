@@ -1,5 +1,6 @@
 export class PaymentSummary {
     public availableWithdraw: number;
+    public availablePayment: number;
     public rewardPendingMerchantPayment: number;
     public rewardPendingInvoiceConfirmation: number;
     public balanceForwardedFrom: number;
@@ -8,7 +9,7 @@ export class PaymentSummary {
     public rewardPaidThisMonth: number;
     public balanceForwardingToNextMonth: number;
 
-    constructor(availableWithdraw: number, rewardPendingMerchantPayment: number,
+    constructor(availableWithdraw: number, availablePayment: number, rewardPendingMerchantPayment: number,
         rewardPendingInvoiceConfirmation: number, balanceForwardedFrom: number,
         rewardApprovedLastMonth: number, rewardProcessedPayment: number,
         rewardPaidThisMonth: number, balanceForwardingToNextMonth: number) {
@@ -20,5 +21,6 @@ export class PaymentSummary {
             this.rewardProcessedPayment = rewardProcessedPayment;
             this.rewardPaidThisMonth = rewardPaidThisMonth;
             this.balanceForwardingToNextMonth = balanceForwardingToNextMonth;
+            this.availablePayment = availablePayment;
         }
 }
