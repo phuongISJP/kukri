@@ -171,7 +171,22 @@ export class CampaignService {
         const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
                 campaignId, campaignBudget.name, campaignBudget.month, campaignBudget.type,
                 campaignBudget.cap, campaignBudget.status, campaignBudget.emailSenderLimit );
-        return this.apiService.postDataAndExtractDataWithStatus( '/v1/staff/campaign/budget', request );
+        return this.apiService.postDataAndExtractDataWithStatus( campainBudgetPath, request );
+    }
+
+    /**
+     * Updates a campaign budget via Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {CampaignBudget} campaignBudget
+     *          the budget of the given campaign
+     * @return {Observable<any>} the number of inserted count
+     */
+    updateCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
+        return this.apiService.putDataAndExtractDataWithStatus( campainBudgetPath, 
+            { id: campaignBudget.id, campaignId: campaignId, budgetName: campaignBudget.name,
+                month: campaignBudget.month, type: campaignBudget.type, cap: campaignBudget.cap,
+                status: campaignBudget.status, emailSenderLimit: campaignBudget.emailSenderLimit } );
     }
 
     /**

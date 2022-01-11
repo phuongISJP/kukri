@@ -19,7 +19,8 @@ export class BaseComponent implements OnInit {
 
     private prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
     private submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
-    private duplicateBudgetErrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
+    private duplicateBudgetErrorMessage: string = 'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
+    private updateErrorMessage: string = 'Update is failed';
     private previousMonthAvailable: number = 0;
     private nextMonthAvailable: number = 0;
 
@@ -161,12 +162,10 @@ export class BaseComponent implements OnInit {
     }
 
     submitCampaignBudget(): void {
-        this.isLoading = true;
         if ( this.isNew ) {
             this.createCampaignBudget();
         } else if ( this.isEdit ){
-            this.isLoading = false;
-            this.router.navigate( [ `../../../detail/${this.campaignId}/${this.budgetId}` ], { relativeTo: this.route } );
+            this.updateCampaignBudget();
         }
     }
 
@@ -179,7 +178,7 @@ export class BaseComponent implements OnInit {
             .subscribe(
                 ( response ) => {
                     if ( response.data != 0 ) {
-                        this.moveToDetailPage( response.data );
+                        this.moveToDetailPage( '../../detail/', response.data );
                     } else {
                         this.handleError( `${this.duplicateBudgetErrorMessage}` );
                     }
@@ -187,12 +186,32 @@ export class BaseComponent implements OnInit {
                 },
                 ( error: HttpErrorResponse ) => {
                     this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
+                }
+            );
+    }
+
+    updateCampaignBudget(): void {
+        this.isLoading = true;
+        this.campaignService.updateCampaignBudget( this.campaignId, this.campaignBudget )
+            .subscribe(
+                ( response ) => {
+                    if ( response.data != 0 ) {
+                        this.moveToDetailPage( '../../../detail/', response.data );
+                    } else {
+                        this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${this.updateErrorMessage}` );
+                    }
+                    this.isLoading = false;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
                 } 
             );
     }
 
-    moveToDetailPage( budgetId: number ): void {
-        this.router.navigate( [ `../../detail/${this.campaignId}/${budgetId}` ], { relativeTo: this.route } );
+    moveToDetailPage( path: string, budgetId: number ): void {
+        this.router.navigate( [ `${path}/${this.campaignId}/${budgetId}` ], { relativeTo: this.route } );
     }
 
     isValidEmailSenderLimit(): boolean {
