@@ -154,8 +154,7 @@
         <div class="panel-body">
             <div>
                 <span class="text-bold">{{"INVOICE LIST" | translate}}</span>
-                <button class="csv-download-button right" (click)="download()">EXCEL</button>
-                <button class="csv-download-button right">PDF</button>
+                <button class="csv-download-button btn-sm right" (click)="download()"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
             </div>
             <br/>
             <div class="scrollx-hide-scrollbar">
@@ -190,7 +189,7 @@
                                 </div>
                             </td>
                             <td align="left"><a href="javascript:void(0);" (click)="showPopupInvoiceDetails(payment.invoiceNumber)">{{payment.invoiceNumber}}</a></td>
-                            <td align="right">{{payment.rewardApprovedMonth | date: datePipeMonthFormat}}</td>
+                            <td align="right">{{payment.rewardApprovedMonthPeriod | yearMonthPeriod: yearMonthPipeFormat}}</td>
                             <td align="right">{{payment.totalAmount | thousandsSeparator}}</td>
                             <td align="right">{{payment.vat | thousandsSeparator}}</td>
                             <td align="right">{{payment.wht | thousandsSeparator}}</td>

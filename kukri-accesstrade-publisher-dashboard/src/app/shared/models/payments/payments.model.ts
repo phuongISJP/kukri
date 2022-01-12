@@ -1,7 +1,8 @@
+import { DatePeriod } from "./date-period.model";
 export class Payment {
 
     public invoiceNumber: string;
-    public rewardApprovedMonth: string;
+    public rewardApprovedMonthPeriod: DatePeriod;
     public totalAmount: number;
     public vat: number;
     public wht: number;
@@ -9,7 +10,7 @@ export class Payment {
     public paymentDate: string;
 
     constructor(invoiceNumber: string,
-        rewardApprovedMonth: string,
+        rewardApprovedMonthPeriod: any,
         totalAmount: number,
         wht: number,
         vat: number,
@@ -21,7 +22,7 @@ export class Payment {
         this.paymentDate = paymentDate;
         this.invoiceNumber = invoiceNumber;
         this.vat = vat;
-        this.rewardApprovedMonth = rewardApprovedMonth;
+        this.rewardApprovedMonthPeriod = rewardApprovedMonthPeriod;
         this.totalAmount = totalAmount;
     }
 }

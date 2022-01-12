@@ -15,7 +15,7 @@ import {
     BankAccount
 } from '../../shared/models';
 import {
-    datePipeMonthFormat,
+    yearMonthPipeFormat,
     datePipeDateFormat,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
@@ -35,8 +35,8 @@ export class PaymentsComponent {
     paymentStatus = PaymentStatus;
     hasReportedProblem: boolean;
     reportedProblemMonth: string;
-    datePipeMonthFormat: string = datePipeMonthFormat;
     datePipeDateFormat: string = datePipeDateFormat;
+    yearMonthPipeFormat: string = yearMonthPipeFormat;
     checkOptions: { [invoiceNumber: string]: boolean; } = {};
     alertDownloadFailed: boolean = true;
     isDownloadAllow: boolean = false;
