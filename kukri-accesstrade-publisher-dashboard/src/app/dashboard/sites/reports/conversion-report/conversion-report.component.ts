@@ -600,18 +600,25 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.dialog.open(ConversionDetailsComponent);
     }
 
-    initConversionStatus(){
-        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe( isPendingAndApprovedForMerchantPayment =>{
+    initConversionStatus() {
+        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment => {
             this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
             this.conversionStatuses.push(new ItemGroup(conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
-            if( this.isPendingAndApprovedForMerchantPayment ){
+            if (this.isPendingAndApprovedForMerchantPayment) {
                 this.conversionStatuses.push(new ItemGroup(conversionStatus.approvedAndPendingForMerchant));
             }
             this.conversionStatuses.push(new ItemGroup(conversionStatus.pending));
             this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected));
-        });
+        },
+            error => {
+                this.conversionStatuses.push(new ItemGroup(conversionStatus.all));
+                this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
+                this.conversionStatuses.push(new ItemGroup(conversionStatus.pending));
+                this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected));
+            });
     }
+
     changeConversionStatusSelectorForConversionDate(){
         this.conversionStatuses =[];
         this.conversionStatuses.push(new ItemGroup(conversionStatus.all));

@@ -228,17 +228,23 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         }
     }
 
-    initConversionStatus(){
-        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe( isPendingAndApprovedForMerchantPayment =>{
+    initConversionStatus() {
+        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment => {
             this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            if( this.isPendingAndApprovedForMerchantPayment ){
+            if (this.isPendingAndApprovedForMerchantPayment) {
                 this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
             }
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
-        });
+        },
+            error => {
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+            });
     }
 
     onStatusChanged( selectedStatus: Item ) {
