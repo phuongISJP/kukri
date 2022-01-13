@@ -1,6 +1,7 @@
 import { OnInit } from "@angular/core";
 import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute, Router } from "@angular/router";
+import { forkJoin } from 'rxjs';
 import {
     CampaignService,
     PermissionService,
@@ -59,9 +60,11 @@ export class BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
-                hasPermission => {
-                    this.isPermissibleToEdit = hasPermission;
+        forkJoin( [ this.permissionService.hasPermission( Permissions.merchantCampaignEdit ), 
+                    this.permissionService.hasPermission( Permissions.brandBiddingDetectionSettingEdit ) ] )
+            .subscribe(
+                ( responseData: any[] ) => {
+                    this.isPermissibleToEdit = responseData[0] || responseData[1];
                     if ( this.isPermissibleToEdit || this.isDetailPage ) {
                         this.loadCampaignDetails();
                     } else {
