@@ -212,7 +212,7 @@ export class CampaignService {
             `fromTargetMonth=${fromMonth}`,
             `toTargetMonth=${toMonth}`
         ];
-        return this.apiService.getData( `${campainBudgetPath}/?${parameters.join( apiParamSeparator )}` );
+        return this.apiService.getData( `${campainBudgetPath}?${parameters.join( apiParamSeparator )}` );
     }
 
     /**
