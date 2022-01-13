@@ -146,7 +146,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     onCountryChanged( selectedCountries: ItemGroup[] ) {
-
+        this.selectedCountries = selectedCountries;
     }
 
     search() {

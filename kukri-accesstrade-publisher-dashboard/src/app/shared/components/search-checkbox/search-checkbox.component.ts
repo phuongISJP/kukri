@@ -51,7 +51,7 @@ export class SearchCheckboxComponent {
     }
 
     change( selectedItem: Item ) {
-        if (selectedItem.checked ) {
+        if ( selectedItem.checked ) {
             this.selectedItemGroup.push( selectedItem );
         } else {
             this.selectedItemGroup.forEach((item, index) => {
