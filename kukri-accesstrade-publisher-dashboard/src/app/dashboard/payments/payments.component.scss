@@ -60,6 +60,7 @@ ul .title-item{
 
 .minimum-progress{
     align-items: center;
+    width: 190px;
 }
 .search-button{
     padding: 6px 12px;
@@ -70,10 +71,17 @@ ul .title-item{
 .available-payments{
     text-align: right;
 }
+.summary{
+    text-align: right;
+}
 @media screen and (max-width: 990px) {
     .minimum-progress{
         align-items: center;
         width: 190px;
+    }
+    .summary{
+        float: left;
+        text-align: left;
     }
 }
 @media screen and (max-width: 990px) {
@@ -97,6 +105,9 @@ ul .title-item{
     ::ng-deep .mat-typography{
         width: 600px;
     }
+    .minimum-progress{
+       float: right;
+    }
 }
 .panel-report .panel-body{
     padding: 0 22px;
@@ -108,4 +119,10 @@ ul .title-item{
         align-items: flex-start;
         justify-content: space-between;
     }
+}
+.panel-heading{
+    font-weight: normal!important;
+}
+ul li.sum-amount{
+    font-size: 14px;
 }

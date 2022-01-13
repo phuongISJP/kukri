@@ -860,11 +860,12 @@ p .pr5 {
     right: 5px;
 }
 .show-scrollbar{
-  overflow-x: scroll;
+  overflow: auto;
   -ms-overflow-style: none;
+  max-height: 45vh;
 }
 .scrollx-hide-scrollbar{
-  overflow-x: scroll;
+  overflow-x: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -886,4 +887,8 @@ p .pr5 {
   top: 80px;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+
+.ng-star-inserted.mat-dialog-container{
+  padding: 24px;
 }

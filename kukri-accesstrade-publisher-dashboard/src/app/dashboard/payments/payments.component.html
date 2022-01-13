@@ -12,15 +12,15 @@
     <div class="panel panel-default mb20 mini-box panel-hovered">
         <div class="panel-heading">
             <div class="row">
-                <div class="col-lg-7 col-md-4">
+                <div class="col-lg-5 col-md-4">
                     <h4>{{"Payments" | translate}}</h4>
                 </div>
-                <div class="col-lg-3 col-md-4 bdright available-payments">
+                <div class="col-lg-4 col-md-4 bdright available-payments summary">
                     <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
                     <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div> 
                 </div>
-                <div class="col-lg-2 col-md-4">
+                <div class="col-lg-3 col-md-4 summary">
                     <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
                     <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
                     <div class="inline-process minimum-progress">
@@ -42,7 +42,7 @@
                 <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && campaignConversionsPending">
                     <ul>
                         <li><a href="javascript:void(0);"
-                                (click)="showPopupRewardPendingDetails()">{{campaignConversionsPending.totalReward}}</a></li>
+                                (click)="showPopupRewardPendingDetails()">{{campaignConversionsPending.totalReward | thousandsSeparator}}</a></li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -53,7 +53,7 @@
                         <li class="title-item">{{"Reward Pending for Approval" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.rewardPendingMerchantPayment}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.rewardPendingMerchantPayment | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -64,7 +64,7 @@
                         <li class="title-item">{{"Reward Pending for Merchant's Payment" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.rewardPendingInvoiceConfirmation}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.rewardPendingInvoiceConfirmation | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -75,7 +75,7 @@
                         <li class="title-item">{{"Pending for Invoice Confirmation" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.balanceForwardedFrom}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.balanceForwardedFrom | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -86,7 +86,7 @@
                         <li class="title-item">{{"Balance Forwarded from" | translate:{month : month} }}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.rewardApprovedLastMonth}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.rewardApprovedLastMonth | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -97,7 +97,7 @@
                         <li class="title-item">{{"Reward Approved Last Month" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.rewardProcessedPayment}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -108,7 +108,7 @@
                         <li class="title-item">{{"Reward Being Processed for Payment" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.rewardPaidThisMonth}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.rewardPaidThisMonth | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -119,7 +119,7 @@
                         <li class="title-item">{{"Reward Paid This Month" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary">{{paymentSummary.balanceForwardingToNextMonth}}</li>
+                        <li class="text-primary sum-amount">{{paymentSummary.balanceForwardingToNextMonth | thousandsSeparator}}</li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
