@@ -199,6 +199,32 @@ export class CampaignService {
         return this.apiService.getData( `${campainBudgetPath}/${budgetId}` );
     }
 
+    /**
+     * Gets the campaign budgets from Gurkha API.
+     * @param campaignId
+     *          the ID of given campain
+     *          
+     * @return {Observable<CampaignBudget[]>} by parameters
+     */
+    getCampaignBudgets( campaignId: number, fromMonth: string, toMonth: string ): Observable<CampaignBudget[]> {
+        const parameters: string[] = [
+            `campaignId=${campaignId}`,
+            `fromTargetMonth=${fromMonth}`,
+            `toTargetMonth=${toMonth}`
+        ];
+        return this.apiService.getData( `${campainBudgetPath}/?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Deletes a campaign budget with Gurkha API.
+     * @param budgetId
+     *          the ID of given campaign budget
+     * @return {Observable<boolean>}
+     */
+    deleteCampaignBudget( budgetId: number ): Observable<boolean> {
+        return this.apiService.deleteData( `${campainBudgetPath}/${budgetId}` );
+    }
+
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {
         return new HttpResponse({ body: `{"errorMessage": "${errorMessage}"}` });
     }
