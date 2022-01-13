@@ -4,3 +4,13 @@
     box-shadow: none;
     text-align: left;
 }
+:host >>> .dropdown-menu .ui-select-choices-row .ui-select-choices-row-inner{
+    white-space: normal;
+}
+:host >>> .ui-select-match-text > span{
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    display: inline-block;
+}

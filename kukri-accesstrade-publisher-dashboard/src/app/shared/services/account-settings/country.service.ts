@@ -66,6 +66,6 @@ export class CountryService {
     }
 
     hasAprrovedAndPendingForMerchantPayment(): Observable<boolean> {
-        return this.apiService.getData( 'v1/publishers/me/countries/has-pending-for-merchant-payment-configuration' );
+        return this.apiService.getData( '/v1/publishers/me/countries/has-pending-for-merchant-payment-configuration' );
     }
 }
