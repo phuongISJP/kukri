@@ -133,7 +133,6 @@ export class BaseComponent implements OnInit {
     handleError( errorMessage: string = "" ): void {
         this.errorMessage = errorMessage;
         this.isLoading = false;
-        this.campaignBudget = null;
     }
 
     initPage(): void {

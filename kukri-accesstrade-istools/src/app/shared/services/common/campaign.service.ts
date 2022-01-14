@@ -180,7 +180,7 @@ export class CampaignService {
      *          the ID of the given campaign
      * @param {CampaignBudget} campaignBudget
      *          the budget of the given campaign
-     * @return {Observable<any>} the number of inserted count
+     * @return {Observable<any>} the ID of new campaign budget
      */
     updateCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
         return this.apiService.putDataAndExtractDataWithStatus( campainBudgetPath, 

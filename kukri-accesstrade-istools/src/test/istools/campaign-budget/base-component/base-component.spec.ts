@@ -349,7 +349,6 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.errorMessage ).toBe( errorMessage );
-        expect( underTest.campaignBudget ).toBeNull();
     });
 
     it( 'Method initPage SHOULD call setMonthPicker method and set correct data WHEN called', () => {
