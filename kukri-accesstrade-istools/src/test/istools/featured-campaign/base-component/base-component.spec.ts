@@ -96,7 +96,7 @@ describe( 'BaseComponent Test', () => {
         })
     );
 
-    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and query parameters is including coutnry code and can access all country data', () => {
+    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and query parameters is including country code and can access all country data', () => {
         // given
         const urlParams: any = { 'countryCode': countryCode };
     
@@ -122,7 +122,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.loadFeaturedCampaigns ).toHaveBeenCalledWith( countryCode );
     } );
 
-    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and query parameters is not including coutnry code and can access all country data', () => {
+    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and query parameters is not includingcountry code and can access all country data', () => {
         // given
         const urlParams: any = {};
         const countryCodeSg = 'SG'
@@ -271,14 +271,14 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.errorMessage ).toBe( expectedErrorMessage );
     } );
 
-    it( 'Method loadFeaturedCampaigns SHOULD call correct method and set correct data method WHEN featured campaigns is found', () => {
+    it( 'Method loadFeaturedCampaigns SHOULD call correct method and set correct data WHEN featured campaigns is found', () => {
         // given
         const campaignId1: number = 111;
         const campaignId2: number = 222;
-        const campaingName1: string = "campaingName1";
-        const campaingName2: string = "campaingName2";
-        const featuredCampaign1: Item = new Item( campaingName1, campaignId1 );
-        const featuredCampaign2: Item = new Item( campaingName2, campaignId2 );
+        const campaignName1: string = "campaignName1";
+        const campaignName2: string = "campaignName2";
+        const featuredCampaign1: Item = new Item( campaignName1, campaignId1 );
+        const featuredCampaign2: Item = new Item( campaignName2, campaignId2 );
         const featuredCampaign3: Item = new Item( '', 0 );
         const featuredCampaigns: Item[] = [ featuredCampaign1, featuredCampaign2, featuredCampaign3 ];
 
@@ -292,15 +292,15 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.featuredCampaigns.length ).toBe( 2 );
-        expect( underTest.featuredCampaigns[0].campaignName ).toBe( '[111] campaingName1' );
+        expect( underTest.featuredCampaigns[0].campaignName ).toBe( '[111] campaignName1' );
         expect( underTest.featuredCampaigns[0].campaignId ).toBe( campaignId1 );
-        expect( underTest.featuredCampaigns[1].campaignName ).toBe( '[222] campaingName2' );
+        expect( underTest.featuredCampaigns[1].campaignName ).toBe( '[222] campaignName2' );
         expect( underTest.featuredCampaigns[1].campaignId ).toBe( campaignId2 );
         expect( mockCampaignService.getFeaturedCampaigns ).toHaveBeenCalledWith( countryCode );
         expect( underTest.loadComponent ).toHaveBeenCalled();
     } );
 
-    it( 'Method loadFeaturedCampaigns SHOULD call handleError method and set correct data method WHEN getFeaturedCampaigns method throws an exception', () => {
+    it( 'Method loadFeaturedCampaigns SHOULD call handleError method and set correct data WHEN getFeaturedCampaigns method throws an exception', () => {
         // given
         spyOn( mockCampaignService, 'getFeaturedCampaigns' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'handleError' ).and.stub();

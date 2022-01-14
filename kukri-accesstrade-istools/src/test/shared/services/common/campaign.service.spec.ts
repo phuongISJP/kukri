@@ -267,7 +267,7 @@ describe('CampaignService Test', () => {
       const actual = underTest.upsertFeaturedCampaigns( campaignIds, countryCode );
 
       // then
-      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaign/upsert',
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaigns/upsert',
               { campaignIds: campaignIds, countryCode: countryCode } );
   });
 });

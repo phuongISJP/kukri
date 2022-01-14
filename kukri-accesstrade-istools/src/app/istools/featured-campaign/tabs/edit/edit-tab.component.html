@@ -1,5 +1,5 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
-<div *ngIf="!isUpsert" class="alert alert-danger">"Failed to upsert featured campaigns. Please try again.</div>
+<div *ngIf="errorMessage != ''" class="alert alert-danger">${errorMessage}</div>
 <div class="row">
     <div class="col-md-7 col-xs-12">
         <table class="table">

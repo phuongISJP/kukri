@@ -4,7 +4,7 @@
     <div class="form-container tabs-fill">
         <ul class="nav nav-tabs nav-primary">
             <li *ngFor="let country of activeCountries" [class.active]="activeCountryCode == country.code">
-                <a href="javascript:;" (click)="activeCountryCode == country.code && showTab(country.code);">
+                <a href="javascript:;" (click)="activeCountryCode != country.code && tabContent == 'detail' && showTab(country.code);">
                     <span>{{country.name}}</span>
                 </a>
             </li>

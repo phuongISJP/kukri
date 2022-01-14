@@ -45,6 +45,8 @@ describe( 'BaseComponent Test', () => {
 
     const campaignIds: any = [campaignId1, campaignId2, campaignId3, campaignId4, campaignId5 ];
 
+    const upsertErrorMessage: string = 'Failed to upsert featured campaigns. Please try again.';
+
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
@@ -117,8 +119,8 @@ describe( 'BaseComponent Test', () => {
         // given
         const index: number = 5;
         const campaignId = 66;
-        const campaingnName = 'campaignName6';
-        const selectedCampaignName6: Item = new Item( campaingnName, campaignId );
+        const campaignName = 'campaignName6';
+        const selectedCampaignName6: Item = new Item( campaignName, campaignId );
         const selectedCampaignNames6: Item[] = [ selectedCampaignName6 ];
 
         underTest.selectedCampaignNames = createCampaignNames();
@@ -148,7 +150,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.selectedCampaignNames[index].campaignNames[0].value ).toBe( campaignId222 );
     } );
 
-    it( 'Method onCampaignChanged SHOULD not set correct data WHEN existing campaignNames length is not zero and existing selected campaign names value is given selected campaign names value', () => {
+    it( 'Method onCampaignChanged SHOULD do nothing WHEN existing campaignNames length is not zero and existing selected campaign names value is given selected campaign names value', () => {
         // given
         const index: number = 1;
         const selectedCampaignName2: Item = new Item( campaignName2, campaignId2 );
@@ -232,7 +234,7 @@ describe( 'BaseComponent Test', () => {
         underTest.selectedCampaignNames = createCampaignNames();
         underTest.selectedCountryCode = countryCode;
         underTest.isLoading = true;
-        underTest.isUpsert = true;
+        underTest.errorMessage = '';
 
         spyOn( mockCampaignService, 'upsertFeaturedCampaigns' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveDetailPage' ).and.stub();
@@ -242,17 +244,17 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isUpsert ).toBeTruthy();
+        expect( underTest.errorMessage ).toBe( '' );
         expect( mockCampaignService.upsertFeaturedCampaigns ).toHaveBeenCalledWith( campaignIds, countryCode );
         expect( underTest.moveDetailPage ).toHaveBeenCalled();
     } );
 
-    it( 'Method upsertFeaturedCampaign SHOULD upsert not call moveDetailPage method and set correct data WHEN upsert is not success', () => {
+    it( 'Method upsertFeaturedCampaign SHOULD not call moveDetailPage method and set correct data WHEN upsert is not success', () => {
         // given
         underTest.selectedCampaignNames = createCampaignNames();
         underTest.selectedCountryCode = countryCode;
         underTest.isLoading = true;
-        underTest.isUpsert = true;
+        underTest.errorMessage = '';
 
         spyOn( mockCampaignService, 'upsertFeaturedCampaigns' ).and.returnValue( of( false ) );
         spyOn( underTest, 'moveDetailPage' ).and.stub();
@@ -262,17 +264,17 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isUpsert ).toBeFalsy();
+        expect( underTest.errorMessage ).toBe( upsertErrorMessage );
         expect( mockCampaignService.upsertFeaturedCampaigns ).toHaveBeenCalledWith( campaignIds, countryCode );
         expect( underTest.moveDetailPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method upsertFeaturedCampaign SHOULD upsert not call moveDetailPage method and set correct data WHEN upsert method throws an exception', () => {
+    it( 'Method upsertFeaturedCampaign SHOULD not call moveDetailPage method and set correct data WHEN upsert method throws an exception', () => {
         // given
         underTest.selectedCampaignNames = createCampaignNames();
         underTest.selectedCountryCode = countryCode;
         underTest.isLoading = true;
-        underTest.isUpsert = true;
+        underTest.errorMessage = '';
 
         spyOn( mockCampaignService, 'upsertFeaturedCampaigns' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'moveDetailPage' ).and.stub();
@@ -282,34 +284,19 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isUpsert ).toBeFalsy();
+        expect( underTest.errorMessage ).toBe( upsertErrorMessage );
         expect( mockCampaignService.upsertFeaturedCampaigns ).toHaveBeenCalledWith( campaignIds, countryCode );
         expect( underTest.moveDetailPage ).not.toHaveBeenCalled();
     } );
 
-    function createCampaignNames():any {
-        const item1: Item = new Item( campaignName1, campaignId1 );
-        const item2: Item = new Item( campaignName2, campaignId2 );
-        const item3: Item = new Item( campaignName3, campaignId3 );
-        const item4: Item = new Item( campaignName4, campaignId4 );
-        const item5: Item = new Item( campaignName5, campaignId5 );
-    
-        const selectedCampaignNames1: Item[] = [ item1 ];
-        const selectedCampaignNames2: Item[] = [ item2 ];
-        const selectedCampaignNames3: Item[] = [ item3 ];
-        const selectedCampaignNames4: Item[] = [ item4 ];
-        const selectedCampaignNames5: Item[] = [ item5 ];
-        const selectedCampaignNames6: Item[] = [];
-    
-        const selectedCampaignNames: any = {
-                0: { 'campaignNames': selectedCampaignNames1 },
-                1: { 'campaignNames': selectedCampaignNames2 },
-                2: { 'campaignNames': selectedCampaignNames3 },
-                3: { 'campaignNames': selectedCampaignNames4 },
-                4: { 'campaignNames': selectedCampaignNames5 },
-                5: { 'campaignNames': selectedCampaignNames6 }
+    function createCampaignNames(): any {
+        return {
+                0: { 'campaignNames': [ new Item( campaignName1, campaignId1 ) ] },
+                1: { 'campaignNames': [ new Item( campaignName2, campaignId2 ) ] },
+                2: { 'campaignNames': [ new Item( campaignName3, campaignId3 ) ] },
+                3: { 'campaignNames': [ new Item( campaignName4, campaignId4 ) ] },
+                4: { 'campaignNames': [ new Item( campaignName5, campaignId5 ) ] },
+                5: { 'campaignNames': [] }
         };
-
-        return selectedCampaignNames;
     }
 });
