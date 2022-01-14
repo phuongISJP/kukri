@@ -19,7 +19,7 @@ class MockCampaignService {
 class MockRouter {
 }
 
-describe( 'BaseComponent Test', () => {
+describe( 'EditTabComponent Test', () => {
     let underTest: EditTabComponent;
     const mockCampaignService = new MockCampaignService();
     const mockRouter = new MockRouter();

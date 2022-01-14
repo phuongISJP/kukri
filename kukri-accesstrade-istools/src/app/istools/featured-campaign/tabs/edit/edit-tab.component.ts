@@ -124,9 +124,6 @@ export class EditTabComponent {
     }
 
     moveDetailPage( event: Event = null ) {
-        if ( event != null && event.type == 'click') {
-            return;
-        }
         this.router.navigate( ['istools/featured-campaign/detail'], { queryParams: { countryCode: this.selectedCountryCode } } );
     }
 
