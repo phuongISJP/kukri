@@ -497,7 +497,7 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockCampaignService.updateCampaignBudget ).toHaveBeenCalledWith( campaignId, campaignBudget );
-        expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + '<br><br>' + updateErrorMessage );
+        expect( underTest.handleError ).toHaveBeenCalledWith( duplicateBudgetErrorMessage );
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     });
 

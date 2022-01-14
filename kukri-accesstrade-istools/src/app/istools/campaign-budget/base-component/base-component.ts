@@ -198,7 +198,7 @@ export class BaseComponent implements OnInit {
                     if ( response.data != 0 ) {
                         this.moveToDetailPage( '../../../detail/', response.data );
                     } else {
-                        this.handleError( `${this.submitErrorMessage} ${newLineHtml}${newLineHtml} ${this.updateErrorMessage}` );
+                        this.handleError( `${this.duplicateBudgetErrorMessage}` );
                     }
                     this.isLoading = false;
                 },
