@@ -23,7 +23,6 @@ export class BaseComponent implements OnInit {
     @ViewChild( 'featuredCampaignTabContent', { static: true, read: ViewContainerRef } )
     viewContainerRef: ViewContainerRef;
 
-    permissionErrorMessage: string = 'Failed to edit the featured campaign setting. Please try again.';
     prefixErrorMessage: string = 'Failed to show the featured campaigns. Please try again.';
     errorMessage: string = '';
     isLoading: boolean = false;
@@ -82,12 +81,12 @@ export class BaseComponent implements OnInit {
                             }
                         );
                 } else {
-                    this.handleError( this.permissionErrorMessage );
+                    this.handleError( this.prefixErrorMessage );
                     this.isLoading = false;
                 }
             },
             ( error: HttpErrorResponse ) => {
-                this.handleError( `${this.permissionErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
             }
         );

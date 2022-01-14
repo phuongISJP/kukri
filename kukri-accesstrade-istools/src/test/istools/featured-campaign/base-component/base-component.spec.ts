@@ -59,7 +59,6 @@ describe( 'BaseComponent Test', () => {
     let mockCountryServiceParameter: CountryService;
     let mockPermissionParameter: PermissionService;
 
-    const permissionErrorMessage: string = 'Failed to edit the featured campaign setting. Please try again.';
     const prefixErrorMessage: string = 'Failed to show the featured campaigns. Please try again.';
     const submitErrorMessage: string = 'Failed to submit the brand bidding settings. Please try again. ';
     const expectedErrorMessage: string = ' "Error message"';
@@ -192,7 +191,7 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.handleError ).toHaveBeenCalledWith( permissionErrorMessage + ' <br><br>' + expectedErrorMessage );
+        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + ' <br><br>' + expectedErrorMessage );
         expect( mockPermissionService.isAllCountryDataAccessPermitted ).not.toHaveBeenCalled();
         expect( mockCountryService.getStaffCountryCode ).not.toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
@@ -214,7 +213,7 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.handleError ).toHaveBeenCalledWith( permissionErrorMessage );
+        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage );
         expect( mockPermissionService.isAllCountryDataAccessPermitted ).not.toHaveBeenCalled();
         expect( mockCountryService.getStaffCountryCode ).not.toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
