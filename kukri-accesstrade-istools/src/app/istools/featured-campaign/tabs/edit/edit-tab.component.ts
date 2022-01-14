@@ -102,7 +102,7 @@ export class EditTabComponent {
 
     upsertFeaturedCampaign() {
         this.isLoading = true;
-        this.errorMessage = this.upsertErrorMessage;
+        this.errorMessage = '';
         let featuredCampaignIds: number[] = [];
         for (let i = 0; i < this.maxCampaignNamesSize; i++ ) {
             if ( this.selectedCampaignNames[i].campaignNames[0] != undefined ) {
@@ -114,11 +114,11 @@ export class EditTabComponent {
                 this.isLoading = false;
                 if ( isUpsert ) {
                     this.moveDetailPage();
-                    this.errorMessage = '';
                 } 
             },
             ( error: HttpErrorResponse ) => {
                 this.isLoading = false;
+                this.errorMessage = this.upsertErrorMessage;
             }
         );
     }

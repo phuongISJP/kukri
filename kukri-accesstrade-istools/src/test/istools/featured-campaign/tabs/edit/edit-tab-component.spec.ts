@@ -249,26 +249,6 @@ describe( 'EditTabComponent Test', () => {
         expect( underTest.moveDetailPage ).toHaveBeenCalled();
     } );
 
-    it( 'Method upsertFeaturedCampaign SHOULD not call moveDetailPage method and set correct data WHEN upsert is not success', () => {
-        // given
-        underTest.selectedCampaignNames = createCampaignNames();
-        underTest.selectedCountryCode = countryCode;
-        underTest.isLoading = true;
-        underTest.errorMessage = '';
-
-        spyOn( mockCampaignService, 'upsertFeaturedCampaigns' ).and.returnValue( of( false ) );
-        spyOn( underTest, 'moveDetailPage' ).and.stub();
-
-        // when
-        underTest.upsertFeaturedCampaign();
-
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.errorMessage ).toBe( upsertErrorMessage );
-        expect( mockCampaignService.upsertFeaturedCampaigns ).toHaveBeenCalledWith( campaignIds, countryCode );
-        expect( underTest.moveDetailPage ).not.toHaveBeenCalled();
-    } );
-
     it( 'Method upsertFeaturedCampaign SHOULD not call moveDetailPage method and set correct data WHEN upsert method throws an exception', () => {
         // given
         underTest.selectedCampaignNames = createCampaignNames();
