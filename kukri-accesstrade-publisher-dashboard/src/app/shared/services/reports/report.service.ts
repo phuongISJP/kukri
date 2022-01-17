@@ -55,11 +55,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( isInDateRangeComparison ) {
@@ -84,11 +82,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( isInMonthRangeComparison ) {
@@ -113,11 +109,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( conditions.selectedDeviceType != deviceType.all ) {
@@ -158,11 +152,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
+            } else {
                 parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( conditions.selectedCampaigns && conditions.selectedCampaigns.length > 0 ) {
@@ -204,11 +196,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -228,11 +218,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/campaign?${parameters.join( apiParamSeparator )}` );
@@ -248,11 +236,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -272,11 +258,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -323,11 +307,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -351,11 +333,9 @@ export class ReportService {
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
-            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
-                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
                 parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
-            } else
-                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if (conditions.selectedRefereeType != refereeType.all) {
