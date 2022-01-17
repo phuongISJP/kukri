@@ -565,9 +565,30 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.conditions.selectedConversionStatus ).toBe( selectedStatus.name );
     });
     
-    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country has approved and pending for merchant payment', () => {
+    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
+        const result = true;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+        spyOn( mockCountryService, 'hasAprrovedAndPendingForMerchantPayment' ).and.returnValue( of(result) );
+
+        // when
+        underTest.initConversionStatus();
+
+        // then
+        expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
+        expect( mockCountryService.hasAprrovedAndPendingForMerchantPayment ).toHaveBeenCalled();
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+    it( 'Method initConversionStatus SHOULD set value conversion statuses  WHEN publisher country has approved and pending for merchant payment and periodBase is confirmationDate', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
         const result = true;
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
@@ -615,7 +636,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
             new ItemGroup(conversionStatus.approved),
-            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
