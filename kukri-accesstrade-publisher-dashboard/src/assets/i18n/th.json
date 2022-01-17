@@ -518,7 +518,7 @@
   "PAID_DATE": "วันที่จ่าย",
   "Conversion Status": "สถานะ conversion",
   "APPROVED": "อนุมัติ",
-  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Approved and pending for merchant's payment",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "ยอดจ่ายที่อนุมัติ และ ยังไม่ได้รับการอนุมัติ จากเจ้าของแคมเปญ",
   "PENDING": "รอการอนุมัติ",
   "REJECTED": "ปฎิเสธ",
   "Conversion": "Conversion",

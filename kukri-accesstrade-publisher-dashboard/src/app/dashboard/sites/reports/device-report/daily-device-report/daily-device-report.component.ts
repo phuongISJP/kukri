@@ -86,11 +86,9 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
-        this.initConversionStatus();
-
         this.route.params.subscribe( params => {
             let month: string = params[ 'month' ];
-
+            
             if ( month ) {
                 this.loadConditions( localStorageName.monthlyDeviceReport );
                 this.conditions.fromDate = this.momentService.getStartDateOfMonth( month );
@@ -102,6 +100,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
                 this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
             }
         } );
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -181,7 +180,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
             this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            if (this.isPendingAndApprovedForMerchantPayment) {
+            if (this.isPendingAndApprovedForMerchantPayment && this.conditions.selectedPeriodBase == periodBase.confirmationDate ) {
                 this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
             }
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
@@ -218,12 +217,9 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
     changeConversionStatusSelectorForConversionDate(){
         this.conversionStatuses =[];
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            if( this.isPendingAndApprovedForMerchantPayment ){
-                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
-            }
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
     }
 
     changeConversionStatusSelectorForConfirmationDate(){

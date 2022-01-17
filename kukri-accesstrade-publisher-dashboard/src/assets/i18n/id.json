@@ -518,7 +518,7 @@
   "PAID_DATE": "Tanggal Pembayaran komisi",
   "Conversion Status": "Status konversi",
   "APPROVED": "Disetujui",
-  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Approved and pending for merchant's payment",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Disetujui & menunggu pembayaran oleh merchant",
   "PENDING": "Pending",
   "REJECTED": "Ditolak",
   "Conversion": "Konversi",

@@ -518,7 +518,7 @@
   "PAID_DATE": "支払日",
   "Conversion Status": "成果ステータス",
   "APPROVED": "承認",
-  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Approved and pending for merchant's payment",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "承認済み・広告主支払い待ち",
   "PENDING": "保留",
   "REJECTED": "却下",
   "Conversion": "成果",

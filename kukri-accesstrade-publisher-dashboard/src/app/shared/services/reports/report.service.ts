@@ -52,11 +52,14 @@ export class ReportService {
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( isInDateRangeComparison ) {
@@ -78,11 +81,14 @@ export class ReportService {
             `toMonth=` + this.createDateParameterForMonths( conditions.toMonth, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( isInMonthRangeComparison ) {
@@ -104,11 +110,14 @@ export class ReportService {
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( conditions.selectedDeviceType != deviceType.all ) {
@@ -146,10 +155,13 @@ export class ReportService {
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
-        if (conditions.selectedConversionStatus != conversionStatus.all){
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
                 parameters.push(`conversionStatuses=${conditions.selectedConversionStatus}`);
         }
 
@@ -173,7 +185,7 @@ export class ReportService {
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             conditionsForDownload.conversionStatuses.push( conditions.selectedConversionStatus );
         }
-        if ( conditions.selectedCampaigns ) {
+        if ( conditions.selectedCampaigns && conditions.selectedCampaigns.length > 0) {
             conditionsForDownload.campaignIds.push( ...conditions.selectedCampaigns.map(campaign => Number(campaign.value)));
         }
         if ( conditions.invoiceNumber && conditions.selectedPeriodBase == periodBase.paidDate) {
@@ -189,11 +201,14 @@ export class ReportService {
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -210,11 +225,14 @@ export class ReportService {
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         return this.apiService.getData( `/v1/publishers/me/reports/campaign?${parameters.join( apiParamSeparator )}` );
@@ -227,11 +245,14 @@ export class ReportService {
             `toMonth=` + this.createDateParameterForMonths( conditions.toMonth, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -248,11 +269,14 @@ export class ReportService {
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 ),
             `periodBase=${conditions.selectedPeriodBase}`];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -268,11 +292,8 @@ export class ReportService {
             `fromDate=` + this.createDateParameterForDays( conditions.fromDate, zoneId ),
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 )];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( isInDateRangeComparison ) {
@@ -299,11 +320,14 @@ export class ReportService {
             `refereeRegistrationFromDate=` + this.createDateParameterForDays( conditions.refereeRegistrationFromDate, zoneId ),
             `refereeRegistrationToDate=` + this.createDateParameterForDays( conditions.refereeRegistrationToDate, zoneId, 1 )];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
@@ -324,11 +348,14 @@ export class ReportService {
             `refereeRegistrationFromDate=` + this.createDateParameterForDays( conditions.refereeRegistrationFromDate, zoneId ),
             `refereeRegistrationToDate=` + this.createDateParameterForDays( conditions.refereeRegistrationToDate, zoneId, 1 )];
 
-        if ( conditions.selectedConversionStatus != conversionStatus.all ) {
-            if(conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant)
-                parameters.push( `isPendingForMerchantPayment=true` );
-            else
-                parameters.push( `conversionStatus=${conditions.selectedConversionStatus}` );
+        if (conditions.selectedConversionStatus != conversionStatus.all) {
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else if (conditions.selectedConversionStatus == conversionStatus.approved) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            } else
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
         }
 
         if (conditions.selectedRefereeType != refereeType.all) {

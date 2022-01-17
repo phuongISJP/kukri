@@ -204,7 +204,7 @@ export class CreativeReportComponent extends DateBasedReportComponent {
             this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            if (this.isPendingAndApprovedForMerchantPayment) {
+            if (this.isPendingAndApprovedForMerchantPayment && this.conditions.selectedPeriodBase == periodBase.confirmationDate ) {
                 this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
             }
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
@@ -241,12 +241,9 @@ export class CreativeReportComponent extends DateBasedReportComponent {
     changeConversionStatusSelectorForConversionDate(){
         this.conversionStatuses =[];
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
-            if(this.isPendingAndApprovedForMerchantPayment ){
-                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
-            }
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
-            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
     }
 
     changeConversionStatusSelectorForConfirmationDate(){

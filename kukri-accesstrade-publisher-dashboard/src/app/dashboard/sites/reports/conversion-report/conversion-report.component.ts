@@ -605,8 +605,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
             this.conversionStatuses.push(new ItemGroup(conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
-            if (this.isPendingAndApprovedForMerchantPayment) {
-                this.conversionStatuses.push(new ItemGroup(conversionStatus.approvedAndPendingForMerchant));
+            if (this.isPendingAndApprovedForMerchantPayment && this.conditions.selectedPeriodBase == periodBase.confirmationDate ) {
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
             }
             this.conversionStatuses.push(new ItemGroup(conversionStatus.pending));
             this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected));
@@ -623,9 +623,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.conversionStatuses =[];
         this.conversionStatuses.push(new ItemGroup(conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
-            if( this.isPendingAndApprovedForMerchantPayment ){
-                this.conversionStatuses.push(new ItemGroup(conversionStatus.approvedAndPendingForMerchant));
-            }
             this.conversionStatuses.push(new ItemGroup(conversionStatus.pending));
             this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected));
     }
