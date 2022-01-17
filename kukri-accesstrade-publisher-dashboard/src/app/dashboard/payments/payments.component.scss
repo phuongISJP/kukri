@@ -105,9 +105,11 @@ ul .title-item{
     ::ng-deep .mat-typography{
         width: 600px;
     }
+}
+@media screen and (min-width: 990px){
     .minimum-progress{
-       float: right;
-    }
+        float: right;
+     }
 }
 .panel-report .panel-body{
     padding: 0 22px;
