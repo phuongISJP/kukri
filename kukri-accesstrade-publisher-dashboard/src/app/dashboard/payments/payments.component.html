@@ -12,10 +12,10 @@
     <div class="panel panel-default mb20 mini-box panel-hovered">
         <div class="panel-heading">
             <div class="row">
-                <div class="col-lg-5 col-md-4">
+                <div class="col-lg-5 col-md-3">
                     <h4>{{"Payments" | translate}}</h4>
                 </div>
-                <div class="col-lg-4 col-md-4 bdright available-payments summary">
+                <div class="col-lg-4 col-md-5 bdright available-payments summary">
                     <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
                     <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div> 
