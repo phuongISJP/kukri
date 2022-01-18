@@ -23,6 +23,7 @@ import {
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import { RewardPendingDetailsComponent } from './reward-pending-details/reward-pending-details.component';
+import { filter } from 'rxjs/operators';
 
 @Component({
     templateUrl: 'payments.component.html',
@@ -110,20 +111,9 @@ export class PaymentsComponent {
     }
 
     toggleCheckItem(invoiceNumber: string, event: any): void {
-        this.isDownloadAllow = false;
         this.checkOptions[invoiceNumber] = event.target.checked;
-        if (event.target.checked) {
-            this.isDownloadAllow = true;
-            this.checkAndUnCheckAll(this.checkOptions);
-            return;
-        }
-        for (let payment of this.payments) {
-            if (this.checkOptions[payment.invoiceNumber]) {
-                this.isDownloadAllow = true;
-                this.checkAndUnCheckAll(this.checkOptions);
-                return;
-            }
-        }
+        this.isDownloadAllow = this.getCheckedList(this.checkOptions).some(item => item === true);
+        this.checkAndUnCheckAll(this.checkOptions);
     }
 
     download(): void {
@@ -242,7 +232,8 @@ export class PaymentsComponent {
 
     checkAndUnCheckAll(checkList) : void {
         const checks = this.getCheckedList(checkList);
-        if( checks.every( v => v === true) && checks.length === this.payments.length) {
+        const countingIsChecked = checks.filter(item => item ===true).length;
+        if( checks.every( v => v === true) === true && countingIsChecked === this.payments.length) {
             this.isChecked = true;
         } else {
             this.isChecked = false;
