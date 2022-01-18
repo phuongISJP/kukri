@@ -153,8 +153,7 @@ describe( 'BaseComponent Test', () => {
         const countryCodeTh = 'TH'
         const country: Country = new Country();
         country.code = countryCodeTh;
-        const activeCountries: Country[] = [];
-        activeCountries.push( country );
+        const activeCountries: Country[] = [ country ];
 
         underTest.isLoading = true;
         mockActivatedParameter.queryParams = of( urlParams );
@@ -172,7 +171,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.selectedCountryCode ).toBe( countryCodeTh );
         expect( underTest.activeCountryCode ).toBe( countryCodeTh );
-        expect( underTest.activeCountries ).toEqual( activeCountries );
+        expect( underTest.activeCountries.length ).toBe( 0 );
         expect( underTest.loadFeaturedCampaigns ).toHaveBeenCalledWith( countryCodeTh );
     } );
 

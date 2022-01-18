@@ -63,14 +63,6 @@ export class BaseComponent implements OnInit {
                                 }
                                 if ( data[0] ) {
                                     this.activeCountries = data[2];
-                                } else {
-                                    const activeCountries: Country[] = [];
-                                    activeCountries.push(
-                                        data[2].find(activeCountry =>
-                                            activeCountry.code === this.activeCountryCode
-                                        )
-                                    );
-                                    this.activeCountries = activeCountries;
                                 }
                                 this.loadFeaturedCampaigns( this.activeCountryCode );
                                 this.isLoading = false;
