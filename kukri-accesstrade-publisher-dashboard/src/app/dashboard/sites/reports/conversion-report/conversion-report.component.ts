@@ -622,9 +622,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     changeConversionStatusSelectorForConversionDate(){
         this.conversionStatuses =[];
         this.conversionStatuses.push(new ItemGroup(conversionStatus.all));
-            this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
-            this.conversionStatuses.push(new ItemGroup(conversionStatus.pending));
-            this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected));
+        this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
+        this.conversionStatuses.push(new ItemGroup(conversionStatus.pending));
+        this.conversionStatuses.push(new ItemGroup(conversionStatus.rejected));
+        if(this.conditions.selectedConversionStatus == this.conversionStatus.approvedAndPendingForMerchant){
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        }
     }
     changeConversionStatusSelectorForConfirmationDate(){
         this.conversionStatuses = [];

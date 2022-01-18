@@ -244,6 +244,10 @@ export class CreativeReportComponent extends DateBasedReportComponent {
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
         this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        if(this.conditions.selectedConversionStatus == this.conversionStatus.approvedAndPendingForMerchant){
+            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        }
     }
 
     changeConversionStatusSelectorForConfirmationDate(){
