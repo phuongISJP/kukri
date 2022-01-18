@@ -191,6 +191,9 @@ export class BaseComponent implements OnInit {
 
     updateCampaignBudget(): void {
         this.isLoading = true;
+        if ( this.isOptionalEmailSenderLimit( this.campaignBudget.status, this.campaignBudget.emailSenderLimit ) ) {
+            this.campaignBudget.emailSenderLimit = 0;
+        }
         this.campaignService.updateCampaignBudget( this.campaignId, this.campaignBudget )
             .subscribe(
                 ( response ) => {
@@ -221,6 +224,6 @@ export class BaseComponent implements OnInit {
     }
 
     isOptionalEmailSenderLimit( status: string, emailSenderLimit: number ): boolean {
-        return status == emailSenderStatus[0].value && emailSenderLimit == null;
+        return status == emailSenderStatus[0].value && ( emailSenderLimit == null || emailSenderLimit.toString() == '' );
     }
 }

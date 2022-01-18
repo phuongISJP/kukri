@@ -480,9 +480,11 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method updateCampaignBudget SHOULD call updateCampaignBudget and handleError method WHEN updating campaign budget is successful and response data is zero', () => {
         // given
-        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
+        const budgetStatus = 'DISABLE';
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, budgetStatus, null );
         const budgetId: number = 0;
         const response = { data: budgetId, isStatusOk: true };
+        const expectedCampaignBudget: CampaignBudget = createCampaignBudget( name, cap, budgetStatus, 0 );
 
         underTest.campaignId = campaignId;
         underTest.campaignBudget = campaignBudget;
@@ -495,7 +497,7 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( underTest.isLoading ).toBeFalsy();
-        expect( mockCampaignService.updateCampaignBudget ).toHaveBeenCalledWith( campaignId, campaignBudget );
+        expect( mockCampaignService.updateCampaignBudget ).toHaveBeenCalledWith( campaignId, expectedCampaignBudget );
         expect( underTest.handleError ).toHaveBeenCalledWith( duplicateBudgetErrorMessage );
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     });
