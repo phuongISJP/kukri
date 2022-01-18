@@ -59,6 +59,8 @@ export class PaymentsComponent {
     currentPage: number = 1;
     currentPageData: Payment[];
     month: string = 'Month';
+    isChecked: boolean = false;
+
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
         private paymentsService: PaymentsService,
@@ -112,11 +114,13 @@ export class PaymentsComponent {
         this.checkOptions[invoiceNumber] = event.target.checked;
         if (event.target.checked) {
             this.isDownloadAllow = true;
+            this.checkAndUnCheckAll(this.checkOptions);
             return;
         }
         for (let payment of this.payments) {
             if (this.checkOptions[payment.invoiceNumber]) {
                 this.isDownloadAllow = true;
+                this.checkAndUnCheckAll(this.checkOptions);
                 return;
             }
         }
@@ -203,8 +207,10 @@ export class PaymentsComponent {
     checkUncheckAll(event: any): void{
         if(event.target.checked == true){
             this.isCheckedAll = true;
+            this.isDownloadAllow = true;
         }else{
             this.isCheckedAll = false;
+            this.isDownloadAllow = false;
         }
         this.toggleAllItem();
     }
@@ -232,5 +238,22 @@ export class PaymentsComponent {
             },
             error => { this.shouldShowUpdateBankAccountAlert = true; }
         );
+    }
+
+    checkAndUnCheckAll(checkList) : void {
+        const checks = this.getCheckedList(checkList);
+        if( checks.every( v => v === true) && checks.length === this.payments.length) {
+            this.isChecked = true;
+        } else {
+            this.isChecked = false;
+        } 
+    }
+
+    getCheckedList(CheckListMap){
+        let checkList = new Array();
+        Object.keys( CheckListMap ).forEach( key => {
+            checkList.push(this.checkOptions[key]);
+        });
+        return checkList;
     }
 }
