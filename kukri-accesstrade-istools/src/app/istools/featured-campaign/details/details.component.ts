@@ -1,6 +1,10 @@
 import { Component, ComponentFactoryResolver } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
-import { CountryService } from "../../../shared/services/";
+import { 
+    CampaignService,
+    CountryService,
+    PermissionService
+} from "../../../shared/services/";
 import { BaseComponent } from "../base-component/base-component";
 
 @Component( {
@@ -12,8 +16,10 @@ export class DetailsComponent extends BaseComponent {
     constructor(
             protected route: ActivatedRoute,
             protected componentFactoryResolver: ComponentFactoryResolver,
-            protected countryService: CountryService) {
-        super( route, componentFactoryResolver, countryService );
+            protected campaignService: CampaignService,
+            protected countryService: CountryService, 
+            protected permissionService: PermissionService) {
+        super( route, componentFactoryResolver, campaignService, countryService, permissionService );
     }
 
     ngOnInit() {
