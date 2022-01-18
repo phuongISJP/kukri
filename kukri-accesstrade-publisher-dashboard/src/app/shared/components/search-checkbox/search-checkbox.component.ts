@@ -52,7 +52,7 @@ export class SearchCheckboxComponent {
 
     change( selectedItem: Item ) {
         if ( selectedItem.checked ) {
-            this.selectedItemGroup.push( selectedItem );
+            this.selectedItemGroup.push( new Item(selectedItem.name, selectedItem.value)  );
         } else {
             this.selectedItemGroup.forEach((item, index) => {
                 if (item.value == selectedItem.value)
