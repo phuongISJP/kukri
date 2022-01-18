@@ -20,7 +20,6 @@ export class BaseComponent implements OnInit {
     private prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again.';
     private submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again.';
     private duplicateBudgetErrorMessage: string = 'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
-    private updateErrorMessage: string = 'Update is failed';
     private previousMonthAvailable: number = 0;
     private nextMonthAvailable: number = 0;
 

@@ -86,7 +86,6 @@ describe( 'BaseComponent Test', () => {
     const prefixErrorMessage: string = 'Failed to show the campaign budget settings. Please try again. ';
     const submitErrorMessage: string = 'Failed to submit the campaign budget settings. Please try again. '
     const duplicateBudgetErrorMessage: string =  'Budget with the same month and type has existed. Please confirm in the budget list and update it if necessary.';
-    const updateErrorMessage: string = ' Update is failed';
     const expectedErrorMessage: string = ' "Error message"';
     const errorParameter: {} = { error: "Error message" };
     const errorResponse = new HttpErrorResponse( errorParameter );

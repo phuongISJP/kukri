@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import {
     apiParamSeparator,
-    campainBudgetPath,
+    campaignBudgetPath,
     campaignInfluencersIntegrationSettingPath,
     campaignNamePath,
     campaignPath,
@@ -171,7 +171,7 @@ export class CampaignService {
         const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
                 campaignId, campaignBudget.name, campaignBudget.month, campaignBudget.type,
                 campaignBudget.cap, campaignBudget.status, campaignBudget.emailSenderLimit );
-        return this.apiService.postDataAndExtractDataWithStatus( campainBudgetPath, request );
+        return this.apiService.postDataAndExtractDataWithStatus( campaignBudgetPath, request );
     }
 
     /**
@@ -183,7 +183,7 @@ export class CampaignService {
      * @return {Observable<any>} the ID of new campaign budget
      */
     updateCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
-        return this.apiService.putDataAndExtractDataWithStatus( campainBudgetPath, 
+        return this.apiService.putDataAndExtractDataWithStatus( campaignBudgetPath, 
             { id: campaignBudget.id, campaignId: campaignId, budgetName: campaignBudget.name,
                 month: campaignBudget.month, type: campaignBudget.type, cap: campaignBudget.cap,
                 status: campaignBudget.status, emailSenderLimit: campaignBudget.emailSenderLimit } );
@@ -196,7 +196,7 @@ export class CampaignService {
      * @return {Observable<CampaignBudget>} by budget ID
      */
     getCampaignBudget( budgetId: number ): Observable<CampaignBudget> {
-        return this.apiService.getData( `${campainBudgetPath}/${budgetId}` );
+        return this.apiService.getData( `${campaignBudgetPath}/${budgetId}` );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {
