@@ -200,10 +200,13 @@ export class CampaignService {
     }
 
     /**
-     * Gets the campaign budgets from Gurkha API.
+     * Gets the campaign budgets by parameters from Gurkha API.
      * @param campaignId
      *          the ID of given campain
-     *          
+     * @param fromMonth
+     *          the given from month
+     * @param toMonth
+     *          the given to month
      * @return {Observable<CampaignBudget[]>} by parameters
      */
     getCampaignBudgets( campaignId: number, fromMonth: string, toMonth: string ): Observable<CampaignBudget[]> {

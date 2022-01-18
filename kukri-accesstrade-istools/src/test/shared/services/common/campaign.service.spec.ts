@@ -29,6 +29,10 @@ export class MockApiService {
     putDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
         return null;
     }
+
+    deleteData( path: string ): Observable<any> {
+        return null;
+    }
 }
 
 describe('CampaignService Test', () => {
@@ -47,7 +51,7 @@ describe('CampaignService Test', () => {
       underTest = campaignService;
   }));
 
-  const budgetId: number = 0;
+  const budgetId: number = 11;
   const budgetName: string = 'Test Budget name';
   const month: string = 'Nov 2021';
   const type: string = 'CONVERSION_COUNT';
@@ -309,6 +313,39 @@ describe('CampaignService Test', () => {
     expect( mockApiService.putDataAndExtractDataWithStatus ).toHaveBeenCalledWith( url, 
         { id: budgetId, campaignId: campaignId, budgetName: budgetName, month: month,
             type: type, cap: cap, status: status, emailSenderLimit: emailSenderLimit } );
+    actual.subscribe( value => {
+      expect( value ).toBe( expected );
+    });
+  });
+
+  it( 'Method getCampaignBudgets SHOULD send correct data and return correct data WHEN called', () => {
+    // given
+    const campaignId: number = 123;
+    const fromMonth: string = '2021-12';
+    const toMonth: string = '2022-01';
+    const expected: CampaignBudget[] = [];
+    spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.getCampaignBudgets( campaignId, fromMonth, toMonth );
+
+    // then
+    expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/campaign/budget?campaignId=123&fromTargetMonth=2021-12&toTargetMonth=2022-01' );
+    actual.subscribe( value => {
+      expect( value ).toBe( expected );
+    });
+  });
+
+  it( 'Method deleteCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
+    // given
+    const expected: boolean = true
+    spyOn( mockApiService, 'deleteData' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.deleteCampaignBudget( budgetId );
+
+    // then
+    expect( mockApiService.deleteData ).toHaveBeenCalledWith( '/v1/staff/campaign/budget/11' );
     actual.subscribe( value => {
       expect( value ).toBe( expected );
     });

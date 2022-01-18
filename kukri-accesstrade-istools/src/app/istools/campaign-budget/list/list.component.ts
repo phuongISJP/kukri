@@ -61,7 +61,7 @@ export class ListComponent extends BaseComponent {
         this.toMonth = this.momentService.getMonthToday();
         this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
         this.monthRangePicker.options.maxDate = this.momentService.getMomentDate( this.toMonth );
-        this.monthRangePicker.options.minDate = this.momentService.getMonthMonthsBefore( this.monthPeriod );
+        this.monthRangePicker.options.minDate = this.momentService.getMomentDate( this.momentService.getMonthMonthsBefore( this.monthPeriod ) );
     }
 
     loadCampaignBudgets() {
@@ -91,12 +91,11 @@ export class ListComponent extends BaseComponent {
     }
 
     setPopupConfiguration() {
-        this.popupConfiguration.title = "Confirmation";
+        this.popupConfiguration.title = 'Confirmation';
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.cancellation;
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.deletion;
         this.popupConfiguration.isActionConfirmationButtonLeft = true;
         this.popupConfiguration.leftButtonStyle = 'btn-danger';
-        let message: { [ key:string ]: string } = {};
         this.popupConfiguration.messageWithInnerHtml = `Delete ${this.breakLine}`
             + `- Campaign: [${this.campaignId}] ${this.campaignName} ${this.breakLine}`
             + `- Month: ${this.campaignBudgetToDelete.month} ${this.breakLine}`
@@ -122,9 +121,9 @@ export class ListComponent extends BaseComponent {
                 this.loadCampaignBudgets();
             },
             ( error: HttpErrorResponse ) => {
-                this.handleError( `Campaign budgets is not deleted ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
                 this.isLoading = false;
                 this.isVisible = false;
+                this.handleError( `Campaign budgets is not deleted ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
             }
         )
     }
