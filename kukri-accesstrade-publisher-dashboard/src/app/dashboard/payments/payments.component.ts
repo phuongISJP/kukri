@@ -57,6 +57,7 @@ export class PaymentsComponent {
     currentPageData: Payment[];
     month: string = 'Month';
     isChecked: boolean = false;
+    isPendingForMerchantPayment: boolean = false;
 
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
@@ -78,11 +79,13 @@ export class PaymentsComponent {
 
     initPaymentData() {
         forkJoin([this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getCampaignConversionsPending()]).subscribe(
-                ([paymentSummary, campaignConversionsPending]: [any, any]) => {
+            this.paymentsService.getCampaignConversionsPending(),
+            this.countryService.isPendingFormerchantPayment()]).subscribe(
+                ([paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean]) => {
             this.paymentSummary = paymentSummary;
             this.campaignConversionsPending = campaignConversionsPending;
             this.availablePayment = paymentSummary.availablePayment;
+            this.isPendingForMerchantPayment = isPendingForMerchantPayment;
         });
     }
 

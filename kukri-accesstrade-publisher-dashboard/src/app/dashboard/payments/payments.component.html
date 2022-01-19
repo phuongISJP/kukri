@@ -52,7 +52,7 @@
                         </li>
                         <li class="title-item">{{"Reward Pending for Approval" | translate}}</li>
                     </ul>
-                    <ul>
+                    <ul *ngIf="isPendingForMerchantPayment">
                         <li class="text-primary">{{paymentSummary.rewardPendingMerchantPayment}}</li>
                         <li>
                             <div class="separator">
