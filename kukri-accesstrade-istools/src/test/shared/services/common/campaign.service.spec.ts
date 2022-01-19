@@ -22,7 +22,11 @@ export class MockApiService {
         return null;
     }
 
-    postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any>{
+    postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
+        return null;
+    }
+
+    putDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
         return null;
     }
 }
@@ -43,8 +47,8 @@ describe('CampaignService Test', () => {
       underTest = campaignService;
   }));
 
-  const id: number = 0;
-  const name: string = 'Test Budget name';
+  const budgetId: number = 0;
+  const budgetName: string = 'Test Budget name';
   const month: string = 'Nov 2021';
   const type: string = 'CONVERSION_COUNT';
   const cap: number = 90000;
@@ -258,7 +262,7 @@ describe('CampaignService Test', () => {
     const campaignBudget: CampaignBudget = createCampaignBudget();
     const url: string = '/v1/staff/campaign/budget';
     const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
-            campaignId, name, month, type, cap, status, emailSenderLimit);
+            campaignId, budgetName, month, type, cap, status, emailSenderLimit);
 
     const expected = { data: 11, isStatusOk: true };
     spyOn( mockApiService, 'postDataAndExtractDataWithStatus' ).and.returnValue( of( expected ) );
@@ -289,7 +293,28 @@ describe('CampaignService Test', () => {
     });
   });
 
+  it( 'Method updateCampaignBudget SHOULD send correct data and return correct data WHEN called', () => {
+    // given
+    const campaignId: number = 234;
+    const campaignBudget: CampaignBudget = createCampaignBudget();
+    const url: string = '/v1/staff/campaign/budget';
+
+    const expected = { data: 11, isStatusOk: true };
+    spyOn( mockApiService, 'putDataAndExtractDataWithStatus' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.updateCampaignBudget( campaignId, campaignBudget );
+
+    // then
+    expect( mockApiService.putDataAndExtractDataWithStatus ).toHaveBeenCalledWith( url, 
+        { id: budgetId, campaignId: campaignId, budgetName: budgetName, month: month,
+            type: type, cap: cap, status: status, emailSenderLimit: emailSenderLimit } );
+    actual.subscribe( value => {
+      expect( value ).toBe( expected );
+    });
+  });
+
   function createCampaignBudget(): CampaignBudget {
-    return new CampaignBudget( id, name, month, type, cap, progress, status, emailSenderLimit );
+    return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit );
   }
 });

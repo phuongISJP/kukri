@@ -31,6 +31,10 @@ class MockCampaignService {
     getCampaignBudget( budgetId: number ): Observable<CampaignBudget> {
         return null;
     }
+
+    updateCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
+        return null;
+    }
 };
 
 class MockDateRangePickerService {
@@ -344,7 +348,6 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.errorMessage ).toBe( errorMessage );
-        expect( underTest.campaignBudget ).toBeNull();
     });
 
     it( 'Method initPage SHOULD call setMonthPicker method and set correct data WHEN called', () => {
@@ -397,6 +400,21 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.createCampaignBudget ).toHaveBeenCalled();
     });
 
+    it( 'Method submitCampaignBudget SHOULD call updateCampaignBudget method WHEN isNew flag is false and isEdit is true', () => {
+        // given
+        underTest.isNew = false;
+        underTest.isEdit = true;
+        spyOn( underTest, 'createCampaignBudget' ).and.stub();
+        spyOn( underTest, 'updateCampaignBudget' ).and.stub();
+
+        // when
+        underTest.submitCampaignBudget();
+
+        // then
+        expect( underTest.updateCampaignBudget ).toHaveBeenCalled();
+        expect( underTest.createCampaignBudget ).not.toHaveBeenCalled();
+    });
+
     it( 'Method createCampaignBudget SHOULD call insertCampaignBudget and handleError method WHEN inserting campaign budget is successful and response data is zero', () => {
         // given
         const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
@@ -438,7 +456,7 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( mockCampaignService.insertCampaignBudget ).toHaveBeenCalledWith( campaignId, expectedCampaignBudget );
-        expect( underTest.moveToDetailPage ).toHaveBeenCalledWith( budgetId )
+        expect( underTest.moveToDetailPage ).toHaveBeenCalledWith( '../../detail/', budgetId );
         expect( underTest.handleError ).not.toHaveBeenCalled();
     });
 
@@ -458,6 +476,70 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
         expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + '<br><br>' + expectedErrorMessage );
+    });
+
+    it( 'Method updateCampaignBudget SHOULD call updateCampaignBudget and handleError method WHEN updating campaign budget is successful and response data is zero', () => {
+        // given
+        const budgetStatus = 'DISABLE';
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, budgetStatus, null );
+        const budgetId: number = 0;
+        const response = { data: budgetId, isStatusOk: true };
+        const expectedCampaignBudget: CampaignBudget = createCampaignBudget( name, cap, budgetStatus, 0 );
+
+        underTest.campaignId = campaignId;
+        underTest.campaignBudget = campaignBudget;
+        spyOn( mockCampaignService, 'updateCampaignBudget' ).and.returnValue( of( response ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+
+        // when
+        underTest.updateCampaignBudget();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockCampaignService.updateCampaignBudget ).toHaveBeenCalledWith( campaignId, expectedCampaignBudget );
+        expect( underTest.handleError ).toHaveBeenCalledWith( duplicateBudgetErrorMessage );
+        expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method updateCampaignBudget SHOULD call updateCampaignBudget and moveToDetailPage method WHEN updating campaign budget is successful and response data is not zero', () => {
+        // given
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
+        const budgetId: number = 33;
+        const response = { data: budgetId, isStatusOk: true };
+
+        underTest.campaignId = campaignId;
+        underTest.campaignBudget = campaignBudget;
+        spyOn( mockCampaignService, 'updateCampaignBudget' ).and.returnValue( of( response ) );
+        spyOn( underTest, 'handleError' ).and.stub();
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+
+        // when
+        underTest.updateCampaignBudget();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( mockCampaignService.updateCampaignBudget ).toHaveBeenCalledWith( campaignId, campaignBudget );
+        expect( underTest.moveToDetailPage ).toHaveBeenCalledWith( '../../../detail/', budgetId );
+        expect( underTest.handleError ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method updateCampaignBudget SHOULD call updateCampaignBudget and handleError method WHEN updateCampaignBudget method throws an exception', () => {
+        // given
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
+
+        underTest.campaignId = campaignId;
+        underTest.campaignBudget = campaignBudget;
+        spyOn( mockCampaignService, 'updateCampaignBudget' ).and.returnValue( throwError( errorResponse ) );
+        spyOn( underTest, 'moveToDetailPage' ).and.stub();
+        spyOn( underTest, 'handleError' ).and.stub();
+
+        // when
+        underTest.updateCampaignBudget();
+
+        // then
+        expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + '<br><br>' + expectedErrorMessage );
+        expect( underTest.moveToDetailPage ).not.toHaveBeenCalled();
     });
 
     it( 'Method isValidEmailSenderLimit SHOULD return true WHEN cap is greater than email sender limit', () => {
