@@ -14,8 +14,9 @@ export class Campaign {
     categoryRewards: Reward[];
     pointBack: boolean;
     selfConversion: string;
-    budgetType: string;
-    budget: number;
+    /*budgetType: string;
+    budget: number;*/
+    budgets: Reward[];
     description: string;
     englishDescription: string;
     displayDescription: string;
