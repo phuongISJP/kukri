@@ -107,7 +107,7 @@ export class PaymentsComponent {
     }
 
     toggleCheckItem(invoiceNumber: string, event: any): void {
-        this.setIsCkeckPaymentsByInvoiceId(invoiceNumber, event.target.checked);
+        this.setIsCheckPaymentsByInvoiceId(invoiceNumber, event.target.checked);
         this.isDownloadAllow = this.getCheckedList().some(item => item === true);
         this.checkAndUnCheckAll();
     }
@@ -182,57 +182,55 @@ export class PaymentsComponent {
         }
     }
 
-    checkUncheckAll(event: any): void{
-        if(event.target.checked == true){
+    checkUncheckAll( event: any ): void {
+        if ( event.target.checked == true ) {
             this.isChecked = true;
             this.isDownloadAllow = true;
-            this.setIsCkeckPaymentsBy(true);
-        }else{
+            this.setIsCheckPaymentsBy( true );
+        } else {
             this.isChecked = false;
             this.isDownloadAllow = false;
-            this.setIsCkeckPaymentsBy(false);
+            this.setIsCheckPaymentsBy( false );
         }
     }
 
     checkBankAccount() {
         this.bankAccountService.getBankAccount().subscribe(
-            (bankAccount: BankAccount) => {
-                if (bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
-                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber) {
+            ( bankAccount: BankAccount ) => {
+                if ( bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
+                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber ) {
                     this.shouldShowUpdateBankAccountAlert = false;
                 } else {
                     this.shouldShowUpdateBankAccountAlert = true;
                 }
             },
-            error => { this.shouldShowUpdateBankAccountAlert = true; }
+            error => {
+                this.shouldShowUpdateBankAccountAlert = true;
+            }
         );
     }
 
-    checkAndUnCheckAll() : void {
+    checkAndUnCheckAll(): void {
         const checks = this.getCheckedList();
-        const countingIsChecked = checks.filter(item => item ===true).length;
-        if( checks.every( v => v === true) === true && countingIsChecked === this.payments.length) {
-            this.isChecked = true;
-        } else {
-            this.isChecked = false;
-        } 
+        const countingIsChecked = checks.filter( item => item === true ).length;
+        this.isChecked = checks.every( v => v === true ) && countingIsChecked === this.payments.length;
     }
 
-    getCheckedList(){
-        return this.payments.map(payment => payment.isCheck);
+    getCheckedList() {
+        return this.payments.map( payment => payment.isCheck );
     }
 
-    setIsCkeckPaymentsByInvoiceId(invoiceId : string, hasChecked : boolean) : void {
-        this.payments.forEach(payment => {
-            if(payment.invoiceNumber === invoiceId) {
+    setIsCheckPaymentsByInvoiceId( invoiceId: string, hasChecked: boolean ): void {
+        this.payments.forEach( payment => {
+            if ( payment.invoiceNumber === invoiceId ) {
                 payment.isCheck = hasChecked;
             }
-        });
+        } );
     }
 
-    setIsCkeckPaymentsBy(hasChecked : boolean) : void {
-        this.payments.forEach(payment => {
+    setIsCheckPaymentsBy( hasChecked: boolean ): void {
+        this.payments.forEach( payment => {
             payment.isCheck = hasChecked;
-        });
+        } );
     }
 }

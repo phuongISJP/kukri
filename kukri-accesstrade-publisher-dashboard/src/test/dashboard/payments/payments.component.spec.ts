@@ -143,7 +143,7 @@ describe( 'PaymentsComponent Test', () => {
         const checks = new Array(true, false, false);
         spyOn(underTest, 'getCheckedList').and.returnValue(checks);
         spyOn(underTest, 'checkAndUnCheckAll').and.stub();
-        spyOn(underTest, 'setIsCkeckPaymentsByInvoiceId').and.stub();
+        spyOn(underTest, 'setIsCheckPaymentsByInvoiceId').and.stub();
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
