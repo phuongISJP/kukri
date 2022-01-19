@@ -23,8 +23,6 @@ import {
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import { RewardPendingDetailsComponent } from './reward-pending-details/reward-pending-details.component';
-import { filter } from 'rxjs/operators';
-
 @Component({
     templateUrl: 'payments.component.html',
     styleUrls: ['payments.component.scss']
@@ -38,7 +36,6 @@ export class PaymentsComponent {
     reportedProblemMonth: string;
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
-    checkOptions: { [invoiceNumber: string]: boolean; } = {};
     alertDownloadFailed: boolean = true;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
@@ -53,7 +50,6 @@ export class PaymentsComponent {
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
-    isCheckedAll: boolean;
     isShowPopupInvoiceItem: boolean = false;
     totalPaymentsCount: number = 0;
     currentPageSize: number =  10;
@@ -111,9 +107,9 @@ export class PaymentsComponent {
     }
 
     toggleCheckItem(invoiceNumber: string, event: any): void {
-        this.checkOptions[invoiceNumber] = event.target.checked;
-        this.isDownloadAllow = this.getCheckedList(this.checkOptions).some(item => item === true);
-        this.checkAndUnCheckAll(this.checkOptions);
+        this.setIsCkeckPaymentsByInvoiceId(invoiceNumber, event.target.checked);
+        this.isDownloadAllow = this.getCheckedList().some(item => item === true);
+        this.checkAndUnCheckAll();
     }
 
     download(): void {
@@ -132,15 +128,7 @@ export class PaymentsComponent {
     }
 
     createTargetInvoiceNumbers(): string[] {
-        let targetInvoiceNumbers: string[] = [];
-        for (let payment of this.payments) {
-            const invoiceNumber = payment.invoiceNumber;
-            if (this.checkOptions[invoiceNumber]
-                && targetInvoiceNumbers.indexOf(invoiceNumber) === -1) {
-                targetInvoiceNumbers.push(invoiceNumber);
-            }
-        }
-        return targetInvoiceNumbers;
+        return this.payments.filter(payment => payment.isCheck === true).map(payment => payment.invoiceNumber);
     }
 
     initMonthRangePicker() {
@@ -196,23 +184,13 @@ export class PaymentsComponent {
 
     checkUncheckAll(event: any): void{
         if(event.target.checked == true){
-            this.isCheckedAll = true;
+            this.isChecked = true;
             this.isDownloadAllow = true;
+            this.setIsCkeckPaymentsBy(true);
         }else{
-            this.isCheckedAll = false;
+            this.isChecked = false;
             this.isDownloadAllow = false;
-        }
-        this.toggleAllItem();
-    }
-
-    toggleAllItem(): void {
-        if (this.isCheckedAll) {
-            for (let payment of this.payments) {
-                this.checkOptions[payment.invoiceNumber] = true;
-            }
-            this.isDownloadAllow = true;
-        } else {
-            this.checkOptions = {};
+            this.setIsCkeckPaymentsBy(false);
         }
     }
 
@@ -230,8 +208,8 @@ export class PaymentsComponent {
         );
     }
 
-    checkAndUnCheckAll(checkList) : void {
-        const checks = this.getCheckedList(checkList);
+    checkAndUnCheckAll() : void {
+        const checks = this.getCheckedList();
         const countingIsChecked = checks.filter(item => item ===true).length;
         if( checks.every( v => v === true) === true && countingIsChecked === this.payments.length) {
             this.isChecked = true;
@@ -240,11 +218,21 @@ export class PaymentsComponent {
         } 
     }
 
-    getCheckedList(CheckListMap){
-        let checkList = new Array();
-        Object.keys( CheckListMap ).forEach( key => {
-            checkList.push(this.checkOptions[key]);
+    getCheckedList(){
+        return this.payments.map(payment => payment.isCheck);
+    }
+
+    setIsCkeckPaymentsByInvoiceId(invoiceId : string, hasChecked : boolean) : void {
+        this.payments.forEach(payment => {
+            if(payment.invoiceNumber === invoiceId) {
+                payment.isCheck = hasChecked;
+            }
         });
-        return checkList;
+    }
+
+    setIsCkeckPaymentsBy(hasChecked : boolean) : void {
+        this.payments.forEach(payment => {
+            payment.isCheck = hasChecked;
+        });
     }
 }

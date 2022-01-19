@@ -176,14 +176,15 @@
                             <th class="text-right">{{"WHT" | translate}}</th>
                             <th class="text-right">{{"Paid Amount" | translate}}</th>
                             <th class="text-right">{{"Paid Date" | translate}}</th>
-                            </tr>
+                        </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let payment of payments">
                             <td class="text-center">
                                 <div class="ui-checkbox ui-checkbox-success">
                                     <label class="ui-checkbox-inline">
-                                        <input type="checkbox" [checked]="isCheckedAll" (click)="toggleCheckItem(payment.invoiceNumber, $event)">
+                                        <input type="checkbox" [checked]="payment.isCheck"
+                                            (click)="toggleCheckItem(payment.invoiceNumber, $event)">
                                         <span></span>
                                     </label>
                                 </div>
