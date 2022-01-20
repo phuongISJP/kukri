@@ -60,7 +60,7 @@ export class PaymentsComponent {
     currentPageSize: number =  10;
     currentPage: number = 1;
     currentPageData: Payment[];
-    theMonthBeforeCloseMonth: string = '';
+    theMonthBeforeClosedMonth: string = '';
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
         private paymentsService: PaymentsService,
@@ -103,7 +103,7 @@ export class PaymentsComponent {
 
     setMonthBeforeClosedMonth( theMonthBeforeCloseMonth: string ) {
         this.translateService.get( theMonthBeforeCloseMonth ).subscribe( ( meaning: string ) => {
-            this.theMonthBeforeCloseMonth = meaning;
+            this.theMonthBeforeClosedMonth = meaning;
         } );
     }
 
