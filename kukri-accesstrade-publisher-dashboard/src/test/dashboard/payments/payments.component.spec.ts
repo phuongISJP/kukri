@@ -21,6 +21,7 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from "rxjs"
 import { MatDialog } from '@angular/material';
+import { MonthlyClosureService } from "../../../app/shared/services/common/monthly-closure.service";
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -59,6 +60,17 @@ class MockBankAccountService {
         return null;
     }
 }
+class MockMonthlyClosureService {
+    findTheMonthBeforeClosedMonth(): Observable<string>{
+        return null;
+    }
+}
+
+class MockMatDialog {
+    findTheMonthBeforeClosedMonth(): Observable<string>{
+        return null;
+    }
+}
 
 describe( 'PaymentsComponent Test', () => {
     let underTest: PaymentsComponent;
@@ -68,6 +80,8 @@ describe( 'PaymentsComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockBankAccountService = new MockBankAccountService();
+    const mockMonthlyClosureService = new MockMonthlyClosureService();
+    const mockMatDialog = new MockMatDialog();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -85,36 +99,45 @@ describe( 'PaymentsComponent Test', () => {
                 ThousandsSeparatorPipe,
                 { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: ApiService, useValue: mockApiService },
-                { provide: TranslateService, useValue: mockTranslateService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: BankAccountService, useValue: mockBankAccountService }
+                { provide: BankAccountService, useValue: mockBankAccountService },
+                { provide: MonthlyClosureService, useValue: mockMonthlyClosureService },
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: MatDialog, useValue: mockMatDialog }
             ]
         } );
     } );
 
     beforeEach( inject( [
-        CountryService,
+        PaymentsService,
+        MomentService,
         DateRangePickerService,
         LocalizationService,
-        MomentService,
-        PaymentsService,
-        ThousandsSeparatorPipe,
-        BankAccountService],
-        ( countryService: CountryService,
+        CountryService,
+        BankAccountService,
+        MatDialog,
+        MonthlyClosureService,
+        TranslateService
+        ],
+        (
+            paymentsService: PaymentsService,
+            momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
-            momentService: MomentService,
-            paymentsService: PaymentsService,
-            thousandsSeparatorPipe: ThousandsSeparatorPipe,
+            countryService: CountryService,
             bankAccountService: BankAccountService,
-            dialog: MatDialog) => {
+            dialog: MatDialog,
+            monthlyClosureService: MonthlyClosureService,
+            translateService: TranslateService) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
                 dateRangePickerService,
                 countryService,
                 bankAccountService,
-                dialog);
+                dialog,
+                monthlyClosureService,
+                translateService);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -203,6 +226,10 @@ describe( 'PaymentsComponent Test', () => {
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
         const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
         spyOn(mockPaymentsService, 'getCampaignConversionsPending').and.returnValue(Observable.of(campaignConversionsPending));
+        const expectedMonth = 'MAY';
+        spyOn(mockMonthlyClosureService, 'findTheMonthBeforeClosedMonth').and.returnValue(Observable.of(expectedMonth));
+        spyOn(underTest, 'updateTheMonthBeforeCloseMonthOnLanguageChange').and.stub();
+        spyOn(underTest, 'setMonthBeforeClosedMonth').and.stub();
 
         // when
         underTest.initPaymentData();
@@ -211,6 +238,8 @@ describe( 'PaymentsComponent Test', () => {
         expect(underTest.paymentSummary).toBe(paymentSummary);
         expect(underTest.campaignConversionsPending).toBe(campaignConversionsPending);
         expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
+        expect(underTest.updateTheMonthBeforeCloseMonthOnLanguageChange).toHaveBeenCalledWith(expectedMonth);
+        expect(underTest.setMonthBeforeClosedMonth).toHaveBeenCalledWith(expectedMonth);
     });
 
     it('Method toggleAllItem SHOULD add all invoice number to check options WHEN checked all is true', () => {

@@ -5,24 +5,26 @@ import {
     CountryService,
     DateRangePickerService,
     MomentService,
+    MonthlyClosureService,
     PaymentsService,
 } from '../../shared/services';
 import {
+    BankAccount,
+    CampaignConversionsPending,
     MinimumPaymentDetails,
     Payment,
-    PaymentSummary,
-    CampaignConversionsPending,
-    BankAccount
+    PaymentSummary
 } from '../../shared/models';
 import {
-    datePipeMonthFormat,
     datePipeDateFormat,
+    datePipeMonthFormat,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
 } from '../../shared/constants'
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import { RewardPendingDetailsComponent } from './reward-pending-details/reward-pending-details.component';
+import { TranslateService } from "@ngx-translate/core";
 
 @Component({
     templateUrl: 'payments.component.html',
@@ -58,7 +60,7 @@ export class PaymentsComponent {
     currentPageSize: number =  10;
     currentPage: number = 1;
     currentPageData: Payment[];
-    month: string = 'Month';
+    theMonthBeforeCloseMonth: string = '';
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
         private paymentsService: PaymentsService,
@@ -66,7 +68,9 @@ export class PaymentsComponent {
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
         private bankAccountService: BankAccountService,
-        private dialog: MatDialog) {
+        private dialog: MatDialog,
+        private monthlyClosureService: MonthlyClosureService,
+        private translateService: TranslateService) {
     }
 
     ngOnInit() {
@@ -78,13 +82,29 @@ export class PaymentsComponent {
     }
 
     initPaymentData() {
-        forkJoin([this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getCampaignConversionsPending()]).subscribe(
-                ([paymentSummary, campaignConversionsPending]: [any, any]) => {
-            this.paymentSummary = paymentSummary;
-            this.campaignConversionsPending = campaignConversionsPending;
-            this.availablePayment = paymentSummary.availablePayment;
-        });
+        forkJoin( [this.paymentsService.getPaymentSummary(),
+            this.paymentsService.getCampaignConversionsPending(),
+            this.monthlyClosureService.findTheMonthBeforeClosedMonth()] ).subscribe(
+            ( [paymentSummary, campaignConversionsPending, theMonthBeforeCloseMonth]: [any, any, string] ) => {
+                this.paymentSummary = paymentSummary;
+                this.campaignConversionsPending = campaignConversionsPending;
+                this.availablePayment = paymentSummary.availablePayment;
+
+                this.setMonthBeforeClosedMonth(theMonthBeforeCloseMonth);
+                this.updateTheMonthBeforeCloseMonthOnLanguageChange(theMonthBeforeCloseMonth);
+            } );
+    }
+
+    updateTheMonthBeforeCloseMonthOnLanguageChange(theMonthBeforeCloseMonth: string) {
+        this.translateService.onLangChange.subscribe( () => {
+            this.setMonthBeforeClosedMonth( theMonthBeforeCloseMonth );
+        } );
+    }
+
+    setMonthBeforeClosedMonth( theMonthBeforeCloseMonth: string ) {
+        this.translateService.get( theMonthBeforeCloseMonth ).subscribe( ( meaning: string ) => {
+            this.theMonthBeforeCloseMonth = meaning;
+        } );
     }
 
     searchPayments(): void {
