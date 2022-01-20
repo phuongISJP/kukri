@@ -53,7 +53,7 @@
             </div>
             <label class="col-md-2 control-label">Device</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <single-selector [selectedItem]="selectedDeviceType" [itemGroups]="deviceTypeForSelector" (onItemChanged)="onDeviceTypChanged($event)"></single-selector>
+              <single-selector [selectedItem]="selectedDeviceType" [itemGroups]="deviceTypeForSelector" (onItemChanged)="onDeviceTypeChanged($event)"></single-selector>
             </div>
             <div class="col-md-1 control-label mt20-xs">
               <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>

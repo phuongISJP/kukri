@@ -277,4 +277,48 @@ export class BaseReportComponent {
         this.isLoading = false;
         this.isShowDownloadInformationPopup = false;
     }
+
+    initConversionStatus() {
+        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment => {
+            this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+            if (this.isPendingAndApprovedForMerchantPayment) {
+                this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+            }
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        }, error => {
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+        });
+    }
+
+    changeConversionStatusSelectorForConversionDate() {
+        this.conversionStatuses = [];
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        if (this.isPendingAndApprovedForMerchantPayment) {
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+        }
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.pending));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+    }
+
+    changeConversionStatusSelectorForConfirmationDate() {
+        this.conversionStatuses = [];
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));
+        if (this.isPendingAndApprovedForMerchantPayment) {
+            this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approvedAndPendingForMerchant));
+        }
+        this.conversionStatuses.push(new ItemGroup(this.conversionStatus.rejected));
+    }
+
+    changeConversionStatusSelectorForPaidDate(){
+        this.conversionStatuses = [];
+        this.conversionStatuses.push(new ItemGroup(conversionStatus.approved));
+    }
 }

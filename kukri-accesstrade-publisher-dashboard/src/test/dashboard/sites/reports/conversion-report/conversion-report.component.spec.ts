@@ -572,6 +572,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
             new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
@@ -636,46 +637,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversionStatuses = [
             new ItemGroup(conversionStatus.all),
             new ItemGroup(conversionStatus.approved),
-            new ItemGroup(conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected)
-        ];
-
-        // when
-        underTest.changeConversionStatusSelectorForConversionDate();
-
-        // then
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
-    });
-
-    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status value is default WHEN conversion date is selected and conversion status is approved and pending for merchant payment ', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.isPendingAndApprovedForMerchantPayment = true;
-        underTest.conditions.selectedConversionStatus = conversionStatus.approvedAndPendingForMerchant;
-        const conversionStatuses = [
-            new ItemGroup(conversionStatus.all),
-            new ItemGroup(conversionStatus.approved),
-            new ItemGroup(conversionStatus.pending),
-            new ItemGroup(conversionStatus.rejected)
-        ];
-
-        // when
-        underTest.changeConversionStatusSelectorForConversionDate();
-
-        // then
-        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
-        expect( underTest.conditions.selectedConversionStatus).toBe(conversionStatus.all);
-        expect( underTest.selectedConversionStatus.name).toBe(conversionStatus.all);
-
-    });
-
-    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country do not has approved and pending for merchant payment', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        underTest.isPendingAndApprovedForMerchantPayment = false;
-        const conversionStatuses = [
-            new ItemGroup(conversionStatus.all),
-            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
             new ItemGroup(conversionStatus.pending),
             new ItemGroup(conversionStatus.rejected)
         ];
