@@ -83,6 +83,10 @@ ul .title-item{
         float: left;
         text-align: left;
     }
+    .summary-minimum{
+        float: left;
+        text-align: left;
+    }
 }
 @media screen and (max-width: 990px) {
     ul li {
@@ -105,11 +109,6 @@ ul .title-item{
     ::ng-deep .mat-typography{
         width: 600px;
     }
-}
-@media screen and (min-width: 990px){
-    .minimum-progress{
-        float: right;
-     }
 }
 .panel-report .panel-body{
     padding: 0 22px;
