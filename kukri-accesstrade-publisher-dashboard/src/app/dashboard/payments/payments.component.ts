@@ -5,7 +5,6 @@ import {
     CountryService,
     DateRangePickerService,
     MomentService,
-    MonthlyClosureService,
     PaymentsService,
 } from '../../shared/services';
 import {
@@ -53,8 +52,10 @@ export class PaymentsComponent {
     invoiceNumber: string = "";
     currentPageSize: number =  10;
     currentPage: number = 1;
-    theMonthBeforeClosedMonth: string = '';
+    theTranslatedMonthBeforeLastMonth: string = '';
+    theMonthBeforeLastMonth: string = '';
     isChecked: boolean = false;
+    twoMonthsAgo: number = 2;
 
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
@@ -64,7 +65,6 @@ export class PaymentsComponent {
         private countryService: CountryService,
         private bankAccountService: BankAccountService,
         private dialog: MatDialog,
-        private monthlyClosureService: MonthlyClosureService,
         private translateService: TranslateService) {
     }
 
@@ -74,31 +74,29 @@ export class PaymentsComponent {
         this.getMinimumPaymentDetails();
         this.searchPayments();
         this.checkBankAccount();
+        this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
+        this.updateTheMonthBeforeCloseMonthOnLanguageChange();
     }
 
     initPaymentData() {
         forkJoin( [this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getCampaignConversionsPending(),
-            this.monthlyClosureService.findTheMonthBeforeClosedMonth()] ).subscribe(
-            ( [paymentSummary, campaignConversionsPending, theMonthBeforeCloseMonth]: [any, any, string] ) => {
+            this.paymentsService.getCampaignConversionsPending()] ).subscribe(
+            ( [paymentSummary, campaignConversionsPending]: [any, any] ) => {
                 this.paymentSummary = paymentSummary;
                 this.campaignConversionsPending = campaignConversionsPending;
                 this.availablePayment = paymentSummary.availablePayment;
-
-                this.setMonthBeforeClosedMonth(theMonthBeforeCloseMonth);
-                this.updateTheMonthBeforeCloseMonthOnLanguageChange(theMonthBeforeCloseMonth);
             } );
     }
 
-    updateTheMonthBeforeCloseMonthOnLanguageChange(theMonthBeforeCloseMonth: string) {
+    updateTheMonthBeforeCloseMonthOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
-            this.setMonthBeforeClosedMonth( theMonthBeforeCloseMonth );
+            this.setMonthBeforeClosedMonth();
         } );
     }
 
-    setMonthBeforeClosedMonth( theMonthBeforeCloseMonth: string ) {
-        this.translateService.get( theMonthBeforeCloseMonth ).subscribe( ( meaning: string ) => {
-            this.theMonthBeforeClosedMonth = meaning;
+    setMonthBeforeClosedMonth() {
+        this.translateService.get( this.theMonthBeforeLastMonth ).subscribe( ( meaning: string ) => {
+            this.theTranslatedMonthBeforeLastMonth = meaning;
         } );
     }
 
