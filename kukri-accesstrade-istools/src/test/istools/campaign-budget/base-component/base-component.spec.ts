@@ -101,6 +101,7 @@ describe( 'BaseComponent Test', () => {
     const progress: number = 11.11;
     const status: string = 'ENABLE';
     const emailSenderLimit: number = 85000;
+    const currencyCode: string = '';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -629,6 +630,6 @@ describe( 'BaseComponent Test', () => {
     });
 
     function createCampaignBudget( name:string, cap:number, status:string, emailSenderLimit:number ): CampaignBudget {
-        return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit );
+        return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
 });

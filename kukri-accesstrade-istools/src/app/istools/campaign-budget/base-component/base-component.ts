@@ -86,7 +86,7 @@ export class BaseComponent implements OnInit {
                     ( campaignName: string ) => {
                         this.campaignName = campaignName;
                         if ( this.isNew ) {
-                            this.campaignBudget = new CampaignBudget( 0, '', this.momentService.getMonthToday(), campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null );
+                            this.campaignBudget = new CampaignBudget( 0, '', this.momentService.getMonthToday(), campaignBudgetType[0].value, null, null, emailSenderStatus[0].value, null, '' );
                         } else {
                             this.budgetId = parameter[ 'budgetId' ];
                             this.getCampaignBudget();

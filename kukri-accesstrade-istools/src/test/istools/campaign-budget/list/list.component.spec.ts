@@ -104,6 +104,7 @@ describe( 'ListComponent Test', () => {
     const progress: number = 11.11;
     const status: string = 'ENABLE';
     const emailSenderLimit: number = 85000;
+    const currencyCode: string = '';
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -211,10 +212,9 @@ describe( 'ListComponent Test', () => {
         expect( mockCampaignService.getCampaignBudgets ).toHaveBeenCalledWith( campaignId, fromMonth, toMonth );
     });
 
-    it( 'Method onMonthRangeSelected SHOULD set correct data and call loadCampaignBudgets method WHEN called', () => {
+    it( 'Method onMonthRangeSelected SHOULD set correct data method WHEN called', () => {
         const momentRange: any = { start:fromMonthMoment, end: toMonthMoment };
         spyOn( mockMomentService, 'formatMonth' ).and.returnValue( fromMonth );
-        spyOn( underTest, 'loadCampaignBudgets' ).and.stub();
 
         // when
         underTest.onMonthRangeSelected( momentRange );
@@ -224,6 +224,15 @@ describe( 'ListComponent Test', () => {
         expect( underTest.toMonth ).toBe( fromMonth );
         expect( mockMomentService.formatMonth ).toHaveBeenCalledWith( fromMonthMoment );
         expect( mockMomentService.formatMonth ).toHaveBeenCalledWith( toMonthMoment );
+    });
+
+    it( 'Method showCampaignBudget SHOULD call loadCampaignBudgets method WHEN called', () => {
+        spyOn( underTest, 'loadCampaignBudgets' ).and.stub();
+
+        // when
+        underTest.showCampaignBudget();
+
+        // then
         expect( underTest.loadCampaignBudgets ).toHaveBeenCalled();
     });
 
@@ -347,6 +356,6 @@ describe( 'ListComponent Test', () => {
     });
 
     function createCampaignBudget( budgetId: number ): CampaignBudget {
-        return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit );
+        return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
 });

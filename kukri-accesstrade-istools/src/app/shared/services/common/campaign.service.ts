@@ -212,8 +212,8 @@ export class CampaignService {
     getCampaignBudgets( campaignId: number, fromMonth: string, toMonth: string ): Observable<CampaignBudget[]> {
         const parameters: string[] = [
             `campaignId=${campaignId}`,
-            `fromTargetMonth=${fromMonth}`,
-            `toTargetMonth=${toMonth}`
+            `fromTargetMonth=` + this.encodeURIComponent( fromMonth ),
+            `toTargetMonth=` + this.encodeURIComponent( toMonth )
         ];
         return this.apiService.getData( `${campainBudgetPath}?${parameters.join( apiParamSeparator )}` );
     }
@@ -226,6 +226,17 @@ export class CampaignService {
      */
     deleteCampaignBudget( budgetId: number ): Observable<boolean> {
         return this.apiService.deleteData( `${campainBudgetPath}/${budgetId}` );
+    }
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    encodeURIComponent( str: string ): string {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        });
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

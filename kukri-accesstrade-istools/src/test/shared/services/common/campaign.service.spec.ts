@@ -59,6 +59,7 @@ describe('CampaignService Test', () => {
   const progress: number = 11.11;
   const status: string = 'ENABLE';
   const emailSenderLimit: number = 85000;
+  const currencyCode: string = '';
 
     it('Method getCampaigns SHOULD return correct data WHEN country code is null', () => {
         // given
@@ -330,7 +331,7 @@ describe('CampaignService Test', () => {
     const actual = underTest.getCampaignBudgets( campaignId, fromMonth, toMonth );
 
     // then
-    expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/campaign/budget?campaignId=123&fromTargetMonth=2021-12&toTargetMonth=2022-01' );
+    expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/campaign/budget?campaignId=123&fromTargetMonth=2021%2d12&toTargetMonth=2022%2d01' );
     actual.subscribe( value => {
       expect( value ).toBe( expected );
     });
@@ -352,6 +353,6 @@ describe('CampaignService Test', () => {
   });
 
   function createCampaignBudget(): CampaignBudget {
-    return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit );
+    return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit, currencyCode );
   }
 });

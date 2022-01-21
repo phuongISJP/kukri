@@ -82,6 +82,9 @@ export class ListComponent extends BaseComponent {
     onMonthRangeSelected( momentRange: any ) {
         this.fromMonth = this.momentService.formatMonth( momentRange.start );
         this.toMonth = this.momentService.formatMonth( momentRange.end );
+    }
+
+    showCampaignBudget() {
         this.loadCampaignBudgets();
     }
 
