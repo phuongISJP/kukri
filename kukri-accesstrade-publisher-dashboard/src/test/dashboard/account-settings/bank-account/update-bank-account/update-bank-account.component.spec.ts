@@ -95,7 +95,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
         expect( underTest.selectedCurrency ).toEqual( new ItemGroup( "code1 - name1", "code1" ) );
         expect( underTest.selectedBank ).toEqual( new ItemGroup( "name2", 2 ) );
-        expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup( "CURRENT", 1 ) );
+        expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );
     } );
 
     it( 'Method ngOnInit SHOULD set undefined data WHEN selected currrency is not available with currencies ', () => {
@@ -124,7 +124,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
         expect( underTest.selectedCurrency ).toEqual( new ItemGroup( " ", undefined ) );
         expect( underTest.selectedBank ).toEqual( new ItemGroup( "name2", 2 ) );
-        expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup( "CURRENT", 1 ) );
+        expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );
     } );
 
     it( 'Method ngOnInit SHOULD set undefined data WHEN selected bank is not available with banks ', () => {
@@ -153,7 +153,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
         expect( underTest.selectedCurrency ).toEqual( new ItemGroup( " ", undefined ) );
         expect( underTest.selectedBank ).toEqual( new ItemGroup( " ", undefined ) );
-        expect( underTest.selectedBankAccountType ).toEqual( new ItemGroup( "CURRENT", 1 ) );
+        expect( underTest.selectedBankAccountType ).toEqual( { name: "CURRENT", value: 1, items: [] } );
     } );
 
     it( 'Method ngOnInit SHOULD set undefined data WHEN selected bank account type is not available with bank account types ', () => {
