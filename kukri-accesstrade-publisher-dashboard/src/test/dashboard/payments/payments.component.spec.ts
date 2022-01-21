@@ -26,6 +26,10 @@ class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
         return null;
     }
+
+    isPendingFormerchantPayment(): Observable<boolean> {
+        return null;
+    }
 }
 
 class MockPaymentsService {
@@ -176,6 +180,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
         const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
         spyOn(mockPaymentsService, 'getCampaignConversionsPending').and.returnValue(Observable.of(campaignConversionsPending));
+        spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
 
         // when
         underTest.initPaymentData();
@@ -184,6 +189,7 @@ describe( 'PaymentsComponent Test', () => {
         expect(underTest.paymentSummary).toBe(paymentSummary);
         expect(underTest.campaignConversionsPending).toBe(campaignConversionsPending);
         expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
+        expect(underTest.isPendingForMerchantPayment).toBeTruthy();
     });
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
