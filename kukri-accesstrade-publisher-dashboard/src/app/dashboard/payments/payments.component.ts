@@ -16,8 +16,8 @@ import {
     PaymentSummary
 } from '../../shared/models';
 import {
+    yearMonthPipeFormat,
     datePipeDateFormat,
-    datePipeMonthFormat,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
 } from '../../shared/constants'
@@ -35,11 +35,8 @@ export class PaymentsComponent {
 
     payments: Payment[];
     paymentStatus = PaymentStatus;
-    hasReportedProblem: boolean;
-    reportedProblemMonth: string;
-    datePipeMonthFormat: string = datePipeMonthFormat;
     datePipeDateFormat: string = datePipeDateFormat;
-    checkOptions: { [invoiceNumber: string]: boolean; } = {};
+    yearMonthPipeFormat: string = yearMonthPipeFormat;
     alertDownloadFailed: boolean = true;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
@@ -54,13 +51,11 @@ export class PaymentsComponent {
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
-    isCheckedAll: boolean;
-    isShowPopupInvoiceItem: boolean = false;
-    totalPaymentsCount: number = 0;
     currentPageSize: number =  10;
     currentPage: number = 1;
-    currentPageData: Payment[];
     theMonthBeforeClosedMonth: string = '';
+    isChecked: boolean = false;
+
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
         private paymentsService: PaymentsService,
@@ -109,6 +104,8 @@ export class PaymentsComponent {
 
     searchPayments(): void {
         this.isLoading = true;
+        this.isChecked = false;
+        this.isDownloadAllow = false;
         this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(data => {
             this.payments = data;
             this.isLoading = false;
@@ -128,18 +125,9 @@ export class PaymentsComponent {
     }
 
     toggleCheckItem(invoiceNumber: string, event: any): void {
-        this.isDownloadAllow = false;
-        this.checkOptions[invoiceNumber] = event.target.checked;
-        if (event.target.checked) {
-            this.isDownloadAllow = true;
-            return;
-        }
-        for (let payment of this.payments) {
-            if (this.checkOptions[payment.invoiceNumber]) {
-                this.isDownloadAllow = true;
-                return;
-            }
-        }
+        this.setIsCheckPaymentsByInvoiceId(invoiceNumber, event.target.checked);
+        this.isDownloadAllow = this.getCheckedList().some(item => item === true);
+        this.checkAndUnCheckAll();
     }
 
     download(): void {
@@ -158,15 +146,7 @@ export class PaymentsComponent {
     }
 
     createTargetInvoiceNumbers(): string[] {
-        let targetInvoiceNumbers: string[] = [];
-        for (let payment of this.payments) {
-            const invoiceNumber = payment.invoiceNumber;
-            if (this.checkOptions[invoiceNumber]
-                && targetInvoiceNumbers.indexOf(invoiceNumber) === -1) {
-                targetInvoiceNumbers.push(invoiceNumber);
-            }
-        }
-        return targetInvoiceNumbers;
+        return this.payments.filter(payment => payment.isCheck === true).map(payment => payment.invoiceNumber);
     }
 
     initMonthRangePicker() {
@@ -220,37 +200,55 @@ export class PaymentsComponent {
         }
     }
 
-    checkUncheckAll(event: any): void{
-        if(event.target.checked == true){
-            this.isCheckedAll = true;
-        }else{
-            this.isCheckedAll = false;
-        }
-        this.toggleAllItem();
-    }
-
-    toggleAllItem(): void {
-        if (this.isCheckedAll) {
-            for (let payment of this.payments) {
-                this.checkOptions[payment.invoiceNumber] = true;
-            }
+    checkUncheckAll( event: any ): void {
+        if ( event.target.checked == true ) {
+            this.isChecked = true;
             this.isDownloadAllow = true;
+            this.setIsCheckPaymentsBy( true );
         } else {
-            this.checkOptions = {};
+            this.isChecked = false;
+            this.isDownloadAllow = false;
+            this.setIsCheckPaymentsBy( false );
         }
     }
 
     checkBankAccount() {
         this.bankAccountService.getBankAccount().subscribe(
-            (bankAccount: BankAccount) => {
-                if (bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
-                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber) {
+            ( bankAccount: BankAccount ) => {
+                if ( bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
+                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber ) {
                     this.shouldShowUpdateBankAccountAlert = false;
                 } else {
                     this.shouldShowUpdateBankAccountAlert = true;
                 }
             },
-            error => { this.shouldShowUpdateBankAccountAlert = true; }
+            error => {
+                this.shouldShowUpdateBankAccountAlert = true;
+            }
         );
+    }
+
+    checkAndUnCheckAll(): void {
+        const checks = this.getCheckedList();
+        const countingIsChecked = checks.filter( item => item === true ).length;
+        this.isChecked = checks.every( v => v === true ) && countingIsChecked === this.payments.length;
+    }
+
+    getCheckedList() {
+        return this.payments.map( payment => payment.isCheck );
+    }
+
+    setIsCheckPaymentsByInvoiceId( invoiceId: string, hasChecked: boolean ): void {
+        this.payments.forEach( payment => {
+            if ( payment.invoiceNumber === invoiceId ) {
+                payment.isCheck = hasChecked;
+            }
+        } );
+    }
+
+    setIsCheckPaymentsBy( hasChecked: boolean ): void {
+        this.payments.forEach( payment => {
+            payment.isCheck = hasChecked;
+        } );
     }
 }

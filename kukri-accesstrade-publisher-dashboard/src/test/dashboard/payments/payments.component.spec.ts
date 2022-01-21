@@ -159,45 +159,19 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
     });
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include invoice number', () => {
-        // given
-        const invoiceNumber = 'InvoiceNumber1';
-        const event = { target: { checked: false } };
-        underTest.checkOptions = { 'InvoiceNumber': true };
-        underTest.payments = [ new Payment( 'InvoiceNumber', '2019-08', -10, 100, 0, 80, '2019-09') ];
-
-        // when
-        underTest.toggleCheckItem(invoiceNumber, event);
-
-        // then
-        expect( underTest.isDownloadAllow ).toEqual( true );
-    });
-
-    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN target checked is false and check options do not include invoice number', () => {
-        // given
-        const invoiceNumber = 'InvoiceNumber';
-        const event = { target: { checked: false } };
-        underTest.checkOptions = { 'InvoiceNumber1': true };
-        underTest.payments = [ new Payment( 'InvoiceNumber','2019-08', -10, 100, 0, 80, '2019-09') ];
-
-        // when
-        underTest.toggleCheckItem(invoiceNumber, event);
-
-        // then
-        expect( underTest.isDownloadAllow ).toEqual( false );
-    });
-
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is true', () => {
+    it( 'Method toggleCheckItem SHOULD work correctly WHEN called', () => {
         // given
         const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: true } };
-        const expectedCheckOptions = { 'InvoiceNumber': true };
+        const checks = new Array(true, false, false);
+        spyOn(underTest, 'getCheckedList').and.returnValue(checks);
+        spyOn(underTest, 'checkAndUnCheckAll').and.stub();
+        spyOn(underTest, 'setIsCheckPaymentsByInvoiceId').and.stub();
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
 
         // then
-        expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
@@ -205,11 +179,10 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber1 = 'InvoiceNumber1';
         const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
-        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
-        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(false, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
         underTest.payments  = [payment1, payment2, payment3];
-        underTest.checkOptions = { 'InvoiceNumber1': true, 'InvoiceNumber2': true };
 
         // when
         let actual = underTest.createTargetInvoiceNumbers();
@@ -240,35 +213,6 @@ describe( 'PaymentsComponent Test', () => {
         expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
         expect(underTest.updateTheMonthBeforeCloseMonthOnLanguageChange).toHaveBeenCalledWith(expectedMonth);
         expect(underTest.setMonthBeforeClosedMonth).toHaveBeenCalledWith(expectedMonth);
-    });
-
-    it('Method toggleAllItem SHOULD add all invoice number to check options WHEN checked all is true', () => {
-        // given
-        const invoiceNumber1 = 'InvoiceNumber1';
-        const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment( invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
-        const payment2: Payment = new Payment( invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
-        const payment3: Payment = new Payment( invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
-        underTest.payments  = [payment1, payment2, payment3];
-        underTest.isCheckedAll = true;
-
-        // when
-        underTest.toggleAllItem();
-
-        // then
-        expect(underTest.checkOptions).toEqual({'InvoiceNumber1' : true, 'InvoiceNumber2' : true});
-    });
-
-    it('Method toggleAllItem SHOULD remove all invoice number from check options WHEN checked all is false', () => {
-        // given
-        underTest.isCheckedAll = false;
-        underTest.checkOptions = {'invoiceNumber1' : true, 'invoiceNumber2' : true};
-
-        // when
-        underTest.toggleAllItem();
-
-        // then
-        expect(underTest.checkOptions).toEqual({});
     });
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
@@ -339,5 +283,54 @@ describe( 'PaymentsComponent Test', () => {
 
         // then
         expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkAndUnCheckAll SHOULD set isChecked equals false WHEN existing item in payments has ischeck equals false', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(false, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        underTest.payments  = [payment1, payment2, payment3];
+
+        // when
+        underTest.checkAndUnCheckAll();
+
+        // then
+        expect(underTest.isChecked).toBeFalsy();
+    });
+
+    it('Method checkAndUnCheckAll SHOULD set isChecked equals true WHEN given all item in payments has isCheck equals true', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(true, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        underTest.payments  = [payment1, payment2, payment3];
+
+        // when
+        underTest.checkAndUnCheckAll();
+
+        // then
+        expect(underTest.isChecked).toBeTruthy();
+    });
+
+    it('Method getCheckedList SHOULD return correct data WHEN called', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(true, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        underTest.payments  = [payment1, payment2, payment3];
+        const expected = [true, true, true];
+
+        // when
+        const actual = underTest.getCheckedList();
+
+        // then
+        expect( expected ).toEqual( actual );
     });
 });
