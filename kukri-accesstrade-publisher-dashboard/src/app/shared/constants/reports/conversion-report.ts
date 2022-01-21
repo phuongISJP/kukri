@@ -1,9 +1,3 @@
-import { conversionStatus } from './report-conditions';
-
-/**
- *  Conversion statuses
- */
-export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];
 export module conversionStatusIconClass {
     export const approved: string = 'badge-success';
     export const pending: string = 'badge-warning';

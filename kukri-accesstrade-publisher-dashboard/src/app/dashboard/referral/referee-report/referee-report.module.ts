@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
-import { BaseModule, DateRangePickerModule, SingleAutocompleteModule} from 'src/app/shared/modules';
+import { BaseModule, DateRangePickerModule, SingleAutocompleteModule, SingleSelectorModule} from 'src/app/shared/modules';
 import { RefereeReportComponent } from './referee-report.component';
 
 @NgModule({
@@ -10,7 +10,8 @@ import { RefereeReportComponent } from './referee-report.component';
         DateRangePickerModule,
         FormsModule,
         Ng2GoogleChartsModule,
-        SingleAutocompleteModule],
+        SingleAutocompleteModule,
+        SingleSelectorModule],
     declarations: [RefereeReportComponent],
     exports: [RefereeReportComponent]
 })
