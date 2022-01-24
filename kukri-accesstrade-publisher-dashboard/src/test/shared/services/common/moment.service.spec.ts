@@ -3,7 +3,6 @@ import { MomentService } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
 import * as momentTz from "moment-timezone";
-import { Date } from "../../../../app/shared/models/payments/date.model";
 
 describe( "MomentService Test", () => {
     let underTest: MomentService;
