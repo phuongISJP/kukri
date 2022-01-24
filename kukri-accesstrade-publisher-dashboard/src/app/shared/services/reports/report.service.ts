@@ -277,7 +277,11 @@ export class ReportService {
             `toDate=` + this.createDateParameterForDays( conditions.toDate, zoneId, 1 )];
 
         if (conditions.selectedConversionStatus != conversionStatus.all) {
-            parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
+                parameters.push(`conversionStatus=${conditions.selectedConversionStatus}`);
+            }
         }
 
         if ( isInDateRangeComparison ) {

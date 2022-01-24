@@ -88,13 +88,13 @@ describe( 'CountryService Test', () => {
         );
     } );
 
-    it( 'Method hasAprrovedAndPendingForMerchantPayment SHOULD return correct value WHEN called', () => {
+    it( 'Method isPendingFormerchantPayment SHOULD return correct value WHEN called', () => {
         // given
         const expected: boolean = true;
         spyOn( mockApiService, 'getData' ).and.returnValue( of(expected) );
 
         // when
-        const actual = underTest.hasAprrovedAndPendingForMerchantPayment();
+        const actual = underTest.isPendingFormerchantPayment();
 
         // then
         actual.subscribe(
