@@ -439,6 +439,18 @@ describe( "MomentService Test", () => {
         Assert.assertSame( expectedDate.format(), actual.format());
     });
 
+    it( "Method getMonthOfPreviousMonth SHOULD return correct month WHEN called", () => {
+        // given
+        const numberOfMonthsBefore: number = 2;
+        const expected: string = "June";
+
+        // when
+        const actual = underTest.getMonthOfPreviousMonth( numberOfMonthsBefore, "MMMM" );
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
+
     it( "Method getDateTimeWithTimezone SHOULD return correct moment WHEN called()", () => {
         // given
         const zoneId = "Asia/Kuala_Lumpur";

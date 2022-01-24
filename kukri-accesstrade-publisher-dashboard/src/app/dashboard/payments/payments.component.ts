@@ -8,11 +8,11 @@ import {
     PaymentsService,
 } from '../../shared/services';
 import {
+    BankAccount,
+    CampaignConversionsPending,
     MinimumPaymentDetails,
     Payment,
-    PaymentSummary,
-    CampaignConversionsPending,
-    BankAccount
+    PaymentSummary
 } from '../../shared/models';
 import {
     yearMonthPipeFormat,
@@ -23,6 +23,8 @@ import {
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import { RewardPendingDetailsComponent } from './reward-pending-details/reward-pending-details.component';
+import { TranslateService } from "@ngx-translate/core";
+
 @Component({
     templateUrl: 'payments.component.html',
     styleUrls: ['payments.component.scss']
@@ -32,8 +34,6 @@ export class PaymentsComponent {
 
     payments: Payment[];
     paymentStatus = PaymentStatus;
-    hasReportedProblem: boolean;
-    reportedProblemMonth: string;
     datePipeDateFormat: string = datePipeDateFormat;
     yearMonthPipeFormat: string = yearMonthPipeFormat;
     alertDownloadFailed: boolean = true;
@@ -50,13 +50,12 @@ export class PaymentsComponent {
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
-    isShowPopupInvoiceItem: boolean = false;
-    totalPaymentsCount: number = 0;
     currentPageSize: number =  10;
     currentPage: number = 1;
-    currentPageData: Payment[];
-    month: string = 'Month';
+    theTranslatedMonthBeforeLastMonth: string = '';
+    theMonthBeforeLastMonth: string = '';
     isChecked: boolean = false;
+    twoMonthsAgo: number = 2;
     isPendingForMerchantPayment: boolean = false;
 
     shouldShowUpdateBankAccountAlert : boolean = false;
@@ -66,7 +65,8 @@ export class PaymentsComponent {
         private dateRangePickerService: DateRangePickerService,
         private countryService: CountryService,
         private bankAccountService: BankAccountService,
-        private dialog: MatDialog) {
+        private dialog: MatDialog,
+        private translateService: TranslateService) {
     }
 
     ngOnInit() {
@@ -75,18 +75,33 @@ export class PaymentsComponent {
         this.getMinimumPaymentDetails();
         this.searchPayments();
         this.checkBankAccount();
+        this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
+        this.updateTheMonthBeforeLastMonthOnLanguageChange();
     }
 
+
     initPaymentData() {
-        forkJoin([this.paymentsService.getPaymentSummary(),
+        forkJoin( [this.paymentsService.getPaymentSummary(),
             this.paymentsService.getCampaignConversionsPending(),
-            this.countryService.isPendingFormerchantPayment()]).subscribe(
-                ([paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean]) => {
-            this.paymentSummary = paymentSummary;
-            this.campaignConversionsPending = campaignConversionsPending;
-            this.availablePayment = paymentSummary.availablePayment;
-            this.isPendingForMerchantPayment = isPendingForMerchantPayment;
-        });
+            this.countryService.isPendingFormerchantPayment()] ).subscribe(
+            ( [paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean] ) => {
+                this.paymentSummary = paymentSummary;
+                this.campaignConversionsPending = campaignConversionsPending;
+                this.availablePayment = paymentSummary.availablePayment;
+                this.isPendingForMerchantPayment = isPendingForMerchantPayment;
+            } );
+    }
+
+    updateTheMonthBeforeLastMonthOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
+            this.setMonthBeforeLastMonth();
+        } );
+    }
+
+    setMonthBeforeLastMonth() {
+        this.translateService.get( this.theMonthBeforeLastMonth ).subscribe( ( meaning: string ) => {
+            this.theTranslatedMonthBeforeLastMonth = meaning;
+        } );
     }
 
     searchPayments(): void {

@@ -19,7 +19,7 @@ import {
     Currency
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, of, throwError } from "rxjs"
+import { Observable, of } from "rxjs"
 import { MatDialog } from '@angular/material';
 
 class MockCountryService {
@@ -54,14 +54,23 @@ class MockApiService {
 };
 
 class MockTranslateService {
+    onLangChange = Observable.of( "" );
+
+    get(): Observable<string> {
+        return of( "" );
+    }
 };
 
 class MockLocalStorageService {
 }
+
 class MockBankAccountService {
     getBankAccount(): Observable<BankAccount>{
         return null;
     }
+}
+
+class MockMatDialog {
 }
 
 describe( 'PaymentsComponent Test', () => {
@@ -72,6 +81,7 @@ describe( 'PaymentsComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockBankAccountService = new MockBankAccountService();
+    const mockMatDialog = new MockMatDialog();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -89,36 +99,41 @@ describe( 'PaymentsComponent Test', () => {
                 ThousandsSeparatorPipe,
                 { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: ApiService, useValue: mockApiService },
-                { provide: TranslateService, useValue: mockTranslateService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: BankAccountService, useValue: mockBankAccountService }
+                { provide: BankAccountService, useValue: mockBankAccountService },
+                { provide: TranslateService, useValue: mockTranslateService },
+                { provide: MatDialog, useValue: mockMatDialog }
             ]
         } );
     } );
 
     beforeEach( inject( [
-        CountryService,
+        PaymentsService,
+        MomentService,
         DateRangePickerService,
         LocalizationService,
-        MomentService,
-        PaymentsService,
-        ThousandsSeparatorPipe,
-        BankAccountService],
-        ( countryService: CountryService,
+        CountryService,
+        BankAccountService,
+        MatDialog,
+        TranslateService
+        ],
+        (
+            paymentsService: PaymentsService,
+            momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
-            momentService: MomentService,
-            paymentsService: PaymentsService,
-            thousandsSeparatorPipe: ThousandsSeparatorPipe,
+            countryService: CountryService,
             bankAccountService: BankAccountService,
-            dialog: MatDialog) => {
+            dialog: MatDialog,
+            translateService: TranslateService) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
                 dateRangePickerService,
                 countryService,
                 bankAccountService,
-                dialog);
+                dialog,
+                translateService);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
@@ -128,6 +143,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'searchPayments' ).and.stub();
         spyOn( underTest, 'initPaymentData').and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
+        spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -138,7 +154,31 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.searchPayments ).toHaveBeenCalled();
         expect( underTest.initPaymentData ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
+        expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
     });
+
+    it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
+        // given
+        spyOn( underTest, 'setMonthBeforeLastMonth' ).and.stub();
+
+        // when
+        underTest.updateTheMonthBeforeLastMonthOnLanguageChange();
+
+        // then
+        expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setMonthBeforeLastMonth SHOULD call correct value for theTranslatedMonthBeforeLastMonth WHEN called', () => {
+        // given
+        const expected: string = "month";
+        spyOn( mockTranslateService, 'get' ).and.returnValue( of( expected ) );
+
+        // when
+        underTest.setMonthBeforeLastMonth();
+
+        // then
+        expect( underTest.theTranslatedMonthBeforeLastMonth ).toEqual( expected );
+    } );
 
     it( 'Method toggleCheckItem SHOULD work correctly WHEN called', () => {
         // given
