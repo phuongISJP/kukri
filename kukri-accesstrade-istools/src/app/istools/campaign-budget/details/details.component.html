@@ -32,7 +32,8 @@
         <div class="col-sm-3">
             <label class="control-label right">Cap</label>
         </div>
-        <div class="col-sm-4 font bold">{{campaignBudget.cap | number}}</div>
+        <div *ngIf="campaignBudget.currencyCode" class="col-sm-4 font bold">{{campaignBudget.cap | number | currency:campaignBudget.currencyCode}}</div>
+        <div *ngIf="!campaignBudget.currencyCode" class="col-sm-4 font bold">{{campaignBudget.cap | number}}</div>
     </div>
     <div class="form-group col-xs-8 display-only pd10" >
         <div class="col-sm-3">

@@ -1,10 +1,12 @@
+import { HttpErrorResponse } from "@angular/common/http";
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import {
     campaignBudgetType,
     defaultPopupActionsButtonName,
     emailSenderStatus,
-    monthlyReportDefaultFromMonthsBefore 
+    monthlyReportDefaultFromMonthsBefore,
+    newLineHtml
 } from '../../../shared/constants'
 import { CampaignBudget, PopupConfiguration } from "../../../shared/models/";
 import {
@@ -23,6 +25,7 @@ export class ListComponent extends BaseComponent {
 
     deleteMessage: string = "Delete";
     breakLine: string = "<br/>";
+    monthPeriod: number = 11;
 
     campaignBudgets: CampaignBudget[] = [];
     campaignBudgetToDelete: CampaignBudget = null;
@@ -57,18 +60,32 @@ export class ListComponent extends BaseComponent {
         this.fromMonth = this.momentService.getMonthMonthsBefore( this.fromMonthsBefore );
         this.toMonth = this.momentService.getMonthToday();
         this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
+        this.monthRangePicker.options.maxDate = this.momentService.getMomentDate( this.toMonth );
+        this.monthRangePicker.options.minDate = this.momentService.getMomentDate( this.momentService.getMonthMonthsBefore( this.monthPeriod ) );
     }
 
     loadCampaignBudgets() {
-        this.campaignBudgets.push(new CampaignBudget( 782, 'Aug Regular budget', 'Aug 2021', campaignBudgetType[1].name, 10000, 85.64, emailSenderStatus[1].value, 9000 ));
-        this.campaignBudgets.push(new CampaignBudget( 781, 'Aug Regular budget', 'Aug 2021', campaignBudgetType[0].name, 20000000, 34.54, emailSenderStatus[1].value, 19000000 ));
-        this.campaignBudgets.push(new CampaignBudget( 780, 'Jun Regular budget', 'Jun 2021', campaignBudgetType[3].name, 300000, 12.54, emailSenderStatus[0].value, 290000 ));
-        this.campaignBudgets.push(new CampaignBudget( 776, 'May Regular budget', 'May 2021', campaignBudgetType[2].name, 40000000, 65.54, emailSenderStatus[0].value, 39000000 ));
+        this.isLoading = true;
+        this.campaignService.getCampaignBudgets( this.campaignId, this.fromMonth, this.toMonth )
+            .subscribe(
+                ( campaignBudgets: CampaignBudget[] ) => {
+                    this.campaignBudgets = campaignBudgets;
+                    this.isLoading = false;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `Campaign budgets is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
+                }
+        );
     }
 
     onMonthRangeSelected( momentRange: any ) {
         this.fromMonth = this.momentService.formatMonth( momentRange.start );
         this.toMonth = this.momentService.formatMonth( momentRange.end );
+    }
+
+    showCampaignBudget() {
+        this.loadCampaignBudgets();
     }
 
     confirmDeletion( budgetId: number ) {
@@ -77,12 +94,11 @@ export class ListComponent extends BaseComponent {
     }
 
     setPopupConfiguration() {
-        this.popupConfiguration.title = "Confirmation";
+        this.popupConfiguration.title = 'Confirmation';
         this.popupConfiguration.actionCancellationButtonName = defaultPopupActionsButtonName.cancellation;
         this.popupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.deletion;
         this.popupConfiguration.isActionConfirmationButtonLeft = true;
         this.popupConfiguration.leftButtonStyle = 'btn-danger';
-        let message: { [ key:string ]: string } = {};
         this.popupConfiguration.messageWithInnerHtml = `Delete ${this.breakLine}`
             + `- Campaign: [${this.campaignId}] ${this.campaignName} ${this.breakLine}`
             + `- Month: ${this.campaignBudgetToDelete.month} ${this.breakLine}`
@@ -92,17 +108,27 @@ export class ListComponent extends BaseComponent {
 
     confirmPopup( isDeletionConfirmed: boolean ) {
         this.isVisible = false;
-        if (isDeletionConfirmed) {
-            this.deleteCampaignBudget();
+        if ( isDeletionConfirmed ) {
+            this.deleteCampaignBudget( this.campaignBudgetToDelete.id );
         } else {
               this.cancelDeletion();
         }
     }
 
-    deleteCampaignBudget() {
+    deleteCampaignBudget( budgetId: number ) {
         this.isLoading = true;
-        this.isLoading = false;
-        this.isVisible = false;
+        this.campaignService.deleteCampaignBudget( budgetId ).subscribe(
+            ( isDelete ) => {
+                this.isLoading = false;
+                this.isVisible = false;
+                this.loadCampaignBudgets();
+            },
+            ( error: HttpErrorResponse ) => {
+                this.isLoading = false;
+                this.isVisible = false;
+                this.handleError( `Campaign budgets is not deleted ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+            }
+        )
     }
 
     cancelDeletion() {
