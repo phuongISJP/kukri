@@ -3,6 +3,7 @@ import { MomentService } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
 import * as momentTz from "moment-timezone";
+import { Date } from "../../../../app/shared/models/payments/date.model";
 
 describe( "MomentService Test", () => {
     let underTest: MomentService;
@@ -438,6 +439,18 @@ describe( "MomentService Test", () => {
         expect( actual ).not.toBeNull();
         Assert.assertSame( expectedDate.format(), actual.format());
     });
+
+    it( "Method getMonthOfPreviousMonth SHOULD return correct month WHEN called", () => {
+        // given
+        const numberOfMonthsBefore: number = 2;
+        const expected: string = "June";
+
+        // when
+        const actual = underTest.getMonthOfPreviousMonth( numberOfMonthsBefore, "MMMM" );
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
 
     it( "Method getDateTimeWithTimezone SHOULD return correct moment WHEN called()", () => {
         // given

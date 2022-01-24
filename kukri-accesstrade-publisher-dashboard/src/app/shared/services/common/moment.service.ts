@@ -60,8 +60,7 @@ export class MomentService {
         return momentDate.format( monthFormat );
     }
 
-    /**
-     * Get the date of first day of a month in default format.
+    /*** Get the date of first day of a month in default format.
      * @param {string} Month in default month format.
      * @return {string} First day of a month in default date format.
      */
@@ -330,7 +329,8 @@ export class MomentService {
 
     /**
      * Returns the formatted month of previous month by 'numberOfMonthsBefore'.
-     * @param {number} duration of month to subtract
+     * @param {number} numberOfMonthsBefore of month to subtract
+     * @param {number} format of month to subtract
      * @return the formatted month of previous month by 'numberOfMonthsBefore'
      */
     getMonthOfPreviousMonth( numberOfMonthsBefore: number, format: string = this.defaultMonthFormat): string {
