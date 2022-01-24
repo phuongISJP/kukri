@@ -1,0 +1,35 @@
+<div [id]="elementId" class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control" multiple="multiple" tabindex="0" aria-invalid="false">
+  <div class="input-group" data-toggle="dropdown" style="width: 100%;">
+    <input type="text" autocomplete="off" spellcheck="false" class="ui-select-search form-control" style="padding-left: 10px; min-height: 35px;" [placeholder]="placeHolder" [readonly]="true" (click)="checkDropdownMenuSize()">
+  </div>
+  <ul class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu" (click)="stopPropagation($event)">
+    <div class="search-box-outline" [hidden]="isHiddenSearchBox">
+      <input type="text" placeholder="Search" class="search-box" [(ngModel)]="keyword" (keyup)="search($event)" />
+    </div>
+    <div class="itemlist">
+      <label class="clear-button" (click)="clearAll()">
+        Clear all
+      </label>
+    </div>
+    <div *ngFor="let itemGroup of searchedItemGroups">
+      <li class="ui-select-choices-group">
+        <div class="ui-select-choices-group-label dropdown-header">
+          <div class="ui-checkbox ui-checkbox-success">
+            <label class="ui-checkbox-inline">
+              <input type="checkbox" class="checkbox" [(ngModel)]="itemGroup.checked" (change)="change(itemGroup)">
+              <span>{{itemGroup.name}}</span>
+            </label>
+          </div>
+        </div>
+      </li>
+      <div *ngFor="let item of itemGroup.items" class="nested-checkbox">
+        <span class="ui-checkbox ui-checkbox-success">
+          <label class="ui-checkbox-inline">
+            <input type="checkbox" class="checkbox" [(ngModel)]="item.checked" (change)="change(item)">
+            <span>{{item.name}}</span>
+          </label>
+        </span>
+      </div>
+    </div>
+  </ul>
+</div>

@@ -1,0 +1,43 @@
+.ui-checkbox {
+    margin-bottom: 0px;
+}
+
+.nested-checkbox {
+    margin-left: 16px;
+    padding: 7.2px 0px;
+}
+
+.search-box {
+    padding: 8px;
+    border: 1px solid #E0E0E0;
+    box-sizing: border-box;
+    border-radius: 2px;
+    width: 100%;
+}
+
+.search-box-outline {
+    text-align: center;
+}
+
+.dropdown-menu {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.clear-button {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    color: #3F51B5;
+    margin-top: 8px;
+}
+
+.ui-select-bootstrap .ui-select-choices-group .ui-select-choices-group-label {
+    font-weight: 800;
+    color: #333;
+    padding: 7.2px 0px;
+}
