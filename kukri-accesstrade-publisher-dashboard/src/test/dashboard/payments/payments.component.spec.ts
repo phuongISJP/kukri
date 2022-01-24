@@ -144,6 +144,7 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, 'initPaymentData').and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
+        spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -154,6 +155,7 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.searchPayments ).toHaveBeenCalled();
         expect( underTest.initPaymentData ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
+        expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
         expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
     });
 
