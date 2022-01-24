@@ -19,7 +19,7 @@ import {
     Currency
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable } from "rxjs"
+import { Observable, of } from "rxjs"
 import { MatDialog } from '@angular/material';
 
 class MockCountryService {
@@ -54,6 +54,11 @@ class MockApiService {
 };
 
 class MockTranslateService {
+    onLangChange = Observable.of( "" );
+
+    get(): Observable<string> {
+        return of( "" );
+    }
 };
 
 class MockLocalStorageService {
@@ -151,6 +156,29 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
         expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
     });
+
+    it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
+        // given
+        spyOn( underTest, 'setMonthBeforeLastMonth' ).and.stub();
+
+        // when
+        underTest.updateTheMonthBeforeLastMonthOnLanguageChange();
+
+        // then
+        expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setMonthBeforeLastMonth SHOULD call correct value for theTranslatedMonthBeforeLastMonth WHEN called', () => {
+        // given
+        const expected: string = "month";
+        spyOn( mockTranslateService, 'get' ).and.returnValue( of( expected ) );
+
+        // when
+        underTest.setMonthBeforeLastMonth();
+
+        // then
+        expect( underTest.theTranslatedMonthBeforeLastMonth ).toEqual( expected );
+    } );
 
     it( 'Method toggleCheckItem SHOULD work correctly WHEN called', () => {
         // given
