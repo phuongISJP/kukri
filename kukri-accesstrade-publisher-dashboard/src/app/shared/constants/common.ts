@@ -5,21 +5,21 @@ export const facebookUrl: string = 'https://facebook.com/';
 export const datePipeMonthFormat: string = 'MMM y';
 export const datePipeDateFormat: string = 'MMM dd, y';
 export const availableLanguages: Item[] = [
-    new Item("en", "English"),
-    new Item("id", "Bahasa Indonesia"),
-    new Item("ja", "日本語"),
-    new Item("th", "ภาษาไทย"),
-    new Item("vi", "Tiếng Việt"),
-    new Item("zh_TW", "繁體中文")
+    { name: "en", value: "English" },
+    { name: "id", value: "Bahasa Indonesia" },
+    { name: "ja", value: "日本語" },
+    { name: "th", value: "ภาษาไทย" },
+    { name: "vi", value: "Tiếng Việt" },
+    { name: "zh_TW", value: "繁體中文" }
 ];
 
 export const defaultLanguageByCountryCode: Item[] = [
-    new Item("vn", "vi"),
-    new Item("th", "th"),
-    new Item("id", "id"),
-    new Item("sg", "en"),
-    new Item("my", "en"),
-    new Item("tw", "zh_TW")
+    { name: "vn", value: "vi" },
+    { name: "th", value: "th" },
+    { name: "id", value: "id" },
+    { name: "sg", value: "en" },
+    { name: "my", value: "en" },
+    { name: "tw", value: "zh_TW" }
 ];
 export const languageCodeSeparator: string = '-';
 export const agencyIdParam: string = 'agency_id';
@@ -47,9 +47,9 @@ export const reCaptchaScriptId = 'reCaptchaScriptTag';
 export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';
 export const referralInvitationURLByCountryCode: Item[] = [
-    new Item("id", "https://publisher.accesstrade.co.id"),
-    new Item("sg", "https://pub.accesstrade.global"),
-    new Item("my", "https://pub.accesstrade.global")
+    { name: "id", value: "https://publisher.accesstrade.co.id" },
+    { name: "sg", value: "https://pub.accesstrade.global" },
+    { name: "my", value: "https://pub.accesstrade.global" }
 ];
 export const EMPTY: string = '';
 export const otherBank: Item = new Item("Others", -1);
