@@ -3,6 +3,7 @@ import {
     apiParamValueSeparator,
     campaignReportTableColumnNamesByConfirmationDate,
     campaignReportTableColumnNamesByConversionDate,
+    conversionStatus,
     exportFileLocalizationNames,
     maxOneYearPeriod
 } from '../../../shared/constants';
@@ -33,6 +34,7 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-campaign-report',
@@ -75,7 +77,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.initConversionStatuses();
     }
 
     initConditions(): void {
@@ -133,5 +135,28 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.conditions.selectedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
         this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
+    }
+
+    
+    setConversionStatuses() {
+        const statuses = Object.assign([], this.conversionStatus);
+        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
+            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
+                statuses.push(conversionStatus.pendingForMerchantPayment);
+            }
+        })
+        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
+    }
+
+    changeConversionStatusAndPublisherType() {
+        this.setPublisherType();
+        this.setConversionStatuses();
+    }
+
+    initConversionStatuses() {
+        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
+            this.countriesHasPendingForMerchantPayment = response;
+            this.setConversionStatuses();
+        });
     }
 }

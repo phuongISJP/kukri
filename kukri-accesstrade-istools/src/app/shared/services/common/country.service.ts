@@ -1,6 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Country } from '../../models';
+import { PendingForMerchantPaymentConfiguration } from '../../models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { ApiService } from "./api.service";
 
 @Injectable()
@@ -30,5 +31,9 @@ export class CountryService {
 
     getCurrency(countryCode: string): Observable<string> {
         return this.apiService.getPlainText( `/v1/countries/currency/${countryCode}` );
+    }
+
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]> {
+        return this.apiService.getData('/v1/staff/countries/find-pending-for-merchant-payment-configurations');
     }
 }

@@ -29,9 +29,11 @@ import {
     fixedExportHeaderLabels,
     EmailService,
     PopupConfiguration,
-    PermissionService
+    PermissionService,
+    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -108,7 +110,9 @@ class MockPublisherAgencyService {
 };
 
 class MockCountryService {
-
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
 };
 
 class MockEmailService {
@@ -226,6 +230,7 @@ describe( 'ConversionReportComponent Test', () => {
         spyOn( underTest, 'loadPublisherAgency' ).and.stub();
         spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
         spyOn( underTest, 'enablePublisherType' ).and.stub();
+        spyOn( underTest, 'initConversionStatuses').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -233,13 +238,12 @@ describe( 'ConversionReportComponent Test', () => {
         // then
         expect( underTest.initConditions ).toHaveBeenCalled();
         expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, dailyReportMaxDays );
-        expect( mockCheckboxService.initCheckboxesAllChecked ).toHaveBeenCalledTimes( 2 );
-        expect( underTest.conversionStatuses ).toEqual( checkboxes );
         expect( underTest.deviceTypes ).toEqual( checkboxes );
         expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
         expect( underTest.selectedPublisherAgency ).toEqual( notSelectedItem );
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.enablePublisherType ).toHaveBeenCalled();
+        expect( underTest.initConversionStatuses ).toHaveBeenCalled();
     } );
 
     it( 'Method toggleConversion SHOULD set correct data WHEN given difference value with selectedConversionIndex', () => {
@@ -702,6 +706,72 @@ describe( 'ConversionReportComponent Test', () => {
         assertSelectedSearchConditions;
     });
 
+    it('Method initConversionStatuses SHOULD return correct data WHEN called', () => {
+        // Given
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
+        new PendingForMerchantPaymentConfiguration('MY', true),
+        new PendingForMerchantPaymentConfiguration('SG', true)
+        ]
+        spyOn(mockCountryService, 'getPendingForMerchantPayment').and.returnValue(of(pendingForMerchantConfigurations));
+        spyOn(underTest, 'setConversionStatuses').and.stub();
+
+        // when
+        underTest.initConversionStatuses();
+
+        // then
+        expect(underTest.countriesHasPendingForMerchantPayment).toBe(pendingForMerchantConfigurations);
+        expect(underTest.setConversionStatuses).toHaveBeenCalled();
+    });
+
+    it('Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
+        // Given
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
+        new PendingForMerchantPaymentConfiguration('MY', true),
+        new PendingForMerchantPaymentConfiguration('SG', true)
+        ]
+        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.selectedCountryCode = 'SG';
+        const expected = createConversionStatusesContainPendingForMerchantPayment();
+        spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(expected);
+
+        // when
+        underTest.setConversionStatuses();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual(expected);
+    });
+
+    it('Method setConversionStatuses SHOULD return correct data WHEN the country does not have pending for merchant payment', () => {
+        // Given
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
+        new PendingForMerchantPaymentConfiguration('MY', false),
+        new PendingForMerchantPaymentConfiguration('SG', false)
+        ]
+        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.selectedCountryCode = 'SG';
+        const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
+        spyOn(mockCheckboxService, 'initCheckboxesAllChecked').and.returnValue(expected);
+
+        // when
+        underTest.setConversionStatuses();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual(expected);
+    });
+
+    it('Method changeConversionStatusAndPublisherType SHOULD return correct data WHEN called', () => {
+        // Given
+        spyOn(underTest, 'setPublisherType').and.stub;
+        spyOn(underTest, 'setConversionStatuses').and.stub;
+
+        // when
+        underTest.changeConversionStatusAndPublisherType();
+
+        // then
+        expect( underTest.setPublisherType ).toHaveBeenCalled();
+        expect( underTest.setConversionStatuses ).toHaveBeenCalled();
+    });
+
     function createConversionReportConditions(): ConversionReportConditions {
 
         const conditions = new ConversionReportConditions( '2018-01-01', '2018-01-01' );
@@ -746,5 +816,15 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.conditions.selectedPublishers ).toBe( '2' );
         expect( underTest.conditions.selectedCampaigns ).toBe( '3' );
         expect( underTest.conditions.selectedSites ).toBe( '4' );
+    }
+
+    function createConversionStatusesContainPendingForMerchantPayment(): Checkbox[] {
+        return [new Checkbox(conversionStatus.approved, true), new Checkbox(conversionStatus.pending, true),
+        new Checkbox(conversionStatus.rejected, true), new Checkbox(conversionStatus.pendingForMerchantPayment, true)];
+    }
+
+    function createConversionStatusesDoNotContainPendingForMerchantPayment(): Checkbox[] {
+        return [new Checkbox(conversionStatus.approved, true), new Checkbox(conversionStatus.pending, true),
+        new Checkbox(conversionStatus.rejected, true)];
     }
 } );

@@ -17,7 +17,7 @@ import {
     SiteReportConditions,
     SiteReportConditionsForDownload
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator, EmailType } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, EmailType, conversionStatus } from '../../constants';
 import { MomentService } from "../common/moment.service";
 
 import { CheckboxNamesPipe } from '../../pipes';
@@ -266,10 +266,17 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @param {string[]} parameters - the collected parameters
      */
-    createSelectedStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ): void {
-        if ( selectedStatuses && selectedStatuses.length > 0 ) {
-            let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
-            parameters.push( `conversionStatuses=${formattedConversionStatuses}` );
+    createSelectedStatusesParameter(selectedStatuses: Checkbox[], parameters: string[]): void {
+        if (selectedStatuses && selectedStatuses.length > 0) {
+            if (selectedStatuses.some(item => item.name === conversionStatus.pendingForMerchantPayment)) {
+                let conversionStatuses = selectedStatuses.filter(item => item.name !== conversionStatus.pendingForMerchantPayment);
+                let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(conversionStatuses, apiParamValueSeparator);
+                parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
+                let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(selectedStatuses, apiParamValueSeparator);
+                parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
+            }
         }
     }
 

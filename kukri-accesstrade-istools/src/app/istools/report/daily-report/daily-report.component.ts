@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import {
     apiParamValueSeparator,
+    conversionStatus,
     dailyReportTableColumnNamesByConfirmationDate,
     dailyReportTableColumnNamesByConversionDate,
     exportFileLocalizationNames,
@@ -31,6 +32,7 @@ import {
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-daily-report',
@@ -67,11 +69,11 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.loadNonEmptySiteTypes();
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
+        this.initConversionStatuses();
     }
 
     initConditions(): void {
@@ -129,5 +131,27 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
     doNext = () => {
         this.getTableOption();
         this.drawTable();
+    }
+
+    setConversionStatuses() {
+        const statuses = Object.assign([], this.conversionStatus);
+        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
+            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
+                statuses.push(conversionStatus.pendingForMerchantPayment);
+            }
+        })
+        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
+    }
+
+    changeConversionStatusAndPublisherType() {
+        this.setPublisherType();
+        this.setConversionStatuses();
+    }
+
+    initConversionStatuses() {
+        this.countryService.getPendingForMerchantPayment().subscribe((response: any[]) => {
+            this.countriesHasPendingForMerchantPayment = response;
+            this.setConversionStatuses();
+        });
     }
 }

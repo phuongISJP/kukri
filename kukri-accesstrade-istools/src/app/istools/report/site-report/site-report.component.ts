@@ -19,6 +19,7 @@ import {
 } from "../../../shared/services";
 import {
     apiParamValueSeparator,
+    conversionStatus,
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
     maxOneYearPeriod,
@@ -34,7 +35,7 @@ import {
     SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
-
+import { PendingForMerchantPaymentConfiguration } from "src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model";
 @Component( {
     templateUrl: 'site-report.component.html'
 })
@@ -76,9 +77,9 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.loadPublisherAgency();
         this.selectedPublisherAgency = notSelectedItem;
+        this.initConversionStatuses();
     }
 
     showReport() {
@@ -163,5 +164,27 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
+    }
+
+    setConversionStatuses() {
+        const statuses = Object.assign([], this.conversionStatus);
+        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
+            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
+                statuses.push(conversionStatus.pendingForMerchantPayment);
+            }
+        })
+        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
+    }
+
+    changeConversionStatusAndPublisherType() {
+        this.setPublisherType();
+        this.setConversionStatuses();
+    }
+
+    initConversionStatuses() {
+        this.countryService.getPendingForMerchantPayment().subscribe((response: any[]) => {
+            this.countriesHasPendingForMerchantPayment = response;
+            this.setConversionStatuses();
+        });
     }
 }

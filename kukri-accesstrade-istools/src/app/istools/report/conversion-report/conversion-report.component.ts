@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, OnChanges, SimpleChanges } from '@angular/core';
 import {
     apiParamValueSeparator,
+    conversionStatus,
     conversionStatusNames,
     dailyReportMaxDays,
     deviceTypeNames,
@@ -28,16 +29,18 @@ import {
 import {
     Checkbox,
     ConversionReportConditions,
-    ConversionReportItem
+    ConversionReportItem,
+    Country
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-conversion-report',
     templateUrl: './conversion-report.component.html'
 })
-export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions> {
+export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions>{
 
     selectedConversionIndex: string = '';
     currentPageSize: number = 10;
@@ -83,12 +86,10 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
-
-        this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked( this.conversionStatus );
         this.deviceTypes = this.checkboxService.initCheckboxesAllChecked( this.deviceType );
-
         this.loadPublisherAgency();
         this.selectedPublisherAgency = this.defaultItem;
+        this.initConversionStatuses();
     }
 
     initConditions(): void {
@@ -222,5 +223,27 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
         this.conditions.selectedPublishers = this.itemValuesPipe.transform( this.selectedPublisherNames, apiParamValueSeparator );
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
         this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
+    }
+
+    setConversionStatuses() {
+        const statuses = Object.assign([],this.conversionStatus);
+        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
+            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
+                statuses.push(conversionStatus.pendingForMerchantPayment);
+            }
+        })
+        this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
+    }
+
+    changeConversionStatusAndPublisherType() {
+        this.setPublisherType();
+        this.setConversionStatuses();
+    }
+
+    initConversionStatuses() {
+        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
+            this.countriesHasPendingForMerchantPayment = response;
+            this.setConversionStatuses();
+        });
     }
 }

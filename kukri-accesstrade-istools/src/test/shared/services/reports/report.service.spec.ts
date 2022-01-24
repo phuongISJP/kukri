@@ -221,6 +221,22 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
+  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses contain pending for merchant payment', () => {
+    // given
+    const selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
+                                         new Checkbox( 'Approved', true ),
+                                         new Checkbox( 'Rejected', false ),
+                                         new Checkbox( 'PENDING_FOR_MERCHANT_PAYMENT', true ) ];
+    const parameters: string[] = [];
+    const expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|', 'isPendingForMerchantPayment=true' ];
+
+    // when
+    underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+    // then
+    expect( parameters ).toEqual( expectedParameters );
+});
+
   it( 'Method createSelectedStatuses SHOULD create correct parameters WHEN given selected conversion statuses', () => {
       // given
       const selectedStatuses: Checkbox[] = [new Checkbox( 'Pending', true ),

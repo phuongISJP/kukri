@@ -30,10 +30,12 @@ import {
     SiteReportItem,
     SiteService,
     EmailService,
-    PermissionService
+    PermissionService,
+    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 }
@@ -117,7 +119,9 @@ class MockPublisherAgencyService {
 };
 
 class MockCountryService {
-
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
 }
 
 class MockEmailService {
@@ -178,7 +182,7 @@ describe('SiteReportComponent Test', () => {
     beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
-            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, CountryService, EmailService, PermissionService ],
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService ],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
@@ -222,13 +226,13 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
-      spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
       spyOn( underTest, 'loadPublisherAgency' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
+      spyOn( underTest, 'initConversionStatuses').and.stub();
 
       // when
       underTest.ngOnInit();
@@ -241,11 +245,10 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
-      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
-      expect( underTest.conversionStatuses ).toEqual( checkboxes );
       expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
       expect( underTest.selectedPublisherAgency).toEqual( notSelectedItem );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
+      expect( underTest.initConversionStatuses ).toHaveBeenCalled();
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {
@@ -554,9 +557,86 @@ describe('SiteReportComponent Test', () => {
         expect( mockReportService.requestSiteReportForAsyncExport ).not.toHaveBeenCalled();
     });
 
+    it('Method initConversionStatuses SHOULD return correct data WHEN called', () => {
+        // Given
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
+        new PendingForMerchantPaymentConfiguration('MY', true),
+        new PendingForMerchantPaymentConfiguration('SG', true)
+        ]
+        spyOn(mockCountryService, 'getPendingForMerchantPayment').and.returnValue(of(pendingForMerchantConfigurations));
+        spyOn(underTest, 'setConversionStatuses').and.stub();
+
+        // when
+        underTest.initConversionStatuses();
+
+        // then
+        console.log(underTest.countriesHasPendingForMerchantPayment);
+        expect(underTest.countriesHasPendingForMerchantPayment).toBe(pendingForMerchantConfigurations);
+        expect(underTest.setConversionStatuses).toHaveBeenCalled();
+    });
+
+    it('Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
+        // Given
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
+        new PendingForMerchantPaymentConfiguration('MY', true),
+        new PendingForMerchantPaymentConfiguration('SG', true)
+        ]
+        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.selectedCountryCode = 'SG';
+        const expected = createConversionStatusesContainPendingForMerchantPayment();
+        spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
+
+        // when
+        underTest.setConversionStatuses();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual(expected);
+    });
+
+    it('Method setConversionStatuses SHOULD return correct data WHEN the country does not have pending for merchant payment', () => {
+        // Given
+        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
+        new PendingForMerchantPaymentConfiguration('MY', false),
+        new PendingForMerchantPaymentConfiguration('SG', false)
+        ]
+        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
+        underTest.selectedCountryCode = 'SG';
+        const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
+        spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
+
+        // when
+        underTest.setConversionStatuses();
+
+        // then
+        expect(underTest.conversionStatuses).toEqual(expected);
+    });
+
+    it('Method changeConversionStatusAndPublisherType SHOULD return correct data WHEN called', () => {
+        // Given
+        spyOn(underTest, 'setPublisherType').and.stub;
+        spyOn(underTest, 'setConversionStatuses').and.stub;
+
+        // when
+        underTest.changeConversionStatusAndPublisherType();
+
+        // then
+        expect(underTest.setPublisherType).toHaveBeenCalled();
+        expect(underTest.setConversionStatuses).toHaveBeenCalled();
+    });
+
     function createSiteReportConditions(): SiteReportConditions {
         const conditions = new SiteReportConditions( '2020/01/18', '2020/01/19' );
         underTest.conditions = conditions;
         return conditions;
+    }
+    
+    function createConversionStatusesContainPendingForMerchantPayment(): Checkbox[] {
+        return [new Checkbox(conversionStatus.approved, false), new Checkbox(conversionStatus.pending, false),
+        new Checkbox(conversionStatus.rejected, false), new Checkbox(conversionStatus.pendingForMerchantPayment, false)];
+    }
+
+    function createConversionStatusesDoNotContainPendingForMerchantPayment(): Checkbox[] {
+        return [new Checkbox(conversionStatus.approved, false), new Checkbox(conversionStatus.pending, false),
+        new Checkbox(conversionStatus.rejected, false)];
     }
 });
