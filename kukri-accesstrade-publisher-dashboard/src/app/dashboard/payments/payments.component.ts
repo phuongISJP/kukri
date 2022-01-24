@@ -56,6 +56,7 @@ export class PaymentsComponent {
     theMonthBeforeLastMonth: string = '';
     isChecked: boolean = false;
     twoMonthsAgo: number = 2;
+    isPendingForMerchantPayment: boolean = false;
 
     shouldShowUpdateBankAccountAlert : boolean = false;
     constructor(
@@ -75,26 +76,29 @@ export class PaymentsComponent {
         this.searchPayments();
         this.checkBankAccount();
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
-        this.updateTheMonthBeforeCloseMonthOnLanguageChange();
+        this.updateTheMonthBeforeLastMonthOnLanguageChange();
     }
+
 
     initPaymentData() {
         forkJoin( [this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getCampaignConversionsPending()] ).subscribe(
-            ( [paymentSummary, campaignConversionsPending]: [any, any] ) => {
+            this.paymentsService.getCampaignConversionsPending(),
+            this.countryService.isPendingFormerchantPayment()] ).subscribe(
+            ( [paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean] ) => {
                 this.paymentSummary = paymentSummary;
                 this.campaignConversionsPending = campaignConversionsPending;
                 this.availablePayment = paymentSummary.availablePayment;
+                this.isPendingForMerchantPayment = isPendingForMerchantPayment;
             } );
     }
 
-    updateTheMonthBeforeCloseMonthOnLanguageChange() {
+    updateTheMonthBeforeLastMonthOnLanguageChange() {
         this.translateService.onLangChange.subscribe( () => {
-            this.setMonthBeforeClosedMonth();
+            this.setMonthBeforeLastMonth();
         } );
     }
 
-    setMonthBeforeClosedMonth() {
+    setMonthBeforeLastMonth() {
         this.translateService.get( this.theMonthBeforeLastMonth ).subscribe( ( meaning: string ) => {
             this.theTranslatedMonthBeforeLastMonth = meaning;
         } );
