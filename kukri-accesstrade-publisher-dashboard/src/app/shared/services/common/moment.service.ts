@@ -60,7 +60,8 @@ export class MomentService {
         return momentDate.format( monthFormat );
     }
 
-    /** Get the date of first day of a month in default format.
+    /**
+     * Get the date of first day of a month in default format.
      * @param {string} Month in default month format.
      * @return {string} First day of a month in default date format.
      */
