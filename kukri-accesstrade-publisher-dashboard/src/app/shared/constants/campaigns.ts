@@ -73,11 +73,10 @@ export module selfConversionRestriction {
  *  Budget types
  */
 export module budgetType {
-    export const salesCount: string = 'SALES_COUNT';
-    export const salesReward: string = 'SALES_REWARD';
+    export const conversionCount: string = 'CONVERSION_COUNT';
+    export const conversionTotalCommission: string = 'CONVERSION_TOTAL_COMMISSION';
     export const clickCount: string = 'CLICK_COUNT';
-    export const clickReward: string = 'CLICK_REWARD';
-    export const dailySalesCount: string = 'DAILY_SALES_COUNT';
+    export const clickTotalCommission: string = 'CLICK_TOTAL_COMMISSION';
 }
 
 /**
