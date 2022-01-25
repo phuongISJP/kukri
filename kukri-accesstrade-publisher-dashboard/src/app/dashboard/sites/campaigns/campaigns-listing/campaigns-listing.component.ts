@@ -3,6 +3,7 @@ import { Item, ItemGroup } from 'src/app';
 import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription, affiliationStatus } from '../../../../shared/constants';
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
     SiteService,
@@ -24,6 +25,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     isFailed: boolean;
 
     fastestGrowingCampaigns: Campaign[];
+    topCampaigns: Campaign[];
     affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
@@ -58,9 +60,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.campaignService.listfastestGrowingCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
-                ( campaigns: Campaign[] ) => {
-                    this.fastestGrowingCampaigns = campaigns;
+        var siteId = this.siteService.getCurrentSiteId();
+        forkJoin( [this.campaignService.listfastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId )]
+        ).subscribe( data => {
+                    this.fastestGrowingCampaigns = data[0];
+                    this.topCampaigns = data[1];
                     let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                     item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
                     new Item('Books/Media', 'Books/Media'),
@@ -129,7 +133,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.recommendedCampaigns = [
             new CampaignGroup( campaignGroupName.featureCampaign, this.createTestCampaignsBy( 4 ) ),
             new CampaignGroup( campaignGroupName.fastestCampaign, this.fastestGrowingCampaigns ),
-            new CampaignGroup( campaignGroupName.TopCampaign, this.createTestCampaignsBy( 6 ) ),
+            new CampaignGroup( campaignGroupName.TopCampaign, this.topCampaigns )
         ];
         this.campaignSingleGroups = [
             new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ), campaignTabDescription.available ),

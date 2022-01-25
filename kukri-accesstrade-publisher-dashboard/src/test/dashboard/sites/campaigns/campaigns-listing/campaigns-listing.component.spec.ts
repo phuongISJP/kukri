@@ -8,6 +8,7 @@ import { Campaign, Item } from 'src/app';
 
 class MockCampaignService {
     listfastestGrowingCampaigns() {};
+    listTopCampaigns() {};
 }
 
 class MockPublisherAccountService {
@@ -59,7 +60,7 @@ describe('CampaignsListingComponent', () => {
               publisherAccountService );
     }));
 
-  it( 'Method ngOnInit SHOULD call listfastestGrowingCampaigns and set values WHEN API call is successful', () => {
+  it( 'Method ngOnInit SHOULD call correct methods and set values WHEN API call is successful', () => {
       // given
       const currentSiteId: number = 2;
       const campaignID = 15;
@@ -67,6 +68,8 @@ describe('CampaignsListingComponent', () => {
       const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listfastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
 
@@ -76,6 +79,7 @@ describe('CampaignsListingComponent', () => {
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
       expect( mockCampaignService.listfastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
   });
@@ -84,8 +88,13 @@ describe('CampaignsListingComponent', () => {
       // given
       const currentSiteId: number = 2;
       const error = new Error();
+      const campaignID = 15;
+      const campaignName = "Test campaign";
+      const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listfastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
+      spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
 
@@ -95,9 +104,8 @@ describe('CampaignsListingComponent', () => {
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
       expect( mockCampaignService.listfastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
   });
 });
-
-
