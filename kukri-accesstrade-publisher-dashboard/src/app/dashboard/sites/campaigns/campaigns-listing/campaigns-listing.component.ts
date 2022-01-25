@@ -1,9 +1,11 @@
 import { Component } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription } from '../../../../shared/constants';
+import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription, affiliationStatus } from '../../../../shared/constants';
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
+    CampaignService,
+    SiteService,
     CampaignTabService,
     LocalStorageService,
     PublisherAccountService
@@ -17,9 +19,11 @@ import {
 export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
+    fastestGrowingCampaigns: Campaign[];
     keyword: string;
-    isLoading: boolean;
+    isLoading: boolean = false;
     isFailed: boolean;
+    affiliationStatus: any = affiliationStatus;
 
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
@@ -39,6 +43,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
     constructor(
+        private campaignService: CampaignService,
+        private siteService: SiteService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
@@ -46,10 +52,23 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     ngOnInit() {
-        this.createCampaignTabItems();
-        this.selectedTabName = campaignTabName.recommended;
-        this.campaignTabDescription = campaignTabDescription.available;
-        this.initializeCampaigns();
+        this.isLoading = true;
+        this.campaignService.listfastestGrowingCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
+                ( campaigns: Campaign[] ) => {
+                    this.campaigns = campaigns;
+                    this.fastestGrowingCampaigns = campaigns;
+                    this.createCampaignTabItems();
+                    this.selectedTabName = campaignTabName.recommended;
+                    this.campaignTabDescription = campaignTabDescription.available;
+                    this.initializeCampaigns();
+                    this.isFailed = false;
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                }
+            );
     }
 
     countSelectedCheckBox( index: number ) {
@@ -94,7 +113,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.hasMultipleCampaignGroup = true;
         this.recommendedCampaigns = [
             new CampaignGroup( campaignGroupName.featureCampaign, this.createTestCampaignsBy( 4 ) ),
-            new CampaignGroup( campaignGroupName.fastestCampaign, this.createTestCampaignsBy( 3 ) ),
+            new CampaignGroup( campaignGroupName.fastestCampaign, this.fastestGrowingCampaigns ),
             new CampaignGroup( campaignGroupName.TopCampaign, this.createTestCampaignsBy( 6 ) ),
         ];
         this.campaignSingleGroups = [
@@ -116,6 +135,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             testCampaign.affiliatedDate = new Date( '2018-01-01' );
             testCampaign.appliedDate = new Date( '2018-02-09' );
             testCampaign.rejectedDate = new Date( '2018-06-06' );
+            testCampaign.affiliationStatus = affiliationStatus.unaffiliated;
             testDataCampaigns.push( testCampaign )
         }
         return testDataCampaigns;
