@@ -46,7 +46,7 @@
                 <h6 ><span style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}})</span></h6>
                 <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && campaignConversionsPending">
                     <ul>
-                        <li><a href="javascript:void(0);"
+                        <li class="text-primary sum-amount"><a href="javascript:void(0);"
                                 (click)="showPopupRewardPendingDetails()">{{campaignConversionsPending.totalReward | thousandsSeparator}}</a></li>
                         <li>
                             <div class="separator">
