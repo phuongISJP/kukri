@@ -1,5 +1,5 @@
 <form role="form" class="form-horizontal ng-pristine ng-valid">
-<div *ngIf="isFailed" class="alert alert-danger">"Failed to show campaign. Please try again.</div>
+<alert [alertClassName]="'alert-danger'" [autoHide]="false" [alertSwitch]="alertSwitch" [messages]="errorMessage"></alert>
 <div class="row">
     <div class="col-md-7 col-xs-12">
         <table class="table">
@@ -20,8 +20,8 @@
         </table>
     </div>
     <div class="form-group col-md-7 col-xs-12 text-right">
-        <button class="btn btn-danger" routerLink="/istools/featured-campaign/detail/{{selectedCountryCode}}">Cancel</button>
-        <button class="btn btn-success margin-left-5" (click)="upsertFeaturedCampaign()">Update</button>
+        <button class="btn btn-danger" type="button" (click)="moveDetailPage($event)">Cancel</button>
+        <button class="btn btn-success margin-left-5" type="button" (click)="upsertFeaturedCampaign()">Update</button>
     </div>
 </div>
 </form>

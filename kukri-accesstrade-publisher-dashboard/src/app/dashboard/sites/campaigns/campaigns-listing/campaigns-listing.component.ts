@@ -19,20 +19,25 @@ import {
 export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignTab: any = campaignTab;
     campaigns: Campaign[];
-    fastestGrowingCampaigns: Campaign[];
     keyword: string;
-    isLoading: boolean = false;
+    isLoading: boolean;
     isFailed: boolean;
-    affiliationStatus: any = affiliationStatus;
 
+    fastestGrowingCampaigns: Campaign[];
+    affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
     countSelectedCampaign = 0;
-    selectedCategories: ItemGroup[] = [];
+    campaignCategories: ItemGroup[] = [];
+    campaignTypes: ItemGroup[] = [];
+    countries: ItemGroup[] = [];
     selectedTabName = '';
     hasMultipleCampaignGroup = true;
     recommendedCampaigns: CampaignGroup[] = [];
     campaignSingleGroups: CampaignGroup[] = [];
+    selectedCampaignCategories: Item[] = [];
+    selectedCampaignTypes: Item[] = [];
+    selectedCountries: Item[] = [];
 
     campaignTabs: Item[];
     campaignTabDescription: string = '';
@@ -55,8 +60,18 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.isLoading = true;
         this.campaignService.listfastestGrowingCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
                 ( campaigns: Campaign[] ) => {
-                    this.campaigns = campaigns;
                     this.fastestGrowingCampaigns = campaigns;
+                    let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
+                    item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
+                    new Item('Books/Media', 'Books/Media'),
+                    new Item('Clothing/Apparel', 'Clothing/Apparel'),
+                    new Item('Computer & Electronics', 'Computer & Electronics')];
+                    this.campaignCategories = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
+                    new ItemGroup('EDUCATION', 'EDUCATION'),
+                    new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
+                    this.campaignTypes = [new ItemGroup('CPA', 'CPA'), new ItemGroup('CPC', 'CPC'),
+                        new ItemGroup('CPL', 'CPL'), new ItemGroup('CPS', 'CPS')];
+                    this.countries = [new ItemGroup('Indonesia', 'Indonesia'), new ItemGroup('Thailand', 'Thailand'), new ItemGroup('Vietnam', 'Vietnam')];
                     this.createCampaignTabItems();
                     this.selectedTabName = campaignTabName.recommended;
                     this.campaignTabDescription = campaignTabDescription.available;
@@ -139,5 +154,20 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             testDataCampaigns.push( testCampaign )
         }
         return testDataCampaigns;
+    }
+
+    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
+        this.selectedCampaignCategories = selectedCampaignCategories;
+    }
+
+    onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {
+        this.selectedCampaignTypes = selectedCampaignTypes;
+    }
+
+    onCountryChanged( selectedCountries: ItemGroup[] ) {
+        this.selectedCountries = selectedCountries;
+    }
+
+    search() {
     }
 }

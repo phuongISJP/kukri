@@ -1,11 +1,11 @@
 export class FeaturedCampaign {
 
-    order: number;
+    index: number;
     campaignId: number;
     campaignName: string = '';
 
-    constructor( order: number, campaignId: number, campaignName: string ) {
-        this.order = order;
+    constructor( index: number, campaignId: number, campaignName: string ) {
+        this.index = index;
         this.campaignId = campaignId;
         this.campaignName = campaignName;
     }

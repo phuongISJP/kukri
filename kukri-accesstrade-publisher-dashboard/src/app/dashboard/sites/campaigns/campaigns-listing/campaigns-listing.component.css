@@ -90,8 +90,8 @@ ul li a:hover {
     line-height: 20px;
     color:#777777;
     font-size: 12px;
-    width:164px; /* or whatever width you want. */
-    max-width:60px; /* or whatever width you want. */
+    width:164px;
+    max-width:60px;
     display: inline-block;
 }
 
