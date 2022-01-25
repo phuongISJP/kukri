@@ -1,0 +1,56 @@
+<alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+<ng-container *ngIf="campaignBudgets && isPermissibleToEdit">
+    <div class="col-sm-10 text-bold pd20">
+        <h4 class="text-uppercase">BUDGET: [{{campaignId}}] {{campaignName}}</h4>
+    </div>
+    <div class="col-sm-2 right pd20">
+        <button *ngIf="isPermissibleToEdit" routerLink="/istools/campaign-budget/new/{{campaignId}}" class="btn btn-success">New budget</button>
+    </div>
+    <hr class="clear">
+    <div class="ml20 mb20">
+        <div class="col-sm-1 text-bold text-left">Period</div>
+        <div class="col-sm-2 text-right mb20">
+            <input daterangepicker name="monthRangePicker" class="form-control" [options]="monthRangePicker.options" [ngModel]="monthRangePicker.range" (selected)="onMonthRangeSelected($event)" />
+        </div>
+        <div class="col-md-1 control-label mt20-xs">
+            <button class="btn btn-success w100-xs" type="button" (click)="showCampaignBudget()">Search</button>
+        </div>
+    </div>
+    <div *ngIf="campaignBudgets.length == 0" class="clear ml20 mb20">
+        No data is available at this moment.
+    </div>
+    <table *ngIf="campaignBudgets.length > 0" class="table-bordered table-striped table-condensed col-xs-20 col-sm-10 ml20 mb20">
+        <thead>
+            <tr role="row">
+                <th class="pdl15">ID</th>
+                <th class="pdl15">Month</th>
+                <th class="pdl15">Name</th>
+                <th class="pdl15">Type</th>
+                <th class="pdl15">Cap</th>
+                <th class="pdl15">Progress</th>
+                <th class="pdl15">Send alert email</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let campaignBudget of campaignBudgets" role="row">
+                <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.id}}</a></td>
+                <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.month}}</a></td>
+                <td class="pdl15"><a href="#/istools/campaign-budget/detail/{{campaignId}}/{{campaignBudget.id}}">{{campaignBudget.name}}</a></td>
+                <td class="pdl15">{{campaignBudget.type}}</td>
+                <td *ngIf="campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | number | currency:campaignBudget.currencyCode}}</td>
+                <td *ngIf="!campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | number}}</td>
+                <td class="pdl15">{{campaignBudget.progress}}%</td>
+                <td class="pdl15">
+                    <span *ngIf="campaignBudget.status == 'ENABLE'" class="badge badge-success">{{campaignBudget.status}}</span>
+                    <span *ngIf="campaignBudget.status == 'DISABLE'" class="badge badge-danger">{{campaignBudget.status}}</span>
+                </td>
+                <td class="text-center">
+                    <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-primary fa fa-pencil icon ml5" title="Edit" routerLink="/istools/campaign-budget/edit/{{campaignId}}/{{campaignBudget.id}}"></button>
+                    <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-danger ion ion-trash-b icon ml5" title="Delete" (click)="confirmDeletion(campaignBudget.id)"></button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisible"></at-popup>
+<loader [isLoaderVisible]="isLoading"></loader>

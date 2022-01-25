@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import {
     apiParamSeparator,
+    campaignBudgetPath,
     campaignInfluencersIntegrationSettingPath,
     campaignNameAndCountryCodePath,
     campaignNamePath,
@@ -19,6 +20,8 @@ import { Observable, throwError } from "rxjs";
 import { ApiService } from "./api.service";
 import {
     BrandBiddingSettingsDetails,
+    CampaignBudget,
+    CampaignBudgetCreationRequest,
     CampaignNameAndCountryCode,
     Item,
     ReferralCampaignSettingModel,
@@ -163,6 +166,86 @@ export class CampaignService {
     upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], cities: string[], detectionStatus: boolean): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
                 { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: detectionStatus });
+    }
+
+    /**
+     * Creates new campaign budget via Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {CampaignBudget} campaignBudget
+     *          the budget of the given campaign
+     * @return {Observable<any>} the number of inserted count
+     */
+    insertCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
+        const request: CampaignBudgetCreationRequest = new CampaignBudgetCreationRequest(
+                campaignId, campaignBudget.name, campaignBudget.month, campaignBudget.type,
+                campaignBudget.cap, campaignBudget.status, campaignBudget.emailSenderLimit );
+        return this.apiService.postDataAndExtractDataWithStatus( campaignBudgetPath, request );
+    }
+
+    /**
+     * Updates a campaign budget via Gurkha API.
+     * @param {number} campaignId
+     *          the ID of the given campaign
+     * @param {CampaignBudget} campaignBudget
+     *          the budget of the given campaign
+     * @return {Observable<any>} the ID of new campaign budget
+     */
+    updateCampaignBudget( campaignId: number, campaignBudget: CampaignBudget ): Observable<any> {
+        return this.apiService.putDataAndExtractDataWithStatus( campaignBudgetPath, 
+            { id: campaignBudget.id, campaignId: campaignId, budgetName: campaignBudget.name,
+                month: campaignBudget.month, type: campaignBudget.type, cap: campaignBudget.cap,
+                status: campaignBudget.status, emailSenderLimit: campaignBudget.emailSenderLimit } );
+    }
+
+    /**
+     * Gets a campaign budget from Gurkha API.
+     * @param budgetId
+     *          the ID of given campain budget
+     * @return {Observable<CampaignBudget>} by budget ID
+     */
+    getCampaignBudget( budgetId: number ): Observable<CampaignBudget> {
+        return this.apiService.getData( `${campaignBudgetPath}/${budgetId}` );
+    }
+
+    /**
+     * Gets the campaign budgets by parameters from Gurkha API.
+     * @param campaignId
+     *          the ID of given campain
+     * @param fromMonth
+     *          the given from month
+     * @param toMonth
+     *          the given to month
+     * @return {Observable<CampaignBudget[]>} by parameters
+     */
+    getCampaignBudgets( campaignId: number, fromMonth: string, toMonth: string ): Observable<CampaignBudget[]> {
+        const parameters: string[] = [
+            `campaignId=${campaignId}`,
+            `fromTargetMonth=` + this.encodeURIComponent( fromMonth ),
+            `toTargetMonth=` + this.encodeURIComponent( toMonth )
+        ];
+        return this.apiService.getData( `${campaignBudgetPath}?${parameters.join( apiParamSeparator )}` );
+    }
+
+    /**
+     * Deletes a campaign budget with Gurkha API.
+     * @param budgetId
+     *          the ID of given campaign budget
+     * @return {Observable<boolean>}
+     */
+    deleteCampaignBudget( budgetId: number ): Observable<boolean> {
+        return this.apiService.deleteData( `${campaignBudgetPath}/${budgetId}` );
+    }
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    encodeURIComponent( str: string ): string {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        });
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

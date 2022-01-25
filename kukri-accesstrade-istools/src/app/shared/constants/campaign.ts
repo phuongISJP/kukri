@@ -19,3 +19,5 @@ export const brandBiddingDetectionSettingPath: string = "/v1/staff/campaigns/bra
 export const upsertBrandBiddingDetectionSettingPath: string = "/v1/staff/campaigns/brand-bidding-detection/upsert";
 
 export const campaignNameAndCountryCodePath: string = "/v1/staff/campaigns/name-country-code";
+
+export const campaignBudgetPath = "/v1/staff/campaign/budget";
