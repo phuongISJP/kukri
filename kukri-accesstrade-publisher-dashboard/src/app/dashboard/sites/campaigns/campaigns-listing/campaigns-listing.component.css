@@ -90,9 +90,8 @@ ul li a:hover {
     line-height: 20px;
     color:#777777;
     font-size: 12px;
-    width:164px;
-    max-width:60px;
     display: inline-block;
+    height: 20px;
 }
 
 .campaign-block .campaign-name {
@@ -100,7 +99,7 @@ ul li a:hover {
     text-decoration: none;
     font-weight: 500;
     color: inherit;
-    height: 90px;
+    height: 60px;
 }
 
 .row .reward-value{
