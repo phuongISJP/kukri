@@ -10,6 +10,7 @@ export class DetailsTabComponent {
 
     featuredCampaigns: FeaturedCampaign[] = [];
     selectedCountryCode: string = "";
+    isEdit = false;
 
     constructor( protected router: Router ) {
     }

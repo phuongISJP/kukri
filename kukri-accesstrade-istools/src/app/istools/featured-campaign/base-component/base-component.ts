@@ -26,6 +26,7 @@ export class BaseComponent implements OnInit {
     prefixErrorMessage: string = 'Failed to show the featured campaigns. Please try again.';
     errorMessage: string = '';
     isLoading: boolean = false;
+    isEdit: boolean = false;
 
     activeCountries: Country[] = [];
     selectedCountryCode: string = '';
@@ -47,7 +48,8 @@ export class BaseComponent implements OnInit {
         this.isLoading = true;
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
-                if ( hasPermission ) {
+                // if ( hasPermission ) {
+                this.isEdit = hasPermission;
                     this.route.queryParams.subscribe( params => {
                         this.selectedCountryCode = params.countryCode;
                     } );
@@ -72,10 +74,10 @@ export class BaseComponent implements OnInit {
                                 this.isLoading = false;
                             }
                         );
-                } else {
-                    this.handleError( this.prefixErrorMessage );
-                    this.isLoading = false;
-                }
+                // } else {
+                // this.handleError( this.prefixErrorMessage );
+                // this.isLoading = false;
+                // }
             },
             ( error: HttpErrorResponse ) => {
                 this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
@@ -129,6 +131,10 @@ export class BaseComponent implements OnInit {
 
         if ( this.tabContent == 'edit' ) {
             ( componentRef.instance ).isUpsert = true;
+        }
+
+        if ( this.tabContent == 'detail' ) {
+            ( componentRef.instance ).isEdit = this.isEdit;
         }
     }
 
