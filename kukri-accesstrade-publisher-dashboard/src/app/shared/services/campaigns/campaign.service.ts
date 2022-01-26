@@ -44,7 +44,7 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/recommended?limit=1000&page=1`);
     }
 
-    listfastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
+    listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/fastest-growing` );
     }
 
