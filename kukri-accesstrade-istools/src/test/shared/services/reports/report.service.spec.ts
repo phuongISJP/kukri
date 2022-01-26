@@ -193,7 +193,7 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
-  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses', () => {
+  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses do not contain pending for merchant payment', () => {
       // given
       const selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
                                            new Checkbox( 'Approved', true ),
@@ -2215,6 +2215,7 @@ describe('ReportService Test', () => {
         siteReportConditionsForDownload.conversionStatuses = expectedParameters;
         siteReportConditionsForDownload.publisherAgencyId = publisherAgencyId;
         siteReportConditionsForDownload.publisherType = selectedPublisherType;
+        siteReportConditionsForDownload.isPendingForMerchantPayment = false;
 
         spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );

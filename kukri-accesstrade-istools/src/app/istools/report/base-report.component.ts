@@ -8,7 +8,8 @@ import {
     ItemGroup,
     PopupConfiguration,
     Report,
-    ReportConditions
+    ReportConditions,
+    PendingForMerchantPaymentConfiguration
 } from '../../shared/models';
 import {
     campaignElementId,
@@ -63,7 +64,6 @@ import { Response } from "@angular/http";
 import { env } from "../../../environments/environment";
 import { forkJoin, Observable } from "rxjs";
 import { CountryService } from "../../shared/services/common/country.service";
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 export class BaseReportComponent<M, C extends ReportConditions> {
 
@@ -548,5 +548,26 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             ( globalCountryCode: string ) => {
                 this.globalCountryCode = globalCountryCode;
             });
+    }
+
+    setConversionStatuses() {
+        const statuses = Object.assign([], this.conversionStatus);
+        this.countriesHasPendingForMerchantPayment.some(item => {
+            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment)
+                return true;
+        }) ? statuses.push(conversionStatus.pendingForMerchantPayment) : statuses;
+        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
+    }
+
+    changeConversionStatusAndPublisherType() {
+        this.setPublisherType();
+        this.setConversionStatuses();
+    }
+
+    initConversionStatuses() {
+        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
+            this.countriesHasPendingForMerchantPayment = response;
+            this.setConversionStatuses();
+        });
     }
 }

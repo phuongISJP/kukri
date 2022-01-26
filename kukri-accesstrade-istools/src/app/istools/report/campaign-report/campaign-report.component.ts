@@ -138,25 +138,5 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
     }
 
     
-    setConversionStatuses() {
-        const statuses = Object.assign([], this.conversionStatus);
-        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
-            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
-                statuses.push(conversionStatus.pendingForMerchantPayment);
-            }
-        })
-        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
-    }
-
-    changeConversionStatusAndPublisherType() {
-        this.setPublisherType();
-        this.setConversionStatuses();
-    }
-
-    initConversionStatuses() {
-        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
-            this.countriesHasPendingForMerchantPayment = response;
-            this.setConversionStatuses();
-        });
-    }
+    
 }

@@ -165,26 +165,4 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
             this.isShowDownloadConfirmationPopup = false;
         }
     }
-
-    setConversionStatuses() {
-        const statuses = Object.assign([], this.conversionStatus);
-        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
-            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
-                statuses.push(conversionStatus.pendingForMerchantPayment);
-            }
-        })
-        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
-    }
-
-    changeConversionStatusAndPublisherType() {
-        this.setPublisherType();
-        this.setConversionStatuses();
-    }
-
-    initConversionStatuses() {
-        this.countryService.getPendingForMerchantPayment().subscribe((response: any[]) => {
-            this.countriesHasPendingForMerchantPayment = response;
-            this.setConversionStatuses();
-        });
-    }
 }

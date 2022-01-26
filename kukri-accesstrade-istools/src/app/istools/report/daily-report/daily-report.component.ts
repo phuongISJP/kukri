@@ -132,26 +132,4 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.getTableOption();
         this.drawTable();
     }
-
-    setConversionStatuses() {
-        const statuses = Object.assign([], this.conversionStatus);
-        this.countriesHasPendingForMerchantPayment.forEach((item: PendingForMerchantPaymentConfiguration) => {
-            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
-                statuses.push(conversionStatus.pendingForMerchantPayment);
-            }
-        })
-        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
-    }
-
-    changeConversionStatusAndPublisherType() {
-        this.setPublisherType();
-        this.setConversionStatuses();
-    }
-
-    initConversionStatuses() {
-        this.countryService.getPendingForMerchantPayment().subscribe((response: any[]) => {
-            this.countriesHasPendingForMerchantPayment = response;
-            this.setConversionStatuses();
-        });
-    }
 }
