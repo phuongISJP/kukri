@@ -184,7 +184,7 @@
                             <th class="text-center">
                                 <div class="ui-checkbox ui-checkbox-success">
                                     <label class="ui-checkbox-inline">
-                                        <input [checked]="isChecked" type="checkbox" (change)="checkUncheckAll($event)">
+                                        <input [checked]="isChecked" [disabled]="payments?.length == 0" type="checkbox" (change)="checkUncheckAll($event)">
                                         <span></span>
                                     </label>
                                 </div>
