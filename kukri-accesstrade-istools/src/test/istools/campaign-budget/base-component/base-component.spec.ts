@@ -13,6 +13,7 @@ import {
 import { BaseComponent } from 'src/app/istools/campaign-budget/base-component';
 import { Response, ResponseOptions } from "@angular/http";
 
+
 class MockActivatedRoute {
     params: Observable<Params> = null;
 };
@@ -50,6 +51,14 @@ class MockMomentService {
     }
 
     getMonthToday(): string {
+        return null;
+    }
+
+    getMomentDate( date: string ): any {
+        return null;
+    }
+
+    formatMonth( momentDate: any, monthFormat: string ): string {
         return null;
     }
 };
@@ -323,10 +332,14 @@ describe( 'BaseComponent Test', () => {
         const displayCampaignBudgetTypeName = 'Conversion count';
         const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, 0 );
         const budgetType: ItemGroup = new ItemGroup( displayCampaignBudgetTypeName, type );
+        const budgetDate = moment( '2021-12-01' );
+        const budgetMonth = 'Dev 2021';
 
         spyOn( mockCampaignService, 'getCampaignBudget' ).and.returnValue( of( campaignBudget ) );
         spyOn( underTest, 'getCampaignBudgetTypeName' ).and.returnValue( displayCampaignBudgetTypeName );
         spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
+        spyOn( mockMomentService, 'getMomentDate' ).and.returnValue( budgetDate );
+        spyOn( mockMomentService, 'formatMonth' ).and.returnValue( budgetMonth );
         underTest.budgetId = budgetId;
         underTest.isEdit = true;
         underTest.errorMessage = expectedErrorMessage;
@@ -338,12 +351,15 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignBudget ).toBe( campaignBudget );
         expect( underTest.campaignBudget.emailSenderLimit ).toBeNull();
         expect( underTest.campaignBudgetTypeName ).toBe( '' );
+        expect( underTest.budgetMonth ).toBe( budgetMonth );
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.errorMessage ).toBe( '' );
 
         expect( mockCampaignService.getCampaignBudget ).toHaveBeenCalledWith( budgetId );
         expect( underTest.getCampaignBudgetTypeName ).toHaveBeenCalledWith( type );
         expect( underTest.onBudgetTypeChanged ).toHaveBeenCalledWith( budgetType );
+        expect( mockMomentService.getMomentDate ).toHaveBeenCalledWith( '2021-12-01' );
+        expect( mockMomentService.formatMonth ).toHaveBeenCalledWith( budgetDate, mockMomentService.longMonthFormat );
     });
 
     it( 'Method getCampaignBudget SHOULD call handleError method WHEN budgetId is not undefined and getCampaignBudget method throws an exception', () => {
@@ -418,11 +434,9 @@ describe( 'BaseComponent Test', () => {
                 today, 0, -330, 'MMM YYYY' );
     });
 
-    it( 'Method setMonthPicker SHOULD call correct method WHEN isNew flag is false and isEdit flag is true', () => {
+    it( 'Method setMonthPicker SHOULD not call methods WHEN isNew flag is false', () => {
         // given
-        underTest.campaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
         underTest.isNew = false;
-        underTest.isEdit = true;
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
         spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
 
@@ -430,8 +444,7 @@ describe( 'BaseComponent Test', () => {
         underTest.setMonthPicker();
 
         // then
-        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalledWith( 
-                '2021-12-01', 0, -330, 'MMM YYYY' );
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).not.toHaveBeenCalled();
         expect( mockMomentService.getDateToday ).not.toHaveBeenCalled();
     });
 

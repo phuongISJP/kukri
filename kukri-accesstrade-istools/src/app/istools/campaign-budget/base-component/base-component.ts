@@ -115,6 +115,9 @@ export class BaseComponent implements OnInit {
                         if ( this.campaignBudget.emailSenderLimit == 0 ) {
                             this.campaignBudget.emailSenderLimit = null;
                         }
+                        this.budgetMonth = this.momentService.formatMonth( 
+                                this.momentService.getMomentDate( this.campaignBudget.month + '-' + this.firstDay),
+                                this.momentService.longMonthFormat );
                     } else {
                         this.campaignBudgetTypeName = campaignBudgetTypeName;
                     }
@@ -153,16 +156,13 @@ export class BaseComponent implements OnInit {
 
     setMonthPicker(): void {
         if ( this.isNew ) {
-            this.budgetMonth = this.momentService.getDateToday();
-        } else if ( this.isEdit ) {
-            this.budgetMonth = this.campaignBudget.month + '-' + this.firstDay;
+            this.monthPicker = this.dateRangePickerService.generateDateSinglePickerOptions(
+                this.momentService.getDateToday(),
+                this.previousDateAvailable,
+                this.nextDateAvailable,
+                this.momentService.longMonthFormat
+            );
         }
-        this.monthPicker = this.dateRangePickerService.generateDateSinglePickerOptions(
-            this.budgetMonth,
-            this.previousDateAvailable,
-            this.nextDateAvailable,
-            this.momentService.longMonthFormat
-        );
     }
 
     onBudgetTypeChanged( selectedBudgetType: ItemGroup ): void {
