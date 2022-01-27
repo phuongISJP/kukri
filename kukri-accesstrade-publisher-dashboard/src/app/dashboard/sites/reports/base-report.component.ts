@@ -279,7 +279,7 @@ export class BaseReportComponent {
     }
 
     initConversionStatus() {
-        this.countryService.hasAprrovedAndPendingForMerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment => {
+        this.countryService.isPendingFormerchantPayment().subscribe(isPendingAndApprovedForMerchantPayment => {
             this.isPendingAndApprovedForMerchantPayment = isPendingAndApprovedForMerchantPayment;
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.all));
             this.conversionStatuses.push(new ItemGroup(this.conversionStatus.approved));

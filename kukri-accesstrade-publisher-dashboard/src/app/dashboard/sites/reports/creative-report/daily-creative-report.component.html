@@ -13,25 +13,8 @@
               <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" readonly="readonly" />
             </div>
             <label class="col-md-2 control-label">{{"Conversion status" | translate}}</label>
-            <div class="col-md-3 control-label">
-              <div class="ui-radio ui-radio-success text-left">
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.all}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"ALL" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"PENDING" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"APPROVED" | translate}}</span>
-                </label>
-                <label class="ui-radio-inline">
-                  <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
-                  <span>{{"REJECTED" | translate}}</span>
-                </label>
-              </div>
+            <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
             </div>
           </div>
         </div>
