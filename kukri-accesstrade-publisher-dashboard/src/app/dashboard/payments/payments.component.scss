@@ -75,7 +75,7 @@ ul .title-item{
 .available-payments{
     text-align: right;
 }
-.summary{
+.summary-withdraw{
     text-align: right;
 }
 @media screen and (max-width: 990px) {
@@ -83,7 +83,7 @@ ul .title-item{
         align-items: center;
         width: 190px;
     }
-    .summary{
+    .summary-withdraw{
         float: left;
         text-align: left;
     }
@@ -130,4 +130,37 @@ ul .title-item{
 }
 ul li.sum-amount{
     font-size: 14px;
+}
+.title-header{
+    float:left;
+    padding: 0 8px;
+}
+.summary-withdraw{
+    float:left;
+    width: 300px;
+    padding: 0 8px;
+}
+.summary-minimum{
+    float:left;
+    width: 260px;
+    padding: 0 8px;
+}
+.summary{
+    float: right;
+}
+@media screen and (max-width: 990px){
+    .title-header{
+        padding: 0 8px;
+    }
+    .summary-withdraw{
+        padding: 0 8px;
+        width: 100%;
+    }
+    .summary-minimum{
+        padding: 0 8px;
+        width: 100%;
+    }
+    .summary{
+        float: none;
+    }
 }

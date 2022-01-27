@@ -179,8 +179,52 @@ export class PaymentsComponent {
     }
 
     showPopupRewardPendingDetails() {
-        const dialogRef = this.dialog.open(RewardPendingDetailsComponent);
-        dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
+        if(this.campaignConversionsPending.totalReward){
+            const dialogRef = this.dialog.open(RewardPendingDetailsComponent);
+            dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
+        }
+    }
+
+    showPopupRewardPendingMerchantPaymentDetails() {
+        if(this.paymentSummary.rewardPendingMerchantPayment){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
+    }
+
+    showPopupRewardPendingInvoiceConfirmationDetails() {
+        if(this.paymentSummary.rewardPendingInvoiceConfirmation){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
+    }
+
+    showPopupBalanceForwardedFromDetails() {
+        if(this.paymentSummary.balanceForwardedFrom){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
+    }
+
+    showPopupRewardApprovedLastMonthDetails() {
+        if(this.paymentSummary.rewardApprovedLastMonth){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
+    }
+
+    showPopupRewardProcessedPaymentDetails() {
+        if(this.paymentSummary.rewardProcessedPayment){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
+    }
+
+    showPopupRewardPaidThisMonthDetails() {
+        if(this.paymentSummary.rewardPaidThisMonth){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
+    }
+
+    showPopupBalanceForwardingToNextMonthDetails() {
+        if(this.paymentSummary.balanceForwardingToNextMonth){
+            this.dialog.open(RewardPendingDetailsComponent);
+        }
     }
 
     getProgressBarClass(): any {
