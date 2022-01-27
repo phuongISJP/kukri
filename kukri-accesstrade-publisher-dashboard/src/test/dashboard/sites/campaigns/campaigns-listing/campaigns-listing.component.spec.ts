@@ -7,7 +7,7 @@ import { LocalStorageService } from 'src/app/shared/services/common/local-storag
 import { Campaign, Item } from 'src/app';
 
 class MockCampaignService {
-    listfastestGrowingCampaigns() {};
+listFastestGrowingCampaigns() {};
     listTopCampaigns() {};
 }
 
@@ -67,7 +67,7 @@ describe('CampaignsListingComponent', () => {
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-      spyOn( mockCampaignService, 'listfastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
 
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
@@ -78,7 +78,7 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-      expect( mockCampaignService.listfastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listFastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
@@ -92,7 +92,7 @@ describe('CampaignsListingComponent', () => {
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-      spyOn( mockCampaignService, 'listfastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
+      spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
 
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
@@ -103,7 +103,7 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-      expect( mockCampaignService.listfastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listFastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );

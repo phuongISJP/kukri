@@ -114,7 +114,7 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
-    it( 'Method listfastestGrowingCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
+    it( 'Method listFastestGrowingCampaigns SHOULD call correct API request and returncorrect data WHEN called', () => {
         // given
         const siteId = 1;
         const testCampaign: Campaign = new Campaign( 1, 'test' );
@@ -129,7 +129,7 @@ describe( 'CampaignService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listfastestGrowingCampaigns(siteId);
+        const actual = underTest.listFastestGrowingCampaigns(siteId);
 
         // then
         actual.subscribe( value => {
