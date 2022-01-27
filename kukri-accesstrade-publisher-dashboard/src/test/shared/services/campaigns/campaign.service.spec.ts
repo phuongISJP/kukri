@@ -114,7 +114,7 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
-    it( 'Method listFastestGrowingCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
+    it( 'Method listFastestGrowingCampaigns SHOULD call correct API request and returncorrect data WHEN called', () => {
         // given
         const siteId = 1;
         const testCampaign: Campaign = new Campaign( 1, 'test' );
