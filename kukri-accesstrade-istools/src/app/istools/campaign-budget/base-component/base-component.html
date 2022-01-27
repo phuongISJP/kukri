@@ -1,10 +1,10 @@
-<alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
 <form *ngIf="campaignBudget" #campaignBudgetform="ngForm" class="form-horizontal ng-pristine ng-valid">
     <div class="pd20">
         <h4 class="text-uppercase" *ngIf="isNew">BUDGET > NEW: [{{campaignId}}] {{campaignName}}</h4>
         <h4 class="text-uppercase" *ngIf="!isNew">BUDGET > EDIT: [{{campaignId}}] {{campaignName}}</h4>
     </div>
     <hr>
+    <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
     <div class="form-group col-xs-10">
         <div class="col-sm-2">
             <label class="text-bold control-label right">Name</label>
@@ -23,7 +23,7 @@
         </div>
         <div class="col-sm-6">
             <div class="col-sm-8 text-right">
-                <input *ngIf="isNew" daterangepicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date"/>
+                <input *ngIf="isNew" daterangepicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date" (selected)="onMonthSelected($event)"/>
                 <input *ngIf="isEdit" daterangepicker name="monthPicker" class="form-control" [options]="monthPicker.options" [ngModel]="monthPicker.date" readonly="readonly"/>
             </div>
         </div>
@@ -46,7 +46,7 @@
             <div class="col-sm-8 text-right">
                 <input class="form-control" type="text" name="cap" [(ngModel)]="campaignBudget.cap" pattern="\d*" maxlength="12" #capValidation="ngModel" required>
                 <p *ngIf="capValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
-                <p *ngIf="capValidation.errors?.pattern" class="text-danger text-right xsmall">Not valid numbers</p>
+                <p *ngIf="capValidation.errors?.pattern || isInvalidCap()" class="text-danger text-right xsmall">Not valid numbers</p>
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@
             <div class="col-sm-8 text-right">
                 <input class="form-control" type="text" name="emailSenderLimit" [(ngModel)]="campaignBudget.emailSenderLimit" pattern="\d*" maxlength="12" #emailSenderLimitValidation="ngModel" required>
                 <p *ngIf="campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required" class="text-danger text-right xsmall">Required</p>
-                <p *ngIf="emailSenderLimitValidation.errors?.pattern" class="text-danger text-right xsmall">Not valid numbers</p>
+                <p *ngIf="emailSenderLimitValidation.errors?.pattern || isInvalidEmailSenderLimit()" class="text-danger text-right xsmall">Not valid numbers</p>
                 <p *ngIf="campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()" class="text-danger text-right xsmall">Cap must be greater than Send alert email when ></p>
             </div>
         </div>
@@ -82,6 +82,7 @@
         </button>
         <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-success margin-left-5"
             [disabled]="nameValidation.errors?.required || !isValidBudgetName() || capValidation.invalid
+                || isInvalidCap() || isInvalidEmailSenderLimit()
                 || campaignBudget.status=='ENABLE' && emailSenderLimitValidation.errors?.required
                 || emailSenderLimitValidation.errors && !emailSenderLimitValidation.errors.required
                 || campaignBudget.status=='ENABLE' && !isValidEmailSenderLimit()"

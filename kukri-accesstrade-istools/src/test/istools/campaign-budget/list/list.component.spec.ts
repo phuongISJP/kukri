@@ -158,7 +158,6 @@ describe( 'ListComponent Test', () => {
         spyOn( mockMomentService, 'getMonthMonthsBefore' ).and.returnValue( fromMonth );
         spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( toMonth );
         spyOn( mockDateRangePickerService, 'generateMonthRangePickerOptions' ).and.returnValue( monthRangePicker );
-        spyOn( mockMomentService, 'getMomentDate' ).and.returnValue( fromMonthMoment );
 
         // when
         underTest.initMonthRangePicker();
@@ -166,14 +165,9 @@ describe( 'ListComponent Test', () => {
         // then
         expect( underTest.fromMonth ).toBe( fromMonth );
         expect( underTest.toMonth ).toBe( toMonth );
-        expect( underTest.monthRangePicker.options.maxDate ).toBe( fromMonthMoment );
-        expect( underTest.monthRangePicker.options.minDate ).toBe( fromMonthMoment );
         expect( mockMomentService.getMonthMonthsBefore ).toHaveBeenCalledWith( fromMonthsBefore );
         expect( mockMomentService.getMonthToday ).toHaveBeenCalled();
         expect( mockDateRangePickerService.generateMonthRangePickerOptions ).toHaveBeenCalledWith( fromMonth, toMonth );
-        expect( mockMomentService.getMomentDate ).toHaveBeenCalledWith( toMonth );
-        expect( mockMomentService.getMonthMonthsBefore ).toHaveBeenCalledWith( monthPeriod );
-        expect( mockMomentService.getMomentDate ).toHaveBeenCalledWith( fromMonth );
     } );
 
     it( 'Method loadCampaignBudgets SHOULD set correct data WHEN campaign budgets is found', () => {

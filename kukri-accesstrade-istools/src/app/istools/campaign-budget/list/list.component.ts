@@ -60,8 +60,6 @@ export class ListComponent extends BaseComponent {
         this.fromMonth = this.momentService.getMonthMonthsBefore( this.fromMonthsBefore );
         this.toMonth = this.momentService.getMonthToday();
         this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
-        this.monthRangePicker.options.maxDate = this.momentService.getMomentDate( this.toMonth );
-        this.monthRangePicker.options.minDate = this.momentService.getMomentDate( this.momentService.getMonthMonthsBefore( this.monthPeriod ) );
     }
 
     loadCampaignBudgets() {
