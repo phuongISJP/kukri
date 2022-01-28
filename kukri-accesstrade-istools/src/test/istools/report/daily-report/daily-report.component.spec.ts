@@ -529,72 +529,7 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
   });
-  it('Method initConversionStatuses SHOULD return correct data WHEN called', () => {
-    // Given
-    const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-    new PendingForMerchantPaymentConfiguration('MY', true),
-    new PendingForMerchantPaymentConfiguration('SG', true)
-    ]
-    spyOn(mockCountryService, 'getPendingForMerchantPayment').and.returnValue(of(pendingForMerchantConfigurations));
-    spyOn(underTest, 'setConversionStatuses').and.stub();
-
-    // when
-    underTest.initConversionStatuses();
-
-    // then
-    console.log(underTest.countriesHasPendingForMerchantPayment);
-    expect(underTest.countriesHasPendingForMerchantPayment).toBe(pendingForMerchantConfigurations);
-    expect(underTest.setConversionStatuses).toHaveBeenCalled();
-});
-
-    it('Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
-        // Given
-        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-        new PendingForMerchantPaymentConfiguration('MY', true),
-        new PendingForMerchantPaymentConfiguration('SG', true)
-        ]
-        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
-        underTest.selectedCountryCode = 'SG';
-        const expected = createConversionStatusesContainPendingForMerchantPayment();
-        spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
-
-        // when
-        underTest.setConversionStatuses();
-
-        // then
-        expect(underTest.conversionStatuses).toEqual(expected);
-    });
-
-    it('Method setConversionStatuses SHOULD return correct data WHEN the country does not have pending for merchant payment', () => {
-        // Given
-        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-        new PendingForMerchantPaymentConfiguration('MY', false),
-        new PendingForMerchantPaymentConfiguration('SG', false)
-        ]
-        underTest.countriesHasPendingForMerchantPayment = pendingForMerchantConfigurations;
-        underTest.selectedCountryCode = 'SG';
-        const expected = createConversionStatusesDoNotContainPendingForMerchantPayment();
-        spyOn(mockCheckboxService, 'initCheckboxes').and.returnValue(expected);
-
-        // when
-        underTest.setConversionStatuses();
-
-        // then
-        expect(underTest.conversionStatuses).toEqual(expected);
-    });
-
-    it('Method changeConversionStatusAndPublisherType SHOULD return correct data WHEN called', () => {
-        // Given
-        spyOn(underTest, 'setPublisherType').and.stub;
-        spyOn(underTest, 'setConversionStatuses').and.stub;
-
-        // when
-        underTest.changeConversionStatusAndPublisherType();
-
-        // then
-        expect(underTest.setPublisherType).toHaveBeenCalled();
-        expect(underTest.setConversionStatuses).toHaveBeenCalled();
-    });
+  
   function setUpSelectedSearchConditions(): void {
       underTest.conversionStatuses = [new Checkbox( 'APPROVED', true )];
       underTest.campaignTypes = [new Checkbox( 'CPA', true )];
@@ -672,14 +607,4 @@ describe('DailyReportComponent Test', () => {
           }
       })
   }
-
-    function createConversionStatusesContainPendingForMerchantPayment(): Checkbox[] {
-        return [new Checkbox(conversionStatus.approved, false), new Checkbox(conversionStatus.pending, false),
-        new Checkbox(conversionStatus.rejected, false), new Checkbox(conversionStatus.pendingForMerchantPayment, false)];
-    }
-
-    function createConversionStatusesDoNotContainPendingForMerchantPayment(): Checkbox[] {
-        return [new Checkbox(conversionStatus.approved, false), new Checkbox(conversionStatus.pending, false),
-        new Checkbox(conversionStatus.rejected, false)];
-    }
 });

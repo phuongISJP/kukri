@@ -707,7 +707,7 @@ describe( 'ConversionReportComponent Test', () => {
     });
 
     it('Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
-        // Given
+        // given
         const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
         new PendingForMerchantPaymentConfiguration('MY', true),
         new PendingForMerchantPaymentConfiguration('SG', true)
@@ -725,7 +725,7 @@ describe( 'ConversionReportComponent Test', () => {
     });
 
     it('Method setConversionStatuses SHOULD return correct data WHEN the country does not have pending for merchant payment', () => {
-        // Given
+        // given
         const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
         new PendingForMerchantPaymentConfiguration('MY', false),
         new PendingForMerchantPaymentConfiguration('SG', false)
