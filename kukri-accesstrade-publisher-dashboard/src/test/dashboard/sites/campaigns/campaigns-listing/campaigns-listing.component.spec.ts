@@ -7,8 +7,8 @@ import { LocalStorageService } from 'src/app/shared/services/common/local-storag
 import { Campaign, Item } from 'src/app';
 
 class MockCampaignService {
-listFastestGrowingCampaigns() {};
-    listTopCampaigns() {};
+    listFastestGrowingCampaigns() {}
+    listTopCampaigns() {}
 }
 
 class MockPublisherAccountService {
@@ -63,9 +63,9 @@ describe('CampaignsListingComponent', () => {
   it( 'Method ngOnInit SHOULD call correct methods and set values WHEN API call is successful', () => {
       // given
       const currentSiteId: number = 2;
-      const campaignID = 15;
+      const campaignId = 15;
       const campaignName = "Test campaign";
-      const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
+      const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
@@ -88,9 +88,9 @@ describe('CampaignsListingComponent', () => {
       // given
       const currentSiteId: number = 2;
       const error = new Error();
-      const campaignID = 15;
+      const campaignId = 15;
       const campaignName = "Test campaign";
-      const expectedCampaigns: Campaign[] = [new Campaign( campaignID, campaignName )];
+      const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
