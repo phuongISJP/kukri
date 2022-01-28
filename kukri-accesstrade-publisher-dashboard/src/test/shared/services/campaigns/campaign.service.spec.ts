@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ItemGroup, Checkbox, Item } from '../../../../app/shared/models';
+import { ItemGroup, Checkbox, Item, Campaign } from '../../../../app/shared/models';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../../../app/shared/pipes';
 import { ApiService, CampaignService } from '../../../../app/shared/services';
 
@@ -110,6 +110,30 @@ describe( 'CampaignService Test', () => {
         // then
         actual.subscribe( value => {
             expect( value ).toBeTruthy();
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+
+    it( 'Method listFastestGrowingCampaigns SHOULD call correct API request and returncorrect data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const testCampaign: Campaign = new Campaign( 1, 'test' );
+        testCampaign.imageUrl = 'imageUrl';
+        testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+        testCampaign.affiliatedDate = new Date( '2018-01-01' );
+        testCampaign.appliedDate = new Date( '2018-02-09' );
+        testCampaign.rejectedDate = new Date( '2018-06-06' );
+        testCampaign.affiliationStatus = 'NEW';
+        const expected: Campaign[] = [testCampaign];
+        const url: string = '/v1/publishers/me/sites/1/campaigns/fastest-growing';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listFastestGrowingCampaigns(siteId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
         });
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
