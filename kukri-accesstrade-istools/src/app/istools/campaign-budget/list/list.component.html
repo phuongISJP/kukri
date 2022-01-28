@@ -42,8 +42,8 @@
                 <td *ngIf="!campaignBudget.currencyCode" class="pdl15">{{campaignBudget.cap | number}}</td>
                 <td class="pdl15">{{campaignBudget.progress}}%</td>
                 <td class="pdl15">
-                    <span *ngIf="campaignBudget.status == 'ENABLE'" class="badge badge-success">{{campaignBudget.status}}</span>
-                    <span *ngIf="campaignBudget.status == 'DISABLE'" class="badge badge-danger">{{campaignBudget.status}}</span>
+                    <span *ngIf="campaignBudget.status == 'ENABLE'">Yes, When > {{campaignBudget.emailSenderLimit | number}}</span>
+                    <span *ngIf="campaignBudget.status == 'DISABLE'">No</span>
                 </td>
                 <td class="text-center">
                     <button *ngIf="isPermissibleToEdit" type="button" class="btn btn-primary fa fa-pencil icon ml5" title="Edit" routerLink="/istools/campaign-budget/edit/{{campaignId}}/{{campaignBudget.id}}"></button>
