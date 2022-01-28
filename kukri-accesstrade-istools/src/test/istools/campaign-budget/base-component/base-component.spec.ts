@@ -3,9 +3,7 @@ import { HttpErrorResponse } from "@angular/common/http";
 import { ActivatedRoute, Router, Params } from "@angular/router";
 import * as moment from 'moment';
 import { Observable, of, throwError } from 'rxjs'
-import {
-    CampaignBudget
-} from '../../../../app/shared/models/';
+import { CampaignBudget, ItemGroup } from '../../../../app/shared/models/';
 import {
     CampaignService,
     DateRangePickerService,
@@ -14,6 +12,7 @@ import {
 } from '../../../../app/shared/services/';
 import { BaseComponent } from 'src/app/istools/campaign-budget/base-component';
 import { Response, ResponseOptions } from "@angular/http";
+
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
@@ -52,6 +51,14 @@ class MockMomentService {
     }
 
     getMonthToday(): string {
+        return null;
+    }
+
+    getMomentDate( date: string ): any {
+        return null;
+    }
+
+    formatMonth( momentDate: any, monthFormat: string ): string {
         return null;
     }
 };
@@ -148,12 +155,11 @@ describe( 'BaseComponent Test', () => {
                     router );
         }) );
 
-    it( 'Method ngOnInit SHOULD call loadCampaignDetails and initPage method and set isPermissibleToEdit to true WHEN staff has permission', () => {
+    it( 'Method ngOnInit SHOULD call loadCampaignDetails method and set isPermissibleToEdit to true WHEN staff has permission', () => {
         // given
         underTest.isPermissibleToEdit = false;
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'loadCampaignDetails' ).and.stub();
-        spyOn( underTest, 'initPage' ).and.stub();
         spyOn( underTest, 'moveToListPage' ).and.stub();
 
         // when
@@ -162,7 +168,6 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( underTest.isPermissibleToEdit ).toBe( true );
         expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
-        expect( underTest.initPage ).toHaveBeenCalled();
         expect( underTest.moveToListPage ).not.toHaveBeenCalled();
     } );
 
@@ -205,7 +210,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.moveToListPage ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign id and campaign name is found and isNew flag is true', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details and call initPage method WHEN url parameter has numeric campaign id and campaign name is found and isNew flag is true', () => {
         // given
         const urlParams = { 'campaignId': campaignId };
 
@@ -214,6 +219,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
         spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( month );
         spyOn( underTest, 'getCampaignBudget' ).and.stub();
+        spyOn( underTest, 'initPage' ).and.stub();
 
         // when
         underTest.loadCampaignDetails();
@@ -228,15 +234,16 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.campaignBudget.type ).toBe( 'CONVERSION_TOTAL_COMMISSION' );
         expect( underTest.campaignBudget.cap ).toBeNull();
         expect( underTest.campaignBudget.progress ).toBeNull();
-        expect( underTest.campaignBudget.status ).toBe( 'DISABLE' );
+        expect( underTest.campaignBudget.status ).toBe( 'ENABLE' );
         expect( underTest.campaignBudget.emailSenderLimit ).toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
 
         expect( mockMomentService.getMonthToday ).toHaveBeenCalled();
         expect( underTest.getCampaignBudget ).not.toHaveBeenCalled();
+        expect( underTest.initPage ).toHaveBeenCalled();
     });
 
-    it( 'Method loadCampaignDetails SHOULD set correct data details and call getCampaignBudget method WHEN url parameters have numeric campaign ID and campaign name is found and isNew flag is false', () => {
+    it( 'Method loadCampaignDetails SHOULD set correct data details and call getCampaignBudget method and not call initPage method WHEN url parameters have numeric campaign ID and campaign name is found and isNew flag is false', () => {
         // given
         const urlParams = { 'campaignId': campaignId, 'budgetId': budgetId };
         const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, emailSenderLimit );
@@ -245,6 +252,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( mockCampaignService, 'getCampaignName' ).and.returnValue( of( 'campaignName' ) );
         spyOn( mockMomentService, 'getMonthToday' ).and.stub;
         spyOn( underTest, 'getCampaignBudget' ).and.stub();
+        spyOn( underTest, 'initPage' ).and.stub();
 
         // when
         underTest.loadCampaignDetails();
@@ -258,6 +266,7 @@ describe( 'BaseComponent Test', () => {
 
         expect( mockMomentService.getMonthToday ).not.toHaveBeenCalled();
         expect( underTest.getCampaignBudget ).toHaveBeenCalled();
+        expect( underTest.initPage ).not.toHaveBeenCalled();
     });
 
     it( 'Method loadCampaignDetails SHOULD set correct data details WHEN url parameter has numeric campaign ID and getting campaign by id get error ', () => {
@@ -318,6 +327,41 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.onBudgetTypeChanged ).not.toHaveBeenCalled();
     });
 
+    it( 'Method getCampaignBudget SHOULD set correct data WHEN budgetId is not undefined and isEdit flag is true and campaign budget is found', () => {
+        // given
+        const displayCampaignBudgetTypeName = 'Conversion count';
+        const campaignBudget: CampaignBudget = createCampaignBudget( name, cap, status, 0 );
+        const budgetType: ItemGroup = new ItemGroup( displayCampaignBudgetTypeName, type );
+        const budgetDate = moment( '2021-12-01' );
+        const budgetMonth = 'Dev 2021';
+
+        spyOn( mockCampaignService, 'getCampaignBudget' ).and.returnValue( of( campaignBudget ) );
+        spyOn( underTest, 'getCampaignBudgetTypeName' ).and.returnValue( displayCampaignBudgetTypeName );
+        spyOn( underTest, 'onBudgetTypeChanged' ).and.stub();
+        spyOn( mockMomentService, 'getMomentDate' ).and.returnValue( budgetDate );
+        spyOn( mockMomentService, 'formatMonth' ).and.returnValue( budgetMonth );
+        underTest.budgetId = budgetId;
+        underTest.isEdit = true;
+        underTest.errorMessage = expectedErrorMessage;
+
+        // when
+        underTest.getCampaignBudget();
+
+        // then
+        expect( underTest.campaignBudget ).toBe( campaignBudget );
+        expect( underTest.campaignBudget.emailSenderLimit ).toBeNull();
+        expect( underTest.campaignBudgetTypeName ).toBe( '' );
+        expect( underTest.budgetMonth ).toBe( budgetMonth );
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.errorMessage ).toBe( '' );
+
+        expect( mockCampaignService.getCampaignBudget ).toHaveBeenCalledWith( budgetId );
+        expect( underTest.getCampaignBudgetTypeName ).toHaveBeenCalledWith( type );
+        expect( underTest.onBudgetTypeChanged ).toHaveBeenCalledWith( budgetType );
+        expect( mockMomentService.getMomentDate ).toHaveBeenCalledWith( '2021-12-01' );
+        expect( mockMomentService.formatMonth ).toHaveBeenCalledWith( budgetDate, mockMomentService.longMonthFormat );
+    });
+
     it( 'Method getCampaignBudget SHOULD call handleError method WHEN budgetId is not undefined and getCampaignBudget method throws an exception', () => {
         // given
         spyOn( mockCampaignService, 'getCampaignBudget' ).and.returnValue( throwError( errorResponse ) );
@@ -370,14 +414,15 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.budgetTypes[3].name ).toBe( 'Click count' );
         expect( underTest.budgetTypes[3].value ).toBe( 'CLICK_COUNT' );
 
-        expect( underTest.emailSenderStatus[0].name ).toBe( 'Disable' );
-        expect( underTest.emailSenderStatus[0].value ).toBe( 'DISABLE' );
-        expect( underTest.emailSenderStatus[1].name ).toBe( 'Enable' );
-        expect( underTest.emailSenderStatus[1].value ).toBe( 'ENABLE' );
+        expect( underTest.emailSenderStatus[0].name ).toBe( 'Yes' );
+        expect( underTest.emailSenderStatus[0].value ).toBe( 'ENABLE' );
+        expect( underTest.emailSenderStatus[1].name ).toBe( 'No' );
+        expect( underTest.emailSenderStatus[1].value ).toBe( 'DISABLE' );
     });
 
-    it( 'Method setMonthPicker SHOULD call correct method WHEN called', () => {
+    it( 'Method setMonthPicker SHOULD call correct method WHEN isNew flag is true', () => {
         // given
+        underTest.isNew = true;
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
         spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
 
@@ -386,7 +431,21 @@ describe( 'BaseComponent Test', () => {
 
         // then
         expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalledWith( 
-                today, 0, 0, 'MMM YYYY' );
+                today, 0, -330, 'MMM YYYY' );
+    });
+
+    it( 'Method setMonthPicker SHOULD not call methods WHEN isNew flag is false', () => {
+        // given
+        underTest.isNew = false;
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( today );
+        spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
+
+        // when
+        underTest.setMonthPicker();
+
+        // then
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).not.toHaveBeenCalled();
+        expect( mockMomentService.getDateToday ).not.toHaveBeenCalled();
     });
 
     it( 'Method submitCampaignBudget SHOULD call createCampaignBudget method WHEN isNew flag is true', () => {
@@ -624,6 +683,72 @@ describe( 'BaseComponent Test', () => {
     it( 'Method isOptionalEmailSenderLimit SHOULD return true WHEN status is DISABLE and emailSenderLimit is null', () => {
         // when
         const actual: boolean = underTest.isOptionalEmailSenderLimit( 'DISABLE', null );
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method isInvalidCap SHOULD return false WHEN cap is null', () => {
+        // given
+        underTest.campaignBudget = createCampaignBudget( name, null, status, emailSenderLimit );
+
+        // when
+        const actual: boolean = underTest.isInvalidCap();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isInvalidCap SHOULD return false WHEN cap is greater than zero', () => {
+        // given
+        underTest.campaignBudget = createCampaignBudget( name, 1, status, emailSenderLimit );
+
+        // when
+        const actual: boolean = underTest.isInvalidCap();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isInvalidCap SHOULD return true WHEN cap is zero', () => {
+        // given
+        underTest.campaignBudget = createCampaignBudget( name, 0, status, emailSenderLimit );
+
+        // when
+        const actual: boolean = underTest.isInvalidCap();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method isInvalidEmailSenderLimit SHOULD return false WHEN emailSenderLimit is null', () => {
+        // given
+        underTest.campaignBudget = createCampaignBudget( name, cap, status, null );
+
+        // when
+        const actual: boolean = underTest.isInvalidEmailSenderLimit();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isInvalidEmailSenderLimit SHOULD return false WHEN emailSenderLimit is greater than zero', () => {
+        // given
+        underTest.campaignBudget = createCampaignBudget( name, cap, status, 1 );
+
+        // when
+        const actual: boolean = underTest.isInvalidEmailSenderLimit();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method isInvalidEmailSenderLimit SHOULD return true WHEN emailSenderLimit is zero', () => {
+        // given
+        underTest.campaignBudget = createCampaignBudget( name, cap, status, 0 );
+
+        // when
+        const actual: boolean = underTest.isInvalidEmailSenderLimit();
 
         // then
         expect( actual ).toBeTruthy();

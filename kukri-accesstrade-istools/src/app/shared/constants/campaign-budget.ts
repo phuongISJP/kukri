@@ -6,6 +6,6 @@ export const campaignBudgetType = [
 ];
 
 export const emailSenderStatus = [
-    { "name": "Disable", "value": "DISABLE" },
-    { "name": "Enable", "value": "ENABLE" },
+    { "name": "Yes", "value": "ENABLE" },
+    { "name": "No", "value": "DISABLE" },
 ];
