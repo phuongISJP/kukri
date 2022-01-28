@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import {
     apiParamValueSeparator,
-    conversionStatus,
     dailyReportTableColumnNamesByConfirmationDate,
     dailyReportTableColumnNamesByConversionDate,
     exportFileLocalizationNames,
@@ -26,13 +25,11 @@ import {
     PermissionService
 } from '../../../shared/services';
 import {
-    DailyReport,
     DailyReportConditions,
     DailyReportItem
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-daily-report',

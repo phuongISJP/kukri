@@ -19,7 +19,6 @@ import {
 } from "../../../shared/services";
 import {
     apiParamValueSeparator,
-    conversionStatus,
     conversionStatusNames as CONVERSION_STATUS_NAMES,
     exportFileLocalizationNames,
     maxOneYearPeriod,
@@ -30,12 +29,10 @@ import {
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
-    SiteReport,
     SiteReportConditions,
     SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
-import { PendingForMerchantPaymentConfiguration } from "src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model";
 @Component( {
     templateUrl: 'site-report.component.html'
 })

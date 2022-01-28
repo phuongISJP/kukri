@@ -3,7 +3,6 @@ import {
     apiParamValueSeparator,
     campaignReportTableColumnNamesByConfirmationDate,
     campaignReportTableColumnNamesByConversionDate,
-    conversionStatus,
     exportFileLocalizationNames,
     maxOneYearPeriod
 } from '../../../shared/constants';
@@ -26,15 +25,11 @@ import {
     PermissionService
 } from '../../../shared/services';
 import {
-    CampaignReport,
     CampaignReportConditions,
     CampaignReportItem,
-    Checkbox,
-    GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-campaign-report',
@@ -136,7 +131,4 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.conditions.selectedCampaignStatuses = this.checkboxFilterPipe.transform( this.campaignStatuses );
         this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.conversionStatuses );
     }
-
-    
-    
 }

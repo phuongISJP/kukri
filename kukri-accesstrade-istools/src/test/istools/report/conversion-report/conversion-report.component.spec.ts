@@ -706,23 +706,6 @@ describe( 'ConversionReportComponent Test', () => {
         assertSelectedSearchConditions;
     });
 
-    it('Method initConversionStatuses SHOULD return correct data WHEN called', () => {
-        // Given
-        const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
-        new PendingForMerchantPaymentConfiguration('MY', true),
-        new PendingForMerchantPaymentConfiguration('SG', true)
-        ]
-        spyOn(mockCountryService, 'getPendingForMerchantPayment').and.returnValue(of(pendingForMerchantConfigurations));
-        spyOn(underTest, 'setConversionStatuses').and.stub();
-
-        // when
-        underTest.initConversionStatuses();
-
-        // then
-        expect(underTest.countriesHasPendingForMerchantPayment).toBe(pendingForMerchantConfigurations);
-        expect(underTest.setConversionStatuses).toHaveBeenCalled();
-    });
-
     it('Method setConversionStatuses SHOULD return correct data WHEN the country has pending for merchant payment', () => {
         // Given
         const pendingForMerchantConfigurations = [new PendingForMerchantPaymentConfiguration('ID', false),
@@ -757,19 +740,6 @@ describe( 'ConversionReportComponent Test', () => {
 
         // then
         expect(underTest.conversionStatuses).toEqual(expected);
-    });
-
-    it('Method changeConversionStatusAndPublisherType SHOULD return correct data WHEN called', () => {
-        // Given
-        spyOn(underTest, 'setPublisherType').and.stub;
-        spyOn(underTest, 'setConversionStatuses').and.stub;
-
-        // when
-        underTest.changeConversionStatusAndPublisherType();
-
-        // then
-        expect( underTest.setPublisherType ).toHaveBeenCalled();
-        expect( underTest.setConversionStatuses ).toHaveBeenCalled();
     });
 
     function createConversionReportConditions(): ConversionReportConditions {

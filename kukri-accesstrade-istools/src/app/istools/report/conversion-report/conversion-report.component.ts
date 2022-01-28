@@ -1,4 +1,4 @@
-import { Component, OnChanges, SimpleChanges } from '@angular/core';
+import { Component} from '@angular/core';
 import {
     apiParamValueSeparator,
     conversionStatus,
@@ -30,11 +30,10 @@ import {
     Checkbox,
     ConversionReportConditions,
     ConversionReportItem,
-    Country
+    PendingForMerchantPaymentConfiguration
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
-import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 @Component( {
     selector: 'app-conversion-report',
@@ -233,17 +232,5 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
             }
         })
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
-    }
-
-    changeConversionStatusAndPublisherType() {
-        this.setPublisherType();
-        this.setConversionStatuses();
-    }
-
-    initConversionStatuses() {
-        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
-            this.countriesHasPendingForMerchantPayment = response;
-            this.setConversionStatuses();
-        });
     }
 }
