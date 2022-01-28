@@ -3,11 +3,11 @@ import { NgModule } from "@angular/core";
 import { MatDialogModule } from "@angular/material";
 import { TranslateModule } from "@ngx-translate/core";
 import { PipesModule } from "../../../shared/modules";
-import { RewardPendingDetailsComponent } from "./reward-pending-details.component";
+import { ProcessStageComponent } from "./process-stage-details.component";
 
 @NgModule( {
     imports: [CommonModule, PipesModule, MatDialogModule,TranslateModule.forRoot() ],
-    declarations: [RewardPendingDetailsComponent],
-    exports: [RewardPendingDetailsComponent]
+    declarations: [ProcessStageComponent],
+    exports: [ProcessStageComponent]
 })
-export class RewardPendingDetailsModule { }
+export class ProcessStageDetailsModule { }
