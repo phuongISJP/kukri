@@ -193,7 +193,7 @@ describe('ReportService Test', () => {
       expect( parameters ).toEqual( expectedParameters );
   });
 
-  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses', () => {
+  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses do not contain pending for merchant payment', () => {
       // given
       const selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
                                            new Checkbox( 'Approved', true ),
@@ -220,6 +220,22 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
+
+  it('Method createSelectedStatusesParameter SHOULD create correct parameters WHEN given selected conversion statuses contain pending for merchant payment', () => {
+    // given
+    const selectedStatuses: Checkbox[] = [ new Checkbox( 'Pending', true ),
+                                         new Checkbox( 'Approved', true ),
+                                         new Checkbox( 'Rejected', false ),
+                                         new Checkbox( 'PENDING_FOR_MERCHANT_PAYMENT', true ) ];
+    const parameters: string[] = [];
+    const expectedParameters: string[] = [ 'conversionStatuses=Pending|Approved|', 'isPendingForMerchantPayment=true' ];
+
+    // when
+    underTest.createSelectedStatusesParameter( selectedStatuses, parameters );
+
+    // then
+    expect( parameters ).toEqual( expectedParameters );
+});
 
   it( 'Method createSelectedStatuses SHOULD create correct parameters WHEN given selected conversion statuses', () => {
       // given
@@ -2199,6 +2215,7 @@ describe('ReportService Test', () => {
         siteReportConditionsForDownload.conversionStatuses = expectedParameters;
         siteReportConditionsForDownload.publisherAgencyId = publisherAgencyId;
         siteReportConditionsForDownload.publisherType = selectedPublisherType;
+        siteReportConditionsForDownload.isPendingForMerchantPayment = false;
 
         spyOn( underTest, 'createPublisherIds' ).and.returnValue( expectedParameters );
         spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );

@@ -32,10 +32,12 @@ import {
     SiteService,
     EmailService,
     PopupConfiguration,
-    PermissionService
+    PermissionService,
+    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -128,7 +130,9 @@ class MockPublisherAgencyService {
 };
 
 class MockCountryService {
-
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
 }
 
 class MockEmailService {
@@ -249,7 +253,6 @@ describe('CampaignReportComponent Test', () => {
 
   it('Method ngOnInit SHOULD set report items WHEN called', () => {
       // given
-      const checkboxes = [new Checkbox('a', true)];
       const fromDate = '2018-01-01';
       const toDate = '2018-01-31';
       const days = 365;
@@ -258,8 +261,8 @@ describe('CampaignReportComponent Test', () => {
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
-      spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'enablePublisherType' ).and.stub();
+      spyOn( underTest, 'initConversionStatuses').and.stub();
 
       // when
       underTest.ngOnInit();
@@ -267,10 +270,9 @@ describe('CampaignReportComponent Test', () => {
       // then
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
-      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
       expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalledTimes( 1 );
-      expect( underTest.conversionStatuses ).toEqual( checkboxes );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
+      expect( underTest.initConversionStatuses ).toHaveBeenCalled();
   });
 
   it('Method toggleConversion SHOULD set correct data WHEN given different value with selectedConversionIndex', () => {

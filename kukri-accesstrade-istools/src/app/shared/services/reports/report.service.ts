@@ -17,7 +17,7 @@ import {
     SiteReportConditions,
     SiteReportConditionsForDownload
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator, EmailType } from '../../constants';
+import { apiParamSeparator, apiParamValueSeparator, EmailType, conversionStatus } from '../../constants';
 import { MomentService } from "../common/moment.service";
 
 import { CheckboxNamesPipe } from '../../pipes';
@@ -266,10 +266,17 @@ export class ReportService {
      * @param {Checkbox[]} selectedStatuses - the selected statuses
      * @param {string[]} parameters - the collected parameters
      */
-    createSelectedStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ): void {
-        if ( selectedStatuses && selectedStatuses.length > 0 ) {
-            let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
-            parameters.push( `conversionStatuses=${formattedConversionStatuses}` );
+    createSelectedStatusesParameter(selectedStatuses: Checkbox[], parameters: string[]): void {
+        if (selectedStatuses && selectedStatuses.length > 0) {
+            if (selectedStatuses.some(item => item.name === conversionStatus.pendingForMerchantPayment)) {
+                let conversionStatuses = selectedStatuses.filter(item => item.name !== conversionStatus.pendingForMerchantPayment);
+                let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(conversionStatuses, apiParamValueSeparator);
+                parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
+                parameters.push(`isPendingForMerchantPayment=true`);
+            } else {
+                let formattedConversionStatuses: string = this.checkboxNamesPipe.transform(selectedStatuses, apiParamValueSeparator);
+                parameters.push(`conversionStatuses=${formattedConversionStatuses}`);
+            }
         }
     }
 
@@ -279,8 +286,9 @@ export class ReportService {
      * @return formattedConversionStatues
      */
     createSelectedStatuses( selectedStatuses: Checkbox[] ): string[] {
-        if ( selectedStatuses && selectedStatuses.length > 0 ) {
-            let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
+        let conversionStatuses = selectedStatuses.filter(item => item.name !== conversionStatus.pendingForMerchantPayment);
+        if ( conversionStatuses && conversionStatuses.length > 0 ) {
+            let formattedConversionStatuses: string = this.checkboxNamesPipe.transform( conversionStatuses, apiParamValueSeparator );
             return formattedConversionStatuses.split( apiParamValueSeparator );
         }
         return [];
@@ -810,6 +818,8 @@ export class ReportService {
 
         conversionReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
+        conversionReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
+
         conversionReportConditionsForDownload.merchantIds = this.createMerchantIds( conditions.merchantIds, conditions.selectedMerchants );
 
         conversionReportConditionsForDownload.publisherIds = this.createPublisherIds( conditions.publisherIds, conditions.selectedPublishers );
@@ -872,6 +882,9 @@ export class ReportService {
 
         campaignReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
 
+        campaignReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
+
+
         campaignReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
 
         campaignReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
@@ -905,6 +918,7 @@ export class ReportService {
 
         siteReportConditionsForDownload.campaignStatuses = this.createSelectedCampaignStatuses( conditions.selectedCampaignStatuses );
         siteReportConditionsForDownload.conversionStatuses = this.createSelectedStatuses( conditions.selectedStatuses );
+        siteReportConditionsForDownload.isPendingForMerchantPayment = conditions.selectedStatuses.some(item => item.name == conversionStatus.pendingForMerchantPayment);
 
         siteReportConditionsForDownload.publisherAgencyId = this.createSelectedPublisherAgencyId( conditions.publisherAgencyId );
         siteReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
