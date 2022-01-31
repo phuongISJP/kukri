@@ -26,6 +26,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
+    pausedCampaigns: Campaign[];
     affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
@@ -61,10 +62,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         const siteId = this.siteService.getCurrentSiteId();
-        forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId )]
+        forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId ), this.campaignService.listPausedCampaigns( siteId )]
         ).subscribe( data => {
                     this.fastestGrowingCampaigns = data[0];
                     this.topCampaigns = data[1];
+                    this.pausedCampaigns = data[2];
 
                     let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                     item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
@@ -80,6 +82,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.createCampaignTabItems();
                     this.selectedTabName = campaignTabName.recommended;
                     this.campaignTabDescription = campaignTabDescription.available;
+                    this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
                     this.initializeCampaigns();
                     this.isFailed = false;
                     this.isLoading = false;
@@ -141,7 +144,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             new CampaignGroup( campaignTabName.applied, this.createTestCampaignsBy( 8 ), campaignTabDescription.applied ),
             new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated ),
             new CampaignGroup( campaignTabName.rejected, this.createTestCampaignsBy( 6 ), campaignTabDescription.rejected ),
-            new CampaignGroup( campaignTabName.paused, this.createTestCampaignsBy( 1 ), campaignTabDescription.paused ),
+            new CampaignGroup( campaignTabName.paused, this.pausedCampaigns, campaignTabDescription.paused ),
             new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ), campaignTabDescription.terminated )
         ];
     }
