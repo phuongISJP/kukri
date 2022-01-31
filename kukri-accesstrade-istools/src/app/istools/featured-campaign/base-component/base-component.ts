@@ -46,44 +46,30 @@ export class BaseComponent implements OnInit {
 
     ngOnInit() {
         this.isLoading = true;
-        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
-            hasPermission => {
-                // if ( hasPermission ) {
-                this.isEdit = hasPermission;
-                    this.route.queryParams.subscribe( params => {
-                        this.selectedCountryCode = params.countryCode;
-                    } );
-                    forkJoin ( [ this.permissionService.isAllCountryDataAccessPermitted(), 
-                        this.countryService.getStaffCountryCode(),
-                        this.countryService.getActiveCountries() ] ).subscribe(
-                            ( data: any[] ) => {
-                                if ( this.selectedCountryCode == undefined ) {
-                                    this.activeCountryCode = data[1];
-                                    this.selectedCountryCode = data[1];
-                                } else {
-                                    this.activeCountryCode = this.selectedCountryCode;
-                                }
-                                if ( data[0] ) {
-                                    this.activeCountries = data[2];
-                                }
-                                this.loadFeaturedCampaigns( this.activeCountryCode );
-                                this.isLoading = false;
-                            },
-                            ( error: HttpErrorResponse ) => {
-                                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                                this.isLoading = false;
-                            }
-                        );
-                // } else {
-                // this.handleError( this.prefixErrorMessage );
-                // this.isLoading = false;
-                // }
-            },
-            ( error: HttpErrorResponse ) => {
-                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                this.isLoading = false;
-            }
-        );
+        this.route.queryParams.subscribe( params => {
+            this.selectedCountryCode = params.countryCode;
+        } );
+        forkJoin ( [ this.permissionService.isAllCountryDataAccessPermitted(), 
+            this.countryService.getStaffCountryCode(),
+            this.countryService.getActiveCountries() ] ).subscribe(
+                ( data: any[] ) => {
+                    if ( this.selectedCountryCode == undefined ) {
+                        this.activeCountryCode = data[1];
+                        this.selectedCountryCode = data[1];
+                    } else {
+                        this.activeCountryCode = this.selectedCountryCode;
+                    }
+                    if ( data[0] ) {
+                        this.activeCountries = data[2];
+                    }
+                    this.loadFeaturedCampaigns( this.activeCountryCode );
+                    this.isLoading = false;
+                },
+                ( error: HttpErrorResponse ) => {
+                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                    this.isLoading = false;
+                }
+            );
     }
 
     handleError( errorMessage: string = "" ) {
@@ -115,27 +101,38 @@ export class BaseComponent implements OnInit {
 
     loadComponent() {
         this.viewContainerRef.clear();
+        this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
+            hasPermission => {
+                this.isEdit = hasPermission;
+                if ( this.tabContent == 'edit' && !hasPermission ) {
+                    this.handleError( this.prefixErrorMessage );
+                    this.isLoading = false;
+                } else {
+                    let componentFactory: ComponentFactory<any>;
+                    if ( this.tabContent == 'detail' ) {
+                        componentFactory = this.componentFactoryResolver.resolveComponentFactory( DetailsTabComponent );
+                        this.tabHeightCssName = 'tab-content-height-detail';
+                    } else if ( this.tabContent == 'edit' && hasPermission ) {
+                        componentFactory = this.componentFactoryResolver.resolveComponentFactory( EditTabComponent );
+                        this.tabHeightCssName = 'tab-content-height-edit';
+                    }
 
-        let componentFactory: ComponentFactory<any>;
-        if ( this.tabContent == 'detail' ) {
-            componentFactory = this.componentFactoryResolver.resolveComponentFactory( DetailsTabComponent );
-            this.tabHeightCssName = 'tab-content-height-detail';
-        } else if ( this.tabContent == 'edit' ) {
-            componentFactory = this.componentFactoryResolver.resolveComponentFactory( EditTabComponent );
-            this.tabHeightCssName = 'tab-content-height-edit';
-        }
-
-        let componentRef = this.viewContainerRef.createComponent( componentFactory );
-        ( componentRef.instance ).featuredCampaigns = this.featuredCampaigns;
-        ( componentRef.instance ).selectedCountryCode = this.activeCountryCode;
-
-        if ( this.tabContent == 'edit' ) {
-            ( componentRef.instance ).isUpsert = true;
-        }
-
-        if ( this.tabContent == 'detail' ) {
-            ( componentRef.instance ).isEdit = this.isEdit;
-        }
+                    let componentRef = this.viewContainerRef.createComponent( componentFactory );
+                    ( componentRef.instance ).featuredCampaigns = this.featuredCampaigns;
+                    ( componentRef.instance ).selectedCountryCode = this.activeCountryCode;
+                    if ( this.tabContent == 'edit' ) {
+                        ( componentRef.instance ).isUpsert = true;
+                    }
+                    if ( this.tabContent == 'detail' ) {
+                        ( componentRef.instance ).isEdit = this.isEdit;
+                    }
+                }
+            },
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                this.isLoading = false;
+            }
+        );
     }
 
     showTab( selectedCountryCode: string ) {
