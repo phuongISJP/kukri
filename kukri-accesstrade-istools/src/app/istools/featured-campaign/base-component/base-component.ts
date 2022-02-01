@@ -26,7 +26,6 @@ export class BaseComponent implements OnInit {
     prefixErrorMessage: string = 'Failed to show the featured campaigns. Please try again.';
     errorMessage: string = '';
     isLoading: boolean = false;
-    isEdit: boolean = false;
 
     activeCountries: Country[] = [];
     selectedCountryCode: string = '';
@@ -88,7 +87,7 @@ export class BaseComponent implements OnInit {
                                 Number( featuredCampaign.value ),
                                 `[${featuredCampaign.value}] ${featuredCampaign.name}` ) );
                     }
-                })
+                } );
                 this.isLoading = false;
                 this.loadComponent();
             },
@@ -103,11 +102,7 @@ export class BaseComponent implements OnInit {
         this.viewContainerRef.clear();
         this.permissionService.hasPermission( Permissions.merchantCampaignEdit ).subscribe(
             hasPermission => {
-                this.isEdit = hasPermission;
-                if ( this.tabContent == 'edit' && !hasPermission ) {
-                    this.handleError( this.prefixErrorMessage );
-                    this.isLoading = false;
-                } else {
+                if ( hasPermission ) {
                     let componentFactory: ComponentFactory<any>;
                     if ( this.tabContent == 'detail' ) {
                         componentFactory = this.componentFactoryResolver.resolveComponentFactory( DetailsTabComponent );
@@ -120,13 +115,14 @@ export class BaseComponent implements OnInit {
                     let componentRef = this.viewContainerRef.createComponent( componentFactory );
                     ( componentRef.instance ).featuredCampaigns = this.featuredCampaigns;
                     ( componentRef.instance ).selectedCountryCode = this.activeCountryCode;
-                    if ( this.tabContent == 'edit' ) {
-                        ( componentRef.instance ).isUpsert = true;
-                    }
                     if ( this.tabContent == 'detail' ) {
-                        ( componentRef.instance ).isEdit = this.isEdit;
+                        ( componentRef.instance ).showEditButton = hasPermission;
                     }
+                } else if ( this.tabContent == 'edit' ) {
+                    this.handleError( this.prefixErrorMessage );
                 }
+                this.isLoading = false;
+                
             },
             ( error: HttpErrorResponse ) => {
                 this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
