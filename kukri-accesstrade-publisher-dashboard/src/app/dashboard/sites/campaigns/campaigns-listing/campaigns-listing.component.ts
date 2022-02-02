@@ -27,6 +27,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
     pausedCampaigns: Campaign[];
+    terminatedCampaigns: Campaign[];
     affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
@@ -62,11 +63,17 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         const siteId = this.siteService.getCurrentSiteId();
-        forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId ), this.campaignService.listPausedCampaigns( siteId )]
-        ).subscribe( data => {
-                    this.fastestGrowingCampaigns = data[0];
-                    this.topCampaigns = data[1];
-                    this.pausedCampaigns = data[2];
+        forkJoin( [
+            this.campaignService.listFastestGrowingCampaigns( siteId ),
+            this.campaignService.listTopCampaigns( siteId ),
+            this.campaignService.listPausedCampaigns( siteId ),
+            this.campaignService.listTerminatedCampaigns( siteId )]
+        ).subscribe(
+            data => {
+                this.fastestGrowingCampaigns = data[0];
+                this.topCampaigns = data[1];
+                this.pausedCampaigns = data[2];
+                this.terminatedCampaigns = data[3];
 
                     let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                     item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
@@ -86,12 +93,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.initializeCampaigns();
                     this.isFailed = false;
                     this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
 
     countSelectedCheckBox( index: number ) {
@@ -145,7 +152,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated ),
             new CampaignGroup( campaignTabName.rejected, this.createTestCampaignsBy( 6 ), campaignTabDescription.rejected ),
             new CampaignGroup( campaignTabName.paused, this.pausedCampaigns, campaignTabDescription.paused ),
-            new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ), campaignTabDescription.terminated )
+            new CampaignGroup( campaignTabName.terminated, this.terminatedCampaigns, campaignTabDescription.terminated )
         ];
     }
 

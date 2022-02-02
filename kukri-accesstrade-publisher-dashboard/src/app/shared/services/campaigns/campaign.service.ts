@@ -56,6 +56,10 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/paused` );
     }
 
+    listTerminatedCampaigns( siteId: number ): Observable<Campaign[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/terminated` );
+    }
+
     searchCampaigns(
         siteId: number,
         keyword: string,
