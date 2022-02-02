@@ -22,13 +22,9 @@ export class DetailsTabComponent {
     }
 
     initFeaturedCampaigns() {
-        if ( this.featuredCampaigns.length < this.maxFeaturedCampaignSize ) {
-            let emptyIndex = this.featuredCampaigns.length;
-            const maxIndex = this.maxFeaturedCampaignSize - this.featuredCampaigns.length;
-            for (var i = 0; i < maxIndex; i++ ) {
-                emptyIndex++;
-                this.featuredCampaigns.push( new FeaturedCampaign( emptyIndex, 0, '' ) );
-            }
+        let emptyIndex = this.featuredCampaigns.length + 1;
+        for (emptyIndex; emptyIndex <= this.maxFeaturedCampaignSize; emptyIndex++ ) {
+            this.featuredCampaigns.push( new FeaturedCampaign( emptyIndex, 0, '' ) );
         }
     }
 
