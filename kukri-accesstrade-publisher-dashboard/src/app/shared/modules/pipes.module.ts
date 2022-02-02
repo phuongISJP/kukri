@@ -21,7 +21,7 @@ import {
     UnescapePipe,
     CustomDatePipe,
     TruncatePipe,
-    MaximumRewardsSummariesPipe
+    HighestRewardSummariesPipe
 } from '../pipes';
 
 @NgModule( {
@@ -46,7 +46,7 @@ import {
         UnescapePipe,
         CustomDatePipe,
         TruncatePipe,
-        MaximumRewardsSummariesPipe],
+        HighestRewardSummariesPipe],
 
     exports: [
         RewardsPipe,
@@ -69,7 +69,7 @@ import {
         UnescapePipe,
         CustomDatePipe,
         TruncatePipe,
-        MaximumRewardsSummariesPipe]
+        HighestRewardSummariesPipe]
 
 })
 

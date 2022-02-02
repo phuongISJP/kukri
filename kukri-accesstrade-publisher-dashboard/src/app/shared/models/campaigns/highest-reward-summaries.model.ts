@@ -1,4 +1,4 @@
-export class RewardSummarries {
+export class HighestRewardSummaries {
     type: string;
     reward: number;
     rewardByPublisherCurrency: number;
