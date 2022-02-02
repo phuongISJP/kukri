@@ -129,13 +129,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     createCampaignTabItems() {
-        this.campaignTabs = [new Item( campaignTabName.recommended, 15 ),
-        new Item( campaignTabName.available, 149 ),
-        new Item( campaignTabName.applied, 27 ),
-        new Item( campaignTabName.affiliated, 14 ),
-        new Item( campaignTabName.rejected, 6 ),
-        new Item( campaignTabName.paused, 1 ),
-        new Item( campaignTabName.terminated, 5 )
+        this.campaignTabs = [
+            new Item( campaignTabName.recommended, 15 ),
+            new Item( campaignTabName.available, 149 ),
+            new Item( campaignTabName.applied, 27 ),
+            new Item( campaignTabName.affiliated, 14 ),
+            new Item( campaignTabName.rejected, 6 ),
+            new Item( campaignTabName.paused, 1 ),
+            new Item( campaignTabName.terminated, this.terminatedCampaigns.length )
         ]
     }
 
