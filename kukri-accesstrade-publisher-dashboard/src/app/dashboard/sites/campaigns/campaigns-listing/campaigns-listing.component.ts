@@ -75,24 +75,24 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.pausedCampaigns = data[2];
                 this.terminatedCampaigns = data[3];
 
-                    let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
-                    item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
-                    new Item('Books/Media', 'Books/Media'),
-                    new Item('Clothing/Apparel', 'Clothing/Apparel'),
-                    new Item('Computer & Electronics', 'Computer & Electronics')];
-                    this.campaignCategories = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
-                    new ItemGroup('EDUCATION', 'EDUCATION'),
-                    new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
-                    this.campaignTypes = [new ItemGroup('CPA', 'CPA'), new ItemGroup('CPC', 'CPC'),
-                        new ItemGroup('CPL', 'CPL'), new ItemGroup('CPS', 'CPS')];
-                    this.countries = [new ItemGroup('Indonesia', 'Indonesia'), new ItemGroup('Thailand', 'Thailand'), new ItemGroup('Vietnam', 'Vietnam')];
-                    this.createCampaignTabItems();
-                    this.selectedTabName = campaignTabName.recommended;
-                    this.campaignTabDescription = campaignTabDescription.available;
-                    this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
-                    this.initializeCampaigns();
-                    this.isFailed = false;
-                    this.isLoading = false;
+                let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
+                item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
+                new Item('Books/Media', 'Books/Media'),
+                new Item('Clothing/Apparel', 'Clothing/Apparel'),
+                new Item('Computer & Electronics', 'Computer & Electronics')];
+                this.campaignCategories = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
+                new ItemGroup('EDUCATION', 'EDUCATION'),
+                new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
+                this.campaignTypes = [new ItemGroup('CPA', 'CPA'), new ItemGroup('CPC', 'CPC'),
+                    new ItemGroup('CPL', 'CPL'), new ItemGroup('CPS', 'CPS')];
+                this.countries = [new ItemGroup('Indonesia', 'Indonesia'), new ItemGroup('Thailand', 'Thailand'), new ItemGroup('Vietnam', 'Vietnam')];
+                this.createCampaignTabItems();
+                this.selectedTabName = campaignTabName.recommended;
+                this.campaignTabDescription = campaignTabDescription.available;
+                this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
+                this.initializeCampaigns();
+                this.isFailed = false;
+                this.isLoading = false;
             },
             error => {
                 this.isFailed = true;
