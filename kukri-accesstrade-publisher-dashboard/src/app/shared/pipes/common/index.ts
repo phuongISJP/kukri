@@ -11,3 +11,4 @@ export * from './decode-string.pipe';
 export * from './unescape.pipe';
 export * from './custom-date.pipe';
 export * from './truncate.pipe';
+export * from './maximum-reward-summary.pipe';

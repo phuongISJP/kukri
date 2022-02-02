@@ -58,9 +58,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.setCurrency();
         this.campaignService.listFastestGrowingCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
                 ( campaigns: Campaign[] ) => {
                     this.fastestGrowingCampaigns = campaigns;
+                    console.log(this.fastestGrowingCampaigns);
+                    console.log(this.currencyCode);
                     let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                     item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
                     new Item('Books/Media', 'Books/Media'),
