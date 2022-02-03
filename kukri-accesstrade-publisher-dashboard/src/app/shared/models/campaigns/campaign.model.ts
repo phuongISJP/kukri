@@ -33,6 +33,7 @@ export class Campaign {
     quickLinkAvailable: boolean;
     isRewardsByCategoriesVisible: boolean;
     isCjAffiliateCampaign: boolean;
+    pausedDate: Date;
 
     constructor( id: number, name: string ) {
         this.id = id;
