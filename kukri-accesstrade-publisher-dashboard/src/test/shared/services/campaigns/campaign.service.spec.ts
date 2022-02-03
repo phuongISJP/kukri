@@ -168,7 +168,7 @@ describe( 'CampaignService Test', () => {
         const testCampaign: Campaign = new Campaign( 1, 'test' );
         testCampaign.imageUrl = 'imageUrl';
         testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
-   
+
         const expected: Campaign[] = [testCampaign];
         const url: string = '/v1/publishers/me/sites/1/campaigns/paused';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
@@ -182,4 +182,29 @@ describe( 'CampaignService Test', () => {
         });
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     })
+
+    it( 'Method listFeaturedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const testCampaign: Campaign = new Campaign( 1, 'test' );
+        testCampaign.imageUrl = 'imageUrl';
+        testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+
+        testCampaign.affiliatedDate = new Date( '2018-01-01' );
+        testCampaign.appliedDate = new Date( '2018-02-09' );
+        testCampaign.rejectedDate = new Date( '2018-06-06' );
+        testCampaign.affiliationStatus = 'NEW';
+        const expected: Campaign[] = [testCampaign];
+        const url: string = '/v1/publishers/me/sites/1/campaigns/featured-summary';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listFeaturedCampaigns( siteId );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        } );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    } )
 });
