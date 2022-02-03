@@ -16,7 +16,7 @@ export class HighestRewardSummariesPipe implements PipeTransform {
         if ( !highestRewardSummaries ) {
             return '';
         }
-        return highestRewardSummaries.map(( rewardSummaries: HighestRewardSummaries ) => {
+        return highestRewardSummaries.map( ( rewardSummaries: HighestRewardSummaries ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( rewardSummaries.reward );
             let below = '~';
@@ -32,7 +32,7 @@ export class HighestRewardSummariesPipe implements PipeTransform {
                 return `${below}${rewardByPublisherCurrency} ${publisherCurrencyCode}`
             }
             return `${below}${rewardAmount} ${merchantCountryCurrencyCode}`;
-        }).map(item => `${item}`).join(' & ');
+        }).map( item => `${item}` ).join( ' & ' );
     }
 
 }
