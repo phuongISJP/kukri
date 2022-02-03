@@ -34,6 +34,7 @@ export class Campaign {
     quickLinkAvailable: boolean;
     isRewardsByCategoriesVisible: boolean;
     isCjAffiliateCampaign: boolean;
+    pausedDate: Date;
     highestRewardSummaries: HighestRewardSummaries[];
 
     constructor( id: number, name: string ) {

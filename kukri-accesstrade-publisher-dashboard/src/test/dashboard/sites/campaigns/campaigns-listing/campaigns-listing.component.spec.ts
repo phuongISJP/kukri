@@ -9,6 +9,7 @@ import { Campaign, Item } from 'src/app';
 class MockCampaignService {
     listFastestGrowingCampaigns() {}
     listTopCampaigns() {}
+    listPausedCampaigns() {}
 }
 
 class MockPublisherAccountService {
@@ -69,6 +70,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -80,6 +82,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
       expect( mockCampaignService.listFastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
   });
