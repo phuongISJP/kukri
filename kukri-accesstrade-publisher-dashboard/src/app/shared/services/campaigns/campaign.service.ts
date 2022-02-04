@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../pipes';
-import { Campaign, Checkbox, ItemGroup, TrackingDetails } from '../../models';
+import { Campaign, Checkbox, Item, ItemGroup, TrackingDetails } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { PopupConfiguration } from '../../models/popup/popup-configuration.model';
 import { defaultPopupOptions } from '../../constants/popup';
@@ -54,6 +54,45 @@ export class CampaignService {
 
     listPausedCampaigns( siteId: number ): Observable<Campaign[]> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/paused-summary` );
+    }
+
+    listAffiliatedCampaignSummaries(
+            siteId: number,
+            keyword: string,
+            selectedCategories: Item[],
+            selectedCampaignTypes: Item[],
+            selectedCountries: Item[] ): Observable<Campaign[]> {
+        const parameters = this.createListCampaignSummariesParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated-summary${parameters}` );
+    }
+
+    createListCampaignSummariesParameter( keyword: string,
+            selectedCategories: Item[],
+            selectedCampaignTypes: Item[],
+            selectedCountries: Item[] ): string {
+        let parameters: string[] = [];
+
+        if ( keyword && keyword.length > 0 ) {
+            parameters.push( `keyword=${keyword}` );
+        }
+    
+        if ( selectedCategories && selectedCategories.length > 0 ) {
+            let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
+            parameters.push( `categories=${categories}` );
+        }
+    
+        if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
+            let campaignTypes: string = this.itemValuesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
+            parameters.push( `campaignTypes=${campaignTypes}` );
+        }
+    
+        if ( selectedCountries.length > 0 ) {
+            let countryCodes: string = this.itemValuesPipe.transform( selectedCountries, apiParamValueSeparator );
+            parameters.push( `countryCodes=${countryCodes}` );
+        }
+
+        const separator = parameters.length > 0 ? '?' : '';
+        return `${separator}${parameters.join( apiParamSeparator )}`;
     }
 
     searchCampaigns(
