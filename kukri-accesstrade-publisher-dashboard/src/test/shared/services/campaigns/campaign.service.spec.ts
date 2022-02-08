@@ -125,7 +125,7 @@ describe( 'CampaignService Test', () => {
         testCampaign.rejectedDate = new Date( '2018-06-06' );
         testCampaign.affiliationStatus = 'NEW';
         const expected: Campaign[] = [testCampaign];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/fastest-growing';
+        const url: string = '/v1/publishers/me/sites/1/campaigns/fastest-growing-summary';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
@@ -149,7 +149,7 @@ describe( 'CampaignService Test', () => {
         testCampaign.rejectedDate = new Date( '2018-06-06' );
         testCampaign.affiliationStatus = 'NEW';
         const expected: Campaign[] = [testCampaign];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/top';
+        const url: string = '/v1/publishers/me/sites/1/campaigns/top-summary';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
@@ -166,6 +166,9 @@ describe( 'CampaignService Test', () => {
         // given
         const siteId = 1;
         const expected: Campaign[] = [ createCampaign() ];
+        const testCampaign: Campaign = new Campaign( 1, 'test' );
+        testCampaign.imageUrl = 'imageUrl';
+        testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
@@ -175,7 +178,7 @@ describe( 'CampaignService Test', () => {
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/paused' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/paused-summary' );
     });
 
     it( 'Method listTerminatedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {

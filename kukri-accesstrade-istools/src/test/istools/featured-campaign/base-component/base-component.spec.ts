@@ -95,7 +95,7 @@ describe( 'BaseComponent Test', () => {
         })
     );
 
-    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and query parameters is including country code and can access all country data', () => {
+    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN query parameters is including country code and can access all country data', () => {
         // given
         const urlParams: any = { 'countryCode': countryCode };
     
@@ -104,7 +104,6 @@ describe( 'BaseComponent Test', () => {
         underTest.isLoading = true;
         mockActivatedParameter.queryParams = of( urlParams );
 
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( true ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( 'SG' ) );
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( activeCountries ) );
@@ -121,7 +120,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.loadFeaturedCampaigns ).toHaveBeenCalledWith( countryCode );
     } );
 
-    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and query parameters is not includingcountry code and can access all country data', () => {
+    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN query parameters is not includingcountry code and can access all country data', () => {
         // given
         const urlParams: any = {};
         const countryCodeSg = 'SG'
@@ -130,7 +129,6 @@ describe( 'BaseComponent Test', () => {
         underTest.isLoading = true;
         mockActivatedParameter.queryParams = of( urlParams );
 
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( true ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCodeSg ) );
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( activeCountries ) );
@@ -147,7 +145,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.loadFeaturedCampaigns ).toHaveBeenCalledWith( countryCodeSg );
     } );
 
-    it( 'Method ngOnInit SHOULD call correct methods and set correct data WHEN staff has permission and can not access all country data and active country is including staff country code', () => {
+    it( 'Method ngOnInit SHOULD call correct loadFeaturedCampaigns method and set correct data WHEN can not access all country data and active country is including staff country code', () => {
         // given
         const urlParams: any = {};
         const countryCodeTh = 'TH'
@@ -158,7 +156,6 @@ describe( 'BaseComponent Test', () => {
         underTest.isLoading = true;
         mockActivatedParameter.queryParams = of( urlParams );
 
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( false ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of( countryCodeTh ) );
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( of( activeCountries ) );
@@ -175,54 +172,9 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.loadFeaturedCampaigns ).toHaveBeenCalledWith( countryCodeTh );
     } );
 
-    it( 'Method ngOnInit SHOULD call handleError method WHEN hasPermission method throws an exception', () => {
+    it( 'Method ngOnInit SHOULD call handleError method WHEN isAllCountryDataAccessPermitted method throws an exception', () => {
         // given
         underTest.isLoading = true;
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( errorResponse ) );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.stub();
-        spyOn( mockCountryService, 'getStaffCountryCode' ).and.stub()
-        spyOn( mockCountryService, 'getActiveCountries' ).and.stub()
-        spyOn( underTest, 'loadFeaturedCampaigns' ).and.stub();
-        spyOn( underTest, 'handleError' ).and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + ' <br><br>' + expectedErrorMessage );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).not.toHaveBeenCalled();
-        expect( mockCountryService.getStaffCountryCode ).not.toHaveBeenCalled();
-        expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
-        expect( underTest.loadFeaturedCampaigns ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method ngOnInit SHOULD call handleError method WHEN staff does not have permission', () => {
-        // given
-        underTest.isLoading = true;
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
-        spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.stub();
-        spyOn( mockCountryService, 'getStaffCountryCode' ).and.stub()
-        spyOn( mockCountryService, 'getActiveCountries' ).and.stub()
-        spyOn( underTest, 'loadFeaturedCampaigns' ).and.stub();
-        spyOn( underTest, 'handleError' ).and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage );
-        expect( mockPermissionService.isAllCountryDataAccessPermitted ).not.toHaveBeenCalled();
-        expect( mockCountryService.getStaffCountryCode ).not.toHaveBeenCalled();
-        expect( mockCountryService.getActiveCountries ).not.toHaveBeenCalled();
-        expect( underTest.loadFeaturedCampaigns ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method ngOnInit SHOULD call handleError method WHEN staff has permission and isAllCountryDataAccessPermitted method throws an exception', () => {
-        // given
-        underTest.isLoading = true;
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( throwError( errorResponse ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of(countryCode) );
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( [] );
@@ -240,10 +192,9 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.loadFeaturedCampaigns ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method ngOnInit SHOULD call handleError method WHEN staff has permission and getStaffCountryCode method throws an exception', () => {
+    it( 'Method ngOnInit SHOULD call handleError method WHEN getStaffCountryCode method throws an exception', () => {
         // given
         underTest.isLoading = true;
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( true ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( throwError( errorResponse ) );
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( [] );
