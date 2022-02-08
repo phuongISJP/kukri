@@ -1,7 +1,18 @@
 import { Component } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription, affiliationStatus } from '../../../../shared/constants';
-import { Campaign, CampaignGroup } from '../../../../shared/models';
+import {
+    affiliationStatus,
+    campaignTabName,
+    campaignDateFormat,
+    campaignGroupName,
+    campaignTab,
+    campaignTabDescription,
+} from '../../../../shared/constants';
+import {
+    Campaign,
+    CampaignGroup,
+    PopupConfiguration
+} from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
@@ -50,6 +61,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
+    readonly breakLine: string = "<br/>";
+    popupConfiguration = new PopupConfiguration();
+    isVisible: boolean = false;
+    applyingCampginIds: number[] = [];
+    siteId: number
+
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -61,8 +78,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        const siteId = this.siteService.getCurrentSiteId();
-        forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId ), this.campaignService.listPausedCampaigns( siteId )]
+        this.siteId = this.siteService.getCurrentSiteId();
+        forkJoin( [this.campaignService.listFastestGrowingCampaigns( this.siteId ), this.campaignService.listTopCampaigns( this.siteId ), this.campaignService.listPausedCampaigns( this.siteId )]
         ).subscribe( data => {
                     this.fastestGrowingCampaigns = data[0];
                     this.topCampaigns = data[1];
@@ -174,6 +191,53 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     onCountryChanged( selectedCountries: ItemGroup[] ) {
         this.selectedCountries = selectedCountries;
+    }
+
+    confirmApplications() {
+        this.applyingCampginIds =
+            Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] )
+                .map( campaignId =>
+                    Number( campaignId ) 
+                );
+        this.setPopupConfiguration();
+    }
+
+    confirmApplication( campaignId: number ) {
+        this.applyingCampginIds.push( campaignId );
+        this.setPopupConfiguration();
+    }
+
+    setPopupConfiguration() {
+        this.popupConfiguration.title = "Confirmation";
+        this.popupConfiguration.actionCancellationButtonName = 'No';
+        this.popupConfiguration.actionConfirmationButtonName = 'Yes';
+        this.popupConfiguration.isActionConfirmationButtonLeft = true;
+        this.popupConfiguration.messageWithInnerHtml = `I have read and accepted all ${this.breakLine}`
+            + `promoting conditions of the selected ${this.breakLine}`
+            + `campaigns. ${this.breakLine}`
+        this.isVisible = true;
+    }
+
+    confirmPopup( isConfirmedApplication: boolean ) {
+        if ( isConfirmedApplication ) {
+            this.applyCampaigns();
+        } else {
+            this.applyingCampginIds = [];
+            this.isVisible = false;
+        }
+    }
+
+    applyCampaigns() {
+        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampginIds ).subscribe(
+            ( responseStatus: number ) => {
+                this.isVisible = false;
+                this.ngOnInit();
+                this.selectedCampaigns = {};
+            },
+            ( error: Response ) => {
+                this.isVisible = false;
+            }
+        );
     }
 
     search() {

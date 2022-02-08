@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { CampaignService, SiteService, CampaignTabService, PublisherAccountService } from 'src/app';
 import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
 import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
@@ -10,6 +10,10 @@ class MockCampaignService {
     listFastestGrowingCampaigns() {}
     listTopCampaigns() {}
     listPausedCampaigns() {}
+
+    applyCampaignsAndGetResponseStatus( siteId: number, campaignIds: number[] ): Observable<number> {
+        return null;
+    }
 }
 
 class MockPublisherAccountService {
@@ -111,4 +115,126 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
   });
+
+  it( 'Method confirmApplications SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
+    // given
+    underTest.selectedCampaigns = { "123": true, "456": true, "789": true };
+    spyOn( underTest, 'setPopupConfiguration' ).and.stub();
+
+    // when
+    underTest.confirmApplications();
+
+    // then
+    expect( underTest.applyingCampginIds ).not.toBeNull();
+    expect( underTest.applyingCampginIds.length ).toBe( 3 );
+    expect( underTest.applyingCampginIds[0] ).toBe( 123 );
+    expect( underTest.applyingCampginIds[1] ).toBe( 456 );
+    expect( underTest.applyingCampginIds[2] ).toBe( 789 );
+    expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
+  });
+
+  it( 'Method confirmApplication SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
+      // given
+      const campaignId: number = 222;
+      spyOn( underTest, 'setPopupConfiguration' ).and.stub();
+
+      // when
+      underTest.confirmApplication( campaignId );
+
+      // then
+      expect( underTest.applyingCampginIds ).not.toBeNull();
+      expect( underTest.applyingCampginIds.length ).toBe( 1 );
+      expect( underTest.applyingCampginIds[0] ).toBe( 222 );
+      expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
+    });
+
+  it( 'Method setPopupConfiguration SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
+    // given
+    underTest.isVisible = false;
+
+    // when
+    underTest.setPopupConfiguration();
+
+    // then
+    expect( underTest.popupConfiguration.title ).toBe( 'Confirmation' );
+    expect( underTest.popupConfiguration.actionCancellationButtonName ).toBe( 'No' );
+    expect( underTest.popupConfiguration.actionConfirmationButtonName ).toBe( 'Yes' );
+    expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeTruthy();
+    expect( underTest.popupConfiguration.messageWithInnerHtml ).toBe(
+            'I have read and accepted all <br/>'
+            + 'promoting conditions of the selected <br/>'
+            + 'campaigns. <br/>');
+    expect( underTest.isVisible ).toBeTruthy();
+  });
+
+  it( 'Method confirmPopup SHOULD call applyCampaigns method WHEN isConfirmedApplication is true', () => {
+      // given
+      const applyingCampginIds: number[] = [ 222 ];
+      underTest.applyingCampginIds = applyingCampginIds;
+      spyOn( underTest, 'applyCampaigns' ).and.stub();
+
+      // when
+      underTest.confirmPopup( true );
+
+      // then
+      expect( underTest.applyCampaigns ).toHaveBeenCalled();
+      expect( underTest.applyingCampginIds ).toBe( applyingCampginIds );
+    });
+
+  it( 'Method confirmPopup SHOULD not call applyCampaigns method and set correct data WHEN isConfirmedApplication is false', () => {
+      // given
+      const applyingCampginIds: number[] = [ 222 ];
+      underTest.applyingCampginIds = applyingCampginIds;
+      spyOn( underTest, 'applyCampaigns' ).and.stub();
+
+      // when
+      underTest.confirmPopup( false );
+
+      // then
+      expect( underTest.applyCampaigns ).not.toHaveBeenCalled();
+      expect( underTest.applyingCampginIds.length ).toBe( 0 );
+      expect( underTest.isVisible ).toBeFalsy();
+  });
+
+  it( 'Method applyCampaigns SHOULD set correct data and call ngOnInit method WHEN applying campaigns is success', () => {
+    // given
+    const siteId = 9999;
+    const applyingCampginIds: number[] = [ 222 ];
+    const selectedCampaigns = { "2222": true };
+    underTest.siteId = siteId;
+    underTest.applyingCampginIds = applyingCampginIds;
+    underTest.selectedCampaigns = selectedCampaigns;
+    spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( of( 200 ) );
+    spyOn( underTest, 'ngOnInit' ).and.stub();
+
+    // when
+    underTest.applyCampaigns();
+
+    // then
+    expect( underTest.isVisible ).toBeFalsy();
+    expect( underTest.selectedCampaigns ).toEqual( {} );
+    expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
+    expect( underTest.ngOnInit ).toHaveBeenCalled();
+  });
+
+  it( 'Method applyCampaigns SHOULD not set correct data and not call ngOnInit method WHEN occurred error', () => {
+      // given
+      const siteId = 9999;
+      const applyingCampginIds: number[] = [ 222 ];
+      const selectedCampaigns = { "2222": true };
+      underTest.siteId = siteId;
+      underTest.applyingCampginIds = applyingCampginIds;
+      underTest.selectedCampaigns = selectedCampaigns;
+      spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( throwError( "" ) );
+      spyOn( underTest, 'ngOnInit' ).and.stub();
+
+      // when
+      underTest.applyCampaigns();
+
+      // then
+      expect( underTest.isVisible ).toBeFalsy();
+      expect( underTest.selectedCampaigns ).toBe( selectedCampaigns );
+      expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
+      expect( underTest.ngOnInit ).not.toHaveBeenCalled();
+    });
 });
