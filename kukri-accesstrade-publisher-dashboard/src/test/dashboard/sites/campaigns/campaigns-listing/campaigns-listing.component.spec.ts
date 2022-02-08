@@ -204,6 +204,7 @@ describe('CampaignsListingComponent', () => {
     underTest.siteId = siteId;
     underTest.applyingCampginIds = applyingCampginIds;
     underTest.selectedCampaigns = selectedCampaigns;
+    underTest.countSelectedCampaign = 1;
     spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( of( 200 ) );
     spyOn( underTest, 'ngOnInit' ).and.stub();
 
@@ -213,6 +214,7 @@ describe('CampaignsListingComponent', () => {
     // then
     expect( underTest.isVisible ).toBeFalsy();
     expect( underTest.selectedCampaigns ).toEqual( {} );
+    expect( underTest.countSelectedCampaign ).toBe( 0 );
     expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
     expect( underTest.ngOnInit ).toHaveBeenCalled();
   });
@@ -225,6 +227,7 @@ describe('CampaignsListingComponent', () => {
       underTest.siteId = siteId;
       underTest.applyingCampginIds = applyingCampginIds;
       underTest.selectedCampaigns = selectedCampaigns;
+      underTest.countSelectedCampaign = 1;
       spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( throwError( "" ) );
       spyOn( underTest, 'ngOnInit' ).and.stub();
 
@@ -234,6 +237,7 @@ describe('CampaignsListingComponent', () => {
       // then
       expect( underTest.isVisible ).toBeFalsy();
       expect( underTest.selectedCampaigns ).toBe( selectedCampaigns );
+      expect( underTest.countSelectedCampaign ).toBe( 1 );
       expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
       expect( underTest.ngOnInit ).not.toHaveBeenCalled();
     });

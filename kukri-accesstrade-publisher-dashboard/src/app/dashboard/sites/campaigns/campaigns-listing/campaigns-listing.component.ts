@@ -234,6 +234,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isVisible = false;
                 this.ngOnInit();
                 this.selectedCampaigns = {};
+                this.countSelectedCampaign = 0;
             },
             ( error: Response ) => {
                 this.isVisible = false;
