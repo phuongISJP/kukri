@@ -1,5 +1,6 @@
 import { Item } from '../common/item.model';
 import { Reward } from './reward.model';
+import { HighestRewardSummaries } from './highest-reward-summaries.model';
 
 export class Campaign {
     id: number;
@@ -34,6 +35,7 @@ export class Campaign {
     isRewardsByCategoriesVisible: boolean;
     isCjAffiliateCampaign: boolean;
     pausedDate: Date;
+    highestRewardSummaries: HighestRewardSummaries[];
 
     constructor( id: number, name: string ) {
         this.id = id;
