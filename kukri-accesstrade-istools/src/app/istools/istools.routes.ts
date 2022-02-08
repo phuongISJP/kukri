@@ -11,6 +11,7 @@ import { AffiliationMassRestrictionRoutes } from './affiliation-mass-restriction
 import { brandBiddingDetectionRoutes } from "./brand-bidding-detection/";
 import { ProductFeedRoutes } from "./product-feed/product-feed.routes";
 import { CampaignClosureRoutes } from './campaign-closure/campaign-closure.routes';
+import { CampaignBudgetRoutes } from "./campaign-budget/campaign-budget.routes";
 
 export const IsToolsRoute: Routes = [
     {
@@ -26,7 +27,8 @@ export const IsToolsRoute: Routes = [
             ...AffiliationMassRestrictionRoutes,
             ...brandBiddingDetectionRoutes,
             ...ProductFeedRoutes,
-            ...CampaignClosureRoutes
+            ...CampaignClosureRoutes,
+            ...CampaignBudgetRoutes
         ]
     }
 ];

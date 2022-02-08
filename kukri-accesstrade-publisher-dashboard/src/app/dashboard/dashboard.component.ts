@@ -23,6 +23,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isNavigationExpanded: boolean = false;
     isShowAcademyMenu : boolean = env.isShowAcademyMenu;
     isToolsMenuEnabled : boolean = env.isToolsMenuEnabled;
+    isSmartLinkTagMenuEnabled : boolean = false;
     coursesLink: string = '';
     inpageLink: string = '';
     superPointPageLink: string = '';
@@ -55,6 +56,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.generateSuperLoginLinks();
         this.setReferralMenu();
         this.setSuperPointEnabled();
+        this.setSmartLinkTagEnabled();
     }
 
     setCurrentSite() {
@@ -145,10 +147,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     setReferralMenu() {
-        const defaulReferralCampaignId = 0;
+        const defaultReferralCampaignId = 0;
         this.referralService.findReferralCampaignId().subscribe(
             ( referralCampaignId ) => {
-                if ( referralCampaignId != defaulReferralCampaignId ) {
+                if ( referralCampaignId != defaultReferralCampaignId ) {
                     this.setReferralMenuAndInvitationUrlStatus( referralCampaignId );
                 }
             }
@@ -178,5 +180,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 this.isSuperPointEnabled = isSuperPointEnabled;
             }
         );
+    }
+
+    setSmartLinkTagEnabled() {
+        this.publisherAccountService.getIsSmartLinkTagIsEnabled().subscribe(
+            ( isSmartLinkTagEnabled: boolean ) => {
+                this.isSmartLinkTagMenuEnabled = isSmartLinkTagEnabled;
+            }
+        )
     }
 }
