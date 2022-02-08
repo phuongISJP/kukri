@@ -62,6 +62,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         const siteId = this.siteService.getCurrentSiteId();
+        this.setCurrency();
         forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId ), this.campaignService.listPausedCampaigns( siteId )]
         ).subscribe( data => {
                     this.fastestGrowingCampaigns = data[0];
