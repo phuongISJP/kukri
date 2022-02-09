@@ -1,4 +1,3 @@
-export * from './affiliated-campaigns';
 import { ListCustomCreativesComponent } from 'src/app/dashboard/sites/campaigns/campaign-tabs/list-custom-creatives/list-custom-creatives.component';
 export * from './applied-campaigns';
 export * from './available-campaigns';

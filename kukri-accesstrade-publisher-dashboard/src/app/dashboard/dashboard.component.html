@@ -56,59 +56,11 @@
               <span class="text">{{"Dashboard" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="hasApprovedSite" class="dropdown">
-            <a href="javascript:;" data-toggle="dropdown" (click)="nextStepTutorial($event)" [ngClass]="{'bg-white layout-upper-relative': isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])}">
+          <li>
+            <a routerLink="/dashboard//sites/campaigns/listing">
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
             </a>
-            <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Click CAMPAIGNS'"></tutorial-tooltip>
-            <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [message]="'Tap CAMPAIGNS'"></tutorial-tooltip>
-            <tutorial-overlay class="keep-open height-150per-xs" [step]="tutorialStep[tutorialStep.tapCampaigns]" [switchStatus]="switchTutorial" ></tutorial-overlay>
-            <ul id="1" class="inner-drop list-unstyled" >
-              <li class="bg-white" (click)="goToStep(tutorialStep[tutorialStep.tapLogo])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapRecommended])">
-                <a routerLink="/dashboard/sites/campaigns/recommended">
-                  <i class="ion ion-heart"></i>
-                  {{"Recommended Campaigns" | translate}}
-                </a>
-              </li>
-              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [message]="'Click Recommended'"></tutorial-tooltip>
-              <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [message]="'Tap Recommended'"></tutorial-tooltip>
-              <tutorial-overlay class="keep-open height-150per-xs" [step]="tutorialStep[tutorialStep.tapRecommended]" [switchStatus]="switchTutorial" ></tutorial-overlay>
-              <li>
-                <a routerLink="/dashboard/sites/campaigns/available">
-                  <i class="ion ion-star"></i>
-                  {{"Available Campaigns" | translate}}
-                </a>
-              </li>
-              <li class="bg-white" (click)="goToStep(tutorialStep[tutorialStep.tapLogo])" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapAffiliated])">
-                <a routerLink="/dashboard/sites/campaigns/affiliated">
-                  <i class="ion ion-checkmark-circled"></i>
-                  {{"Affiliated Campaigns" | translate}}
-                </a>
-              </li>
-              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Click Affiliated Campaign.'"></tutorial-tooltip>
-              <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [message]="'Tap Affiliated Campaign.'"></tutorial-tooltip>
-              <tutorial-overlay class="keep-open height-150per-xs" [step]="tutorialStep[tutorialStep.tapAffiliated]" [switchStatus]="switchTutorial" ></tutorial-overlay>
-              <li>
-                <a routerLink="/dashboard/sites/campaigns/applied">
-                  <i class="ion ion-ios-clock-outline"></i>
-                  {{"Applied Campaigns" | translate}}
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/sites/campaigns/rejected">
-                  <i class="ion ion-close-circled"></i>
-                  {{"Rejected Campaigns" | translate}}
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/sites/campaigns/search">
-                  <i class="ion ion-search"></i>
-                  {{"Advanced Search" | translate}}
-                </a>
-              </li>
-            </ul>
           </li>
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">

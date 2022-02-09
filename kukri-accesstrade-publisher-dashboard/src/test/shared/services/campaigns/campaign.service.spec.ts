@@ -183,7 +183,7 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     })
 
-    it( 'Method listAffiliatedCampaignSummaries SHOULD call correct API request and return correct data WHEN called', () => {
+    it( 'Method listAffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 1;
         const keyword = '';
@@ -192,12 +192,12 @@ describe( 'CampaignService Test', () => {
         const selectedCountries = [];
 
         const expected: Campaign[] = [new Campaign( 1, 'test' )];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/affiliated-summary';
+        const url: string = '/v1/publishers/me/sites/1/campaigns/affiliated';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'createListCampaignSummariesParameter' ).and.returnValue( '' );
+        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '' );
 
         // when
-        const actual = underTest.listAffiliatedCampaignSummaries( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listAffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         actual.subscribe( value => {
@@ -206,7 +206,7 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     })
 
-    it( 'Method createListCampaignSummariesParameter SHOULD return empty WHEN all search conditions are empty', () => {
+    it( 'Method createListCampaignParameter SHOULD return empty WHEN all search conditions are empty', () => {
         // given
         const keyword = '';
         const selectedCampaignCategories = [];
@@ -216,13 +216,13 @@ describe( 'CampaignService Test', () => {
         const expected = '';
 
         // when
-        const actual = underTest.createListCampaignSummariesParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         expect( actual ).toBe( expected )
     })
 
-    it( 'Method createListCampaignSummariesParameter SHOULD return correct parameter WHEN searching by keyword', () => {
+    it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by keyword', () => {
         // given
         const keyword = 'keyword';
         const selectedCampaignCategories = [];
@@ -232,13 +232,13 @@ describe( 'CampaignService Test', () => {
         const expected = '?keyword=keyword';
 
         // when
-        const actual = underTest.createListCampaignSummariesParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         expect( actual ).toBe( expected )
     })
 
-    it( 'Method createListCampaignSummariesParameter SHOULD return correct parameter WHEN searching by selectedCampaignCategories', () => {
+    it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignCategories', () => {
         // given
         const keyword = '';
         const selectedCampaignCategories = [new Item( 'Travel & Leisure', 1 )];
@@ -248,13 +248,13 @@ describe( 'CampaignService Test', () => {
         const expected = '?categories=1';
 
         // when
-        const actual = underTest.createListCampaignSummariesParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         expect( actual ).toBe( expected )
     })
 
-    it( 'Method createListCampaignSummariesParameter SHOULD return correct parameter WHEN searching by selectedCampaignTypes', () => {
+    it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignTypes', () => {
         // given
         const keyword = '';
         const selectedCampaignCategories = [];
@@ -264,39 +264,39 @@ describe( 'CampaignService Test', () => {
         const expected = '?campaignTypes=0';
 
         // when
-        const actual = underTest.createListCampaignSummariesParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         expect( actual ).toBe( expected )
     })
 
-    it( 'Method createListCampaignSummariesParameter SHOULD return correct parameter WHEN searching by selectedCountries', () => {
+    it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCountries', () => {
         // given
         const keyword = '';
         const selectedCampaignCategories = [];
         const selectedCampaignTypes = [];
-        const selectedCountries = [new Item( 'IND', 'IDN' )];
+        const selectedCountries = [new Item( 'IDN', 'IDN' )];
 
-        const expected = '?countryCodes=IDN';
+        const expected = '?customerCountries=IDN';
 
         // when
-        const actual = underTest.createListCampaignSummariesParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         expect( actual ).toBe( expected )
     })
 
-    it( 'Method createListCampaignSummariesParameter SHOULD return correct parameter WHEN all search conditions are not empty', () => {
+    it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN all search conditions are not empty', () => {
         // given
         const keyword = 'keyword';
         const selectedCampaignCategories = [new Item( 'Travel & Leisure', 1 )];
         const selectedCampaignTypes = [new Item( 'CPA', 0 )];
         const selectedCountries = [new Item( 'IND', 'IDN' )];
 
-        const expected = '?keyword=keyword&categories=1&campaignTypes=0&countryCodes=IDN';
+        const expected = '?keyword=keyword&categories=1&campaignTypes=0&customerCountries=IDN';
 
         // when
-        const actual = underTest.createListCampaignSummariesParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         expect( actual ).toBe( expected )

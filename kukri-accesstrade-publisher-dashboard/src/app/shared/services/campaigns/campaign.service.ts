@@ -20,8 +20,10 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
     }
 
-    listAffiliatedCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated` );
+    listAffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+        selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
+        const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated${parameters}` );
     }
 
     listAffiliatedCampaignsName( siteId: number ): Observable<ItemGroup[]> {
@@ -56,17 +58,7 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/paused-summary` );
     }
 
-    listAffiliatedCampaignSummaries(
-            siteId: number,
-            keyword: string,
-            selectedCategories: Item[],
-            selectedCampaignTypes: Item[],
-            selectedCountries: Item[] ): Observable<Campaign[]> {
-        const parameters = this.createListCampaignSummariesParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries );
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/affiliated-summary${parameters}` );
-    }
-
-    createListCampaignSummariesParameter( keyword: string,
+    createListCampaignParameter( keyword: string,
             selectedCategories: Item[],
             selectedCampaignTypes: Item[],
             selectedCountries: Item[] ): string {
@@ -87,8 +79,8 @@ export class CampaignService {
         }
     
         if ( selectedCountries.length > 0 ) {
-            let countryCodes: string = this.itemValuesPipe.transform( selectedCountries, apiParamValueSeparator );
-            parameters.push( `countryCodes=${countryCodes}` );
+            let customerCountries: string = this.itemValuesPipe.transform( selectedCountries, apiParamValueSeparator );
+            parameters.push( `customerCountries=${customerCountries}` );
         }
 
         const separator = parameters.length > 0 ? '?' : '';

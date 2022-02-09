@@ -10,7 +10,7 @@ class MockCampaignService {
     listFastestGrowingCampaigns() {}
     listTopCampaigns() {}
     listPausedCampaigns() {}
-    listAffiliatedCampaignSummaries() {}
+    listAffiliatedCampaigns() {}
 }
 
 class MockPublisherAccountService {
@@ -82,7 +82,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockCampaignService, 'listAffiliatedCampaignSummaries' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -95,7 +95,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listFastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
-      expect( mockCampaignService.listAffiliatedCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
   });
@@ -111,7 +111,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockCampaignService, 'listAffiliatedCampaignSummaries' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();

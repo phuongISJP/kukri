@@ -67,7 +67,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ),
                    this.campaignService.listTopCampaigns( siteId ),
                    this.campaignService.listPausedCampaigns( siteId ),
-                   this.campaignService.listAffiliatedCampaignSummaries( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )]
+                   this.campaignService.listAffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )]
         ).subscribe( data => {
                     this.fastestGrowingCampaigns = data[0];
                     this.topCampaigns = data[1];
