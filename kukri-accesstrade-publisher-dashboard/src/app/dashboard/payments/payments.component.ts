@@ -4,6 +4,7 @@ import {
     BankAccountService,
     CountryService,
     DateRangePickerService,
+    LocalizationService,
     MomentService,
     PaymentsService,
 } from '../../shared/services';
@@ -19,6 +20,7 @@ import {
     datePipeDateFormat,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
+    PaymentProcessStageDetailTitles,
 } from '../../shared/constants'
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
@@ -182,7 +184,7 @@ export class PaymentsComponent {
 
     showPopupPaymentProcessStageDetails(type: PaymentProcessType) {
         if (type == this.paymentProcessType.REWARD_PENDING && this.campaignConversionsPending.totalReward) {
-            this.openProcessStageDetails(this.campaignConversionsPending);
+            this.openProcessStageDetails(this.campaignConversionsPending, type);
         } else {
             if ((type == this.paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT && this.paymentSummary.rewardPendingMerchantPayment > 0)
                 || (type == this.paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION && this.paymentSummary.rewardPendingInvoiceConfirmation > 0)
@@ -195,7 +197,7 @@ export class PaymentsComponent {
                     this.paymentsService.getProcessStageDetails(type).subscribe(
                         result => {
                             this.isLoading = false;
-                            this.openProcessStageDetails(result);
+                            this.openProcessStageDetails(result, type);
                         }, error => {
                             this.isLoading = false;
                             this.isFailed = true;
@@ -205,9 +207,34 @@ export class PaymentsComponent {
         }
     }
 
-    openProcessStageDetails(campaignConversionsPending: CampaignConversionsPending) {
+    openProcessStageDetails(campaignConversionsPending: CampaignConversionsPending, type: PaymentProcessType) {
         const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
-            dialogRef.componentInstance.campaignConversionsPending = campaignConversionsPending;
+        dialogRef.componentInstance.campaignConversionsPending = campaignConversionsPending;
+        this.setPaymentProcessStageDetailsTitle(dialogRef, type);
+    }
+
+    setPaymentProcessStageDetailsTitle(dialogRef: any, type: PaymentProcessType) {
+        if (type == PaymentProcessType.REWARD_PENDING) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPending;
+        } else if (type == PaymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPendingMerchantPayment;
+        } else if (type == PaymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPendingInvoiceConfirmation;
+        } else if (type == PaymentProcessType.BALANCE_FORWARDED_FROM) {
+            let message: {[key:string] : string } = {};
+            message["month"] = this.theTranslatedMonthBeforeLastMonth;
+            this.translateService.get(PaymentProcessStageDetailTitles.balanceForwardedFrom, message).subscribe(value => {
+                dialogRef.componentInstance.title = value;
+            });
+        } else if (type == PaymentProcessType.REWARD_APPROVED_LAST_MONTH) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardApprovedLastMonth;
+        } else if (type == PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardBeingProcessedPayment;
+        } else if (type == PaymentProcessType.REWARD_PAID_THIS_MONTH) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPaidThisMonth;
+        } else if (type == PaymentProcessType.BALANCE_FORWARDING_NEXT_MONTH) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.balanceForwardingNextMonth;
+        }
     }
 
     getProgressBarClass(): any {

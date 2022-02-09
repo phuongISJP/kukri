@@ -365,7 +365,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.REWARD_PENDING);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PENDING and total reward is undefined', () => {
@@ -393,7 +393,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PENDING_MERCHANT_PAYMENT and reward pending merchant payment is zero', () => {
@@ -423,7 +423,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PENDING_INVOICE_CONFIRMATION and reward pending invoice confirmation is zero', () => {
@@ -453,7 +453,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.BALANCE_FORWARDED_FROM);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.BALANCE_FORWARDED_FROM);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is BALANCE_FORWARDED_FROM and balance forwarded from is zero', () => {
@@ -483,7 +483,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_APPROVED_LAST_MONTH);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.REWARD_APPROVED_LAST_MONTH);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_APPROVED_LAST_MONTH and reward approved last month is zero', () => {
@@ -513,7 +513,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_BEING_PROCESSED_PAYMENT and reward processed payment is zero', () => {
@@ -543,7 +543,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PAID_THIS_MONTH);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.REWARD_PAID_THIS_MONTH);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PAID_THIS_MONTH and reward paid this month is zero', () => {
@@ -573,7 +573,7 @@ describe( 'PaymentsComponent Test', () => {
         underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.BALANCE_FORWARDING_NEXT_MONTH);
 
         // then
-        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending, PaymentProcessType.BALANCE_FORWARDING_NEXT_MONTH);
     });
 
     it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is BALANCE_FORWARDING_NEXT_MONTH and balance forwarding to next month is zero', () => {

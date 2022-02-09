@@ -8,4 +8,5 @@ import {
 export class ProcessStageComponent{
 
     campaignConversionsPending: CampaignConversionsPending;
+    title: string = "Reward Pending for Approval";
 }
