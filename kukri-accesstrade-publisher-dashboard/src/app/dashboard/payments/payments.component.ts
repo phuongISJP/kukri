@@ -22,8 +22,9 @@ import {
 } from '../../shared/constants'
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
-import { RewardPendingDetailsComponent } from './reward-pending-details/reward-pending-details.component';
+import { ProcessStageComponent as ProcessStageDetailsComponent } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from "@ngx-translate/core";
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
 @Component({
     templateUrl: 'payments.component.html',
@@ -59,6 +60,7 @@ export class PaymentsComponent {
     isPendingForMerchantPayment: boolean = false;
 
     shouldShowUpdateBankAccountAlert : boolean = false;
+    paymentProcessType = PaymentProcessType;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -178,9 +180,25 @@ export class PaymentsComponent {
         );
     }
 
-    showPopupRewardPendingDetails() {
-        const dialogRef = this.dialog.open(RewardPendingDetailsComponent);
-        dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
+    showPopupPaymentProcessStageDetails(type: PaymentProcessType) {
+        if (type == this.paymentProcessType.REWARD_PENDING && this.campaignConversionsPending.totalReward) {
+            const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
+            dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
+        } else if (type == this.paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT && this.paymentSummary.rewardPendingMerchantPayment) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        } else if (type == this.paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION && this.paymentSummary.rewardPendingInvoiceConfirmation) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        } else if (type == this.paymentProcessType.BALANCE_FORWARDED_FROM && this.paymentSummary.balanceForwardedFrom) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        } else if (type == this.paymentProcessType.REWARD_APPROVED_LAST_MONTH && this.paymentSummary.rewardApprovedLastMonth) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        } else if (type == this.paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT && this.paymentSummary.rewardProcessedPayment) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        } else if (type == this.paymentProcessType.REWARD_PAID_THIS_MONTH && this.paymentSummary.rewardPaidThisMonth) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        } else if (type == this.paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH && this.paymentSummary.balanceForwardingToNextMonth) {
+            this.dialog.open(ProcessStageDetailsComponent);
+        }
     }
 
     getProgressBarClass(): any {

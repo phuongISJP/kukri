@@ -12,31 +12,32 @@
     <div class="panel panel-default mb20 mini-box panel-hovered">
         <div class="panel-heading">
             <div class="row">
-                <div class="col-lg-5 col-md-3">
+                <div class="title-header">
                     <h4>{{"Payments" | translate}}</h4>
                 </div>
-                <div class="col-lg-4 col-md-5 bdright available-payments summary">
-                    <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
-                    <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
-                   <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div> 
-                </div>
-                <div class="col-lg-3 col-md-4 summary-minimum">
-                    <div>
-                        <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
-                    
-                        <!-- <span class="fa fa-question-circle" aria-hidden="true"></span> -->
+                <div class="summary">
+                    <div class=" bdright available-payments summary-withdraw">
+                        <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
+                        <span class="fa fa-question-circle" aria-hidden="true"></span>
+                    <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div> 
+                    </div>
+                    <div class=" summary-minimum">
                         <div>
-                            <div class="inline-process minimum-progress">
-                                <div class="text-primary" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
-                                <div class="progress mb0">
-                                    <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass()"
-                                        role="progressbar" [style.width.%]="getProgress()" aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
+                            <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
+                            <span class="fa fa-question-circle" aria-hidden="true"></span>
+                            <div>
+                                <div class="inline-process minimum-progress">
+                                    <div class="text-primary" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
+                                    <div class="progress mb0">
+                                        <div class="progress-bar progress-bar-success"  [ngClass]="getProgressBarClass()"
+                                            role="progressbar" [style.width.%]="getProgress()" aria-valuenow="getProgress()" aria-valuemin="0" aria-valuemax="100">
+                                        </div>
                                     </div>
+                                    <div class="text-primary" style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
                                 </div>
-                                <div class="text-primary" style="font-size: 14px;">{{paymentMinimumAmount | thousandsSeparator}}</div>
                             </div>
                         </div>
-                    </div>
+                    </div> 
                 </div>
             </div>
         </div>
@@ -47,7 +48,7 @@
                 <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && campaignConversionsPending">
                     <ul>
                         <li class="text-primary sum-amount"><a href="javascript:void(0);"
-                                (click)="showPopupRewardPendingDetails()">{{campaignConversionsPending.totalReward | thousandsSeparator}}</a></li>
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING)">{{campaignConversionsPending.totalReward | thousandsSeparator}}</a></li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -58,7 +59,9 @@
                         <li class="title-item">{{"Reward Pending for Approval" | translate}}</li>
                     </ul>
                     <ul *ngIf="isPendingForMerchantPayment">
-                        <li class="text-primary sum-amount">{{paymentSummary.rewardPendingMerchantPayment | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT)">{{paymentSummary.rewardPendingMerchantPayment | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -69,7 +72,9 @@
                         <li class="title-item">{{"Reward Pending for Merchant's Payment" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary sum-amount">{{paymentSummary.rewardPendingInvoiceConfirmation | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION)">{{paymentSummary.rewardPendingInvoiceConfirmation | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -80,7 +85,9 @@
                         <li class="title-item">{{"Pending for Invoice Confirmation" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary sum-amount">{{paymentSummary.balanceForwardedFrom | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDED_FROM)">{{paymentSummary.balanceForwardedFrom | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -92,7 +99,9 @@
                             translate:{"month" : theTranslatedMonthBeforeLastMonth} }}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary sum-amount">{{paymentSummary.rewardApprovedLastMonth | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED_LAST_MONTH)">{{paymentSummary.rewardApprovedLastMonth | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -103,7 +112,9 @@
                         <li class="title-item">{{"Reward Approved Last Month" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary sum-amount">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT)">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -114,7 +125,9 @@
                         <li class="title-item">{{"Reward Being Processed for Payment" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary sum-amount">{{paymentSummary.rewardPaidThisMonth | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PAID_THIS_MONTH)">{{paymentSummary.rewardPaidThisMonth | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -125,7 +138,9 @@
                         <li class="title-item">{{"Reward Paid This Month" | translate}}</li>
                     </ul>
                     <ul>
-                        <li class="text-primary sum-amount">{{paymentSummary.balanceForwardingToNextMonth | thousandsSeparator}}</li>
+                        <li class="text-primary sum-amount">
+                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH)">{{paymentSummary.balanceForwardingToNextMonth | thousandsSeparator}}</a>
+                        </li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -159,8 +174,7 @@
         </div>
         <div class="panel-body">
             <div>
-                <span class="text-bold">{{"INVOICE LIST" | translate}}</span>
-                <button class="csv-download-button btn-sm right" [disabled]="!isDownloadAllow" (click)="download()"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
+                <button class="csv-download-button btn-sm" [disabled]="!isDownloadAllow" (click)="download()"><i class="fa fa-download" aria-hidden="true"></i> {{"Download" | translate}}</button>
             </div>
             <br/>
             <div class="scrollx-hide-scrollbar">
@@ -170,7 +184,7 @@
                             <th class="text-center">
                                 <div class="ui-checkbox ui-checkbox-success">
                                     <label class="ui-checkbox-inline">
-                                        <input [checked]="isChecked" type="checkbox" (change)="checkUncheckAll($event)">
+                                        <input [checked]="isChecked" [disabled]="payments?.length == 0" type="checkbox" (change)="checkUncheckAll($event)">
                                         <span></span>
                                     </label>
                                 </div>

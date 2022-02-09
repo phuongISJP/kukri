@@ -3,9 +3,9 @@ import {
     CampaignConversionsPending
 } from '../../../shared/models';
 @Component({
-    templateUrl: 'reward-pending-details.component.html',
+    templateUrl: 'process-stage-details.component.html',
 })
-export class RewardPendingDetailsComponent{
+export class ProcessStageComponent{
 
     campaignConversionsPending: CampaignConversionsPending;
 }
