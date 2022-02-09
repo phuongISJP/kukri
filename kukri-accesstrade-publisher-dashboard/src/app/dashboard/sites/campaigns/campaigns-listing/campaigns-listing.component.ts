@@ -27,6 +27,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
     pausedCampaigns: Campaign[];
+    terminatedCampaigns: Campaign[];
     featuredCampaigns: Campaign[];
     affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
@@ -64,37 +65,44 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.isLoading = true;
         const siteId = this.siteService.getCurrentSiteId();
         this.setCurrency();
-        forkJoin( [this.campaignService.listFastestGrowingCampaigns( siteId ), this.campaignService.listTopCampaigns( siteId ), this.campaignService.listPausedCampaigns( siteId ), this.campaignService.listFeaturedCampaigns( siteId )]
-        ).subscribe( data => {
-                    this.fastestGrowingCampaigns = data[0];
-                    this.topCampaigns = data[1];
-                    this.pausedCampaigns = data[2];
-                    this.featuredCampaigns = data[3];
+        forkJoin( [
+            this.campaignService.listFastestGrowingCampaigns( siteId ),
+            this.campaignService.listTopCampaigns( siteId ),
+            this.campaignService.listPausedCampaigns( siteId ),
+            this.campaignService.listTerminatedCampaigns( siteId ),
+            this.campaignService.listFeaturedCampaigns( siteId )]
+        ).subscribe(
+            data => {
+                this.fastestGrowingCampaigns = data[0];
+                this.topCampaigns = data[1];
+                this.pausedCampaigns = data[2];
+                this.terminatedCampaigns = data[3];
+                this.featuredCampaigns = data[4];
 
-                    let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
-                    item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
-                    new Item('Books/Media', 'Books/Media'),
-                    new Item('Clothing/Apparel', 'Clothing/Apparel'),
-                    new Item('Computer & Electronics', 'Computer & Electronics')];
-                    this.campaignCategories = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
-                    new ItemGroup('EDUCATION', 'EDUCATION'),
-                    new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
-                    this.campaignTypes = [new ItemGroup('CPA', 'CPA'), new ItemGroup('CPC', 'CPC'),
-                        new ItemGroup('CPL', 'CPL'), new ItemGroup('CPS', 'CPS')];
-                    this.countries = [new ItemGroup('Indonesia', 'Indonesia'), new ItemGroup('Thailand', 'Thailand'), new ItemGroup('Vietnam', 'Vietnam')];
-                    this.createCampaignTabItems();
-                    this.selectedTabName = campaignTabName.recommended;
-                    this.campaignTabDescription = campaignTabDescription.available;
-                    this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
-                    this.initializeCampaigns();
-                    this.isFailed = false;
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
+                let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
+                item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
+                new Item('Books/Media', 'Books/Media'),
+                new Item('Clothing/Apparel', 'Clothing/Apparel'),
+                new Item('Computer & Electronics', 'Computer & Electronics')];
+                this.campaignCategories = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
+                new ItemGroup('EDUCATION', 'EDUCATION'),
+                new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
+                this.campaignTypes = [new ItemGroup('CPA', 'CPA'), new ItemGroup('CPC', 'CPC'),
+                    new ItemGroup('CPL', 'CPL'), new ItemGroup('CPS', 'CPS')];
+                this.countries = [new ItemGroup('Indonesia', 'Indonesia'), new ItemGroup('Thailand', 'Thailand'), new ItemGroup('Vietnam', 'Vietnam')];
+                this.createCampaignTabItems();
+                this.selectedTabName = campaignTabName.recommended;
+                this.campaignTabDescription = campaignTabDescription.available;
+                this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
+                this.initializeCampaigns();
+                this.isFailed = false;
+                this.isLoading = false;
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
 
     countSelectedCheckBox( index: number ) {
@@ -125,13 +133,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     createCampaignTabItems() {
-        this.campaignTabs = [new Item( campaignTabName.recommended, 15 ),
-        new Item( campaignTabName.available, 149 ),
-        new Item( campaignTabName.applied, 27 ),
-        new Item( campaignTabName.affiliated, 14 ),
-        new Item( campaignTabName.rejected, 6 ),
-        new Item( campaignTabName.paused, 1 ),
-        new Item( campaignTabName.terminated, 5 )
+        this.campaignTabs = [
+            new Item( campaignTabName.recommended, 15 ),
+            new Item( campaignTabName.available, 149 ),
+            new Item( campaignTabName.applied, 27 ),
+            new Item( campaignTabName.affiliated, 14 ),
+            new Item( campaignTabName.rejected, 6 ),
+            new Item( campaignTabName.paused, 1 ),
+            new Item( campaignTabName.terminated, this.terminatedCampaigns.length )
         ]
     }
 
@@ -148,7 +157,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             new CampaignGroup( campaignTabName.affiliated, this.createTestCampaignsBy( 18 ), campaignTabDescription.affiliated ),
             new CampaignGroup( campaignTabName.rejected, this.createTestCampaignsBy( 6 ), campaignTabDescription.rejected ),
             new CampaignGroup( campaignTabName.paused, this.pausedCampaigns, campaignTabDescription.paused ),
-            new CampaignGroup( campaignTabName.terminated, this.createTestCampaignsBy( 2 ), campaignTabDescription.terminated )
+            new CampaignGroup( campaignTabName.terminated, this.terminatedCampaigns, campaignTabDescription.terminated )
         ];
     }
 

@@ -116,7 +116,7 @@
                     <div class="col-md-12 col-xs-12 text-left category-name">{{campaign.categories | itemNames}}</div>
                     <div class="col-md-12 col-xs-12 text-left campaign-name">{{campaign.name}}</div>
                     <div class="row">
-                        <div *ngIf="selectedTabName != 'Paused'">
+                        <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
                             <div class="text-left field-name">{{"Reward" | translate}}:</div>
                             <div class="text-right reward-value">10%</div>
                         </div>
