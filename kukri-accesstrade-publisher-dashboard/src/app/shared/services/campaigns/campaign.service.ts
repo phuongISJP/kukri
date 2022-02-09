@@ -45,15 +45,15 @@ export class CampaignService {
     }
 
     listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/fastest-growing` );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/fastest-growing-summary` );
     }
 
     listTopCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/top` );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/top-summary` );
     }
 
     listPausedCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/paused` );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/paused-summary` );
     }
 
     listFeaturedCampaigns( siteId: number ): Observable<Campaign[]> {
