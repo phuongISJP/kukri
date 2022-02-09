@@ -21,6 +21,8 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from "rxjs"
 import { MatDialog } from '@angular/material';
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
+import { ExpectedConditions } from 'protractor';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -45,7 +47,7 @@ class MockPaymentsService {
         return null
     }
 
-    getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
+    getProcessStageDetails(type: PaymentProcessType): Observable<CampaignConversionsPending> {
         return null;
     }
 };
@@ -221,7 +223,7 @@ describe( 'PaymentsComponent Test', () => {
         const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
         const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
-        spyOn(mockPaymentsService, 'getCampaignConversionsPending').and.returnValue(Observable.of(campaignConversionsPending));
+        spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(campaignConversionsPending));
         spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
 
         // when
@@ -351,5 +353,241 @@ describe( 'PaymentsComponent Test', () => {
 
         // then
         expect( expected ).toEqual( actual );
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is REWARD_PENDING and total reward is not undefined', () => {
+        // given
+        const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
+        underTest.campaignConversionsPending = campaignConversionsPending;
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PENDING and total reward is undefined', () => {
+        // given
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        underTest.campaignConversionsPending = campaignConversionsPending;
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is REWARD_PENDING_MERCHANT_PAYMENT and reward pending merchant payment is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PENDING_MERCHANT_PAYMENT and reward pending merchant payment is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 0, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is REWARD_PENDING_INVOICE_CONFIRMATION and reward pending invoice confirmation is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PENDING_INVOICE_CONFIRMATION and reward pending invoice confirmation is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 0, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is BALANCE_FORWARDED_FROM and balance forwarded from is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.BALANCE_FORWARDED_FROM);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is BALANCE_FORWARDED_FROM and balance forwarded from is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 0, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.BALANCE_FORWARDED_FROM);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is REWARD_APPROVED_LAST_MONTH and reward approved last month is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_APPROVED_LAST_MONTH);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_APPROVED_LAST_MONTH and reward approved last month is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 0, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_APPROVED_LAST_MONTH);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is REWARD_BEING_PROCESSED_PAYMENT and reward processed payment is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_BEING_PROCESSED_PAYMENT and reward processed payment is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 0, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is REWARD_PAID_THIS_MONTH and reward paid this month is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PAID_THIS_MONTH);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is REWARD_PAID_THIS_MONTH and reward paid this month is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 0, 800);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PAID_THIS_MONTH);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN type is BALANCE_FORWARDING_NEXT_MONTH and balance forwarding to next month is not zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        underTest.paymentSummary = paymentSummary;
+        const campaignConversionsPending = new CampaignConversionsPending(undefined, []);
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of(campaignConversionsPending) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.BALANCE_FORWARDING_NEXT_MONTH);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(campaignConversionsPending);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN type is BALANCE_FORWARDING_NEXT_MONTH and balance forwarding to next month is zero', () => {
+        // given
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 0);
+        underTest.paymentSummary = paymentSummary;
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.BALANCE_FORWARDING_NEXT_MONTH);
+
+        // then
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
     });
 });

@@ -10,6 +10,7 @@ import { Payment, PaymentSummary, CampaignConversionsPending, CampaignReward } f
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
 import { InvoiceDetail } from '../../models/payments/invoice-detail.model';
+import { PaymentProcessType } from '../../models/payments/payment-process.model';
 
 @Injectable()
 export class PaymentsService {
@@ -78,12 +79,13 @@ export class PaymentsService {
     }
 
     /**
-     * Finds a campaign conversion pending data.
+     * Finds a payment process stage details.
      *
-     * @returns a campaign conversion pending data
+     * @param type type of the payment process
+     * @returns a payment process stage details.
      */
-    getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
-        return this.apiService.getData( '/v1/publishers/me/payment/campaign-conversions-pending' );
+    getProcessStageDetails(type: PaymentProcessType) {
+        return this.apiService.getData( `/v1/publishers/me/payment/process-stage-details?type=${type}` );
     }
 
     /**

@@ -85,7 +85,7 @@ export class PaymentsComponent {
 
     initPaymentData() {
         forkJoin( [this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getCampaignConversionsPending(),
+            this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
             this.countryService.isPendingFormerchantPayment()] ).subscribe(
             ( [paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean] ) => {
                 this.paymentSummary = paymentSummary;
@@ -182,23 +182,32 @@ export class PaymentsComponent {
 
     showPopupPaymentProcessStageDetails(type: PaymentProcessType) {
         if (type == this.paymentProcessType.REWARD_PENDING && this.campaignConversionsPending.totalReward) {
-            const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
-            dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
-        } else if (type == this.paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT && this.paymentSummary.rewardPendingMerchantPayment) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION && this.paymentSummary.rewardPendingInvoiceConfirmation) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.BALANCE_FORWARDED_FROM && this.paymentSummary.balanceForwardedFrom) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_APPROVED_LAST_MONTH && this.paymentSummary.rewardApprovedLastMonth) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT && this.paymentSummary.rewardProcessedPayment) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_PAID_THIS_MONTH && this.paymentSummary.rewardPaidThisMonth) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH && this.paymentSummary.balanceForwardingToNextMonth) {
-            this.dialog.open(ProcessStageDetailsComponent);
+            this.openProcessStageDetails(this.campaignConversionsPending);
+        } else {
+            if ((type == this.paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT && this.paymentSummary.rewardPendingMerchantPayment > 0)
+                || (type == this.paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION && this.paymentSummary.rewardPendingInvoiceConfirmation > 0)
+                || (type == this.paymentProcessType.BALANCE_FORWARDED_FROM && this.paymentSummary.balanceForwardedFrom > 0)
+                || (type == this.paymentProcessType.REWARD_APPROVED_LAST_MONTH && this.paymentSummary.rewardApprovedLastMonth > 0)
+                || (type == this.paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT && this.paymentSummary.rewardProcessedPayment > 0)
+                || (type == this.paymentProcessType.REWARD_PAID_THIS_MONTH && this.paymentSummary.rewardPaidThisMonth > 0)
+                || (type == this.paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH && this.paymentSummary.balanceForwardingToNextMonth > 0)) {
+                    this.isLoading = true;
+                    this.paymentsService.getProcessStageDetails(type).subscribe(
+                        result => {
+                            this.isLoading = false;
+                            this.openProcessStageDetails(result);
+                        }, error => {
+                            this.isLoading = false;
+                            this.isFailed = true;
+                        }
+                    );
+                }
         }
+    }
+
+    openProcessStageDetails(campaignConversionsPending: CampaignConversionsPending) {
+        const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
+            dialogRef.componentInstance.campaignConversionsPending = campaignConversionsPending;
     }
 
     getProgressBarClass(): any {
