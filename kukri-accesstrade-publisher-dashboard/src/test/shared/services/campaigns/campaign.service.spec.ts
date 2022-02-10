@@ -222,11 +222,12 @@ describe( 'CampaignService Test', () => {
         const selectedCampaignCategories = [];
         const selectedCampaignTypes = [];
         const selectedCountries = [];
+        const targetSeparator = '?';
 
         const expected = '';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
 
         // then
         expect( actual ).toBe( expected );
@@ -238,11 +239,12 @@ describe( 'CampaignService Test', () => {
         const selectedCampaignCategories = [];
         const selectedCampaignTypes = [];
         const selectedCountries = [];
+        const targetSeparator = '?';
 
         const expected = '?keyword=keyword';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
 
         // then
         expect( actual ).toBe( expected );
@@ -254,11 +256,12 @@ describe( 'CampaignService Test', () => {
         const selectedCampaignCategories = [new Item( 'Travel & Leisure', 1 )];
         const selectedCampaignTypes = [];
         const selectedCountries = [];
+        const targetSeparator = '?';
 
         const expected = '?categories=1';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
 
         // then
         expect( actual ).toBe( expected );
@@ -270,11 +273,12 @@ describe( 'CampaignService Test', () => {
         const selectedCampaignCategories = [];
         const selectedCampaignTypes = [new Item( 'CPA', 0 )];
         const selectedCountries = [];
+        const targetSeparator = '?';
 
         const expected = '?campaignTypes=0';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
 
         // then
         expect( actual ).toBe( expected );
@@ -286,11 +290,12 @@ describe( 'CampaignService Test', () => {
         const selectedCampaignCategories = [];
         const selectedCampaignTypes = [];
         const selectedCountries = [new Item( 'IDN', 'IDN' )];
+        const targetSeparator = '?';
 
         const expected = '?customerCountries=IDN';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
 
         // then
         expect( actual ).toBe( expected );
@@ -302,14 +307,34 @@ describe( 'CampaignService Test', () => {
         const selectedCampaignCategories = [new Item( 'Travel & Leisure', 1 )];
         const selectedCampaignTypes = [new Item( 'CPA', 0 )];
         const selectedCountries = [new Item( 'IND', 'IDN' )];
+        const targetSeparator = '?';
 
         const expected = '?keyword=keyword&categories=1&campaignTypes=0&customerCountries=IDN';
 
         // when
-        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, targetSeparator );
 
         // then
         expect( actual ).toBe( expected );
+    });
+
+    it( 'Method listUnaffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const keyword = '';
+        const selectedCampaignCategories = [];
+        const selectedCampaignTypes = [];
+        const selectedCountries = [];
+
+        const expected: Campaign[] = [new Campaign( 1, 'test' )];
+        const url: string = '/v1/publishers/me/sites/1/campaigns/unaffiliated?limit=1000&page=1';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '' );
+
+        // when
+        const actual = underTest.listUnaffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
     function createCampaign(): Campaign {

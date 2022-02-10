@@ -27,6 +27,11 @@ class MockCampaignService {
             selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
         return null;
     }
+
+    listUnaffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+            selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<any> {
+        return null;
+    }
 }
 
 class MockPublisherAccountService {
@@ -84,7 +89,7 @@ describe('CampaignsListingComponent', () => {
       const campaignId = 15;
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
-      
+
       const keyword = '';
       const selectedCampaignCategories = [];
       const selectedCampaignTypes = [];
@@ -100,6 +105,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -114,6 +120,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
   });
@@ -125,12 +132,23 @@ describe('CampaignsListingComponent', () => {
       const campaignId = 15;
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
+
+      const keyword = '';
+      const selectedCampaignCategories = [];
+      const selectedCampaignTypes = [];
+      const selectedCountries = [];
+      underTest.keyword = keyword;
+      underTest.selectedCampaignCategories = selectedCampaignCategories;
+      underTest.selectedCampaignTypes = selectedCampaignTypes;
+      underTest.selectedCountries = selectedCountries;
+      
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -144,6 +162,8 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
   });
