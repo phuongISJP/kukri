@@ -33,7 +33,7 @@ export class RejectedCampaignsComponent extends MultiCampaignApplicationComponen
 
     ngOnInit() {
         this.isLoading = true;
-        this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
+        this.campaignService.listRejectedCampaigns( this.siteService.getCurrentSiteId(), "", null, null, null ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
                 this.setCurrency();
