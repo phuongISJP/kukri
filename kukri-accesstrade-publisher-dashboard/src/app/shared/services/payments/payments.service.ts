@@ -6,7 +6,7 @@ import {
     LocalStorageService,
     MomentService
 } from '../common';
-import { Payment, PaymentSummary, CampaignConversionsPending, CampaignReward } from '../../models';
+import { Payment, PaymentSummary, PaymentProcessSummary, CampaignReward } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
 import { InvoiceDetail } from '../../models/payments/invoice-detail.model';

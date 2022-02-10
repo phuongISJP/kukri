@@ -10,7 +10,7 @@ import {
 } from '../../shared/services';
 import {
     BankAccount,
-    CampaignConversionsPending,
+    PaymentProcessSummary,
     MinimumPaymentDetails,
     Payment,
     PaymentSummary
@@ -46,7 +46,7 @@ export class PaymentsComponent {
     paymentMinimumAmount: number;
     availablePayment: number = 0;
     paymentSummary: PaymentSummary;
-    campaignConversionsPending: CampaignConversionsPending;
+    paymentProcessSummary: PaymentProcessSummary;
 
     isLoading: boolean;
     isFailed: boolean;
@@ -89,9 +89,9 @@ export class PaymentsComponent {
         forkJoin( [this.paymentsService.getPaymentSummary(),
             this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
             this.countryService.isPendingFormerchantPayment()] ).subscribe(
-            ( [paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean] ) => {
+            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment]: [any, any, boolean] ) => {
                 this.paymentSummary = paymentSummary;
-                this.campaignConversionsPending = campaignConversionsPending;
+                this.paymentProcessSummary = paymentProcessSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
             } );
@@ -182,34 +182,24 @@ export class PaymentsComponent {
         );
     }
 
-    showPopupPaymentProcessStageDetails(type: PaymentProcessType) {
-        if (type == this.paymentProcessType.REWARD_PENDING && this.campaignConversionsPending.totalReward) {
-            this.openProcessStageDetails(this.campaignConversionsPending, type);
-        } else {
-            if ((type == this.paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT && this.paymentSummary.rewardPendingMerchantPayment > 0)
-                || (type == this.paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION && this.paymentSummary.rewardPendingInvoiceConfirmation > 0)
-                || (type == this.paymentProcessType.BALANCE_FORWARDED_FROM && this.paymentSummary.balanceForwardedFrom > 0)
-                || (type == this.paymentProcessType.REWARD_APPROVED_LAST_MONTH && this.paymentSummary.rewardApprovedLastMonth > 0)
-                || (type == this.paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT && this.paymentSummary.rewardProcessedPayment > 0)
-                || (type == this.paymentProcessType.REWARD_PAID_THIS_MONTH && this.paymentSummary.rewardPaidThisMonth > 0)
-                || (type == this.paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH && this.paymentSummary.balanceForwardingToNextMonth > 0)) {
-                    this.isLoading = true;
-                    this.paymentsService.getProcessStageDetails(type).subscribe(
-                        result => {
-                            this.isLoading = false;
-                            this.openProcessStageDetails(result, type);
-                        }, error => {
-                            this.isLoading = false;
-                            this.isFailed = true;
-                        }
-                    );
+    showPopupPaymentProcessStageDetails(type: PaymentProcessType, needValidateRewardValue: number) {
+        if (type && needValidateRewardValue > 0) {
+            this.isLoading = true;
+            this.paymentsService.getProcessStageDetails(type).subscribe(
+                result => {
+                    this.isLoading = false;
+                    this.openProcessStageDetails(result, type);
+                }, error => {
+                    this.isLoading = false;
+                    this.isFailed = true;
                 }
+            );
         }
     }
 
-    openProcessStageDetails(campaignConversionsPending: CampaignConversionsPending, type: PaymentProcessType) {
+    openProcessStageDetails(paymentProcessSummary: PaymentProcessSummary, type: PaymentProcessType) {
         const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
-        dialogRef.componentInstance.campaignConversionsPending = campaignConversionsPending;
+        dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
         this.setPaymentProcessStageDetailsTitle(dialogRef, type);
     }
 

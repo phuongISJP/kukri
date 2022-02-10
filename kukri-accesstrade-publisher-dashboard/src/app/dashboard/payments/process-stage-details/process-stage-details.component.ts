@@ -1,12 +1,12 @@
 import { Component, ViewEncapsulation, OnInit } from "@angular/core";
 import {
-    CampaignConversionsPending
+    PaymentProcessSummary
 } from '../../../shared/models';
 @Component({
     templateUrl: 'process-stage-details.component.html',
 })
 export class ProcessStageComponent{
 
-    campaignConversionsPending: CampaignConversionsPending;
+    paymentProcessSummary: PaymentProcessSummary;
     title: string = "Reward Pending for Approval";
 }

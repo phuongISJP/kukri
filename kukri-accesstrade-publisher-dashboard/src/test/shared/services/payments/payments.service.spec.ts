@@ -6,7 +6,7 @@ import {
     MomentService,
     PaymentsService,
     PaymentSummary,
-    CampaignConversionsPending,
+    PaymentProcessSummary,
     CampaignReward
 } from "../../../../app";
 import { Assert } from "../../../assert";
@@ -177,7 +177,7 @@ describe( "PaymentsService Test", () => {
     it( "Method getProcessStageDetails SHOULD return correct data WHEN called", () => {
         // given
         const type = PaymentProcessType.REWARD_PENDING;
-        let expected: CampaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
+        let expected: PaymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when
