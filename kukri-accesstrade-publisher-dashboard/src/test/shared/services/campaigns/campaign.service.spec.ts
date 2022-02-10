@@ -162,15 +162,13 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     })
 
-    it( 'Method listAffiliatedCampaignSummaries SHOULD call correct API request and return correct data WHEN called', () => {
+    it( 'Method listPausedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 1;
+        const expected: Campaign[] = [ createCampaign() ];
         const testCampaign: Campaign = new Campaign( 1, 'test' );
         testCampaign.imageUrl = 'imageUrl';
         testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
-   
-        const expected: Campaign[] = [testCampaign];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/paused-summary';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
@@ -180,8 +178,24 @@ describe( 'CampaignService Test', () => {
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
-    })
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/paused-summary' );
+    });
+
+    it( 'Method listTerminatedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const expected: Campaign[] = [ createCampaign() ];
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listTerminatedCampaigns( siteId );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/terminated-summary' );
+    });
 
     it( 'Method listAffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
@@ -199,12 +213,8 @@ describe( 'CampaignService Test', () => {
         // when
         const actual = underTest.listAffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
-        // then
-        actual.subscribe( value => {
-            expect( value ).toBe( expected );
-        });
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
-    })
+    });
 
     it( 'Method createListCampaignParameter SHOULD return empty WHEN all search conditions are empty', () => {
         // given
@@ -219,7 +229,7 @@ describe( 'CampaignService Test', () => {
         const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
-        expect( actual ).toBe( expected )
+        expect( actual ).toBe( expected );
     })
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by keyword', () => {
@@ -235,7 +245,7 @@ describe( 'CampaignService Test', () => {
         const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
-        expect( actual ).toBe( expected )
+        expect( actual ).toBe( expected );
     })
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignCategories', () => {
@@ -251,7 +261,7 @@ describe( 'CampaignService Test', () => {
         const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
-        expect( actual ).toBe( expected )
+        expect( actual ).toBe( expected );
     })
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignTypes', () => {
@@ -267,7 +277,7 @@ describe( 'CampaignService Test', () => {
         const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
-        expect( actual ).toBe( expected )
+        expect( actual ).toBe( expected );
     })
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCountries', () => {
@@ -283,7 +293,7 @@ describe( 'CampaignService Test', () => {
         const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
-        expect( actual ).toBe( expected )
+        expect( actual ).toBe( expected );
     })
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN all search conditions are not empty', () => {
@@ -299,6 +309,13 @@ describe( 'CampaignService Test', () => {
         const actual = underTest.createListCampaignParameter(  keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
-        expect( actual ).toBe( expected )
-    })
+        expect( actual ).toBe( expected );
+    });
+
+    function createCampaign(): Campaign {
+        const campaign: Campaign = new Campaign( 1, 'test campaign name' );
+        campaign.imageUrl = 'campaign image url';
+        campaign.categories = [ new Item( 'Travel & Leisure', 1 ) ];
+        return campaign;
+    }
 });

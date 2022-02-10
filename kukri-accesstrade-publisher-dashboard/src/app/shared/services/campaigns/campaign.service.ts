@@ -58,33 +58,8 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/paused-summary` );
     }
 
-    createListCampaignParameter( keyword: string,
-            selectedCategories: Item[],
-            selectedCampaignTypes: Item[],
-            selectedCountries: Item[] ): string {
-        let parameters: string[] = [];
-
-        if ( keyword && keyword.length > 0 ) {
-            parameters.push( `keyword=${keyword}` );
-        }
-    
-        if ( selectedCategories && selectedCategories.length > 0 ) {
-            let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
-            parameters.push( `categories=${categories}` );
-        }
-    
-        if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
-            let campaignTypes: string = this.itemValuesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
-            parameters.push( `campaignTypes=${campaignTypes}` );
-        }
-    
-        if ( selectedCountries.length > 0 ) {
-            let customerCountries: string = this.itemValuesPipe.transform( selectedCountries, apiParamValueSeparator );
-            parameters.push( `customerCountries=${customerCountries}` );
-        }
-
-        const separator = parameters.length > 0 ? '?' : '';
-        return `${separator}${parameters.join( apiParamSeparator )}`;
+    listTerminatedCampaigns( siteId: number ): Observable<Campaign[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/terminated-summary` );
     }
 
     searchCampaigns(
@@ -195,5 +170,34 @@ export class CampaignService {
 
     isEnabledInfluencerReferral ( campaignId: number ): Observable<boolean> {
         return this.apiService.getData( `/v1/publishers/me/referral/referral-setting/is-enabled-influencer?campaignId=${campaignId}` );
+    }
+
+    createListCampaignParameter( keyword: string,
+            selectedCategories: Item[],
+            selectedCampaignTypes: Item[],
+            selectedCountries: Item[] ): string {
+        let parameters: string[] = [];
+
+        if ( keyword && keyword.length > 0 ) {
+            parameters.push( `keyword=${keyword}` );
+        }
+    
+        if ( selectedCategories && selectedCategories.length > 0 ) {
+            let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
+            parameters.push( `categories=${categories}` );
+        }
+    
+        if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
+            let campaignTypes: string = this.itemValuesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
+            parameters.push( `campaignTypes=${campaignTypes}` );
+        }
+    
+        if ( selectedCountries.length > 0 ) {
+            let customerCountries: string = this.itemValuesPipe.transform( selectedCountries, apiParamValueSeparator );
+            parameters.push( `customerCountries=${customerCountries}` );
+        }
+
+        const separator = parameters.length > 0 ? '?' : '';
+        return `${separator}${parameters.join( apiParamSeparator )}`;
     }
 }
