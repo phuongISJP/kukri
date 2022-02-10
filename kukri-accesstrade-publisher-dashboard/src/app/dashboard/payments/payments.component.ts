@@ -203,27 +203,17 @@ export class PaymentsComponent {
         this.setPaymentProcessStageDetailsTitle(dialogRef, type);
     }
 
-    setPaymentProcessStageDetailsTitle(dialogRef: any, type: PaymentProcessType) {
-        if (type == PaymentProcessType.REWARD_PENDING) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPending;
-        } else if (type == PaymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPendingMerchantPayment;
-        } else if (type == PaymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPendingInvoiceConfirmation;
-        } else if (type == PaymentProcessType.BALANCE_FORWARDED_FROM) {
-            let message: {[key:string] : string } = {};
+    setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
+        if ( type == PaymentProcessType.BALANCE_FORWARDED_FROM ) {
+            let message: { [key: string]: string } = {};
             message["month"] = this.theTranslatedMonthBeforeLastMonth;
-            this.translateService.get(PaymentProcessStageDetailTitles.balanceForwardedFrom, message).subscribe(value => {
+            this.translateService.get( PaymentProcessStageDetailTitles.BALANCE_FORWARDED_FROM, message ).subscribe( value => {
                 dialogRef.componentInstance.title = value;
-            });
-        } else if (type == PaymentProcessType.REWARD_APPROVED_LAST_MONTH) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardApprovedLastMonth;
-        } else if (type == PaymentProcessType.REWARD_BEING_PROCESSED_PAYMENT) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardBeingProcessedPayment;
-        } else if (type == PaymentProcessType.REWARD_PAID_THIS_MONTH) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.rewardPaidThisMonth;
-        } else if (type == PaymentProcessType.BALANCE_FORWARDING_NEXT_MONTH) {
-            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles.balanceForwardingNextMonth;
+            } );
+        } else if ( PaymentProcessStageDetailTitles[type] ) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles[type];
+        } else {
+            dialogRef.componentInstance.title = "undefined";
         }
     }
 

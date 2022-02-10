@@ -27,12 +27,12 @@ export module PaymentLocalizationParameterNames{
 }
 
 export module PaymentProcessStageDetailTitles {
-    export const rewardPending: string = "Reward Pending for Approval";
-    export const rewardPendingMerchantPayment: string = "Reward Pending for Merchant's Payment";
-    export const rewardPendingInvoiceConfirmation: string = "Pending for Invoice Confirmation";
-    export const balanceForwardedFrom: string = "Balance Forwarded from";
-    export const rewardApprovedLastMonth: string = "Reward Approved Last Month";
-    export const rewardBeingProcessedPayment: string = "Reward Being Processed for Payment";
-    export const rewardPaidThisMonth: string = "Reward Paid This Month";
-    export const balanceForwardingNextMonth: string = "Balance Forwarding to Next Month";
+    export const REWARD_PENDING: string = "Reward Pending for Approval";
+    export const REWARD_PENDING_MERCHANT_PAYMENT: string = "Reward Pending for Merchant's Payment";
+    export const REWARD_PENDING_INVOICE_CONFIRMATION: string = "Pending for Invoice Confirmation";
+    export const BALANCE_FORWARDED_FROM: string = "Balance Forwarded from";
+    export const REWARD_APPROVED_LAST_MONTH: string = "Reward Approved Last Month";
+    export const REWARD_BEING_PROCESSED_PAYMENT: string = "Reward Being Processed for Payment";
+    export const REWARD_PAID_THIS_MONTH: string = "Reward Paid This Month";
+    export const BALANCE_FORWARDING_NEXT_MONTH: string = "Balance Forwarding to Next Month";
 }
