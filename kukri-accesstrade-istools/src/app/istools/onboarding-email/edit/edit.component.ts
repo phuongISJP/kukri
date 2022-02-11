@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
-import { BasePublisherOnboardingEmailComponent } from "../base-publisher-onboarding-email.component";
+import { BaseOnboardingEmailComponent } from "../base-onboarding-email.component";
 import {
     childSpecificEditorClassName,
     editorCoreCSSFileUrl,
@@ -15,7 +15,7 @@ import {
     EmailTemplateService,
     ExternalFileReaderService,
     PermissionService
-} from "../../../shared/services/";
+} from "../../../shared/services";
 import { EmailTemplateError, PopupConfiguration } from "../../../shared/models";
 import { forkJoin } from "rxjs";
 import { SanitizeHtmlPipe } from "../../../shared/pipes";
@@ -24,7 +24,7 @@ import { SanitizeHtmlPipe } from "../../../shared/pipes";
     templateUrl: 'edit.component.html'
 } )
 
-export class EditComponent extends BasePublisherOnboardingEmailComponent {
+export class EditComponent extends BaseOnboardingEmailComponent {
 
     maxSubjectLength: number = MAX_SUBJECT_LENGTH;
     maxBodyLength: number = MAX_BODY_LENGTH;

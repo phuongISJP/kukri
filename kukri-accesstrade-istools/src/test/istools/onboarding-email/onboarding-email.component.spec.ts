@@ -6,10 +6,10 @@ import {
     EmailTemplateService,
     EmailType,
     PermissionService,
-    PublisherOnboardingEmailComponent
+    OnboardingEmailComponent
 } from '../../../app';
 import { SanitizeHtmlPipe } from "../../../app/shared/pipes";
-import { DetailsComponent } from '../../../app/istools/publisher-onboarding-email/details/details.component';
+import { DetailsComponent } from '../../../app/istools/onboarding-email/details/details.component';
 
 class MockCountryService {
     getPermittedCountries() {
@@ -42,8 +42,8 @@ class MockSanitizeHtmlPipe {
     }
 }
 
-describe( 'PublisherOnboardingEmailComponent test', () => {
-    let underTest: PublisherOnboardingEmailComponent;
+describe( 'OnboardingEmailComponent test', () => {
+    let underTest: OnboardingEmailComponent;
     let detailsComponentRef: DetailsComponent;
     const countryCodeIndonesia = "ID";
     const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
@@ -78,7 +78,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         ( countryService: CountryService,
           emailTemplateService: EmailTemplateService,
           permissionService: PermissionService, router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
-            underTest = new PublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService );
+            underTest = new OnboardingEmailComponent( countryService, emailTemplateService, permissionService, route );
             detailsComponentRef = new DetailsComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
     }) );
 
@@ -87,6 +87,8 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
+        spyOn( underTest, 'setUserType' ).and.stub();
+        spyOn( underTest, 'setSelectedOnboardingType' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -94,6 +96,7 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).toHaveBeenCalled();
         expect( underTest.setTypes ).toHaveBeenCalled();
+        expect( underTest.setSelectedOnboardingType ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD not call getPermittedCountries and setTypes method WHEN staff has no permission', () => {
@@ -101,6 +104,8 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
+        spyOn( underTest, 'setUserType' ).and.stub();
+        spyOn( underTest, 'setSelectedOnboardingType' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -108,9 +113,13 @@ describe( 'PublisherOnboardingEmailComponent test', () => {
         // then
         expect( underTest.getPermittedCountries ).not.toHaveBeenCalled();
         expect( underTest.setTypes ).not.toHaveBeenCalled();
+        expect( underTest.setSelectedOnboardingType ).not.toHaveBeenCalled();
     });
 
     it( 'Method setTypes SHOULD set correct types and lastOnboardingType WHEN called', () => {
+        // given
+        underTest.userType = "publisher";
+
         // when
         underTest.setTypes();
 

@@ -8,7 +8,7 @@ import {
     PermissionService
 } from '../../../../app';
 import { ActivatedRoute, Router } from "@angular/router";
-import { EditComponent } from "../../../../app/istools/publisher-onboarding-email/edit/edit.component";
+import { EditComponent } from "../../../../app/istools/onboarding-email/edit/edit.component";
 import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
 import { EmailTemplateFormat } from "../../../../app/shared/constants";
 
