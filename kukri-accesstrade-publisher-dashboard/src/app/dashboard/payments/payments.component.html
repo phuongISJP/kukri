@@ -18,13 +18,11 @@
                 <div class="summary">
                     <div class=" bdright available-payments summary-withdraw">
                         <span style="text-transform: none; font-size: 14px; font-weight: 400;">{{"Available Payments to Withdraw" | translate}} ({{publisherCurrency}}) </span>
-                        <span class="fa fa-question-circle" aria-hidden="true"></span>
                     <div><span *ngIf="paymentSummary" class="text-primary" style="font-size: 14px;">{{paymentSummary.availableWithdraw | thousandsSeparator}}</span></div> 
                     </div>
                     <div class=" summary-minimum">
                         <div>
                             <span style="text-transform: none;  font-size: 14px; font-weight: 400;">{{"Minimum Payment Amount" | translate}} ({{publisherCurrency}}) </span>
-                            <span class="fa fa-question-circle" aria-hidden="true"></span>
                             <div>
                                 <div class="inline-process minimum-progress">
                                     <div class="text-primary" style="font-size: 14px;" *ngIf="paymentMinimumAmount > availablePayment">{{availablePayment | thousandsSeparator}}</div>
