@@ -6,13 +6,14 @@ import {
     MomentService,
     PaymentsService,
     PaymentSummary,
-    CampaignConversionsPending,
+    PaymentProcessSummary,
     CampaignReward
 } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
 import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
 import { CampaignRewardDetail } from "src/app/shared/models/payments/campaign-reward-detail.model";
+import { PaymentProcessType } from "src/app/shared/models/payments/payment-process.model";
 
 export class MockApiService {
     getData( path:string ): Observable<any> {
@@ -173,16 +174,17 @@ describe( "PaymentsService Test", () => {
         });
     });
 
-    it( "Method getCampaignConversionsPending SHOULD return correct data WHEN called", () => {
+    it( "Method getProcessStageDetails SHOULD return correct data WHEN called", () => {
         // given
-        let expected: CampaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
+        const type = PaymentProcessType.REWARD_PENDING;
+        let expected: PaymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when
-        const actual = underTest.getCampaignConversionsPending();
+        const actual = underTest.getProcessStageDetails(type);
 
         // then
-        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/campaign-conversions-pending');
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/process-stage-details?type=REWARD_PENDING');
         actual.subscribe(data => {
             expect(data).toBe(expected);
         });

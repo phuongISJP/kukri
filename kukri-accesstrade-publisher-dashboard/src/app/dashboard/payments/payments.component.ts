@@ -4,12 +4,13 @@ import {
     BankAccountService,
     CountryService,
     DateRangePickerService,
+    LocalizationService,
     MomentService,
     PaymentsService,
 } from '../../shared/services';
 import {
     BankAccount,
-    CampaignConversionsPending,
+    PaymentProcessSummary,
     MinimumPaymentDetails,
     Payment,
     PaymentSummary
@@ -19,6 +20,7 @@ import {
     datePipeDateFormat,
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
+    PaymentProcessStageDetailTitles,
 } from '../../shared/constants'
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
@@ -44,7 +46,7 @@ export class PaymentsComponent {
     paymentMinimumAmount: number;
     availablePayment: number = 0;
     paymentSummary: PaymentSummary;
-    campaignConversionsPending: CampaignConversionsPending;
+    paymentProcessSummary: PaymentProcessSummary;
 
     isLoading: boolean;
     isFailed: boolean;
@@ -85,11 +87,11 @@ export class PaymentsComponent {
 
     initPaymentData() {
         forkJoin( [this.paymentsService.getPaymentSummary(),
-            this.paymentsService.getCampaignConversionsPending(),
+            this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
             this.countryService.isPendingFormerchantPayment()] ).subscribe(
-            ( [paymentSummary, campaignConversionsPending, isPendingForMerchantPayment]: [any, any, boolean] ) => {
+            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment]: [any, any, boolean] ) => {
                 this.paymentSummary = paymentSummary;
-                this.campaignConversionsPending = campaignConversionsPending;
+                this.paymentProcessSummary = paymentProcessSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
             } );
@@ -180,24 +182,38 @@ export class PaymentsComponent {
         );
     }
 
-    showPopupPaymentProcessStageDetails(type: PaymentProcessType) {
-        if (type == this.paymentProcessType.REWARD_PENDING && this.campaignConversionsPending.totalReward) {
-            const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
-            dialogRef.componentInstance.campaignConversionsPending = this.campaignConversionsPending;
-        } else if (type == this.paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT && this.paymentSummary.rewardPendingMerchantPayment) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION && this.paymentSummary.rewardPendingInvoiceConfirmation) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.BALANCE_FORWARDED_FROM && this.paymentSummary.balanceForwardedFrom) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_APPROVED_LAST_MONTH && this.paymentSummary.rewardApprovedLastMonth) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT && this.paymentSummary.rewardProcessedPayment) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.REWARD_PAID_THIS_MONTH && this.paymentSummary.rewardPaidThisMonth) {
-            this.dialog.open(ProcessStageDetailsComponent);
-        } else if (type == this.paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH && this.paymentSummary.balanceForwardingToNextMonth) {
-            this.dialog.open(ProcessStageDetailsComponent);
+    showPopupPaymentProcessStageDetails(type: PaymentProcessType, needValidateRewardValue: number) {
+        if (type && needValidateRewardValue > 0) {
+            this.isLoading = true;
+            this.paymentsService.getProcessStageDetails(type).subscribe(
+                result => {
+                    this.isLoading = false;
+                    this.openProcessStageDetails(result, type);
+                }, error => {
+                    this.isLoading = false;
+                    this.isFailed = true;
+                }
+            );
+        }
+    }
+
+    openProcessStageDetails(paymentProcessSummary: PaymentProcessSummary, type: PaymentProcessType) {
+        const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
+        dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
+        this.setPaymentProcessStageDetailsTitle(dialogRef, type);
+    }
+
+    setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
+        if ( type == PaymentProcessType.BALANCE_FORWARDED_FROM ) {
+            let message: { [key: string]: string } = {};
+            message["month"] = this.theTranslatedMonthBeforeLastMonth;
+            this.translateService.get( PaymentProcessStageDetailTitles.BALANCE_FORWARDED_FROM, message ).subscribe( value => {
+                dialogRef.componentInstance.title = value;
+            } );
+        } else if ( PaymentProcessStageDetailTitles[type] ) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles[type];
+        } else {
+            dialogRef.componentInstance.title = "undefined";
         }
     }
 

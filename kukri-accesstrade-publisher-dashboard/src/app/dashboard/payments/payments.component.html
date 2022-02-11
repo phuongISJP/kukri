@@ -37,7 +37,7 @@
                                 </div>
                             </div>
                         </div>
-                    </div> 
+                    </div>
                 </div>
             </div>
         </div>
@@ -45,10 +45,10 @@
             <div class="clearfix">
             <div>
                 <h6 ><span style="font-weight: 700;">{{"PROCESS STAGES" | translate}}</span><span> ({{publisherCurrency}})</span></h6>
-                <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && campaignConversionsPending">
+                <div class="process-stage inline-process scrollx-hide-scrollbar" *ngIf="paymentSummary && paymentProcessSummary">
                     <ul>
                         <li class="text-primary sum-amount"><a href="javascript:void(0);"
-                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING)">{{campaignConversionsPending.totalReward | thousandsSeparator}}</a></li>
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING, paymentProcessSummary.totalReward)">{{paymentProcessSummary.totalReward | thousandsSeparator}}</a></li>
                         <li>
                             <div class="separator">
                                 <div class="line"></div>
@@ -60,7 +60,8 @@
                     </ul>
                     <ul *ngIf="isPendingForMerchantPayment">
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT)">{{paymentSummary.rewardPendingMerchantPayment | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_MERCHANT_PAYMENT, paymentSummary.rewardPendingMerchantPayment)">{{paymentSummary.rewardPendingMerchantPayment | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
@@ -73,7 +74,8 @@
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION)">{{paymentSummary.rewardPendingInvoiceConfirmation | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PENDING_INVOICE_CONFIRMATION, paymentSummary.rewardPendingInvoiceConfirmation)">{{paymentSummary.rewardPendingInvoiceConfirmation | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
@@ -86,7 +88,8 @@
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDED_FROM)">{{paymentSummary.balanceForwardedFrom | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDED_FROM, paymentSummary.balanceForwardedFrom)">{{paymentSummary.balanceForwardedFrom | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
@@ -100,7 +103,8 @@
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED_LAST_MONTH)">{{paymentSummary.rewardApprovedLastMonth | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_APPROVED_LAST_MONTH, paymentSummary.rewardApprovedLastMonth)">{{paymentSummary.rewardApprovedLastMonth | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
@@ -113,7 +117,8 @@
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT)">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_BEING_PROCESSED_PAYMENT, paymentSummary.rewardProcessedPayment)">{{paymentSummary.rewardProcessedPayment | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
@@ -126,7 +131,8 @@
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PAID_THIS_MONTH)">{{paymentSummary.rewardPaidThisMonth | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.REWARD_PAID_THIS_MONTH, paymentSummary.rewardPaidThisMonth)">{{paymentSummary.rewardPaidThisMonth | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">
@@ -139,7 +145,8 @@
                     </ul>
                     <ul>
                         <li class="text-primary sum-amount">
-                            <a href="javascript:void(0);" (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH)">{{paymentSummary.balanceForwardingToNextMonth | thousandsSeparator}}</a>
+                            <a href="javascript:void(0);"
+                                (click)="showPopupPaymentProcessStageDetails(paymentProcessType.BALANCE_FORWARDING_NEXT_MONTH, paymentSummary.balanceForwardingToNextMonth)">{{paymentSummary.balanceForwardingToNextMonth | thousandsSeparator}}</a>
                         </li>
                         <li>
                             <div class="separator">

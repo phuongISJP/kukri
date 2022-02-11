@@ -12,7 +12,7 @@ import {
     PaymentsService,
     ThousandsSeparatorPipe,
     PaymentSummary,
-    CampaignConversionsPending,
+    PaymentProcessSummary,
     CampaignReward,
     BankAccountService,
     BankAccount,
@@ -21,6 +21,7 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from "rxjs"
 import { MatDialog } from '@angular/material';
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -45,7 +46,7 @@ class MockPaymentsService {
         return null
     }
 
-    getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
+    getProcessStageDetails(type: PaymentProcessType): Observable<PaymentProcessSummary> {
         return null;
     }
 };
@@ -220,8 +221,8 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
         spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
-        const campaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40)]);
-        spyOn(mockPaymentsService, 'getCampaignConversionsPending').and.returnValue(Observable.of(campaignConversionsPending));
+        const paymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40)]);
+        spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(paymentProcessSummary));
         spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
 
         // when
@@ -229,7 +230,7 @@ describe( 'PaymentsComponent Test', () => {
 
         // then
         expect(underTest.paymentSummary).toBe(paymentSummary);
-        expect(underTest.campaignConversionsPending).toBe(campaignConversionsPending);
+        expect(underTest.paymentProcessSummary).toBe(paymentProcessSummary);
         expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
         expect(underTest.isPendingForMerchantPayment).toBeTruthy();
     });
@@ -351,5 +352,30 @@ describe( 'PaymentsComponent Test', () => {
 
         // then
         expect( expected ).toEqual( actual );
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN reward is not zero', () => {
+        // given
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of( 1 ) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 100);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(1, PaymentProcessType.REWARD_PENDING);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN reward is zero', () => {
+        // given
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 0);
+
+        // then
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
     });
 });
