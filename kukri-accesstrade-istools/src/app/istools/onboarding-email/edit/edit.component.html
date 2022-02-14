@@ -48,7 +48,7 @@
     </div>
     <div class="form-group">
       <div class="col-md-8 control-label">
-        <button type="button" class="btn btn-danger" routerLink="/istools/publisher-onboarding-email/details">Cancel</button>
+        <button type="button" class="btn btn-danger" routerLink="/istools/{{userType}}/onboarding-email/details">Cancel</button>
         <button type="submit" class="btn btn-success margin-left-5"
                 [disabled]="!emailTemplateForm.form.valid || (emailTemplateError.bodyInner.required && format == emailTemplateFormat.richText) || emailTemplateError.body.maxLength || emailTemplateError.subject.maxLength">
           Update

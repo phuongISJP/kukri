@@ -87,7 +87,6 @@ describe( 'OnboardingEmailComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
-        spyOn( underTest, 'setUserType' ).and.stub();
         spyOn( underTest, 'setSelectedOnboardingType' ).and.stub();
 
         // when
@@ -104,7 +103,6 @@ describe( 'OnboardingEmailComponent test', () => {
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
         spyOn( underTest, 'getPermittedCountries' ).and.stub();
         spyOn( underTest, 'setTypes' ).and.stub();
-        spyOn( underTest, 'setUserType' ).and.stub();
         spyOn( underTest, 'setSelectedOnboardingType' ).and.stub();
 
         // when
@@ -153,6 +151,12 @@ describe( 'OnboardingEmailComponent test', () => {
     });
 
     it( 'Method onActivate SHOULD set correct componentRef and set isDetailsPage to true WHEN called', () => {
+        // given
+        const userType = 'publisher';
+        underTest.userType = userType;
+        spyOn( underTest, 'setUserType' ).and.stub();
+        spyOn( underTest, 'isPublisher' ).and.stub();
+
         // when
         underTest.onActivate( detailsComponentRef );
 

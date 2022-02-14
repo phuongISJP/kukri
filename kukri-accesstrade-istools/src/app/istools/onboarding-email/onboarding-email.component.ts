@@ -40,7 +40,6 @@ export class OnboardingEmailComponent {
     }
 
     ngOnInit() {
-        this.setUserType();
         this.permissionService.hasPermission( this.isPublisher() ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
                 hasPermission => {
                     if ( hasPermission ) {
@@ -54,11 +53,6 @@ export class OnboardingEmailComponent {
 
     setUserType() {
         this.userType = this.route.snapshot.paramMap.get('userType');
-        this.componentRef.isPublisher = this.isPublisher();
-    }
-
-    getUserTypeTitle() {
-        return this.userType[0].toUpperCase() + this.userType.substring(1);
     }
 
     isPublisher(): boolean {
@@ -86,6 +80,9 @@ export class OnboardingEmailComponent {
     onActivate( componentRef ) {
         this.componentRef = componentRef;
         this.isDetailsPage = this.componentRef instanceof DetailsComponent;
+        this.setUserType();
+        this.componentRef.userType = this.userType;
+        this.componentRef.isPublisher = this.isPublisher();
     }
 
     getPermittedCountries(): void {

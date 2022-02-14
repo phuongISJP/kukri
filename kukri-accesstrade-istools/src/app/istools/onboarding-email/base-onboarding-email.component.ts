@@ -37,6 +37,7 @@ export class BaseOnboardingEmailComponent {
     errorMessage: string = '';
     parentErrorMessage: string = '';
     isLoading: boolean;
+    userType: string;
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
