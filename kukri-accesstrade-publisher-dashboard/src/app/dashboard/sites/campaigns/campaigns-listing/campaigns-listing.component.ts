@@ -112,15 +112,15 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             );
     }
 
-    countSelectedCheckBox( index: number ) {
-        if ( this.displayCheckbox() ) {
-            this.selectedCampaigns[index] = !this.selectedCampaigns[index];
+    countSelectedCheckBox( campaign: Campaign ) {
+        if ( this.displayCheckbox( campaign.affiliationStatus ) ) {
+            this.selectedCampaigns[campaign.id] = !this.selectedCampaigns[campaign.id];
             this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
         }
     }
 
-    displayCheckbox() {
-        return [campaignTabName.recommended, campaignTabName.available, campaignTabName.rejected].includes( this.selectedTabName );
+    displayCheckbox( affiliationStatus: string ) {
+        return affiliationStatus == this.affiliationStatus.unaffiliated || affiliationStatus == this.affiliationStatus.rejected;
     }
 
     changeTab( tabName: string ) {

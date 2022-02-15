@@ -63,10 +63,10 @@
                 <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
                     <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
                         <div class="col-md-2 col-xs-2 campaign-card" [style.width]="campaignBoxWidthForMobile">
-                            <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated || campaign.affiliationStatus == affiliationStatus.rejected" class="ui-checkbox ui-checkbox-success text-right">
-                                    <label>
-                                        <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                            <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign)">
+                                <div class="ui-checkbox ui-checkbox-success text-right h-27px">
+                                    <label *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
+                                        <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">
                                         <span></span>
                                     </label>
                                 </div>
@@ -103,10 +103,10 @@
     <div class="col-md-12 mt10 control-label">
         <div *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
-                <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
+                <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign)">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
-                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">
                             <span></span>
                         </label>
                     </div>
@@ -122,7 +122,7 @@
                         </div>
                     </div>
                     <div *ngIf="selectedTabName == 'Available'">
-                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply now" | translate}}</button>
+                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign)">{{"Apply now" | translate}}</button>
                     </div>
                     <div *ngIf="selectedTabName == 'Applied'" class="row">
                         <div class="text-left field-name">{{"Applied On" | translate}}:</div>
