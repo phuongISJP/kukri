@@ -1,12 +1,12 @@
 import { Routes } from '@angular/router';
-import { PublisherOnboardingEmailComponent } from './publisher-onboarding-email.component';
+import { OnboardingEmailComponent } from './onboarding-email.component';
 import { DetailsComponent } from './details/details.component';
 import { EditComponent } from './edit/edit.component';
 
-export const PublisherOnboardingEmailRoutes: Routes = [
+export const OnboardingEmailRoutes: Routes = [
     {
-        path: 'publisher-onboarding-email',
-        component: PublisherOnboardingEmailComponent,
+        path: ':userType/onboarding-email',
+        component: OnboardingEmailComponent,
         children: [
             {
                 path: 'details',

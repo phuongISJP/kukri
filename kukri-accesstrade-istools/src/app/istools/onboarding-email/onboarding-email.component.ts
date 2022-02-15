@@ -10,19 +10,21 @@ import { CountryService, PermissionService } from "../../shared/services/common"
 import { EmailTemplateService } from "../../shared/services";
 import { Country } from '../../shared/models';
 import { isNumber } from "util";
-import { BasePublisherOnboardingEmailComponent } from "./base-publisher-onboarding-email.component";
+import { BaseOnboardingEmailComponent } from "./base-onboarding-email.component";
 import { DetailsComponent } from "./details/details.component";
+import { ActivatedRoute } from '@angular/router'
 
 @Component( {
-    templateUrl: './publisher-onboarding-email.component.html'
+    templateUrl: './onboarding-email.component.html'
 } )
-export class PublisherOnboardingEmailComponent {
+export class OnboardingEmailComponent {
     emailType = EmailType;
     emailTypes = EmailTypes;
     selectedCountryCode: string;
-    selectedOnboardingType: number = EmailType.PUBLISHER_ONBOARDING_WELCOME;
+    selectedOnboardingType: number;
     types;
-    componentRef: BasePublisherOnboardingEmailComponent;
+    componentRef: BaseOnboardingEmailComponent;
+    userType: string;
 
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     countries: Country[] = [];
@@ -33,13 +35,15 @@ export class PublisherOnboardingEmailComponent {
 
     constructor( protected countryService: CountryService,
         protected emailTemplateService: EmailTemplateService,
-        protected permissionService: PermissionService ) {
+        protected permissionService: PermissionService,
+        private route: ActivatedRoute ) {
     }
 
     ngOnInit() {
-        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailShow ).subscribe(
+        this.permissionService.hasPermission( this.isPublisher() ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
                 hasPermission => {
                     if ( hasPermission ) {
+                        this.setSelectedOnboardingType();
                         this.setTypes();
                         this.getPermittedCountries();
                     }
@@ -47,9 +51,20 @@ export class PublisherOnboardingEmailComponent {
             );
     }
 
+    setUserType() {
+        this.userType = this.route.snapshot.paramMap.get('userType');
+    }
+
+    isPublisher(): boolean {
+        return this.userType == "publisher";
+    }
+
+    setSelectedOnboardingType() {
+        this.selectedOnboardingType = this.isPublisher() ? EmailType.PUBLISHER_ONBOARDING_WELCOME : EmailType.INFLUENCER_ONBOARDING_WELCOME;
+    }
+
     setTypes() {
-        const keys = Object.keys( this.emailType );
-        this.types = keys.slice( keys.length / 2 );
+        this.types = Object.keys( this.emailType ).filter( data => data.indexOf(this.userType.toUpperCase()) >= 0).slice();
     }
 
     selectCountryTab( countryCode: string ) {
@@ -65,6 +80,9 @@ export class PublisherOnboardingEmailComponent {
     onActivate( componentRef ) {
         this.componentRef = componentRef;
         this.isDetailsPage = this.componentRef instanceof DetailsComponent;
+        this.setUserType();
+        this.componentRef.userType = this.userType;
+        this.componentRef.isPublisher = this.isPublisher();
     }
 
     getPermittedCountries(): void {

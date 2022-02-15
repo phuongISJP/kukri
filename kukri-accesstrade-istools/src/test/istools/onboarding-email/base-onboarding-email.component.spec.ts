@@ -2,7 +2,7 @@ import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs';
 import { ActivatedRoute, Router } from "@angular/router";
 import {
-    BasePublisherOnboardingEmailComponent,
+    BaseOnboardingEmailComponent,
     CountryService,
     EmailTemplate,
     EmailTemplateService,
@@ -46,8 +46,8 @@ class MockSanitizeHtmlPipe {
     }
 }
 
-describe( 'BasePublisherOnboardingEmailComponent test', () => {
-    let underTest: BasePublisherOnboardingEmailComponent;
+describe( 'BaseOnboardingEmailComponent test', () => {
+    let underTest: BaseOnboardingEmailComponent;
     const countryCodeIndonesia = "ID";
     const staffCountryCodeSingapore = "SG";
     const publisherOnboardingWelcome = EmailType.PUBLISHER_ONBOARDING_WELCOME;
@@ -78,7 +78,7 @@ describe( 'BasePublisherOnboardingEmailComponent test', () => {
           emailTemplateService: EmailTemplateService,
           permissionService: PermissionService,
           router: Router, route: ActivatedRoute, sanitizeHtmlPipe: SanitizeHtmlPipe ) => {
-            underTest = new BasePublisherOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+            underTest = new BaseOnboardingEmailComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
         } ) );
 
     it( 'Method ngOnInit SHOULD call hasPermission and setContents and not call redirectToDetailPage method WHEN user has permission', () => {

@@ -14,7 +14,7 @@ import { EmailTemplate } from "../../shared/models";
 import { SanitizeHtmlPipe } from "../../shared/pipes";
 import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
 
-export class BasePublisherOnboardingEmailComponent {
+export class BaseOnboardingEmailComponent {
 
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;
@@ -28,6 +28,7 @@ export class BasePublisherOnboardingEmailComponent {
     emailTemplateFormat = EmailTemplateFormat;
     subject: string;
     sanitizedHtml: any;
+    isPublisher: boolean = true;
 
     body: string;
     previewIframeHeight: number = 0;
@@ -36,6 +37,7 @@ export class BasePublisherOnboardingEmailComponent {
     errorMessage: string = '';
     parentErrorMessage: string = '';
     isLoading: boolean;
+    userType: string;
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -47,7 +49,7 @@ export class BasePublisherOnboardingEmailComponent {
     }
 
     ngOnInit() {
-        this.permissionService.hasPermission( Permissions.publisherOnboardingEmailEdit ).subscribe(
+        this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit ).subscribe(
             hasPermission => {
                 this.isPermittedToEdit = hasPermission;
                 this.setContents();

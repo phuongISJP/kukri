@@ -3,14 +3,14 @@ import { RouterModule } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { DetailsModule } from './details/details.module';
 import { EditModule } from './edit/edit.module';
-import { BaseModule } from "../../shared/modules/";
+import { BaseModule } from "../../shared/modules";
 
 import {
     EmailTemplateService,
     ExternalFileReaderService,
 } from '../../shared/services';
 
-import { PublisherOnboardingEmailComponent } from './publisher-onboarding-email.component';
+import { OnboardingEmailComponent } from './onboarding-email.component';
 import { SanitizeHtmlPipe } from "../../shared/pipes";
 
 @NgModule( {
@@ -22,8 +22,8 @@ import { SanitizeHtmlPipe } from "../../shared/pipes";
         DetailsModule,
         EditModule
     ],
-    declarations: [PublisherOnboardingEmailComponent],
-    exports: [PublisherOnboardingEmailComponent]
+    declarations: [OnboardingEmailComponent],
+    exports: [OnboardingEmailComponent]
 })
 
-export class PublisherOnboardingEmailModule { }
+export class OnboardingEmailModule { }

@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TopModule } from './top/top.module';
 import { ReportModule } from './report/report.module';
-import { PublisherOnboardingEmailModule } from './publisher-onboarding-email/publisher-onboarding-email.module';
+import { OnboardingEmailModule } from './onboarding-email/onboarding-email.module';
 import { ConversionModule } from './conversion/conversion.module';
 
 import { IstoolsComponent } from './istools.component';
@@ -18,7 +18,7 @@ import { CampaignBudgetModule } from "./campaign-budget/campaign-budget.module";
         TopModule,
         ReportModule,
         RouterModule,
-        PublisherOnboardingEmailModule,
+        OnboardingEmailModule,
         IntegrationModule,
         ConversionModule,
         ReferralModule,

@@ -192,7 +192,7 @@ export class ReportService {
             `fromDate=${this.encodeURIComponent( conditions.fromDate )}`,
             `toDate=${this.encodeURIComponent(
                     this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`,
-            `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string').toString()}`
+            `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string' && value.indexOf("PUBLISHER") >= 0).toString()}`
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);

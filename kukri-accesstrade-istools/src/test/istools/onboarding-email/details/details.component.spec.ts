@@ -9,7 +9,7 @@ import {
     TestingEmail
 } from '../../../../app';
 import { SanitizeHtmlPipe } from "../../../../app/shared/pipes";
-import { DetailsComponent } from '../../../../app/istools/publisher-onboarding-email/details/details.component';
+import { DetailsComponent } from '../../../../app/istools/onboarding-email/details/details.component';
 import { HttpResponse } from '@angular/common/http';
 
 class MockCountryService {
