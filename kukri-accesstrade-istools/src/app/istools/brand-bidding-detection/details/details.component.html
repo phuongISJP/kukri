@@ -19,16 +19,31 @@
             </ul>
         </div>
     </div>
-    <div class="col-xs-12 pd20">
-        <div class="col-sm-2 text-bold">
-            Brand Keyword List
-        </div>
-        <div class="col-sm-3 col-md-2">
-            <ul class="no-padding">
-                <li *ngFor="let keyword of brandBiddingSettingsDetails.keywords">{{keyword}}</li>
-            </ul>
-        </div>
+<div class="col-xs-12 pd20">
+    <div class="col-sm-2 text-bold">Brand Keyword List</div>
+    <div class="col-sm-3 col-md-2">
+        <ul class="no-padding">
+            <li
+                *ngFor="let keyword of brandBiddingSettingsDetails.keywords">{{keyword}}</li>
+        </ul>
     </div>
+</div>
+<div class="col-xs-12 pd20">
+    <div class="col-sm-2 text-bold">Devices</div>
+    <div class="col-sm-3 col-md-2">
+        <ul class="no-padding">
+            <li *ngFor="let device of selectedDetectionDevices">{{device.name}}</li>
+        </ul>
+    </div>
+</div>
+<div class="col-xs-12 pd20">
+    <div class="col-sm-2 text-bold">Frequency</div>
+    <div class="col-sm-3 col-md-2">
+        <ul class="no-padding">
+            <li *ngIf="selectedFrequncy.value != 'NONE'">{{selectedFrequncy.name}}</li>
+        </ul>
+    </div>
+</div>
 </ng-container>
 <div class="col-xs-12 pd20" *ngIf="doesCampaignExist">
     <button *ngIf="brandBiddingSettingsDetails?.keywords.length == 0 && isPermissibleToEdit" routerLink="/istools/brand-bidding-detection/new/{{campaignId}}" class="btn btn-success">New</button>
