@@ -2,13 +2,14 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import {
     notSelectedItem,
     maxOneYearPeriod,
-    publisherOnboardingEmailReportTableColumnNames,
+    onboardingEmailReportTableColumnNames,
     EmailType,
     EmailTypes,
-    defaultEmailReportPeriod
+    defaultEmailReportPeriod,
+    accountTypes
 } from '../../../shared/constants';
 import {
-    PublisherOnboardingEmailReport
+    OnboardingEmailReport
 } from '../../../shared/models';
 import {
     CampaignService,
@@ -29,16 +30,17 @@ import {
     PermissionService
 } from '../../../shared/services';
 import {
-    PublisherOnboardingEmailReportConditions
+    OnboardingEmailReportConditions
 } from '../../../shared/models';
 import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
 @Component({
-  templateUrl: './publisher-onboarding-email-report.component.html',
+  templateUrl: './onboarding-email-report.component.html',
 })
-export class PublisherOnboardingEmailReportComponent extends DateBasedReportComponent<PublisherOnboardingEmailReport, PublisherOnboardingEmailReportConditions> {
-    reportData: PublisherOnboardingEmailReport[];
+export class OnboardingEmailReportComponent extends DateBasedReportComponent<OnboardingEmailReport, OnboardingEmailReportConditions> {
+    reportData: OnboardingEmailReport[];
+    accountTypes = accountTypes;
 
     constructor(
             dateRangePickerService: DateRangePickerService,
@@ -77,7 +79,7 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
   initConditions(): void {
       const fromDate: string = this.momentService.getDateDaysBefore( defaultEmailReportPeriod );
       const toDate: string = this.momentService.getDateToday();
-      this.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+      this.conditions = new OnboardingEmailReportConditions( fromDate, toDate );
   }
 
   showReport(): void {
@@ -85,9 +87,9 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
       this.isFailed = false;
 
       this.conditions.countryCode = this.selectedCountryCode;
-      this.reportService.getPublisherOnboardingEmailReport( this.conditions ).subscribe(
-          ( publisherOnboardingEmailReports: PublisherOnboardingEmailReport[] ) => {
-              this.reportData = this.convertEmailTypeName(publisherOnboardingEmailReports);
+      this.reportService.getOnboardingEmailReport( this.conditions ).subscribe(
+          ( onboardingEmailReports: OnboardingEmailReport[] ) => {
+              this.reportData = this.convertEmailTypeName(onboardingEmailReports);
               this.isLoading = false;
 
               this.drawTable();
@@ -98,14 +100,14 @@ export class PublisherOnboardingEmailReportComponent extends DateBasedReportComp
       );
   }
 
-  convertEmailTypeName(reports: PublisherOnboardingEmailReport[]): PublisherOnboardingEmailReport[] {
-      return reports.map(report => new PublisherOnboardingEmailReport(
+  convertEmailTypeName(reports: OnboardingEmailReport[]): OnboardingEmailReport[] {
+      return reports.map(report => new OnboardingEmailReport(
               EmailTypes[EmailType[report.emailType]], report.sendCount, report.openCount,
               report.openRate, report.clickCount, report.clickRate ));
   }
 
   drawTable(): void {
-      this.tableOptions = this.googleChartsService.getTableOptions( this.reportData, publisherOnboardingEmailReportTableColumnNames );
+      this.tableOptions = this.googleChartsService.getTableOptions( this.reportData, onboardingEmailReportTableColumnNames );
       this.tableOptions.options.cssClassNames = { 'tableCell': 'text-center' };
   }
 }

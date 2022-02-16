@@ -10,7 +10,7 @@ import {
     DailyReportConditions,
     LocalizationService,
     MomentService,
-    PublisherOnboardingEmailReportConditions,
+    OnboardingEmailReportConditions,
     ReportService,
     SiteReportConditions,
     SiteReportConditionsForDownload
@@ -1814,8 +1814,8 @@ describe('ReportService Test', () => {
         const fromDateParameter = '2018%2d07%2d01';
         const toDateParameter = '2018%2d08%2d01';
         const toMomentDate = moment( toDate );
-        const conditions: PublisherOnboardingEmailReportConditions =
-            new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        const conditions: OnboardingEmailReportConditions =
+            new OnboardingEmailReportConditions( fromDate, toDate );
         conditions.publisherAgencyId = 1;
         conditions.countryCode = 'SG';
         const expected = '/v1/staff/reports/email?'
@@ -1827,7 +1827,7 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
 
         // when
-        const actual = underTest.getPublisherOnboardingEmailReport(conditions);
+        const actual = underTest.getOnboardingEmailReport(conditions);
 
         // then
         actual.subscribe( value => {

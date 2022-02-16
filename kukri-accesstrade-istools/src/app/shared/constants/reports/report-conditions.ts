@@ -68,3 +68,8 @@ export const notSelectedItem: Item = {
     value: -1,
     name: 'Not selected',
 };
+
+export const accountTypes = [
+    { 'name': 'Publisher', 'value': 'Publisher' },
+    { 'name': 'Influencer', 'value': 'Influencer' }
+];
