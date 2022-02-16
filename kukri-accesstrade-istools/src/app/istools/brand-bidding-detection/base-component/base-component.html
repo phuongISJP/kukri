@@ -59,13 +59,13 @@
                         <li class="list-group-item none-border parent-element-padding">
                             <input type="checkbox" (change)="selectAll($event)" /> Select All</li>
                         <li class="divider"></li>
-                        <li class="list-group-item none-border parent-element-padding" *ngFor="let detectionDeviceType of detectionDeviceTypes">
-                            <input type="checkbox" name="{{detectionDeviceType.name}}" [(ngModel)]="detectionDeviceType.isSelected" (change)="checkParent(detectionDeviceType)" />
-                            {{detectionDeviceType.name}}
+                        <li class="list-group-item none-border parent-element-padding" *ngFor="let detectionDevice of detectionDevices">
+                            <input type="checkbox" name="{{detectionDevice.name}}" [(ngModel)]="detectionDevice.isSelected" (change)="checkParent(detectionDevice)" />
+                            {{detectionDevice.name}}
                             <div class="child-list">
                                 <ul class="list-group none-margin-bottom">
-                                    <li class="list-group-item none-border child-element-padding" *ngFor="let childItem of detectionDeviceType.childList">
-                                        <input type="checkbox" name="{{childItem.name}}" [(ngModel)]="childItem.isSelected" (change)="checkChild(detectionDeviceType, detectionDeviceType.childList)" />
+                                    <li class="list-group-item none-border child-element-padding" *ngFor="let childItem of detectionDevice.childList">
+                                        <input type="checkbox" name="{{childItem.name}}" [(ngModel)]="childItem.isSelected" (change)="checkChild(detectionDevice, detectionDevice.childList)" />
                                         {{childItem.name}}
                                     </li>
                                 </ul>

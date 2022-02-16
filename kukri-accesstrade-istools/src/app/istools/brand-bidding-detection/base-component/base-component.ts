@@ -17,7 +17,7 @@ import {
     Permissions,
     statesBoolean,
     statusBooleanValues,
-    detectionDeviceTypes,
+    detectionDevices,
     detectionDevicePlaceHolder,
     frequncies
 } from "../../../shared/constants/";
@@ -55,7 +55,7 @@ export class BaseComponent implements OnInit {
     cityElementId: string = cityElementId;
     cityPlaceHolder: string = cityPlaceHolder;
 
-    detectionDeviceTypes = detectionDeviceTypes;
+    detectionDevices = detectionDevices;
     detectionDevicePlaceHolder = detectionDevicePlaceHolder;
     selectedDetectionDevices: Item[] = [];
     devicePlaceHolder: string = '';
@@ -141,7 +141,7 @@ export class BaseComponent implements OnInit {
 
     updateSelectedDetectionDevicesBy( devices ) {
         this.brandBiddingSettingsDetails.devices.map(
-            device => detectionDeviceTypes.forEach( parentDevice => {
+            device => detectionDevices.forEach( parentDevice => {
                 parentDevice.childList.forEach( childDevice => {
                     if ( device === childDevice.value ) {
                         childDevice.isSelected = true;
@@ -298,7 +298,7 @@ export class BaseComponent implements OnInit {
 
     selectAll( event: any ) {
         const isChecked = event.target.checked;
-        this.detectionDeviceTypes.forEach( detectionDevice => {
+        this.detectionDevices.forEach( detectionDevice => {
             detectionDevice.isSelected = isChecked;
             this.checkParent( detectionDevice );
         });
@@ -308,7 +308,7 @@ export class BaseComponent implements OnInit {
         this.devicePlaceHolder = '';
         this.selectedDetectionDevices = [];
         var additionalDeviceCount = 0;
-        this.detectionDeviceTypes.forEach( parentItem => {
+        this.detectionDevices.forEach( parentItem => {
             parentItem.childList.forEach( childItem => {
                 if ( childItem.isSelected === true ) {
                     this.selectedDetectionDevices.push(childItem);

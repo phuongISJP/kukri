@@ -232,8 +232,14 @@ describe( 'BaseComponent Test', () => {
             new Item( 'Tokyo,Japan',  'Tokyo' ),
             new Item( 'Jakarta,Indonesia',  'Jakarta' )
         ];
+        const frequency = {
+            name: 'Select frequency',
+            value: 'NONE'
+        };
         spyOn( mockCampaignService, 'getBrandBiddingDetectionSettingDetail' ).and.returnValue( of( expectedBrandBiddingSettingDetails ) );
         spyOn( underTest, 'handleError' ).and.stub();
+        spyOn( underTest, 'updateSelectedDetectionDevicesBy' ).and.stub();
+        spyOn( underTest, 'updateselectedFrequencyBy' ).and.returnValue(  frequency  );
 
         // when
         underTest.setBrandBiddingDetectionSettingDetail();
@@ -244,6 +250,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.selectedCities ).toEqual( cities );
         expect( underTest.handleError ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
+        expect( underTest.selectedFrequncy ).toEqual( frequency );
     });
 
     it( 'Method setKeywordDetails SHOULD call handleError WHEN error occurs and isPermissibleToEdit is false', () => {
@@ -286,10 +293,17 @@ describe( 'BaseComponent Test', () => {
         ];
         let cities: string[] = [ 'Tokyo', 'Jakarta' ];
         let detectionStatus: string = "true";
+        let devices = [{ 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': true }];
+        let frequency = {
+            name: 'Every hour (24 times a day )',
+            value: 'EVERY_HOUR'
+        };
 
         underTest.brandBiddingSettingsDetails =
-            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [] );
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [], [], '' );
         underTest.selectedCities = selectedCities;
+        underTest.selectedDetectionDevices = devices;
+        underTest.selectedFrequncy = frequency;
         spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
@@ -299,7 +313,7 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
                 underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords, cities,
-                Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )));
+                Boolean(JSON.parse(underTest.brandBiddingSettingsDetails.detectionStatus )),[ 'WINDOWS_PC' ], 'EVERY_HOUR');
         expect( underTest.moveToDetailPage ).toHaveBeenCalled();
     });
 
@@ -313,10 +327,17 @@ describe( 'BaseComponent Test', () => {
         ];
         let cities: string[] = [ 'Tokyo', 'Jakarta' ];
         let detectionStatus: string = "true";
+        let devices = [{ 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': true }];
+        let frequency = {
+            name: 'Every hour (24 times a day )',
+            value: 'EVERY_HOUR'
+        };
 
         underTest.brandBiddingSettingsDetails =
-            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [] );
+            new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [], [], '' );
         underTest.selectedCities = selectedCities;
+        underTest.selectedDetectionDevices = devices;
+        underTest.selectedFrequncy = frequency;
         spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -326,7 +347,7 @@ describe( 'BaseComponent Test', () => {
         // then
         expect( mockCampaignService.upsertBrandBiddingDetectionSettingDetail ).toHaveBeenCalledWith(
             underTest.campaignId, underTest.brandBiddingSettingsDetails.keywords, cities,
-            Boolean( JSON.parse( underTest.brandBiddingSettingsDetails.detectionStatus ) ) );
+            Boolean( JSON.parse( underTest.brandBiddingSettingsDetails.detectionStatus ) ), ['WINDOWS_PC'], 'EVERY_HOUR' );
         expect( underTest.handleError ).toHaveBeenCalledWith( submitErrorMessage + ' <br><br>' + expectedErrorMessage );
     });
 
@@ -336,7 +357,8 @@ describe( 'BaseComponent Test', () => {
             new CityLocation( 'Tokyo', 'Japan', 35.6897, 139.6922 ),
             new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
         ];
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations );
+
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations, ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.inputKeyword = 'puma';
 
         // when
@@ -348,7 +370,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN given keyword has comma and newline', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.inputKeyword = 'nike, adidas \n puma';
 
         // when
@@ -360,7 +382,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method removeKeywords SHOULD remove all keywords WHEN called', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         underTest.removeKeywords();
@@ -381,6 +403,8 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeFalsy();
         expect( underTest.isValidKeywords ).toHaveBeenCalled();
         expect( underTest.isValidCities ).not.toHaveBeenCalled();
+        expect( underTest.isValidDevices ).not.toHaveBeenCalled();
+        expect( underTest.isValidFrequency ).not.toHaveBeenCalled();
     });
 
     it( 'Method isValid SHOULD return false WHEN isValidKeywords returns true and isValidCities returns false ', () => {
@@ -395,12 +419,53 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeFalsy();
         expect( underTest.isValidKeywords ).toHaveBeenCalled();
         expect( underTest.isValidCities ).toHaveBeenCalled();
+        expect( underTest.isValidDevices ).not.toHaveBeenCalled();
+        expect( underTest.isValidFrequency ).not.toHaveBeenCalled();
     });
 
-    it( 'Method isValid SHOULD return true WHEN isValidKeywords returns true and isValidCities returns true ', () => {
+    it( 'Method isValid SHOULD return false WHEN isValidDevices returns false ', () => {
         // given
         spyOn( underTest, 'isValidKeywords' ).and.returnValue( true );
         spyOn( underTest, 'isValidCities' ).and.returnValue( true );
+        spyOn( underTest, 'isValidDevices' ).and.returnValue( false );
+
+
+        // when
+        const actual:boolean = underTest.isValid();
+
+        // then
+        expect( actual ).toBeFalsy();
+        expect( underTest.isValidKeywords ).toHaveBeenCalled();
+        expect( underTest.isValidCities ).toHaveBeenCalled();
+        expect( underTest.isValidDevices ).toHaveBeenCalled();
+        expect( underTest.isValidFrequency ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method isValid SHOULD return false WHEN isValidFrequency returns false ', () => {
+        // given
+        spyOn( underTest, 'isValidKeywords' ).and.returnValue( true );
+        spyOn( underTest, 'isValidCities' ).and.returnValue( true );
+        spyOn( underTest, 'isValidDevices' ).and.returnValue( true );
+        spyOn( underTest, 'isValidFrequency' ).and.returnValue( false );
+
+
+        // when
+        const actual:boolean = underTest.isValid();
+
+        // then
+        expect( actual ).toBeFalsy();
+        expect( underTest.isValidKeywords ).toHaveBeenCalled();
+        expect( underTest.isValidCities ).toHaveBeenCalled();
+        expect( underTest.isValidDevices ).toHaveBeenCalled();
+        expect( underTest.isValidFrequency ).toHaveBeenCalled();
+    });
+
+    it( 'Method isValid SHOULD return true WHEN all methods return true ', () => {
+        // given
+        spyOn( underTest, 'isValidKeywords' ).and.returnValue( true );
+        spyOn( underTest, 'isValidCities' ).and.returnValue( true );
+        spyOn( underTest, 'isValidDevices' ).and.returnValue( true )
+         spyOn( underTest, 'isValidFrequency' ).and.returnValue( true )
 
         // when
         const actual:boolean = underTest.isValid();
@@ -409,11 +474,13 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeTruthy();
         expect( underTest.isValidKeywords ).toHaveBeenCalled();
         expect( underTest.isValidCities ).toHaveBeenCalled();
+        expect( underTest.isValidDevices ).toHaveBeenCalled();
+        expect( underTest.isValidFrequency ).toHaveBeenCalled();
     });
 
     it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidKeywords();
@@ -424,7 +491,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return false WHEN detectionStatus is enabled AND length of keyword is zero ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidKeywords();
@@ -435,7 +502,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is enabled AND length of keyword is greater than zero', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidKeywords();
@@ -446,7 +513,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidCities SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'false', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'false', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidCities();
@@ -457,7 +524,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidCities SHOULD return true WHEN detectionStatus is enabled AND length of cities is zero ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedCities = [];
 
         // when
@@ -469,7 +536,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidCities SHOULD return true WHEN detectionStatus is enabled AND length of cities is greater than zero', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [] );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedCities = [ new Item( 'Tokyo,Japan', 'Tokyo' ) ];
 
         // when
@@ -531,7 +598,7 @@ describe( 'BaseComponent Test', () => {
             new CityLocation( 'Tokyo', 'Japan', 35.6897, 139.6922 ),
             new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
         ];
-        const expectedBrandBiddingSettingDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations );
+        const expectedBrandBiddingSettingDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations, ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         return expectedBrandBiddingSettingDetails;
     }
 

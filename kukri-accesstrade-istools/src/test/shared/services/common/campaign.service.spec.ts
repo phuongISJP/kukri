@@ -227,7 +227,7 @@ describe('CampaignService Test', () => {
       const campaignId: number = 123;
       const url: string = '/v1/staff/campaigns/brand-bidding-detection/123';
       const locations: CityLocation[] = [ new CityLocation( '', '', 1.11, 2.22 ) ];
-      const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', locations );
+      const expected: BrandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', locations, ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -249,16 +249,17 @@ describe('CampaignService Test', () => {
       const cities: string[] = [ "Tokyo", "Jakarta" ];
       const url: string = '/v1/staff/campaigns/brand-bidding-detection/upsert';
       const expected: boolean = true;
-
+      const devices = ['MACKBOOK_PRO', 'IPAD_PRO'];
+      const frequency = 'EVERY_TWO_HOUR';
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
       const actual = underTest.upsertBrandBiddingDetectionSettingDetail( campaignId, keywords, cities,
-              Boolean(JSON.parse(detectionStatus)));
+          Boolean( JSON.parse( detectionStatus ) ), devices, frequency );
 
       // then
       expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url,
-              { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: true } );
+          { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: true, devices: devices, frequency: frequency });
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       });

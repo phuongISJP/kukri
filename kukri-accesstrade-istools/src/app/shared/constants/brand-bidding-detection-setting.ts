@@ -8,30 +8,26 @@ export const cityPlaceHolder = "search city by English name";
 
 export const detectionDevicePlaceHolder = "Select devices";
 
-export const frequencyPlaceHolder = "Select frequency";
-
-export const hasFrequencyChildren: boolean = false;
-
-export const mobileDetectionDeviceTypes = [
+export const mobileDetectionDevices = [
     { 'name': 'iPhone', "value": 'IPHONE' , 'isSelected': false},
     { 'name': 'iPad Pro', 'value': 'IPAD_PRO' , 'isSelected': false},
     { 'name': 'Samsung Galaxy S20', 'value': 'SAMSUNG_GALAXY_S20' , 'isSelected': false},
     { 'name': 'Samsung Galaxy Tab S7', 'value': 'SAMSUNG_GALAXY_TAB_S7' , 'isSelected': false}
 ];
 
-export const desktopDetectionDeviceTypes = [
+export const desktopDetectionDevices = [
     { 'name': 'Windows PC', 'value': 'WINDOWS_PC' , 'isSelected': false},
     { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO' , 'isSelected': false}
 ];
 
-export const detectionDeviceTypes = [
+export const detectionDevices = [
     {
         name: 'Mobile', value: 'Mobile', 'isSelected': false,
-        childList: mobileDetectionDeviceTypes
+        childList: mobileDetectionDevices
     },
     {
         name: 'Desktop', value: 'Desktop', 'isSelected': false,
-        childList: desktopDetectionDeviceTypes
+        childList: desktopDetectionDevices
     }
 ];
 
