@@ -33,7 +33,7 @@
                         <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                     </div>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
-                        <multi-selector name="campaignName" [selectedItemGroup]="selectedCampaigns.slice()" [itemGroups]="campaignNames" [maxItemNumber]="campaignNames.length" [placeHolder]="'Campaign' | translate" (onItemChanged)="onCampaignNameChanged($event)"></multi-selector>
+                        <multi-selector name="campaignName" [selectedItemGroup]="selectedCampaigns.slice()" [itemGroups]="campaignNames" [maxItemNumber]="campaignNames.length" (onItemChanged)="onCampaignNameChanged($event)"></multi-selector>
                     </div>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <single-selector name="status" [selectedItem]="selectedStatus" [itemGroups]="statuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
@@ -47,7 +47,7 @@
     <div class="mb10 conversion-reward">
         <div class="col-md-6 conversion-area">
             <p class="text-left number-conversions"><strong>83</strong></p>
-            {{"conversions" | translate}}
+            {{"Conversions" | translate}}
         </div>
         <div class="col-md-6 reward-area">
             <p class="text-left reward-last-month"><strong>10,529</strong></p>
