@@ -140,19 +140,19 @@ export class BaseComponent implements OnInit {
     }
 
     updateSelectedDetectionDevicesBy( devices ) {
-        this.brandBiddingSettingsDetails.devices.map(
+        devices.map(
             device => detectionDevices.forEach( parentDevice => {
                 parentDevice.childList.forEach( childDevice => {
                     if ( device === childDevice.value ) {
                         childDevice.isSelected = true;
-                        this.checkChild(parentDevice, parentDevice.childList);
+                        this.checkChild( parentDevice, parentDevice.childList );
                     }
                 })
             }) );}
 
    
     updateselectedFrequencyBy( selectedFrequncy ) {
-        var frequency = frequncies[0];
+        let frequency = frequncies[0];
         if ( selectedFrequncy === undefined ) {
             return frequency;
         }
@@ -307,7 +307,7 @@ export class BaseComponent implements OnInit {
     updateDevicePlaceHolder() {
         this.devicePlaceHolder = '';
         this.selectedDetectionDevices = [];
-        var additionalDeviceCount = 0;
+        let additionalDeviceCount = 0;
         this.detectionDevices.forEach( parentItem => {
             parentItem.childList.forEach( childItem => {
                 if ( childItem.isSelected === true ) {
