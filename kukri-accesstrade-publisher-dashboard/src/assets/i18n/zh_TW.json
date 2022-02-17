@@ -556,9 +556,6 @@
   "Postback Error Count": "Postback錯誤數",
   "Postback Time": "Postback日期",
   "Postback URL": "Postback網址",
-  "entries": "商品",
-  "All Status": "所有狀態",
-  "Showing {} to {} of {} entries": "共{{allItemsCount}}項　顯示第{{showFrom}}至{{showTo}}項結果",
 
    "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "素材報表",
