@@ -23,7 +23,6 @@ import {
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
 import { localStorageName } from "../../../../../app/shared/";
-import { MatDialog } from "@angular/material";
 
 class MockCreativeService {
 
@@ -153,8 +152,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
-          activatedRoute: ActivatedRoute,
-          matDialog: MatDialog,
+          activatedRoute: ActivatedRoute
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -168,8 +166,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
-                activatedRoute,
-                matDialog );
+                activatedRoute );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -179,7 +176,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
         const totalReward: number = 535;
         const isPostbackEnabled: boolean = false;
-        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 250, false );
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2, false );
 
         const response: Observable<ConversionReportDetails> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
@@ -192,7 +189,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conversionReports ).toBe( conversionReportItems );
         expect( underTest.totalReward ).toBe( totalReward );
-        expect( underTest.totalConversionsCount ).toBe( 250 );
+        expect( underTest.totalConversionsCount ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isPostbackEnabled ).toBeFalsy();
