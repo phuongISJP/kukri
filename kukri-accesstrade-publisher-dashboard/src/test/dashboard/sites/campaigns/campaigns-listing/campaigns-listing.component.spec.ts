@@ -143,11 +143,11 @@ describe('CampaignsListingComponent', () => {
     underTest.confirmApplications();
 
     // then
-    expect( underTest.applyingCampginIds ).not.toBeNull();
-    expect( underTest.applyingCampginIds.length ).toBe( 3 );
-    expect( underTest.applyingCampginIds[0] ).toBe( 123 );
-    expect( underTest.applyingCampginIds[1] ).toBe( 456 );
-    expect( underTest.applyingCampginIds[2] ).toBe( 789 );
+    expect( underTest.applyingCampaignIds ).not.toBeNull();
+    expect( underTest.applyingCampaignIds.length ).toBe( 3 );
+    expect( underTest.applyingCampaignIds[0] ).toBe( 123 );
+    expect( underTest.applyingCampaignIds[1] ).toBe( 456 );
+    expect( underTest.applyingCampaignIds[2] ).toBe( 789 );
     expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
   });
 
@@ -160,15 +160,15 @@ describe('CampaignsListingComponent', () => {
       underTest.confirmApplication( campaignId );
 
       // then
-      expect( underTest.applyingCampginIds ).not.toBeNull();
-      expect( underTest.applyingCampginIds.length ).toBe( 1 );
-      expect( underTest.applyingCampginIds[0] ).toBe( 222 );
+      expect( underTest.applyingCampaignIds ).not.toBeNull();
+      expect( underTest.applyingCampaignIds.length ).toBe( 1 );
+      expect( underTest.applyingCampaignIds[0] ).toBe( 222 );
       expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
     });
 
   it( 'Method setPopupConfiguration SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
     // given
-    underTest.isVisible = false;
+    underTest.isVisibleConfirmPopup = false;
 
     // when
     underTest.setPopupConfiguration();
@@ -182,13 +182,13 @@ describe('CampaignsListingComponent', () => {
             'I have read and accepted all <br/>'
             + 'promoting conditions of the selected <br/>'
             + 'campaigns. <br/>');
-    expect( underTest.isVisible ).toBeTruthy();
+    expect( underTest.isVisibleConfirmPopup ).toBeTruthy();
   });
 
   it( 'Method confirmPopup SHOULD call applyCampaigns method WHEN isConfirmedApplication is true', () => {
       // given
       const applyingCampginIds: number[] = [ 222 ];
-      underTest.applyingCampginIds = applyingCampginIds;
+      underTest.applyingCampaignIds = applyingCampginIds;
       spyOn( underTest, 'applyCampaigns' ).and.stub();
 
       // when
@@ -196,13 +196,13 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( underTest.applyCampaigns ).toHaveBeenCalled();
-      expect( underTest.applyingCampginIds ).toBe( applyingCampginIds );
+      expect( underTest.applyingCampaignIds ).toBe( applyingCampginIds );
     });
 
   it( 'Method confirmPopup SHOULD not call applyCampaigns method and set correct data WHEN isConfirmedApplication is false', () => {
       // given
       const applyingCampginIds: number[] = [ 222 ];
-      underTest.applyingCampginIds = applyingCampginIds;
+      underTest.applyingCampaignIds = applyingCampginIds;
       spyOn( underTest, 'applyCampaigns' ).and.stub();
 
       // when
@@ -210,8 +210,8 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( underTest.applyCampaigns ).not.toHaveBeenCalled();
-      expect( underTest.applyingCampginIds.length ).toBe( 0 );
-      expect( underTest.isVisible ).toBeFalsy();
+      expect( underTest.applyingCampaignIds.length ).toBe( 0 );
+      expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
   });
 
   it( 'Method applyCampaigns SHOULD set correct data and call ngOnInit method WHEN applying campaigns is success', () => {
@@ -220,7 +220,7 @@ describe('CampaignsListingComponent', () => {
     const applyingCampginIds: number[] = [ 222 ];
     const selectedCampaigns = { "2222": true };
     underTest.siteId = siteId;
-    underTest.applyingCampginIds = applyingCampginIds;
+    underTest.applyingCampaignIds = applyingCampginIds;
     underTest.selectedCampaigns = selectedCampaigns;
     underTest.countSelectedCampaign = 1;
     spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( of( 200 ) );
@@ -230,7 +230,7 @@ describe('CampaignsListingComponent', () => {
     underTest.applyCampaigns();
 
     // then
-    expect( underTest.isVisible ).toBeFalsy();
+    expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
     expect( underTest.selectedCampaigns ).toEqual( {} );
     expect( underTest.countSelectedCampaign ).toBe( 0 );
     expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
@@ -240,10 +240,10 @@ describe('CampaignsListingComponent', () => {
   it( 'Method applyCampaigns SHOULD not set correct data and not call ngOnInit method WHEN occurred error', () => {
       // given
       const siteId = 9999;
-      const applyingCampginIds: number[] = [ 222 ];
+      const applyingCampaignIds: number[] = [ 222 ];
       const selectedCampaigns = { "2222": true };
       underTest.siteId = siteId;
-      underTest.applyingCampginIds = applyingCampginIds;
+      underTest.applyingCampaignIds = applyingCampaignIds;
       underTest.selectedCampaigns = selectedCampaigns;
       underTest.countSelectedCampaign = 1;
       spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( throwError( "" ) );
@@ -253,10 +253,10 @@ describe('CampaignsListingComponent', () => {
       underTest.applyCampaigns();
 
       // then
-      expect( underTest.isVisible ).toBeFalsy();
+      expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
       expect( underTest.selectedCampaigns ).toBe( selectedCampaigns );
       expect( underTest.countSelectedCampaign ).toBe( 1 );
-      expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
+      expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampaignIds );
       expect( underTest.ngOnInit ).not.toHaveBeenCalled();
     });
 });

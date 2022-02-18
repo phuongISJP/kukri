@@ -64,8 +64,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     readonly breakLine: string = "<br/>";
     popupConfiguration = new PopupConfiguration();
-    isVisible: boolean = false;
-    applyingCampginIds: number[] = [];
+    isVisibleConfirmPopup: boolean = false;
+    applyingCampaignIds: number[] = [];
     siteId: number
 
     constructor(
@@ -203,7 +203,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     confirmApplications() {
-        this.applyingCampginIds =
+        this.applyingCampaignIds =
             Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] )
                 .map( campaignId =>
                     Number( campaignId ) 
@@ -212,7 +212,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     confirmApplication( campaignId: number ) {
-        this.applyingCampginIds.push( campaignId );
+        this.applyingCampaignIds.push( campaignId );
         this.setPopupConfiguration();
     }
 
@@ -224,28 +224,28 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.popupConfiguration.messageWithInnerHtml = `I have read and accepted all ${this.breakLine}`
             + `promoting conditions of the selected ${this.breakLine}`
             + `campaigns. ${this.breakLine}`
-        this.isVisible = true;
+        this.isVisibleConfirmPopup = true;
     }
 
     confirmPopup( isConfirmedApplication: boolean ) {
         if ( isConfirmedApplication ) {
             this.applyCampaigns();
         } else {
-            this.applyingCampginIds = [];
-            this.isVisible = false;
+            this.applyingCampaignIds = [];
+            this.isVisibleConfirmPopup = false;
         }
     }
 
     applyCampaigns() {
-        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampginIds ).subscribe(
+        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
             ( responseStatus: number ) => {
-                this.isVisible = false;
+                this.isVisibleConfirmPopup = false;
                 this.ngOnInit();
                 this.selectedCampaigns = {};
                 this.countSelectedCampaign = 0;
             },
             ( error: Response ) => {
-                this.isVisible = false;
+                this.isVisibleConfirmPopup = false;
             }
         );
     }
