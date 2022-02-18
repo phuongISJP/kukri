@@ -556,9 +556,6 @@
   "Postback Error Count": "จำนวนครั้งที่ส่งข้อมูลผิดพลาด",
   "Postback Time": "เวลาที่ส่งข้อมูล",
   "Postback URL": "URL สำหรับส่งข้อมูล",
-  "entries": "รายการ",
-  "All Status": "สถานะทั้งหมด",
-  "Showing {} to {} of {} entries": "แสดง {{showFrom}} ถึง {{showTo}} จากทั้งหมด {{allItemsCount}}",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "รายงาน creative",
