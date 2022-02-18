@@ -602,7 +602,7 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isValidKeywords SHOULD return false WHEN detectionStatus is enabled AND selected device empty ', () => {
+    it( 'Method isValidKeywords SHOULD return false WHEN detectionStatus is enabled and selected device empty', () => {
         // given
         underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedDetectionDevices = [];
@@ -614,7 +614,7 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is enabled AND selected device is not empty', () => {
+    it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is enabled and selected device is not empty', () => {
         // given
         underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedDetectionDevices = [{ 'name': 'Windows PC', 'value': 'WINDOWS_PC' }];
@@ -637,13 +637,13 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeTruthy();
     });
 
-    it( 'Method isValidFrequency SHOULD return false WHEN detectionStatus is enabled AND not selected frequnecy ', () => {
+    it( 'Method isValidFrequency SHOULD return false WHEN detectionStatus is enabled and not selected frequnecy ', () => {
         // given
         underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedFrequncy = {
             name: 'Select Frequency',
             value: 'NONE'
-            };
+        };
 
         // when
         const actual: boolean = underTest.isValidFrequency();
@@ -652,13 +652,13 @@ describe( 'BaseComponent Test', () => {
         expect( actual ).toBeFalsy();
     });
 
-    it( 'Method isValidFrequency SHOULD return true WHEN detectionStatus is enabled AND  selected frequency ', () => {
+    it( 'Method isValidFrequency SHOULD return true WHEN detectionStatus is enabled and selected frequency ', () => {
         // given
         underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedFrequncy = {
                 name: 'Every 6 hours (4 times a day )',
                 value: 'EVERY_SIX_HOUR'
-                };
+        };
 
         // when
         const actual: boolean = underTest.isValidFrequency();
@@ -790,14 +790,14 @@ describe( 'BaseComponent Test', () => {
             name: 'Desktop', value: 'Desktop', 'isSelected': true,
             childList: desktopDetectionDevices
         }
-        underTest.detectionDevices = [parentItem];
+        underTest.detectionDevices = [ parentItem ];
         underTest.maxLength = 25;
 
         // when
         underTest.updateDevicePlaceHolder();
 
         // then
-        expect( underTest.detectionDevicePlaceHolder ).toBe('Macbook Pro');
+        expect( underTest.detectionDevicePlaceHolder ).toBe( 'Macbook Pro' );
     });
 
     it( 'Method updateDevicePlaceHolder SHOULD update WHEN correct placeholder when called and name does not fit within placeholder', () => {
@@ -810,14 +810,14 @@ describe( 'BaseComponent Test', () => {
             name: 'Desktop', value: 'Desktop', 'isSelected': true,
             childList: desktopDetectionDevices
         }
-        underTest.detectionDevices = [parentItem];
+        underTest.detectionDevices = [ parentItem ];
         underTest.maxLength = 15;
 
         // when
         underTest.updateDevicePlaceHolder();
 
         // then
-        expect( underTest.detectionDevicePlaceHolder ).toBe('Windows PC +1 more...');
+        expect( underTest.detectionDevicePlaceHolder ).toBe( 'Windows PC +1 more...' );
     });
 
     it( 'Method selectAll SHOULD work correctly WHEN called', () => {
@@ -836,7 +836,7 @@ describe( 'BaseComponent Test', () => {
         spyOn( underTest, 'checkParent' ).and.stub();
 
         // when
-        underTest.selectAll(event);
+        underTest.selectAll( event );
 
         // then
         expect( underTest.checkParent ).toHaveBeenCalledWith( parentItem );
