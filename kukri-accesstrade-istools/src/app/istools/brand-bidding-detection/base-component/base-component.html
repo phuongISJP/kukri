@@ -57,16 +57,16 @@
                     </button>
                     <ul class="dropdown-menu inner-drop scrollbox">
                         <li class="list-group-item none-border parent-element-padding">
-                            <input type="checkbox" (change)="selectAll($event)" /> Select All</li>
+                            <input type="checkbox" [(ngModel)]="isAllSelected" (change)="selectAll($event)" [ngModelOptions]="{standalone: true}" /> Select All</li>
                         <li class="divider"></li>
-                        <li class="list-group-item none-border parent-element-padding" *ngFor="let detectionDevice of detectionDevices">
-                            <input type="checkbox" name="{{detectionDevice.name}}" [(ngModel)]="detectionDevice.isSelected" (change)="checkParent(detectionDevice)" />
-                            {{detectionDevice.name}}
+                        <li class="list-group-item none-border parent-element-padding" *ngFor="let detectionDevice of detectionDevices | keyvalue">
+                            <input type="checkbox" name="{{detectionDevice.value.name}}" [(ngModel)]="detectionDevice.value.isSelected" (change)="checkParent(detectionDevice.value)" />
+                            {{detectionDevice.value.name}}
                             <div class="child-list">
                                 <ul class="list-group none-margin-bottom">
-                                    <li class="list-group-item none-border child-element-padding" *ngFor="let childItem of detectionDevice.childList">
-                                        <input type="checkbox" name="{{childItem.name}}" [(ngModel)]="childItem.isSelected" (change)="checkChild(detectionDevice, detectionDevice.childList)" />
-                                        {{childItem.name}}
+                                    <li class="list-group-item none-border child-element-padding" *ngFor="let childItem of detectionDevice.value.children | keyvalue">
+                                        <input type="checkbox" name="{{childItem.value.name}}" [(ngModel)]="childItem.value.isSelected" (change)="checkChild(detectionDevice.value, detectionDevice.value.children)" />
+                                        {{childItem.value.name}}
                                     </li>
                                 </ul>
                             </div>
@@ -78,17 +78,17 @@
         </div>
     </div>
     <div class="form-group col-xs-12">
-        <div class="col-sm-2 text-bold">Frequncy</div>
+        <div class="col-sm-2 text-bold">Frequency</div>
         <div class="col-sm-4 col-md-3">
             <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown" multiple="multiple" tabindex="0" aria-invalid="false">
                 <button type="button" class="btn btn-default btn-block left-text" tabindex="-1" data-toggle="dropdown">
-                    <span class="ui-select-match-text ng-hide" *ngIf="selectedFrequncy"> <span>{{selectedFrequncy.name | translate }}</span>
+                    <span class="ui-select-match-text ng-hide" *ngIf="selectedFrequency"> <span>{{selectedFrequency.name | translate }}</span>
                     </span> <i class="caret pull-right" role="button" tabindex="0"></i>
                 </button>
                 <ul class="ui-select-choices ui-select-choices-content dropdown-menu scrollbox" role="menu">
-                    <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let frequency of frequncies">
-                        <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="selectFrequency(frequency)">
-                            {{frequency.name | translate}} </a>
+                    <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let frequency of frequencies | keyvalue">
+                        <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="selectFrequency(frequency.value)">
+                            {{frequency.value.name | translate}} </a>
                     </div>
                 </ul>
                 <p *ngIf="!isValidFrequency()" class="text-danger text-right xmedium">{{"Required" | translate}}</p>

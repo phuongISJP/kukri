@@ -18,13 +18,14 @@ import {
     statesBoolean,
     statusBooleanValues,
     detectionDevices,
-    detectionDevicePlaceHolder,
-    frequncies
+    defaultDetectionDevicePlaceHolder,
+    frequencies
 } from "../../../shared/constants/";
 import {
     BrandBiddingSettingsDetails,
     CampaignNameAndCountryCode,
-    Item
+    Item,
+    CheckboxGroup
 } from "../../../shared/models/";
 
 export class BaseComponent implements OnInit {
@@ -55,13 +56,14 @@ export class BaseComponent implements OnInit {
     cityElementId: string = cityElementId;
     cityPlaceHolder: string = cityPlaceHolder;
 
-    detectionDevices = detectionDevices;
-    detectionDevicePlaceHolder = detectionDevicePlaceHolder;
+    detectionDevices: CheckboxGroup[] = Object.assign( {}, detectionDevices );
+    detectionDevicePlaceHolder: string = defaultDetectionDevicePlaceHolder;
     selectedDetectionDevices: Item[] = [];
     devicePlaceHolder: string = '';
+    isAllSelected: boolean = false;
 
-    selectedFrequncy = frequncies[0];
-    frequncies = frequncies;
+    selectedFrequency: Item = frequencies[0];
+    frequencies: Item[] = Object.assign( {}, frequencies );
 
     constructor(
         protected route: ActivatedRoute,
@@ -72,20 +74,20 @@ export class BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        forkJoin( [ this.permissionService.hasPermission( Permissions.merchantCampaignEdit ), 
-                    this.permissionService.hasPermission( Permissions.brandBiddingDetectionSettingEdit ) ] )
+        forkJoin( [this.permissionService.hasPermission( Permissions.merchantCampaignEdit ),
+        this.permissionService.hasPermission( Permissions.brandBiddingDetectionSettingEdit )] )
             .subscribe(
-                ( responseData: any[] ) => {
-                    this.isPermissibleToEdit = responseData[0] || responseData[1];
-                    if ( this.isPermissibleToEdit || this.isDetailPage ) {
-                        this.loadCampaignDetails();
-                    } else {
-                        this.moveToDetailPage();
-                    }
-                },
-                ( error: HttpErrorResponse ) => {
-                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+            ( responseData: any[] ) => {
+                this.isPermissibleToEdit = responseData[0] || responseData[1];
+                if ( this.isPermissibleToEdit || this.isDetailPage ) {
+                    this.loadCampaignDetails();
+                } else {
+                    this.moveToDetailPage();
                 }
+            },
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+            }
             );
     }
 
@@ -97,24 +99,24 @@ export class BaseComponent implements OnInit {
                 this.campaignId = parameter['campaignId'];
                 this.campaignService.getCampaignNameAndCountryCode( this.campaignId )
                     .subscribe(
-                        campaignNameAndCountryCode => {
-                            this.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails(0, [], statusBooleanValues.disable, [], [], '' );
-                            this.campaignName = campaignNameAndCountryCode.campaignName;
-                            if ( !this.isNew ) {
-                                this.setBrandBiddingDetectionSettingDetail();
-                            } else {
-                                this.selectedCities = defaultWorldCityDetails[campaignNameAndCountryCode.countryCode].map(
-                                    defaultWorldCity =>
-                                        new Item( defaultWorldCity.city + "," + defaultWorldCity.country,
-                                            defaultWorldCity.city )
-                                );
-                            }
-                            this.isLoading = false;
-                        },
-                        ( error: HttpErrorResponse ) => {
-                            this.handleError( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                            this.isLoading = false;
+                    campaignNameAndCountryCode => {
+                        this.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], statusBooleanValues.disable, [], [], '' );
+                        this.campaignName = campaignNameAndCountryCode.campaignName;
+                        if ( !this.isNew ) {
+                            this.setBrandBiddingDetectionSettingDetail();
+                        } else {
+                            this.selectedCities = defaultWorldCityDetails[campaignNameAndCountryCode.countryCode].map(
+                                defaultWorldCity =>
+                                    new Item( defaultWorldCity.city + "," + defaultWorldCity.country,
+                                        defaultWorldCity.city )
+                            );
                         }
+                        this.isLoading = false;
+                    },
+                    ( error: HttpErrorResponse ) => {
+                        this.handleError( `Campaign Name not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                        this.isLoading = false;
+                    }
                     )
             }
         )
@@ -125,10 +127,10 @@ export class BaseComponent implements OnInit {
             .subscribe(( response: BrandBiddingSettingsDetails ) => {
                 this.brandBiddingSettingsDetails = response;
                 this.selectedCities = this.brandBiddingSettingsDetails.locations.map(
-                        cityLocation => new Item( cityLocation.city + "," + cityLocation.country,
-                                cityLocation.city ) );
-                this.updateSelectedDetectionDevicesBy(this.brandBiddingSettingsDetails.devices);
-                this.selectedFrequncy = this.updateselectedFrequencyBy( this.brandBiddingSettingsDetails.frequency );
+                    cityLocation => new Item( cityLocation.city + "," + cityLocation.country,
+                        cityLocation.city ) );
+                this.updateSelectedDetectionDevicesBy( this.brandBiddingSettingsDetails.devices );
+                this.selectedFrequency = this.updateselectedFrequencyBy( this.brandBiddingSettingsDetails.frequency );
                 this.isLoading = false;
             },
             ( error: HttpErrorResponse ) => {
@@ -139,28 +141,26 @@ export class BaseComponent implements OnInit {
             });
     }
 
-    updateSelectedDetectionDevicesBy( devices ) {
-        devices.map(
-            device => detectionDevices.forEach( parentDevice => {
-                parentDevice.childList.forEach( childDevice => {
+    updateSelectedDetectionDevicesBy( devices: string[] ) {
+        devices.forEach( device => {
+            Object.keys( this.detectionDevices ).forEach( key => {
+                this.detectionDevices[key].children.forEach( childDevice => {
                     if ( device === childDevice.value ) {
                         childDevice.isSelected = true;
-                        this.checkChild( parentDevice, parentDevice.childList );
+                        this.checkChild( this.detectionDevices[key], this.detectionDevices[key].children );
                     }
                 })
-            }) );}
+            })
+        });
+    }
 
-   
-    updateselectedFrequencyBy( selectedFrequncy ) {
-        let frequency = frequncies[0];
-        if ( selectedFrequncy === undefined ) {
+
+    updateselectedFrequencyBy( selectedFrequency: string ) {
+        let frequency = frequencies[0];
+        if ( selectedFrequency === undefined ) {
             return frequency;
         }
-        frequncies.forEach( frequencyItem => {
-            if ( frequencyItem.value === selectedFrequncy ) {
-                frequency = frequencyItem;
-            }
-        })
+        frequency = frequencies.find( frequencyItem => frequencyItem.value === selectedFrequency );
         return frequency;
     }
 
@@ -168,7 +168,7 @@ export class BaseComponent implements OnInit {
         this.route.params.subscribe(
             parameter => {
                 this.campaignId = parameter['campaignId'];
-                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route } );
+                this.router.navigate( ['../../detail', this.campaignId], { relativeTo: this.route });
             }
         )
     }
@@ -191,7 +191,7 @@ export class BaseComponent implements OnInit {
             this.selectedCities.map( selectedCity => selectedCity.value.toString() ),
             Boolean( JSON.parse( this.brandBiddingSettingsDetails.detectionStatus ) ),
             this.selectedDetectionDevices.map( selectedDevice => selectedDevice.value.toString() ),
-            this.selectedFrequncy.value)
+            this.selectedFrequency.value.toString() )
             .subscribe(() => {
                 this.isLoading = false;
                 this.moveToDetailPage();
@@ -204,8 +204,8 @@ export class BaseComponent implements OnInit {
 
     addKeyword() {
         this.inputKeyword = this.inputKeyword.trim();
-        this.inputKeyword.split('\n').forEach(keywordsByNewLine => {
-            keywordsByNewLine.trim().split(',').forEach(keywordsByComma => {
+        this.inputKeyword.split( '\n' ).forEach( keywordsByNewLine => {
+            keywordsByNewLine.trim().split( ',' ).forEach( keywordsByComma => {
                 const inputKeyword = keywordsByComma.trim();
                 if ( inputKeyword && this.brandBiddingSettingsDetails.keywords.indexOf( inputKeyword ) < 0 && inputKeyword.length > 0 ) {
                     this.brandBiddingSettingsDetails.keywords.push( inputKeyword );
@@ -248,7 +248,7 @@ export class BaseComponent implements OnInit {
     isValidFrequency() {
         return !this.isDetectionEnabled()
             || ( this.isDetectionEnabled()
-                && this.selectedFrequncy.value !== 'NONE' );
+                && this.selectedFrequency.value !== 'NONE' );
     }
 
     isDetectionEnabled() {
@@ -259,17 +259,17 @@ export class BaseComponent implements OnInit {
         this.isLoading = true;
         this.worldCityDetailsService.getWorldCitiesAndCountries( inputCondition )
             .subscribe(
-                worldCitiesAndCountries => {
-                    this.cities = worldCitiesAndCountries.map(
-                        worldCityAndCounty => new Item( worldCityAndCounty.city + ',' + worldCityAndCounty.country,
-                                worldCityAndCounty.city )
-                    );
-                    this.isLoading = false;
-                },
-                ( error: HttpErrorResponse ) => {
-                    this.handleError( `World city is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
-                    this.isLoading = false;
-                }
+            worldCitiesAndCountries => {
+                this.cities = worldCitiesAndCountries.map(
+                    worldCityAndCounty => new Item( worldCityAndCounty.city + ',' + worldCityAndCounty.country,
+                        worldCityAndCounty.city )
+                );
+                this.isLoading = false;
+            },
+            ( error: HttpErrorResponse ) => {
+                this.handleError( `World city is not found ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+                this.isLoading = false;
+            }
             );
     }
 
@@ -282,36 +282,48 @@ export class BaseComponent implements OnInit {
         this.errorMessage = "";
     }
 
-    checkParent( parentItem ) {
-        for ( var i = 0; i < parentItem.childList.length; i++ ) {
-            parentItem.childList[i].isSelected = parentItem.isSelected;
-        }
+    checkParent( parentItem: CheckboxGroup ) {
+        parentItem.children.forEach( childItem => {
+            childItem.isSelected = parentItem.isSelected;
+        });
+        this.updateSelectAll();
         this.updateDevicePlaceHolder();
     }
 
-    checkChild( parentItem, childItem ) {
-        parentItem.isSelected = childItem.every( function( itemChild: any ) {
-            return itemChild.isSelected == true;
+    checkChild( parentItem: CheckboxGroup, childItem ) {
+        parentItem.isSelected = childItem.every(( itemChild ) => {
+            return itemChild.isSelected;
         })
+        this.updateSelectAll();
         this.updateDevicePlaceHolder();
     }
 
     selectAll( event: any ) {
         const isChecked = event.target.checked;
-        this.detectionDevices.forEach( detectionDevice => {
-            detectionDevice.isSelected = isChecked;
-            this.checkParent( detectionDevice );
-        });
-    }
+        Object.keys( this.detectionDevices ).forEach( key => {
+            this.detectionDevices[key].isSelected = isChecked;
+            this.checkParent( this.detectionDevices[key] );
+        })
     
+    }
+
+    updateSelectAll() {
+        this.isAllSelected = true;
+        Object.keys( this.detectionDevices ).forEach( key => {
+            if ( !this.detectionDevices[key].isSelected ) {
+                this.isAllSelected = false;
+            }
+        })
+    }
+
     updateDevicePlaceHolder() {
         this.devicePlaceHolder = '';
         this.selectedDetectionDevices = [];
         let additionalDeviceCount = 0;
-        this.detectionDevices.forEach( parentItem => {
-            parentItem.childList.forEach( childItem => {
-                if ( childItem.isSelected === true ) {
-                    this.selectedDetectionDevices.push(childItem);
+        Object.keys( this.detectionDevices ).forEach( key => {
+            this.detectionDevices[key].children.forEach( childItem => {
+                if ( childItem.isSelected ) {
+                    this.selectedDetectionDevices.push( childItem );
                     const name = childItem.name;
                     if ( this.devicePlaceHolder.length + name.length < this.maxLength ) {
                         if ( !this.isDevicePlaceHolderEmpty() ) {
@@ -323,16 +335,17 @@ export class BaseComponent implements OnInit {
                         additionalDeviceCount++;
                     }
                 }
-            });
-        });
+            })
+        })
+    
         if ( !this.isDevicePlaceHolderEmpty() ) {
             if ( additionalDeviceCount > 0 ) {
-                this.devicePlaceHolder = this.devicePlaceHolder.concat( ' +' ).concat( additionalDeviceCount.toString() ).concat( ' more...' );
+                this.devicePlaceHolder = `${this.devicePlaceHolder} +${additionalDeviceCount.toString()} more...`;
             }
             this.detectionDevicePlaceHolder = this.devicePlaceHolder;
         }
         else {
-            this.detectionDevicePlaceHolder = detectionDevicePlaceHolder;
+            this.detectionDevicePlaceHolder = defaultDetectionDevicePlaceHolder;
         }
     }
 
@@ -340,7 +353,12 @@ export class BaseComponent implements OnInit {
         return this.devicePlaceHolder.trim().length == 0;
     }
 
-    selectFrequency( frequnecy ) {
-        this.selectedFrequncy = frequnecy;
+    selectFrequency( frequency: Item ) {
+        this.selectedFrequency = frequency;
+    }
+
+    isRecordExist() {
+        const record = this.brandBiddingSettingsDetails;
+        return record != null && ( record.keywords.length > 0 || record.devices.length > 0 || record.frequency !== '' );
     }
 }

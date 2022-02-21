@@ -10,7 +10,8 @@ import {
     Item,
     PermissionService,
     WorldCityDetails,
-    WorldCityDetailsService
+    WorldCityDetailsService,
+    CheckboxGroup
 } from '../../../../app';
 import { BaseComponent } from 'src/app/istools/brand-bidding-detection/base-component';
 import { Response, ResponseOptions } from "@angular/http";
@@ -250,7 +251,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.selectedCities ).toEqual( cities );
         expect( underTest.handleError ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
-        expect( underTest.selectedFrequncy ).toEqual( frequency );
+        expect( underTest.selectedFrequency ).toEqual( frequency );
     });
 
     it( 'Method setKeywordDetails SHOULD call handleError WHEN error occurs and isPermissibleToEdit is false', () => {
@@ -285,15 +286,15 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method updateSelectedDetectionDevicesBy SHOULD call correct method WHEN called', () => {
         // given
-        const selectedDesktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': false },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': true }
+        const selectedDesktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: false, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: true, children: [] }
         ];
-        const selectedParentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': false,
-            childList: selectedDesktopDetectionDevices
+        const selectedParentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: false,
+            children: selectedDesktopDetectionDevices
          }
-        const selectedDevices = ['MACKBOOK_PRO'];
+        const selectedDevices = ['MACBOOK_PRO'];
         spyOn( underTest, 'checkChild' ).and.stub();
 
         // when
@@ -343,7 +344,7 @@ describe( 'BaseComponent Test', () => {
         ];
         let cities: string[] = [ 'Tokyo', 'Jakarta' ];
         let detectionStatus: string = "true";
-        let devices = [{ 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': true }];
+        let devices = [{ name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true }];
         let frequency = {
             name: 'Every hour (24 times a day )',
             value: 'EVERY_HOUR'
@@ -353,7 +354,7 @@ describe( 'BaseComponent Test', () => {
             new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [], [], '' );
         underTest.selectedCities = selectedCities;
         underTest.selectedDetectionDevices = devices;
-        underTest.selectedFrequncy = frequency;
+        underTest.selectedFrequency = frequency;
         spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( of( true ) );
         spyOn( underTest, 'moveToDetailPage' ).and.stub();
 
@@ -377,7 +378,7 @@ describe( 'BaseComponent Test', () => {
         ];
         let cities: string[] = [ 'Tokyo', 'Jakarta' ];
         let detectionStatus: string = "true";
-        let devices = [{ 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': true }];
+        let devices = [{ name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true }];
         let frequency = {
             name: 'Every hour (24 times a day )',
             value: 'EVERY_HOUR'
@@ -387,7 +388,7 @@ describe( 'BaseComponent Test', () => {
             new BrandBiddingSettingsDetails( underTest.campaignId, keywords, detectionStatus, [], [], '' );
         underTest.selectedCities = selectedCities;
         underTest.selectedDetectionDevices = devices;
-        underTest.selectedFrequncy = frequency;
+        underTest.selectedFrequency = frequency;
         spyOn( mockCampaignService, 'upsertBrandBiddingDetectionSettingDetail' ).and.returnValue( throwError( errorResponse ) );
         spyOn( underTest, 'handleError' ).and.stub();
 
@@ -408,7 +409,7 @@ describe( 'BaseComponent Test', () => {
             new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
         ];
 
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations, ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations, ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.inputKeyword = 'puma';
 
         // when
@@ -420,7 +421,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method addKeyword SHOULD set correct keywords WHEN given keyword has comma and newline', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, [], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.inputKeyword = 'nike, adidas \n puma';
 
         // when
@@ -432,7 +433,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method removeKeywords SHOULD remove all keywords WHEN called', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 0, ['nike', 'adidas', 'puma'], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         underTest.removeKeywords();
@@ -525,7 +526,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidKeywords();
@@ -536,7 +537,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return false WHEN detectionStatus is enabled AND length of keyword is zero ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidKeywords();
@@ -547,7 +548,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is enabled AND length of keyword is greater than zero', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidKeywords();
@@ -558,7 +559,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidCities SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'false', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'false', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidCities();
@@ -569,7 +570,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidCities SHOULD return true WHEN detectionStatus is enabled AND length of cities is zero ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedCities = [];
 
         // when
@@ -581,7 +582,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidCities SHOULD return true WHEN detectionStatus is enabled AND length of cities is greater than zero', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedCities = [ new Item( 'Tokyo,Japan', 'Tokyo' ) ];
 
         // when
@@ -593,7 +594,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidDevices SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         
         // when
         const actual: boolean = underTest.isValidDevices()
@@ -604,7 +605,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return false WHEN detectionStatus is enabled and selected device empty', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         underTest.selectedDetectionDevices = [];
 
         // when
@@ -616,8 +617,8 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidKeywords SHOULD return true WHEN detectionStatus is enabled and selected device is not empty', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
-        underTest.selectedDetectionDevices = [{ 'name': 'Windows PC', 'value': 'WINDOWS_PC' }];
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.selectedDetectionDevices = [{ name: 'Windows PC', value: 'WINDOWS_PC' }];
 
         // when
         const actual: boolean = underTest.isValidDevices();
@@ -628,7 +629,7 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidFrequency SHOULD return true WHEN detectionStatus is disabled ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'false', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
 
         // when
         const actual: boolean = underTest.isValidFrequency()
@@ -639,8 +640,8 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidFrequency SHOULD return false WHEN detectionStatus is enabled and not selected frequnecy ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
-        underTest.selectedFrequncy = {
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, [], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.selectedFrequency = {
             name: 'Select Frequency',
             value: 'NONE'
         };
@@ -654,8 +655,8 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method isValidFrequency SHOULD return true WHEN detectionStatus is enabled and selected frequency ', () => {
         // given
-        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
-        underTest.selectedFrequncy = {
+        underTest.brandBiddingSettingsDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', [], ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        underTest.selectedFrequency = {
                 name: 'Every 6 hours (4 times a day )',
                 value: 'EVERY_SIX_HOUR'
         };
@@ -714,16 +715,17 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.selectedCities ).toBe( selectedCities );
     });
 
-    it( 'Method checkParent SHOULD set correct data WHEN called', () => {
+    it( 'Method checkParent SHOULD set correct data and call correct method WHEN called', () => {
         // given
-        const desktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': false },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': false }
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: false, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: false, children: [] }
         ];
-        const parentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': true,
-            childList: desktopDetectionDevices
+        const parentItem : CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: true,
+            children: desktopDetectionDevices
         }
+        spyOn( underTest, 'updateSelectAll' ).and.stub();
         spyOn( underTest, 'updateDevicePlaceHolder' ).and.stub();
 
         // when
@@ -737,19 +739,19 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method checkChild SHOULD check parent WHEN all child items are checked', () => {
         // given
-        const desktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': true },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': true }
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: true, children: [] }
         ];
-        const parentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': false,
-            childList: desktopDetectionDevices
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: false,
+            children: desktopDetectionDevices
         }
-
+        spyOn( underTest, 'updateSelectAll' ).and.stub();
         spyOn( underTest, 'updateDevicePlaceHolder' ).and.stub();
 
         // when
-        underTest.checkChild( parentItem, parentItem.childList );
+        underTest.checkChild( parentItem, parentItem.children );
 
         // then
         expect( underTest.updateDevicePlaceHolder ).toHaveBeenCalled();
@@ -760,18 +762,19 @@ describe( 'BaseComponent Test', () => {
 
     it( 'Method checkChild SHOULD not check parent WHEN all child items are not checked', () => {
         // given
-        const desktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': false },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': true }
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: false, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: true, children: [] }
         ];
-        const parentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': true,
-            childList: desktopDetectionDevices
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: true,
+            children: desktopDetectionDevices
         }
+        spyOn( underTest, 'updateSelectAll' ).and.stub();
         spyOn( underTest, 'updateDevicePlaceHolder' ).and.stub();
 
         // when
-        underTest.checkChild( parentItem, parentItem.childList );
+        underTest.checkChild( parentItem, parentItem.children );
 
         // then
         expect( underTest.updateDevicePlaceHolder ).toHaveBeenCalled();
@@ -780,15 +783,54 @@ describe( 'BaseComponent Test', () => {
         expect( parentItem.isSelected ).toBe( false );
     });
 
-    it( 'Method updateDevicePlaceHolder SHOULD update WHEN correct placeholder when called and name fit within placeholder', () => {
+    it( 'Method updateSelectAll SHOULD set isAllSelected to true WHEN all parent elements are checked', () => {
         // given
-        const desktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': false },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': true }
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: true, children: [] }
         ];
-        const parentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': true,
-            childList: desktopDetectionDevices
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: true,
+            children: desktopDetectionDevices
+        }
+        underTest.detectionDevices = [parentItem];
+
+        // when
+        underTest.updateSelectAll();
+
+        // then
+        expect( underTest.isAllSelected ).toBeTruthy();
+    });
+
+
+    it( 'Method updateSelectAll SHOULD set isAllSelected to false WHEN all parent elements are not checked', () => {
+        // given
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: false, children: [] }
+        ];
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: false,
+            children: desktopDetectionDevices
+        }
+        underTest.detectionDevices = [parentItem];
+
+        // when
+        underTest.updateSelectAll();
+
+        // then
+        expect( underTest.isAllSelected ).toBeFalsy();
+    });
+
+    it( 'Method updateDevicePlaceHolder SHOULD update WHEN correct placeholder when name fit within placeholder', () => {
+        // given
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: false, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: true, children: [] }
+        ];
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: true,
+            children: desktopDetectionDevices
         }
         underTest.detectionDevices = [ parentItem ];
         underTest.maxLength = 25;
@@ -797,18 +839,18 @@ describe( 'BaseComponent Test', () => {
         underTest.updateDevicePlaceHolder();
 
         // then
-        expect( underTest.detectionDevicePlaceHolder ).toBe( 'Macbook Pro' );
+        expect( underTest.detectionDevicePlaceHolder ).toBe( 'MacBook Pro' );
     });
 
-    it( 'Method updateDevicePlaceHolder SHOULD update WHEN correct placeholder when called and name does not fit within placeholder', () => {
+    it( 'Method updateDevicePlaceHolder SHOULD update WHEN correct placeholder when name does not fit within placeholder', () => {
         // given
-        const desktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': true },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': true }
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: true, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: true, children: [] }
         ];
-        const parentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': true,
-            childList: desktopDetectionDevices
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: true,
+            children: desktopDetectionDevices
         }
         underTest.detectionDevices = [ parentItem ];
         underTest.maxLength = 15;
@@ -820,17 +862,17 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.detectionDevicePlaceHolder ).toBe( 'Windows PC +1 more...' );
     });
 
-    it( 'Method selectAll SHOULD work correctly WHEN called', () => {
+    it( 'Method selectAll SHOULD call correct method WHEN called', () => {
         // given
         const isSelectAll = true;
         const event = { target: { checked: isSelectAll } };
-        const desktopDetectionDevices = [
-            { 'name': 'Windows PC', 'value': 'WINDOWS_PC', 'isSelected': false },
-            { 'name': 'Macbook Pro', 'value': 'MACKBOOK_PRO', 'isSelected': false }
+        const desktopDetectionDevices: CheckboxGroup[] = [
+            { name: 'Windows PC', value: 'WINDOWS_PC', isSelected: false, children: [] },
+            { name: 'MacBook Pro', value: 'MACBOOK_PRO', isSelected: false, children: [] }
         ];
-        const parentItem = {
-            name: 'Desktop', value: 'Desktop', 'isSelected': false,
-            childList: desktopDetectionDevices
+        const parentItem: CheckboxGroup = {
+            name: 'Desktop', value: 'Desktop', isSelected: false,
+            children: desktopDetectionDevices
         }
         underTest.detectionDevices = [parentItem];
         spyOn( underTest, 'checkParent' ).and.stub();
@@ -847,7 +889,7 @@ describe( 'BaseComponent Test', () => {
             new CityLocation( 'Tokyo', 'Japan', 35.6897, 139.6922 ),
             new CityLocation( 'Jakarta', 'Indonesia', -6.2146, 106.8451 )
         ];
-        const expectedBrandBiddingSettingDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations, ['MACKBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
+        const expectedBrandBiddingSettingDetails = new BrandBiddingSettingsDetails( 12, ['nike', 'adidas'], 'true', locations, ['MACBOOK_PRO', 'IPAD_PRO'], 'EVERY_TWO_HOUR' );
         return expectedBrandBiddingSettingDetails;
     }
 
