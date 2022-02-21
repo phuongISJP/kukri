@@ -20,7 +20,12 @@
    margin-bottom: 0;
 }
 
-.scrollbox {
+.device-scrollbox {
+  height:100px;
+  overflow-y: scroll;
+}
+
+.frequecy-scrollbox {
   height:75px;
   overflow-y: scroll;
 }
