@@ -37,7 +37,7 @@ export class CampaignService {
     listRejectedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
          selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
          const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries );
-         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected${parameters}` );
+         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected-summary${parameters}` );
      }
 
     listUnaffiliatedCampaigns( siteId: number ): Observable<any> {
