@@ -156,12 +156,10 @@ export class BaseComponent implements OnInit {
 
 
     updateselectedFrequencyBy( selectedFrequency: string ) {
-        let frequency = frequencies[0];
         if ( selectedFrequency === undefined ) {
-            return frequency;
+            return frequencies[0];
         }
-        frequency = frequencies.find( frequencyItem => frequencyItem.value === selectedFrequency );
-        return frequency;
+        return frequencies.find( frequencyItem => frequencyItem.value === selectedFrequency );
     }
 
     moveToDetailPage() {
@@ -308,12 +306,7 @@ export class BaseComponent implements OnInit {
     }
 
     updateSelectAll() {
-        this.isAllSelected = true;
-        Object.keys( this.detectionDevices ).forEach( key => {
-            if ( !this.detectionDevices[key].isSelected ) {
-                this.isAllSelected = false;
-            }
-        })
+        this.isAllSelected = Object.keys( this.detectionDevices ).every( key => this.detectionDevices[key].isSelected );
     }
 
     updateDevicePlaceHolder() {

@@ -55,7 +55,7 @@
                         <span class="ui-select-match-text ng-hide">{{detectionDevicePlaceHolder}}</span>
                         <span class="caret pull-right"></span>
                     </button>
-                    <ul class="dropdown-menu inner-drop device-scrollbox">
+                    <ul class="dropdown-menu inner-drop">
                         <li class="list-group-item none-border parent-element-padding">
                             <input type="checkbox" [(ngModel)]="isAllSelected" (change)="selectAll($event)" [ngModelOptions]="{standalone: true}" /> Select All</li>
                         <li class="divider"></li>
@@ -85,7 +85,7 @@
                     <span class="ui-select-match-text ng-hide" *ngIf="selectedFrequency"> <span>{{selectedFrequency.name | translate }}</span>
                     </span> <i class="caret pull-right" role="button" tabindex="0"></i>
                 </button>
-                <ul class="ui-select-choices ui-select-choices-content dropdown-menu frequecy-scrollbox" role="menu">
+                <ul class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
                     <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let frequency of frequencies | keyvalue">
                         <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="selectFrequency(frequency.value)">
                             {{frequency.value.name | translate}} </a>
