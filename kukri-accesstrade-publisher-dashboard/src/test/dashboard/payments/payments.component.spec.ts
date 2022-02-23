@@ -141,7 +141,6 @@ describe( 'PaymentsComponent Test', () => {
         // given
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
-        spyOn( underTest, 'searchPayments' ).and.stub();
         spyOn( underTest, 'initPaymentData').and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
@@ -153,7 +152,6 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
-        expect( underTest.searchPayments ).toHaveBeenCalled();
         expect( underTest.initPaymentData ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
         expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
@@ -224,6 +222,8 @@ describe( 'PaymentsComponent Test', () => {
         const paymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40)]);
         spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(paymentProcessSummary));
         spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
+        const paymentDatas = [new Payment(true, 'InvoiceNumber1', null, 100, 100, 100, 100, "2021-10-04")];
+        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of(paymentDatas));
 
         // when
         underTest.initPaymentData();
@@ -233,6 +233,7 @@ describe( 'PaymentsComponent Test', () => {
         expect(underTest.paymentProcessSummary).toBe(paymentProcessSummary);
         expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
         expect(underTest.isPendingForMerchantPayment).toBeTruthy();
+        expect(underTest.payments).toBe(paymentDatas);
     });
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
