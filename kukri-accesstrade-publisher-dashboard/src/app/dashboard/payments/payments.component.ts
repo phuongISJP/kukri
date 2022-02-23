@@ -74,8 +74,8 @@ export class PaymentsComponent {
     }
 
     ngOnInit() {
-        this.initPaymentData();
         this.initMonthRangePicker();
+        this.initPaymentData();
         this.getMinimumPaymentDetails();
         this.checkBankAccount();
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
