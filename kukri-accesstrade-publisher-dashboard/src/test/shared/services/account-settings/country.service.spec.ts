@@ -87,4 +87,20 @@ describe( 'CountryService Test', () => {
             }
         );
     } );
+
+    it( 'Method isPendingFormerchantPayment SHOULD return correct value WHEN called', () => {
+        // given
+        const expected: boolean = true;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of(expected) );
+
+        // when
+        const actual = underTest.isPendingFormerchantPayment();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        );
+    } );
 } );

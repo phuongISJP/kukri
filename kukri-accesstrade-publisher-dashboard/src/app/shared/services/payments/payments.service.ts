@@ -6,8 +6,11 @@ import {
     LocalStorageService,
     MomentService
 } from '../common';
-import { Payment } from '../../models';
+import { Payment, PaymentSummary, PaymentProcessSummary, CampaignReward } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
+import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
+import { InvoiceDetail } from '../../models/payments/invoice-detail.model';
+import { PaymentProcessType } from '../../models/payments/payment-process.model';
 
 @Injectable()
 export class PaymentsService {
@@ -21,11 +24,10 @@ export class PaymentsService {
      * @param fromMonth string fromMonth - the start month of target payments
      * @param toMonth - the end month of target payments
      * @param invoiceNumber - the invoice number of target payments
-     * @param currency - the currency of target payments
      * @returns {Observable<any>} the publisher payments by parameter
      */
-    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string, currency: string): Observable<Payment[]> {
-        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}&currency=${currency}` );
+    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
     }
 
     /**
@@ -52,7 +54,7 @@ export class PaymentsService {
     createZipFileName(): string {
         let localDateTime = this.momentService.getDateTimeWithTimezone(
                 this.localStorageService.getStringItem('zoneId') );
-        let dateTime = this.momentService.formatDate( 
+        let dateTime = this.momentService.formatDate(
                 localDateTime, this.momentService.dateTimeFormat);
         return `Invoice_Receipt_${dateTime}.zip`;
     }
@@ -65,5 +67,33 @@ export class PaymentsService {
                 this.momentService.getMomentDate( targetDate ), this.momentService.dateFormat );
         let accountId = this.localStorageService.getStringItem( 'accountId' );
         return `Invoice_Receipt_${date}_publisher_${accountId}.xls`;
+    }
+
+    /**
+     * Finds a payment summary data.
+     *
+     * @returns a payment summary data
+     */
+    getPaymentSummary(): Observable<PaymentSummary> {
+        return this.apiService.getData( '/v1/publishers/me/payment-summary' );
+    }
+
+    /**
+     * Finds a payment process stage details.
+     *
+     * @param type type of the payment process
+     * @returns a payment process stage details.
+     */
+    getProcessStageDetails(type: PaymentProcessType) {
+        return this.apiService.getData( `/v1/publishers/me/payment/process-stage-details?type=${type}` );
+    }
+
+    /**
+     * Finds a invoice detail data.
+     *
+     * @returns a invoice detail data
+     */
+    getInvoiceDetail(invoiceId: string): Observable<InvoiceDetail> {
+        return this.apiService.getData( '/v1/publishers/me/payment/invoice-detail/' + invoiceId );
     }
 }

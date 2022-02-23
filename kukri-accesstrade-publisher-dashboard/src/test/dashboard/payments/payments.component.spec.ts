@@ -11,12 +11,24 @@ import {
     PaymentsComponent,
     PaymentsService,
     ThousandsSeparatorPipe,
+    PaymentSummary,
+    PaymentProcessSummary,
+    CampaignReward,
+    BankAccountService,
+    BankAccount,
+    Currency
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable, of, throwError } from "rxjs"
+import { Observable, of } from "rxjs"
+import { MatDialog } from '@angular/material';
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
+        return null;
+    }
+
+    isPendingFormerchantPayment(): Observable<boolean> {
         return null;
     }
 }
@@ -29,15 +41,37 @@ class MockPaymentsService {
     getPayments( fromMonth: string, toMonth: string, invoiceNumber: string ): Observable<Payment[]> {
         return null;
     }
+
+    getPaymentSummary(): Observable<PaymentSummary> {
+        return null
+    }
+
+    getProcessStageDetails(type: PaymentProcessType): Observable<PaymentProcessSummary> {
+        return null;
+    }
 };
 
 class MockApiService {
 };
 
 class MockTranslateService {
+    onLangChange = Observable.of( "" );
+
+    get(): Observable<string> {
+        return of( "" );
+    }
 };
 
 class MockLocalStorageService {
+}
+
+class MockBankAccountService {
+    getBankAccount(): Observable<BankAccount>{
+        return null;
+    }
+}
+
+class MockMatDialog {
 }
 
 describe( 'PaymentsComponent Test', () => {
@@ -47,6 +81,8 @@ describe( 'PaymentsComponent Test', () => {
     const mockApiService = new MockApiService();
     const mockTranslateService = new MockTranslateService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockBankAccountService = new MockBankAccountService();
+    const mockMatDialog = new MockMatDialog();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -64,142 +100,102 @@ describe( 'PaymentsComponent Test', () => {
                 ThousandsSeparatorPipe,
                 { provide: PaymentsService, useValue: mockPaymentsService },
                 { provide: ApiService, useValue: mockApiService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: MatDialog, useValue: mockMatDialog }
             ]
         } );
     } );
 
     beforeEach( inject( [
-        CountryService,
+        PaymentsService,
+        MomentService,
         DateRangePickerService,
         LocalizationService,
-        MomentService,
-        PaymentsService,
-        ThousandsSeparatorPipe],
-        ( countryService: CountryService,
+        CountryService,
+        BankAccountService,
+        MatDialog,
+        TranslateService
+        ],
+        (
+            paymentsService: PaymentsService,
+            momentService: MomentService,
             dateRangePickerService: DateRangePickerService,
             localizationService: LocalizationService,
-            momentService: MomentService,
-            paymentsService: PaymentsService,
-            thousandsSeparatorPipe: ThousandsSeparatorPipe) => {
+            countryService: CountryService,
+            bankAccountService: BankAccountService,
+            dialog: MatDialog,
+            translateService: TranslateService) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
                 dateRangePickerService,
-                countryService );
+                countryService,
+                bankAccountService,
+                dialog,
+                translateService);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
+        spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
         spyOn( underTest, 'searchPayments' ).and.stub();
+        spyOn( underTest, 'initPaymentData').and.stub();
+        spyOn( underTest, 'checkBankAccount').and.stub();
+        spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
+        spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
+        expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
         expect( underTest.searchPayments ).toHaveBeenCalled();
+        expect( underTest.initPaymentData ).toHaveBeenCalled();
+        expect( underTest.checkBankAccount ).toHaveBeenCalled();
+        expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
+        expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
     });
 
-    it( 'Method searchPayments SHOULD set payments WHEN payments is found', () => {
+    it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
         // given
-        underTest.fromMonth = fromMonth;
-        underTest.toMonth = toMonth;
-        underTest.invoiceNumber = invoiceNumber;
-        underTest.publisherCurrency = currency;
-        const payments : Payment[] = [];
-        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( createMinimumPaymentDetails() ) );
-        spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( Observable.of( payments ) );
-        spyOn( underTest, 'setPaymentFlags' ).and.stub();
+        spyOn( underTest, 'setMonthBeforeLastMonth' ).and.stub();
 
         // when
-        underTest.searchPayments();
+        underTest.updateTheMonthBeforeLastMonthOnLanguageChange();
 
         // then
-        expect( underTest.isLoading ).toBe( false );
-        expect( underTest.isFailed ).toBe( false );
-        expect( underTest.publisherCurrency ).toBe( currency );
-        expect( underTest.paymentMinimumAmount ).toBe( minimumAmount );
-        expect( underTest.payments ).toBe( payments );
-        expect( underTest.checkOptions ).toEqual( {} );
-        expect( underTest.isDownloadAllow ).toBe( false );
-        expect( mockPaymentsService.getPayments ).toHaveBeenCalledWith( fromMonth, toMonth, invoiceNumber, currency );
-        expect( underTest.setPaymentFlags ).toHaveBeenCalledWith( payments );
-    });
+        expect( underTest.setMonthBeforeLastMonth ).toHaveBeenCalled();
+    } );
 
-    it( 'Method searchPayments SHOULD not set payments WHEN occurred error', () => {
+    it( 'Method setMonthBeforeLastMonth SHOULD call correct value for theTranslatedMonthBeforeLastMonth WHEN called', () => {
         // given
-        underTest.fromMonth = fromMonth;
-        underTest.toMonth = toMonth;
-        underTest.invoiceNumber = invoiceNumber;
-        spyOn( mockCountryService, 'getMinimumPaymentDetails' ).and.returnValue( Observable.of( createMinimumPaymentDetails() ) );
-        spyOn( mockPaymentsService, 'getPayments' ).and.returnValue( throwError( new Error() ) );
+        const expected: string = "month";
+        spyOn( mockTranslateService, 'get' ).and.returnValue( of( expected ) );
 
         // when
-        underTest.searchPayments();
+        underTest.setMonthBeforeLastMonth();
 
         // then
-        expect( underTest.publisherCurrency ).toBe( currency );
-        expect( underTest.paymentMinimumAmount ).toBe( minimumAmount );
-        expect( underTest.isFailed ).toBe( true );
-        expect( underTest.isLoading ).toBe( false );
-    });
+        expect( underTest.theTranslatedMonthBeforeLastMonth ).toEqual( expected );
+    } );
 
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow and invoice number to check options WHEN target checked is true', () => {
+    it( 'Method toggleCheckItem SHOULD work correctly WHEN called', () => {
         // given
         const invoiceNumber = 'InvoiceNumber';
         const event = { target: { checked: true } };
-        const expectedCheckOptions = { 'InvoiceNumber': true };
+        const checks = new Array(true, false, false);
+        spyOn(underTest, 'getCheckedList').and.returnValue(checks);
+        spyOn(underTest, 'checkAndUnCheckAll').and.stub();
+        spyOn(underTest, 'setIsCheckPaymentsByInvoiceId').and.stub();
 
         // when
         underTest.toggleCheckItem(invoiceNumber, event);
 
         // then
-        expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
-        expect( underTest.isDownloadAllow ).toEqual( true );
-    });
-
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is false and check options include invoice number', () => {
-        // given
-        const invoiceNumber = 'InvoiceNumber1';
-        const event = { target: { checked: false } };
-        underTest.checkOptions = { 'InvoiceNumber': true };
-        underTest.payments = [ new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber' ) ];
-
-        // when
-        underTest.toggleCheckItem(invoiceNumber, event);
-
-        // then
-        expect( underTest.isDownloadAllow ).toEqual( true );
-    });
-
-    it( 'Method toggleCheckItem SHOULD set false to isDownloadAllow WHEN target checked is false and check options do not include invoice number', () => {
-        // given
-        const invoiceNumber = 'InvoiceNumber';
-        const event = { target: { checked: false } };
-        underTest.checkOptions = { 'InvoiceNumber1': true };
-        underTest.payments = [ new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, 'InvoiceNumber' ) ];
-
-        // when
-        underTest.toggleCheckItem(invoiceNumber, event);
-
-        // then
-        expect( underTest.isDownloadAllow ).toEqual( false );
-    });
-
-    it( 'Method toggleCheckItem SHOULD set true to isDownloadAllow WHEN target checked is true', () => {
-        // given
-        const invoiceNumber = 'InvoiceNumber';
-        const event = { target: { checked: true } };
-        const expectedCheckOptions = { 'InvoiceNumber': true };
-
-        // when
-        underTest.toggleCheckItem(invoiceNumber, event);
-
-        // then
-        expect( underTest.checkOptions ).toEqual( expectedCheckOptions );
         expect( underTest.isDownloadAllow ).toEqual( true );
     });
 
@@ -207,11 +203,10 @@ describe( 'PaymentsComponent Test', () => {
         // given
         const invoiceNumber1 = 'InvoiceNumber1';
         const invoiceNumber2 = 'InvoiceNumber2';
-        const payment1: Payment = new Payment( '2019-08', -10, -10, 100, 100, 0, 80, 'PAID', '2019-08', true, true, invoiceNumber1 ); 
-        const payment2: Payment = new Payment( '2019-09', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2 );
-        const payment3: Payment = new Payment( '2019-10', -10, -10, 100, 100, 0, 80, 'PAID', '2019-09', true, true, invoiceNumber2 );
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(false, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
         underTest.payments  = [payment1, payment2, payment3];
-        underTest.checkOptions = { 'InvoiceNumber1': true, 'InvoiceNumber2': true };
 
         // when
         let actual = underTest.createTargetInvoiceNumbers();
@@ -222,39 +217,165 @@ describe( 'PaymentsComponent Test', () => {
         expect( actual[1] ).toBe( invoiceNumber2 );
     });
 
-    it( 'Method download SHOULD not set error message WHEN downloading Invoice is success', () => {
+    it('Method initPaymentData SHOULD set correct data WHEN called', () => {
         // given
-        const targetInvoiceNumbers = ['InvoiceNumber1', 'InvoiceNumber1'];
-        spyOn( underTest, 'createTargetInvoiceNumbers' ).and.returnValue( targetInvoiceNumbers );
-        spyOn( mockPaymentsService, 'downloadInvoice' ).and.returnValue( Observable.of( 'downloadFile' ) );
+        const paymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
+        spyOn(mockPaymentsService, 'getPaymentSummary').and.returnValue(Observable.of(paymentSummary));
+        const paymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40)]);
+        spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(paymentProcessSummary));
+        spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
 
         // when
-        underTest.download();
+        underTest.initPaymentData();
 
         // then
-        expect( underTest.errorMessage ).toEqual( '' );
-        expect( underTest.isLoading ).toEqual( false );
+        expect(underTest.paymentSummary).toBe(paymentSummary);
+        expect(underTest.paymentProcessSummary).toBe(paymentProcessSummary);
+        expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
+        expect(underTest.isPendingForMerchantPayment).toBeTruthy();
     });
 
-    it( 'Method download SHOULD set error message WHEN downloading Invoice is failed', () => {
+    it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
         // given
-        const targetInvoiceNumbers = [ 'InvoiceNumber1', 'InvoiceNumber1' ];
-        spyOn( underTest, 'createTargetInvoiceNumbers' ).and.returnValue( targetInvoiceNumbers );
-        spyOn( mockPaymentsService, 'downloadInvoice' ).and.returnValue( Observable.throw( 'error' ) );
+        const bankAccount = new BankAccount();
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
 
         // when
-        underTest.download();
+        underTest.checkBankAccount();
 
         // then
-        expect( underTest.errorMessage ).toEqual( 'Failed to download invoice' );
-        expect( underTest.isLoading ).toEqual( false );
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
     });
-    
 
-    function createMinimumPaymentDetails() {
-        const minimumPaymentDetails: MinimumPaymentDetails = new MinimumPaymentDetails();
-        minimumPaymentDetails.currency = currency;
-        minimumPaymentDetails.minimumAmount = minimumAmount;
-        return minimumPaymentDetails;
-    }
+    it('Method checkBankAccount SHOULD alert update bank account WHEN get bank account occurred error', () => {
+        // given
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throwError(""));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkBankAccount SHOULD do not alert update bank account WHEN  bank account information is full', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const currency = new Currency("code1", "name1");
+        bankAccount.currency = currency;
+        bankAccount.bankId = 1;
+        bankAccount.accountNumber = '345432536';
+        bankAccount.address = 'A';
+        bankAccount.bankName = "BII";
+        bankAccount.branchName = "cipulir";
+        bankAccount.accountType = "SAVING";
+        bankAccount.accountHolderName = "iqbal mukmin";
+        bankAccount.accountNumber = "47605962945";
+        bankAccount.zipCode = "70000";
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeFalsy();
+    });
+
+    it('Method checkBankAccount SHOULD alert update bank account WHEN  one of the bank account information is missed', () => {
+        // given
+        const bankAccount: BankAccount = new BankAccount();
+        bankAccount.accountType = "CURRENT";
+        const currency = new Currency("code1", "name1");
+        bankAccount.currency = currency;
+        bankAccount.bankId = 1;
+        bankAccount.accountNumber = '345432536';
+        bankAccount.address = 'A';
+        bankAccount.bankName = "BII";
+        bankAccount.branchName = "cipulir";
+        bankAccount.accountType = "SAVING";
+        bankAccount.accountHolderName = "iqbal mukmin";
+        bankAccount.accountNumber = "47605962945";
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+
+        // when
+        underTest.checkBankAccount();
+
+        // then
+        expect(underTest.shouldShowUpdateBankAccountAlert).toBeTruthy();
+    });
+
+    it('Method checkAndUnCheckAll SHOULD set isChecked equals false WHEN existing item in payments has ischeck equals false', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(false, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        underTest.payments  = [payment1, payment2, payment3];
+
+        // when
+        underTest.checkAndUnCheckAll();
+
+        // then
+        expect(underTest.isChecked).toBeFalsy();
+    });
+
+    it('Method checkAndUnCheckAll SHOULD set isChecked equals true WHEN given all item in payments has isCheck equals true', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(true, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        underTest.payments  = [payment1, payment2, payment3];
+
+        // when
+        underTest.checkAndUnCheckAll();
+
+        // then
+        expect(underTest.isChecked).toBeTruthy();
+    });
+
+    it('Method getCheckedList SHOULD return correct data WHEN called', () => {
+        // given
+        const invoiceNumber1 = 'InvoiceNumber1';
+        const invoiceNumber2 = 'InvoiceNumber2';
+        const payment1: Payment = new Payment(true, invoiceNumber1,'2019-08', 203, 100, 0, 80, '2019-08' );
+        const payment2: Payment = new Payment(true, invoiceNumber2,'2019-09', -10, 100, 0, 80, '2019-09' );
+        const payment3: Payment = new Payment(true, invoiceNumber2,'2019-10', -10, 100, 0, 80, '2019-09' );
+        underTest.payments  = [payment1, payment2, payment3];
+        const expected = [true, true, true];
+
+        // when
+        const actual = underTest.getCheckedList();
+
+        // then
+        expect( expected ).toEqual( actual );
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD call correct method WHEN reward is not zero', () => {
+        // given
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.returnValue( of( 1 ) );
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 100);
+
+        // then
+        expect( underTest.openProcessStageDetails ).toHaveBeenCalledWith(1, PaymentProcessType.REWARD_PENDING);
+    });
+
+    it('Method showPopupPaymentProcessStageDetails SHOULD not call correct method WHEN reward is zero', () => {
+        // given
+        spyOn( mockPaymentsService, 'getProcessStageDetails' ).and.stub();
+        spyOn( underTest, 'openProcessStageDetails' ).and.stub();
+
+        // when
+        underTest.showPopupPaymentProcessStageDetails(PaymentProcessType.REWARD_PENDING, 0);
+
+        // then
+        expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
+        expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+    });
 });

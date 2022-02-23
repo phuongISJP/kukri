@@ -1,43 +1,31 @@
+import { DatePeriod } from "./date-period.model";
 export class Payment {
 
-    public rewardApprovedMonth: string;
-    public wht: number;
-    public vat: number;
-    public totalAmount: number;
-    public amount: number;
-    public unpaidAmount: number;
-    public paidAmount: number;
-    public status: string;
-    public paymentDate: string;
-    public isLastUnpaid: boolean;
-    public isLastPaid: boolean;
+    public isCheck: boolean;
     public invoiceNumber: string;
-    public currency: string;
+    public rewardApprovedMonthPeriod: DatePeriod;
+    public totalAmount: number;
+    public vat: number;
+    public wht: number;
+    public paidAmount: number;
+    public paymentDate: string;
 
-    constructor(rewardApprovedMonth: string,
-            wht: number,
-            vat: number,
-            totalAmount: number,
-            amount: number,
-            unpaidAmount: number,
-            paidAmount: number,
-            status: string,
-            paymentDate: string,
-            isLastUnpaid: boolean,
-            isLastPaid: boolean,
-            invoiceNumber: string ) {
-        this.rewardApprovedMonth = rewardApprovedMonth;
+    constructor(isCheck: boolean,
+        invoiceNumber: string,
+        rewardApprovedMonthPeriod: any,
+        totalAmount: number,
+        wht: number,
+        vat: number,
+        paidAmount: number,
+        paymentDate: string,
+    ) {
+        this.isCheck = isCheck;
         this.wht = wht;
-        this.totalAmount = totalAmount;
-        this.amount = amount;
-        this.unpaidAmount = unpaidAmount;
         this.paidAmount = paidAmount;
-        this.status = status;
         this.paymentDate = paymentDate;
-        this.isLastUnpaid = isLastUnpaid;
-        this.isLastPaid = isLastPaid;
         this.invoiceNumber = invoiceNumber;
         this.vat = vat;
+        this.rewardApprovedMonthPeriod = rewardApprovedMonthPeriod;
+        this.totalAmount = totalAmount;
     }
-
 }

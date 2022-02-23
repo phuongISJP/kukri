@@ -1,0 +1,14 @@
+@media (min-width: 1217px) {
+    .fix-box {
+        height: 104px;
+    }
+}
+@media (min-width: 991px) and (max-width: 1217px) {
+    .fix-box {
+        height: 121px;
+    }
+}
+
+.campaign-closure-table {
+    margin-bottom: -20px;
+}
