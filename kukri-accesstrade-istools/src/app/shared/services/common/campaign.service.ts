@@ -163,9 +163,9 @@ export class CampaignService {
      *          the detection status of the given campaign
      * @return the number of upsert count
      */
-    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], cities: string[], detectionStatus: boolean): Observable<any> {
+    upsertBrandBiddingDetectionSettingDetail( campaignId: number, keywords: string[], cities: string[], detectionStatus: boolean, devices: string[], frequency: string): Observable<any> {
         return this.apiService.putDataAndExtractResult( upsertBrandBiddingDetectionSettingPath,
-                { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: detectionStatus });
+                { campaignId: campaignId, keywords: keywords, cities: cities, detectionStatus: detectionStatus, devices: devices, frequency: frequency });
     }
 
     /**
