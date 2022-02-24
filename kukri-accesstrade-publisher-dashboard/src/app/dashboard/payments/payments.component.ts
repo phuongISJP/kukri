@@ -74,10 +74,9 @@ export class PaymentsComponent {
     }
 
     ngOnInit() {
-        this.initPaymentData();
         this.initMonthRangePicker();
+        this.initPaymentData();
         this.getMinimumPaymentDetails();
-        this.searchPayments();
         this.checkBankAccount();
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
         this.setMonthBeforeLastMonth();
@@ -86,14 +85,23 @@ export class PaymentsComponent {
 
 
     initPaymentData() {
+        this.isLoading = true;
+        this.isChecked = false;
+        this.isDownloadAllow = false;
         forkJoin( [this.paymentsService.getPaymentSummary(),
             this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
-            this.countryService.isPendingFormerchantPayment()] ).subscribe(
-            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment]: [any, any, boolean] ) => {
+            this.countryService.isPendingFormerchantPayment(),
+            this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber)] ).subscribe(
+            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment, paymentDetails]: [any, any, boolean, any] ) => {
                 this.paymentSummary = paymentSummary;
                 this.paymentProcessSummary = paymentProcessSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
+                this.payments = paymentDetails;
+                this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
             } );
     }
 
