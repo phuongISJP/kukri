@@ -92,12 +92,12 @@ export class PaymentsComponent {
             this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
             this.countryService.isPendingFormerchantPayment(),
             this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber)] ).subscribe(
-            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment, paymentDatas]: [any, any, boolean, any] ) => {
+            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment, paymentDetails]: [any, any, boolean, any] ) => {
                 this.paymentSummary = paymentSummary;
                 this.paymentProcessSummary = paymentProcessSummary;
                 this.availablePayment = paymentSummary.availablePayment;
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
-                this.payments = paymentDatas;
+                this.payments = paymentDetails;
                 this.isLoading = false;
             } );
     }

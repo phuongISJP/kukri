@@ -222,8 +222,8 @@ describe( 'PaymentsComponent Test', () => {
         const paymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40)]);
         spyOn(mockPaymentsService, 'getProcessStageDetails').and.returnValue(Observable.of(paymentProcessSummary));
         spyOn(mockCountryService, 'isPendingFormerchantPayment').and.returnValue(Observable.of(true));
-        const paymentDatas = [new Payment(true, 'InvoiceNumber1', null, 100, 100, 100, 100, "2021-10-04")];
-        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of(paymentDatas));
+        const paymentDetails = [new Payment(true, 'InvoiceNumber1', null, 100, 100, 100, 100, "2021-10-04")];
+        spyOn(mockPaymentsService, 'getPayments').and.returnValue(Observable.of(paymentDetails));
 
         // when
         underTest.initPaymentData();
@@ -233,7 +233,7 @@ describe( 'PaymentsComponent Test', () => {
         expect(underTest.paymentProcessSummary).toBe(paymentProcessSummary);
         expect(underTest.availablePayment).toBe(paymentSummary.availablePayment);
         expect(underTest.isPendingForMerchantPayment).toBeTruthy();
-        expect(underTest.payments).toBe(paymentDatas);
+        expect(underTest.payments).toBe(paymentDetails);
     });
 
     it('Method checkBankAccount SHOULD alert update bank account WHEN bank account information is missed', () => {
