@@ -99,6 +99,9 @@ export class PaymentsComponent {
                 this.isPendingForMerchantPayment = isPendingForMerchantPayment;
                 this.payments = paymentDetails;
                 this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
             } );
     }
 
