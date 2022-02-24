@@ -1,0 +1,30 @@
+<mat-dialog-content class="mat-typography" style="color: #464646;" *ngIf="invoiceDetail">
+    <div>
+        <span style="font-size: 18px;">{{invoiceDetail.invoiceId}}</span>
+        <button type="button" class="close"  mat-dialog-close>
+            <span class="ion-android-close"></span>
+        </button>
+    </div>
+    <hr>
+    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{invoiceDetail.totalReward | thousandsSeparator}}</span></p>
+    <hr style="margin: 0;">
+    <div class="show-scrollbar">
+        <table class="table table-striped mb0">
+            <thead>
+                <tr>
+                    <th class="text-left">{{"Campaign Name" | translate}}</th>
+                    <th class="text-left">{{"Month" | translate}}</th>
+                    <th class="text-right">{{"Reward" | translate}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let campaignRewardDetail of invoiceDetail.rewards">
+                    <td align="left">{{campaignRewardDetail.campaignName}}</td>
+                    <td align="left">{{campaignRewardDetail.rewardMonth | date: datePipeMonthFormat}}</td>
+                    <td align="right">{{campaignRewardDetail.amount | thousandsSeparator}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <hr style="margin: 0;">
+    </div>
+</mat-dialog-content>

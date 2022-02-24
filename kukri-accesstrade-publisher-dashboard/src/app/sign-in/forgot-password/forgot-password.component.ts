@@ -10,7 +10,7 @@ import { TranslateService } from '@ngx-translate/core';
 
 export class ForgotPasswordComponent {
     email: Email = new Email();
-    isIncorrectEmail:boolean = false;
+    isIncorrectEmail:boolean;
     isShowingGuideMessage:boolean = true;
     isLoading: boolean = true;
 
@@ -22,7 +22,6 @@ export class ForgotPasswordComponent {
 
     sendEmail() {
         this.isIncorrectEmail = false;
-        this.isShowingGuideMessage = false;
         this.isLoading = true;
         this.authService.sendRecoveryCodeByEmail(this.email).subscribe(
             success => {

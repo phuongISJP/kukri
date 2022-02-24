@@ -5739,19 +5739,19 @@ button.close {
   }
 }
 
-@Media (max-width: 767px) {
+@media (max-width: 767px) {
   .ten-columns > .col-md-2 {
     width: 100%;
   }
 }
 
-@Media (min-width: 768px) and (max-width: 1039px) {
+@media (min-width: 768px) and (max-width: 1039px) {
   .ten-columns > .col-md-2 {
     width: 50%;
   }
 }
 
-@Media (min-width: 1040px) {
+@media (min-width: 1040px) {
   .ten-columns > .col-md-2 {
     width: 20%;
   }

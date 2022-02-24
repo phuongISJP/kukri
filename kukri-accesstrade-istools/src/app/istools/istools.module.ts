@@ -1,3 +1,4 @@
+import { CampaignClosureModule } from './campaign-closure/campaign-closure.module';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { TopModule } from './top/top.module';
@@ -25,6 +26,7 @@ import { CampaignBudgetModule } from "./campaign-budget/campaign-budget.module";
         AffiliationMassRestrictionModule,
         BiddingDetectionModule,
         ProductFeedModule,
+        CampaignClosureModule,
         CampaignBudgetModule
     ],
     providers: [],
