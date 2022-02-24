@@ -11,3 +11,27 @@
 .keyword-tag:hover {
     color: rgba(51, 51, 51, 0.89);
 }
+
+.none-border {
+    border-style: none;
+}
+
+.none-margin-bottom {
+   margin-bottom: 0;
+}
+
+.left-text {
+text-align: left
+}
+
+.parent-element-padding {
+padding: 0px 5px;
+}
+
+.child-element-padding {
+padding: 0px 15px;
+}
+
+.fixed-height {
+  height: 800px;
+}
