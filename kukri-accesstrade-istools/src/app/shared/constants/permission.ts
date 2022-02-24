@@ -1,5 +1,6 @@
 
 export module Permissions {
+    export const brandBiddingDetectionSettingEdit: string = "merchant_campaign:edit_brand_bidding_detection_setting";
     export const merchantCampaignEdit: string = "merchant_campaign:edit";
     export const publisherOnboardingEmailEdit: string = "email:edit_publisher_onboarding_email";
     export const publisherOnboardingEmailShow: string = "email:show_publisher_onboarding_email";

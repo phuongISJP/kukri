@@ -1,12 +1,13 @@
-<div class="main-container clearfix">
+<div class="main-container clearfix" style="display: flex; justify-content: center; align-items: center; flex-direction: column;">
+  <div class="mt10">
+    <a routerLink="/sign-in"><img src="assets/images/at_logo_new.png" alt="accesstrade" style="width: 250px; height: 100%;"></a>
+  </div>
   <div class="page page-auth">
     <div class="auth-container">
       <language-switch></language-switch>
 
       <div class="form-head mb20">
-        <h1 class="site-logo h2 mb30 mt5 text-center text-uppercase text-bold">
-          <a routerLink="/sign-in">{{"publisher" | translate}}</a>
-        </h1>
+        <h3 class="site-logo mb30 mt5 text-center">{{"Publisher Dashboard" | translate}}</h3>
         <p class="medium">
           {{"Already have an account?" | translate}}
           <a routerLink="/sign-in">{{"Sign in now" | translate}}</a>

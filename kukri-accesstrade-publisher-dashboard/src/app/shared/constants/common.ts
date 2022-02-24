@@ -4,6 +4,7 @@ export const termsOfServiceUrl: string = 'http://accesstrade.global/tos/';
 export const facebookUrl: string = 'https://facebook.com/';
 export const datePipeMonthFormat: string = 'MMM y';
 export const datePipeDateFormat: string = 'MMM dd, y';
+export const yearMonthPipeFormat: string = 'MMM YYYY';
 export const availableLanguages: Item[] = [
     { name: "en", value: "English" },
     { name: "id", value: "Bahasa Indonesia" },

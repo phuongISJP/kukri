@@ -30,7 +30,7 @@ class MockCampaignService {
 };
 
 class MockPermissionService {
-    hasPermission(): Observable<any> {
+    hasPermission( permissionName: string ): Observable<any> {
         return of( null );
     }
 };

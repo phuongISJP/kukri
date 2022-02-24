@@ -19,7 +19,8 @@ import {
     SafeHtmlPipe,
     DecodeStringPipe,
     UnescapePipe,
-    CustomDatePipe
+    CustomDatePipe,
+    YearMonthPeriodPipe
 } from '../pipes';
 
 @NgModule( {
@@ -42,7 +43,8 @@ import {
         SafeHtmlPipe,
         DecodeStringPipe,
         UnescapePipe,
-        CustomDatePipe],
+        CustomDatePipe,
+        YearMonthPeriodPipe],
 
     exports: [
         RewardsPipe,
@@ -63,7 +65,8 @@ import {
         SafeHtmlPipe,
         DecodeStringPipe,
         UnescapePipe,
-        CustomDatePipe]
+        CustomDatePipe,
+        YearMonthPeriodPipe]
 
 })
 
