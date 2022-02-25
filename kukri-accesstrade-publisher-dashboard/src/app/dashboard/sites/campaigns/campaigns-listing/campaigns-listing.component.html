@@ -64,12 +64,19 @@
                     <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
                         <div class="col-md-2 col-xs-2 campaign-card" [style.width]="campaignBoxWidthForMobile">
                             <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
-                                <div class="ui-checkbox ui-checkbox-success text-right">
-                                    <label>
-                                        <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
-                                        <span></span>
-                                    </label>
-                                </div>
+                                <ng-container *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
+                                </ng-container>
+                                <ng-template #displayCheckbox>
+                                    <div class="ui-checkbox ui-checkbox-success text-right">
+                                        <label>
+                                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                                            <span></span>
+                                        </label>
+                                    </div>
+                                </ng-template>
+                                <ng-template #hiddenCheckbox>
+                                    <label><br></label>
+                                </ng-template>
                                 <div class="mt3 campaign-logo">
                                     <a href="javascript:void(0)"> <img src="{{campaign.imageUrl || noImagePath}}"> </a>
                                 </div>
