@@ -69,7 +69,7 @@ export const notSelectedItem: Item = {
     name: 'Not selected',
 };
 
-export const accountTypes = [
+export const accoutTypesForOnboardEmailReport = [
     { 'name': 'Publisher', 'value': 'Publisher' },
     { 'name': 'Influencer', 'value': 'Influencer' }
 ];

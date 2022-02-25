@@ -1,4 +1,4 @@
-import { accountTypes, publisherTypes } from '../../../constants/reports';
+import { accoutTypesForOnboardEmailReport, publisherTypes } from '../../../constants/reports';
 export class OnboardingEmailReportConditions {
     public fromDate: string;
     public toDate: string;
@@ -11,6 +11,6 @@ export class OnboardingEmailReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPublisherType = publisherTypes[0].value;
-        this.selectedAccountType = accountTypes[0].value;
+        this.selectedAccountType = accoutTypesForOnboardEmailReport[0].value;
     }
 }
