@@ -329,6 +329,21 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
+    it( 'Method listAppliedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const siteId = 2222;
+        const expected: Campaign[] = [ new Campaign( 222, 'testCampaignForListAppliedCampaigns' ) ];
+        const url: string = '/v1/publishers/me/sites/2222/campaigns/applied-summary?parameters';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
+
+        // when
+        const actual = underTest.listAppliedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+
     function createCampaign(): Campaign {
         const campaign: Campaign = new Campaign( 1, 'test campaign name' );
         campaign.imageUrl = 'campaign image url';

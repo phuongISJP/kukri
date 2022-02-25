@@ -30,6 +30,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     affiliatedCampaigns: Campaign[];
     terminatedCampaigns: Campaign[];
     rejectedCampaigns: Campaign[];
+    appliedCampaigns: Campaign[];
 
     affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
@@ -73,7 +74,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.campaignService.listPausedCampaigns( siteId ),
             this.campaignService.listTerminatedCampaigns( siteId ),
             this.campaignService.listAffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listRejectedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
+            this.campaignService.listRejectedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
+            this.campaignService.listAppliedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
         ).subscribe(
             data => {
                 this.fastestGrowingCampaigns = data[0];
@@ -82,6 +84,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.terminatedCampaigns = data[3];
                 this.affiliatedCampaigns = data[4];
                 this.rejectedCampaigns = data[5];
+                this.appliedCampaigns = data[6];
 
                 let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                 item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
@@ -140,7 +143,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.campaignTabs = [
             new Item( campaignTabName.recommended, 15 ),
             new Item( campaignTabName.available, 149 ),
-            new Item( campaignTabName.applied, 27 ),
+            new Item( campaignTabName.applied, this.appliedCampaigns.length ),
             new Item( campaignTabName.affiliated, 14 ),
             new Item( campaignTabName.rejected, this.rejectedCampaigns.length ),
             new Item( campaignTabName.paused, 1 ),
@@ -157,7 +160,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         ];
         this.campaignSingleGroups = [
             new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ), campaignTabDescription.available ),
-            new CampaignGroup( campaignTabName.applied, this.createTestCampaignsBy( 8 ), campaignTabDescription.applied ),
+            new CampaignGroup( campaignTabName.applied, this.appliedCampaigns, campaignTabDescription.applied ),
             new CampaignGroup( campaignTabName.affiliated, this.affiliatedCampaigns, campaignTabDescription.affiliated ),
             new CampaignGroup( campaignTabName.rejected, this.rejectedCampaigns, campaignTabDescription.rejected ),
             new CampaignGroup( campaignTabName.paused, this.pausedCampaigns, campaignTabDescription.paused ),

@@ -79,7 +79,7 @@ describe( 'AppliedCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
+        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID, '', null, null, null );
         expect( underTest.campaigns ).not.toBeNull();
         expect( underTest.campaigns ).toBe( expectedCampaigns );
         expect( underTest.setCurrency ).toHaveBeenCalled();
@@ -99,7 +99,7 @@ describe( 'AppliedCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
+        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID, '', null, null, null );
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );
@@ -119,7 +119,7 @@ describe( 'AppliedCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
+        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID, '', null, null, null );
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );
@@ -139,7 +139,7 @@ describe( 'AppliedCampaignsComponent Test', () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID );
+        expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( expectedSiteID, '', null, null, null );
         expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBe( false );
         expect( underTest.isFailed ).toBe( true );

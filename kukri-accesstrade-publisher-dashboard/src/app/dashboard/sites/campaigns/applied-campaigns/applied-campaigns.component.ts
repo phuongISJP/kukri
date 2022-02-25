@@ -34,7 +34,7 @@ export class AppliedCampaignsComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
     
-        this.campaignService.listAppliedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
+        this.campaignService.listAppliedCampaigns( this.siteService.getCurrentSiteId(), '', null, null, null ).subscribe(
             ( campaigns: Campaign[] ) => {
                 this.campaigns = campaigns;
                 this.setCurrency();

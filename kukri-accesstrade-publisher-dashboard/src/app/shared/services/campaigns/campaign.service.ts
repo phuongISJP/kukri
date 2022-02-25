@@ -16,8 +16,10 @@ export class CampaignService {
                  private itemValuesPipe: ItemValuesPipe, ) {
     }
 
-    listAppliedCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
+    listAppliedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+            selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
+        const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied-summary${parameters}` );
     }
 
     listAffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
