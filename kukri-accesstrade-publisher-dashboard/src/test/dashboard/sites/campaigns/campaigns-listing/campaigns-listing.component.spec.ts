@@ -22,6 +22,10 @@ class MockCampaignService {
     listTerminatedCampaigns( siteId: number ): Observable<Campaign[]> {
         return null;
     }
+    
+    listFeaturedCampaigns( siteId: number ): Observable<Campaign[]> {
+      return null;
+  }
 }
 
 class MockPublisherAccountService {
@@ -76,17 +80,18 @@ describe('CampaignsListingComponent', () => {
   it( 'Method ngOnInit SHOULD call correct methods and set values WHEN API call is successful', () => {
       // given
       const currentSiteId: number = 2;
-      const campaignId = 15;
-      const campaignName = "Test campaign";
-      const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
-      spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-      spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( underTest, 'setCurrency' ).and.stub();
-      spyOn( underTest, 'createCampaignTabItems' ).and.stub();
-      spyOn( underTest, 'initializeCampaigns' ).and.stub();
+    const campaignId = 15;
+    const campaignName = "Test campaign";
+    const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
+    spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+    spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+    spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+    spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+    spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+    spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+    spyOn( underTest, 'setCurrency' ).and.stub();
+    spyOn( underTest, 'createCampaignTabItems' ).and.stub();
+    spyOn( underTest, 'initializeCampaigns' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -96,6 +101,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listFastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listFeaturedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );

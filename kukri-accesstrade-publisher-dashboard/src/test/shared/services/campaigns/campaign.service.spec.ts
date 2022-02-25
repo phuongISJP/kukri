@@ -181,6 +181,8 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/paused-summary' );
     });
 
+   
+
     it( 'Method listTerminatedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
         // given
         const siteId = 1;
@@ -196,6 +198,24 @@ describe( 'CampaignService Test', () => {
         });
         expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/terminated-summary' );
     });
+
+
+    it( 'Method listFeaturedCampaigns SHOULD return call correct API request and correct data WHEN called', () => {
+        // given
+        const siteId = 1;
+        const expected: Campaign[] =  [ createCampaign() ];
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.listFeaturedCampaigns( siteId );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/sites/1/campaigns/featured-summary' );
+    });
+
 
     function createCampaign(): Campaign {
         const campaign: Campaign = new Campaign( 1, 'test campaign name' );
