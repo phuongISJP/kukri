@@ -109,19 +109,6 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
 
-//    const campaignId = 15;
-//    const campaignName = "Test campaign";
-//    const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
-//    spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-//    spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-//    spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-//    spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-//    spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-//    spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-//    spyOn( underTest, 'setCurrency' ).and.stub();
-//    spyOn( underTest, 'createCampaignTabItems' ).and.stub();
-//    spyOn( underTest, 'initializeCampaigns' ).and.stub();
-
       // when
       underTest.ngOnInit();
 
