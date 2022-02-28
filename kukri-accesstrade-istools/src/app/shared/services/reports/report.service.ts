@@ -194,7 +194,7 @@ export class ReportService {
             `toDate=${this.encodeURIComponent(
                     this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`,
             `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string' && value.indexOf(accountType) >= 0).toString()}`,
-            `onboardEmailReportAccountType=${accountType}`
+            `onboardingEmailReportAccountType=${accountType}`
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);

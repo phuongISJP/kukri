@@ -1823,7 +1823,7 @@ describe('ReportService Test', () => {
             + 'fromDate=2018%2d07%2d01&toDate=2018%2d08%2d01&emailTypes=PUBLISHER_ONBOARDING_WELCOME,'
             + 'PUBLISHER_ONBOARDING_DAY1,PUBLISHER_ONBOARDING_DAY2,PUBLISHER_ONBOARDING_DAY3,'
             + 'PUBLISHER_ONBOARDING_DAY4,PUBLISHER_ONBOARDING_DAY5,PUBLISHER_ONBOARDING_DAY6,'
-            + 'PUBLISHER_ONBOARDING_DAY7&onboardEmailReportAccountType=PUBLISHER&publisherAgencyId=1&countryCode=SG';
+            + 'PUBLISHER_ONBOARDING_DAY7&onboardingEmailReportAccountType=PUBLISHER&publisherAgencyId=1&countryCode=SG';
         spyOn(mockMomentService, 'getMomentDate').and.returnValue( toMomentDate );
         spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
 

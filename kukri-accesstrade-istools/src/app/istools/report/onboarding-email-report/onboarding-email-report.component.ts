@@ -6,7 +6,7 @@ import {
     EmailType,
     EmailTypes,
     defaultEmailReportPeriod,
-    accoutTypesForOnboardEmailReport
+    accountTypesForOnboardingEmailReport
 } from '../../../shared/constants';
 import {
     OnboardingEmailReport
@@ -40,7 +40,7 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 })
 export class OnboardingEmailReportComponent extends DateBasedReportComponent<OnboardingEmailReport, OnboardingEmailReportConditions> {
     reportData: OnboardingEmailReport[];
-    accoutTypesForOnboardEmailReport = accoutTypesForOnboardEmailReport;
+    accountTypesForOnboardingEmailReport = accountTypesForOnboardingEmailReport;
 
     constructor(
             dateRangePickerService: DateRangePickerService,
