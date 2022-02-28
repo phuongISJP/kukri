@@ -62,6 +62,10 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/terminated-summary` );
     }
 
+    listFeaturedCampaigns( siteId: number ): Observable<Campaign[]> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/featured-summary` );
+    }
+
     searchCampaigns(
         siteId: number,
         keyword: string,
