@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import {
     affiliationStatus,
-    campaignTabName,
     campaignDateFormat,
     campaignGroupName,
     campaignTab,
     campaignTabDescription,
+    campaignTabName,
+    onboardingStatus
 } from '../../../../shared/constants';
 import {
     Campaign,
@@ -39,6 +40,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     topCampaigns: Campaign[];
     pausedCampaigns: Campaign[];
     terminatedCampaigns: Campaign[];
+    featuredCampaigns: Campaign[];
     affiliationStatus: any = affiliationStatus;
     selectedCampaigns = {};
     categoryGroups: ItemGroup[] = [];
@@ -85,13 +87,15 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.campaignService.listFastestGrowingCampaigns( this.siteId ),
             this.campaignService.listTopCampaigns( this.siteId ),
             this.campaignService.listPausedCampaigns( this.siteId ),
-            this.campaignService.listTerminatedCampaigns( this.siteId )]
+            this.campaignService.listTerminatedCampaigns( this.siteId ),
+            this.campaignService.listFeaturedCampaigns( this.siteId ) ]
         ).subscribe(
             data => {
                 this.fastestGrowingCampaigns = data[0];
                 this.topCampaigns = data[1];
                 this.pausedCampaigns = data[2];
                 this.terminatedCampaigns = data[3];
+                this.featuredCampaigns = data[4];
 
                 let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                 item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
@@ -161,7 +165,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     initializeCampaigns() {
         this.hasMultipleCampaignGroup = true;
         this.recommendedCampaigns = [
-            new CampaignGroup( campaignGroupName.featureCampaign, this.createTestCampaignsBy( 4 ) ),
+            new CampaignGroup( campaignGroupName.featureCampaign, this.featuredCampaigns ),
             new CampaignGroup( campaignGroupName.fastestCampaign, this.fastestGrowingCampaigns ),
             new CampaignGroup( campaignGroupName.TopCampaign, this.topCampaigns )
         ];
