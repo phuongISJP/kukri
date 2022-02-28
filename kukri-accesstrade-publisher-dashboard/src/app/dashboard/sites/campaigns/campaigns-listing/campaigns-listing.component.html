@@ -69,7 +69,7 @@
                                 <ng-template #displayCheckbox>
                                     <div class="ui-checkbox ui-checkbox-success text-right">
                                         <label>
-                                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">
+                                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">
                                             <span></span>
                                         </label>
                                     </div>
@@ -129,7 +129,7 @@
                         </div>
                     </div>
                     <div *ngIf="selectedTabName == 'Available'">
-                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign)">{{"Apply now" | translate}}</button>
+                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply now" | translate}}</button>
                     </div>
                     <div *ngIf="selectedTabName == 'Applied'" class="row">
                         <div class="text-left field-name">{{"Applied On" | translate}}:</div>
