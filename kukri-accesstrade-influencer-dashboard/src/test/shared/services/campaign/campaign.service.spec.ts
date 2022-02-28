@@ -36,4 +36,19 @@ describe( 'CampaignService Test', () => {
             expect( value.toString() ).toBe( expected );
         });
     });
+
+    it( 'Method getCampaignDetails SHOULD return correct data WHEN called', () => {
+        // given
+        const siteId = 20011;
+        const campaignId = 10;
+        const expected = '/v1/campaigns/10?siteId=20011';
+
+        // when
+        const actual = underTest.getCampaignDetails(siteId, campaignId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value.toString() ).toBe( expected );
+        });
+    });
 });

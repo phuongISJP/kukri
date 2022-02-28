@@ -6,3 +6,4 @@ export * from './integration';
 export * from './conversion';
 export * from './affiliation-mass-restriction/affiliation-mass-restriction.component';
 export * from './campaign-closure/campaign-closure.component';
+export * from './campaign-budget';

@@ -65,11 +65,11 @@
             <label class="col-md-1 control-label">{{"Campaign
               ID" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <input name="campaignIds"
+              <textarea name="campaignIds"
                 class="form-control resize-v overflow-auto"
                 placeholder="Campaign ID"
                 [(ngModel)]="conditions.campaignIds"
-                multilineNumberValidator #campaignIds="ngModel" />
+                multilineNumberValidator #campaignIds="ngModel"></textarea>
               <div
                 *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)"
                 class="alert alert-danger">
@@ -222,25 +222,25 @@
                     </label>
                   </div>
                 </th>
-                <th class="text-center"
+                <th class="text-left"
                   *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{"Campaign
                   Closure ID" | translate}}</th>
-                <th class="text-right">{{"Month" | translate}}</th>
-                <th class="text-right"
+                <th class="text-left">{{"Month" | translate}}</th>
+                <th class="text-left"
                   *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{"Closed
                   at" | translate}}</th>
-                <th class="text-right">{{"Campaign ID" |
+                <th class="text-left">{{"Campaign ID" |
                   translate}}</th>
-                <th class="text-right">{{"Campaign" | translate}}</th>
-                <th class="text-right">{{"Approved Total
+                <th class="text-left">{{"Campaign" | translate}}</th>
+                <th class="text-left">{{"Approved Total
                   Commission" | translate}}</th>
-                <th class="text-right">{{"Approved AT Commission" |
+                <th class="text-left">{{"Approved AT Commission" |
                   translate}}</th>
-                <th class="text-right">{{"Approved Publisher
+                <th class="text-left">{{"Approved Publisher
                   Reward" | translate}}</th>
-                <th class="text-right">{{"Approved Conversions" |
+                <th class="text-left">{{"Approved Conversions" |
                   translate}}</th>
-                <th class="text-right">{{"Approved Transaction
+                <th class="text-left">{{"Approved Transaction
                   Items" | translate}}</th>
               </tr>
             </thead>
@@ -257,12 +257,12 @@
                     </label>
                   </div>
                 </td>
-                <td class="text-center"
+                <td class="text-left"
                   *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.id}}</td>
                 <td class="text-left">{{campaignClosure.closedMonth}}</td>
                 <td class="text-left"
-                  *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.closedAt}}</td>
-                <td class="text-right">{{campaignClosure.campaignId}}</td>
+                  *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.closedAt | customDate: 'YYYY-MM-DD HH:mm'}}</td>
+                <td class="text-left">{{campaignClosure.campaignId}}</td>
                 <td class="text-left">{{campaignClosure.campaignName}}</td>
                 <td class="text-right">{{campaignClosure.totalCommission
                   | thousandsSeparator}}</td>

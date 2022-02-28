@@ -9,7 +9,7 @@ import {
     ShorterUrlService,
     SiteService
 } from '../../shared/services';
-import { ProductDetails } from '../../shared/models';
+import { ProductDetails, Campaign } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 
 @Component( {
@@ -25,6 +25,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     canShowSuccessMessage: boolean = false;
     successMessage: string = "";
     shortedUrl: string = "";
+    isEcommerceCampaign: boolean = false;
 
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -52,6 +53,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
                     } else {
                         this.applyCampaign( url => this.setShortedUrl() )
                     }
+                    this.campaignService.getCampaignDetails( Number(this.siteId), this.productDetails.campaignId ).subscribe(
+                        (campaignDetails) => {
+                            this.isEcommerceCampaign = this.isECommerce(campaignDetails);
+                        }
+                    );
                 },
                 error => {
                     this.hideLoader();
@@ -158,5 +164,9 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
      back() {
          this.location.back();
+     }
+
+     isECommerce(campaignDetails: Campaign) {
+        return campaignDetails.categories.filter((category) => category.name == 'E-COMMERCE').length != 0;
      }
 }

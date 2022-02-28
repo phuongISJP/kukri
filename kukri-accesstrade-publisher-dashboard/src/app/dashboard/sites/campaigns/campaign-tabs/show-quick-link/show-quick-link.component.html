@@ -31,7 +31,7 @@
           <button class="btn btn-primary mr5 left" [class.w47-xs]="true" type="button" (click)="showCreativeLinks($event); goToStep(tutorialStep[tutorialStep.tapCopy])"
               [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapGetCode])">{{"Get Code" | translate}}</button>
               <button class="btn btn-success w47-xs padding-left-right-3 ml5 right" type="button" (click)="customize()">{{"customize" | translate}}</button>
-          <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapGetCode]"
+          <tutorial-tooltip class="visible-xs pt35-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapGetCode]"
             [message]="'Tap Get Code button.'">
           </tutorial-tooltip>
           <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapGetCode]" [switchStatus]="switchTutorial"></tutorial-overlay>

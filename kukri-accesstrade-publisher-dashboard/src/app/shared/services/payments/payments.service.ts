@@ -6,9 +6,11 @@ import {
     LocalStorageService,
     MomentService
 } from '../common';
-import { Payment, PaymentSummary, CampaignConversionsPending, CampaignReward } from '../../models';
+import { Payment, PaymentSummary, PaymentProcessSummary, CampaignReward } from '../../models';
 import { excelFileMIMEType, zipFileMIMEType } from "../../constants/";
 import { CampaignRewardDetail } from '../../models/payments/campaign-reward-detail.model';
+import { InvoiceDetail } from '../../models/payments/invoice-detail.model';
+import { PaymentProcessType } from '../../models/payments/payment-process.model';
 
 @Injectable()
 export class PaymentsService {
@@ -22,11 +24,10 @@ export class PaymentsService {
      * @param fromMonth string fromMonth - the start month of target payments
      * @param toMonth - the end month of target payments
      * @param invoiceNumber - the invoice number of target payments
-     * @param currency - the currency of target payments
      * @returns {Observable<any>} the publisher payments by parameter
      */
-    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string, currency: string): Observable<Payment[]> {
-        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}&currency=${currency}` );
+    getPayments(fromMonth: string, toMonth: string, invoiceNumber: string): Observable<Payment[]> {
+        return this.apiService.getData( `/v1/publishers/me/payment?fromMonth=${fromMonth}&toMonth=${toMonth}&invoiceNumber=${invoiceNumber}` );
     }
 
     /**
@@ -78,11 +79,21 @@ export class PaymentsService {
     }
 
     /**
-     * Finds a campaign conversion pending data.
+     * Finds a payment process stage details.
      *
-     * @returns a campaign conversion pending data
+     * @param type type of the payment process
+     * @returns a payment process stage details.
      */
-    getCampaignConversionsPending(): Observable<CampaignConversionsPending> {
-        return this.apiService.getData( '/v1/publishers/me/payment/campaign-conversions-pending' );
+    getProcessStageDetails(type: PaymentProcessType) {
+        return this.apiService.getData( `/v1/publishers/me/payment/process-stage-details?type=${type}` );
+    }
+
+    /**
+     * Finds a invoice detail data.
+     *
+     * @returns a invoice detail data
+     */
+    getInvoiceDetail(invoiceId: string): Observable<InvoiceDetail> {
+        return this.apiService.getData( '/v1/publishers/me/payment/invoice-detail/' + invoiceId );
     }
 }

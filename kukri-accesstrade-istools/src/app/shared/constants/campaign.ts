@@ -17,3 +17,7 @@ export const updateInfluencersIntegrationSettingPath: string = "/v1/staff/campai
 export const brandBiddingDetectionSettingPath: string = "/v1/staff/campaigns/brand-bidding-detection";
 
 export const upsertBrandBiddingDetectionSettingPath: string = "/v1/staff/campaigns/brand-bidding-detection/upsert";
+
+export const campaignNameAndCountryCodePath: string = "/v1/staff/campaigns/name-country-code";
+
+export const campaignBudgetPath = "/v1/staff/campaign/budget";

@@ -23,7 +23,7 @@ import {
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
 import { conversionStatus, localStorageName, periodBase } from "../../../../../app/shared/";
-import { MatDialog } from "@angular/material";
+
 
 class MockCreativeService {
 
@@ -153,8 +153,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
-          activatedRoute: ActivatedRoute,
-          matDialog: MatDialog,
+          activatedRoute: ActivatedRoute
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -168,8 +167,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
-                activatedRoute,
-                matDialog );
+                activatedRoute );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -179,7 +177,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         const conversionReportItems: ConversionReport[] = [conversion1, conversion2];
         const totalReward: number = 535;
         const isPostbackEnabled: boolean = false;
-        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 250, false );
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 535, 2, false );
 
         const response: Observable<ConversionReportDetails> = Observable.of( expected );
         spyOn( mockReportService, 'getConversionReport' ).and.returnValue( response );
@@ -192,7 +190,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.conversionReports ).toBe( conversionReportItems );
         expect( underTest.totalReward ).toBe( totalReward );
-        expect( underTest.totalConversionsCount ).toBe( 250 );
+        expect( underTest.totalConversionsCount ).toBe( 2 );
         expect( underTest.setPage ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isPostbackEnabled ).toBeFalsy();
@@ -524,47 +522,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
     });
 
-    it( 'Method onCampaignNameChanged SHOULD change campaign WHEN it called', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        const selectedCampaigns =[new ItemGroup('shoppe', 1), new ItemGroup('lazada', 20)];
-       
-        // when
-        underTest.onCampaignNameChanged(selectedCampaigns);
-
-        // then
-        expect( underTest.selectedCampaigns ).toBe( selectedCampaigns);
-        expect( underTest.conditions.selectedCampaigns ).toBe( selectedCampaigns );
-    });
-
-    it( 'Method onDateTypeChanged SHOULD change date type and conversion status WHEN it called', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        const selectedDateType = new Item( 'CONFIRMATION' );
-        spyOn( underTest, 'changeConversionStatusSelector').and.stub(); 
-
-        // when
-        underTest.onDateTypeChanged( selectedDateType );
-
-        // then
-        expect( underTest.selectedDateType ).toBe( selectedDateType);
-        expect( underTest.conditions.selectedPeriodBase ).toBe( selectedDateType.name );
-        expect( underTest.changeConversionStatusSelector ).toHaveBeenCalled();
-    });
-
-    it( 'Method onStatusChanged SHOULD change conversion status WHEN it called', () => {
-        // give
-        underTest.conditions = new ConversionReportConditions( '', '' );
-        const selectedStatus = new Item( 'PENDING' );
-        spyOn( underTest, 'changeConversionStatusSelector').and.stub(); 
-        // when
-        underTest.onStatusChanged( selectedStatus );
-
-        // then
-        expect( underTest.selectedConversionStatus ).toBe( selectedStatus);
-        expect( underTest.conditions.selectedConversionStatus ).toBe( selectedStatus.name );
-    });
-    
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );

@@ -10,3 +10,4 @@ export * from './site';
 export * from './category';
 export * from './sort-by';
 export * from './sort-type';
+export * from './cache-name';

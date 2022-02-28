@@ -6,11 +6,14 @@ import {
     MomentService,
     PaymentsService,
     PaymentSummary,
-    CampaignConversionsPending,
+    PaymentProcessSummary,
     CampaignReward
 } from "../../../../app";
 import { Assert } from "../../../assert";
 import * as moment from "moment";
+import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
+import { CampaignRewardDetail } from "src/app/shared/models/payments/campaign-reward-detail.model";
+import { PaymentProcessType } from "src/app/shared/models/payments/payment-process.model";
 
 export class MockApiService {
     getData( path:string ): Observable<any> {
@@ -80,15 +83,14 @@ describe( "PaymentsService Test", () => {
         const fromMonth: string = '2021-03';
         const toMonth: string = '2021-04';
         const invoiceNumber: string = 'testInvoiceNumber';
-        const currency: string = 'USD';
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of() );
 
         // when
-        const actual = underTest.getPayments( fromMonth, toMonth, invoiceNumber, currency );
+        const actual = underTest.getPayments( fromMonth, toMonth, invoiceNumber );
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith(
-                '/v1/publishers/me/payment?fromMonth=2021-03&toMonth=2021-04&invoiceNumber=testInvoiceNumber&currency=USD');
+                '/v1/publishers/me/payment?fromMonth=2021-03&toMonth=2021-04&invoiceNumber=testInvoiceNumber');
     });
 
     it( "Method downloadInvoice SHOULD return correct response WHEN target date size is greater than one", () => {
@@ -159,7 +161,7 @@ describe( "PaymentsService Test", () => {
 
     it( "Method getPaymentSummary SHOULD return correct data WHEN called", () => {
         // given
-        let expected: PaymentSummary = new PaymentSummary(100, 200, 300, 400, 500, 600, 700, 800);
+        let expected: PaymentSummary = new PaymentSummary(100, 100, 200, 300, 400, 500, 600, 700, 800);
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when
@@ -172,16 +174,32 @@ describe( "PaymentsService Test", () => {
         });
     });
 
-    it( "Method getCampaignConversionsPending SHOULD return correct data WHEN called", () => {
+    it( "Method getProcessStageDetails SHOULD return correct data WHEN called", () => {
         // given
-        let expected: CampaignConversionsPending = new CampaignConversionsPending(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
+        const type = PaymentProcessType.REWARD_PENDING;
+        let expected: PaymentProcessSummary = new PaymentProcessSummary(100, [new CampaignReward("test1", 40), new CampaignReward("test2", 60)]);
         spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
 
         // when
-        const actual = underTest.getCampaignConversionsPending();
+        const actual = underTest.getProcessStageDetails(type);
 
         // then
-        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/campaign-conversions-pending');
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/process-stage-details?type=REWARD_PENDING');
+        actual.subscribe(data => {
+            expect(data).toBe(expected);
+        });
+    });
+
+    it( "Method getInvoiceDetail SHOULD return correct data WHEN called", () => {
+        // given
+        let expected: InvoiceDetail = new InvoiceDetail('invoiceId', 100, [new CampaignRewardDetail("test1", '2020-01', 40), new CampaignRewardDetail("test2", '2020-02', 60)]);
+        spyOn( mockApiService, 'getData' ).and.returnValue( Observable.of(expected) );
+
+        // when
+        const actual = underTest.getInvoiceDetail('invoiceId');
+
+        // then
+        expect(mockApiService.getData).toHaveBeenCalledWith('/v1/publishers/me/payment/invoice-detail/invoiceId');
         actual.subscribe(data => {
             expect(data).toBe(expected);
         });

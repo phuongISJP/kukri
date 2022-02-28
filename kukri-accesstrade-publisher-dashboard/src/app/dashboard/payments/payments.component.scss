@@ -58,8 +58,13 @@ ul .title-item{
     border-radius: 2px;
 }
 
+.csv-download-button:disabled{
+    opacity: 0.6;
+}
+
 .minimum-progress{
     align-items: center;
+    width: 190px;
 }
 .search-button{
     padding: 6px 12px;
@@ -70,10 +75,21 @@ ul .title-item{
 .available-payments{
     text-align: right;
 }
+.summary-withdraw{
+    text-align: right;
+}
 @media screen and (max-width: 990px) {
     .minimum-progress{
         align-items: center;
         width: 190px;
+    }
+    .summary-withdraw{
+        float: left;
+        text-align: left;
+    }
+    .summary-minimum{
+        float: left;
+        text-align: left;
     }
 }
 @media screen and (max-width: 990px) {
@@ -107,5 +123,44 @@ ul .title-item{
         flex-grow: 0;
         align-items: flex-start;
         justify-content: space-between;
+    }
+}
+.panel-report .panel-heading{
+    font-weight: normal!important;
+}
+ul li.sum-amount{
+    font-size: 14px;
+}
+.title-header{
+    float:left;
+    padding: 0 8px;
+}
+.summary-withdraw{
+    float:left;
+    width: 300px;
+    padding: 0 8px;
+}
+.summary-minimum{
+    float:left;
+    width: 260px;
+    padding: 0 8px;
+}
+.summary{
+    float: right;
+}
+@media screen and (max-width: 990px){
+    .title-header{
+        padding: 0 8px;
+    }
+    .summary-withdraw{
+        padding: 0 8px;
+        width: 100%;
+    }
+    .summary-minimum{
+        padding: 0 8px;
+        width: 100%;
+    }
+    .summary{
+        float: none;
     }
 }

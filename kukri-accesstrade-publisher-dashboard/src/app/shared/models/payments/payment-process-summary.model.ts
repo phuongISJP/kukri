@@ -1,6 +1,6 @@
 import { CampaignReward } from './campaign-reward.model';
 
-export class CampaignConversionsPending {
+export class PaymentProcessSummary {
     public totalReward: number;
     public campaignRewards: CampaignReward[];
 

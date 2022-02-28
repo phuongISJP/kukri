@@ -56,7 +56,7 @@ export class CreativeSearchComponent {
             campaignCategoryType: this.selectedCampaignCategoryTypeIndex,
             categoryPage: 1
           }
-        });   
+        });
       }
     } else {
       if ( !keyword ) {

@@ -1,11 +1,12 @@
 export module conversionStatusIconClass {
-    export const approved: string = 'badge-success';
-    export const pending: string = 'badge-warning';
-    export const rejected: string = 'badge-danger';
+    export const approved: string = 'btn-info ion-checkmark';
+    export const pending: string = 'btn-primary ion-ios-clock';
+    export const rejected: string = 'btn-danger ion-close';
 };
 
 export enum exportConversionHeaderKeys {
     siteName,
+    campaignId,
     campaignName,
     verificationId,
     status,
@@ -68,6 +69,7 @@ export enum exportConversionHeaderKeys {
 
 export const fixedExportHeaders: { [key: string]: string } = {
     'Site': exportConversionHeaderKeys[exportConversionHeaderKeys.siteName],
+    'campaignId': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignId],
     'Campaign Name': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName],
     'Transaction ID': exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId],
     'Customer Type': exportConversionHeaderKeys[exportConversionHeaderKeys.customerType],
@@ -123,6 +125,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
 
 export const fixedExportConversionPostbackHeaders: { [key: string]: string } = {
     'Site': exportConversionHeaderKeys[exportConversionHeaderKeys.siteName],
+    'campaignId': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignId],
     'Campaign Name': exportConversionHeaderKeys[exportConversionHeaderKeys.campaignName],
     'Transaction ID': exportConversionHeaderKeys[exportConversionHeaderKeys.verificationId],
     'Customer Type': exportConversionHeaderKeys[exportConversionHeaderKeys.customerType],

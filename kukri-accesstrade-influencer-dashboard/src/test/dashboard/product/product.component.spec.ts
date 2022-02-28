@@ -28,6 +28,7 @@ class MockProductService {
 
 class MockCampaignService {
     applyCampaigns(): Observable<boolean> { return null };
+    getCampaignDetails( siteId: number, campaignId: number ): Observable<any> { return null };
 };
 
 class MockActivatedRoute {
@@ -123,9 +124,13 @@ describe( 'ProductComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'applyCampaign' ).and.stub();
+        spyOn( underTest, 'isECommerce' ).and.stub();
 
         const expectedShortedUrl = "shortedUrl";
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+
+        const campaign = { 'campaign' : 'campaign' };
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
 
         // when
         underTest.ngOnInit();
@@ -134,8 +139,9 @@ describe( 'ProductComponent', () => {
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
         expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect(underTest.shortedUrl).toBe(expectedShortedUrl);
+        expect( underTest.shortedUrl ).toBe( expectedShortedUrl );
         expect( underTest.applyCampaign ).not.toHaveBeenCalled();
+        expect( underTest.isECommerce ).toHaveBeenCalledWith( campaign );
     });
 
     it( 'Method ngOnInit SHOULD set correct product details and call applyCampaign WHEN API call is successful', () => {
@@ -243,7 +249,7 @@ describe( 'ProductComponent', () => {
         underTest.productDetails = initProductDetails();
         const expectedUrl: string = underTest.productDetails.landingUrl;
         spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedUrl) );
-        spyOn( underTest, 'share' ).and.stub;
+        spyOn( underTest, 'share' ).and.stub();
         spyOn( underTest, 'isCreative' ).and.returnValue( true );
 
         // when
@@ -257,7 +263,7 @@ describe( 'ProductComponent', () => {
         // given
         underTest.productDetails = initProductDetails();
         underTest.shortedUrl = 'shorterUrl';
-        spyOn( underTest, 'share' ).and.stub;
+        spyOn( underTest, 'share' ).and.stub();
         spyOn( underTest, 'isCreative' ).and.returnValue( false );
 
         // when
@@ -293,7 +299,7 @@ describe( 'ProductComponent', () => {
     it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
         // given
         underTest.productDetails = initProductDetails();
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
         underTest.downloadImage( );
@@ -310,7 +316,7 @@ describe( 'ProductComponent', () => {
         underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
         let expectedFileName = "image-123";
         let expectedFileExtension = "png";
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
         underTest.downloadImage( );
@@ -327,7 +333,7 @@ describe( 'ProductComponent', () => {
         underTest.productDetails.base64EncodedImage = 'base64EncodedImage';
         let expectedFileName = "image-123";
         let expectedFileExtension = "jpg";
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
         underTest.downloadImage( );

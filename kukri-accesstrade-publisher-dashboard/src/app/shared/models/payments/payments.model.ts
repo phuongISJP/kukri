@@ -1,32 +1,31 @@
-import { CampaignRewardDetail } from "./campaign-reward-detail.model";
-
+import { DatePeriod } from "./date-period.model";
 export class Payment {
 
+    public isCheck: boolean;
     public invoiceNumber: string;
-    public rewardApprovedMonth: string;
+    public rewardApprovedMonthPeriod: DatePeriod;
     public totalAmount: number;
     public vat: number;
     public wht: number;
     public paidAmount: number;
     public paymentDate: string;
-    public campaignRewardDetails: CampaignRewardDetail[];
 
-    constructor(invoiceNumber: string,
-        rewardApprovedMonth: string,
+    constructor(isCheck: boolean,
+        invoiceNumber: string,
+        rewardApprovedMonthPeriod: any,
         totalAmount: number,
         wht: number,
         vat: number,
         paidAmount: number,
         paymentDate: string,
-        campaignRewardDetails: CampaignRewardDetail[]
     ) {
+        this.isCheck = isCheck;
         this.wht = wht;
         this.paidAmount = paidAmount;
         this.paymentDate = paymentDate;
         this.invoiceNumber = invoiceNumber;
         this.vat = vat;
-        this.rewardApprovedMonth = rewardApprovedMonth;
+        this.rewardApprovedMonthPeriod = rewardApprovedMonthPeriod;
         this.totalAmount = totalAmount;
-        this.campaignRewardDetails = campaignRewardDetails;
     }
 }

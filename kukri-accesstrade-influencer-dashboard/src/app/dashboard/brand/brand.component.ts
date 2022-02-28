@@ -5,11 +5,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SiteService} from 'src/app/shared/services';
 import { BaseComponent } from 'src/app/shared/components';
 import { CreativeDetails } from 'src/app/shared/models/creative';
-import { CreativeService } from 'src/app/shared/services/creative';
-import { CampaignService } from '../../shared/services/campaign/index';
-import { Brand } from 'src/app/shared/models';
+import { CreativeService, CacheService, CampaignService } from 'src/app/shared/services';
+import { Brand, BrandCacheData, ScrollCacheData } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { cacheName } from '../../shared/constants'
 
 const maxNumberOfCreativesPerBrand = 100;
 
@@ -34,7 +34,8 @@ export class BrandComponent extends BaseComponent implements OnInit {
     private route: ActivatedRoute,
     private siteService: SiteService,
     private creativeService: CreativeService,
-    private campaignService: CampaignService) {
+    private campaignService: CampaignService,
+    private cacheService: CacheService) {
     super();
   }
 
@@ -42,36 +43,65 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.setCurrentCategoryNameFromPathParams();
     this.siteId = this.siteService.getCurrentSiteId();
     this.route.queryParams.subscribe(queryParams => {
-      this.currentBrandName = queryParams.brand;
+      this.currentBrandName = decodeURIComponent(queryParams.brand);
       this.searchedKeyword = queryParams.keyword;
-      this.showLoader();
-      forkJoin([
-        this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName, null, null, null, maxNumberOfCreativesPerBrand),
-        this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
-      ]).subscribe(
-        ([brandDetails, categoryDetails]) => {
-          if (brandDetails.length > 0) {
-            this.creatives = brandDetails[0].creatives;
-          } else {
-            this.creatives = [];
-          }
-
-          if (this.currentCategoryName === "e-commerce") {
-            this.brands = categoryDetails['E-Commerce'];
-          } else if (this.currentCategoryName === "financial") {
-            this.brands = categoryDetails['Financial'];
-          } else {
-            this.brands = categoryDetails['Others'];
-          }
-          this.campaignCategoryType = CATEGORY_NAME_MAP[this.currentCategoryName];
-          this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
-          this.initScript();
-          this.hideLoader();
-        },
-        error => {
-          this.hideLoader();
-        });
+      this.getData();
     });
+  }
+
+  getData() {
+    if (this.cacheService.has(cacheName.brand)) {
+      this.getCacheBrandData();
+    } else {
+      this.getBrandData();
+    }
+  }
+
+  getCacheBrandData() {
+    const scrollCacheData: ScrollCacheData = this.cacheService.pop(cacheName.brand);
+    const brandCacheData: BrandCacheData = scrollCacheData.data;
+    this.brands = brandCacheData.brands;
+    this.creatives = brandCacheData.creatives;
+    this.setBrandData();
+    this.scrollTo(scrollCacheData.scrollY);
+  }
+
+  scrollTo(scrollY) {
+    setTimeout(() => { window.scrollTo(0, scrollY); }, 100);
+  }
+
+  getBrandData() {
+    this.showLoader();
+    forkJoin([
+      this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName, null, null, null, maxNumberOfCreativesPerBrand),
+      this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
+    ]).subscribe(
+      ([brandDetails, categoryDetails]) => {
+        if (brandDetails.length > 0) {
+          this.creatives = brandDetails[0].creatives;
+        } else {
+          this.creatives = [];
+        }
+
+        if (this.currentCategoryName === "e-commerce") {
+          this.brands = categoryDetails['E-Commerce'];
+        } else if (this.currentCategoryName === "financial") {
+          this.brands = categoryDetails['Financial'];
+        } else {
+          this.brands = categoryDetails['Others'];
+        }
+        this.setBrandData();
+      },
+      error => {
+        this.hideLoader();
+      });
+  }
+
+  setBrandData() {
+    this.campaignCategoryType = CATEGORY_NAME_MAP[this.currentCategoryName];
+    this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
+    this.initScript();
+    this.hideLoader();
   }
 
   setCurrentCategoryNameFromPathParams() {
@@ -94,7 +124,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   }
 
   switchBrand(brand: string) {
-    this.router.navigate(['dashboard', this.currentCategoryName, 'brand-details'], {queryParams: {brand: brand}, replaceUrl: true});
+    this.router.navigate(['dashboard', this.currentCategoryName, 'brand-details'], {queryParams: {brand: this.encodeURIComponent(brand)}, replaceUrl: true});
   }
 
   back() {
@@ -103,5 +133,16 @@ export class BrandComponent extends BaseComponent implements OnInit {
 
   initScript() {
     initializeScript();
+  }
+
+  redirectTo(id: string) {
+    const searchCacheData: BrandCacheData = new BrandCacheData(this.creatives, this.brands);
+    const scrollCacheData: ScrollCacheData = new ScrollCacheData(searchCacheData, this.getScrollY());
+    this.cacheService.set(cacheName.brand, scrollCacheData);
+    this.router.navigate(['/dashboard/details/', id]);
+  }
+
+  getScrollY() {
+    return window.scrollY;
   }
 }

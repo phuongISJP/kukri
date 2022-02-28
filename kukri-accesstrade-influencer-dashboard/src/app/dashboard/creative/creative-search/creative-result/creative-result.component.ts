@@ -2,7 +2,9 @@ import { Input, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { forkJoin } from "rxjs";
 import { initialize as initializeScript } from './category-initial-script';
-import { BaseComponent, CampaignService, CreativeService, CreativeSummary, CATEGORY_CREATIVE_SIZE, SiteService } from "src/app/shared";
+import { BaseComponent, CampaignService, CreativeService, CacheService,
+  CreativeSummary, CATEGORY_CREATIVE_SIZE, SiteService,
+  cacheName, ScrollCacheData, CreativeSearchCacheData } from "src/app/shared";
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;
@@ -12,12 +14,13 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     creativeSummaries: CreativeSummary[];
     brands = new Map();
     isNoResult: boolean = false;
-    
+
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
         private siteService: SiteService,
         private router: Router,
-        private activatedRoute: ActivatedRoute ) {
+        private activatedRoute: ActivatedRoute,
+        private cacheService: CacheService ) {
       super();
     }
 
@@ -29,6 +32,28 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     }
 
     findData() {
+      if (this.cacheService.has(cacheName.creativeSearch)) {
+        this.findCacheCreativeData();
+      } else {
+        this.findCreativeData();
+      }
+    }
+
+    findCacheCreativeData() {
+      const scrollCacheData: ScrollCacheData = this.cacheService.pop(cacheName.creativeSearch);
+      const creativeSearchCacheData: CreativeSearchCacheData = scrollCacheData.data;
+      this.creativeSummaries = creativeSearchCacheData.creativeSummaries;
+      this.isNoResult = this.creativeSummaries.length === 0;
+      this.brands = creativeSearchCacheData.brands;
+      this.initScript();
+      this.scrollTo(scrollCacheData.scrollY);
+    }
+
+    scrollTo(scrollY: number) {
+      setTimeout(() => { window.scrollTo(0, scrollY) }, 100);
+    }
+
+    findCreativeData() {
       this.showLoader();
       forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null, CATEGORY_CREATIVE_SIZE),
                 this.campaignService.getCampaignsAvailableForInfluencer(this.siteService.getCurrentSiteId())])
@@ -45,13 +70,25 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     }
 
     redirectBrand(brandName: string) {
+      this.setScrollCacheData();
       this.router.navigateByUrl(`/dashboard/${this.selectedCampaignCategoryType.toLowerCase()}/brand-details?brand=${brandName}`);
     }
 
     redirectCreative(creativeId: string) {
+      this.setScrollCacheData();
       this.router.navigateByUrl(`/dashboard/details/${creativeId}`);
     }
-    
+
+    setScrollCacheData() {
+      const creativeSearchCacheData: CreativeSearchCacheData = new CreativeSearchCacheData(this.creativeSummaries, this.brands);
+      const scrollCacheData: ScrollCacheData = new ScrollCacheData(creativeSearchCacheData, this.getScrollY());
+      this.cacheService.set(cacheName.creativeSearch, scrollCacheData);
+    }
+
+    getScrollY() {
+      return window.scrollY;
+    }
+
     initScript() {
       initializeScript();
     }

@@ -1,0 +1,58 @@
+<ng-container *ngIf="campaignBudget && isPermissibleToEdit">
+    <div class="pd20">
+        <h4 class="text-uppercase">BUDGET > DETAILS: [{{campaignId}}] {{campaignName}}</h4>
+    </div>
+    <hr>
+    <alert [alertClassName]="'alert-danger'" [isActivated]="errorMessage" messages="{{errorMessage}}" [autoHide]="false" ></alert>
+    <div class="form-group col-xs-8 display-only pd10">
+        <div class="col-sm-3">
+            <label class="control-label right">ID</label>
+        </div>
+        <div class="col-sm-4 font bold">{{campaignBudget.id}}</div>
+    </div>
+    <div class="form-group col-xs-8 display-only pd10" >
+        <div class="col-sm-3">
+            <label class="control-label right">Name</label>
+        </div>
+        <div class="col-sm-5 font bold">{{campaignBudget.name}}</div>
+    </div>
+    <div class="form-group col-xs-8 display-only pd10" >
+        <div class="col-sm-3">
+            <label class="control-label right">Month</label>
+        </div>
+        <div class="col-sm-4 font bold">{{campaignBudget.month | date: 'MMM yyyy'}}</div>
+    </div>
+    <div class="form-group col-xs-8 display-only pd10" >
+        <div class="col-sm-3">
+            <label class="control-label right">Type</label>
+        </div>
+        <div class="col-sm-4 font bold">{{campaignBudgetTypeName}}</div>
+    </div>
+    <div class="form-group col-xs-8 display-only pd10" >
+        <div class="col-sm-3">
+            <label class="control-label right">Cap</label>
+        </div>
+        <div *ngIf="campaignBudget.currencyCode" class="col-sm-4 font bold">{{campaignBudget.cap | number | currency:campaignBudget.currencyCode}}</div>
+        <div *ngIf="!campaignBudget.currencyCode" class="col-sm-4 font bold">{{campaignBudget.cap | number}}</div>
+    </div>
+    <div class="form-group col-xs-8 display-only pd10" >
+        <div class="col-sm-3">
+            <label class="control-label right">Progress</label>
+        </div>
+        <div class="col-sm-4 font bold">{{campaignBudget.progress}}%</div>
+    </div>
+    <div class="form-group col-xs-8 display-only pd10" >
+        <div class="col-sm-3">
+            <label class="control-label right">Send alert email</label>
+        </div>
+        <div class="col-sm-4 font bold" *ngIf="campaignBudget.status == 'ENABLE'">Yes, When > {{campaignBudget.emailSenderLimit | number}}</div>
+        <div class="col-sm-4 font bold" *ngIf="campaignBudget.status == 'DISABLE'">No</div>
+    </div>
+    <div class="form-group col-xs-6">
+        <div class="right">
+            <button *ngIf="isPermissibleToEdit" routerLink="/istools/campaign-budget/list/{{campaignId}}" class="btn btn-primary">Back</button>
+            <button *ngIf="isPermissibleToEdit" routerLink="/istools/campaign-budget/edit/{{campaignId}}/{{budgetId}}" class="btn btn-success ml5">Edit</button>
+        </div>
+    </div>
+</ng-container>
+<loader [isLoaderVisible]="isLoading"></loader>

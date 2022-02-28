@@ -4,9 +4,14 @@ import {
 } from '../../../../app';
 import { of, Observable } from 'rxjs';
 import { Http } from '@angular/http';
+import { SmartLinkTagKeyDetailsModel } from "../../../../app/shared/models/smart-link-tag/smart-link-tag.model";
 
 export class MockApiService {
     getDataAndExtractDataWithoutJwt(): Observable<any> {
+        return of( null );
+    }
+
+    getData(): Observable<any> {
         return of( null );
     }
 }
@@ -35,6 +40,44 @@ describe( 'SiteService Test', () => {
         siteService: SiteService ) => {
         underTest = siteService;
     } ) );
+
+    it( 'Method getSmartLinkTagKey SHOULD return correct value WHEN called', () => {
+        // given
+        const siteId: number = 123;
+        const url: string = `/v1/publishers/me/sites/${siteId}/smart-link-tag-key`;
+        const expected = new SmartLinkTagKeyDetailsModel();
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getSmartLinkTagKey( siteId );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url);
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
+
+    it( 'Method generateSmartLinkTagKey SHOULD return correct value WHEN called', () => {
+        // given
+        const siteId: number = 123;
+        const url: string = `/v1/publishers/me/sites/${siteId}/generate-smart-link-tag-key`;
+        const expected = new SmartLinkTagKeyDetailsModel();
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.generateSmartLinkTagKey( siteId );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url);
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected );
+            }
+        )
+    } );
 
     it( 'Method isAccessibleUrl SHOULD return correct value WHEN called', () => {
         // given

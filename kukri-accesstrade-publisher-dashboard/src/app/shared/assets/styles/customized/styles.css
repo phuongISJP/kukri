@@ -859,8 +859,13 @@ p .pr5 {
     top: 5px;
     right: 5px;
 }
+.show-scrollbar{
+  overflow: auto;
+  -ms-overflow-style: none;
+  max-height: 45vh;
+}
 .scrollx-hide-scrollbar{
-  overflow-x: scroll;
+  overflow-x: auto;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -900,4 +905,8 @@ p .pr5 {
 }
 .ui-select-bootstrap .ui-select-choices-row > a.ui-select-custom > .fa{
   visibility: visible;
+}
+
+.ng-star-inserted.mat-dialog-container{
+  padding: 24px;
 }

@@ -1,13 +1,13 @@
 import { Component, ViewEncapsulation, OnInit } from "@angular/core";
-import { Payment } from "src/app";
+import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
 import {
-    datePipeDateFormat,
+    datePipeMonthFormat,
 } from '../../../shared/constants'
 @Component({
     templateUrl: 'invoice-details.component.html',
 })
 export class InvoiceDetailsComponent{
 
-    payment: Payment;
-    datePipeDateFormat: string = datePipeDateFormat;
+    invoiceDetail: InvoiceDetail;
+    datePipeMonthFormat: string = datePipeMonthFormat;
 }

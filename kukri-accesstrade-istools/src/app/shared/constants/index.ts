@@ -21,3 +21,6 @@ export * from './email-template/';
 export * from './conversion/';
 export * from './affiliation-mass-restriction';
 export * from './influencer-integration-setting';
+export * from './brand-bidding-detection-setting';
+export * from './world-city-details';
+export * from './campaign-budget';
