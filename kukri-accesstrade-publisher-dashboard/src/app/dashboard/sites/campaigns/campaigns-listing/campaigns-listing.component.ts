@@ -216,7 +216,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     confirmApplication( campaignId: number ) {
-        this.applyingCampaignIds.push( campaignId );
+        if ( this.applyingCampaignIds.indexOf(campaignId) === -1 ) {
+            this.applyingCampaignIds.push( campaignId );
+        }
         this.setPopupConfiguration();
     }
 
