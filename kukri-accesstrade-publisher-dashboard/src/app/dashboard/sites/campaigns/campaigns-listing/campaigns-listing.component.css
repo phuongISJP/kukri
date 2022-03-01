@@ -109,6 +109,7 @@ ul li a:hover {
     color: #4CAF50;
     font-weight: 700;
     font-size: 14px;
+    height: 20px;
 }
 .row .field-name{
     font-size: 12px;
