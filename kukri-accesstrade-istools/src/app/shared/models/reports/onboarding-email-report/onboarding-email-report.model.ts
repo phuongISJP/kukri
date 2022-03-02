@@ -1,4 +1,4 @@
-export class PublisherOnboardingEmailReport {
+export class OnboardingEmailReport {
 
     public readonly emailType: string;
     public readonly sendCount: number;

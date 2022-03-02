@@ -5,10 +5,10 @@ import {
     CategoryService,
     CheckboxFilterPipe,
     CheckboxService,
-    PublisherOnboardingEmailReport,
-    PublisherOnboardingEmailReportComponent,
-    PublisherOnboardingEmailReportConditions,
-    publisherOnboardingEmailReportTableColumnNames,
+    OnboardingEmailReport,
+    OnboardingEmailReportComponent,
+    OnboardingEmailReportConditions,
+    onboardingEmailReportTableColumnNames,
     DateRangePickerService,
     FileService,
     GoogleChartsService,
@@ -89,7 +89,7 @@ class MockEmailService {
 };
 
 class MockReportService {
-    getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions, zoneId: string ): Observable<PublisherOnboardingEmailReport[]> {
+    getOnboardingEmailReport( conditions: OnboardingEmailReportConditions, zoneId: string ): Observable<OnboardingEmailReport[]> {
         return null;
     }
 };
@@ -98,8 +98,8 @@ class MockPermissionService {
 
 };
 
-describe( "PublisherOnboardingEmailReportComponent Test", () => {
-    let underTest: PublisherOnboardingEmailReportComponent;
+describe( "OnboardingEmailReportComponent Test", () => {
+    let underTest: OnboardingEmailReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
     const mockMomentService = new MockMomentService();
     const mockLocalizationService = new MockLocalizationService();
@@ -167,7 +167,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
             countryService: CountryService,
             emailService: EmailService,
             permissionService: PermissionService) => {
-            underTest = new PublisherOnboardingEmailReportComponent( dateRangePickerService, momentService,
+            underTest = new OnboardingEmailReportComponent( dateRangePickerService, momentService,
                 localizationService, fileService, checkboxService, checkboxFilterPipe,
                 itemValuesPipe, merchantAccountService, publisherAccountService,
                 campaignService, siteService, reportService, googleChartsService,
@@ -178,7 +178,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         // given
         const fromDate = "fromDate";
         const toDate = "toDate";
-        underTest.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        underTest.conditions = new OnboardingEmailReportConditions( fromDate, toDate );
         spyOn( underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.stub();
@@ -208,7 +208,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         underTest.initConditions();
 
         // then
-        expect( underTest.conditions ).toEqual( new PublisherOnboardingEmailReportConditions( fromDate, toDate ) );
+        expect( underTest.conditions ).toEqual( new OnboardingEmailReportConditions( fromDate, toDate ) );
     });
 
     it( "Method showReport SHOULD set correct data WHEN not occurred error", () => {
@@ -217,12 +217,12 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         const fromDate = "fromDate";
         const toDate = "toDate";
         const zoneId = "Asia/Singapore";
-        underTest.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        underTest.conditions = new OnboardingEmailReportConditions( fromDate, toDate );
         underTest.selectedCountryCode = countryCode;
-        const reportData: PublisherOnboardingEmailReport[] = [
-            new PublisherOnboardingEmailReport("", 1, 1, 1, 1, 1)
+        const reportData: OnboardingEmailReport[] = [
+            new OnboardingEmailReport("", 1, 1, 1, 1, 1)
         ];
-        spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( of( reportData ) );
+        spyOn( mockReportService, "getOnboardingEmailReport" ).and.returnValue( of( reportData ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( underTest, "drawTable" ).and.stub();
         spyOn( underTest, "convertEmailTypeName" ).and.returnValue( reportData );
@@ -244,9 +244,9 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         const toDate = "toDate";
         const zoneId = "Asia/Singapore";
         const error = new Error();
-        underTest.conditions = new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        underTest.conditions = new OnboardingEmailReportConditions( fromDate, toDate );
         underTest.selectedCountryCode = countryCode;
-        spyOn( mockReportService, "getPublisherOnboardingEmailReport" ).and.returnValue( throwError( error ) );
+        spyOn( mockReportService, "getOnboardingEmailReport" ).and.returnValue( throwError( error ) );
         spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
         spyOn( underTest, "drawTable" ).and.stub();
         spyOn( underTest, "processError" ).and.stub();
@@ -265,15 +265,15 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
     it( "Method convertEmailTypeName SHOULD return correct data with type name WHEN called", () => {
         // given
         const tableOptions: GoogleTableOptions = new GoogleTableOptions();
-        const reportData: PublisherOnboardingEmailReport[] = [
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_WELCOME", 0, 0, 0, 0, 0),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY1", 1, 1, 1, 1, 1),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY2", 2, 2, 2, 2, 2),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY3", 3, 3, 3, 3, 3),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY4", 4, 4, 4, 4, 4),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY5", 5, 5, 5, 5, 5),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY6", 6, 6, 6, 6, 6),
-            new PublisherOnboardingEmailReport("PUBLISHER_ONBOARDING_DAY7", 7, 7, 7, 7, 7),
+        const reportData: OnboardingEmailReport[] = [
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_WELCOME", 0, 0, 0, 0, 0),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY1", 1, 1, 1, 1, 1),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY2", 2, 2, 2, 2, 2),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY3", 3, 3, 3, 3, 3),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY4", 4, 4, 4, 4, 4),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY5", 5, 5, 5, 5, 5),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY6", 6, 6, 6, 6, 6),
+            new OnboardingEmailReport("PUBLISHER_ONBOARDING_DAY7", 7, 7, 7, 7, 7),
         ];
 
         // when
@@ -282,22 +282,22 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         // then
         expect(actual).not.toBeNull();
         expect(actual.length).toBe(8);
-        expect(actual[0]).toEqual(new PublisherOnboardingEmailReport("Welcome", 0, 0, 0, 0, 0));
-        expect(actual[1]).toEqual(new PublisherOnboardingEmailReport("Day 1", 1, 1, 1, 1, 1));
-        expect(actual[2]).toEqual(new PublisherOnboardingEmailReport("Day 2", 2, 2, 2, 2, 2));
-        expect(actual[3]).toEqual(new PublisherOnboardingEmailReport("Day 3", 3, 3, 3, 3, 3));
-        expect(actual[4]).toEqual(new PublisherOnboardingEmailReport("Day 4", 4, 4, 4, 4, 4));
-        expect(actual[5]).toEqual(new PublisherOnboardingEmailReport("Day 5", 5, 5, 5, 5, 5));
-        expect(actual[6]).toEqual(new PublisherOnboardingEmailReport("Day 6", 6, 6, 6, 6, 6));
-        expect(actual[7]).toEqual(new PublisherOnboardingEmailReport("Day 7", 7, 7, 7, 7, 7));
+        expect(actual[0]).toEqual(new OnboardingEmailReport("Welcome", 0, 0, 0, 0, 0));
+        expect(actual[1]).toEqual(new OnboardingEmailReport("Day 1", 1, 1, 1, 1, 1));
+        expect(actual[2]).toEqual(new OnboardingEmailReport("Day 2", 2, 2, 2, 2, 2));
+        expect(actual[3]).toEqual(new OnboardingEmailReport("Day 3", 3, 3, 3, 3, 3));
+        expect(actual[4]).toEqual(new OnboardingEmailReport("Day 4", 4, 4, 4, 4, 4));
+        expect(actual[5]).toEqual(new OnboardingEmailReport("Day 5", 5, 5, 5, 5, 5));
+        expect(actual[6]).toEqual(new OnboardingEmailReport("Day 6", 6, 6, 6, 6, 6));
+        expect(actual[7]).toEqual(new OnboardingEmailReport("Day 7", 7, 7, 7, 7, 7));
     });
 
     it( "Method drawTable SHOULD set correct table options WHEN called", () => {
         // given
         const tableOptions: GoogleTableOptions = new GoogleTableOptions();
         tableOptions.options = {};
-        const reportData: PublisherOnboardingEmailReport[] = [
-            new PublisherOnboardingEmailReport("", 1, 1, 1, 1, 1)
+        const reportData: OnboardingEmailReport[] = [
+            new OnboardingEmailReport("", 1, 1, 1, 1, 1)
         ];
         underTest.reportData = reportData;
         spyOn( mockGoogleChartsService, "getTableOptions" ).and.returnValue( tableOptions );
@@ -306,7 +306,7 @@ describe( "PublisherOnboardingEmailReportComponent Test", () => {
         underTest.drawTable();
 
         // then
-        expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportData, publisherOnboardingEmailReportTableColumnNames);
+        expect( mockGoogleChartsService.getTableOptions ).toHaveBeenCalledWith( reportData, onboardingEmailReportTableColumnNames);
         expect( underTest.tableOptions ).toBe( tableOptions );
         expect( underTest.tableOptions.options.cssClassNames ).toEqual( { 'tableCell': 'text-center' });
     });

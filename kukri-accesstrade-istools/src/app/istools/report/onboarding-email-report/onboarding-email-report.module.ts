@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Ng2GoogleChartsModule } from 'ng2-google-charts';
 import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModule } from '../../../shared/modules';
 
-import { PublisherOnboardingEmailReportComponent } from './publisher-onboarding-email-report.component';
+import { OnboardingEmailReportComponent } from './onboarding-email-report.component';
 
 @NgModule( {
     imports: [
@@ -14,8 +14,8 @@ import { PublisherOnboardingEmailReportComponent } from './publisher-onboarding-
         DateRangePickerModule,
         PipesModule
     ],
-    declarations: [PublisherOnboardingEmailReportComponent],
-    exports: [PublisherOnboardingEmailReportComponent]
+    declarations: [OnboardingEmailReportComponent],
+    exports: [OnboardingEmailReportComponent]
 })
 
-export class PublisherOnboardingEmailReportModule { }
+export class OnboardingEmailReportModule { }

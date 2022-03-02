@@ -11,8 +11,8 @@ import {
     ConversionReportConditionsForDownload,
     DailyReport,
     DailyReportConditions,
-    PublisherOnboardingEmailReport,
-    PublisherOnboardingEmailReportConditions,
+    OnboardingEmailReport,
+    OnboardingEmailReportConditions,
     SiteReport,
     SiteReportConditions,
     SiteReportConditionsForDownload
@@ -183,16 +183,18 @@ export class ReportService {
     }
 
     /**
-     * Returns publisher onboarding email report.
-     * @param {PublisherOnboardingEmailReportConditions} conditions - the report search condition
-     * @return publisher onboarding email report
+     * Returns onboarding email report.
+     * @param {OnboardingEmailReportConditions} conditions - the report search condition
+     * @return onboarding email report
      */
-    getPublisherOnboardingEmailReport( conditions: PublisherOnboardingEmailReportConditions ): Observable<PublisherOnboardingEmailReport[]> {
+    getOnboardingEmailReport( conditions: OnboardingEmailReportConditions ): Observable<OnboardingEmailReport[]> {
+        const accountType: string = conditions.selectedAccountType.toUpperCase();
         const parameters: string[] = [
             `fromDate=${this.encodeURIComponent( conditions.fromDate )}`,
             `toDate=${this.encodeURIComponent(
                     this.momentService.getMomentDate( conditions.toDate ).add( 1, 'days' ).format( 'YYYY-MM-DD' ) )}`,
-            `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string' && value.indexOf("PUBLISHER") >= 0).toString()}`
+            `emailTypes=${Object.keys( EmailType ).map(key => EmailType[key]).filter(value => typeof value === 'string' && value.indexOf(accountType) >= 0).toString()}`,
+            `onboardingEmailReportAccountType=${accountType}`
         ];
         this.createSelectedPublisherAgencyIdParameter(conditions.publisherAgencyId, parameters);
         this.createCountryCodeParameter(conditions.countryCode, parameters);
