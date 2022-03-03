@@ -66,4 +66,9 @@ export const frequencies: Item[] = [
         value: 'EVERY_TWELVE_HOUR',
         name: 'Every 12 hours (2 times a day )'
     }
+    ,
+    {
+        value: 'EVERY_TWENTY_FOUR_HOUR',
+        name: 'Every 24 hours (1 time a day )'
+    }
 ];

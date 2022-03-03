@@ -35,3 +35,7 @@ padding: 0px 15px;
 .fixed-height {
   height: 800px;
 }
+
+.fit-content-height{
+    max-height: fit-content;
+}
