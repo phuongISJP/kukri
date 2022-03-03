@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription, affiliationStatus } from '../../../../shared/constants';
+import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription, affiliationStatus, onboardingStatus } from '../../../../shared/constants';
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import { forkJoin } from 'rxjs/observable/forkJoin';
@@ -29,6 +29,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     pausedCampaigns: Campaign[];
     affiliatedCampaigns: Campaign[];
     terminatedCampaigns: Campaign[];
+    featuredCampaigns: Campaign[];
     rejectedCampaigns: Campaign[];
     appliedCampaigns: Campaign[];
 
@@ -73,6 +74,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.campaignService.listTopCampaigns( siteId ),
             this.campaignService.listPausedCampaigns( siteId ),
             this.campaignService.listTerminatedCampaigns( siteId ),
+            this.campaignService.listFeaturedCampaigns( siteId ),
             this.campaignService.listAffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
             this.campaignService.listRejectedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
             this.campaignService.listAppliedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
@@ -82,9 +84,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.topCampaigns = data[1];
                 this.pausedCampaigns = data[2];
                 this.terminatedCampaigns = data[3];
-                this.affiliatedCampaigns = data[4];
-                this.rejectedCampaigns = data[5];
-                this.appliedCampaigns = data[6];
+                this.featuredCampaigns = data[4];
+                this.affiliatedCampaigns = data[5];
+                this.rejectedCampaigns = data[6];
+                this.appliedCampaigns = data[7];
 
                 let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                 item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
@@ -154,7 +157,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     initializeCampaigns() {
         this.hasMultipleCampaignGroup = true;
         this.recommendedCampaigns = [
-            new CampaignGroup( campaignGroupName.featureCampaign, this.createTestCampaignsBy( 4 ) ),
+            new CampaignGroup( campaignGroupName.featureCampaign, this.featuredCampaigns ),
             new CampaignGroup( campaignGroupName.fastestCampaign, this.fastestGrowingCampaigns ),
             new CampaignGroup( campaignGroupName.TopCampaign, this.topCampaigns )
         ];
