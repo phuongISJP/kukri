@@ -23,6 +23,11 @@ describe( 'CampaignService Test', () => {
     const mockCheckboxNamesPipe = new CheckboxNamesPipe();
     const mockItemValuesPipe = new ItemValuesPipe();
 
+    const keyword = '';
+    const selectedCampaignCategories = [];
+    const selectedCampaignTypes = [];
+    const selectedCountries = [];
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -218,10 +223,6 @@ describe( 'CampaignService Test', () => {
     it( 'Method listAffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 1;
-        const keyword = '';
-        const selectedCampaignCategories = [];
-        const selectedCampaignTypes = [];
-        const selectedCountries = [];
 
         const expected: Campaign[] = [new Campaign( 1, 'test' )];
         const url: string = '/v1/publishers/me/sites/1/campaigns/affiliated';
@@ -328,6 +329,22 @@ describe( 'CampaignService Test', () => {
 
         // then
         expect( actual ).toBe( expected );
+    });
+
+    it( 'Method listRejectedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const siteId = 1111;
+
+        const expected: Campaign[] = [ new Campaign( 111, 'testCampaignForListRejectedCampaigns' ) ];
+        const url: string = '/v1/publishers/me/sites/1111/campaigns/rejected-summary?parameters';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
+
+        // when
+        const actual = underTest.listRejectedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
     function createCampaign(): Campaign {

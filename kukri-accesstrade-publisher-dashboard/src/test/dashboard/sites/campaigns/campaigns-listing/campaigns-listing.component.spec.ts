@@ -31,6 +31,11 @@ class MockCampaignService {
             selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
         return null;
     }
+
+    listRejectedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+            selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
+        return null;
+    }
 }
 
 class MockPublisherAccountService {
@@ -55,6 +60,14 @@ describe('CampaignsListingComponent', () => {
   const mockCampaignTabService = new MockCampaignTabService();
   const mockLocalStorageService = new MockLocalStorageService();
   const mockPublisherAccountService = new MockPublisherAccountService();
+
+  const rejectedCampaignId: number = 66;
+  const rejectedCampaignName: string = "Test campaign 66";
+  const rejectedCampaigns: Campaign[] = [ new Campaign( rejectedCampaignId, rejectedCampaignName ) ];
+  const keyword: string = '';
+  const selectedCampaignCategories = [];
+  const selectedCampaignTypes = [];
+  const selectedCountries = [];
 
   beforeEach(() => {
     TestBed.configureTestingModule({
@@ -87,17 +100,17 @@ describe('CampaignsListingComponent', () => {
       const currentSiteId: number = 2;
       const campaignId = 15;
       const campaignName = "Test campaign";
-      const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
-      
-      const keyword = '';
-      const selectedCampaignCategories = [];
-      const selectedCampaignTypes = [];
-      const selectedCountries = [];
+      const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
+      const expectedRejectedCampaign:Campaign = new Campaign( rejectedCampaignId, rejectedCampaignName );
+      expectedRejectedCampaign.isSelected = false;
+      const expectedRejectedCampaigns: Campaign[] = [ expectedRejectedCampaign ];
+
+
       underTest.keyword = keyword;
       underTest.selectedCampaignCategories = selectedCampaignCategories;
       underTest.selectedCampaignTypes = selectedCampaignTypes;
       underTest.selectedCountries = selectedCountries;
-      
+
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
@@ -105,6 +118,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -120,8 +134,10 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listFeaturedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
+      expect( underTest.rejectedCampaigns ).toEqual( expectedRejectedCampaigns );
   });
 
   it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred', () => {
@@ -131,12 +147,19 @@ describe('CampaignsListingComponent', () => {
       const campaignId = 15;
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
+
+      underTest.keyword = keyword;
+      underTest.selectedCampaignCategories = selectedCampaignCategories;
+      underTest.selectedCampaignTypes = selectedCampaignTypes;
+      underTest.selectedCountries = selectedCountries;
+
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockCampaignService, 'listFastestGrowingCampaigns' ).and.returnValue( Observable.throw( error )  );
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -150,6 +173,8 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
   });
