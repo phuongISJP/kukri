@@ -3,7 +3,7 @@ import { Routes } from '@angular/router';
 import { IstoolsComponent } from '.';
 import { TopRoutes } from './top/top.routes';
 import { ReportRoutes } from './report/report.routes';
-import { PublisherOnboardingEmailRoutes } from './publisher-onboarding-email/publisher-onboarding-email.routes';
+import { OnboardingEmailRoutes } from './onboarding-email/onboarding-email.routes';
 import { IntegrationRoutes } from "./integration/integration.routes";
 import { ConversionRoutes } from './conversion/conversion.routes';
 import { ReferralRoutes } from "./referral/referral.routes";
@@ -20,7 +20,7 @@ export const IsToolsRoute: Routes = [
         children: [
             ...TopRoutes,
             ...ReportRoutes,
-            ...PublisherOnboardingEmailRoutes,
+            ...OnboardingEmailRoutes,
             ...IntegrationRoutes,
             ...ConversionRoutes,
             ...ReferralRoutes,
