@@ -1,7 +1,6 @@
 import { Routes } from '@angular/router';
 import { CampaignsComponent } from './campaigns.component';
 import { AvailableCampaignsComponent } from './available-campaigns/available-campaigns.component';
-import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns.component';
 import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
 import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
 import { RecommendedCampaignsComponent } from './recommended-campaigns/recommended-campaigns.component';
@@ -25,11 +24,6 @@ export const CampaignsRoutes: Routes = [
             {
                 path: 'available/:id/:name',
                 component: AvailableCampaignsComponent,
-                pathMatch: 'full'
-            },
-            {
-                path: 'applied',
-                component: AppliedCampaignsComponent,
                 pathMatch: 'full'
             },
             {
