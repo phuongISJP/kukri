@@ -19,7 +19,7 @@ export class CampaignService {
     listAppliedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
             selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
         const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries );
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied-summary${parameters}` );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied${parameters}` );
     }
 
     listAffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],

@@ -351,7 +351,7 @@ describe( 'CampaignService Test', () => {
         // given
         const siteId = 2222;
         const expected: Campaign[] = [ new Campaign( 222, 'testCampaignForListAppliedCampaigns' ) ];
-        const url: string = '/v1/publishers/me/sites/2222/campaigns/applied-summary?parameters';
+        const url: string = '/v1/publishers/me/sites/2222/campaigns/applied?parameters';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
         spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
 
