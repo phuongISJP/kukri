@@ -35,19 +35,17 @@ export class CampaignService {
         return this.apiService.getData( `/v1/campaigns/running/names-ids` );
     }
 
-    listRejectedCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected` );
-    }
+    listRejectedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+         selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
+         const apiParamSeparator = '?';
+         const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries, apiParamSeparator );
+         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected-summary${parameters}` );
+     }
 
     listUnaffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
             selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<any> {
-        const separator = '&';
-        const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries, separator );
+        const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries, apiParamSeparator );
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/unaffiliated?limit=1000&page=1${parameters}` );
-    }
-
-    listRecommendedCampaigns( siteId: number ): Observable<any> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/recommended?limit=1000&page=1`);
     }
 
     listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {

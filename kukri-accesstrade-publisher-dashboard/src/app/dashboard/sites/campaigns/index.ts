@@ -3,6 +3,5 @@ export * from './applied-campaigns';
 export * from './campaign-advanced-search';
 export * from './campaign-base';
 export * from './campaign-tabs';
-export * from './rejected-campaigns';
 export * from './campaign-tabs/list-custom-creatives';
 export * from './campaigns-listing';
