@@ -7,6 +7,7 @@ import { BaseModule  } from '../../shared/modules';
 import { AiOptimizerModule } from './ai-optimizer/ai-optimizer.module';
 import { CreativesModule } from './creatives/creatives.module';
 import { SmartLinkTagModule } from "./smart-link-tag/smart-link-tag.module";
+import { MobileService } from 'src/app/shared';
 
 @NgModule({
     imports: [
@@ -17,6 +18,7 @@ import { SmartLinkTagModule } from "./smart-link-tag/smart-link-tag.module";
         CreativesModule,
         SmartLinkTagModule
     ],
+    providers:[MobileService],
     declarations: [SitesComponent],
     exports: [SitesComponent]
 })

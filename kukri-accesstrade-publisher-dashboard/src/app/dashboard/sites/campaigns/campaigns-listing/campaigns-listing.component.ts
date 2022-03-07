@@ -9,7 +9,8 @@ import {
     SiteService,
     CampaignTabService,
     LocalStorageService,
-    PublisherAccountService
+    PublisherAccountService,
+    MobileService
 } from '../../../../shared/services';
 
 @Component( {
@@ -23,7 +24,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
-
+    isMobileViewExpanded:boolean;
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
     pausedCampaigns: Campaign[];
@@ -59,6 +60,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
+        private mobileService: MobileService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
@@ -68,6 +70,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         const siteId = this.siteService.getCurrentSiteId();
+        this.isMobileViewExpanded = !this.mobileService.isMobile();
         this.setCurrency();
         forkJoin( [
             this.campaignService.listFastestGrowingCampaigns( siteId ),
@@ -108,6 +111,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isFailed = false;
                 this.isLoading = false;
             },
+
             error => {
                 this.isFailed = true;
                 this.isLoading = false;

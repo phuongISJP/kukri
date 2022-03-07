@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
-import { CampaignService, SiteService, CampaignTabService, PublisherAccountService } from 'src/app';
+import { CampaignService, SiteService, CampaignTabService, PublisherAccountService, MobileService } from 'src/app';
 import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
 import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
 import { Campaign, Item } from 'src/app';
@@ -55,13 +55,19 @@ class MockSiteService {
 }
 
 class MockCampaignTabService {
-  }
+}
+
+class MockMobileService {
+    isMobile() {
+    }
+}
 
 describe('CampaignsListingComponent', () => {
   let underTest: CampaignsListingComponent;
 
   const mockCampaignService = new MockCampaignService();
   const mockSiteService = new MockSiteService();
+  const mockMobileService = new MockMobileService();
   const mockCampaignTabService = new MockCampaignTabService();
   const mockLocalStorageService = new MockLocalStorageService();
   const mockPublisherAccountService = new MockPublisherAccountService();
@@ -79,22 +85,25 @@ describe('CampaignsListingComponent', () => {
       providers: [
         { provide: CampaignService, useValue: mockCampaignService },
         { provide: SiteService, useValue: mockSiteService },
+        { provide: MobileService, useValue: mockMobileService },
         { provide: CampaignTabService, useValue: mockCampaignTabService },
         { provide: LocalStorageService, useValue: mockLocalStorageService },
         { provide: PublisherAccountService, useValue: mockPublisherAccountService }
       ]
     });
   });
-
-  beforeEach( inject( [CampaignService, SiteService, CampaignTabService, LocalStorageService, PublisherAccountService],
+  
+  beforeEach( inject( [CampaignService, SiteService, MobileService, CampaignTabService, LocalStorageService, PublisherAccountService],
       ( campaignService: CampaignService,
           siteService: SiteService,
+          mobileService: MobileService,
           campaignTabService: CampaignTabService,
           localStorageService: LocalStorageService,
           publisherAccountService: PublisherAccountService ) => {
           underTest = new CampaignsListingComponent(
               campaignService,
               siteService,
+              mobileService,
               campaignTabService,
               localStorageService,
               publisherAccountService );
@@ -129,6 +138,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockMobileService, 'isMobile' ).and.returnValue( Observable.of( false ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -149,6 +159,7 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
       expect( underTest.rejectedCampaigns ).toEqual( expectedRejectedCampaigns );
+      expect( underTest.isMobileViewExpanded ).toBeTruthy();
   });
 
   it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred', () => {
@@ -177,6 +188,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockMobileService, 'isMobile' ).and.stub();
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -195,5 +207,6 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isMobileViewExpanded ).toBeFalsy();
   });
 });
