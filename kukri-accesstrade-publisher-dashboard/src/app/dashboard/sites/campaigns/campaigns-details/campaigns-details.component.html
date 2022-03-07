@@ -1,0 +1,85 @@
+<div>
+  <div class="hidden-xs">
+    <app-campaigns-search></app-campaigns-search>
+  </div>
+
+<div class="visible-xs">
+  <div class="back-to-block display-flex">
+    <div class="left-arrow-icon">
+      <i class="fa fa-arrow-left"></i>
+    </div>
+    <div class="back-to-label text-font-normal">
+    <p>Back to Recommended</p>
+   </div>
+  </div>
+
+</div>
+
+</div>
+<div class="col-md-12 campaign-details">
+  <div>
+    <div class="campaign-header">
+      <div class="campaign-logo">
+        <a href="javascript:void(0)"> <img
+          src="{{campaign.imageUrl || noImagePath}}">
+        </a>
+      </div>
+      <div class="vertical-line"></div>
+      <div class="campaign-name">
+        <div>{{ campaign.name }}</div>
+        <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved" >
+        <div class="mt6">{{"Quick link" | translate}}</div>
+          <div class="display-flex">
+            <div class="affiliate-link-block">
+              <textarea class="affiliate-link-area">{{quickLinkUrl}}</textarea>
+            </div>
+            <div class="pd6">
+              <i class="ion ion-ios-copy copy-icon link-copy-icon"
+                clip="{{quickLinkUrl}}"
+                title="{{'Copy link' | translate}}"
+                (onClip)="onCopyLink()"></i>
+            </div>
+            <div class="pd6">
+              <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
+            </div>
+          </div>
+        </div>
+        <div *ngIf="(campaign.affiliationStatus == affiliationStatus.unaffiliated) || (campaign.affiliationStatus == affiliationStatus.applying) || (campaign.affiliationStatus == affiliationStatus.rejected)">
+          <div class="preview-link">
+            <a href="{{ campaign.url}}" target="_blank">{{"Preview
+              site" | translate}} <i class="fa fa-external-link"></i>
+            </a>
+          </div>
+          <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
+            <div class="date-details">
+              <div>{{"Applied On" | translate}}:</div>
+              <div>{{campaign.appliedDate| customDate: datePipeDateFormat}}</div>
+            </div>
+          </div>
+          <div *ngIf="campaign.affiliationStatus == affiliationStatus.rejected">
+            <div class="date-details">
+              <div>
+                <div>{{"Rejected On" | translate}}:</div>
+                <div>{{campaign.rejectedDate| customDate: datePipeDateFormat}}</div>
+              </div>
+            </div>
+            <div class="button-float"><button class="btn btn-success apply-now" type="button">{{"Apply Again" | translate}}</button></div>
+          </div>
+          <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated" class="button-float">
+            <button class="btn btn-success apply-now" type="button">{{"Apply Now" | translate}}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="campaign-tabs flex-container">
+      <app-campaign-tabs [campaign]="campaign"></app-campaign-tabs>
+    </div>
+  </div>
+  <div class="similar-category-campaign-list">
+    <app-similar-category-campaigns></app-similar-category-campaigns>
+  </div>
+</div>
+
+<div class="col-md-12 campaign-details">
+  <div class="campaign-tabs flex-container"></div>
+</div>

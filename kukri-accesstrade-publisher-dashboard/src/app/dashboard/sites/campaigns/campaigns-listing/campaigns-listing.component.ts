@@ -11,6 +11,7 @@ import {
     LocalStorageService,
     PublisherAccountService
 } from '../../../../shared/services';
+import { Router } from '@angular/router';
 
 @Component( {
     selector: 'app-campaigns-listing',
@@ -54,6 +55,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
     constructor(
+        private router: Router,    
         private campaignService: CampaignService,
         private siteService: SiteService,
         protected campaignTabService: CampaignTabService,
@@ -113,6 +115,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.selectedCampaigns[index] = !this.selectedCampaigns[index];
             this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
         }
+    }
+
+    redirectToCampaignDetails( campaignId: number ) {
+        const port: string = window.location.port;
+        const url = document.location.protocol + '//' + window.location.hostname + ( port ? ':' + port : '' ) + '#/dashboard/sites/campaigns/details/' + campaignId;
+        window.open( url, '_blank' );
     }
 
     displayCheckbox() {

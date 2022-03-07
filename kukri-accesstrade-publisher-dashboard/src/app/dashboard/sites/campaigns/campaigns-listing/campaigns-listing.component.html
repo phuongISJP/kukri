@@ -1,41 +1,4 @@
-<div class="col-md-12">
-    <div class="panel pd10">
-        <div>
-            <h4 class="mb5">{{"Campaigns" | translate | uppercase}}</h4>
-        </div>
-        <hr>
-        <form role="form" class="form-horizontal ng-pristine ng-valid">
-            <div class="row form-group">
-                <div class="col-md-11 p0-xs">
-                    <div class="col-md-11 p0-xs">
-                        <div class="col-md-3">
-                            <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control">
-                                <div class="input-group" style="width: 100%">
-                                    <input type="text" name="keyword" placeholder="{{'Keyword' | translate}}" class="ui-select-search form-control ng-untouched ng-pristine ng-valid" style="padding-left: 10px; min-height: 35px;">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-3">
-                            <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
-                                    [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
-                        </div>
-                        <div class="col-md-3">
-                            <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"
-                                    [selectorName]="'Types'" [itemGroups]="campaignTypes" [placeHolder]="'All Types'" (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
-                        </div>
-                        <div class="col-md-3">
-                            <search-checkbox name="countries" [selectedItemGroup]="selectedCountries.slice()" [elementId]="'countries'"
-                                    [selectorName]="'Countries'" [itemGroups]="countries" [placeHolder]="'All Countries'" (onItemChanged)="onCountryChanged($event)"></search-checkbox>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-md-1 mt20-xs">
-                    <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
-                </div>
-            </div>
-        </form>
-    </div>
-</div>
+<app-campaigns-search></app-campaigns-search>
 <div class="col-md-12 mt10">
     <div class="panel">
         <ul class="campaign-tab">
@@ -63,7 +26,7 @@
                 <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
                     <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
                         <div class="col-md-2 col-xs-2 campaign-card" [style.width]="campaignBoxWidthForMobile">
-                            <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
+                            <div class="campaign-block bg-white" (click)="redirectToCampaignDetails(campaign.id)">
                                 <ng-container *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
                                 </ng-container>
                                 <ng-template #displayCheckbox>
@@ -110,7 +73,7 @@
     <div class="col-md-12 mt10 control-label">
         <div *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
-                <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign.id)">
+                <div class="campaign-block bg-white" (click)="redirectToCampaignDetails(campaign.id)">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
                             <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign.id)">

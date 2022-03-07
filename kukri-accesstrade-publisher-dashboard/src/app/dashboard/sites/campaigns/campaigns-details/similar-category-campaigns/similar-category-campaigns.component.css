@@ -1,0 +1,131 @@
+.text-font-normal {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+}
+
+.more-in-label {
+    width: 203px;
+    height: 20px;
+    margin-right: 16px;
+}
+
+.see-all-label {
+    height: 20px;
+    color: #3F51B5;
+    font-size: 14px;
+    padding-left: 16px;
+}
+
+.display-flex {
+    display: flex;
+}
+
+.right-arrow-icon {
+    width: 20px;
+    height: 20px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 20px;
+    line-height: 22px;
+    align-items: center;
+    text-align: center;
+    color: #555555;
+    margin-left: 4px;
+}
+
+.campaign-block {
+    width: 380px;
+    height: 108px;
+    top: 30px;
+     background: #FFFFFF;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    align-self: stretch;
+    flex-grow: 0;
+    margin-top: 10px;
+}
+
+.campaign-header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    width: 380px;
+    height: 108px;
+    left: 0px;
+    top: 0px;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 10px 0px;
+}
+
+.campaign-logo {
+    width: 120px;
+    height: 76px;
+    left: 0px;
+    top: 0px;
+    flex: none;
+    flex-grow: 0;
+    margin: 16px;
+}
+
+
+.vertical-line {
+    height: 108px;
+    left: 152px;
+    top: 108px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+
+.text-font-normal {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+}
+
+.campaign-name {
+    width: 196px;
+    height: 40px;
+    left: 0px;
+    top: 0px;
+    font-size: 16px;
+    line-height: 19px;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 16px 16px;
+}
+
+.reward-label {
+    width: 46px;
+    height: 20px;
+    font-size: 12px;
+    margin-top: 16px;
+    display: flex;
+}
+
+.reward-value {
+    width: 28px;
+    height: 20px;
+    margin-left: 4px;
+    color: #4CAF50;
+    font-size: 14px;
+    font-weight: bold;
+}

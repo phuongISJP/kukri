@@ -1,0 +1,232 @@
+
+.campaign-header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 0px;
+    width: 765px;
+    height: 140px;
+    left: 0px;
+    top: 0px;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 10px 0px;
+}
+
+.campaign-logo {
+    width: 120px;
+    height: 76px;
+    left: 0px;
+    top: 0px;
+    flex: none;
+    flex-grow: 0;
+    margin: 32px 32px;
+}
+
+
+.vertical-line {
+    height: 140px;
+    left: 184px;
+    top: 140px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.campaign-name {
+    width: 549px;
+    height: 38px;
+    left: 0px;
+    top: 0px;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 16px 16px;
+}
+
+.quick-link {
+    width: 549px;
+    height: 20px;
+    left: 0px;
+    top: 0px;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 16px 16px
+}
+
+.button-float {
+    float: right
+}
+
+.campaign-tabs {
+    width: 765px;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.campaign-details {
+    padding-left: 10px;
+    padding-right: 10px;
+    display: flex;
+}
+
+.similar-category-campaign-list {
+    padding: 10px 0px 0px 10px;
+    width: 380px;
+}
+
+.date-details {
+    height: 40px;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    align-items: center;
+    letter-spacing: 0.5px;
+    color: #464646;
+    margin-top: 8px;
+    float: left;
+}
+
+.display-flex {
+    display: flex;
+}
+
+.mt6 {
+    margin-top: 6px;
+}
+
+.affiliate-link-block {
+    border: 1px solid #E0E0E0;
+    border-radius: 2px;
+    color: #3F51D5;
+    margin-top: 8px;
+    width: 459px;
+    height: 36px;
+}
+
+.affiliate-link-area {
+    border: none;
+    width: 445px;
+    height: 20px;
+    resize: none;
+    overflow: hidden;
+    word-break: break-all;
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px;
+}
+
+.link-copy-icon {
+    width: 24px;
+    height: 24px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 26px;
+    align-items: center;
+    text-align: center;
+    color: #555555;
+    margin: 6px;
+}
+
+.pd6 {
+   padding: 6px;
+}
+
+.back-to-block {
+    width: 100%;
+    height: 52px;
+    background: #FFFFFF;
+}
+
+.left-arrow-icon {
+    width: 24px;
+    height: 24px;
+    left: 4px;
+    top: 4px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 20px;
+    align-items: center;
+    text-align: center;
+    color: #464646;
+    margin: 14px 0px 14px 20px;
+}
+
+.text-font-normal {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+    font-size: 14px;
+}
+
+.back-to-label {
+    width: 154px;
+    height: 20px;
+    margin: 16px 0px 16px 8px;
+}
+
+@media screen and (max-width: 768px) {
+    .campaign-header {
+        margin: 0px;
+        width: 100%;
+        height: 184px;
+    }
+    .campaign-details {
+        display: block;
+    }
+    .campaign-logo {
+        margin: 8px;
+    }
+    .vertical-line {
+        height: 184px;
+    }
+    .campaign-name {
+        width: 206px;
+        height: 76px;
+    }
+    .preview-link {
+        font-size: 12px;
+    }
+    .button-float {
+        padding-top: 16px;
+        float: inherit;
+    }
+}

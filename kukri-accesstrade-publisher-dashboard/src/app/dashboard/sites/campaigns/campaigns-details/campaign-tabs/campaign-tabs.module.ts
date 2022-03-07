@@ -1,0 +1,39 @@
+import { NgModule } from '@angular/core';
+
+import { CampaignTabsComponent } from './campaign-tabs.component';
+import { BaseModule, PipesModule } from '../../../../../shared/modules';
+import { MatTabsModule } from '@angular/material/tabs';
+import { DetailsTabComponent } from './details-tab/details-tab.component';
+import { AffiliateLinkTabComponent } from './affiliate-link-tab/affiliate-link-tab.component';
+import { BannersTabComponent } from './banners-tab/banners-tab.component';
+import { CustomCreativesTabComponent } from './custom-creatives-tab/custom-creatives-tab.component';
+import { ProductFeedTabComponent } from './product-feed-tab/product-feed-tab.component';
+import { DetailsTabModule } from './details-tab/details-tab.module';
+import { AffiliateLinkTabModule } from './affiliate-link-tab/affiliate-link-tab.module';
+import { BannersTabModule } from './banners-tab/banners-tab.module';
+import { CustomCreativesTabModule } from './custom-creatives-tab/custom-creatives-tab.module';
+import { ProductFeedTabModule } from './product-feed-tab/product-feed-tab.module';
+
+@NgModule({
+    imports: [
+        BaseModule ,
+        PipesModule,
+        MatTabsModule,
+        DetailsTabModule,
+        AffiliateLinkTabModule,
+        BannersTabModule,
+        CustomCreativesTabModule,
+        ProductFeedTabModule
+    ],
+    declarations: [CampaignTabsComponent],
+    exports: [CampaignTabsComponent, MatTabsModule],
+    entryComponents: [
+        DetailsTabComponent,
+        AffiliateLinkTabComponent,
+        BannersTabComponent,
+        CustomCreativesTabComponent,
+        ProductFeedTabComponent
+    ]
+})
+
+export class CampaignTabsModule { }

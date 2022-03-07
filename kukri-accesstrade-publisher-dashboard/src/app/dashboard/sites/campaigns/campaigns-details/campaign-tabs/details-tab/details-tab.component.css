@@ -1,0 +1,208 @@
+.campaign-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    width: 765px;
+    left: 0px;
+    top: 50px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.details-label {
+    width: 733px;
+    height: 20px;
+    left: 16px;
+    top: 16px;
+}
+
+.text-font-normal {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+}
+
+.text-font-bold {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+}
+
+.campaign-details-label {
+    width: 211px;
+    height: 20px;
+}
+
+.pd20 {
+    padding: 20px 0px 0px 0px;
+}
+
+.pd50 {
+    padding: 0px 0px 0px 50px;
+}
+
+.pd4 {
+    padding: 4px 0px 0px 0px;
+}
+
+.campaign-description {
+    position: static;
+    width: 733px;
+    height: 120px;
+    left: 16px;
+    top: 140px;
+    /* Body/Paragraph */
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    /* or 143% */
+    letter-spacing: 0.5px;
+    /* Text/Active */
+    color: #555555;
+    /* Inside auto layout */
+    flex: none;
+    order: 2;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 20px 0px;
+    padding: 0px;
+    background-color: inherit;
+    border: none;
+    overflow: hidden;
+}
+
+.vertical-line {
+    left: 184px;
+    top: 140px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.conversion-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    width: 765px;
+    height: 340px;
+    left: 0px;
+    top: 366px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.conversion-details-label {
+    width: 341.5px;
+    height: 20px;
+}
+
+.vertical-align {
+    vertical-align: inherit
+}
+
+.height-fit-content {
+    height:fit-content;
+}
+.reward-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    width: 765px;
+    left: 0px;
+    top: 706px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.reward-details-label {
+    width: 733px;
+    height: 20px;
+}
+
+.reward-list {
+    width: 723px;
+    height: 80px;
+    left: 10px;
+    overflow: hidden;
+    padding: 0px;
+    background-color: inherit;
+    border: none;}
+
+.traffic-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 16px;
+    width: 765px;
+    height: 212px;
+    left: 0px;
+    top: 906px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.traffic-details-label {
+    width: 211px;
+    height: 20px;
+}
+
+.traffic-details-countries {
+    width: 211px;
+    height: 100px;
+    overflow: hidden;
+    display: block;
+}
+
+.expand {
+  overflow: visible;
+  height: auto;
+}
+
+.show-more-center {
+    text-align: center;
+}
+
+.show-more-left {
+    text-align: left;
+}
+
+.btn-success.icon, .btn-danger.icon {
+    width: 12px;
+    height: 12px;
+    font-size: 7px
+}
+
+u {
+  color: red;
+}
+
+
+@media screen and (max-width: 768px) {
+}

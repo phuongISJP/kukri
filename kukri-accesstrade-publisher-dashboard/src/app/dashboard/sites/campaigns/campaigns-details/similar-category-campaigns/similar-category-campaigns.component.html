@@ -1,0 +1,29 @@
+<div class="display-flex">
+  <div class="more-in-label text-font-normal">
+    <p>More in Travel & Leisure</p>
+  </div>
+  <div class="text-font-normal see-all-label">
+    <a routerLink="/dashboard"> {{"See all" | translate}}</a>
+  </div>
+  <div class ="right-arrow-icon">
+    <i class="fa fa-arrow-right"></i>
+  </div>
+</div>
+
+<div *ngFor="let campaign of similarCategoryCampaigs">
+  <div class="campaign-header">
+    <div class="campaign-logo">
+      <a href="javascript:void(0)">
+        <img src="{{campaign.imageUrl || noImagePath}}">
+      </a>
+    </div>
+    <div class="vertical-line"></div>
+    <div class="text-font-normal campaign-name">
+      <div>{{campaign.name | truncatePipe : 90}}</div>
+      <div class="text-font-normal reward-label">
+        <div>Reward</div>
+        <div class="text-font-normal reward-value">10%</div>
+      </div>
+    </div>
+  </div>
+</div>

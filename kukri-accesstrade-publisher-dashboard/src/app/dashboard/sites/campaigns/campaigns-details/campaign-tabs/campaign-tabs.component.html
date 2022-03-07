@@ -1,0 +1,29 @@
+<div>
+<mat-tab-group animationDuration="0ms" [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight>
+  <mat-tab label="{{'DETAILS' | translate}}">
+    <div>
+      <app-details-tab [campaign]="campaign"></app-details-tab>
+    </div>
+  </mat-tab>
+  <mat-tab label="{{'AFFILIATE LINKS' | translate}}">
+    <div>
+      <app-affiliate-link-tab></app-affiliate-link-tab>
+    </div>
+  </mat-tab>
+    <mat-tab label="{{'BANNERS' | translate}}">
+    <div>
+      <app-banners-tab></app-banners-tab>
+    </div>
+  </mat-tab>
+    <mat-tab label="{{'CUSTOM CREATIVES' | translate}}">
+    <div>
+      <app-custom-creatives-tab></app-custom-creatives-tab>
+    </div>
+  </mat-tab>
+    <mat-tab label="{{'PRODUCT FEED' | translate}}">
+    <div>
+      <app-product-feed-tab></app-product-feed-tab>
+    </div>
+  </mat-tab>
+</mat-tab-group>
+</div>

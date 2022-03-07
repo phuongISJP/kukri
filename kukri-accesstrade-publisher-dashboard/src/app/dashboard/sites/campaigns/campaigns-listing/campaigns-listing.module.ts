@@ -4,7 +4,7 @@ import { PipesModule } from '../../../../shared/modules/pipes.module';
 import { NgModule } from '@angular/core';
 import { CampaignsListingComponent } from './campaigns-listing.component';
 import { FormsModule } from '@angular/forms';
-import { BaseModule, SearchCheckboxModule } from 'src/app/shared/modules';
+import { BaseModule, SearchCheckboxModule, CampaignsSearchModule } from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
@@ -18,7 +18,8 @@ import { InfiniteScrollModule } from 'ngx-infinite-scroll';
     PipesModule,
     ClipModule,
     InfiniteScrollModule,
-    SearchCheckboxModule
+    SearchCheckboxModule,
+    CampaignsSearchModule
   ],
   exports: [CampaignsListingComponent],
   providers: [CampaignService, NgNavigatorShareService]
