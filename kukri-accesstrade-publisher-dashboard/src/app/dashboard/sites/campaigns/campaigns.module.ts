@@ -4,9 +4,7 @@ import { RouterModule } from '@angular/router';
 
 import { CampaignsComponent } from './campaigns.component';
 import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
-import { AvailableCampaignsModule } from './available-campaigns/available-campaigns.module';
 import { AppliedCampaignsModule } from './applied-campaigns/applied-campaigns.module';
-import { RecommendedCampaignsModule } from './recommended-campaigns/recommended-campaigns.module';
 import { CampaignAdvancedSearchModule } from './campaign-advanced-search/campaign-advanced-search.module';
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
 import { LoaderModule } from '../../../shared/modules';
@@ -20,9 +18,7 @@ import { CampaignsListingModule } from './campaigns-listing/campaigns-listing.mo
     imports: [
         CommonModule,
         RouterModule,
-        AvailableCampaignsModule,
         AppliedCampaignsModule,
-        RecommendedCampaignsModule,
         CampaignAdvancedSearchModule,
         CampaignTabsModule,
         LoaderModule,
