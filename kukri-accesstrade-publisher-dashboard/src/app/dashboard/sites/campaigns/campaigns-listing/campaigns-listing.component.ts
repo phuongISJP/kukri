@@ -31,6 +31,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     terminatedCampaigns: Campaign[];
     featuredCampaigns: Campaign[];
     rejectedCampaigns: Campaign[];
+    unaffiliatedCampaigns: Campaign[];
     appliedCampaigns: Campaign[];
 
     affiliationStatus: any = affiliationStatus;
@@ -77,6 +78,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.campaignService.listFeaturedCampaigns( siteId ),
             this.campaignService.listAffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
             this.campaignService.listRejectedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
+            this.campaignService.listUnaffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
             this.campaignService.listAppliedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
         ).subscribe(
             data => {
@@ -87,7 +89,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.featuredCampaigns = data[4];
                 this.affiliatedCampaigns = data[5];
                 this.rejectedCampaigns = data[6];
-                this.appliedCampaigns = data[7];
+                this.unaffiliatedCampaigns = data[7].content;
+                this.appliedCampaigns = data[8];
 
                 let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
                 item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
@@ -162,7 +165,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             new CampaignGroup( campaignGroupName.TopCampaign, this.topCampaigns )
         ];
         this.campaignSingleGroups = [
-            new CampaignGroup( campaignTabName.available, this.createTestCampaignsBy( 30 ), campaignTabDescription.available ),
+            new CampaignGroup( campaignTabName.available, this.unaffiliatedCampaigns, campaignTabDescription.available ),
             new CampaignGroup( campaignTabName.applied, this.appliedCampaigns, campaignTabDescription.applied ),
             new CampaignGroup( campaignTabName.affiliated, this.affiliatedCampaigns, campaignTabDescription.affiliated ),
             new CampaignGroup( campaignTabName.rejected, this.rejectedCampaigns, campaignTabDescription.rejected ),

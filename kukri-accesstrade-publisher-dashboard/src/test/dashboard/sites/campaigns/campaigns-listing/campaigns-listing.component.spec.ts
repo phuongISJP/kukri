@@ -37,6 +37,11 @@ class MockCampaignService {
         return null;
     }
 
+    listUnaffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+            selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<any> {
+        return null;
+    }
+
     listAppliedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
             selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
         return null;
@@ -110,13 +115,17 @@ describe('CampaignsListingComponent', () => {
       const campaignId = 15;
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
-
       const expectedRejectedCampaign:Campaign = new Campaign( rejectedCampaignId, rejectedCampaignName );
       expectedRejectedCampaign.isSelected = false;
+      const expectedRejectedCampaigns: Campaign[] = [ expectedRejectedCampaign ];
       const expectedAppliedCampaign:Campaign = new Campaign( appliedCampaignId, appliedCampaignName );
       expectedAppliedCampaign.isSelected = false;
-      const expectedRejectedCampaigns: Campaign[] = [ expectedRejectedCampaign ];
       const expectedAppliedCampaigns: Campaign[] = [ expectedAppliedCampaign ];
+
+      const keyword = '';
+      const selectedCampaignCategories = [];
+      const selectedCampaignTypes = [];
+      const selectedCountries = [];
 
       underTest.keyword = keyword;
       underTest.selectedCampaignCategories = selectedCampaignCategories;
@@ -131,8 +140,8 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
+      spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( appliedCampaigns ) );
-
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -149,6 +158,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( false );
@@ -164,6 +174,11 @@ describe('CampaignsListingComponent', () => {
       const campaignName = "Test campaign";
       const expectedCampaigns: Campaign[] = [new Campaign( campaignId, campaignName )];
 
+      const keyword = '';
+      const selectedCampaignCategories = [];
+      const selectedCampaignTypes = [];
+      const selectedCountries = [];
+
       underTest.keyword = keyword;
       underTest.selectedCampaignCategories = selectedCampaignCategories;
       underTest.selectedCampaignTypes = selectedCampaignTypes;
@@ -176,6 +191,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
+      spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( appliedCampaigns ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
@@ -192,6 +208,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+      expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
