@@ -37,8 +37,8 @@ class MockCampaignService {
 };
 
 class MockDateRangePickerService {
-    generateDateSinglePickerOptions( date: string, previousPaymentDateAvailable: number,
-        nextPaymentDateAvailable: number, dateFormat: string ): any {
+    generateDateSinglePickerOptions( date: string, previousDateAvailable: number,
+        nextDateAvailable: number, dateFormat: string ): any {
         return null;
     }
 };

@@ -17,7 +17,8 @@ import {
     MonthlyClosureService,
     MomentService,
     PermissionService,
-    StaffAccountService
+    StaffAccountService,
+    DateRangePickerService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/mass-approval.component';
@@ -57,6 +58,12 @@ class MockStaffAccountService {
     }
 };
 
+class MockDateRangePickerService {
+    generateDateSinglePickerOptions( date: string, previousDateAvailable: number,
+        nextDateAvailable: number, dateFormat: string ): any {
+        return null;
+    }
+}
 
 describe( 'MassApprovalComponent Test', () => {
     let underTest: MassApprovalComponent;
@@ -68,6 +75,7 @@ describe( 'MassApprovalComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockMassApprovalService = new MockMassApprovalService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const localizedString = 'localizedString';
 
     beforeEach( () => {
@@ -81,12 +89,13 @@ describe( 'MassApprovalComponent Test', () => {
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
                 { provide: MassApprovalService, useValue: mockMassApprovalService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService }
             ]
         } );
     } );
 
     beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
-        PermissionService, StaffAccountService, MassApprovalService, LocalizationService],
+        PermissionService, StaffAccountService, MassApprovalService, LocalizationService, DateRangePickerService],
         ( campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
@@ -94,9 +103,10 @@ describe( 'MassApprovalComponent Test', () => {
             permissionService: PermissionService,
             staffAccountService: StaffAccountService,
             massApprovalService: MassApprovalService,
-            localizationService: LocalizationService ) => {
+            localizationService: LocalizationService,
+            dateRangePickerService: DateRangePickerService ) => {
             underTest = new MassApprovalComponent( campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService, massApprovalService, localizationService );
+                monthlyClosureService, permissionService, staffAccountService, massApprovalService, localizationService, dateRangePickerService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {
@@ -107,6 +117,7 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
         spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -128,6 +139,7 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
         spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -359,4 +371,16 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateFailPopupConfiguration.message ).toBe( localizedString );
     } );
 
+    it( 'Method setDateRangePicker SHOULD call generateDateSinglePickerOptions WHEN called', () => {
+        // given
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue('2020-07-13')
+        spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
+
+        // when
+        underTest.setDateRangePicker();
+
+        // then
+        expect( underTest.customDate ).toBe('2020-07-13');
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalled();
+    });
 } );

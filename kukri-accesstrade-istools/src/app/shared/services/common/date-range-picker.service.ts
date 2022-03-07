@@ -91,8 +91,8 @@ export class DateRangePickerService {
     /**
      * Generate the date picker options.
      * @param {string} date in format 'YYYY-MM-DD'.
-     * @param {number} previousPaymentDateAvailable number of previous date range.
-     * @param {number} nextPaymentDateAvailable number of next date range.
+     * @param {number} previousDateAvailable number of previous date range.
+     * @param {number} nextDateAvailable number of next date range.
      * @param {string} dateFormat locale date format, default is 'YYYY-MM-DD'.
      * @return {any} Date picker settings
      */
