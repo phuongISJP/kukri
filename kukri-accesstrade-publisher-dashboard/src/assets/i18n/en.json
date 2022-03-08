@@ -778,6 +778,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Vouchers and promos code",
+  "VOUCHERS AND ": "Vouchers and ",
+  "PROMOS CODE": "promos code",
   "Vouchers": "Vouchers",
   "All Campaigns": "All Campaigns",
   "All Types": "All Types",

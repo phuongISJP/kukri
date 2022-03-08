@@ -777,6 +777,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Voucher dan Kode Promo",
+  "VOUCHERS AND ": "Voucher dan ",
+  "PROMOS CODE": "Kode Promo",
   "Vouchers": "Voucher",
   "All Campaigns": "Semua Kategori",
   "All Types": "Semua Tipe",

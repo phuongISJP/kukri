@@ -777,6 +777,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "優惠券",
+  "VOUCHERS AND ": "優惠券",
+  "PROMOS CODE": "",
   "Vouchers": "優惠券",
   "All Campaigns": "所有品牌活動",
   "All Types": "所有類型",
