@@ -826,5 +826,14 @@
   "The campaigns which have been paused":"Chiến dịch đã tạm dừng",
   "Paused on":"Tạm dừng ngày",
   "The campaigns which have been terminated":"Chiến dịch đã dừng",
-  "Terminated on":"Dừng ngày"
+  "Terminated on":"Dừng ngày",
+
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "Show More":"Xem thêm",
+  "Show less":"Thu gọn",
+  "Traffic":"Lưu lượng",
+  "Preview site":"Xem website",
+  "See all":"Xem tất cả",
+  "CAMPAIGN":"Campaign",
+  "CONVERSION":"Conversion"
 }

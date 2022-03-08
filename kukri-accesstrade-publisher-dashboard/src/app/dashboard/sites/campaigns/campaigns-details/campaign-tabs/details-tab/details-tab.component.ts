@@ -29,6 +29,7 @@ export class DetailsTabComponent {
     brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
 
     isCampaignTerminated = false;
+    subCategories = [new Item( 'Sports / Gadgets / Fashion', 1 )];
 
   constructor() { }
 

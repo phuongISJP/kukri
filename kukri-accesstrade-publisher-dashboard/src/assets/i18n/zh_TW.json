@@ -825,5 +825,15 @@
   "The campaigns which have been paused":"已暫停的品牌活動",
   "Paused on":"暫停於",
   "The campaigns which have been terminated":"已結束的品牌活動",
-  "Terminated on":"結束於"
+  "Terminated on":"結束於",
+
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "Show More": "查看更多",
+  "Show less":"關閉",
+  "Traffic":"流量",
+  "Preview site":"預覽網站",
+  "See all":"查看更多",
+  "CAMPAIGN":"品牌活動",
+  "CONVERSION":"交易"
+  
 }

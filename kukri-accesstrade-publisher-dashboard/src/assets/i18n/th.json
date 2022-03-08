@@ -827,5 +827,14 @@
   "The campaigns which have been paused":"แคมเปญที่หยุดชั่วคราว",
   "Paused on":"หยุดชั่วคราวเมื่อ",
   "The campaigns which have been terminated":"แคมเปญที่ถูกยกเลิก",
-  "Terminated on":"สิ้นสุดเมื่อ"
+  "Terminated on":"สิ้นสุดเมื่อ",
+
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "Show More":"แสดงเพิ่มเติม",
+  "Show less":"แสดงน้อยลง",
+  "Traffic":"การเข้าถึง",
+  "Preview site":"ดูตัวอย่างไซต์",
+  "See all":"ดูทั้งหมด",
+  "CAMPAIGN":"แคมเปญ",
+  "CONVERSION":"Conversion"
 }

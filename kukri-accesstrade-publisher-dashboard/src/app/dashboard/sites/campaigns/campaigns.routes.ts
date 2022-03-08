@@ -64,6 +64,11 @@ export const CampaignsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
+                path: 'listing/:tab',
+                component: CampaignsListingComponent,
+                pathMatch: 'full'
+            },
+            {
                 path: 'details/:id',
                 component: CampaignsDetailsComponent,
                 pathMatch: 'full'

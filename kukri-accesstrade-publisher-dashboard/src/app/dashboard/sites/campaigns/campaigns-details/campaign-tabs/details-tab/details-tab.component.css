@@ -216,6 +216,22 @@ u {
   height: auto;
 }
 
+.font-bold {
+    font-weight: bold;
+}
+
+.sub-categories {
+    padding-left: 20px;
+}
+
+.device-names{
+    padding-left: 6px;
+}
+
+.pr6 {
+    padding-right: 6px;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
@@ -225,7 +241,7 @@ u {
         padding: 0px 0px 0px 16px;
     }
     .campaing-duration {
-        width: 100%;
+        width: 163px;
         display: block;
     }
     .details-sub-label {
@@ -261,7 +277,7 @@ u {
     .traffic-details-label {
         width: 163px
     }
-    .campaign-details-lable-padding {
+    .smartphone-padding {
         padding: 0px;
     }
 }

@@ -1,29 +1,31 @@
 <div>
-<mat-tab-group animationDuration="0ms" [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight>
-  <mat-tab label="{{'DETAILS' | translate}}">
-    <div>
+  <mat-tab-group animationDuration="0ms" [selectedIndex]="selectedTab" [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight>
+   <mat-tab label="{{'Details' | translate}}">
+     <div>
       <app-details-tab [campaign]="campaign"></app-details-tab>
-    </div>
-  </mat-tab>
-  <mat-tab label="{{'AFFILIATE LINKS' | translate}}">
+     </div>
+   </mat-tab>
+   <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
+    <mat-tab label="{{'Quick Link' | translate}}">
     <div>
       <app-affiliate-link-tab></app-affiliate-link-tab>
     </div>
-  </mat-tab>
-    <mat-tab label="{{'BANNERS' | translate}}">
+    </mat-tab>
+    <mat-tab label="{{'Banners' | translate}}">
     <div>
       <app-banners-tab></app-banners-tab>
     </div>
-  </mat-tab>
-    <mat-tab label="{{'CUSTOM CREATIVES' | translate}}">
+    </mat-tab>
+    <mat-tab label="{{'Custom Creatives' | translate}}">
     <div>
       <app-custom-creatives-tab></app-custom-creatives-tab>
     </div>
-  </mat-tab>
-    <mat-tab label="{{'PRODUCT FEED' | translate}}">
+    </mat-tab>
+    <mat-tab label="{{'Product Feed' | translate}}">
     <div>
       <app-product-feed-tab></app-product-feed-tab>
     </div>
-  </mat-tab>
-</mat-tab-group>
+    </mat-tab>
+  </div>
+  </mat-tab-group>
 </div>

@@ -4,6 +4,7 @@ import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, ca
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { ActivatedRoute } from '@angular/router';
 import {
     CampaignService,
     SiteService,
@@ -24,6 +25,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
+    tab: string;
 
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
@@ -53,19 +55,24 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-
+    readonly smartPhoneWidth = 767;
+    
     constructor(
         private router: Router,    
         private campaignService: CampaignService,
         private siteService: SiteService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
-        protected publisherAccountService: PublisherAccountService ) {
+        protected publisherAccountService: PublisherAccountService,
+        protected route: ActivatedRoute) {
         super( campaignTabService, localStorageService, publisherAccountService );
     }
 
     ngOnInit() {
         this.isLoading = true;
+        this.route.params.subscribe( params => {
+            this.tab = params['tab'];
+        });
         const siteId = this.siteService.getCurrentSiteId();
         this.setCurrency();
         forkJoin( [
@@ -100,6 +107,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.campaignTabDescription = campaignTabDescription.available;
                 this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
                 this.initializeCampaigns();
+                if ( this.tab ) {
+                    if ( this.tab === campaignTabName.available ) {
+                       this.changeTab(campaignTabName.available);
+                    }   
+                }
                 this.isFailed = false;
                 this.isLoading = false;
             },
@@ -120,7 +132,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     redirectToCampaignDetails( campaignId: number ) {
         const port: string = window.location.port;
         const url = document.location.protocol + '//' + window.location.hostname + ( port ? ':' + port : '' ) + '#/dashboard/sites/campaigns/details/' + campaignId;
-        window.open( url, '_blank' );
+        if ( this.isSmartPhoneWidth() ) {
+            this.router.navigate( ['/dashboard/sites/campaigns/details/', campaignId] )
+        }
+        else {
+            window.open( url );
+        }
     }
 
     displayCheckbox() {
@@ -201,4 +218,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     search() {
     }
+
+    isSmartPhoneWidth(): boolean {
+        return window.innerWidth <= this.smartPhoneWidth;
+    }
+
 }

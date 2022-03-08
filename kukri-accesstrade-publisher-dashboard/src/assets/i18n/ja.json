@@ -825,5 +825,14 @@
   "The campaigns which have been paused":"一時停止中のキャンペーン",
   "Paused on":"一時停止日",
   "The campaigns which have been terminated":"終了したキャンペーン",
-  "Terminated on":"終了日"
+  "Terminated on":"終了日",
+
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "Show More":"もっと見る",
+  "Show less":"閉じる",
+  "Traffic":"トラフィック",
+  "Preview site":"サイトプレビュー",
+  "See all":"もっと見る",
+  "CAMPAIGN":"キャンペーン",
+  "CONVERSION":"成果"
 }

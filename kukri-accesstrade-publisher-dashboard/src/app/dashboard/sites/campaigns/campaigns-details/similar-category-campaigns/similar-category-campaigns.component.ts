@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Campaign } from '../../../../../shared/models';
 import { Item } from 'src/app';
+import { Router } from '@angular/router'
 
 @Component( {
     selector: 'app-similar-category-campaigns',
@@ -11,7 +12,7 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
 
     similarCategoryCampaigs: Campaign[];
     noImagePath = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/d34ab169b70c9dcd35e62896010cd9ff/logo_20211013075302.png';
-    constructor() { }
+    constructor(private router: Router) { }
 
     ngOnInit() {
         this.similarCategoryCampaigs = this.createTestCampaignsBy( 5 )
@@ -25,5 +26,9 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
             testDataCampaigns.push( testCampaign )
         }
         return testDataCampaigns;
+    }
+
+    redirectToAvailableCampaings() {
+        this.router.navigate( ['dashboard/sites/campaigns/listing', 'Available'] );
     }
 }

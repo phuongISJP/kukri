@@ -1,32 +1,22 @@
-
 .campaign-header {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    padding: 0px;
     width: 765px;
     height: 140px;
-    left: 0px;
-    top: 0px;
     background: #FFFFFF;
     box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
     border-radius: 2px;
     flex: none;
     align-self: stretch;
-    flex-grow: 0;
     margin: 10px 0px;
 }
 
 .campaign-logo {
     width: 120px;
     height: 76px;
-    left: 0px;
-    top: 0px;
-    flex: none;
-    flex-grow: 0;
     margin: 32px 32px;
 }
-
 
 .vertical-line {
     height: 140px;
@@ -35,15 +25,11 @@
     border: 1px solid #F7F7F7;
     flex: none;
     align-self: stretch;
-    flex-grow: 0;
-    margin: 0px 0px;
 }
 
 .campaign-name {
     width: 549px;
     height: 38px;
-    left: 0px;
-    top: 0px;
     font-family: Roboto;
     font-style: normal;
     font-weight: normal;
@@ -53,15 +39,12 @@
     color: #464646;
     flex: none;
     align-self: stretch;
-    flex-grow: 0;
     margin: 16px 16px;
 }
 
 .quick-link {
     width: 549px;
     height: 20px;
-    left: 0px;
-    top: 0px;
     font-family: Roboto;
     font-style: normal;
     font-weight: 500;
@@ -71,7 +54,6 @@
     color: #464646;
     flex: none;
     align-self: stretch;
-    flex-grow: 0;
     margin: 16px 16px
 }
 
@@ -237,5 +219,11 @@
     .similar-category-campaign-list {
         padding: 20px 0px 0px 16px;
         display: block;
+    }
+    .affiliate-link-block {
+        width: 118px;
+    }
+    .affiliate-link-area {
+        width: 102px;
     }
 }

@@ -28,13 +28,13 @@ export class CampaignsDetailsComponent {
       this.campaign.startDate = new Date( '2018-06-06' );
       this.campaign.endDate = new Date( '2018-06-06' );
       this.campaign.type = "CPC";
-      this.campaign.categories = [new Item( 'E-commece', 1 ), new Item( 'Sports / Gadget / Fashion', 2 )];
-      this.campaign.affiliationStatus = affiliationStatus.unaffiliated;
+      this.campaign.categories = [new Item( 'E-commece', 1 )];
       this.campaign.url = 'https://www.interspace.ne.jp/';
       this.quickLinkUrl = 'https://st-tracker-id.asean-accesstrade.net/00690d000001?test=&test2=';
       this.campaign.displayDescription = this.getCampaignDescription();
       this.campaign.defaultRewards = [new Reward( 'id', 'Sales', 2, null, rewardType.cpaSales, 'customerType', 'Existing', false ), new Reward( 'id2', 'Sports', 2, null, rewardType.cpaSales, '', '', false ), new Reward( 'id3', 'Gadget', 0.5, null, rewardType.cpaSales, '', '', true ), new Reward( 'id4', 'Fashion', 2, null, rewardType.cpaSales, '', '', true ), new Reward( 'id5', 'Fashion1', 2, null, rewardType.cpaSales, '', '', true )]
       this.campaign.currency = 'IDR;'
+      this.campaign.affiliationStatus = affiliationStatus.approved;
 
   }
 
@@ -61,5 +61,13 @@ Commission Rate : 6.3% Required action: purchase & payment completed. Reject con
  *Brand bidding is prohibited. 
 **Incentive traffic is accepted 
 ***Since Airasia is a global campaign, the amount shown in the system depends on the exchange rate of referred currency at the occurred date of transaction.`;
+  }
+
+  onCopyLink() {
+
+  }
+
+  share( affiliateLink: string ) {
+
   }
 }
