@@ -16,6 +16,7 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
     isVisible: boolean = false;
     @Input() popupConfiguration: PopupConfiguration;
     @Input() isPopupOk: boolean = false;
+    @Input() isPopupConfirmEmail: boolean = false;
 
     @Input( 'isVisible' )
     set setVisible( isVisible: boolean ) {
@@ -32,5 +33,9 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
     confirmDialog( isConfirmed: boolean ) {
         this.confirmPopup.emit( isConfirmed );
         this.doSwitchTutorial();
+    }
+
+    closePopup() {
+        this.isVisible = false;
     }
 }

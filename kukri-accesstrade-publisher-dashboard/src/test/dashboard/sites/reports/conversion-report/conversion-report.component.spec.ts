@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup, Item } from '../../../../../app/shared/models/common';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
@@ -22,7 +22,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { conversionStatus, localStorageName, periodBase } from "../../../../../app/shared/";
+import { conversionStatus, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
 
 
 class MockCreativeService {
@@ -72,8 +72,10 @@ class MockReportService {
 }
 
 class MockLocalizationService {
-
-}
+    localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
+        return Observable.of( "" );
+    }
+};
 
 class MockFileService {
 
@@ -103,8 +105,14 @@ class MockPublisherAccountService{
     getCurrency(): Observable<string> {
         return null;
     }
+    isAccountActivated(): Observable<boolean> {
+        return Observable.of( false );
+    }
 }
 
+class MockRouter {
+    
+}
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -119,6 +127,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    let mockRouter = new MockRouter();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -134,13 +143,14 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }},
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute, Router],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -153,7 +163,8 @@ describe( 'Test ConversionReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
-          activatedRoute: ActivatedRoute
+          activatedRoute: ActivatedRoute,
+          router: Router,
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -167,7 +178,8 @@ describe( 'Test ConversionReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
-                activatedRoute );
+                activatedRoute,
+                router );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -724,6 +736,50 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.selectedConversionStatus ).toEqual(result);
         expect( underTest.conditions.selectedConversionStatus ).toBe(statusApproved);
+    });
+
+    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        underTest.checkAccountActivated();
+
+        // then
+        expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
+    });
+
+    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        let actual = underTest.checkAccountActivated();
+
+        // then
+        expect( actual ).toBeFalsy;
+        expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
+    });
+
+    it( "Method setEmailVerificationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
+        // given
+        underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
+        const popupTitle = "Please confirm your email";
+        const popupMessage = "message";
+        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
+
+        // when
+        underTest.setEmailVerificationPopupConfiguration();
+
+        // then
+        expect( underTest.emailVerificationPopupConfiguration ).not.toBeNull();
+        expect( underTest.emailVerificationPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "Resend Activation Link" );
+        expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 
     function createConversion( reward: number ): ConversionReport {

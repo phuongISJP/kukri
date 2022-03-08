@@ -234,4 +234,5 @@
     </div>
 </div>
 <alert [alertClassName]="'download-alert'" class="" [alertSwitch]="isFailed" messages="{{'Failed to download invoice' | translate }}"></alert>
+<at-popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="redirectResendActivationLink($event)" [isVisible]="isShowEmailVerificationPopup" [isPopupConfirmEmail]=true></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>

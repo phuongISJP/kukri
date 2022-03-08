@@ -4,9 +4,10 @@ import {
     ConversionReportConditions,
     ConversionReportDetails,
     Item,
-    ItemGroup
+    ItemGroup,
+    PopupConfiguration
 } from '../../../../shared/models';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     conversionStatus,
     defaultPeriodForDailyReport,
@@ -18,7 +19,9 @@ import {
     fixedExportHeaders,
     localStorageName,
     periodBase,
-    periodExportLocalizationNames
+    periodExportLocalizationNames,
+    resendActivationPage,
+    supportPage
 } from '../../../../shared/constants';
 import {
     CampaignService,
@@ -35,6 +38,10 @@ import {
     SiteService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+
+const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
+const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
+const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -59,7 +66,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     paymentDate: string = '';
     paramValue: string = '';
     isPostbackEnabled: boolean = false;
-
+    emailVerificationPopupConfiguration: PopupConfiguration;
+    isShowEmailVerificationPopup: boolean = false;
     constructor(
             creativeService: CreativeService,
             siteService: SiteService,
@@ -73,7 +81,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             fileService: FileService,
             countryService: CountryService,
             protected publisherAccountService: PublisherAccountService,
-            private route: ActivatedRoute
+            private route: ActivatedRoute,
+            private router: Router
             ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
@@ -87,6 +96,36 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.setCurrency();
         this.findReportByInvoiceAndPaymentDate();
         this.initConversionStatus();
+        this.checkAccountActivated();
+    }
+
+    checkAccountActivated() {
+        this.emailVerificationPopupConfiguration = new PopupConfiguration();
+        this.publisherAccountService.isAccountActivated().subscribe(
+            ( isAccountActivated: boolean ) => {
+                this.isShowEmailVerificationPopup = !isAccountActivated;
+                if ( this.isShowEmailVerificationPopup ) {
+                    this.setEmailVerificationPopupConfiguration();
+                }
+            }
+        );
+    }
+
+    setEmailVerificationPopupConfiguration() {
+        this.emailVerificationPopupConfiguration.title = "Please confirm your email";
+        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
+        let message: { [key: string]: string } = {};
+        message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
+        message[localizationEmailVerificationSupportPageParameterName] = supportPage;
+        this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
+            }
+        );
+    }
+
+    redirectResendActivationLink() {
+        this.router.navigate([resendActivationPage]);
     }
 
     initConditions() {

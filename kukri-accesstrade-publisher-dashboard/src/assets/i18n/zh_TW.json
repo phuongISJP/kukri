@@ -717,7 +717,7 @@
   "Try it out": "試試看",
 
   "Please confirm your email": "請確認帳戶啟動電子郵件",
-  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>如果您未收到帳戶啟動電子郵件，請點擊<a href='{{resendActivationPage}}'>這裡</a>重新傳送電子郵件。如果您的電子信箱裡仍然沒有電子郵件，請確認您的垃圾郵件資料夾。</p><p>如果有其他問題，請點擊<a href='{{supportPage}}'>這裡</a>聯繫我們。</p>",
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>如果您未收到帳戶啟動電子郵件，請輕敲建立<b>\"重送帳號啟動連結\"</b>按鈕重新傳送電子郵件。</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> 如果您的電子信箱裡仍然沒有電子郵件，請確認您的垃圾郵件資料夾。</div><p>需要幫助？<a href='{{supportPage}}'>請聯繫我們。</a></p>",
 
   "Question": "問題", 
   "How can we contact you?": "怎麼聯繫您？",

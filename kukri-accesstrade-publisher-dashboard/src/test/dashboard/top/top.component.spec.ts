@@ -35,6 +35,7 @@ import {
 } from "../../../app";
 import * as moment from "moment";
 import { MatDialog } from '@angular/material/dialog';
+import { Router } from "@angular/router";
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
@@ -163,6 +164,9 @@ class MockLocalizationService {
 
 class MockMatDialog { };
 
+class MockRouter {
+    
+}
 describe( "Test TopComponent: ", () => {
     let underTest: TopComponent;
     const mockReportService = new MockReportService;
@@ -178,6 +182,7 @@ describe( "Test TopComponent: ", () => {
     const canShowNoActiveSitePopup: string = "canShowNoActiveSitePopup";
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
+    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -193,14 +198,15 @@ describe( "Test TopComponent: ", () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: MatDialog, useValue: mockMatDialog }
+                { provide: MatDialog, useValue: mockMatDialog },
+                { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, MatDialog], (
+        PublisherAccountService, LocalStorageService, MatDialog, Router], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -212,12 +218,13 @@ describe( "Test TopComponent: ", () => {
             localizationService: LocalizationService,
             publisherAccountService: PublisherAccountService,
             localStorageService: LocalStorageService,
-            matDialog: MatDialog
+            matDialog: MatDialog,
+            router: Router,
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
                 dateRangePickerService, localizationService, publisherAccountService,
-                localStorageService, matDialog );
+                localStorageService, matDialog, router );
             localStorage.clear();
         }) );
 
@@ -1485,7 +1492,7 @@ describe( "Test TopComponent: ", () => {
         // then
         expect( underTest.emailVerificationPopupConfiguration ).not.toBeNull();
         expect( underTest.emailVerificationPopupConfiguration.title ).toEqual( popupTitle );
-        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
+        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "Resend Activation Link" );
         expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 

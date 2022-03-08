@@ -315,7 +315,7 @@
     </div>
   </div>
   <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></at-popup>
-  <at-popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="closeEmailVerificationPopup($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup>
+  <at-popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="redirectResendActivationLink($event)" [isVisible]="isShowEmailVerificationPopup" [isPopupConfirmEmail]=true></at-popup>
   <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></at-popup>
   <loader [isLoaderVisible]="isLoading"></loader>
 </div>
