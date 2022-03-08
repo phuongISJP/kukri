@@ -5,5 +5,6 @@ export const env = {
     countryCode: 'VN',
     istoolApi: 'http://st-istools-vn.asean-accesstrade.net/istools-vn',
     isCountrySelectionEnabled: false,
-    defaultSelectedCountryCode: ''
+    defaultSelectedCountryCode: '',
+    findCampaignClosureSummaryInterval: 2000
 };

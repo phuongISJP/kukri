@@ -1,6 +1,6 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
-import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges } from './../../shared/constants/campaign-closure';
+import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES } from './../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
@@ -205,23 +205,39 @@ export class CampaignClosureComponent implements OnInit {
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
         this.isLoading = true;
+        this.loadCampaignClosureDetail();
+        this.requestCampaignClosureSummary();
+    }
 
-        forkJoin([
-            this.campaignClosureService.getDefaultCampaignClosures(this.conditions),
-            this.campaignClosureService.getCampaignClosureSummary(this.conditions)
-        ]).subscribe(
-            ([campaignClosure, campaignClosureSummary]) => {
-                this.campaignClosures = campaignClosure.content;
-                this.campaignClosurePages = campaignClosure.pages;
-                this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
-                this.campaignClosureSummary = campaignClosureSummary.summary;
-                this.currencyCode = campaignClosureSummary.currency;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
+    loadCampaignClosureDetail() : void {
+        this.campaignClosureService.getDefaultCampaignClosures(this.conditions).subscribe(campaignClosure => {
+            this.campaignClosures = campaignClosure.content;
+            this.campaignClosurePages = campaignClosure.pages;
+            this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
+        });
+    }
+
+    requestCampaignClosureSummary() : void {
+        this.isLoading = true;
+        this.campaignClosureService.requestSummary(this.conditions).subscribe(data => {
+            const cacheKey = data.cacheKey;
+            let numberOfRetries = 0;
+            const callRetryInternval = setInterval(() => {
+                this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
+                    if(data.summary.length > 0) {
+                        clearInterval(callRetryInternval);
+                        this.campaignClosureSummary = data.summary;
+                        this.currencyCode = data.summary.currency;
+                        this.isLoading = false;
+                    }
+                    numberOfRetries++;
+                    if (numberOfRetries > MAX_RETRIES) {
+                        clearInterval(callRetryInternval);
+                        alert('Something went wrong, please retries');
+                    }
+                });
+            }, env.findCampaignClosureSummaryInterval);
+        });
     }
 
     confirm() {
