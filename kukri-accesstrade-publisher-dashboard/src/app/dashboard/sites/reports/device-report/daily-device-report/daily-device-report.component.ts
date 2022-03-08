@@ -31,6 +31,7 @@ import {
 import { DateBasedReportComponent } from '../../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 import { periodBase } from '../../../../../shared/constants/reports/report-conditions';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
     templateUrl: 'daily-device-report.component.html'
@@ -61,6 +62,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
                  dateRangePickerService: DateRangePickerService,
                  momentService: MomentService,
                  private translate: TranslateService,
+                 private deviceDetectorService: DeviceDetectorService,
                  protected googleChartsService: GoogleChartsService,
                  protected reportService: ReportService,
                  protected localizationService: LocalizationService,
@@ -99,6 +101,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {

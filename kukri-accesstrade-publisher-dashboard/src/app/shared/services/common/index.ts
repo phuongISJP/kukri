@@ -16,4 +16,3 @@ export * from './category.service';
 export * from './local-storage.service';
 export * from './custom-error-handler.service';
 export * from './currency.service';
-export * from './mobile.service';

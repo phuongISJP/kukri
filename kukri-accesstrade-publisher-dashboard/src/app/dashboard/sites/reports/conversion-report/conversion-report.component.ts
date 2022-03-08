@@ -34,6 +34,7 @@ import {
     SiteService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component({
     templateUrl: 'conversion-report.component.html'
@@ -73,7 +74,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             fileService: FileService,
             countryService: CountryService,
             protected publisherAccountService: PublisherAccountService,
-            private route: ActivatedRoute
+            private route: ActivatedRoute,
+            private deviceDetectorService: DeviceDetectorService
             ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
@@ -92,6 +94,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new ConversionReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
     }
 
     showReport() {

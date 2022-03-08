@@ -38,6 +38,7 @@ import {
     SiteService,
     PublisherAccountService,
 } from "../../../../app/shared/services";
+import { DeviceDetectorService } from "ngx-device-detector";
 
 class MockCreativeService {}
 
@@ -113,6 +114,11 @@ class MockPublisherAccountService {
     }
 }
 
+class MockDeviceDetectorService {
+    isMobile() {
+    }
+}
+
 describe( 'Test RefereeReportComponent: ', () => {
     let underTest: RefereeReportComponent;
 
@@ -129,6 +135,7 @@ describe( 'Test RefereeReportComponent: ', () => {
     let mockActivatedRoute = new MockActivatedRoute();
     let mockTranslateService = new MockTranslateService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    let mockDeviceDetectorService: MockDeviceDetectorService = new MockDeviceDetectorService();
 
     const totalClicksCount: number = 11;
     const totalConversionsCount: number = 22;
@@ -153,11 +160,12 @@ describe( 'Test RefereeReportComponent: ', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: TranslateService, useValue: mockTranslateService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: DeviceDetectorService, useValue: mockDeviceDetectorService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService, PublisherAccountService],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService, PublisherAccountService, DeviceDetectorService],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -170,7 +178,8 @@ describe( 'Test RefereeReportComponent: ', () => {
           countryService: CountryService,
           activatedRoute: ActivatedRoute,
           translateService: TranslateService,
-          publisherAccountService: PublisherAccountService) => {
+          publisherAccountService: PublisherAccountService,
+          deviceDetectorService: DeviceDetectorService) => {
             underTest = new RefereeReportComponent(
                 dateRangePickerService,
                 momentService,
@@ -183,7 +192,8 @@ describe( 'Test RefereeReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
-                publisherAccountService );
+                publisherAccountService,
+                deviceDetectorService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -192,6 +202,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         const toDate = '2020-01-19';
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
+        spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -202,6 +213,7 @@ describe( 'Test RefereeReportComponent: ', () => {
 
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it( 'Method initRefereeRegistrationDateRangePicker SHOULD set range picker by calling generateOptions method and set date limit and max date WHEN called', () => {

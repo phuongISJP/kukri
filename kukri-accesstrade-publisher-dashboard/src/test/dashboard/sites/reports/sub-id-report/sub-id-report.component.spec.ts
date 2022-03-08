@@ -11,7 +11,6 @@ import {
     LocalizationService,
     MomentService,
     PublisherAccountService,
-    ReferralService,
     ReportService,
     SiteService
 } from "../../../../../app/shared/services";
@@ -20,6 +19,7 @@ import { SubIdReportComponent } from "src/app/dashboard/sites/reports/sub-id-rep
 import { TranslateService } from "@ngx-translate/core";
 import { SubIdReport } from "src/app/shared/models/reports/sub-report/sub-id-report.model";
 import { SubIdReportConditions } from "src/app/shared/models/reports/sub-report/sub-id-report-conditions.model";
+import { DeviceDetectorService } from "ngx-device-detector";
 class MockCreativeService {
 
 }
@@ -83,6 +83,11 @@ class MockPublisherAccountService {
     }
 }
 
+class MockDeviceDetectorService {
+    isMobile() {
+    }
+}
+
 describe('Test SubIdReportComponent: ', () => {
     let underTest: SubIdReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -97,7 +102,7 @@ describe('Test SubIdReportComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     let mockTranslateService: MockTranslateService = new MockTranslateService();
-    const fractionalDigitCountInExportedReport = 4;
+    let mockDeviceDetectorService: MockDeviceDetectorService = new MockDeviceDetectorService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -113,12 +118,13 @@ describe('Test SubIdReportComponent: ', () => {
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: DeviceDetectorService, useValue: mockDeviceDetectorService }
             ]
         });
     });
 
-    beforeEach(inject([CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService],
+    beforeEach(inject([CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService, DeviceDetectorService],
         (creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
@@ -130,7 +136,8 @@ describe('Test SubIdReportComponent: ', () => {
             fileService: FileService,
             countryService: CountryService,
             publisherAccountService: PublisherAccountService,
-            translateService: TranslateService
+            translateService: TranslateService,
+            deviceDetectorService: DeviceDetectorService
         ) => {
             underTest = new SubIdReportComponent(
                 dateRangePickerService,
@@ -139,6 +146,7 @@ describe('Test SubIdReportComponent: ', () => {
                 campaignService,
                 creativeService,
                 translateService,
+                deviceDetectorService,
                 googleChartsService,
                 reportService,
                 localizationService,

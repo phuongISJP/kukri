@@ -10,6 +10,7 @@ import {
 } from "../../../../../app/shared/services";
 import { LocalizationService, localStorageName, VoucherService } from "../../../../../app/shared";
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 class MockCampaignService {
 
@@ -50,6 +51,12 @@ class MockVoucherService {
         return null;
     }
 }
+
+class MockDeviceDetectorService {
+    isMobile() {
+    }
+}
+
 describe( 'VouchersComponent Test: ', () => {
     let underTest: VouchersComponent;
     let mockCampaignService: MockCampaignService = new MockCampaignService();
@@ -58,6 +65,7 @@ describe( 'VouchersComponent Test: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
     let mockVoucherService: MockVoucherService = new MockVoucherService();
+    let mockDeviceDetectorService: MockDeviceDetectorService = new MockDeviceDetectorService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -67,25 +75,28 @@ describe( 'VouchersComponent Test: ', () => {
                 { provide: VoucherService, useValue: mockVoucherService },
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
                 { provide: FileService, useValue: mockFileService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: DeviceDetectorService, useValue: mockDeviceDetectorService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService],
+    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService, DeviceDetectorService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             voucherService: VoucherService,
             ngNavigatorShareService: NgNavigatorShareService,
             fileService: FileService,
-            localizationService: LocalizationService
+            localizationService: LocalizationService,
+            deviceDetectorService: DeviceDetectorService
         ) => {
             underTest = new VouchersComponent( campaignService,
                 siteService,
                 voucherService,
                 ngNavigatorShareService,
                 fileService,
-                localizationService );
+                localizationService,
+                deviceDetectorService );
         } ) );
 
     it( 'Method ngOnInit SHOULD load all data WHEN called', () => {
@@ -111,12 +122,14 @@ describe( 'VouchersComponent Test: ', () => {
         // given
         underTest.conditions = null;
         const conditions = new VoucherConditions();
+        spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
 
         // then
         expect( underTest.conditions ).toEqual( conditions );
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     } );
 
     it( 'Method loadCampaigns SHOULD set campaign for selector WHEN called', () => {

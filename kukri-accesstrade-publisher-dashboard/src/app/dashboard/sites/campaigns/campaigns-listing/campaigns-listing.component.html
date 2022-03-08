@@ -4,11 +4,12 @@
         <div>
             <h4 class="col-xs-10 d-inline-block mb5">{{"Campaigns" | translate | uppercase}}</h4>
             <div class="col-xs-2 display-mobile-only mt5">
-                <a (click)="isMobileViewExpanded = !isMobileViewExpanded;" class="icon-font24" [class.ion-search]="!isMobileViewExpanded" [class.ion-android-close]="isMobileViewExpanded"></a>
+                <a (click)="isSearchingConditionExpanded = !isSearchingConditionExpanded;" class="icon-font24" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
             </div>
         </div>
+        <br>
         <hr>
-        <div *ngIf="isMobileViewExpanded">
+        <div *ngIf="isSearchingConditionExpanded">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="row form-group">
                     <div class="col-md-11 p0-xs">

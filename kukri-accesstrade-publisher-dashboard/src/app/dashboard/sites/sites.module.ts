@@ -7,8 +7,7 @@ import { BaseModule  } from '../../shared/modules';
 import { AiOptimizerModule } from './ai-optimizer/ai-optimizer.module';
 import { CreativesModule } from './creatives/creatives.module';
 import { SmartLinkTagModule } from "./smart-link-tag/smart-link-tag.module";
-import { MobileService } from 'src/app/shared';
-
+import { DeviceDetectorService } from 'ngx-device-detector';
 @NgModule({
     imports: [
         BaseModule,
@@ -18,7 +17,7 @@ import { MobileService } from 'src/app/shared';
         CreativesModule,
         SmartLinkTagModule
     ],
-    providers:[MobileService],
+    providers: [DeviceDetectorService],
     declarations: [SitesComponent],
     exports: [SitesComponent]
 })

@@ -4,13 +4,13 @@ import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, ca
 import { Campaign, CampaignGroup } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import { forkJoin } from 'rxjs/observable/forkJoin';
+import { DeviceDetectorService } from 'ngx-device-detector';
 import {
     CampaignService,
     SiteService,
     CampaignTabService,
     LocalStorageService,
-    PublisherAccountService,
-    MobileService
+    PublisherAccountService
 } from '../../../../shared/services';
 
 @Component( {
@@ -24,7 +24,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
-    isMobileViewExpanded:boolean;
+    isSearchingConditionExpanded: boolean;
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
     pausedCampaigns: Campaign[];
@@ -60,7 +60,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
-        private mobileService: MobileService,
+        private deviceDetectorService: DeviceDetectorService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
@@ -70,7 +70,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         const siteId = this.siteService.getCurrentSiteId();
-        this.isMobileViewExpanded = !this.mobileService.isMobile();
+        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
         this.setCurrency();
         forkJoin( [
             this.campaignService.listFastestGrowingCampaigns( siteId ),

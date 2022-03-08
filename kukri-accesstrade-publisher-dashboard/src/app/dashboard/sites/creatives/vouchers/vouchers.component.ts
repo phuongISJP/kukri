@@ -6,6 +6,7 @@ import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions, VoucherTy
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
 import { maxRecordPerPage } from 'src/app/shared/constants/voucher/voucher';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 const maxNumberOfDocuments = 500;
 const startIndexInit = 1;
@@ -48,13 +49,15 @@ export class VouchersComponent implements OnInit {
     isLoading = true;
     alertCopiedLink: boolean;
     alertCopiedPromoCode: boolean;
+    isSearchingConditionExpanded: boolean;
 
     constructor( private campaignService: CampaignService,
         private siteService: SiteService,
         private voucherService: VoucherService,
         private ngNavigatorShareService: NgNavigatorShareService,
         private fileService: FileService,
-        private localizationService: LocalizationService
+        private localizationService: LocalizationService,
+        private deviceDetectorService: DeviceDetectorService
     ) { }
 
     ngOnInit() {
@@ -68,6 +71,7 @@ export class VouchersComponent implements OnInit {
 
     initConditions() {
         this.conditions = new VoucherConditions();
+        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
     }
 
     loadConditions( localStorageName: string ) {

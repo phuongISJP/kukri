@@ -22,7 +22,8 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { localStorageName } from "../../../../../app/shared/";
+import { localStorageName, defaultPeriodForDailyReport } from "../../../../../app/shared/";
+import { DeviceDetectorService } from "ngx-device-detector";
 
 class MockCreativeService {
 
@@ -54,6 +55,12 @@ class MockMomentService {
 
     getEndDateOfMonthByGivenDate() {
 
+    }
+
+    getDateDaysBefore() {
+    }
+
+    getDateToday() {
     }
 }
 
@@ -94,13 +101,14 @@ class MockReferralService {
     }
 }
 
-class MockActivatedRoute {
-
-}
-
 class MockPublisherAccountService{
     getCurrency(): Observable<string> {
         return null;
+    }
+}
+
+class MockDeviceDetectorService {
+    isMobile() {
     }
 }
 
@@ -118,6 +126,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    let mockDeviceDetectorService: MockDeviceDetectorService = new MockDeviceDetectorService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -134,12 +143,13 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }},
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: DeviceDetectorService, useValue: mockDeviceDetectorService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute, DeviceDetectorService],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -152,7 +162,8 @@ describe( 'Test ConversionReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
-          activatedRoute: ActivatedRoute
+          activatedRoute: ActivatedRoute,
+          deviceDetectorService: DeviceDetectorService
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -166,7 +177,8 @@ describe( 'Test ConversionReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
-                activatedRoute );
+                activatedRoute,
+                deviceDetectorService );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -520,6 +532,26 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
         expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
+    });
+
+    it('Method initConditions SHOULD set correct value WHEN called', () => {
+        // given
+        const fromDate = '2020-01-18';
+        const toDate = '2020-01-19';
+        spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
+        spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect( fromDate ).toBe( underTest.conditions.fromDate );
+        expect( toDate ).toBe( underTest.conditions.toDate );
+
+        expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
+        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     function createConversion( reward: number ): ConversionReport {

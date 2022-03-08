@@ -30,6 +30,7 @@ import {
 import { MonthBasedReportComponent } from '../../month-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 import { periodBase } from '../../../../../shared/constants/reports/report-conditions';
+import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
     templateUrl: 'monthly-device-report.component.html'
@@ -61,6 +62,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService, 
         private translate: TranslateService,
+        private deviceDetectorService: DeviceDetectorService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
@@ -82,11 +84,12 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
     }
-
+    
     initConditions() {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
         this.conditions = new MonthlyDeviceReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
