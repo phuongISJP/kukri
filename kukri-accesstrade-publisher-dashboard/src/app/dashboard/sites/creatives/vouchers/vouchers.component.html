@@ -1,13 +1,16 @@
 <div class="col-md-12">
     <div class="panel pd15 search-block">
         <div>
-            <h4 class="col-xs-10 d-inline-block mb5">{{"VOUCHERS AND PROMOS CODE" | translate | uppercase}}</h4>
-            <div class="col-xs-2 display-mobile-only mt5">
-                <a (click)="isSearchingConditionExpanded = !isSearchingConditionExpanded;" class="icon-font24" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
+            <h4 class="col-xs-10 mb10">
+                {{"VOUCHERS AND " | translate | uppercase}}
+                <br class="display-mobile-only">
+                {{"PROMOS CODE" | translate | uppercase}}
+            </h4>
+            <div class="col-xs-2 display-mobile-only mt15">
+                <a (click)="isSearchingConditionExpanded = !isSearchingConditionExpanded;" class="icon-font24 ion" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
             </div>
         </div>
-        <br>
-        <hr>
+        <br> <br> <hr>
         <div *ngIf="isSearchingConditionExpanded">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="row form-group">
