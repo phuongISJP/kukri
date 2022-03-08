@@ -84,7 +84,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
     }
-    
+
     initConditions() {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();

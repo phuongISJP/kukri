@@ -93,7 +93,7 @@ describe('CampaignsListingComponent', () => {
       ]
     });
   });
-  
+
   beforeEach( inject( [CampaignService, SiteService, DeviceDetectorService, CampaignTabService, LocalStorageService, PublisherAccountService],
       ( campaignService: CampaignService,
           siteService: SiteService,

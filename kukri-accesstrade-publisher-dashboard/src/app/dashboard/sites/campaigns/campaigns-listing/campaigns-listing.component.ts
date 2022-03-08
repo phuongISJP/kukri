@@ -111,7 +111,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isFailed = false;
                 this.isLoading = false;
             },
-
             error => {
                 this.isFailed = true;
                 this.isLoading = false;

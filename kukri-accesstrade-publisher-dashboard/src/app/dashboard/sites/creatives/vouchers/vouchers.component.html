@@ -10,7 +10,9 @@
                 <a (click)="isSearchingConditionExpanded = !isSearchingConditionExpanded;" class="icon-font24 ion" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
             </div>
         </div>
-        <br> <br> <hr>
+        <br>
+        <br>
+        <hr>
         <div *ngIf="isSearchingConditionExpanded">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                     <div class="row form-group">
