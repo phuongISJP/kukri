@@ -211,6 +211,7 @@
     }
     .campaign-details {
         display: block;
+        padding: 0px;
     }
     .campaign-logo {
         margin: 8px;
@@ -228,5 +229,13 @@
     .button-float {
         padding-top: 16px;
         float: inherit;
+    }
+    .flex-container {
+        display: block;
+        width: 100%;
+    }
+    .similar-category-campaign-list {
+        padding: 20px 0px 0px 16px;
+        display: block;
     }
 }

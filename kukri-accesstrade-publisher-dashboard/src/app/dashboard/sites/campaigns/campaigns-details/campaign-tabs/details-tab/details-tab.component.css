@@ -40,7 +40,7 @@
     line-height: 20px;
 }
 
-.campaign-details-label {
+.details-sub-label {
     width: 211px;
     height: 20px;
 }
@@ -63,17 +63,13 @@
     height: 120px;
     left: 16px;
     top: 140px;
-    /* Body/Paragraph */
     font-family: Roboto;
     font-style: normal;
     font-weight: normal;
     font-size: 14px;
     line-height: 20px;
-    /* or 143% */
     letter-spacing: 0.5px;
-    /* Text/Active */
     color: #555555;
-    /* Inside auto layout */
     flex: none;
     order: 2;
     align-self: stretch;
@@ -180,11 +176,6 @@
     display: block;
 }
 
-.expand {
-  overflow: visible;
-  height: auto;
-}
-
 .show-more-center {
     text-align: center;
 }
@@ -203,6 +194,74 @@ u {
   color: red;
 }
 
+.display-flex {
+    display: flex;
+}
+
+.campaign-details-lable-padding {
+    padding: 0px 0px 0px 50px;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.countries-lable {
+    overflow: hidden;
+    height: 100px;
+}
+
+.expand {
+  overflow: visible;
+  height: auto;
+}
 
 @media screen and (max-width: 768px) {
+    .campaign-details {
+        display: block;
+        width: 100%
+    }
+    .campaign-details-lable-padding {
+        padding: 0px 0px 0px 16px;
+    }
+    .campaing-duration {
+        width: 100%;
+        display: block;
+    }
+    .details-sub-label {
+        width: 163px;
+    }
+    .display-flex {
+        flex-wrap: wrap;
+    }
+    .categories-label {
+        padding: 20px 0px 0px 0px;
+    }
+    .campaign-description {
+        display: block;
+        width: 100%;
+    }
+    .conversion-details {
+        display: block;
+        width: 100%;
+        height: fit-content;
+    }
+    .conversion-details-label {
+        width: 163px
+    }
+    .reward-details {
+        display: block;
+        width: 100%;
+    }
+    .traffic-details {
+        display: block;
+        width: 100%;
+        height: fit-content;
+    }
+    .traffic-details-label {
+        width: 163px
+    }
+    .campaign-details-lable-padding {
+        padding: 0px;
+    }
 }

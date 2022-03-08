@@ -9,7 +9,7 @@
     <i class="fa fa-arrow-right"></i>
   </div>
 </div>
-
+<div class="similar-category-campaigns">
 <div *ngFor="let campaign of similarCategoryCampaigs">
   <div class="campaign-header">
     <div class="campaign-logo">
@@ -20,10 +20,11 @@
     <div class="vertical-line"></div>
     <div class="text-font-normal campaign-name">
       <div>{{campaign.name | truncatePipe : 90}}</div>
-      <div class="text-font-normal reward-label">
-        <div>Reward</div>
+      <div class="text-font-normal reward-details-label">
+        <div class="reward-label" >Reward</div>
         <div class="text-font-normal reward-value">10%</div>
       </div>
     </div>
   </div>
+</div>
 </div>

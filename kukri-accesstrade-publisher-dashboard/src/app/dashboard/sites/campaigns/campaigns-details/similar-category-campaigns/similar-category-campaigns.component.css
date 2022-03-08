@@ -65,7 +65,7 @@
     flex: none;
     align-self: stretch;
     flex-grow: 0;
-    margin: 10px 0px;
+    margin-top: 10px;
 }
 
 .campaign-logo {
@@ -113,7 +113,7 @@
     margin: 16px 16px;
 }
 
-.reward-label {
+.reward-details-label {
     width: 46px;
     height: 20px;
     font-size: 12px;
@@ -128,4 +128,38 @@
     color: #4CAF50;
     font-size: 14px;
     font-weight: bold;
+}
+
+.similar-category-campaigns {
+    display: flex;
+    flex-direction: column;
+}
+
+@media screen and (max-width: 768px) {
+    .campaign-header {
+        width: 156px;
+        height: 216px;
+        display: block;
+        margin-left: 10px;
+    }
+    .vertical-line {
+        height: 0px;
+        width: 156px;
+    }
+    .campaign-name {
+        width: 136px;
+        height: 60px;
+    }
+    .reward-details-label {
+        width: 104px;
+        margin-top: 8px;
+    }
+    .reward-label {
+        width: 104px;
+        height: 20px;
+    }
+    .similar-category-campaigns {
+        flex-direction: row;
+        overflow: scroll;
+    }
 }
