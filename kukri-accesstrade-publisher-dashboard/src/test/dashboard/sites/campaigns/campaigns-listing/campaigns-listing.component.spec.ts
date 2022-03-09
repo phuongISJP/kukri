@@ -189,7 +189,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( false ) );
+      spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -208,6 +208,6 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
-      expect( underTest.isSearchingConditionExpanded ).toBeTruthy();
+      expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
   });
 });
