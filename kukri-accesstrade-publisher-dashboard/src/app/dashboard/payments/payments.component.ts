@@ -95,33 +95,29 @@ export class PaymentsComponent {
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
         this.setMonthBeforeLastMonth();
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
-        let isActivated: boolean = this.isAccountActivated();
-        if (isActivated) {
-            this.initPaymentData();
-        } else {
-            this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0, 0, 0, 0, 0);
-            this.paymentProcessSummary = new PaymentProcessSummary(0, null);
-        }
+        this.isAccountActivated();
     }
 
-    isAccountActivated(): boolean {
+    isAccountActivated() {
         this.emailVerificationPopupConfiguration = new PopupConfiguration();
         this.publisherAccountService.isAccountActivated().subscribe(
             ( isAccountActivated: boolean ) => {
                 this.isShowEmailVerificationPopup = !isAccountActivated;
                 if ( this.isShowEmailVerificationPopup ) {
                     this.setEmailVerificationPopupConfiguration();
+                    this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    this.paymentProcessSummary = new PaymentProcessSummary(0, null);
+                } else {
+                    this.initPaymentData();
                 }
-                return isAccountActivated;
             }
         );
-        return false;
     }
 
     setEmailVerificationPopupConfiguration() {
         this.emailVerificationPopupConfiguration.title = "Please confirm your email";
         this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
-        let message: { [key: string]: string } = {};
+        const message: { [key: string]: string } = {};
         message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
         message[localizationEmailVerificationSupportPageParameterName] = supportPage;
         this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(

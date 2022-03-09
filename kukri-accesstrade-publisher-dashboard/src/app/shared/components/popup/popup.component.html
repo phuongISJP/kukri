@@ -1,4 +1,4 @@
-<div *ngIf="!isPopupOk && !isPopupConfirmEmail" tabindex="-1" role="dialog" class="modal"
+<div *ngIf="!isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
         <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
@@ -47,7 +47,7 @@
 </div>
 <div class="modal-backdrop in" [hidden]="!isVisible"></div>
 
-<div *ngIf="isPopupOk && !isPopupConfirmEmail" tabindex="-1" role="dialog" class="modal"
+<div *ngIf="isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
         <div class="modal-content center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
@@ -77,37 +77,6 @@
             </div>
         </div>
         <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapYes]" [switchStatus]="switchTutorial"></tutorial-overlay>
-    </div>
-</div>
-<div class="modal-backdrop in" [hidden]="!isVisible"></div>
-
-<div *ngIf="isPopupConfirmEmail" tabindex="-1" role="dialog" class="modal" [class.center-block]="isVisible">
-    <div class="modal-dialog modal-sm">
-        <div class="modal-content width">
-            <div class="modal-header border-bottom clearfix">
-                <div class="right"><i class="fa fa-close label-clickable" (click)="closePopup()"></i></div>
-                <h4 class="modal-title">{{popupConfiguration.title | translate }}</h4>
-            </div>
-            <div class="modal-body">
-                <div class="row form-group">
-                    <div class="col-sm-12 text-left">
-                        <p *ngIf="popupConfiguration.message">{{popupConfiguration.message | translate}}</p>
-                        <div *ngIf="popupConfiguration.messageWithInnerHtml"
-                            [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>
-                    </div>
-                </div>
-                <div class="row form-group">
-                    <div class="modal-footer text-center" *ngIf="popupConfiguration.actionConfirmationButtonName">
-                        <button class="btn btn-success model.btn-resend"
-                            (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName |
-                            translate }}
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <tutorial-overlay class="keep-open" [step]="tutorialStep[tutorialStep.tapYes]" [switchStatus]="switchTutorial">
-        </tutorial-overlay>
     </div>
 </div>
 <div class="modal-backdrop in" [hidden]="!isVisible"></div>

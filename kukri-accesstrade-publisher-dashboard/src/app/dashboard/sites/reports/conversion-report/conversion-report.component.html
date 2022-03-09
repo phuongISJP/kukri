@@ -199,5 +199,5 @@
 </div>
 <at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
-<at-popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="redirectResendActivationLink($event)" [isVisible]="isShowEmailVerificationPopup" [isPopupConfirmEmail]=true></at-popup>
+<at-popup-email-verify [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="redirectResendActivationLink($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verify>
 <loader [isLoaderVisible]="isLoading"></loader>

@@ -10,6 +10,7 @@ import { AlertModule } from './alert.module';
 import { TutorialOverlayModule } from "./tutorial-overlay.module";
 import { TutorialTooltipModule } from "./tutorial-tooltip.module";
 import { CreativeLinksModule } from './creative-links.module';
+import { PopupEmailVerifyModule } from './popup-email-verify.module';
 
 @NgModule({
     exports: [
@@ -23,7 +24,8 @@ import { CreativeLinksModule } from './creative-links.module';
         AlertModule,
         TutorialOverlayModule,
         TutorialTooltipModule,
-        CreativeLinksModule
+        CreativeLinksModule,
+        PopupEmailVerifyModule
     ]
 })
 

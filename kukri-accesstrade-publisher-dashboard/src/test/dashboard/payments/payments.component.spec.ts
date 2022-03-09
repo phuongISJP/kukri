@@ -172,11 +172,10 @@ describe( 'PaymentsComponent Test', () => {
         // given
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
-        spyOn( underTest, 'initPaymentData').and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
         spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
-        spyOn(underTest, 'isAccountActivated').and.returnValue(true);
+        spyOn(underTest, 'isAccountActivated').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -184,10 +183,10 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
-        expect( underTest.initPaymentData ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
         expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
         expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
+        expect( underTest.isAccountActivated ).toHaveBeenCalled();
     });
 
     it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
@@ -418,24 +417,24 @@ describe( 'PaymentsComponent Test', () => {
         spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
 
         // when
-        let actual = underTest.isAccountActivated();
+        underTest.isAccountActivated();
 
         // then
-        expect( actual ).toBeTruthy;
         expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
         expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
     });
 
-    it( "Method isAccountActivated SHOULD return false and set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+    it( "Method isAccountActivated SHOULD set isShowEmailVerificationPopup to false and call initPaymentData and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
         // given
         spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+        spyOn( underTest, "initPaymentData" ).and.stub();
 
         // when
-        let actual = underTest.isAccountActivated();
+        underTest.isAccountActivated();
 
         // then
-        expect( actual ).toBeFalsy;
+        expect( underTest.initPaymentData ).toHaveBeenCalled();
         expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
         expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
     });
