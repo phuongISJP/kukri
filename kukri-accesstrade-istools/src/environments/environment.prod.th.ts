@@ -5,5 +5,5 @@ export const env = {
     countryCode: 'TH',
     isCountrySelectionEnabled: false,
     defaultSelectedCountryCode: '',
-    findCampaignClosureSummaryInterval: 5000
+    findCampaignClosureSummaryInterval: 3000
 };

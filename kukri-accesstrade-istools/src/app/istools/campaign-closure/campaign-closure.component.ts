@@ -1,7 +1,7 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
 import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES } from './../../shared/constants/campaign-closure';
-import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
     CampaignService,
@@ -222,18 +222,18 @@ export class CampaignClosureComponent implements OnInit {
         this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
             const cacheKey = key;
             let numberOfRetries = 0;
-            let retryInternval = setInterval(() => {
+            let retryInterval = setInterval(() => {
                 this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
                     numberOfRetries++;
                     if(data && data.loadedTime) {
-                        clearInterval(retryInternval);
+                        clearInterval(retryInterval);
                         this.campaignClosureSummary = data;
                         this.currencyCode = data.currency;
                         this.isCampaignClosureSummaryLoading = false;
                     } else {
                         if (numberOfRetries > MAX_RETRIES) {
-                            clearInterval(retryInternval);
-                            alert('Something went wrong, please retries');
+                            clearInterval(retryInterval);
+                            alert('Something went wrong, please retry');
                         }
                     }
                 });

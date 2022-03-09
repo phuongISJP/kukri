@@ -6,5 +6,5 @@ export const env = {
     istoolApi: 'https://istools.accesstrade.co.id',
     isCountrySelectionEnabled: true,
     defaultSelectedCountryCode: 'ID',
-    findCampaignClosureSummaryInterval: 5000
+    findCampaignClosureSummaryInterval: 3000
 };

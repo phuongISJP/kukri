@@ -17,4 +17,4 @@ export const campaignClosurePath: string = "/v1/staff/campaign-closure";
 export const campaignClosureFindSummaryPath: string = "/v1/staff/campaign-closure/find-summary";
 export const campaignClosureRequestSummaryPath: string = "/v1/staff/campaign-closure/request-summary";
 export const pendingForMerchantPaymentConfigurationsPath: string = "/v1/staff/countries/find-pending-for-merchant-payment-configurations";
-export const MAX_RETRIES: number = 10;
+export const MAX_RETRIES: number = 15;

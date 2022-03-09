@@ -50,7 +50,7 @@ export class CampaignClosureService {
     }
 
     /**
-     * Get cacheKey for summary campaign closure from Gurkha API.
+     * Get campaign closure summary from Gurkha API.
      * @returns {Observable<any>}
      */
     findSummary (cacheKey: String): Observable<any> {
