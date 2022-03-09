@@ -193,6 +193,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
@@ -208,6 +209,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listFastestGrowingCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listFeaturedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
