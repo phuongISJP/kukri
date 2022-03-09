@@ -84,11 +84,6 @@ export const siteTypes: ItemGroup[] = [
         name: "MEDIA",
         value: 15,
         items: []
-    },
-    {
-        name: "SHOPEE_AMBASSADORS",
-        value: 16,
-        items: []
     }
 ];
 export const hasSiteTypeChildren: boolean = false;
