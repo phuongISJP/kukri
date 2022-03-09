@@ -5,6 +5,7 @@ import { CampaignService, SiteService, CampaignTabService, PublisherAccountServi
 import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
 import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
 import { Campaign, Item } from 'src/app';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 
 class MockCampaignService {
     listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
@@ -47,6 +48,13 @@ class MockSiteService {
 class MockCampaignTabService {
   }
 
+class MockRouter {
+}
+
+export class MockActivatedRoute {
+    params: Observable<Params> = null;
+};
+
 describe('CampaignsListingComponent', () => {
   let underTest: CampaignsListingComponent;
 
@@ -55,31 +63,42 @@ describe('CampaignsListingComponent', () => {
   const mockCampaignTabService = new MockCampaignTabService();
   const mockLocalStorageService = new MockLocalStorageService();
   const mockPublisherAccountService = new MockPublisherAccountService();
+  const mockRouter = new MockRouter();
+  let mockActivatedRoute = new MockActivatedRoute();
 
   beforeEach(() => {
+      
+      mockActivatedRoute = {
+              'params': Observable.from( [{ 'tab': "Available" }] )
+          };
     TestBed.configureTestingModule({
       providers: [
+        { provide: Router, useValue: mockRouter },
         { provide: CampaignService, useValue: mockCampaignService },
         { provide: SiteService, useValue: mockSiteService },
         { provide: CampaignTabService, useValue: mockCampaignTabService },
         { provide: LocalStorageService, useValue: mockLocalStorageService },
-        { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+        { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     });
   });
 
-  beforeEach( inject( [CampaignService, SiteService, CampaignTabService, LocalStorageService, PublisherAccountService],
-      ( campaignService: CampaignService,
+  beforeEach( inject( [Router, CampaignService, SiteService, CampaignTabService, LocalStorageService, PublisherAccountService, ActivatedRoute],
+      ( router: Router,
+          campaignService: CampaignService,
           siteService: SiteService,
           campaignTabService: CampaignTabService,
           localStorageService: LocalStorageService,
-          publisherAccountService: PublisherAccountService ) => {
-          underTest = new CampaignsListingComponent(
+          publisherAccountService: PublisherAccountService,
+          activatedRoute: ActivatedRoute) => {
+          underTest = new CampaignsListingComponent(router,
               campaignService,
               siteService,
               campaignTabService,
               localStorageService,
-              publisherAccountService );
+              publisherAccountService,
+              activatedRoute);
     }));
 
   it( 'Method ngOnInit SHOULD call correct methods and set values WHEN API call is successful', () => {

@@ -58,7 +58,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly smartPhoneWidth = 767;
     
     constructor(
-        private router: Router,    
+        private router: Router,
         private campaignService: CampaignService,
         private siteService: SiteService,
         protected campaignTabService: CampaignTabService,
@@ -70,9 +70,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        this.route.params.subscribe( params => {
-            this.tab = params['tab'];
-        });
         const siteId = this.siteService.getCurrentSiteId();
         this.setCurrency();
         forkJoin( [
@@ -107,11 +104,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.campaignTabDescription = campaignTabDescription.available;
                 this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
                 this.initializeCampaigns();
-                if ( this.tab ) {
-                    if ( this.tab === campaignTabName.available ) {
-                       this.changeTab(campaignTabName.available);
-                    }   
-                }
+                this.updateTab();
                 this.isFailed = false;
                 this.isLoading = false;
             },
@@ -120,6 +113,17 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    updateTab() {
+        this.route.params.subscribe( params => {
+            this.tab = params['tab'];
+            if ( this.tab ) {
+                if ( this.tab === campaignTabName.available ) {
+                    this.changeTab( campaignTabName.available );
+                }
+            }
+        });
     }
 
     countSelectedCheckBox( index: number ) {
