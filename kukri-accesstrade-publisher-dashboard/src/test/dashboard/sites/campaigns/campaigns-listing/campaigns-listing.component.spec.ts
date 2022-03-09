@@ -189,7 +189,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
-      spyOn( mockDeviceDetectorService, 'isMobile' ).and.stub();
+      spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( false ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
