@@ -7,11 +7,11 @@ import { PopupConfiguration } from "../../models/popup/popup-configuration.model
 import { LocalStorageService } from "../../services";
 
 @Component( {
-    selector: "at-popup-email-verify",
-    templateUrl: "popup-email-verify.component.html",
+    selector: "at-popup-email-verification",
+    templateUrl: "popup-email-verification.component.html",
 } )
 
-export class PopupEmailVerifyComponent {
+export class PopupEmailVerificationComponent {
     isVisible: boolean = false;
     @Input() popupConfiguration: PopupConfiguration;
 
