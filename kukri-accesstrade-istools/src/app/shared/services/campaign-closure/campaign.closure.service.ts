@@ -73,7 +73,7 @@ export class CampaignClosureService {
             parameters.push(`status=${conditions.selectedCampaignClosureStatus}`);
         }
         this.createCampaignIdsParameter(conditions.campaignIds, conditions.selectedCampaigns, parameters);
-        return this.apiService.getData(campaignClosureRequestSummaryPath + `?${parameters.join(apiParamSeparator)}`);
+        return this.apiService.getPlainText(campaignClosureRequestSummaryPath + `?${parameters.join(apiParamSeparator)}`);
     }
 
     /**

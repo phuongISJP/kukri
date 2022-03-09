@@ -1,7 +1,7 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
 import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES } from './../../shared/constants/campaign-closure';
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
     CampaignService,
@@ -41,6 +41,7 @@ import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/ca
 export class CampaignClosureComponent implements OnInit {
 
     isLoading: boolean;
+    isCampaignClosureSummaryLoading: boolean = false;
     countries: Country[] = [];
     selectedCountryCode: string = "";
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
@@ -86,7 +87,7 @@ export class CampaignClosureComponent implements OnInit {
         private campaignClosureService: CampaignClosureService,
         protected itemValuesPipe: ItemValuesPipe,
         protected staffAccountService: StaffAccountService,
-        protected localizationService: LocalizationService) { }
+        protected localizationService: LocalizationService ) { }
 
     ngOnInit(): void {
         this.initCountryCode();
@@ -204,7 +205,7 @@ export class CampaignClosureComponent implements OnInit {
         this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
-        this.isLoading = true;
+        this.isCampaignClosureSummaryLoading = true;
         this.loadCampaignClosureDetail();
         this.requestCampaignClosureSummary();
     }
@@ -218,22 +219,22 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     requestCampaignClosureSummary() : void {
-        this.isLoading = true;
-        this.campaignClosureService.requestSummary(this.conditions).subscribe(data => {
-            const cacheKey = data.cacheKey;
+        this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
+            const cacheKey = key;
             let numberOfRetries = 0;
-            const callRetryInternval = setInterval(() => {
+            let retryInternval = setInterval(() => {
                 this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
-                    if(data.summary.length > 0) {
-                        clearInterval(callRetryInternval);
-                        this.campaignClosureSummary = data.summary;
-                        this.currencyCode = data.summary.currency;
-                        this.isLoading = false;
-                    }
                     numberOfRetries++;
-                    if (numberOfRetries > MAX_RETRIES) {
-                        clearInterval(callRetryInternval);
-                        alert('Something went wrong, please retries');
+                    if(data && data.loadedTime) {
+                        clearInterval(retryInternval);
+                        this.campaignClosureSummary = data;
+                        this.currencyCode = data.currency;
+                        this.isCampaignClosureSummaryLoading = false;
+                    } else {
+                        if (numberOfRetries > MAX_RETRIES) {
+                            clearInterval(retryInternval);
+                            alert('Something went wrong, please retries');
+                        }
                     }
                 });
             }, env.findCampaignClosureSummaryInterval);
