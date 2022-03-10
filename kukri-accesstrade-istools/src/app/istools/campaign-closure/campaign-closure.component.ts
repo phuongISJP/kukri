@@ -236,6 +236,10 @@ export class CampaignClosureComponent implements OnInit {
                             alert('Something went wrong, please retry');
                         }
                     }
+                },
+                error => {
+                    clearInterval(retryInterval);
+                    this.isCampaignClosureSummaryLoading = false;
                 });
             }, env.findCampaignClosureSummaryInterval);
         });
