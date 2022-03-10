@@ -342,7 +342,7 @@ describe( 'CampaignService Test', () => {
         const siteId = 1111;
 
         const expected: Campaign[] = [ new Campaign( 111, 'testCampaignForListRejectedCampaigns' ) ];
-        const url: string = '/v1/publishers/me/sites/1111/campaigns/rejected-summary?parameters';
+        const url: string = '/v1/publishers/me/sites/1111/campaigns/rejected?parameters';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
         spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
 
@@ -369,6 +369,22 @@ describe( 'CampaignService Test', () => {
         // when
         const actual = underTest.listUnaffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+
+    it( 'Method listAppliedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const siteId = 2222;
+        const expected: Campaign[] = [ new Campaign( 222, 'testCampaignForListAppliedCampaigns' ) ];
+        const url: string = '/v1/publishers/me/sites/2222/campaigns/applied?parameters';
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '?parameters' );
+
+        // when
+        const actual = underTest.listAppliedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+
+        // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 

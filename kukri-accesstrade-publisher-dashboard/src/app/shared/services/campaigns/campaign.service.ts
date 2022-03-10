@@ -16,8 +16,11 @@ export class CampaignService {
                  private itemValuesPipe: ItemValuesPipe, ) {
     }
 
-    listAppliedCampaigns( siteId: number ): Observable<Campaign[]> {
-        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied` );
+    listAppliedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
+            selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
+        const separator = '?';
+        const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries, separator );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/applied${parameters}` );
     }
 
     listAffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
@@ -37,9 +40,8 @@ export class CampaignService {
 
     listRejectedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
          selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<Campaign[]> {
-         const apiParamSeparator = '?';
          const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries, apiParamSeparator );
-         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected-summary${parameters}` );
+         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/rejected${parameters}` );
      }
 
     listUnaffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
