@@ -1,6 +1,5 @@
 import { Routes } from '@angular/router';
 import { CampaignsComponent } from './campaigns.component';
-import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns.component';
 import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
 import { CampaignsListingComponent } from './campaigns-listing/campaigns-listing.component';
 
@@ -12,11 +11,6 @@ export const CampaignsRoutes: Routes = [
             {
                 path: '',
                 redirectTo: 'new',
-                pathMatch: 'full'
-            },
-            {
-                path: 'applied',
-                component: AppliedCampaignsComponent,
                 pathMatch: 'full'
             },
             {
