@@ -386,4 +386,30 @@ describe('MomentService Test', () => {
       // then
       Assert.assertSame( expected, actual );
   });
+
+  it('Method getStartOfMonthsUtcBy SHOULD return correct date WHEN called', () => {
+    // given
+    const date: string = '2018-01';
+    const expectedDate = momentTz.parseZone("2018-01-01T00:00:00Z");
+
+    // when
+    const actual = underTest.getStartOfMonthsUtcBy(date);
+
+    // then
+    expect(actual).not.toBeNull();
+    expect(actual.format()).toBe(expectedDate.format());
+  });
+
+  it('Method getEndOfMonthsUtcBy SHOULD return correct date WHEN called', () => {
+    // given
+    const date: string = '2018-01';
+    const expectedDate = momentTz.parseZone("2018-01-31T23:59:59Z");
+
+    // when
+    const actual = underTest.getEndOfMonthsUtcBy(date);
+
+    // then
+    expect(actual).not.toBeNull();
+    expect(actual.format()).toBe(expectedDate.format());
+  });
 });

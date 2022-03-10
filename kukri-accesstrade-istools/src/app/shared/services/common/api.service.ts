@@ -225,6 +225,23 @@ export class ApiService {
     }
 
     /**
+     * Sends a request by PUT method and parse response to json and check status.
+     * @param {string} path - API url path.
+     * @param {any} data.
+     * @return {Observable<any>} responce data and http resopnse code
+     */
+    putDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
+        return this.jwtService.generateRequestOptions().pipe(
+            mergeMap( requestOptions => {
+                return this.http.put<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
+                    map( ( response: HttpResponse<any> ) => this.extractDataWithStatus( response ) ),
+                        catchError( error => this.handleError(error) )
+                    );
+                } )
+        );
+    }
+
+    /**
      * Send request by DELETE method and parse response to json.
      * @param {string} path - API url path.
      * @return {Observable<any>}
