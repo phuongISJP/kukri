@@ -309,7 +309,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowUpdateConfirmPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateConfirmMessage', message );
-        expect( underTest.updateConfirmPopupConfiguration.message ).toBe( localizedString );
+        expect( underTest.updateConfirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     } );
 
     it( 'Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called', () => {

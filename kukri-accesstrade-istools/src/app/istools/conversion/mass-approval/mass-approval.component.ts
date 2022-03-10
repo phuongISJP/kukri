@@ -157,7 +157,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateConfirmMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowUpdateConfirmPopup = true;
-                this.updateConfirmPopupConfiguration.message = localizedString;
+                this.updateConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
