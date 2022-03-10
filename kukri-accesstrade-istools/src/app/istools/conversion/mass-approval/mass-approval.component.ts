@@ -217,4 +217,18 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             this.momentService.longDateFormat
         );
     }
+
+    onConfirmationTypeChanged() {
+        switch (this.conditions.selectedConversionConfirmationTimeType) {
+            case conversionConfirmationTimeType.today:
+                this.conditions.selectedConfirmationDate = this.today;
+            break;
+            case conversionConfirmationTimeType.endOfTargetMonth:
+                this.conditions.selectedConfirmationDate = this.lastDayOfClosedTargetMonth;
+            break;
+            case conversionConfirmationTimeType.custom:
+                this.conditions.selectedConfirmationDate = this.customDate;
+            break;
+        }
+    }
 }

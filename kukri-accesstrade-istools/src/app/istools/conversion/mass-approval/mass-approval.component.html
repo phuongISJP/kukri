@@ -33,15 +33,15 @@
                         <div class="col-md-4 control-label">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.today}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.today}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                     <span>{{"Today" | translate}}</span>
                                 </label>
                                 <label class="ui-radio-inline" *ngIf="hasPermissionOfActionApproveCsv">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                     <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }}</span>
                                 </label>
                                 <label class="ui-radio-inline inline-flex">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                     <span>{{"Custom" | translate}}</span>
                                     <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
                                 </label>
