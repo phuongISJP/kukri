@@ -58,7 +58,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-    
+
     constructor(
         private router: Router,
         private campaignService: CampaignService,
@@ -217,5 +217,4 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     search() {
     }
-
 }

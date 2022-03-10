@@ -21,18 +21,13 @@ export const CampaignsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'search',
-                component: CampaignAdvancedSearchComponent,
+                path: 'details/:id',
+                component: CampaignsDetailsComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'search/:id/:name',
-                component: CampaignAdvancedSearchComponent,
-                pathMatch: 'full'
-            },
-            {
-                path: 'search/:id/:name/:tab',
-                component: CampaignAdvancedSearchComponent,
+                path: 'details/:id/:tab',
+                component: CampaignsDetailsComponent,
                 pathMatch: 'full'
             },
             {
@@ -46,13 +41,18 @@ export const CampaignsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'details/:id',
-                component: CampaignsDetailsComponent,
+                path: 'search',
+                component: CampaignAdvancedSearchComponent,
                 pathMatch: 'full'
             },
             {
-                path: 'details/:id/:tab',
-                component: CampaignsDetailsComponent,
+                path: 'search/:id/:name',
+                component: CampaignAdvancedSearchComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'search/:id/:name/:tab',
+                component: CampaignAdvancedSearchComponent,
                 pathMatch: 'full'
             },
         ]

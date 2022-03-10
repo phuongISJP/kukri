@@ -14,24 +14,24 @@ import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns/
 import { SimilarCategoryCampaignsModule} from './similar-category-campaigns/similar-category-campaigns.module';
 
 @NgModule({
-  declarations: [CampaignsDetailsComponent],
-  imports: [
-    BaseModule,
-    FormsModule,
-    MatExpansionModule,
-    PipesModule,
-    ClipModule,
-    InfiniteScrollModule,
-    SearchCheckboxModule,
-    CampaignsSearchModule,
-    CampaignTabsModule,
-    SimilarCategoryCampaignsModule
-  ],
-  exports: [CampaignsDetailsComponent],
-  providers: [CampaignService, NgNavigatorShareService],
-  entryComponents: [
-      CampaignTabsComponent,
-      SimilarCategoryCampaignsComponent
-                ]
+    declarations: [CampaignsDetailsComponent],
+    imports: [
+        BaseModule,
+        FormsModule,
+        MatExpansionModule,
+        PipesModule,
+        ClipModule,
+        InfiniteScrollModule,
+        SearchCheckboxModule,
+        CampaignsSearchModule,
+        CampaignTabsModule,
+        SimilarCategoryCampaignsModule
+    ],
+    exports: [CampaignsDetailsComponent],
+    providers: [CampaignService, NgNavigatorShareService],
+    entryComponents: [
+        CampaignTabsComponent,
+        SimilarCategoryCampaignsComponent
+    ]
 })
 export class CampaignsDetailsModule { }

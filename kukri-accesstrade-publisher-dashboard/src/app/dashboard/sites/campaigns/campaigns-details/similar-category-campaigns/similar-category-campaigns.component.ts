@@ -12,7 +12,7 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
 
     similarCategoryCampaigs: Campaign[];
     noImagePath = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/d34ab169b70c9dcd35e62896010cd9ff/logo_20211013075302.png';
-    constructor(private router: Router) { }
+    constructor( private router: Router ) { }
 
     ngOnInit() {
         this.similarCategoryCampaigs = this.createTestCampaignsBy( 5 )

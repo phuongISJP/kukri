@@ -17,24 +17,23 @@ export class CampaignsSearchComponent {
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
 
-  constructor() { }
+    constructor() { }
 
-  ngOnInit() {
-  }
+    ngOnInit() {
+    }
 
+    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
+        this.selectedCampaignCategories = selectedCampaignCategories;
+    }
 
-  onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
-      this.selectedCampaignCategories = selectedCampaignCategories;
-  }
+    onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {
+        this.selectedCampaignTypes = selectedCampaignTypes;
+    }
 
-  onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {
-      this.selectedCampaignTypes = selectedCampaignTypes;
-  }
+    onCountryChanged( selectedCountries: ItemGroup[] ) {
+        this.selectedCountries = selectedCountries;
+    }
 
-  onCountryChanged( selectedCountries: ItemGroup[] ) {
-      this.selectedCountries = selectedCountries;
-  }
-
-  search() {
-  }
+    search() {
+    }
 }

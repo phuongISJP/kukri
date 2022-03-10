@@ -1,5 +1,5 @@
 import { Component, ViewEncapsulation, Input  } from '@angular/core';
-import { Campaign} from '../../../../../shared/models';
+import { Campaign } from '../../../../../shared/models';
 import { affiliationStatus } from '../../../../../shared/constants';
 
 @Component({
