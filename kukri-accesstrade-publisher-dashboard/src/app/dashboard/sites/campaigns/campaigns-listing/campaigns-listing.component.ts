@@ -1,7 +1,19 @@
 import { Component } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import { campaignTabName, campaignDateFormat, campaignGroupName, campaignTab, campaignTabDescription, affiliationStatus, onboardingStatus } from '../../../../shared/constants';
-import { Campaign, CampaignGroup } from '../../../../shared/models';
+import {
+    affiliationStatus,
+    campaignDateFormat,
+    campaignGroupName,
+    campaignTab,
+    campaignTabDescription,
+    campaignTabName,
+    onboardingStatus
+} from '../../../../shared/constants';
+import {
+    Campaign,
+    CampaignGroup,
+    PopupConfiguration
+} from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
@@ -57,6 +69,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
+    readonly breakLine: string = "<br/>";
+    popupConfiguration = new PopupConfiguration();
+    isVisibleConfirmPopup: boolean = false;
+    applyingCampaignIds: number[] = [];
+    siteId: number
+
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -68,18 +86,19 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        const siteId = this.siteService.getCurrentSiteId();
+        this.siteId = this.siteService.getCurrentSiteId();
         this.setCurrency();
         forkJoin( [
-            this.campaignService.listFastestGrowingCampaigns( siteId ),
-            this.campaignService.listTopCampaigns( siteId ),
-            this.campaignService.listPausedCampaigns( siteId ),
-            this.campaignService.listTerminatedCampaigns( siteId ),
-            this.campaignService.listFeaturedCampaigns( siteId ),
-            this.campaignService.listAffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listRejectedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listUnaffiliatedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listAppliedCampaigns( siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
+            this.campaignService.listFastestGrowingCampaigns( this.siteId ),
+            this.campaignService.listTopCampaigns( this.siteId ),
+            this.campaignService.listPausedCampaigns( this.siteId ),
+            this.campaignService.listTerminatedCampaigns( this.siteId ),
+            this.campaignService.listFeaturedCampaigns( this.siteId ),
+            this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
+            this.campaignService.listRejectedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
+            this.campaignService.listUnaffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
+            this.campaignService.listAppliedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ) ]
+
         ).subscribe(
             data => {
                 this.fastestGrowingCampaigns = data[0];
@@ -118,15 +137,15 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         );
     }
 
-    countSelectedCheckBox( index: number ) {
-        if ( this.displayCheckbox() ) {
-            this.selectedCampaigns[index] = !this.selectedCampaigns[index];
+    countSelectedCheckBox( campaign: Campaign ) {
+        if ( this.displayCheckbox( campaign.affiliationStatus ) ) {
+            this.selectedCampaigns[campaign.id] = !this.selectedCampaigns[campaign.id];
             this.countSelectedCampaign = Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] ).length;
         }
     }
 
-    displayCheckbox() {
-        return [campaignTabName.recommended, campaignTabName.available, campaignTabName.rejected].includes( this.selectedTabName );
+    displayCheckbox( affiliationStatus: string ) {
+        return affiliationStatus == this.affiliationStatus.unaffiliated || affiliationStatus == this.affiliationStatus.rejected;
     }
 
     changeTab( tabName: string ) {
@@ -199,6 +218,56 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     onCountryChanged( selectedCountries: ItemGroup[] ) {
         this.selectedCountries = selectedCountries;
+    }
+
+    confirmApplications() {
+        this.applyingCampaignIds =
+            Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] )
+                .map( campaignId =>
+                    Number( campaignId ) 
+                );
+        this.setPopupConfiguration();
+    }
+
+    confirmApplication( campaignId: number ) {
+        if ( this.applyingCampaignIds.indexOf(campaignId) === -1 ) {
+            this.applyingCampaignIds.push( campaignId );
+        }
+        this.setPopupConfiguration();
+    }
+
+    setPopupConfiguration() {
+        this.popupConfiguration.title = "Confirmation";
+        this.popupConfiguration.actionCancellationButtonName = 'No';
+        this.popupConfiguration.actionConfirmationButtonName = 'Yes';
+        this.popupConfiguration.isActionConfirmationButtonLeft = true;
+        this.popupConfiguration.messageWithInnerHtml = `I have read and accepted all ${this.breakLine}`
+            + `promoting conditions of the selected ${this.breakLine}`
+            + `campaigns. ${this.breakLine}`
+        this.isVisibleConfirmPopup = true;
+    }
+
+    confirmPopup( isConfirmedApplication: boolean ) {
+        if ( isConfirmedApplication ) {
+            this.applyCampaigns();
+        } else {
+            this.applyingCampaignIds = [];
+            this.isVisibleConfirmPopup = false;
+        }
+    }
+
+    applyCampaigns() {
+        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
+            ( responseStatus: number ) => {
+                this.isVisibleConfirmPopup = false;
+                this.ngOnInit();
+                this.selectedCampaigns = {};
+                this.countSelectedCampaign = 0;
+            },
+            ( error: Response ) => {
+                this.isVisibleConfirmPopup = false;
+            }
+        );
     }
 
     search() {
