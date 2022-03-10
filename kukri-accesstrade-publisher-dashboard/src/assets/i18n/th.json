@@ -836,5 +836,12 @@
   "Preview site":"ดูตัวอย่างไซต์",
   "See all":"ดูทั้งหมด",
   "CAMPAIGN":"แคมเปญ",
-  "CONVERSION":"Conversion"
+  "CONVERSION":"Conversion",
+  "Back to Recommended Campaigns":"กลับไป  แคมเปญที่แนะนำ",
+  "Back to Available":"กลับไป  ยังไม่สมัคร",
+  "Back to Applied":"กลับไป รอการตรวจสอบ",
+  "Back to Affiliated":"กลับไป อนุมัติ",
+  "Back to Rejected":"กลับไป ปฏิเสธ",
+  "Back to Paused":"กลับไป Paused",
+  "Back to Terminated":"กลับไป Terminated"
 }

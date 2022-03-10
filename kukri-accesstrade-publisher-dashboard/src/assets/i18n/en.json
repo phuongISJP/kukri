@@ -835,5 +835,12 @@
   "Preview site":"Preview site",
   "See all":"See all",
   "CAMPAIGN":"CAMPAIGN",
-  "CONVERSION":"CONVERSION"
+  "CONVERSION":"CONVERSION",
+  "Back to Recommended Campaigns":"Back to Recommended",
+  "Back to Available":"Back to Available",
+  "Back to Applied":"Back to Applied",
+  "Back to Affiliated":"Back to Affiiated",
+  "Back to Rejected":"Back to Rejected",
+  "Back to Paused":"Back to Paused",
+  "Back to Terminated":"Back to Terminated"
 }

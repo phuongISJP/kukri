@@ -12,12 +12,13 @@ export class CampaignTabsComponent {
 
     @Input() campaign: Campaign;
 
+    selectedTabName = '';
     affiliationStatus: any = affiliationStatus;
     selectedTab: number = 0;
     constructor() { }
 
     ngOnInit() {
-        this.selectedTab=0;
+        this.selectedTab = 0;
     }
 
     changeTab(): void {

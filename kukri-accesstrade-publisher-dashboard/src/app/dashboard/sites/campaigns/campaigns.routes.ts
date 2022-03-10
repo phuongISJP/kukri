@@ -49,7 +49,12 @@ export const CampaignsRoutes: Routes = [
                 path: 'details/:id',
                 component: CampaignsDetailsComponent,
                 pathMatch: 'full'
-            }
+            },
+            {
+                path: 'details/:id/:tab',
+                component: CampaignsDetailsComponent,
+                pathMatch: 'full'
+            },
         ]
     }
 ];

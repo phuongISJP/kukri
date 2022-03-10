@@ -58,7 +58,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-    readonly smartPhoneWidth = 767;
     
     constructor(
         private router: Router,
@@ -140,17 +139,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         }
     }
 
-    redirectToCampaignDetails( campaignId: number ) {
-        const port: string = window.location.port;
-        const url = document.location.protocol + '//' + window.location.hostname + ( port ? ':' + port : '' ) + '#/dashboard/sites/campaigns/details/' + campaignId;
-        if ( this.isSmartPhoneWidth() ) {
-            this.router.navigate( ['/dashboard/sites/campaigns/details/', campaignId] )
-        }
-        else {
-            window.open( url );
-        }
-    }
-
     displayCheckbox() {
         return [campaignTabName.recommended, campaignTabName.available, campaignTabName.rejected].includes( this.selectedTabName );
     }
@@ -228,10 +216,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     search() {
-    }
-
-    isSmartPhoneWidth(): boolean {
-        return window.innerWidth <= this.smartPhoneWidth;
     }
 
 }

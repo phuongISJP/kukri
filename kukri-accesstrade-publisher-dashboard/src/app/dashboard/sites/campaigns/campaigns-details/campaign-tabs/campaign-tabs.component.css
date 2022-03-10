@@ -70,4 +70,12 @@
     .mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination {
         display: none !important;
     }
-}
+    .mat-tab-header {
+        overflow-x: scroll !important;
+    }
+    .mat-tab-label-container {
+        overflow: visible !important;
+    }
+    .mat-tab-header::-webkit-scrollbar {
+        display: none;
+    }}

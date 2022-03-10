@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Item, ItemGroup, Reward } from 'src/app';
 import { Campaign } from '../../../../shared/models';
 import { affiliationStatus, rewardType } from '../../../../shared/constants';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-campaigns-details',
@@ -15,8 +16,9 @@ export class CampaignsDetailsComponent {
     quickLinkUrl: string;
     affiliationStatus: any = affiliationStatus;
     datePipeDateFormat: string = 'MMM DD';
+    originTab: string = '';
 
-  constructor() { }
+  constructor(protected route: ActivatedRoute) { }
 
   ngOnInit() {
 
@@ -35,6 +37,7 @@ export class CampaignsDetailsComponent {
       this.campaign.defaultRewards = [new Reward( 'id', 'Sales', 2, null, rewardType.cpaSales, 'customerType', 'Existing', false ), new Reward( 'id2', 'Sports', 2, null, rewardType.cpaSales, '', '', false ), new Reward( 'id3', 'Gadget', 0.5, null, rewardType.cpaSales, '', '', true ), new Reward( 'id4', 'Fashion', 2, null, rewardType.cpaSales, '', '', true ), new Reward( 'id5', 'Fashion1', 2, null, rewardType.cpaSales, '', '', true )]
       this.campaign.currency = 'IDR;'
       this.campaign.affiliationStatus = affiliationStatus.approved;
+      this.updateTab();
 
   }
 
@@ -69,5 +72,11 @@ Commission Rate : 6.3% Required action: purchase & payment completed. Reject con
 
   share( affiliateLink: string ) {
 
+  }
+
+  updateTab() {
+      this.route.params.subscribe( params => {
+          this.originTab = params['tab'];
+      });
   }
 }

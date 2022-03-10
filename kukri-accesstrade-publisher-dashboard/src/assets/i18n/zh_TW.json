@@ -834,6 +834,13 @@
   "Preview site":"預覽網站",
   "See all":"查看更多",
   "CAMPAIGN":"品牌活動",
-  "CONVERSION":"交易"
+  "CONVERSION":"交易",
+  "Back to Recommended Campaigns":"返回 推薦",
+  "Back to Available":"返回 未申請",
+  "Back to Applied":"返回 審核中",
+  "Back to Affiliated":"返回 已批准",
+  "Back to Rejected":"返回 審核未過",
+  "Back to Paused":"返回 Paused",
+  "Back to Terminated":"返回 Terminated"
   
 }

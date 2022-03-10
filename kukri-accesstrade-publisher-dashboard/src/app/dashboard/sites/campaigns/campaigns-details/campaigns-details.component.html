@@ -5,10 +5,12 @@
   <div class="visible-xs">
     <div class="back-to-block display-flex">
       <div class="left-arrow-icon">
-        <i class="fa fa-arrow-left"></i>
+        <i href="javascript:;"
+          [routerLink]="['/dashboard/sites/campaigns/listing', originTab]"
+          class="fa fa-arrow-left"></i>
       </div>
       <div class="back-to-label text-font-normal">
-        <p>Back to Recommended</p>
+        <p>{{"Back to "+ originTab | translate}}</p>
       </div>
     </div>
   </div>

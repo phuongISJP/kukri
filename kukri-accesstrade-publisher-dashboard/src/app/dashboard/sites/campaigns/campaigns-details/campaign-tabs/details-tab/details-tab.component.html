@@ -3,14 +3,17 @@
   <div class="details-label text-font-normal">{{"CAMPAIGN" | translate}}</div>
   <div class="pd20">
     <div class="display-flex">
-      <div>
+      <div class="col-md-4 col-xs-6 pd0">
         <div class="details-sub-label text-font-bold">{{"Period" | translate}}</div>
         <div class="pd4 campaing-duration text-font-normal">{{campaign.startDate ? (campaign.startDate | date) : '-' }} ~ {{campaign.endDate ? (campaign.startDate | date) : '-' }}</div>
       </div>
+      <div class="col-md-4 col-xs-6 pd0">
       <div class="campaign-details-lable-padding">
         <div class="details-sub-label text-font-bold">{{"Type" | translate}}</div>
         <div class="pd4 text-font-normal">{{campaign.type}}</div>
       </div>
+      </div>
+      <div class="col-md-4 col-xs-6 pd0">
       <div class="campaign-details-lable-padding categories-label">
         <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
         <div class="pd4">
@@ -18,19 +21,21 @@
           <div class="sub-categories">{{subCategories | itemNames}}</div>
         </div>
       </div>
+      </div>
     </div>
-    <table>
-      <tr>
-        <td>
-          <pre class="campaign-description pre-wrapped" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
-        </td>
-      </tr>
-      <tr class="show-more-center text-font-normal">
-        <td>
-          <a href="javascript:;" (click)="showFullDescription = !showFullDescription">{{ showFullDescription ? 'Show less': 'Show More' | translate}}</a>
-        </td>
-      </tr>
-    </table>
+      <table>
+        <tr>
+          <td class="col-md-12 col-xs-12 pd0" ><pre class="campaign-description pre-wrapped"
+              [class.expand]="showFullDescription"
+              [innerHtml]="campaign.displayDescription"></pre></td>
+        </tr>
+        <tr class="show-more-center text-font-normal">
+          <td><a href="javascript:;"
+            (click)="showFullDescription = !showFullDescription">{{
+              showFullDescription ? 'Show less': 'Show More' |
+              translate}}</a></td>
+        </tr>
+      </table>
   </div>
 </div>
 
@@ -40,28 +45,39 @@
   <div class="details-label text-font-normal">{{"CONVERSION" | translate}}</div>
   <div class="pd20">
     <div class="display-flex flex-wrap">
-      <div>
-        <div class="conversion-details-label text-font-bold">{{"Conversion Window" | translate}}</div>
+      <div class="col-md-6 col-xs-6 pd0">
+        <div class="conversion-details-label text-font-bold">{{"Conversion
+          Window" | translate}}</div>
         <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{conversionWindow }}</div>
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{conversionWindow
+          }}</div>
       </div>
-      <div class="campaign-details-lable-padding">
-        <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
-        <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{validationTerm }}</div>
-      </div>
-      <div class="pd20 display-flex">
-        <div>
-          <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
-          <div
-            class="conversion-details-label pd4 text-font-normal height-fit-content">{{requiredAction }}</div>
-        </div>
+      <div class="col-md-6 col-xs-6 pd0">
         <div class="campaign-details-lable-padding">
-          <div class="conversion-details-label text-font-bold">{{"Reject Condition" | translate}}</div>
+          <div class="conversion-details-label text-font-bold">{{"Validation
+            Term" | translate}}</div>
           <div
-            class="conversion-details-label pd4 text-font-normal height-fit-content">{{rejectCondition }}</div>
+            class="conversion-details-label pd4 text-font-normal height-fit-content">{{validationTerm
+            }}</div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <div class="pd20">
+  <div class="display-flex flex-wrap">
+    <div class="col-md-6 col-xs-6 pd0">
+      <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
+      <div
+        class="conversion-details-label pd4 text-font-normal height-fit-content">{{requiredAction}}</div>
+    </div>
+    <div class="col-md-6 col-xs-6 pd0">
+      <div class="campaign-details-lable-padding">
+        <div class="conversion-details-label text-font-bold">{{"Reject Condition" | translate}}</div>
+        <div
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{rejectCondition}}</div>
+      </div>
+    </div>
     </div>
   </div>
 </div>
@@ -95,7 +111,7 @@
   <div class="details-label text-font-normal">{{"Traffic" | translate}}</div>
   <div class="pd20">
     <div class="display-flex">
-      <div>
+      <div class ="col-md-4 col-xs-6">
         <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
         <div class="pd4 traffic-details-label text-font-normal">
           <div *ngFor="let trafficRestriction of trafficRestrictions">
@@ -111,7 +127,7 @@
               {{brandBiddingDetection.name}} </u></a>
         </div>
       </div>
-
+<div class ="col-md-4 col-xs-6">
       <div class="campaign-details-lable-padding">
         <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
         <div class="pd4 text-font-normal">
@@ -123,7 +139,8 @@
           </div>
         </div>
       </div>
-
+      </div>
+<div class ="col-md-4 col-xs-6">
       <div class="campaign-details-lable-padding smartphone-padding">
         <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
         <div class="countries-lable" [class.expand]="showFullCountries">
@@ -137,6 +154,7 @@
           <a href="javascript:;"
             (click)="showFullCountries = !showFullCountries">{{ showFullCountries ? 'Show less': 'Show More'  | translate}}</a>
         </div>
+      </div>
       </div>
     </div>
   </div>

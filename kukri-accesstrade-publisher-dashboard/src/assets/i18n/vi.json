@@ -835,5 +835,12 @@
   "Preview site":"Xem website",
   "See all":"Xem tất cả",
   "CAMPAIGN":"Campaign",
-  "CONVERSION":"Conversion"
+  "CONVERSION":"Conversion",
+  "Back to Recommended Campaigns":"Trở lại",
+  "Back to Available":"Trở lại",
+  "Back to Applied":"Trở lại",
+  "Back to Affiliated":"Trở lại",
+  "Back to Rejected":"Trở lại",
+  "Back to Paused":"Trở lại",
+  "Back to Terminated":"Trở lại"
 }

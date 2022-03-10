@@ -834,5 +834,12 @@
   "Preview site":"Lihat situs",
   "See all":"Lihat semua",
   "CAMPAIGN":"Campaign",
-  "CONVERSION":"Konversi"
+  "CONVERSION":"Konversi",
+  "Back to Recommended Campaigns":"Kembali ke Campaign yang direkomendasi",
+  "Back to Available":"Kembali ke Available",
+  "Back to Applied":"Kembali ke Applied",
+  "Back to Affiliated":"Kembali ke Affiliated",
+  "Back to Rejected":"Kembali ke Rejected",
+  "Back to Paused":"Kembali ke Paused",
+  "Back to Terminated":"Kembali ke Terminated"
 }

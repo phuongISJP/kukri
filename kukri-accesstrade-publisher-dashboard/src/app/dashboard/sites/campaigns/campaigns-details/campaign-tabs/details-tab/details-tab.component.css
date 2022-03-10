@@ -1,3 +1,7 @@
+.pd0 {
+    padding: 0px;
+}
+
 .campaign-details {
     display: flex;
     flex-direction: column;
@@ -79,6 +83,7 @@
     background-color: inherit;
     border: none;
     overflow: hidden;
+    display: block;
 }
 
 .vertical-line {
@@ -232,7 +237,7 @@ u {
     padding-right: 6px;
 }
 
-@media screen and (max-width: 768px) {
+@media screen and (max-width: 991px) {
     .campaign-details {
         display: block;
         width: 100%
@@ -241,11 +246,11 @@ u {
         padding: 0px 0px 0px 16px;
     }
     .campaing-duration {
-        width: 163px;
+        width: 100%;
         display: block;
     }
     .details-sub-label {
-        width: 163px;
+       width: 100%;
     }
     .display-flex {
         flex-wrap: wrap;
@@ -254,7 +259,6 @@ u {
         padding: 20px 0px 0px 0px;
     }
     .campaign-description {
-        display: block;
         width: 100%;
     }
     .conversion-details {
