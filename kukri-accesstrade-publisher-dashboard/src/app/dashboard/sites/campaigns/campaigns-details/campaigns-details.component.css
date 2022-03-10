@@ -30,8 +30,6 @@
 .campaign-name {
     width: 549px;
     height: 38px;
-    font-family: Roboto;
-    font-style: normal;
     font-weight: normal;
     font-size: 16px;
     line-height: 19px;
@@ -39,14 +37,16 @@
     color: #464646;
     flex: none;
     align-self: stretch;
-    margin: 16px 16px;
+    margin: 16px 16px 0px 16px;
+}
+
+.campaign-basic-details {
+    margin: 4px 0px 0px 16px;
 }
 
 .quick-link {
     width: 549px;
     height: 20px;
-    font-family: Roboto;
-    font-style: normal;
     font-weight: 500;
     font-size: 14px;
     line-height: 20px;
@@ -58,7 +58,9 @@
 }
 
 .button-float {
-    float: right
+    float: right;
+    padding-right: 16px;
+    padding-bottom: 16px;
 }
 
 .campaign-tabs {
@@ -87,8 +89,6 @@
 
 .date-details {
     height: 40px;
-    font-family: Roboto;
-    font-style: normal;
     font-weight: 500;
     font-size: 14px;
     line-height: 20px;
@@ -123,8 +123,6 @@
     resize: none;
     overflow: hidden;
     word-break: break-all;
-    font-family: Roboto;
-    font-style: normal;
     font-weight: normal;
     font-size: 14px;
     line-height: 20px;
@@ -170,8 +168,6 @@
 }
 
 .text-font-normal {
-    font-family: Roboto;
-    font-style: normal;
     font-weight: normal;
     letter-spacing: 0.5px;
     color: #464646;
@@ -180,11 +176,17 @@
 }
 
 .back-to-label {
-    width: 154px;
     height: 20px;
     margin: 16px 0px 16px 8px;
 }
 
+.ft14 {
+    font-size: 14px;
+}
+
+.terminated-campaign{
+ padding-top: 32px;   
+}
 @media screen and (max-width: 768px) {
     .campaign-header {
         margin: 0px;
@@ -226,4 +228,7 @@
     .affiliate-link-area {
         width: 102px;
     }
-}
+    
+.terminated-campaign {
+        padding: 16px 0px 16px 0px;
+    }}

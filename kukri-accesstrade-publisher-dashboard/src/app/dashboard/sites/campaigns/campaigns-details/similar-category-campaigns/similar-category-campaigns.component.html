@@ -15,13 +15,36 @@
   <div *ngFor="let campaign of similarCategoryCampaigs">
     <div class="campaign-header">
       <div class="campaign-logo">
-        <a href="javascript:void(0)"> <img
-          src="{{campaign.imageUrl || noImagePath}}">
-        </a>
+        <div class="visible-xs">
+          <a href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']">
+            <img src="{{campaign.imageUrl || noImagePath}}">
+          </a>
+        </div>
+        <div class="hidden-xs">
+          <a href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"
+            target="_blank"> <img
+            src="{{campaign.imageUrl || noImagePath}}">
+          </a>
+        </div>
       </div>
       <div class="vertical-line"></div>
+      <div>
       <div class="text-font-normal campaign-name">
-        <div>{{campaign.name | truncatePipe : 90}}</div>
+        <div class="visible-xs">
+          <a class="campaign-name-color" href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"><div>{{campaign.name
+              | truncatePipe : 90}}</div> </a>
+        </div>
+        <div class="hidden-xs">
+          <a class="campaign-name-color" href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"
+            target="_blank"><div>{{campaign.name |
+              truncatePipe : 90}}</div> </a>
+        </div>
+      </div>
+
         <div class="text-font-normal reward-details-label">
           <div class="reward-label">Reward</div>
           <div class="text-font-normal reward-value">10%</div>

@@ -1,6 +1,4 @@
 .text-font-normal {
-    font-family: Roboto;
-    font-style: normal;
     font-weight: normal;
     font-size: 18px;
     letter-spacing: 0.5px;
@@ -9,7 +7,6 @@
 }
 
 .more-in-label {
-    width: 203px;
     height: 20px;
     margin-right: 16px;
 }
@@ -92,8 +89,6 @@
 
 
 .text-font-normal {
-    font-family: Roboto;
-    font-style: normal;
     font-weight: normal;
     letter-spacing: 0.5px;
     color: #464646;
@@ -105,19 +100,21 @@
     height: 40px;
     left: 0px;
     top: 0px;
-    font-size: 16px;
+    font-size: 14px;
     line-height: 19px;
     flex: none;
     align-self: stretch;
     flex-grow: 0;
     margin: 16px 16px;
+    word-break: break-all;
+    
 }
 
 .reward-details-label {
     width: 46px;
     height: 20px;
     font-size: 12px;
-    margin-top: 16px;
+    margin: 16px 0px 16px 16px;
     display: flex;
 }
 
@@ -133,6 +130,10 @@
 .similar-category-campaigns {
     display: flex;
     flex-direction: column;
+}
+
+.campaign-name-color {
+    color: #777777;
 }
 
 @media screen and (max-width: 768px) {

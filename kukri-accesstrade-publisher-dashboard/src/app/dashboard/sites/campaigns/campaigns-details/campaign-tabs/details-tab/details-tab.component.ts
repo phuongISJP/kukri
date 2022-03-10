@@ -10,6 +10,7 @@ import { affiliationStatus, rewardType } from '../../../../../../shared/constant
 export class DetailsTabComponent {
 
     @Input() campaign: Campaign;
+    @Input() campaignStatus: String;
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;

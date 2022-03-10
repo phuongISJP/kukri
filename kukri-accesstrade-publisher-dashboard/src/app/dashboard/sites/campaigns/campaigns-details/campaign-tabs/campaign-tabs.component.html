@@ -1,14 +1,11 @@
-<div class="col-md-12 mt10">
-    <div class="panel">
-
 <div>
   <mat-tab-group class="scroll" animationDuration="0ms"  [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight>
    <mat-tab label="{{'Details' | translate}}">
      <div>
-      <app-details-tab [campaign]="campaign"></app-details-tab>
+      <app-details-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-details-tab>
      </div>
    </mat-tab>
-   <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
+   <div *ngIf="campaign.affiliationStatus === affiliationStatuses.approved && campaignStatus!=='Terminated'">
     <mat-tab label="{{'Quick Link' | translate}}">
     <div>
       <app-affiliate-link-tab></app-affiliate-link-tab>
@@ -31,6 +28,4 @@
     </mat-tab>
   </div>
   </mat-tab-group>
-</div>
-</div>
 </div>

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Item, ItemGroup, Reward } from 'src/app';
 import { Campaign } from '../../../../shared/models';
-import { affiliationStatus, rewardType } from '../../../../shared/constants';
+import { affiliationStatus, rewardType, campaignTabName } from '../../../../shared/constants';
 import { ActivatedRoute } from '@angular/router';
 
 @Component({
@@ -14,7 +14,7 @@ export class CampaignsDetailsComponent {
     campaign: Campaign = new Campaign( 1, 'Time to plan your blissful end-of-year retreat! 🌴 Check out our special hotel and resort deals' );
     noImagePath = 'assets/images/no-image.png';
     quickLinkUrl: string;
-    affiliationStatus: any = affiliationStatus;
+    affiliationStatuses: any = affiliationStatus;
     datePipeDateFormat: string = 'MMM DD';
     originTab: string = '';
 
@@ -40,8 +40,7 @@ export class CampaignsDetailsComponent {
       this.updateTab();
 
   }
-
-
+  
   getCampaignDescription() {
       return `Airasia Food is now in Thailand too. Enjoy FREE MEALS+ FREE DELIVERY at Airasia Food Thailand. FREE X2 when ordering airasia food
 
@@ -77,6 +76,19 @@ Commission Rate : 6.3% Required action: purchase & payment completed. Reject con
   updateTab() {
       this.route.params.subscribe( params => {
           this.originTab = params['tab'];
+          if ( this.originTab == campaignTabName.recommended || this.originTab == campaignTabName.available || this.originTab == campaignTabName.terminated ) {
+              this.campaign.affiliationStatus = affiliationStatus.unaffiliated;
+          }
+          if ( this.originTab == campaignTabName.affiliated ) {
+              this.campaign.affiliationStatus = affiliationStatus.approved;
+          }
+          if ( this.originTab == campaignTabName.applied ) {
+              this.campaign.affiliationStatus = affiliationStatus.applying;
+          }
+
+          if ( this.originTab == campaignTabName.terminated ) {
+              this.campaign.affiliationStatus = affiliationStatus.rejected;
+          }
       });
   }
 }

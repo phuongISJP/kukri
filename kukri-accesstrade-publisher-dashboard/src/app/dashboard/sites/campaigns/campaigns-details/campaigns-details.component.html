@@ -25,10 +25,13 @@
         </a>
       </div>
       <div class="vertical-line"></div>
+      <div>
       <div class="campaign-name">
         <div>{{ campaign.name }}</div>
-        <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved">
-          <div class="mt6">{{"Quick link" | translate}}</div>
+      </div>
+      <div class="campaign-basic-details">
+        <div *ngIf="campaign.affiliationStatus == affiliationStatuses.approved">
+          <div class="mt6 ft14">{{"Quick link" | translate}}</div>
           <div class="display-flex">
             <div class="affiliate-link-block">
               <textarea class="affiliate-link-area">{{quickLinkUrl}}</textarea>
@@ -41,17 +44,17 @@
             </div>
           </div>
         </div>
-        <div *ngIf="(campaign.affiliationStatus == affiliationStatus.unaffiliated) || (campaign.affiliationStatus == affiliationStatus.applying) || (campaign.affiliationStatus == affiliationStatus.rejected)">
-          <div class="preview-link">
+        <div *ngIf="(campaign.affiliationStatus == affiliationStatuses.unaffiliated) || (campaign.affiliationStatus == affiliationStatuses.applying) || (campaign.affiliationStatus == affiliationStatuses.rejected)">
+          <div *ngIf="originTab!=='Terminated'" class="preview-link">
             <a href="{{ campaign.url}}" target="_blank">{{"Preview site" | translate}} <i class="fa fa-external-link"></i></a>
           </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.applying && originTab!=='Terminated'">
             <div class="date-details">
               <div>{{"Applied On" | translate}}:</div>
               <div>{{campaign.appliedDate| customDate: datePipeDateFormat}}</div>
             </div>
           </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatus.rejected">
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.rejected && originTab!=='Terminated'">
             <div class="date-details">
               <div>
                 <div>{{"Rejected On" | translate}}:</div>
@@ -62,14 +65,25 @@
               <button class="btn btn-success apply-now" type="button">{{"Apply Again" | translate}}</button>
             </div>
           </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated" class="button-float">
+          <div *ngIf="originTab==='Terminated'">
+          <div class="terminated-campaign">
+            <div class="date-details">
+              <div>
+                <div>{{"Terminated On" | translate}}:</div>
+                <div>{{campaign.endDate| customDate: datePipeDateFormat}}</div>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && originTab!=='Terminated'" class="button-float">
             <button class="btn btn-success apply-now" type="button">{{"Apply Now" | translate}}</button>
           </div>
         </div>
       </div>
+      </div>
     </div>
     <div class="campaign-tabs flex-container">
-      <app-campaign-tabs [campaign]="campaign"></app-campaign-tabs>
+      <app-campaign-tabs [campaign]="campaign" [campaignStatus]="originTab"></app-campaign-tabs>
     </div>
   </div>
   <div class="similar-category-campaign-list">

@@ -11,9 +11,10 @@ import { affiliationStatus } from '../../../../../shared/constants';
 export class CampaignTabsComponent {
 
     @Input() campaign: Campaign;
+    @Input() campaignStatus: String;
 
     selectedTabName = '';
-    affiliationStatus: any = affiliationStatus;
+    affiliationStatuses: any = affiliationStatus;
     selectedTab: number = 0;
     constructor() { }
 
@@ -22,6 +23,5 @@ export class CampaignTabsComponent {
     }
 
     changeTab(): void {
-        console.log( this.selectedTab );
-  }
+    }
 }
