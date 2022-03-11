@@ -10,7 +10,7 @@ import {
     DailyReportConditions,
     LocalizationService,
     MomentService,
-    PublisherOnboardingEmailReportConditions,
+    OnboardingEmailReportConditions,
     ReportService,
     SiteReportConditions,
     SiteReportConditionsForDownload
@@ -1830,20 +1830,21 @@ describe('ReportService Test', () => {
         const fromDateParameter = '2018%2d07%2d01';
         const toDateParameter = '2018%2d08%2d01';
         const toMomentDate = moment( toDate );
-        const conditions: PublisherOnboardingEmailReportConditions =
-            new PublisherOnboardingEmailReportConditions( fromDate, toDate );
+        const conditions: OnboardingEmailReportConditions =
+            new OnboardingEmailReportConditions( fromDate, toDate );
         conditions.publisherAgencyId = 1;
         conditions.countryCode = 'SG';
+        conditions.selectedAccountType = "Publisher";
         const expected = '/v1/staff/reports/email?'
             + 'fromDate=2018%2d07%2d01&toDate=2018%2d08%2d01&emailTypes=PUBLISHER_ONBOARDING_WELCOME,'
             + 'PUBLISHER_ONBOARDING_DAY1,PUBLISHER_ONBOARDING_DAY2,PUBLISHER_ONBOARDING_DAY3,'
             + 'PUBLISHER_ONBOARDING_DAY4,PUBLISHER_ONBOARDING_DAY5,PUBLISHER_ONBOARDING_DAY6,'
-            + 'PUBLISHER_ONBOARDING_DAY7&publisherAgencyId=1&countryCode=SG';
+            + 'PUBLISHER_ONBOARDING_DAY7&onboardingEmailReportAccountType=PUBLISHER&publisherAgencyId=1&countryCode=SG';
         spyOn(mockMomentService, 'getMomentDate').and.returnValue( toMomentDate );
         spyOn( underTest, 'createPublisherTypeParameter' ).and.stub();
 
         // when
-        const actual = underTest.getPublisherOnboardingEmailReport(conditions);
+        const actual = underTest.getOnboardingEmailReport(conditions);
 
         // then
         actual.subscribe( value => {

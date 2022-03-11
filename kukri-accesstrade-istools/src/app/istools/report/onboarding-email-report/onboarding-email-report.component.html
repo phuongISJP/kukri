@@ -1,0 +1,77 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{ "Onboarding Email Report" | translate }}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row">
+                    <div class="form-group">
+                        <div *ngIf="isCountrySelectionEnabled">
+                            <label class="col-md-1 control-label">{{"Country" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                                    <label class="ui-radio-inline" *ngFor="let country of countries">
+                                        <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode" (change)="setPublisherType()">
+                                        <span>{{country.name | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="accountTypeSelection">
+                            <label class="col-md-1 control-label">{{"Account Type" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <div class="ui-radio ui-radio-success text-left">
+                                    <label class="ui-radio-inline" *ngFor="let accountType of accountTypesForOnboardingEmailReport ">
+                                        <input type="radio" name="selectedAccountType" value="{{accountType.value}}" [(ngModel)]="conditions.selectedAccountType">
+                                        <span>{{accountType.name | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="publisherTypeSelection" *ngIf="isPublisherTypeSelectionEnabled">
+                            <label class="col-md-1 control-label">{{"Global Publisher" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <div class="ui-radio ui-radio-success text-left">
+                                    <label class="ui-radio-inline" *ngFor="let publisherType of publisherTypes">
+                                        <input type="radio" name="selectedPublisherType" value="{{publisherType.value}}" [(ngModel)]="conditions.selectedPublisherType">
+                                        <span>{{publisherType.name | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Publisher Activation Date" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" />
+                        </div>
+                        <label class="col-md-1 control-label">{{"Publisher Agency" | translate}}</label>
+                        <div class="col-md-3  ng-valid ng-dirty ng-valid-parse">
+                            <single-autocomplete name="publisherAgencyId" [hasChildren]="hasPublisherAgencyChildren" [selectedItem]="selectedPublisherAgency" [itemGroups]="publisherAgencyForSelector" (onItemChanged)="onPublisherAgencyChanged($event)"></single-autocomplete>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-md-9 control-label">
+                            <button class="btn btn-success" type="button" (click)="showReport()">
+                                {{"Show Report" | translate}}</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="panel-body">
+            <div *ngIf="!isFailed && reportData && reportData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
+            <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show onboarding email report." | translate}} {{"Please try again." | translate}}</div>
+            <div *ngIf="reportData && reportData.length > 0" class="panel-body">
+                <div class="panel-body">
+                    <google-chart *ngIf="tableOptions" [data]="tableOptions"></google-chart>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>
