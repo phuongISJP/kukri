@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { ClipModule } from 'ng2-clip';
 import { BaseModule, PipesModule } from '../../../../../../shared/modules';
 import { MatTabsModule } from '@angular/material/tabs';
-import { BannersTabComponent } from './banners-tab.component';
+import { CreativesTabComponent } from './creatives-tab.component';
 
 @NgModule( {
     imports: [
@@ -10,8 +10,8 @@ import { BannersTabComponent } from './banners-tab.component';
         PipesModule,
         ClipModule
     ],
-    declarations: [BannersTabComponent],
-    exports: [BannersTabComponent]
+    declarations: [CreativesTabComponent],
+    exports: [CreativesTabComponent]
 })
 
-export class BannersTabModule { }
+export class CreativesTabModule { }

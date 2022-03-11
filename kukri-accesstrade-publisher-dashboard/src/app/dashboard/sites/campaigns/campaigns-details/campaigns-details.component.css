@@ -102,7 +102,7 @@
     width: 100%;
     width: -moz-available;
     width: -webkit-fill-available;
-    width: fill-available;
+    width: stretch;
 }
 
 .affiliate-link-area {
@@ -110,7 +110,7 @@
      width: 100%;
     width: -moz-available;
     width: -webkit-fill-available;
-    width: fill-available;
+    width: stretch;
     height: 20px;
     resize: none;
     overflow: hidden;
