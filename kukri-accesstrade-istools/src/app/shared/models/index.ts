@@ -9,3 +9,5 @@ export * from './referral';
 export * from './affiliation';
 export * from './brand-bidding';
 export * from './product-feed';
+export * from './campaign-closure';
+export * from './campaign-budget';

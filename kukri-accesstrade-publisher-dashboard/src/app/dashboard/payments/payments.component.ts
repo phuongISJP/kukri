@@ -1,159 +1,299 @@
 import { Component } from '@angular/core';
-
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    BankAccountService,
     CountryService,
     DateRangePickerService,
+    LocalizationService,
     MomentService,
-    PaymentsService
+    PaymentsService,
 } from '../../shared/services';
-import { MinimumPaymentDetails, Payment } from '../../shared/models';
 import {
-    datePipeMonthFormat,
+    BankAccount,
+    PaymentProcessSummary,
+    MinimumPaymentDetails,
+    Payment,
+    PaymentSummary
+} from '../../shared/models';
+import {
+    yearMonthPipeFormat,
     datePipeDateFormat,
     monthlyReportDefaultFromMonthsBefore,
-    PaymentStatus
+    PaymentStatus,
+    PaymentProcessStageDetailTitles,
 } from '../../shared/constants'
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { MatDialog } from '@angular/material';
+import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
+import { ProcessStageComponent as ProcessStageDetailsComponent } from './process-stage-details/process-stage-details.component';
+import { TranslateService } from "@ngx-translate/core";
+import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
 
-@Component( {
-    templateUrl: 'payments.component.html'
+@Component({
+    templateUrl: 'payments.component.html',
+    styleUrls: ['payments.component.scss']
 })
 
 export class PaymentsComponent {
 
     payments: Payment[];
     paymentStatus = PaymentStatus;
-    hasReportedProblem: boolean;
-    reportedProblemMonth: string;
-    datePipeMonthFormat: string = datePipeMonthFormat;
     datePipeDateFormat: string = datePipeDateFormat;
-    checkOptions:  { [invoiceNumber: string]: boolean; } = {};
-    errorMessage: string;
+    yearMonthPipeFormat: string = yearMonthPipeFormat;
+    alertDownloadFailed: boolean = true;
     isDownloadAllow: boolean = false;
     monthRangePicker: any;
     publisherCurrency: string;
-    paymentMinimumAmount: string;
+    paymentMinimumAmount: number;
+    availablePayment: number = 0;
+    paymentSummary: PaymentSummary;
+    paymentProcessSummary: PaymentProcessSummary;
 
     isLoading: boolean;
     isFailed: boolean;
     fromMonth: string = "";
     toMonth: string = "";
     invoiceNumber: string = "";
+    currentPageSize: number =  10;
+    currentPage: number = 1;
+    theTranslatedMonthBeforeLastMonth: string = '';
+    theMonthBeforeLastMonth: string = '';
+    isChecked: boolean = false;
+    twoMonthsAgo: number = 2;
+    isPendingForMerchantPayment: boolean = false;
 
+    shouldShowUpdateBankAccountAlert : boolean = false;
+    paymentProcessType = PaymentProcessType;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
         private dateRangePickerService: DateRangePickerService,
-        private countryService: CountryService ) {
+        private countryService: CountryService,
+        private bankAccountService: BankAccountService,
+        private dialog: MatDialog,
+        private translateService: TranslateService) {
     }
 
     ngOnInit() {
         this.initMonthRangePicker();
-        this.searchPayments();
+        this.initPaymentData();
+        this.getMinimumPaymentDetails();
+        this.checkBankAccount();
+        this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
+        this.setMonthBeforeLastMonth();
+        this.updateTheMonthBeforeLastMonthOnLanguageChange();
+    }
+
+
+    initPaymentData() {
+        this.isLoading = true;
+        this.isChecked = false;
+        this.isDownloadAllow = false;
+        forkJoin( [this.paymentsService.getPaymentSummary(),
+            this.paymentsService.getProcessStageDetails(PaymentProcessType.REWARD_PENDING),
+            this.countryService.isPendingFormerchantPayment(),
+            this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber)] ).subscribe(
+            ( [paymentSummary, paymentProcessSummary, isPendingForMerchantPayment, paymentDetails]: [any, any, boolean, any] ) => {
+                this.paymentSummary = paymentSummary;
+                this.paymentProcessSummary = paymentProcessSummary;
+                this.availablePayment = paymentSummary.availablePayment;
+                this.isPendingForMerchantPayment = isPendingForMerchantPayment;
+                this.payments = paymentDetails;
+                this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
+            } );
+    }
+
+    updateTheMonthBeforeLastMonthOnLanguageChange() {
+        this.translateService.onLangChange.subscribe( () => {
+            this.setMonthBeforeLastMonth();
+        } );
+    }
+
+    setMonthBeforeLastMonth() {
+        this.translateService.get( this.theMonthBeforeLastMonth ).subscribe( ( meaning: string ) => {
+            this.theTranslatedMonthBeforeLastMonth = meaning;
+        } );
     }
 
     searchPayments(): void {
         this.isLoading = true;
-        this.isFailed = false;
+        this.isChecked = false;
+        this.isDownloadAllow = false;
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(data => {
+            this.payments = data;
+            this.isLoading = false;
+        },
+        error => {
+            this.isLoading = false;
+        });
+    }
+
+    getMinimumPaymentDetails(): void {
         this.countryService.getMinimumPaymentDetails().subscribe(
-            ( minimumPaymentDetails: MinimumPaymentDetails ) => {
+            (minimumPaymentDetails: MinimumPaymentDetails) => {
                 this.publisherCurrency = minimumPaymentDetails.currency;
-                this.paymentMinimumAmount = minimumPaymentDetails.minimumAmount;
-                this.paymentsService.getPayments( this.fromMonth, this.toMonth, this.invoiceNumber, this.publisherCurrency ).subscribe(
-                    ( payments: Payment[] ) => {
-                        this.payments = payments;
-                        this.setPaymentFlags( this.payments );
-                        this.checkOptions = {};
-                        this.isDownloadAllow = false;
-                        this.isLoading = false;
-                    },
-                    error => {
-                        this.isFailed = true;
-                        this.isLoading = false;
-                    }
-                )
+                this.paymentMinimumAmount = Number(minimumPaymentDetails.minimumAmount);
             }
         );
     }
 
-    setPaymentFlags( payments: Payment[] ): void {
-        this.hasReportedProblem = false;
-        let hasLastUnpaid: boolean = false;
-        let paidMonths: Array<string> = new Array<string>();
-
-        for ( let i = payments.length - 1; i >= 0 && !this.hasReportedProblem ; i-- ) {
-            
-            switch ( payments[i].status ) {
-                case PaymentStatus.unpaid:
-                    if ( !hasLastUnpaid ) {
-                        hasLastUnpaid = true;
-                        payments[i].isLastUnpaid = true;
-                    }
-                    break;
-                case PaymentStatus.paid:
-                    if ( paidMonths.lastIndexOf( payments[i].paymentDate ) < 0 ) {
-                        payments[i].isLastPaid = true;
-                        paidMonths.push( payments[i].paymentDate );
-                    }
-                    break;
-                case PaymentStatus.problemReported:
-                    this.hasReportedProblem = true;
-                    this.reportedProblemMonth = payments[i].rewardApprovedMonth;
-                    break;
-            }
-        }
-    }
-
-    toggleCheckItem( invoiceNumber: string, event: any ): void {
-        this.isDownloadAllow = false;
-        this.checkOptions[invoiceNumber] = event.target.checked;
-        if ( event.target.checked ) {
-            this.isDownloadAllow = true;
-            return;
-        }
-        for ( let payment of this.payments ) {
-            if ( this.checkOptions[payment.invoiceNumber] ) {
-                this.isDownloadAllow = true;
-                return;
-            }
-        }
+    toggleCheckItem(invoiceNumber: string, event: any): void {
+        this.setIsCheckPaymentsByInvoiceId(invoiceNumber, event.target.checked);
+        this.isDownloadAllow = this.getCheckedList().some(item => item === true);
+        this.checkAndUnCheckAll();
     }
 
     download(): void {
         this.isLoading = true;
         let targetInvoiceNumbers: string[] = this.createTargetInvoiceNumbers();
-        this.paymentsService.downloadInvoice( targetInvoiceNumbers ).subscribe(
+        this.paymentsService.downloadInvoice(targetInvoiceNumbers).subscribe(
             result => {
-                this.errorMessage = '';
                 this.isLoading = false;
             },
             error => {
-                this.errorMessage = 'Failed to download invoice';
+                this.alertDownloadFailed = !this.alertDownloadFailed;
                 this.isLoading = false;
+                this.isFailed = true;
             }
         );
     }
 
     createTargetInvoiceNumbers(): string[] {
-        let targetInvoiceNumbers: string[] = [];
-        for ( let payment of this.payments ) {
-            const invoiceNumber = payment.invoiceNumber;
-            if ( this.checkOptions[invoiceNumber]
-                && targetInvoiceNumbers.indexOf( invoiceNumber ) === -1 ) {
-                targetInvoiceNumbers.push( invoiceNumber );
-            }
-        }
-        return targetInvoiceNumbers;
+        return this.payments.filter(payment => payment.isCheck === true).map(payment => payment.invoiceNumber);
     }
 
     initMonthRangePicker() {
-        this.fromMonth = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
+        this.fromMonth = this.momentService.getMonthMonthsBefore(monthlyReportDefaultFromMonthsBefore);
         this.toMonth = this.momentService.getMonthToday();
-        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions( this.fromMonth, this.toMonth );
+        this.monthRangePicker = this.dateRangePickerService.generateMonthRangePickerOptions(this.fromMonth, this.toMonth);
     }
 
-    onMonthRangeSelected( momentRange: any ) {
-        this.fromMonth = this.momentService.formatMonth( momentRange.start );
-        this.toMonth = this.momentService.formatMonth( momentRange.end );
+    onMonthRangeSelected(momentRange: any) {
+        this.fromMonth = this.momentService.formatMonth(momentRange.start);
+        this.toMonth = this.momentService.formatMonth(momentRange.end);
+    }
+
+    showPopupInvoiceDetails(invoiceNumber: string) {
+        this.isLoading = true;
+        this.paymentsService.getInvoiceDetail(invoiceNumber).subscribe(
+            result => {
+                this.isLoading = false;
+                const dialogRef = this.dialog.open(InvoiceDetailsComponent);
+                dialogRef.componentInstance.invoiceDetail = result;
+            },
+            error => {
+                this.isLoading = false;
+                this.isFailed = true;
+            }
+        );
+    }
+
+    showPopupPaymentProcessStageDetails(type: PaymentProcessType, needValidateRewardValue: number) {
+        if (type && needValidateRewardValue > 0) {
+            this.isLoading = true;
+            this.paymentsService.getProcessStageDetails(type).subscribe(
+                result => {
+                    this.isLoading = false;
+                    this.openProcessStageDetails(result, type);
+                }, error => {
+                    this.isLoading = false;
+                    this.isFailed = true;
+                }
+            );
+        }
+    }
+
+    openProcessStageDetails(paymentProcessSummary: PaymentProcessSummary, type: PaymentProcessType) {
+        const dialogRef = this.dialog.open(ProcessStageDetailsComponent);
+        dialogRef.componentInstance.paymentProcessSummary = paymentProcessSummary;
+        this.setPaymentProcessStageDetailsTitle(dialogRef, type);
+    }
+
+    setPaymentProcessStageDetailsTitle( dialogRef: any, type: PaymentProcessType ) {
+        if ( type == PaymentProcessType.BALANCE_FORWARDED_FROM ) {
+            let message: { [key: string]: string } = {};
+            message["month"] = this.theTranslatedMonthBeforeLastMonth;
+            this.translateService.get( PaymentProcessStageDetailTitles.BALANCE_FORWARDED_FROM, message ).subscribe( value => {
+                dialogRef.componentInstance.title = value;
+            } );
+        } else if ( PaymentProcessStageDetailTitles[type] ) {
+            dialogRef.componentInstance.title = PaymentProcessStageDetailTitles[type];
+        } else {
+            dialogRef.componentInstance.title = "undefined";
+        }
+    }
+
+    getProgressBarClass(): any {
+        return {
+            'progress-bar-success': this.availablePayment >= this.paymentMinimumAmount,
+            'progress-bar-warning': this.availablePayment < this.paymentMinimumAmount,
+        }
+    }
+
+    getProgress(): number {
+        if (this.availablePayment > 0) {
+            const percent = this.availablePayment / this.paymentMinimumAmount * 100;
+            if (percent > 5)
+                return percent;
+            else {
+                return 5;
+            }
+        } else {
+            return 0;
+        }
+    }
+
+    checkUncheckAll( event: any ): void {
+        if ( event.target.checked == true ) {
+            this.isChecked = true;
+            this.isDownloadAllow = true;
+            this.setIsCheckPaymentsBy( true );
+        } else {
+            this.isChecked = false;
+            this.isDownloadAllow = false;
+            this.setIsCheckPaymentsBy( false );
+        }
+    }
+
+    checkBankAccount() {
+        this.bankAccountService.getBankAccount().subscribe(
+            ( bankAccount: BankAccount ) => {
+                if ( bankAccount && bankAccount.bankId && bankAccount.bankName && bankAccount.branchName && bankAccount.zipCode && bankAccount.address
+                    && bankAccount.currency && bankAccount.accountHolderName && bankAccount.accountNumber ) {
+                    this.shouldShowUpdateBankAccountAlert = false;
+                } else {
+                    this.shouldShowUpdateBankAccountAlert = true;
+                }
+            },
+            error => {
+                this.shouldShowUpdateBankAccountAlert = true;
+            }
+        );
+    }
+
+    checkAndUnCheckAll(): void {
+        const checks = this.getCheckedList();
+        const countingIsChecked = checks.filter( item => item === true ).length;
+        this.isChecked = checks.every( v => v === true ) && countingIsChecked === this.payments.length;
+    }
+
+    getCheckedList() {
+        return this.payments.map( payment => payment.isCheck );
+    }
+
+    setIsCheckPaymentsByInvoiceId( invoiceId: string, hasChecked: boolean ): void {
+        this.payments.forEach( payment => {
+            if ( payment.invoiceNumber === invoiceId ) {
+                payment.isCheck = hasChecked;
+            }
+        } );
+    }
+
+    setIsCheckPaymentsBy( hasChecked: boolean ): void {
+        this.payments.forEach( payment => {
+            payment.isCheck = hasChecked;
+        } );
     }
 }

@@ -141,6 +141,10 @@ ul li a:hover {
   padding-top: 13px;
 }
 
+.h-27px {
+    height:27px;
+}
+
 .campaign-name-color {
     color: #777777;
 }

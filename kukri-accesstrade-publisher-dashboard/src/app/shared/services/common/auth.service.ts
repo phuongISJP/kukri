@@ -35,7 +35,7 @@ export class AuthService {
      * @return {Observable<any>}
      */
     signIn( id: string, password: string ): Observable<any> {
-        return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) ).pipe(
+        return this.stringService.hashSha256( id.toLowerCase() + ':' + this.stringService.hashMd5( password ) ).pipe(
             mergeMap( ( authorization: string ) => this.authenticate(id, authorization) )
         );
     }

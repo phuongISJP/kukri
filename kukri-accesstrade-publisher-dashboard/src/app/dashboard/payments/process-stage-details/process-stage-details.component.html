@@ -1,0 +1,27 @@
+<mat-dialog-content class="mat-typography" style="color: #464646;" *ngIf="paymentProcessSummary">
+    <div class="mb20 title">
+        <span style="font-size: 18px;">{{title | translate}}</span>
+        <button type="button" class="close"  mat-dialog-close>
+            <span class="ion-android-close"></span>
+        </button>
+    </div>
+    <p>{{"Affiliate marketing program total reward" | translate}}: <span class="text-bold">{{paymentProcessSummary.totalReward | thousandsSeparator}}</span></p>
+    <hr style="margin: 0;">
+    <div class="show-scrollbar">
+        <table class="table table-striped mb0">
+            <thead>
+                <tr>
+                    <th class="text-left">{{"Campaign Name" | translate}}</th>
+                    <th class="text-right">{{"Reward" | translate}}</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let campaignReward of paymentProcessSummary.campaignRewards">
+                    <td align="left">{{campaignReward.campaignName}}</td>
+                    <td align="right">{{campaignReward.reward | thousandsSeparator}}</td>
+                </tr>
+            </tbody>
+        </table>
+        <hr style="margin: 0;">
+    </div>
+</mat-dialog-content>

@@ -11,7 +11,6 @@ export class CurrencyPipe implements PipeTransform {
         if (!amountOfMoney) {
             return '';
         }
-        
-        return amountOfMoney.toString() + currencyCode; 
+        return amountOfMoney.toString() + ' ' + currencyCode;
     }
 }

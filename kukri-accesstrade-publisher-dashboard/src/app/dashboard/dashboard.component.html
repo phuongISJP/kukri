@@ -216,20 +216,20 @@
               <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
             </a>
           </li>
-          <li class="dropdown" *ngIf="isToolsMenuEnabled">
+          <li class="dropdown" *ngIf="isToolsMenuEnabled || isSmartLinkTagMenuEnabled">
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-wand"></i>
               <span class="text">{{"TOOLS" | translate}}</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
-              <li [class.hidden]="true">
+              <li *ngIf="isSmartLinkTagMenuEnabled">
                 <a routerLink="/dashboard/sites/smart-link-tag">
                   <i class="ion ion-code"></i>
                   {{"Smart Link Tag" | translate}}
                 </a>
               </li>
-              <li>
+              <li *ngIf="isToolsMenuEnabled">
                 <a [href]="inpageLink" target="_blank">
                   <i class="ion ion-link"></i>
                   {{"inpage.es" | translate}}
