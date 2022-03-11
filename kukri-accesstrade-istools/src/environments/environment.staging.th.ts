@@ -5,5 +5,6 @@ export const env = {
     countryCode: 'TH',
     istoolApi: 'http://st-istools-th.asean-accesstrade.net/istools-th',
     isCountrySelectionEnabled: false,
-    defaultSelectedCountryCode: ''
+    defaultSelectedCountryCode: '',
+    findCampaignClosureSummaryInterval: 2000
 };

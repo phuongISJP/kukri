@@ -1,6 +1,6 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
-import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges } from './../../shared/constants/campaign-closure';
+import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES } from './../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
@@ -41,6 +41,7 @@ import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/ca
 export class CampaignClosureComponent implements OnInit {
 
     isLoading: boolean;
+    isCampaignClosureSummaryLoading: boolean = false;
     countries: Country[] = [];
     selectedCountryCode: string = "";
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
@@ -86,7 +87,7 @@ export class CampaignClosureComponent implements OnInit {
         private campaignClosureService: CampaignClosureService,
         protected itemValuesPipe: ItemValuesPipe,
         protected staffAccountService: StaffAccountService,
-        protected localizationService: LocalizationService) { }
+        protected localizationService: LocalizationService ) { }
 
     ngOnInit(): void {
         this.initCountryCode();
@@ -204,24 +205,44 @@ export class CampaignClosureComponent implements OnInit {
         this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
-        this.isLoading = true;
+        this.isCampaignClosureSummaryLoading = true;
+        this.loadCampaignClosureDetail();
+        this.requestCampaignClosureSummary();
+    }
 
-        forkJoin([
-            this.campaignClosureService.getDefaultCampaignClosures(this.conditions),
-            this.campaignClosureService.getCampaignClosureSummary(this.conditions)
-        ]).subscribe(
-            ([campaignClosure, campaignClosureSummary]) => {
-                this.campaignClosures = campaignClosure.content;
-                this.campaignClosurePages = campaignClosure.pages;
-                this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
-                this.campaignClosureSummary = campaignClosureSummary.summary;
-                this.currencyCode = campaignClosureSummary.currency;
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            });
+    loadCampaignClosureDetail() : void {
+        this.campaignClosureService.getDefaultCampaignClosures(this.conditions).subscribe(campaignClosure => {
+            this.campaignClosures = campaignClosure.content;
+            this.campaignClosurePages = campaignClosure.pages;
+            this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
+        });
+    }
+
+    requestCampaignClosureSummary() : void {
+        this.campaignClosureService.requestSummary(this.conditions).subscribe(key => {
+            const cacheKey = key;
+            let numberOfRetries = 0;
+            let retryInterval = setInterval(() => {
+                this.campaignClosureService.findSummary(cacheKey).subscribe( data => {
+                    numberOfRetries++;
+                    if(data && data.loadedTime) {
+                        clearInterval(retryInterval);
+                        this.campaignClosureSummary = data;
+                        this.currencyCode = data.currency;
+                        this.isCampaignClosureSummaryLoading = false;
+                    } else {
+                        if (numberOfRetries > MAX_RETRIES) {
+                            clearInterval(retryInterval);
+                            alert('Something went wrong, please retry');
+                        }
+                    }
+                },
+                error => {
+                    clearInterval(retryInterval);
+                    this.isCampaignClosureSummaryLoading = false;
+                });
+            }, env.findCampaignClosureSummaryInterval);
+        });
     }
 
     confirm() {
