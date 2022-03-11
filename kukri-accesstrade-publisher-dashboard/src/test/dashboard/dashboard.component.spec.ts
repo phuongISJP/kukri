@@ -35,6 +35,10 @@ class MockPublisherAccountService {
     generateSingleSignOnKey(): Observable<String> {
         return null;
     }
+
+    getIsSmartLinkTagIsEnabled(): Observable<boolean> {
+        return null;
+    }
 }
 
 class MockReferralService {
@@ -101,6 +105,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'setReferralMenu' ).and.stub();
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
+        spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -116,6 +121,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
+        expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -129,6 +135,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'setReferralMenu' ).and.stub();
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
+        spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -142,6 +149,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
+        expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -329,4 +337,16 @@ describe( 'Test DashboardComponent: ', () => {
         // then
         expect( underTest.isSuperPointEnabled ).toBeTruthy();
     });
+
+    it( 'Method setSmartLinkTagEnabled SHOULD call getIsSmartLinkTagIsEnabled and set correct value for isSmartLinkTagMenuEnabled WHEN called', () => {
+        // given
+        const expected = true;
+        spyOn( mockPublisherAccountService, 'getIsSmartLinkTagIsEnabled' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        underTest.setSmartLinkTagEnabled();
+
+        // then
+        expect( underTest.isSmartLinkTagMenuEnabled ).toBeTruthy();
+    } );
 } );

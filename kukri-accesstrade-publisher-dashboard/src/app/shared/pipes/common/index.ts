@@ -12,3 +12,4 @@ export * from './unescape.pipe';
 export * from './custom-date.pipe';
 export * from './truncate.pipe';
 export * from './highest-reward-summary.pipe';
+export * from './year-month-period.pipe';

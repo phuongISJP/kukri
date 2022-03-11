@@ -27,4 +27,8 @@ export class CountryService {
     getGlobalCountryCode(): Observable<string> {
         return this.apiService.getPlainText( '/v1/staff/country/global-country-code' );
     }
+
+    getCurrency(countryCode: string): Observable<string> {
+        return this.apiService.getPlainText( `/v1/countries/currency/${countryCode}` );
+    }
 }

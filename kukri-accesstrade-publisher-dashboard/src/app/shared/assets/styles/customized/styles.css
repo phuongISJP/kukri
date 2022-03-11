@@ -646,10 +646,6 @@ pre.pre-wrapped {
   width: 95%
 }
 
-.m-top-10 {
-    margin-top: 10px;
-}
-
 form.form-horizontal {
     margin: 0;
 }
@@ -864,16 +860,50 @@ p .pr5 {
     right: 5px;
 }
 
-.display-mobile-only a{
-  color:#464646;
+.show-scrollbar{
+  overflow: auto;
+  -ms-overflow-style: none;
+  max-height: 45vh;
+}
+.scrollx-hide-scrollbar{
+  overflow-x: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
+.scrollx-hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.download-alert {
+  position: fixed;
+  width: 204px;
+  height:40px;
+  padding: 10px 14px;
+  background-color: #FEEFEF;
+  border-color: #f3c3c7;
+  color: #E86666;
+  font-weight: 400;
+  text-align: center;
+  top: 80px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ng-star-inserted.mat-dialog-container{
+  padding: 24px;
+}
+
+.display-mobile-only a{
+    color:#464646;
+}
+  
 @media screen and (max-width: 767px) {
   .display-mobile-only {
     display: inline-block;
   }
 }
-
+  
 @media screen and (min-width: 768px) {
   .display-mobile-only {
     display: none;

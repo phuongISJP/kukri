@@ -23,7 +23,6 @@ export class ResetPasswordComponent {
     
     sendRecoveryCode() {
         this.isIncorrectRecoveryCode = false;
-        this.isShowingGuideMessage = false;
         this.isLoading = true;
         this.authService.resetPassword(this.recovery).subscribe(
             success => {

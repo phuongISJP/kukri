@@ -9,6 +9,7 @@ export class PopupConfiguration {
     public isActionConfirmationButtonLeft: boolean;
     public actionConfirmationButtonClass: string;
     public messageWithInnerHtml: string;
+    public leftButtonStyle: string;
 
     constructor() {
         this.title = "";
@@ -17,6 +18,7 @@ export class PopupConfiguration {
         this.actionConfirmationButtonName = "";
         this.actionCancellationButtonName = "";
         this.isActionConfirmationButtonLeft = true;
-        this.actionConfirmationButtonClass = ''
+        this.actionConfirmationButtonClass = '';
+        this.leftButtonStyle = 'btn-success';
     }
 }
