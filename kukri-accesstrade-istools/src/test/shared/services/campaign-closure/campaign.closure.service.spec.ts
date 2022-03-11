@@ -111,19 +111,13 @@ describe('CampaignClosureService Test', () => {
         });
     });
 
-    it('Method getCampaignClosureSummary SHOULD return correct data WHEN called', () => {
+    it('Method findSummary SHOULD return correct data WHEN called', () => {
         // given
-        const fromDate: string = "2021-11";
-        const toDate: string = "2021-11";
-        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
-        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
-        const conditions = new CampaignClosureConditions(fromDate, toDate);
-        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&status=VALIDATING';
-        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
-        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
+        const cacheKey = 'anc';
+        const expected: string = '/v1/staff/campaign-closure/find-summary?key=anc';
 
         // when
-        const actual = underTest.getCampaignClosureSummary(conditions);
+        const actual = underTest.findSummary(cacheKey);
 
         // then
         actual.subscribe(value => {
@@ -131,7 +125,28 @@ describe('CampaignClosureService Test', () => {
         });
     });
 
-    it('Method getCampaignClosureSummary SHOULD return correct data WHEN country code is not null', () => {
+    it('Method requestSummary SHOULD return correct data WHEN called', () => {
+        // given
+        const fromDate: string = "2021-11";
+        const toDate: string = "2021-11";
+        const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
+        const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
+        const conditions = new CampaignClosureConditions(fromDate, toDate);
+        const expected: string = '/v1/staff/campaign-closure/request-summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&status=VALIDATING';
+        spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
+        spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.requestSummary(conditions);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+    });
+
+    it('Method requestSummary SHOULD return correct data WHEN country code is not null', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
@@ -139,12 +154,13 @@ describe('CampaignClosureService Test', () => {
         const expectedToDate = moment.parseZone( '2021-11-30T23:59:59Z' );
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.countryCode = "MY"
-        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&countryCode=MY&status=VALIDATING';
+        const expected: string = '/v1/staff/campaign-closure/request-summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&countryCode=MY&status=VALIDATING';
         spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
         spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getCampaignClosureSummary(conditions);
+        const actual = underTest.requestSummary(conditions);
 
         // then
         actual.subscribe(value => {
@@ -152,7 +168,7 @@ describe('CampaignClosureService Test', () => {
         });
     });
 
-    it('Method getCampaignClosureSummary SHOULD return correct data WHEN campaignIds is not null', () => {
+    it('Method requestSummary SHOULD return correct data WHEN campaignIds is not null', () => {
         // given
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
@@ -161,12 +177,13 @@ describe('CampaignClosureService Test', () => {
         const conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.countryCode = "MY"
         conditions.campaignIds = "1";
-        const expected: string = '/v1/staff/campaign-closure/summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&countryCode=MY&status=VALIDATING&campaignIds=1';
+        const expected: string = '/v1/staff/campaign-closure/request-summary?fromDate=2021%2d11%2d01T00%3A00%3A00Z&toDate=2021%2d11%2d30T23%3A59%3A59Z&countryCode=MY&status=VALIDATING&campaignIds=1';
         spyOn( mockMomentService, 'getStartOfMonthsUtcBy' ).and.returnValue( expectedFromDate );
         spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getCampaignClosureSummary(conditions);
+        const actual = underTest.requestSummary(conditions);
 
         // then
         actual.subscribe(value => {
