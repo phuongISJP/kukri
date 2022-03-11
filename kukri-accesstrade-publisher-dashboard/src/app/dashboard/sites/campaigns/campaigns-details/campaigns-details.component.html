@@ -17,7 +17,7 @@
 </div>
 
 <div class="col-md-12 campaign-details">
-  <div>
+  <div class="col-md-8 col-xs-12 pd0">
     <div class="campaign-header">
       <div class="campaign-logo">
         <a href="javascript:void(0)">
@@ -82,12 +82,14 @@
       </div>
       </div>
     </div>
-    <div class="campaign-tabs flex-container">
+    <div class="campaign-tabs">
       <app-campaign-tabs [campaign]="campaign" [campaignStatus]="originTab"></app-campaign-tabs>
     </div>
   </div>
-  <div class="similar-category-campaign-list">
-    <app-similar-category-campaigns></app-similar-category-campaigns>
+  <div class="col-md-4 col-xs-12 pd0">
+    <div class="similar-category-campaign-list">
+      <app-similar-category-campaigns></app-similar-category-campaigns>
+    </div>
   </div>
 </div>
 

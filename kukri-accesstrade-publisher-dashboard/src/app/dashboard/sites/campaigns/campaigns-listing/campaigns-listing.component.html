@@ -26,7 +26,7 @@
                 <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
                     <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
                         <div class="col-md-2 col-xs-2 campaign-card" [style.width]="campaignBoxWidthForMobile">
-                            <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign)">
+                            <div class="campaign-block bg-white">
                                 <ng-container *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
                                 </ng-container>
                                 <ng-template #displayCheckbox>
@@ -76,7 +76,7 @@
     <div class="col-md-12 mt10 control-label">
         <div *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
-                <div class="campaign-block bg-white" (click)="countSelectedCheckBox(campaign)">
+                <div class="campaign-block bg-white">
                     <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
                         <label>
                             <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">

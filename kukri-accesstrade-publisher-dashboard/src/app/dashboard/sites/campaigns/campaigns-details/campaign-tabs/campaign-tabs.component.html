@@ -1,7 +1,7 @@
 <div>
   <mat-tab-group class="scroll" animationDuration="0ms"  [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight>
    <mat-tab label="{{'Details' | translate}}">
-     <div>
+     <div class="col-md-12 col-xs-12 pd0">
       <app-details-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-details-tab>
      </div>
    </mat-tab>

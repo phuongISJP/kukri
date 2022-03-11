@@ -1,8 +1,11 @@
+.pd0 {
+    padding: 0px;
+}
+
 .campaign-header {
     display: flex;
     flex-direction: row;
     align-items: flex-start;
-    width: 765px;
     height: 140px;
     background: #FFFFFF;
     box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
@@ -13,7 +16,6 @@
 }
 
 .campaign-logo {
-    width: 120px;
     height: 76px;
     margin: 32px 32px;
 }
@@ -28,7 +30,6 @@
 }
 
 .campaign-name {
-    width: 549px;
     height: 38px;
     font-weight: normal;
     font-size: 16px;
@@ -38,23 +39,11 @@
     flex: none;
     align-self: stretch;
     margin: 16px 16px 0px 16px;
+    overflow: hidden;
 }
 
 .campaign-basic-details {
     margin: 4px 0px 0px 16px;
-}
-
-.quick-link {
-    width: 549px;
-    height: 20px;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
-    letter-spacing: 0.5px;
-    color: #464646;
-    flex: none;
-    align-self: stretch;
-    margin: 16px 16px
 }
 
 .button-float {
@@ -64,7 +53,6 @@
 }
 
 .campaign-tabs {
-    width: 765px;
     background: #FFFFFF;
     box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
     border-radius: 2px;
@@ -79,12 +67,10 @@
 .campaign-details {
     padding-left: 10px;
     padding-right: 10px;
-    display: flex;
 }
 
 .similar-category-campaign-list {
     padding: 10px 0px 0px 10px;
-    width: 380px;
 }
 
 .date-details {
@@ -112,13 +98,19 @@
     border-radius: 2px;
     color: #3F51D5;
     margin-top: 8px;
-    width: 459px;
     height: 36px;
+    width: 100%;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    width: fill-available;
 }
 
 .affiliate-link-area {
     border: none;
-    width: 445px;
+     width: 100%;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    width: fill-available;
     height: 20px;
     resize: none;
     overflow: hidden;
@@ -204,7 +196,6 @@
         height: 184px;
     }
     .campaign-name {
-        width: 206px;
         height: 76px;
     }
     .preview-link {

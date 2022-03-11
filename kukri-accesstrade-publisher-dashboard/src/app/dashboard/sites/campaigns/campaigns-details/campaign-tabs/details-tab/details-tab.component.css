@@ -7,7 +7,6 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 16px;
-    width: 765px;
     left: 0px;
     top: 50px;
     background: #FFFFFF;
@@ -18,7 +17,6 @@
 }
 
 .details-label {
-    width: 733px;
     height: 20px;
     left: 16px;
     top: 16px;
@@ -41,7 +39,6 @@
 }
 
 .details-sub-label {
-    width: 211px;
     height: 20px;
 }
 
@@ -59,7 +56,6 @@
 
 .campaign-description {
     position: static;
-    width: 733px;
     height: 120px;
     left: 16px;
     top: 140px;
@@ -91,13 +87,7 @@
 }
 
 .conversion-details {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
     padding: 16px;
-    width: 765px;
-    height: 340px;
-    left: 0px;
     top: 366px;
     background: #FFFFFF;
     flex: none;
@@ -107,7 +97,6 @@
 }
 
 .conversion-details-label {
-    width: 341.5px;
     height: 20px;
 }
 
@@ -123,7 +112,6 @@
     flex-direction: column;
     align-items: flex-start;
     padding: 16px;
-    width: 765px;
     left: 0px;
     top: 706px;
     background: #FFFFFF;
@@ -134,12 +122,10 @@
 }
 
 .reward-details-label {
-    width: 733px;
     height: 20px;
 }
 
 .reward-list {
-    width: 723px;
     height: 80px;
     left: 10px;
     overflow: hidden;
@@ -148,12 +134,8 @@
     border: none;}
 
 .traffic-details {
-    display: flex;
-    flex-direction: column;
     align-items: flex-start;
     padding: 16px;
-    width: 765px;
-    height: 212px;
     left: 0px;
     top: 906px;
     background: #FFFFFF;
@@ -235,7 +217,7 @@ u {
     font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
-@media screen and (max-width: 991px) {
+@media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
         width: 100%
@@ -263,9 +245,6 @@ u {
         display: block;
         width: 100%;
         height: fit-content;
-    }
-    .conversion-details-label {
-        width: 163px
     }
     .reward-details {
         display: block;

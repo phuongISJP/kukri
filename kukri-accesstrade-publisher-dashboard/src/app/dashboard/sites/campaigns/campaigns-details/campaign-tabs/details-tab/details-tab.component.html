@@ -45,19 +45,15 @@
   <div class="pd20">
     <div class="display-flex flex-wrap">
       <div class="col-md-6 col-xs-6 pd0">
-        <div class="conversion-details-label text-font-bold">{{"Conversion
-          Window" | translate}}</div>
+        <div class="conversion-details-label text-font-bold">{{"Conversion Window" | translate}}</div>
         <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{conversionWindow
-          }}</div>
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{conversionWindow}}</div>
       </div>
       <div class="col-md-6 col-xs-6 pd0">
         <div class="campaign-details-lable-padding">
-          <div class="conversion-details-label text-font-bold">{{"Validation
-            Term" | translate}}</div>
+          <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
           <div
-            class="conversion-details-label pd4 text-font-normal height-fit-content">{{validationTerm
-            }}</div>
+            class="conversion-details-label pd4 text-font-normal height-fit-content">{{validationTerm}}</div>
         </div>
       </div>
     </div>
@@ -109,7 +105,7 @@
   [class.expand]="showFullCountries">
   <div class="details-label text-font-normal">{{"Traffic" | translate}}</div>
   <div class="pd20">
-    <div class="display-flex">
+    <div >
       <div class ="col-md-4 col-xs-6">
         <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
         <div class="pd4 traffic-details-label text-font-normal">
@@ -127,7 +123,7 @@
         </div>
       </div>
 <div class ="col-md-4 col-xs-6">
-      <div class="campaign-details-lable-padding">
+      <div>
         <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
         <div class="pd4 text-font-normal">
           <div *ngFor="let targetDevice of targetDevices">
@@ -140,7 +136,7 @@
       </div>
       </div>
 <div class ="col-md-4 col-xs-6">
-      <div class="campaign-details-lable-padding smartphone-padding">
+      <div>
         <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
         <div class="countries-lable" [class.expand]="showFullCountries">
           <div class="pd4 text-font-normal">
