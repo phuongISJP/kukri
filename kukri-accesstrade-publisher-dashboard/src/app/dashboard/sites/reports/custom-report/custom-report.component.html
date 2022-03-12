@@ -97,7 +97,7 @@
         </div>
       </form>
     </div>
-    <div class="panel-body table-responsive scroll-y-auto-xs">
+    <div *ngIf="isDisplaySearchResult" class="panel-body table-responsive scroll-y-auto-xs">
       <div *ngIf="customReport && customReport.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">

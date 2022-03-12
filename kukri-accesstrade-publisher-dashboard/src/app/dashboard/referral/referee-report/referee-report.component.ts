@@ -44,7 +44,6 @@ import {
 import { DateBasedReportComponent } from '../../sites/reports/date-based-report.component';
 
 import { TranslateService } from '@ngx-translate/core';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
     templateUrl: 'referee-report.component.html',
@@ -94,8 +93,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         protected localizationService: LocalizationService,
         protected fileService: FileService,
         protected countryService: CountryService,
-        protected publisherAccountService: PublisherAccountService,
-        private deviceDetectorService: DeviceDetectorService ) {
+        protected publisherAccountService: PublisherAccountService ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
 
         this.chartMajorAxis = reportColumnName[reportColumnName.campaignDisplayedName];
@@ -116,7 +114,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new RefereeReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     initRefereeRegistrationDateRangePicker( fromDate: string, toDate: string ) {

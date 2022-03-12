@@ -36,7 +36,6 @@ import {
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 import { BaseReport } from '../../../../shared/models/reports/base-report.model';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
     templateUrl: 'custom-report.component.html'
@@ -45,6 +44,7 @@ import { DeviceDetectorService } from 'ngx-device-detector';
 export class CustomReportComponent extends DateBasedReportComponent {
     conditions: CustomReportConditions;
     periodBase = periodBase;
+    isDisplaySearchResult: boolean;
 
     // Google charts table
     report: CustomReport[];
@@ -72,7 +72,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
         dateRangePickerService: DateRangePickerService,
         momentService: MomentService,
         private translateService: TranslateService,
-        private deviceDetectorService: DeviceDetectorService,
         protected googleChartsService: GoogleChartsService,
         protected reportService: ReportService,
         protected localizationService: LocalizationService,
@@ -100,7 +99,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CustomReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -120,6 +119,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
             this.chartSeriesNames = customReportChartSeriesNames;

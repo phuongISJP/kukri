@@ -1,12 +1,11 @@
 import { UnescapePipe } from './../../../../shared/pipes/common/unescape.pipe';
 import { LocalizationService } from './../../../../shared/services/common/localization.service';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { CampaignService, FileService, SiteService, VoucherService } from 'src/app/shared';
+import { CampaignService, FileService, GoogleChartsService, SiteService, VoucherService } from 'src/app/shared';
 import { Promo, PromoCategory, promoCSVColumnNames, VoucherConditions, VoucherType, promoCSVFields } from './../../../../shared/models/voucher/voucher.model';
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Item, ItemGroup, localStorageName } from 'src/app';
 import { maxRecordPerPage } from 'src/app/shared/constants/voucher/voucher';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 const maxNumberOfDocuments = 500;
 const startIndexInit = 1;
@@ -57,7 +56,7 @@ export class VouchersComponent implements OnInit {
         private ngNavigatorShareService: NgNavigatorShareService,
         private fileService: FileService,
         private localizationService: LocalizationService,
-        private deviceDetectorService: DeviceDetectorService
+        private googleChartsService: GoogleChartsService
     ) { }
 
     ngOnInit() {
@@ -71,7 +70,7 @@ export class VouchersComponent implements OnInit {
 
     initConditions() {
         this.conditions = new VoucherConditions();
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     loadConditions( localStorageName: string ) {

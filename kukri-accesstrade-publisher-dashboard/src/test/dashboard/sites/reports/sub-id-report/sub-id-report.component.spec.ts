@@ -19,7 +19,6 @@ import { SubIdReportComponent } from "src/app/dashboard/sites/reports/sub-id-rep
 import { TranslateService } from "@ngx-translate/core";
 import { SubIdReport } from "src/app/shared/models/reports/sub-report/sub-id-report.model";
 import { SubIdReportConditions } from "src/app/shared/models/reports/sub-report/sub-id-report-conditions.model";
-import { DeviceDetectorService } from "ngx-device-detector";
 class MockCreativeService {
 
 }
@@ -45,6 +44,7 @@ class MockGoogleChartsService {
     jsonArrayToDataTable( jsonArray: any[], columnNames: string[] ): any[][]{
         return [];
     }
+    isSmartPhoneWidth() { }
 }
 class MockReportService {
     getSubIdReport() { }
@@ -83,11 +83,6 @@ class MockPublisherAccountService {
     }
 }
 
-class MockDeviceDetectorService {
-    isMobile() {
-    }
-}
-
 describe('Test SubIdReportComponent: ', () => {
     let underTest: SubIdReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -102,7 +97,6 @@ describe('Test SubIdReportComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     let mockTranslateService: MockTranslateService = new MockTranslateService();
-    let mockDeviceDetectorService: MockDeviceDetectorService = new MockDeviceDetectorService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -118,13 +112,12 @@ describe('Test SubIdReportComponent: ', () => {
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: DeviceDetectorService, useValue: mockDeviceDetectorService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         });
     });
 
-    beforeEach(inject([CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService, DeviceDetectorService],
+    beforeEach(inject([CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, TranslateService],
         (creativeService: CreativeService,
             siteService: SiteService,
             campaignService: CampaignService,
@@ -136,8 +129,7 @@ describe('Test SubIdReportComponent: ', () => {
             fileService: FileService,
             countryService: CountryService,
             publisherAccountService: PublisherAccountService,
-            translateService: TranslateService,
-            deviceDetectorService: DeviceDetectorService
+            translateService: TranslateService
         ) => {
             underTest = new SubIdReportComponent(
                 dateRangePickerService,
@@ -146,7 +138,6 @@ describe('Test SubIdReportComponent: ', () => {
                 campaignService,
                 creativeService,
                 translateService,
-                deviceDetectorService,
                 googleChartsService,
                 reportService,
                 localizationService,
@@ -166,6 +157,7 @@ describe('Test SubIdReportComponent: ', () => {
         getDateDaysBeforeBySpyOn.withArgs( prieodFromDate ).and.returnValue( fromDate );
         getDateDaysBeforeBySpyOn.withArgs( prieodToDate ).and.returnValue( toDate );
         const conditions = new SubIdReportConditions(fromDate, toDate);
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -176,6 +168,7 @@ describe('Test SubIdReportComponent: ', () => {
 
         expect(mockMomentService.getDateDaysBefore).toHaveBeenCalled();
         expect(underTest.conditions).toEqual(conditions);
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it('Method ngOnInit SHOULD set report items WHEN called', () => {

@@ -1,11 +1,10 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService, CampaignTabService, PublisherAccountService } from 'src/app';
+import { CampaignService, SiteService, CampaignTabService, PublisherAccountService, GoogleChartsService } from 'src/app';
 import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
 import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
 import { Campaign, Item } from 'src/app';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 class MockCampaignService {
     listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
@@ -67,9 +66,9 @@ class MockSiteService {
 class MockCampaignTabService {
 }
 
-class MockDeviceDetectorService {
-    isMobile() {
-    }
+class MockGoogleChartsService {
+  isSmartPhoneWidth() {
+  }
 }
 
 describe('CampaignsListingComponent', () => {
@@ -77,10 +76,10 @@ describe('CampaignsListingComponent', () => {
 
   const mockCampaignService = new MockCampaignService();
   const mockSiteService = new MockSiteService();
-  const mockDeviceDetectorService = new MockDeviceDetectorService();
   const mockCampaignTabService = new MockCampaignTabService();
   const mockLocalStorageService = new MockLocalStorageService();
   const mockPublisherAccountService = new MockPublisherAccountService();
+  const mockGoogleChartsService = new MockGoogleChartsService();
 
   const rejectedCampaignId: number = 66;
   const rejectedCampaignName: string = "Test campaign 66";
@@ -99,7 +98,7 @@ describe('CampaignsListingComponent', () => {
       providers: [
         { provide: CampaignService, useValue: mockCampaignService },
         { provide: SiteService, useValue: mockSiteService },
-        { provide: DeviceDetectorService, useValue: mockDeviceDetectorService },
+        { provide: GoogleChartsService, useValue: mockGoogleChartsService },
         { provide: CampaignTabService, useValue: mockCampaignTabService },
         { provide: LocalStorageService, useValue: mockLocalStorageService },
         { provide: PublisherAccountService, useValue: mockPublisherAccountService }
@@ -107,17 +106,17 @@ describe('CampaignsListingComponent', () => {
     });
   });
 
-  beforeEach( inject( [CampaignService, SiteService, DeviceDetectorService, CampaignTabService, LocalStorageService, PublisherAccountService],
+  beforeEach( inject( [CampaignService, SiteService, GoogleChartsService, CampaignTabService, LocalStorageService, PublisherAccountService],
       ( campaignService: CampaignService,
           siteService: SiteService,
-          deviceDetectorService: DeviceDetectorService,
+          googleChartsService: GoogleChartsService,
           campaignTabService: CampaignTabService,
           localStorageService: LocalStorageService,
           publisherAccountService: PublisherAccountService ) => {
           underTest = new CampaignsListingComponent(
               campaignService,
               siteService,
-              deviceDetectorService,
+              googleChartsService,
               campaignTabService,
               localStorageService,
               publisherAccountService );
@@ -156,7 +155,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( appliedCampaigns ) );
-      spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
+      spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
@@ -210,7 +209,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( appliedCampaigns ) );
-      spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
+      spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();

@@ -38,7 +38,6 @@ import {
     SiteService,
     PublisherAccountService,
 } from "../../../../app/shared/services";
-import { DeviceDetectorService } from "ngx-device-detector";
 
 class MockCreativeService {}
 
@@ -71,6 +70,9 @@ class MockGoogleChartsService {
 
     getBarChartOptions( report: any[], chartMajorAxis: string, chartSeriesName: string, isColumnPercentageType: boolean, maxBarNumber: number ) {
         return null;
+    }
+
+    isSmartPhoneWidth() {
     }
 }
 
@@ -114,11 +116,6 @@ class MockPublisherAccountService {
     }
 }
 
-class MockDeviceDetectorService {
-    isMobile() {
-    }
-}
-
 describe( 'Test RefereeReportComponent: ', () => {
     let underTest: RefereeReportComponent;
 
@@ -135,7 +132,6 @@ describe( 'Test RefereeReportComponent: ', () => {
     let mockActivatedRoute = new MockActivatedRoute();
     let mockTranslateService = new MockTranslateService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
-    let mockDeviceDetectorService: MockDeviceDetectorService = new MockDeviceDetectorService();
 
     const totalClicksCount: number = 11;
     const totalConversionsCount: number = 22;
@@ -159,13 +155,12 @@ describe( 'Test RefereeReportComponent: ', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: DeviceDetectorService, useValue: mockDeviceDetectorService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService, PublisherAccountService, DeviceDetectorService],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReportService, LocalizationService, FileService, CountryService, ActivatedRoute, TranslateService, PublisherAccountService],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -178,8 +173,7 @@ describe( 'Test RefereeReportComponent: ', () => {
           countryService: CountryService,
           activatedRoute: ActivatedRoute,
           translateService: TranslateService,
-          publisherAccountService: PublisherAccountService,
-          deviceDetectorService: DeviceDetectorService) => {
+          publisherAccountService: PublisherAccountService) => {
             underTest = new RefereeReportComponent(
                 dateRangePickerService,
                 momentService,
@@ -192,8 +186,7 @@ describe( 'Test RefereeReportComponent: ', () => {
                 localizationService,
                 fileService,
                 countryService,
-                publisherAccountService,
-                deviceDetectorService );
+                publisherAccountService );
         } ) );
 
     it( 'Method initConditions SHOULD set value to from date and to date WHEN called', () => {
@@ -202,7 +195,7 @@ describe( 'Test RefereeReportComponent: ', () => {
         const toDate = '2020-01-19';
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
         spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
-        spyOn( mockDeviceDetectorService, 'isMobile' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();

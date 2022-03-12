@@ -36,7 +36,6 @@ import {
 } from '../../../../shared/services';
 import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
     templateUrl: 'monthly-report.component.html'
@@ -45,6 +44,8 @@ import { DeviceDetectorService } from 'ngx-device-detector';
 export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
     periodBase = periodBase;
+    isDisplaySearchResult: boolean;
+
     // Google charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
@@ -70,7 +71,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
          dateRangePickerService: DateRangePickerService,
          momentService: MomentService,
          private translateService: TranslateService,
-         private deviceDetectorService: DeviceDetectorService,
          protected googleChartsService: GoogleChartsService,
          protected reportService: ReportService,
          protected localizationService: LocalizationService,
@@ -98,7 +98,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
         this.conditions = new MonthlyReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -118,6 +118,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;

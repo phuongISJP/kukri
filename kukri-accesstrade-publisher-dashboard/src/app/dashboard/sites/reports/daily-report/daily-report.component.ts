@@ -36,7 +36,6 @@ import {
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
 templateUrl: 'daily-report.component.html'
@@ -46,6 +45,8 @@ export class DailyReportComponent extends DateBasedReportComponent {
     periodBase = periodBase;
     dailyReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
+    isDisplaySearchResult: boolean;
+
     // Google charts table
     report: DailyReport[];
     bothReportAndComparedReport: DailyReport[];
@@ -63,12 +64,11 @@ export class DailyReportComponent extends DateBasedReportComponent {
     chartOptions: GoogleTableOptions;
     currentTablePageSize: number;
     constructor( creativeService: CreativeService,
-                 siteService: SiteService,
-                 campaignService: CampaignService,
+        siteService: SiteService,
+        campaignService: CampaignService,
                  dateRangePickerService: DateRangePickerService,
                  momentService: MomentService,
                  private translateService: TranslateService,
-                 private deviceDetectorService: DeviceDetectorService,
                  protected googleChartsService: GoogleChartsService,
                  protected reportService: ReportService,
                  protected localizationService: LocalizationService,
@@ -96,7 +96,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -116,6 +116,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.dailyReportTableColumnNames = dailyReportTableColumnNamesByConfirmationDate;
             this.chartSeriesName = reportColumnName[reportColumnName.conversions];

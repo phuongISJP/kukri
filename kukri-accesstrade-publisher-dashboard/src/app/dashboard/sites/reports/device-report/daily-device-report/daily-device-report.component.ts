@@ -31,7 +31,6 @@ import {
 import { DateBasedReportComponent } from '../../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 import { periodBase } from '../../../../../shared/constants/reports/report-conditions';
-import { DeviceDetectorService } from 'ngx-device-detector';
 
 @Component( {
     templateUrl: 'daily-device-report.component.html'
@@ -40,6 +39,7 @@ import { DeviceDetectorService } from 'ngx-device-detector';
 export class DailyDeviceReportComponent extends DateBasedReportComponent {
     conditions: DailyDeviceReportConditions;
     periodBase = periodBase;
+    isDisplaySearchResult: boolean;
 
     // Goolge charts table
     report: DailyDeviceReport[];
@@ -62,7 +62,6 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
                  dateRangePickerService: DateRangePickerService,
                  momentService: MomentService,
                  private translate: TranslateService,
-                 private deviceDetectorService: DeviceDetectorService,
                  protected googleChartsService: GoogleChartsService,
                  protected reportService: ReportService,
                  protected localizationService: LocalizationService,
@@ -101,7 +100,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
@@ -111,6 +110,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
             this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
             this.chartSeriesNames = dailyDeviceReportChartSeriesNames;

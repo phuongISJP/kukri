@@ -6,8 +6,7 @@ import {
     campaignGroupName,
     campaignTab,
     campaignTabDescription,
-    campaignTabName,
-    onboardingStatus
+    campaignTabName
 } from '../../../../shared/constants';
 import {
     Campaign,
@@ -16,13 +15,13 @@ import {
 } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { DeviceDetectorService } from 'ngx-device-detector';
 import {
     CampaignService,
     SiteService,
     CampaignTabService,
     LocalStorageService,
-    PublisherAccountService
+    PublisherAccountService,
+    GoogleChartsService
 } from '../../../../shared/services';
 
 @Component( {
@@ -79,7 +78,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
-        private deviceDetectorService: DeviceDetectorService,
+        private googleChartsService: GoogleChartsService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
@@ -89,7 +88,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
-        this.isSearchingConditionExpanded = !this.deviceDetectorService.isMobile();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.setCurrency();
         forkJoin( [
             this.campaignService.listFastestGrowingCampaigns( this.siteId ),
