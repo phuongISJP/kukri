@@ -6,7 +6,8 @@ import { Observable, of } from "rxjs";
 import {
     CampaignService,
     FileService,
-    SiteService
+    SiteService,
+    GoogleChartsService
 } from "../../../../../app/shared/services";
 import { LocalizationService, localStorageName, VoucherService } from "../../../../../app/shared";
 import { NgNavigatorShareService } from 'ng-navigator-share';
@@ -50,6 +51,13 @@ class MockVoucherService {
         return null;
     }
 }
+
+class MockGoogleChartsService {
+    isSmartPhoneWidth() {
+    }
+}
+
+
 describe( 'VouchersComponent Test: ', () => {
     let underTest: VouchersComponent;
     let mockCampaignService: MockCampaignService = new MockCampaignService();
@@ -58,6 +66,7 @@ describe( 'VouchersComponent Test: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
     let mockVoucherService: MockVoucherService = new MockVoucherService();
+    let mockGoogleChartsService: MockGoogleChartsService = new MockGoogleChartsService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -67,25 +76,28 @@ describe( 'VouchersComponent Test: ', () => {
                 { provide: VoucherService, useValue: mockVoucherService },
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
                 { provide: FileService, useValue: mockFileService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: GoogleChartsService, useValue: mockGoogleChartsService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService],
+    beforeEach( inject( [CampaignService, SiteService, VoucherService, NgNavigatorShareService, FileService, LocalizationService, GoogleChartsService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             voucherService: VoucherService,
             ngNavigatorShareService: NgNavigatorShareService,
             fileService: FileService,
-            localizationService: LocalizationService
+            localizationService: LocalizationService,
+            googleChartsService: GoogleChartsService
         ) => {
             underTest = new VouchersComponent( campaignService,
                 siteService,
                 voucherService,
                 ngNavigatorShareService,
                 fileService,
-                localizationService );
+                localizationService,
+                googleChartsService );
         } ) );
 
     it( 'Method ngOnInit SHOULD load all data WHEN called', () => {
@@ -111,12 +123,14 @@ describe( 'VouchersComponent Test: ', () => {
         // given
         underTest.conditions = null;
         const conditions = new VoucherConditions();
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
 
         // then
         expect( underTest.conditions ).toEqual( conditions );
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     } );
 
     it( 'Method loadCampaigns SHOULD set campaign for selector WHEN called', () => {

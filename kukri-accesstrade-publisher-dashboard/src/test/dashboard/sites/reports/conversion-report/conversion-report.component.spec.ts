@@ -22,7 +22,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { localStorageName } from "../../../../../app/shared/";
+import { localStorageName, defaultPeriodForDailyReport } from "../../../../../app/shared/";
 
 class MockCreativeService {
 
@@ -55,10 +55,17 @@ class MockMomentService {
     getEndDateOfMonthByGivenDate() {
 
     }
+
+    getDateDaysBefore() {
+    }
+
+    getDateToday() {
+    }
 }
 
 class MockGoogleChartsService {
-
+    isSmartPhoneWidth() {
+    }
 }
 
 class MockReportService {
@@ -92,10 +99,6 @@ class MockReferralService {
     findReferralCampaignId(): Observable<any> {
         return null;
     }
-}
-
-class MockActivatedRoute {
-
 }
 
 class MockPublisherAccountService{
@@ -520,6 +523,26 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.conditions );
         expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
+    });
+
+    it('Method initConditions SHOULD set correct value WHEN called', () => {
+        // given
+        const fromDate = '2020-01-18';
+        const toDate = '2020-01-19';
+        spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect( fromDate ).toBe( underTest.conditions.fromDate );
+        expect( toDate ).toBe( underTest.conditions.toDate );
+
+        expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
+        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     function createConversion( reward: number ): ConversionReport {

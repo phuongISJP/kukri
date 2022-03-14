@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService, CampaignTabService, PublisherAccountService } from 'src/app';
+import { CampaignService, SiteService, CampaignTabService, PublisherAccountService, GoogleChartsService } from 'src/app';
 import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
 import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
 import { Campaign, Item } from 'src/app';
@@ -64,7 +64,12 @@ class MockSiteService {
 }
 
 class MockCampaignTabService {
+}
+
+class MockGoogleChartsService {
+  isSmartPhoneWidth() {
   }
+}
 
 describe('CampaignsListingComponent', () => {
   let underTest: CampaignsListingComponent;
@@ -74,6 +79,7 @@ describe('CampaignsListingComponent', () => {
   const mockCampaignTabService = new MockCampaignTabService();
   const mockLocalStorageService = new MockLocalStorageService();
   const mockPublisherAccountService = new MockPublisherAccountService();
+  const mockGoogleChartsService = new MockGoogleChartsService();
 
   const rejectedCampaignId: number = 66;
   const rejectedCampaignName: string = "Test campaign 66";
@@ -92,6 +98,7 @@ describe('CampaignsListingComponent', () => {
       providers: [
         { provide: CampaignService, useValue: mockCampaignService },
         { provide: SiteService, useValue: mockSiteService },
+        { provide: GoogleChartsService, useValue: mockGoogleChartsService },
         { provide: CampaignTabService, useValue: mockCampaignTabService },
         { provide: LocalStorageService, useValue: mockLocalStorageService },
         { provide: PublisherAccountService, useValue: mockPublisherAccountService }
@@ -99,15 +106,17 @@ describe('CampaignsListingComponent', () => {
     });
   });
 
-  beforeEach( inject( [CampaignService, SiteService, CampaignTabService, LocalStorageService, PublisherAccountService],
+  beforeEach( inject( [CampaignService, SiteService, GoogleChartsService, CampaignTabService, LocalStorageService, PublisherAccountService],
       ( campaignService: CampaignService,
           siteService: SiteService,
+          googleChartsService: GoogleChartsService,
           campaignTabService: CampaignTabService,
           localStorageService: LocalStorageService,
           publisherAccountService: PublisherAccountService ) => {
           underTest = new CampaignsListingComponent(
               campaignService,
               siteService,
+              googleChartsService,
               campaignTabService,
               localStorageService,
               publisherAccountService );
@@ -146,6 +155,8 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( appliedCampaigns ) );
+      spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
+
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -168,6 +179,7 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.isFailed ).toBe( false );
       expect( underTest.rejectedCampaigns ).toEqual( expectedRejectedCampaigns );
       expect( underTest.appliedCampaigns ).toEqual( expectedAppliedCampaigns );
+      expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
   });
 
   it( 'Method ngOnInit SHOULD set true on failed WHEN error occurred', () => {
@@ -197,6 +209,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAppliedCampaigns' ).and.returnValue( Observable.of( appliedCampaigns ) );
+      spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
@@ -216,6 +229,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listAppliedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( underTest.isLoading ).toBe( false );
       expect( underTest.isFailed ).toBe( true );
+      expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
   });
 
   it( 'Method confirmApplications SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {

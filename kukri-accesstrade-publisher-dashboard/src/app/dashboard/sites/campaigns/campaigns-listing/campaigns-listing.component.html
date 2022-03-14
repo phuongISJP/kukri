@@ -1,39 +1,45 @@
 <div class="col-md-12">
     <div class="panel pd10">
         <div>
-            <h4 class="mb5">{{"Campaigns" | translate | uppercase}}</h4>
+            <h4 class="col-xs-11 d-inline-block mb5">{{"Campaigns" | translate | uppercase}}</h4>
+            <div class="col-xs-1 display-mobile-only mt5">
+                <a (click)="isSearchingConditionExpanded = !isSearchingConditionExpanded;" class="icon-font24 ion" [class.ion-search]="!isSearchingConditionExpanded" [class.ion-android-close]="isSearchingConditionExpanded"></a>
+            </div>
         </div>
+        <br>
         <hr>
-        <form role="form" class="form-horizontal ng-pristine ng-valid">
-            <div class="row form-group">
-                <div class="col-md-11 p0-xs">
+        <div *ngIf="isSearchingConditionExpanded">
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row form-group">
                     <div class="col-md-11 p0-xs">
-                        <div class="col-md-3">
-                            <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control">
-                                <div class="input-group" style="width: 100%">
-                                    <input type="text" name="keyword" placeholder="{{'Keyword' | translate}}" class="ui-select-search form-control ng-untouched ng-pristine ng-valid" style="padding-left: 10px; min-height: 35px;">
+                        <div class="col-md-11 p0-xs">
+                            <div class="col-md-3">
+                                <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control">
+                                    <div class="input-group" style="width: 100%">
+                                        <input type="text" name="keyword" placeholder="{{'Keyword' | translate}}" class="ui-select-search form-control ng-untouched ng-pristine ng-valid" style="padding-left: 10px; min-height: 35px;">
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div class="col-md-3">
-                            <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
-                                    [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
-                        </div>
-                        <div class="col-md-3">
-                            <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"
-                                    [selectorName]="'Types'" [itemGroups]="campaignTypes" [placeHolder]="'All Types'" (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
-                        </div>
-                        <div class="col-md-3">
-                            <search-checkbox name="countries" [selectedItemGroup]="selectedCountries.slice()" [elementId]="'countries'"
-                                    [selectorName]="'Countries'" [itemGroups]="countries" [placeHolder]="'All Countries'" (onItemChanged)="onCountryChanged($event)"></search-checkbox>
+                            <div class="col-md-3">
+                                <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
+                                        [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
+                            </div>
+                            <div class="col-md-3">
+                                <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"
+                                        [selectorName]="'Types'" [itemGroups]="campaignTypes" [placeHolder]="'All Types'" (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
+                            </div>
+                            <div class="col-md-3">
+                                <search-checkbox name="countries" [selectedItemGroup]="selectedCountries.slice()" [elementId]="'countries'"
+                                        [selectorName]="'Countries'" [itemGroups]="countries" [placeHolder]="'All Countries'" (onItemChanged)="onCountryChanged($event)"></search-checkbox>
+                            </div>
                         </div>
                     </div>
+                    <div class="col-md-1 mt20-xs">
+                        <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
+                    </div>
                 </div>
-                <div class="col-md-1 mt20-xs">
-                    <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>
-                </div>
-            </div>
-        </form>
+            </form>
+        </div>
     </div>
 </div>
 <div class="col-md-12 mt10">

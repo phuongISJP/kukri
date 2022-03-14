@@ -6,8 +6,7 @@ import {
     campaignGroupName,
     campaignTab,
     campaignTabDescription,
-    campaignTabName,
-    onboardingStatus
+    campaignTabName
 } from '../../../../shared/constants';
 import {
     Campaign,
@@ -21,7 +20,8 @@ import {
     SiteService,
     CampaignTabService,
     LocalStorageService,
-    PublisherAccountService
+    PublisherAccountService,
+    GoogleChartsService
 } from '../../../../shared/services';
 
 @Component( {
@@ -35,7 +35,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     keyword: string;
     isLoading: boolean;
     isFailed: boolean;
-
+    isSearchingConditionExpanded: boolean;
     fastestGrowingCampaigns: Campaign[];
     topCampaigns: Campaign[];
     pausedCampaigns: Campaign[];
@@ -78,6 +78,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
+        private googleChartsService: GoogleChartsService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
         protected publisherAccountService: PublisherAccountService ) {
@@ -87,6 +88,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     ngOnInit() {
         this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.setCurrency();
         forkJoin( [
             this.campaignService.listFastestGrowingCampaigns( this.siteId ),
