@@ -5,6 +5,8 @@ export class CampaignClosureSummary {
     public publisherReward: number;
     public conversions: number;
     public transactionItems: number;
+    public currency: string;
+    public loadedTime: string;
 
     constructor() {
         this.totalCampaigns = 0;
@@ -13,5 +15,7 @@ export class CampaignClosureSummary {
         this.publisherReward = 0;
         this.conversions = 0;
         this.transactionItems = 0;
+        this.currency = '';
+        this.loadedTime = '';
     }
 }
