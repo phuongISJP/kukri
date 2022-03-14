@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { Campaign, Item, ItemGroup } from '../../../../../../shared/models';
+import { Campaign, Item, ItemGroup, Reward } from '../../../../../../shared/models';
 import { affiliationStatus, rewardType } from '../../../../../../shared/constants';
 
 @Component({
@@ -31,7 +31,7 @@ export class DetailsTabComponent {
 
     isCampaignTerminated = false;
     subCategories = [new Item( 'Sports / Gadgets / Fashion', 1 )];
-
+    subRewards = ['Sports(~2%)','Gadget(0.5%)', 'Fashion(2%)', 'Fashion1(2%)','Sports1(~2%)','Gadget1(0.5%)'];
     constructor() { }
 
     ngOnInit() {

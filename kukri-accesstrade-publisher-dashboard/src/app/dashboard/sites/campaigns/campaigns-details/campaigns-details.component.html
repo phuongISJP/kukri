@@ -17,7 +17,7 @@
 </div>
 
 <div class="col-md-12 campaign-details">
-  <div class="col-md-8 col-xs-12 pd0">
+  <div class="col-md-8 col-xs-12 pd0 pt10">
     <div class="campaign-header">
       <div class="campaign-logo">
         <a href="javascript:void(0)">
@@ -50,14 +50,14 @@
           </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.applying && originTab!=='Terminated'">
             <div class="date-details">
-              <div>{{"Applied On" | translate}}:</div>
+              <div class="text-font-bold">{{"Applied On" | translate}}:</div>
               <div>{{campaign.appliedDate| customDate: datePipeDateFormat}}</div>
             </div>
           </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.rejected && originTab!=='Terminated'">
             <div class="date-details">
               <div>
-                <div>{{"Rejected On" | translate}}:</div>
+                <div class="text-font-bold">{{"Rejected On" | translate}}:</div>
                 <div>{{campaign.rejectedDate| customDate: datePipeDateFormat}}</div>
               </div>
             </div>
@@ -69,7 +69,7 @@
           <div class="terminated-campaign">
             <div class="date-details">
               <div>
-                <div>{{"Terminated On" | translate}}:</div>
+                <div class="text-font-bold">{{"Terminated On" | translate}}:</div>
                 <div>{{campaign.endDate| customDate: datePipeDateFormat}}</div>
               </div>
             </div>

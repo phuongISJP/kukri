@@ -126,12 +126,14 @@
 }
 
 .reward-list {
-    height: 80px;
+    height: 20px;
     left: 10px;
     overflow: hidden;
     padding: 0px;
     background-color: inherit;
-    border: none;}
+    border: none;
+    margin: 0px;
+}
 
 .traffic-details {
     align-items: flex-start;
@@ -172,7 +174,7 @@
 }
 
 u {
-  color: red;
+  color: #3F51B5;
 }
 
 .display-flex {
@@ -189,12 +191,7 @@ u {
 
 .countries-lable {
     overflow: hidden;
-    height: 100px;
-}
-
-.expand {
-  overflow: visible;
-  height: auto;
+    height: 120px;
 }
 
 .font-bold {
@@ -203,6 +200,7 @@ u {
 
 .sub-categories {
     padding-left: 20px;
+    color: #777777;
 }
 
 .device-names{
@@ -215,6 +213,28 @@ u {
 
 .roboto-font {
     font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.pl6 {
+    padding-left: 6px;
+}
+
+.traffic-restriction-options {
+    display: flex;
+    align-items: center;
+    padding-top: 4px
+}
+
+.sub-rewards {
+    overflow: hidden;
+    height: 88px;
+    padding-left: 20px;
+     color: #777777;
+}
+
+.expand {
+  overflow: visible;
+  height: auto;
 }
 
 @media screen and (max-width: 768px) {

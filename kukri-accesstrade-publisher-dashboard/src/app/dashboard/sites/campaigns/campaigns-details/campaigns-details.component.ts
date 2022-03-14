@@ -33,7 +33,7 @@ export class CampaignsDetailsComponent {
         this.campaign.url = 'https://www.interspace.ne.jp/';
         this.quickLinkUrl = 'https://st-tracker-id.asean-accesstrade.net/00690d000001?test=&test2=';
         this.campaign.displayDescription = this.getCampaignDescription();
-        this.campaign.defaultRewards = [new Reward( 'id', 'Sales', 2, null, rewardType.cpaSales, 'customerType', 'Existing', false ), new Reward( 'id2', 'Sports', 2, null, rewardType.cpaSales, '', '', false ), new Reward( 'id3', 'Gadget', 0.5, null, rewardType.cpaSales, '', '', true ), new Reward( 'id4', 'Fashion', 2, null, rewardType.cpaSales, '', '', true ), new Reward( 'id5', 'Fashion1', 2, null, rewardType.cpaSales, '', '', true )]
+        this.campaign.defaultRewards = [new Reward( 'id', 'Sales', 2, null, rewardType.cpaSales, 'customerType', 'Existing', false )]
         this.campaign.currency = 'IDR;'
         this.campaign.affiliationStatus = affiliationStatus.approved;
         this.updateTab();
