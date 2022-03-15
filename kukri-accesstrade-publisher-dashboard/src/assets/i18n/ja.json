@@ -717,7 +717,7 @@
   "Try it out": "やってみましょう",
 
   "Please confirm your email": "認証メールをご確認ください。",
-  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は<b>「リンクを再発行」</b>ボタンをクリックして再送信してください。</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</div><p>ご質問がある？<u><a href='{{supportPage}}'>こちらでお問い合わせください。</a></u></p>",
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は<b>「リンクを再発行」</b>ボタンをクリックして再送信してください。</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</div><p>ご質問がある？<b><u><a href='{{supportPage}}'>こちらでお問い合わせください。</a></u></b></p>",
 
   "Question": "質問",
   "How can we contact you?": "あなたへの連絡方法は？",

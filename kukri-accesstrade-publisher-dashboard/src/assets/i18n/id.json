@@ -717,7 +717,7 @@
   "Try it out": "Cobalah",
 
   "Please confirm your email": "Harap verifikasi email Anda",
-  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika anda masih belum mendapat email tersebut, silahkan klik tombol <b>Kirim Ulang Link Aktivasi</b> dibawah untuk kirim ulang email.</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</div><p>Perlu bantuan? <u><a href='{{supportPage}}'>Hubungi kami</a></u></p>",
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika anda masih belum mendapat email tersebut, silahkan klik tombol <b>Kirim Ulang Link Aktivasi</b> dibawah untuk kirim ulang email.</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</div><p>Perlu bantuan? <b><u><a href='{{supportPage}}'>Hubungi kami</a></u></b></p>",
 
   "Question": "Pertanyaan",
   "How can we contact you?": "Bagaimana kami menghubungi anda?",
