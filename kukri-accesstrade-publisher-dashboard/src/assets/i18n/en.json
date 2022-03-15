@@ -236,7 +236,7 @@
   "SALES_DATE": "Conversion Time",
   "SALES_LOG_STATUS": "Conversion Status",
   "SALES_REWARD": "Sales Reward",
-  "REWARD": "Reward",
+  "REWARD": "REWARD",
   "TOTAL_PRICE_REWARD": "Total Price Reward",
   "SEQ_NO": "Conversion ID",
   "TOTAL_PRICE": "Total Price",
@@ -859,5 +859,28 @@
   "The campaigns which have been paused":"The campaigns which have been paused",
   "Paused on":"Paused on",
   "The campaigns which have been terminated":"The campaigns which have been terminated",
-  "Terminated on":"Terminated on"
+  "Terminated on":"Terminated on",
+
+    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+   "Show More":"Show More",
+  "Show less":"Show less",
+  "Traffic":"TRAFFIC",
+  "Preview site":"Preview site",
+  "See all":"See all",
+  "CAMPAIGN":"CAMPAIGN",
+  "CONVERSION":"CONVERSION",
+  "Back to Recommended Campaigns":"Back to Recommended",
+  "Back to Available":"Back to Available",
+  "Back to Applied":"Back to Applied",
+  "Back to Affiliated":"Back to Affiiated",
+  "Back to Rejected":"Back to Rejected",
+  "Back to Paused":"Back to Paused",
+  "Back to Terminated":"Back to Terminated",
+  "Target Devices":"Target Devices",
+  "Target Countries":"Target Countries",
+  "Conversion Window":"Conversion Window",
+  "Validation Term":"Validation Term",
+  "Required Action":"Required Action",
+  "Reject Condition":"Reject Condition"
+  
 }

@@ -1,0 +1,234 @@
+.pd0 {
+    padding: 0px;
+}
+
+.pt10 {
+    padding-top: 10px;
+}
+
+.campaign-header {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    height: 140px;
+    background: #FFFFFF;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    flex: none;
+    align-self: stretch;
+    margin: 10px 0px;
+}
+
+.campaign-logo {
+    height: 76px;
+    margin: 32px 32px;
+}
+
+.vertical-line {
+    height: 140px;
+    left: 184px;
+    top: 140px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+}
+
+.campaign-name {
+    height: 38px;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 19px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    flex: none;
+    align-self: stretch;
+    margin: 16px 16px 0px 16px;
+    overflow: hidden;
+}
+
+.campaign-basic-details {
+    margin: 4px 0px 0px 16px;
+}
+
+.button-float {
+    float: right;
+    padding-right: 16px;
+    padding-bottom: 16px;
+}
+
+.campaign-tabs {
+    background: #FFFFFF;
+    box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+}
+
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.campaign-details {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.similar-category-campaign-list {
+    padding: 10px 0px 0px 10px;
+}
+
+.date-details {
+    height: 40px;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    align-items: center;
+    letter-spacing: 0.5px;
+    color: #464646;
+    margin-top: 8px;
+    float: left;
+}
+
+.display-flex {
+    display: flex;
+}
+
+.mt6 {
+    margin-top: 6px;
+}
+
+.affiliate-link-block {
+    border: 1px solid #E0E0E0;
+    border-radius: 2px;
+    color: #3F51D5;
+    margin-top: 8px;
+    height: 36px;
+    width: 100%;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    width: stretch;
+}
+
+.affiliate-link-area {
+    border: none;
+     width: 100%;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    width: stretch;
+    height: 20px;
+    resize: none;
+    overflow: hidden;
+    word-break: break-all;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px;
+}
+
+.link-copy-icon {
+    width: 24px;
+    height: 24px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 26px;
+    align-items: center;
+    text-align: center;
+    color: #555555;
+    margin: 6px;
+}
+
+.pd6 {
+   padding: 6px;
+}
+
+.back-to-block {
+    width: 100%;
+    height: 52px;
+    background: #FFFFFF;
+}
+
+.left-arrow-icon {
+    width: 24px;
+    height: 24px;
+    left: 4px;
+    top: 4px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 20px;
+    align-items: center;
+    text-align: center;
+    color: #464646;
+    margin: 14px 0px 14px 20px;
+}
+
+.text-font-normal {
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+    font-size: 14px;
+}
+
+.text-font-bold {
+    font-weight: bold;
+}
+
+.back-to-label {
+    height: 20px;
+    margin: 16px 0px 16px 8px;
+}
+
+.ft14 {
+    font-size: 14px;
+}
+
+.terminated-campaign{
+ padding-top: 32px;   
+}
+
+@media screen and (max-width: 768px) {
+    .campaign-header {
+        margin: 0px;
+        width: 100%;
+        height: 184px;
+    }
+    .campaign-details {
+        display: block;
+        padding: 0px;
+    }
+    .campaign-logo {
+        margin: 8px;
+    }
+    .vertical-line {
+        height: 184px;
+    }
+    .campaign-name {
+        height: 76px;
+    }
+    .preview-link {
+        font-size: 12px;
+    }
+    .button-float {
+        padding-top: 16px;
+        float: inherit;
+    }
+    .flex-container {
+        display: block;
+        width: 100%;
+    }
+    .similar-category-campaign-list {
+        padding: 20px 0px 0px 16px;
+        display: block;
+    }
+    .affiliate-link-block {
+        width: 118px;
+    }
+    .affiliate-link-area {
+        width: 102px;
+    }
+    
+.terminated-campaign {
+        padding: 16px 0px 16px 0px;
+    }}

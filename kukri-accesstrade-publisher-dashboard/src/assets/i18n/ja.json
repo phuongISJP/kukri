@@ -857,5 +857,27 @@
   "The campaigns which have been paused":"一時停止中のキャンペーン",
   "Paused on":"一時停止日",
   "The campaigns which have been terminated":"終了したキャンペーン",
-  "Terminated on":"終了日"
+  "Terminated on":"終了日",
+
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "Show More":"もっと見る",
+  "Show less":"閉じる",
+  "Traffic":"トラフィック",
+  "Preview site":"サイトプレビュー",
+  "See all":"もっと見る",
+  "CAMPAIGN":"キャンペーン",
+  "CONVERSION":"成果",
+  "Back to Recommended Campaigns":"おすすめキャンペーンへ戻る",
+  "Back to Available":"提携可能へ戻る",
+  "Back to Applied":"申請中へ戻る",
+  "Back to Affiliated":"提携済みへ戻る",
+  "Back to Rejected":"却下へ戻る",
+  "Back to Paused":"Pausedへ戻る",
+  "Back to Terminated":"Terminatedへ戻る",
+  "Target Devices":"対象デバイス",
+  "Target Countries":"対象国",
+  "Conversion Window":"成果発生期間",
+  "Validation Term":"承認期間",
+  "Required Action":"成果地点",
+  "Reject Condition":"却下理由"
 }

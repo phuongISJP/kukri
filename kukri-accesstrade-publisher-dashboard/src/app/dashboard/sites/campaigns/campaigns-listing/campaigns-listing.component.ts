@@ -23,6 +23,7 @@ import {
     LocalStorageService,
     PublisherAccountService
 } from '../../../../shared/services';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component( {
     selector: 'app-campaigns-listing',
@@ -75,12 +76,16 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     applyingCampaignIds: number[] = [];
     siteId: number
 
+    tab: string;
+
     constructor(
+        private router: Router,
         private campaignService: CampaignService,
         private siteService: SiteService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,
-        protected publisherAccountService: PublisherAccountService ) {
+        protected publisherAccountService: PublisherAccountService,
+        protected route: ActivatedRoute) {
         super( campaignTabService, localStorageService, publisherAccountService );
     }
 
@@ -127,6 +132,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.campaignTabDescription = campaignTabDescription.available;
                 this.pausedCampaigns.map(campaign => campaign.pausedDate =  new Date( '2018-02-09' ) );
                 this.initializeCampaigns();
+                this.updateTab();
                 this.isFailed = false;
                 this.isLoading = false;
             },
@@ -135,6 +141,17 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isLoading = false;
             }
         );
+    }
+
+    updateTab() {
+        this.route.params.subscribe( params => {
+            this.tab = params['tab'];
+            if ( this.tab ) {
+                if ( this.tab === campaignTabName.available ) {
+                    this.changeTab( campaignTabName.available );
+                }
+            }
+        });
     }
 
     countSelectedCheckBox( campaign: Campaign ) {

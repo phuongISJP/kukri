@@ -1,0 +1,57 @@
+<div class="display-flex">
+  <div class="more-in-label text-font-normal">
+    <p>More in Travel & Leisure</p>
+  </div>
+  <div class="text-font-normal see-all-label">
+    <a href="javascript:;"
+      [routerLink]="['/dashboard/sites/campaigns/listing', 'Available']">
+      {{"See all" | translate}}</a>
+  </div>
+  <div class="right-arrow-icon">
+    <i class="fa fa-arrow-right"></i>
+  </div>
+</div>
+<div class="col-md-12 col-xs-12 pd0">
+<div class="similar-category-campaigns">
+  <div class="col-md-12 col-xs-12 pd0" *ngFor="let campaign of similarCategoryCampaigs">
+    <div class="campaign-header">
+      <div class="campaign-logo">
+        <div class="visible-xs">
+          <a href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']">
+            <img src="{{campaign.imageUrl || noImagePath}}">
+          </a>
+        </div>
+        <div class="hidden-xs">
+          <a href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"
+            target="_blank"> <img
+            src="{{campaign.imageUrl || noImagePath}}">
+          </a>
+        </div>
+      </div>
+      <div class="vertical-line"></div>
+      <div>
+      <div class="text-font-normal campaign-name">
+        <div class="visible-xs">
+          <a class="campaign-name-color" href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"><div>{{campaign.name
+              | truncatePipe : 90}}</div> </a>
+        </div>
+        <div class="hidden-xs">
+          <a class="campaign-name-color" href="javascript:;"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"
+            target="_blank"><div>{{campaign.name |
+              truncatePipe : 90}}</div> </a>
+        </div>
+      </div>
+
+        <div class="text-font-normal reward-details-label">
+          <div class="reward-label">Reward</div>
+          <div class="text-font-normal reward-value">10%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>

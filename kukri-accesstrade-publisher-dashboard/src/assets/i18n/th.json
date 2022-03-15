@@ -858,5 +858,27 @@
   "The campaigns which have been paused":"แคมเปญที่หยุดชั่วคราว",
   "Paused on":"หยุดชั่วคราวเมื่อ",
   "The campaigns which have been terminated":"แคมเปญที่ถูกยกเลิก",
-  "Terminated on":"สิ้นสุดเมื่อ"
+  "Terminated on":"สิ้นสุดเมื่อ",
+
+  "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+  "Show More":"แสดงเพิ่มเติม",
+  "Show less":"แสดงน้อยลง",
+  "Traffic":"การเข้าถึง",
+  "Preview site":"ดูตัวอย่างไซต์",
+  "See all":"ดูทั้งหมด",
+  "CAMPAIGN":"แคมเปญ",
+  "CONVERSION":"Conversion",
+  "Back to Recommended Campaigns":"กลับไป  แคมเปญที่แนะนำ",
+  "Back to Available":"กลับไป  ยังไม่สมัคร",
+  "Back to Applied":"กลับไป รอการตรวจสอบ",
+  "Back to Affiliated":"กลับไป อนุมัติ",
+  "Back to Rejected":"กลับไป ปฏิเสธ",
+  "Back to Paused":"กลับไป Paused",
+  "Back to Terminated":"กลับไป Terminated",
+  "Target Devices":"อุปกรณ์",
+  "Target Countries":"ประเทศที่ทำการตลาด",
+  "Conversion Window":"ระยะเวลาการทำคอนเวอร์ชั่น",
+  "Validation Term":"เงื่อนไขการอนุมัติ",
+  "Required Action":"สิ่งที่จำเป็น",
+  "Reject Condition":"เหตุผลที่ไม่ผ่านการอนุมัติ"
 }

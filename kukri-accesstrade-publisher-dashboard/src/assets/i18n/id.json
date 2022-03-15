@@ -857,5 +857,27 @@
   "The campaigns which have been paused":"Campaign telah dijeda",
   "Paused on":"Dijeda pada",
   "The campaigns which have been terminated":"Campaign telah dihentikan",
-  "Terminated on":"Dihentikan pada"
+  "Terminated on":"Dihentikan pada",
+
+   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
+   "Show More":"Tampilkan lebih banyak",
+  "Show less":"Tampilkan lebih sedikit",
+  "Traffic":"Traffic",
+  "Preview site":"Lihat situs",
+  "See all":"Lihat semua",
+  "CAMPAIGN":"Campaign",
+  "CONVERSION":"Konversi",
+  "Back to Recommended Campaigns":"Kembali ke Campaign yang direkomendasi",
+  "Back to Available":"Kembali ke Available",
+  "Back to Applied":"Kembali ke Applied",
+  "Back to Affiliated":"Kembali ke Affiliated",
+  "Back to Rejected":"Kembali ke Rejected",
+  "Back to Paused":"Kembali ke Paused",
+  "Back to Terminated":"Kembali ke Terminated",
+  "Target Devices":"Perangkat Target",
+  "Target Countries":"Negara Target",
+  "Conversion Window":"Jangka Waktu",
+  "Validation Term":"Persyaratan validasi",
+  "Required Action":"Tindakan yang Diperlukan",
+  "Reject Condition":"Kondisi Penolakan"
 }

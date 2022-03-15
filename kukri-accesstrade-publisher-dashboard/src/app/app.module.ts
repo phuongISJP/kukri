@@ -32,7 +32,7 @@ import { MatDialogModule } from '@angular/material';
     imports: [
         HttpClientModule,
         BrowserModule,
-        RouterModule.forRoot(routes, { useHash: true }),
+        RouterModule.forRoot(routes, { useHash: true, scrollPositionRestoration: 'enabled' }),
         SignInModule,
         SignUpModule,
         DashboardModule,

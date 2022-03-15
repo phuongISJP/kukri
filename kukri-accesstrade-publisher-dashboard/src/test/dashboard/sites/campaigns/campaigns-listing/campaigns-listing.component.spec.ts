@@ -5,6 +5,7 @@ import { CampaignService, SiteService, CampaignTabService, PublisherAccountServi
 import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
 import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
 import { Campaign, Item } from 'src/app';
+import { Router, ActivatedRoute, Params } from '@angular/router';
 
 class MockCampaignService {
     listFastestGrowingCampaigns( siteId: number ): Observable<Campaign[]> {
@@ -66,6 +67,13 @@ class MockSiteService {
 class MockCampaignTabService {
   }
 
+class MockRouter {
+}
+
+export class MockActivatedRoute {
+    params: Observable<Params> = null;
+};
+
 describe('CampaignsListingComponent', () => {
   let underTest: CampaignsListingComponent;
 
@@ -87,30 +95,42 @@ describe('CampaignsListingComponent', () => {
   const selectedCampaignTypes = [];
   const selectedCountries = [];
 
+  const mockRouter = new MockRouter();
+  let mockActivatedRoute = new MockActivatedRoute();
+
   beforeEach(() => {
+      mockActivatedRoute = {
+          'params': Observable.from( [{ 'tab': "Available" }] )
+      };
     TestBed.configureTestingModule({
       providers: [
+        { provide: Router, useValue: mockRouter },
         { provide: CampaignService, useValue: mockCampaignService },
         { provide: SiteService, useValue: mockSiteService },
         { provide: CampaignTabService, useValue: mockCampaignTabService },
         { provide: LocalStorageService, useValue: mockLocalStorageService },
-        { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+        { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+        { provide: ActivatedRoute, useValue: mockActivatedRoute }
       ]
     });
   });
 
-  beforeEach( inject( [CampaignService, SiteService, CampaignTabService, LocalStorageService, PublisherAccountService],
-      ( campaignService: CampaignService,
+  beforeEach( inject( [Router, CampaignService, SiteService, CampaignTabService, LocalStorageService, PublisherAccountService, ActivatedRoute],
+      ( router: Router,
+          campaignService: CampaignService,
           siteService: SiteService,
           campaignTabService: CampaignTabService,
           localStorageService: LocalStorageService,
-          publisherAccountService: PublisherAccountService ) => {
+          publisherAccountService: PublisherAccountService,
+          activatedRoute: ActivatedRoute) => {
           underTest = new CampaignsListingComponent(
+              router,
               campaignService,
               siteService,
               campaignTabService,
               localStorageService,
-              publisherAccountService );
+              publisherAccountService,
+              activatedRoute);
     }));
 
   it( 'Method ngOnInit SHOULD call correct methods and set values WHEN API call is successful', () => {
@@ -193,6 +213,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'listTopCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listPausedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listTerminatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
+      spyOn( mockCampaignService, 'listFeaturedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listAffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
       spyOn( mockCampaignService, 'listRejectedCampaigns' ).and.returnValue( Observable.of( rejectedCampaigns ) );
       spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
@@ -200,6 +221,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'initializeCampaigns' ).and.stub();
+      spyOn( underTest, 'updateTab' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -210,6 +232,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.listTopCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listPausedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listTerminatedCampaigns ).toHaveBeenCalledWith( currentSiteId );
+      expect( mockCampaignService.listFeaturedCampaigns ).toHaveBeenCalledWith( currentSiteId );
       expect( mockCampaignService.listAffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listRejectedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
       expect( mockCampaignService.listUnaffiliatedCampaigns ).toHaveBeenCalledWith( currentSiteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );

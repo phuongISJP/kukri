@@ -11,6 +11,7 @@ import { LoaderModule } from '../../../shared/modules';
 import { CampaignService, CampaignTabService, CreativeService, SiteService, CheckboxService } from '../../../shared/services';
 import { CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe } from '../../../shared/pipes';
 import { CampaignsListingModule } from './campaigns-listing/campaigns-listing.module';
+import { CampaignsDetailsModule } from './campaigns-details/campaigns-details.module';
 
 
 @NgModule({
@@ -20,7 +21,8 @@ import { CampaignsListingModule } from './campaigns-listing/campaigns-listing.mo
         CampaignAdvancedSearchModule,
         CampaignTabsModule,
         LoaderModule,
-        CampaignsListingModule
+        CampaignsListingModule,
+        CampaignsDetailsModule
     ],
     providers: [CampaignService, CampaignTabService, CreativeService, SiteService, CheckboxService, CheckboxNamesPipe, ItemValuesPipe, CheckboxFilterPipe, AffiliationStatusIconClassPipe],
     declarations: [CampaignsComponent],
