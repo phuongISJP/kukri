@@ -874,5 +874,11 @@
   "Back to Affiliated":"กลับไป อนุมัติ",
   "Back to Rejected":"กลับไป ปฏิเสธ",
   "Back to Paused":"กลับไป Paused",
-  "Back to Terminated":"กลับไป Terminated"
+  "Back to Terminated":"กลับไป Terminated",
+  "Target Devices":"อุปกรณ์",
+  "Target Countries":"ประเทศที่ทำการตลาด",
+  "Conversion Window":"ระยะเวลาการทำคอนเวอร์ชั่น",
+  "Validation Term":"เงื่อนไขการอนุมัติ",
+  "Required Action":"สิ่งที่จำเป็น",
+  "Reject Condition":"เหตุผลที่ไม่ผ่านการอนุมัติ"
 }

@@ -873,5 +873,11 @@
   "Back to Affiliated":"提携済みへ戻る",
   "Back to Rejected":"却下へ戻る",
   "Back to Paused":"Pausedへ戻る",
-  "Back to Terminated":"Terminatedへ戻る"
+  "Back to Terminated":"Terminatedへ戻る",
+  "Target Devices":"対象デバイス",
+  "Target Countries":"対象国",
+  "Conversion Window":"成果発生期間",
+  "Validation Term":"承認期間",
+  "Required Action":"成果地点",
+  "Reject Condition":"却下理由"
 }

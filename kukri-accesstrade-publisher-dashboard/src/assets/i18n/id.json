@@ -873,5 +873,11 @@
   "Back to Affiliated":"Kembali ke Affiliated",
   "Back to Rejected":"Kembali ke Rejected",
   "Back to Paused":"Kembali ke Paused",
-  "Back to Terminated":"Kembali ke Terminated"
+  "Back to Terminated":"Kembali ke Terminated",
+  "Target Devices":"Perangkat Target",
+  "Target Countries":"Negara Target",
+  "Conversion Window":"Jangka Waktu",
+  "Validation Term":"Persyaratan validasi",
+  "Required Action":"Tindakan yang Diperlukan",
+  "Reject Condition":"Kondisi Penolakan"
 }

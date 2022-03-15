@@ -136,6 +136,8 @@
 }
 
 .traffic-details {
+    display: flex;
+    flex-direction: column;
     align-items: flex-start;
     padding: 16px;
     left: 0px;

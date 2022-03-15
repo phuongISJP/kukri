@@ -30,9 +30,10 @@
         </tr>
         <tr class="show-more-center text-font-normal">
           <td><a href="javascript:;"
-            (click)="showFullDescription = !showFullDescription">{{
-              showFullDescription ? 'Show less': 'Show More' |
-              translate}}</a></td>
+            (click)="showFullDescription = !showFullDescription">
+               <div *ngIf="showFullDescription">{{"Show less" | translate}}</div>
+               <div *ngIf="!showFullDescription">{{"Show More" | translate}}</div>
+              </a></td>
         </tr>
       </table>
   </div>
@@ -100,7 +101,10 @@
       </div>
       <div class="show-more-left text-font-normal">
       <div><a href="javascript:;"
-          (click)="showFullRewards = !showFullRewards">{{ showFullRewards ? 'Show less': 'Show More' | translate }}</a></div>
+          (click)="showFullRewards = !showFullRewards">
+          <div *ngIf="showFullRewards">{{"Show less" | translate}}</div>
+          <div *ngIf="!showFullRewards">{{"Show More" | translate}}</div>
+          </a></div>
       </div>
     </div>
 
@@ -155,7 +159,10 @@
         </div>
         <div class="pd4  text-font-normal">
           <a href="javascript:;"
-            (click)="showFullCountries = !showFullCountries">{{ showFullCountries ? 'Show less': 'Show More'  | translate}}</a>
+            (click)="showFullCountries = !showFullCountries">
+          <div *ngIf="showFullCountries">{{"Show less" | translate}}</div>
+          <div *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
+          </a>
         </div>
       </div>
       </div>

@@ -875,5 +875,12 @@
   "Back to Affiliated":"Back to Affiiated",
   "Back to Rejected":"Back to Rejected",
   "Back to Paused":"Back to Paused",
-  "Back to Terminated":"Back to Terminated"
+  "Back to Terminated":"Back to Terminated",
+  "Target Devices":"Target Devices",
+  "Target Countries":"Target Countries",
+  "Conversion Window":"Conversion Window",
+  "Validation Term":"Validation Term",
+  "Required Action":"Required Action",
+  "Reject Condition":"Reject Condition"
+  
 }

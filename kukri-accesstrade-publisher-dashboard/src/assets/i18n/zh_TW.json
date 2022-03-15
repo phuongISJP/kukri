@@ -873,6 +873,12 @@
   "Back to Affiliated":"返回 已批准",
   "Back to Rejected":"返回 審核未過",
   "Back to Paused":"返回 Paused",
-  "Back to Terminated":"返回 Terminated"
+  "Back to Terminated":"返回 Terminated",
+  "Target Devices":"目標裝置",
+  "Target Countries":"目標國家",
+  "Conversion Window":"交易期限",
+  "Validation Term":"審核時間",
+  "Required Action":"交易條件",
+  "Reject Condition":"被否決的理由"
   
 }

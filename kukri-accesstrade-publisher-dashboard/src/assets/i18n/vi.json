@@ -874,5 +874,11 @@
   "Back to Affiliated":"Trở lại",
   "Back to Rejected":"Trở lại",
   "Back to Paused":"Trở lại",
-  "Back to Terminated":"Trở lại"
+  "Back to Terminated":"Trở lại",
+  "Target Devices":"Thiết bị mục tiêu",
+  "Target Countries":"Quốc gia mục tiêu",
+  "Conversion Window":"Khung thời gian",
+  "Validation Term":"Xác nhận điều khoản",
+  "Required Action":"Hành động cần thiết",
+  "Reject Condition":"Điều kiện từ chối"
 }
