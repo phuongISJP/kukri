@@ -16,12 +16,15 @@ import {
     CampaignReward,
     BankAccountService,
     BankAccount,
-    Currency
+    Currency,
+    PublisherAccountService,
+    PopupConfiguration
 } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from "rxjs"
 import { MatDialog } from '@angular/material';
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
+import { Router } from '@angular/router';
 
 class MockCountryService {
     getMinimumPaymentDetails(): Observable<MinimumPaymentDetails> {
@@ -74,6 +77,21 @@ class MockBankAccountService {
 class MockMatDialog {
 }
 
+class MockPublisherAccountService {
+    isAccountActivated(): Observable<boolean> {
+        return Observable.of( false );
+    }
+}
+
+class MockLocalizationService {
+    localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
+        return Observable.of( "" );
+    }
+};
+
+class MockRouter {
+    
+}
 describe( 'PaymentsComponent Test', () => {
     let underTest: PaymentsComponent;
     const mockCountryService = new MockCountryService();
@@ -83,6 +101,9 @@ describe( 'PaymentsComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockBankAccountService = new MockBankAccountService();
     const mockMatDialog = new MockMatDialog();
+    const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockLocalizationService = new MockLocalizationService();
+    const mockRouter = new MockRouter();
 
     const fromMonth: string = '2021-03';
     const toMonth: string = '2021-04';
@@ -103,7 +124,10 @@ describe( 'PaymentsComponent Test', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: MatDialog, useValue: mockMatDialog }
+                { provide: MatDialog, useValue: mockMatDialog},
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService},
+                { provide: LocalizationService, useValue: mockLocalizationService},
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
@@ -116,7 +140,9 @@ describe( 'PaymentsComponent Test', () => {
         CountryService,
         BankAccountService,
         MatDialog,
-        TranslateService
+        TranslateService,
+        PublisherAccountService,
+        Router
         ],
         (
             paymentsService: PaymentsService,
@@ -126,7 +152,9 @@ describe( 'PaymentsComponent Test', () => {
             countryService: CountryService,
             bankAccountService: BankAccountService,
             dialog: MatDialog,
-            translateService: TranslateService) => {
+            translateService: TranslateService,
+            publisherAccountService: PublisherAccountService,
+            router: Router) => {
             underTest = new PaymentsComponent(
                 paymentsService,
                 momentService,
@@ -134,17 +162,20 @@ describe( 'PaymentsComponent Test', () => {
                 countryService,
                 bankAccountService,
                 dialog,
-                translateService);
+                translateService,
+                publisherAccountService,
+                localizationService,
+                router);
         } ) );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
         spyOn( underTest, 'initMonthRangePicker' ).and.stub();
         spyOn( underTest, 'getMinimumPaymentDetails' ).and.stub();
-        spyOn( underTest, 'initPaymentData').and.stub();
         spyOn( underTest, 'checkBankAccount').and.stub();
         spyOn(underTest, 'updateTheMonthBeforeLastMonthOnLanguageChange').and.stub();
         spyOn(underTest, 'setMonthBeforeLastMonth').and.stub();
+        spyOn(underTest, 'isAccountActivated').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -152,10 +183,10 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( underTest.initMonthRangePicker ).toHaveBeenCalled();
         expect( underTest.getMinimumPaymentDetails ).toHaveBeenCalled();
-        expect( underTest.initPaymentData ).toHaveBeenCalled();
         expect( underTest.checkBankAccount ).toHaveBeenCalled();
         expect(underTest.setMonthBeforeLastMonth).toHaveBeenCalled();
         expect(underTest.updateTheMonthBeforeLastMonthOnLanguageChange).toHaveBeenCalled();
+        expect( underTest.isAccountActivated ).toHaveBeenCalled();
     });
 
     it( 'Method updateTheMonthBeforeLastMonthOnLanguageChange SHOULD call correct method WHEN called', () => {
@@ -378,5 +409,50 @@ describe( 'PaymentsComponent Test', () => {
         // then
         expect( mockPaymentsService.getProcessStageDetails ).not.toHaveBeenCalled();
         expect( underTest.openProcessStageDetails ).not.toHaveBeenCalled();
+    });
+
+    it( "Method isAccountActivated SHOULD return true and set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        underTest.isAccountActivated();
+
+        // then
+        expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
+    });
+
+    it( "Method isAccountActivated SHOULD set isShowEmailVerificationPopup to false and call initPaymentData and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+        spyOn( underTest, "initPaymentData" ).and.stub();
+
+        // when
+        underTest.isAccountActivated();
+
+        // then
+        expect( underTest.initPaymentData ).toHaveBeenCalled();
+        expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
+    });
+
+    it( "Method setEmailVerificationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
+        // given
+        underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
+        const popupTitle = "Please confirm your email";
+        const popupMessage = "message";
+        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
+
+        // when
+        underTest.setEmailVerificationPopupConfiguration();
+
+        // then
+        expect( underTest.emailVerificationPopupConfiguration ).not.toBeNull();
+        expect( underTest.emailVerificationPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "Resend Activation Link" );
+        expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 });

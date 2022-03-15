@@ -43,6 +43,7 @@ import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
@@ -105,7 +106,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private localizationService: LocalizationService,
     private publisherAccountService: PublisherAccountService,
     protected localStorageService: LocalStorageService,
-    private dialog: MatDialog) {
+    private dialog: MatDialog,
+    private router: Router) {
       super(localStorageService);
   }
 
@@ -347,7 +349,7 @@ checkOnboardingTaskProgress(): Observable<any>{
 
   setEmailVerificationPopupConfiguration() {
       this.emailVerificationPopupConfiguration.title = "Please confirm your email";
-      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
+      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
       let message: { [key: string]: string } = {};
       message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
       message[localizationEmailVerificationSupportPageParameterName] = supportPage;
@@ -356,6 +358,10 @@ checkOnboardingTaskProgress(): Observable<any>{
               this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
           }
       );
+  }
+
+  redirectResendActivationLink() {
+    this.router.navigate([resendActivationPage]);
   }
 
   closeEmailVerificationPopup() {
