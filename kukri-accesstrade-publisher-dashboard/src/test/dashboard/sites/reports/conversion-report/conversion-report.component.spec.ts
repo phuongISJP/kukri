@@ -22,7 +22,8 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { conversionStatus, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
+import { AuthService, conversionStatus, Email, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
+import { Response, ResponseOptions } from "@angular/http";
 
 
 class MockCreativeService {
@@ -108,11 +109,21 @@ class MockPublisherAccountService{
     isAccountActivated(): Observable<boolean> {
         return Observable.of( false );
     }
+
+    getEmail(): Observable<String> {
+        return Observable.of( "" );
+    }
 }
 
 class MockRouter {
     
 }
+
+class MockAuthService {
+    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+        return Observable.of( null );
+    }
+};
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -127,6 +138,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    let mockAuthService: MockAuthService = new MockAuthService();
     let mockRouter = new MockRouter();
 
     beforeEach( () => {
@@ -144,13 +156,14 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: AuthService, useValue: mockAuthService },
                 { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }},
                 { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute, Router],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, Router],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -163,6 +176,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
+          authService: AuthService,
           activatedRoute: ActivatedRoute,
           router: Router,
           ) => {
@@ -178,6 +192,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
+                authService,
                 activatedRoute,
                 router );
         } ) );
@@ -781,6 +796,85 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "Resend Activation Link" );
         expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
+
+    it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
+        // given
+        const email = new Email();
+        email.email = "email";
+        underTest.emailToResend = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 200;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isResendActivationLinkSuccess ).toBe( true );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+    } );
+
+    it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
+        // given
+        const email = new Email();
+        email.email = "email";
+        underTest.emailToResend = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 404;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isIncorrectEmail ).toBe( true );
+    } );
+
+    it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
+        // given
+        const email = new Email();
+        email.email = "email";
+        underTest.emailToResend = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 500;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isBadRequest ).toBe( true );
+    } );
+
+    it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {
+        // given
+        const email = 'email';
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+
+        // when
+        underTest.setEmail();
+
+        // then
+        expect( underTest.emailToResend.email ).toEqual( email );
+        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setMail SHOULD not set email WHEN error in API call', () => {
+        // given
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
+
+        // when
+        underTest.setEmail();
+
+        // then
+        expect( underTest.emailToResend.email ).toBeUndefined();
+        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+    } );
 
     function createConversion( reward: number ): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();

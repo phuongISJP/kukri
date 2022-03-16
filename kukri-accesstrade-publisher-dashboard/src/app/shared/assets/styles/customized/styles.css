@@ -910,3 +910,12 @@ p .pr5 {
 .ng-star-inserted.mat-dialog-container{
   padding: 24px;
 }
+
+.alert-center-top{
+  position: fixed;
+  font-weight: 400;
+  text-align: center;
+  top: 80px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}

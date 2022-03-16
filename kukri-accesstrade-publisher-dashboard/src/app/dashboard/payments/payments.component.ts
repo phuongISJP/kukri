@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    AuthService,
     BankAccountService,
     CountryService,
     DateRangePickerService,
@@ -15,7 +16,8 @@ import {
     MinimumPaymentDetails,
     Payment,
     PaymentSummary,
-    PopupConfiguration
+    PopupConfiguration,
+    Email
 } from '../../shared/models';
 import {
     yearMonthPipeFormat,
@@ -23,8 +25,8 @@ import {
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
     PaymentProcessStageDetailTitles,
-    resendActivationPage,
     supportPage,
+    ResponseStatusCodes,
 } from '../../shared/constants'
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
@@ -34,7 +36,6 @@ import { PaymentProcessType } from 'src/app/shared/models/payments/payment-proce
 import { Router } from '@angular/router';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
 @Component({
@@ -75,6 +76,10 @@ export class PaymentsComponent {
 
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
+    email: Email = new Email();
+    isIncorrectEmail: boolean;
+    isResendActivationLinkSuccess: boolean;
+    isBadRequest: boolean;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -85,6 +90,7 @@ export class PaymentsComponent {
         private translateService: TranslateService,
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
+        private authService: AuthService,
         private router: Router) {
     }
 
@@ -96,6 +102,7 @@ export class PaymentsComponent {
         this.setMonthBeforeLastMonth();
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
         this.isAccountActivated();
+        this.setEmail();
     }
 
     isAccountActivated() {
@@ -118,7 +125,6 @@ export class PaymentsComponent {
         this.emailVerificationPopupConfiguration.title = "Please confirm your email";
         this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
         const message: { [key: string]: string } = {};
-        message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
         message[localizationEmailVerificationSupportPageParameterName] = supportPage;
         this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
             ( localizedString: string ) => {
@@ -127,8 +133,24 @@ export class PaymentsComponent {
         );
     }
 
-    redirectResendActivationLink() {
-        this.router.navigate([resendActivationPage]);
+    resendActivationLinkEmail() {
+        this.isLoading = true;
+        this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+            success => {
+                this.isResendActivationLinkSuccess = true;
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            },
+            ( error: Response ) => {
+                if ( error.status == ResponseStatusCodes.notFound ) {
+                    this.isIncorrectEmail = true;
+                } else {
+                    this.isBadRequest = true;
+                }
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            }
+        );
     }
 
     initPaymentData() {
@@ -342,5 +364,13 @@ export class PaymentsComponent {
         this.payments.forEach( payment => {
             payment.isCheck = hasChecked;
         } );
+    }
+
+    setEmail() {
+        this.publisherAccountService.getEmail().subscribe(
+          ( email: string ) => {
+              this.email.email = email;
+          }
+        );
     }
 }
