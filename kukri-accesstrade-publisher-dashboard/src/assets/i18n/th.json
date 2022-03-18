@@ -56,6 +56,7 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "ส่งลิงค์ใหม่อีกครั้ง",
   "We have sent the activation link to your email address.": "ทางเราได้ส่งลิงค์เพื่อเปิดใช้งานแอคเคาท์ไปทางอีเมลของคุณแล้ว.",
+  "Failed to sent the activation link to your email address.": "ไม่สามารถส่งลิงค์เปิดใช้งานไปยังอีเมลของคุณ",
  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "แผงควบคุมของพับบลิชเชอร์",
