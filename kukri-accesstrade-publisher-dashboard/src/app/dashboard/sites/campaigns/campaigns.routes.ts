@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { CampaignsComponent } from './campaigns.component';
 import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
-import { CampaignsListingComponent } from './campaigns-listing/campaigns-listing.component';
+import { CampaignsListingRoutes } from './campaigns-listing/campaigns-listing.routes';
 
 export const CampaignsRoutes: Routes = [
     {
@@ -28,11 +28,7 @@ export const CampaignsRoutes: Routes = [
                 component: CampaignAdvancedSearchComponent,
                 pathMatch: 'full'
             },
-            {
-                path: 'listing',
-                component: CampaignsListingComponent,
-                pathMatch: 'full'
-            }
+            ...CampaignsListingRoutes
         ]
     }
 ];

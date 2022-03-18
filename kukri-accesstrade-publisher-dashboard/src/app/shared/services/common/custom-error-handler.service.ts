@@ -25,7 +25,7 @@ export class CustomErrorHandler implements ErrorHandler {
      * @return {void}
      */
     handleError( error: Error ): void {
-
+        console.log(error);
         if ( !error || !error.stack ) {
             return;
         }
@@ -43,7 +43,7 @@ export class CustomErrorHandler implements ErrorHandler {
                     if ( isAppRunning ) {
                         this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
                         alert( this.localizationService.localize( appReloadingMessage ) );
-                        this.reloadApp();
+                        /*this.reloadApp();*/
                     }
                 }
             )

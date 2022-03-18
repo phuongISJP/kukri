@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../pipes';
-import { Campaign, Checkbox, Item, ItemGroup, TrackingDetails } from '../../models';
+import { Campaign, CampaignCount, Checkbox, Item, ItemGroup, TrackingDetails } from '../../models';
 import { apiParamSeparator, apiParamValueSeparator } from '../../constants';
 import { PopupConfiguration } from '../../models/popup/popup-configuration.model';
 import { defaultPopupOptions } from '../../constants/popup';
@@ -206,5 +206,16 @@ export class CampaignService {
 
         const separator = parameters.length > 0 ? targetSeparator : '';
         return `${separator}${parameters.join( apiParamSeparator )}`;
+    }
+
+    findCustomerCountries(): Observable<ItemGroup[]> {
+        return this.apiService.getData( `/v1/campaigns/customer-countries` );
+    }
+
+    countCampaignSummaries( siteId: number, keyword: string, selectedCategories: Item[],
+            selectedCampaignTypes: Item[], selectedCountries: Item[] ): Observable<CampaignCount> {
+        const separator = '?';
+        const parameters = this.createListCampaignParameter( keyword, selectedCategories, selectedCampaignTypes, selectedCountries, separator );
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/count-summary${parameters}`);
     }
 }

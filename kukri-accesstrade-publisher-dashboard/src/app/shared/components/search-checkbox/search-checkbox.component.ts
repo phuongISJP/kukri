@@ -8,7 +8,7 @@ import { ItemGroup, Item } from "../../models"
 })
 
 export class SearchCheckboxComponent {
-    @Input() itemGroups: ItemGroup[];
+    originalItemGroups: ItemGroup[];
     @Input() selectedItemGroup: Item[];
     @Input() elementId: string = '';
     @Input() placeHolder: string = '';
@@ -18,14 +18,16 @@ export class SearchCheckboxComponent {
     isHiddenSearchBox: boolean = true;
     keyword: string = '';
 
-    ngOnInit() {
-        this.searchedItemGroups = this.itemGroups;
+    @Input()
+    set itemGroups( itemGroups: ItemGroup[] ) {
+        this.originalItemGroups = itemGroups;
+        this.searchedItemGroups = itemGroups;
     }
 
     search(event: Event) {
         if (this.keyword.length > 0) {
             this.searchedItemGroups = [];
-            for (const itemGroup of this.itemGroups) {
+            for (const itemGroup of this.originalItemGroups) {
                 let searchedItem: ItemGroup = null;
                 if (itemGroup.items != undefined && itemGroup.items.length > 0) {
                     for (const item of itemGroup.items) {
@@ -46,7 +48,7 @@ export class SearchCheckboxComponent {
                 }
             }
         } else {
-            this.searchedItemGroups = this.itemGroups;
+            this.searchedItemGroups = this.originalItemGroups;
         }
     }
 
@@ -67,7 +69,7 @@ export class SearchCheckboxComponent {
         this.selectedItemGroup = [];
         this.onItemChanged.emit( this.selectedItemGroup );
         this.keyword = '';
-        for (let itemGroup of this.itemGroups) {
+        for (let itemGroup of this.originalItemGroups) {
             if (itemGroup.items != undefined && itemGroup.items.length > 0) {
                 for (let item of itemGroup.items) {
                     item.checked = false;
@@ -75,7 +77,7 @@ export class SearchCheckboxComponent {
             }
             itemGroup.checked = false;
         }
-        this.searchedItemGroups = this.itemGroups;
+        this.searchedItemGroups = this.originalItemGroups;
         this.updatePlaceHolder();
     }
 

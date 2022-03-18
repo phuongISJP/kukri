@@ -517,7 +517,6 @@
   "Failed to apply for an affiliation with the selected campaigns.": "無法申請推廣所選的品牌活動",
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "品牌活動推薦",
   "Recommended": "推薦",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",

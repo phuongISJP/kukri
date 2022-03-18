@@ -517,8 +517,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "Apply untuk campaign yang terpilih tidak berhasil.",
   
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "Direkomendasi",
-  "Recommended": "Campaign yang direkomendasi",
+  "Recommended": "Direkomendasi",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Laporan Konversi",

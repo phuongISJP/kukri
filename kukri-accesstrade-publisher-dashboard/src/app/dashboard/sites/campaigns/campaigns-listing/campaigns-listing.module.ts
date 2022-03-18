@@ -8,9 +8,19 @@ import { BaseModule, SearchCheckboxModule } from 'src/app/shared/modules';
 import { MatExpansionModule } from '@angular/material';
 import { CampaignService } from 'src/app/shared/services';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { RecommendedCampaignsComponent } from './recommended-campaigns/recommended-campaigns.component';
+import { AvailableCampaignsComponent } from './available-campaigns/available-campaigns.component';
+import { AppliedCampaignsComponent } from './applied-campaigns/applied-campaigns.component';
+import { AffiliatedCampaignsComponent } from './affiliated-campaigns/affiliated-campaigns.component';
+import { RejectedCampaignsComponent } from './rejected-campaigns/rejected-campaigns.component';
+import { PausedCampaignsComponent } from './paused-campaigns/paused-campaigns.component';
+import { TerminatedCampaignsComponent } from './terminated-campaigns/terminated-campaigns.component';
 
 @NgModule({
-  declarations: [CampaignsListingComponent],
+  declarations: [
+    CampaignsListingComponent, RecommendedCampaignsComponent, AvailableCampaignsComponent,
+    AppliedCampaignsComponent, AffiliatedCampaignsComponent, RejectedCampaignsComponent,
+    PausedCampaignsComponent, TerminatedCampaignsComponent],
   imports: [
     BaseModule,
     FormsModule,

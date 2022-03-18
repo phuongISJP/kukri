@@ -65,7 +65,7 @@ export class CampaignAdvancedSearchComponent extends MultiCampaignApplicationCom
     }
 
     ngOnInit() {
-        this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
+        //this.campaignTypes = this.checkboxService.initCheckboxes( campaignTypes );
         this.affiliationStatuses = this.checkboxService.initCheckboxes( affiliationStatuses );
 
         this.categoryService.getCategories().subscribe( categories => {
