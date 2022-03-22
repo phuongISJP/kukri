@@ -15,7 +15,7 @@ export class CampaignSearchBaseComponent extends TutorialContainingPageBaseCompo
         super(localStorageService);
     }
 
-    ngOnInit() { alert("CampaignSearchBaseComponent"); };
+    ngOnInit() { };
 
     showCampaign( id: number, name: string, tab: string, isAffiliated: boolean = false, isCjAffiliateCampaign: boolean = false ): void {
         this.campaignTabService.selectCampaign( id, name, tab, isAffiliated, isCjAffiliateCampaign );

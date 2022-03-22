@@ -1,57 +1,39 @@
 import { Component, OnInit } from '@angular/core';
-import { CampaignsListingComponent } from "../campaigns-listing.component";
+import { ActivatedRoute, Router } from '@angular/router';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
-    SiteService,
-    CampaignTabService,
-    LocalStorageService,
-    PublisherAccountService,
-    GoogleChartsService,
-    CategoryService
+    SiteService
 } from '../../../../../shared/services';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     campaignTabDescription,
     campaignTabName
 } from '../../../../../shared/constants';
-import {
-    Campaign
-} from '../../../../../shared/models';
-import { Router } from '@angular/router';
+import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
     selector: 'app-recommended-campaigns',
-    templateUrl: './../campaigns-listing.component.html',
+    templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
-export class PausedCampaignsComponent extends CampaignsListingComponent {
+export class PausedCampaignsComponent extends BaseCampaignsListingComponent {
 
     constructor(
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected googleChartsService: GoogleChartsService,
-        protected campaignTabService: CampaignTabService,
-        protected localStorageService: LocalStorageService,
-        protected publisherAccountService: PublisherAccountService,
-        protected categoryService: CategoryService,
-        protected router: Router ) {
-        super( campaignService, siteService, googleChartsService, campaignTabService, localStorageService, publisherAccountService, categoryService, router );
+            protected campaignService: CampaignService,
+            protected siteService: SiteService,
+            protected route: ActivatedRoute,
+            protected router: Router ) {
+        super( campaignService, siteService, route, router );
     }
 
-    ngOnInit() {
-        this.initialize();
-        forkJoin( [
-            this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
-            this.campaignService.listPausedCampaigns( this.siteId ) ]
-        ).subscribe(
-            data => {
-                this.campaignCount = data[0];
-
-                this.createCampaignTabItems();
-                this.selectedTabName = campaignTabName.paused;
+    loadCampaigns() {
+        this.isLoading = true;
+        this.campaignService.listPausedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+            .subscribe( campaigns => {
+                this.campaigns = campaigns;
 
                 this.hasMultipleCampaignGroup = false;
-                this.campaigns = data[1];
+                this.selectedTabName = campaignTabName.paused;
                 this.campaignTabDescription = campaignTabDescription.paused;
 
                 this.isFailed = false;
@@ -60,8 +42,7 @@ export class PausedCampaignsComponent extends CampaignsListingComponent {
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-        );
+            } );
     }
 
 }

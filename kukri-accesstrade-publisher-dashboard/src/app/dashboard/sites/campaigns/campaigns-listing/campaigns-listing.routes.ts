@@ -10,38 +10,44 @@ import { TerminatedCampaignsComponent } from './terminated-campaigns/terminated-
 
 export const CampaignsListingRoutes: Routes = [
     {
-        path: 'recommended',
-        component: RecommendedCampaignsComponent,
-        pathMatch: 'full'
-    },
-    {
-        path: 'available',
-        component: AvailableCampaignsComponent,
-        pathMatch: 'full'
-    },
-    {
-        path: 'applied',
-        component: AppliedCampaignsComponent,
-        pathMatch: 'full'
-    },
-    {
-        path: 'affiliated',
-        component: AffiliatedCampaignsComponent,
-        pathMatch: 'full'
-    },
-    {
-        path: 'rejected',
-        component: RejectedCampaignsComponent,
-        pathMatch: 'full'
-    },
-    {
-        path: 'paused',
-        component: PausedCampaignsComponent,
-        pathMatch: 'full'
-    },
-    {
-        path: 'terminated',
-        component: TerminatedCampaignsComponent,
-        pathMatch: 'full'
+        path: 'listing',
+        component: CampaignsListingComponent,
+        children: [
+            {
+                path: 'recommended',
+                component: RecommendedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'available',
+                component: AvailableCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'applied',
+                component: AppliedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'affiliated',
+                component: AffiliatedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'rejected',
+                component: RejectedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'paused',
+                component: PausedCampaignsComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'terminated',
+                component: TerminatedCampaignsComponent,
+                pathMatch: 'full'
+            }
+       ]
     }
 ];
