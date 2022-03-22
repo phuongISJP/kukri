@@ -56,6 +56,7 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "重送帳號啟動連結",
   "We have sent the activation link to your email address.": "我們已將帳號啟動連結寄送至您的電子信箱",
+  "Failed to sent the activation link to your email address.": "無法重送帳號啟動連結",
  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "管理平台",

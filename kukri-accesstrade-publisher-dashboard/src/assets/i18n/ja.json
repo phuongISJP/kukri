@@ -56,6 +56,7 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "アクティベーションリンクの再発行",
   "We have sent the activation link to your email address.": "指定のEメールアドレスに、アクティベーションリンクをお送りしました。",
+  "Failed to sent the activation link to your email address.": "リンクの送信に失敗しました",
  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "パートナーダッシュボード",

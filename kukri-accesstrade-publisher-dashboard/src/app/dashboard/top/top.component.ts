@@ -8,7 +8,8 @@ import {
     PopupConfiguration,
     Site,
     SummaryReports,
-    SummaryReportConditions
+    SummaryReportConditions,
+    Email
 } from "../../shared/models";
 import {
     CampaignService,
@@ -21,7 +22,8 @@ import {
     DateRangePickerService,
     LocalizationService,
     PublisherAccountService,
-    LocalStorageService
+    LocalStorageService,
+    AuthService
 } from '../../shared/services';
 import {
     defaultPopupActionsButtonName,
@@ -30,11 +32,11 @@ import {
     notificationType,
     notificationStyle,
     onboardingStatus,
-    resendActivationPage,
     siteStatus,
     summaryReportDecimalFormat,
     summaryReportPercentageFormat,
-    supportPage
+    supportPage,
+    ResponseStatusCodes
 } from '../../shared/constants';
 import {
     NotificationComponent
@@ -46,7 +48,6 @@ import { map, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 const progressForEachTask: number = 25;
 
@@ -93,6 +94,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   activePopupNotificationId: number = 0;
   activeNotificationId: number = 0;
   hasCarouselStyle: boolean = false;
+  email: Email = new Email();
+  isIncorrectEmail: boolean;
+  isResendActivationLinkSuccess: boolean;
+  isBadRequest: boolean;
 
   constructor(
     private reportService: ReportService,
@@ -106,6 +111,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private localizationService: LocalizationService,
     private publisherAccountService: PublisherAccountService,
     protected localStorageService: LocalStorageService,
+    private authService: AuthService,
     private dialog: MatDialog,
     private router: Router) {
       super(localStorageService);
@@ -155,6 +161,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
         });
 
     this.setCurrency();
+    this.setEmail();
   }
 
   initConditions() {
@@ -351,7 +358,6 @@ checkOnboardingTaskProgress(): Observable<any>{
       this.emailVerificationPopupConfiguration.title = "Please confirm your email";
       this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
       let message: { [key: string]: string } = {};
-      message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
       message[localizationEmailVerificationSupportPageParameterName] = supportPage;
       this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
           ( localizedString: string ) => {
@@ -360,12 +366,24 @@ checkOnboardingTaskProgress(): Observable<any>{
       );
   }
 
-  redirectResendActivationLink() {
-    this.router.navigate([resendActivationPage]);
-  }
-
-  closeEmailVerificationPopup() {
-      this.isShowEmailVerificationPopup = false;
+  resendActivationLinkEmail() {
+    this.isLoading = true;
+    this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+        success => {
+            this.isResendActivationLinkSuccess = true;
+            this.isLoading = false;
+            this.isShowEmailVerificationPopup = false;
+        },
+        ( error: Response ) => {
+            if ( error.status == ResponseStatusCodes.notFound ) {
+                this.isIncorrectEmail = true;
+            } else {
+                this.isBadRequest = true;
+            }
+            this.isLoading = false;
+            this.isShowEmailVerificationPopup = false;
+        }
+    );
   }
 
   openPublisherOnboardingPopup() {
@@ -449,5 +467,13 @@ checkOnboardingTaskProgress(): Observable<any>{
       } ).map( notification => {
           return notification.id;
       } )
+  }
+
+  setEmail() {
+      this.publisherAccountService.getEmail().subscribe(
+        ( email: string ) => {
+            this.email.email = email;
+        }
+      );
   }
 }

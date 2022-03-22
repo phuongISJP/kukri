@@ -3,6 +3,7 @@ import {
     ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
+    Email,
     Item,
     ItemGroup,
     PopupConfiguration
@@ -20,10 +21,11 @@ import {
     localStorageName,
     periodBase,
     periodExportLocalizationNames,
-    resendActivationPage,
+    ResponseStatusCodes,
     supportPage
 } from '../../../../shared/constants';
 import {
+    AuthService,
     CampaignService,
     CountryService,
     CreativeService,
@@ -68,6 +70,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isPostbackEnabled: boolean = false;
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
+    emailToResend = new Email();
+    isIncorrectEmail: boolean;
+    isResendActivationLinkSuccess: boolean;
+    isBadRequest: boolean;
     constructor(
             creativeService: CreativeService,
             siteService: SiteService,
@@ -81,6 +87,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             fileService: FileService,
             countryService: CountryService,
             protected publisherAccountService: PublisherAccountService,
+            private authService: AuthService,
             private route: ActivatedRoute,
             private router: Router
             ) {
@@ -97,6 +104,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.findReportByInvoiceAndPaymentDate();
         this.initConversionStatus();
         this.checkAccountActivated();
+        this.setEmail();
     }
 
     checkAccountActivated() {
@@ -115,7 +123,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.emailVerificationPopupConfiguration.title = "Please confirm your email";
         this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
         let message: { [key: string]: string } = {};
-        message[localizationEmailVerificationResendActivationPageParameterName] = resendActivationPage;
         message[localizationEmailVerificationSupportPageParameterName] = supportPage;
         this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
             ( localizedString: string ) => {
@@ -124,8 +131,24 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         );
     }
 
-    redirectResendActivationLink() {
-        this.router.navigate([resendActivationPage]);
+    resendActivationLinkEmail() {
+        this.isLoading = true;
+        this.authService.resendActivationLinkByEmail( this.emailToResend ).subscribe(
+            success => {
+                this.isResendActivationLinkSuccess = true;
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            },
+            ( error: Response ) => {
+                if ( error.status == ResponseStatusCodes.notFound ) {
+                    this.isIncorrectEmail = true;
+                } else {
+                    this.isBadRequest = true;
+                }
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            }
+        );
     }
 
     initConditions() {
@@ -396,5 +419,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
+    }
+
+    setEmail() {
+        this.publisherAccountService.getEmail().subscribe(
+          ( email: string ) => {
+              this.emailToResend.email = email;
+          }
+        );
     }
 }

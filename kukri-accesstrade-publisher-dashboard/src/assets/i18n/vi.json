@@ -56,7 +56,8 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Gửi lại link kích hoạt",
   "We have sent the activation link to your email address.": "Chúng tôi đã gửi link kích hoạt đến email mà bạn đã cung cấp.",
- 
+  "Failed to sent the activation link to your email address.": "Không gửi được link kích hoạt đến địa chỉ email của bạn",
+
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Bảng điều khiến của Publisher",
   "Email or password is not correct.": "Email hoặc mật khẩu không chính xác.",
