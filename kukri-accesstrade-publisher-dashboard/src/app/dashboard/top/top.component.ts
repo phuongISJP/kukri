@@ -386,10 +386,6 @@ checkOnboardingTaskProgress(): Observable<any>{
     );
   }
 
-  closeEmailVerificationPopup() {
-      this.isShowEmailVerificationPopup = false;
-  }
-
   openPublisherOnboardingPopup() {
       this.isShowPublisherOnboardingPopup = true;
       this.setPublisherOnboardingPopupConfiguration();

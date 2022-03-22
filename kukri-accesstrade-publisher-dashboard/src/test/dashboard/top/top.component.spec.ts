@@ -1528,7 +1528,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 
-    it( "Method closeEmailVerificationPopup SHOULD set false to isShowEmailVerificationPopup WHEN called", () => {
+    it( "Method closePopup SHOULD set false to isShowEmailVerificationPopup WHEN called", () => {
         // when
         underTest.closePopup();
 
