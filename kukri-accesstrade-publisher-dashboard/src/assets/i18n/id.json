@@ -561,6 +561,9 @@
   "Postback Error Count": "Hitungan Error Postback",
   "Postback Time": "Waktu Postback",
   "Postback URL": "URL Postback",
+  "entries": "Item",
+  "All Status": "Semua Status",
+  "Showing {} to {} of {} entries": "Menampilkan {{showFrom}} sampai {{showTo}} dari {{allItemsCount}} entri",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",
