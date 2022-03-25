@@ -1,4 +1,4 @@
-import { CampaignClosureComponent } from './../../../app/istools/campaign-closure/campaign-closure.component';
+import { CampaignClosureComponent } from '../../../app/istools/campaign-closure/campaign-closure.component';
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs'
 import {
@@ -51,7 +51,10 @@ class MockCampaignClosureService {
     getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any>{
         return null;
     }
-    getCampaignClosureSummary(conditions: CampaignClosureConditions): Observable<any>{
+    findSummary(key: string): Observable<any>{
+        return null;
+    }
+    requestSummary(conditions: CampaignClosureConditions): Observable<any>{
         return null;
     }
     updateCampaignClosureStatus(campaignClosureIds: number[]): Observable<number> {
@@ -224,7 +227,7 @@ describe( 'CampaignClosureComponent Test', () => {
 
     } );
 
-    it( 'Method search SHOULD set data correctly WHEN called', () => {
+    it( 'Method search SHOULD work correctly WHEN called', () => {
         // given
         underTest.selectedCountryCode = 'MY';
         let fromDate: string = "2021-11";
@@ -234,14 +237,11 @@ describe( 'CampaignClosureComponent Test', () => {
         underTest.conditions = conditions;
         const pendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": false}
         underTest.pendingForMerchantPaymentConfigurations = [pendingForMerchantPaymentConfiguration];
-        
         spyOn( mockItemValuesPipe, 'transform' ).and.returnValue( "1" );
-        const campaignClosures = {"content":[],"pages":{"1":"a"}};
-
-        const summary: CampaignClosureSummary = new CampaignClosureSummary();
-        const campaignClosureSummary = {"summary": summary,"currency":"MYR"};
-        spyOn( mockCampaignClosureService, 'getDefaultCampaignClosures' ).and.returnValue( of(campaignClosures));
-        spyOn( mockCampaignClosureService, 'getCampaignClosureSummary' ).and.returnValue( of(campaignClosureSummary));
+        spyOn(underTest, 'setStatusToChange').and.stub();
+        spyOn(underTest, 'initCheckList').and.stub();
+        spyOn(underTest, 'loadCampaignClosureDetail').and.stub();
+        spyOn(underTest, 'requestCampaignClosureSummary').and.stub();
 
         // when
         underTest.search();
@@ -250,11 +250,51 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.selectedCampaignClosureStatus ).toBe( campaignClosureStatus.validating );
         expect( underTest.conditions.countryCode ).toBe( 'MY' );
         expect( underTest.conditions.selectedCampaigns ).toBe( "1" );
-        expect( underTest.campaignClosures ).toEqual( [] );
-        expect( underTest.campaignClosurePages ).toEqual( {"1":"a"} );
-        expect( underTest.totalItems ).toBe( 10 );
-        expect( underTest.campaignClosureSummary ).toEqual( summary );
-        expect( underTest.currencyCode ).toBe( 'MYR' );
+        expect( underTest.setStatusToChange ).toHaveBeenCalled();
+        expect( underTest.initCheckList ).toHaveBeenCalled();
+        expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
+        expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
+    } );
+
+    it( 'Method loadCampaignClosureDetail SHOULD set data correctly WHEN called', () => {
+        // given
+        let fromDate: string = "2021-11";
+        let toDate: string = "2021-11";
+        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
+        underTest.conditions = conditions;
+        const content = [];
+        const pages = {1: 'page1', 2: 'page2'};
+        const expected = {content: content, pages: pages}
+        spyOn( mockCampaignClosureService, 'getDefaultCampaignClosures' ).and.returnValue( of( expected ) );
+
+        // when
+        underTest.loadCampaignClosureDetail();
+
+        // then
+        expect(underTest.campaignClosures).toBe(content);
+        expect(underTest.campaignClosurePages).toBe(pages);
+        expect(underTest.totalItems ).toBe(20);
+    } );
+
+    it( 'Method requestCampaignClosureSummary SHOULD set data correctly WHEN called', () => {
+        // given
+        let fromDate: string = "2021-11";
+        let toDate: string = "2021-11";
+        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
+        underTest.conditions = conditions;
+        const cacheKey = 'cacheKey';
+        const summaryData: CampaignClosureSummary = new CampaignClosureSummary();
+        spyOn( mockCampaignClosureService, 'requestSummary' ).withArgs(underTest.conditions).and.returnValue( of( cacheKey ) );
+        spyOn( mockCampaignClosureService, 'findSummary' ).withArgs(cacheKey).and.returnValue( of( summaryData ) );
+
+        // when
+        underTest.requestCampaignClosureSummary();
+
+        // then
+        expect(underTest.campaignClosureSummary).toEqual(summaryData);
+        expect(underTest.isCampaignClosureSummaryLoading).toBeFalsy();
     } );
 
     it( 'Method confirmPopup SHOULD call processUpdateStatus WHEN confirmed is true', () => {

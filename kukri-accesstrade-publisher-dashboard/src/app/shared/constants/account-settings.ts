@@ -20,8 +20,7 @@ export const siteTypes: ItemGroup[] = [
     new ItemGroup("INFLUENCER", 12),
     new ItemGroup("MEDIA_BUYER", 13),
     new ItemGroup("COMPARISON", 14),
-    new ItemGroup("MEDIA", 15),
-    new ItemGroup("SHOPEE_AMBASSADORS", 16)
+    new ItemGroup("MEDIA", 15)
 ];
 export const hasSiteTypeChildren: boolean = false;
 export module siteStatus {

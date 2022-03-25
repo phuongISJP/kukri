@@ -740,7 +740,6 @@
   "MEDIA_BUYER": "Media Buyer",
   "COMPARISON": "Comparison",
   "MEDIA": "Media",
-  "SHOPEE_AMBASSADORS": "Shopee Ambassadors",
 
   "ORGANIC_SEARCH": "Organic Search",
   "PAID_SEARCH": "Paid Search",
@@ -811,6 +810,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Vouchers and promos code",
+  "VOUCHERS AND ": "Vouchers and ",
+  "PROMOS CODE": "promos code",
   "Vouchers": "Vouchers",
   "All Campaigns": "All Campaigns",
   "All Types": "All Types",

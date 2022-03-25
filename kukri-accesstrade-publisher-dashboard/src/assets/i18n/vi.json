@@ -739,7 +739,6 @@
   "MEDIA_BUYER": "Người mua sản phẩm truyền thông",
   "COMPARISON": "Web so sánh",
   "MEDIA": "Sản phẩm truyền thông",
-  "SHOPEE_AMBASSADORS": "Đại sứ Shopee",
 
   "ORGANIC_SEARCH": "Công cụ tìm kiếm tự nhiên",
   "PAID_SEARCH": "Công cụ tìm kiếm tính phí",
@@ -810,6 +809,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Phiếu giảm giá và mã giảm giá",
+  "VOUCHERS AND ": "Phiếu giảm giá ",
+  "PROMOS CODE": "và mã giảm giá",
   "Vouchers": "Phiếu giảm giá",
   "All Campaigns": "Chiến dịch",
   "All Types": "Loại khuyến mãi",

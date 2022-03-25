@@ -4,5 +4,6 @@ export const env = {
     istoolsUrl: 'http://localhost:8080/istools',
     countryCode: 'TH',
     isCountrySelectionEnabled: false,
-    defaultSelectedCountryCode: ''
+    defaultSelectedCountryCode: '',
+    findCampaignClosureSummaryInterval: 2000
 }
