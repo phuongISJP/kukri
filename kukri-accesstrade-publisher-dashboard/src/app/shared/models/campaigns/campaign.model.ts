@@ -35,6 +35,7 @@ export class Campaign {
     isCjAffiliateCampaign: boolean;
     pausedDate: Date;
     highestRewardSummaries: HighestRewardSummaries[];
+    campaignStatus: string;
 
     constructor( id: number, name: string ) {
         this.id = id;

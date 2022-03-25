@@ -11,7 +11,7 @@ import { affiliationStatus, campaignTabName, rewardType } from '../../../../shar
 })
 export class CampaignsDetailsComponent {
 
-    campaign: Campaign = new Campaign( 1, 'Time to plan your blissful end-of-year retreat! 🌴 Check out our special hotel and resort deals' );
+    campaign: Campaign = new Campaign( 10, 'Time to plan your blissful end-of-year retreat! 🌴 Check out our special hotel and resort deals' );
     noImagePath = 'assets/images/no-image.png';
     quickLinkUrl: string;
     affiliationStatuses: any = affiliationStatus;
