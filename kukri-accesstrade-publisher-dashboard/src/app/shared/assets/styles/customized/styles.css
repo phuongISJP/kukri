@@ -859,6 +859,7 @@ p .pr5 {
     top: 5px;
     right: 5px;
 }
+
 .show-scrollbar{
   overflow: auto;
   -ms-overflow-style: none;
@@ -891,4 +892,20 @@ p .pr5 {
 
 .ng-star-inserted.mat-dialog-container{
   padding: 24px;
+}
+
+.display-mobile-only a{
+    color:#464646;
+}
+  
+@media screen and (max-width: 767px) {
+  .display-mobile-only {
+    display: inline-block;
+  }
+}
+  
+@media screen and (min-width: 768px) {
+  .display-mobile-only {
+    display: none;
+  }
 }

@@ -738,7 +738,6 @@
   "MEDIA_BUYER": "メディアバイヤー",
   "COMPARISON": "比較サイト",
   "MEDIA": "オウンドメディア",
-  "SHOPEE_AMBASSADORS": "Shopeeアンバサダー",
 
   "ORGANIC_SEARCH": "オーガニック検索",
   "PAID_SEARCH": "有料検索",
@@ -809,6 +808,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "クーポン",
+  "VOUCHERS AND ": "クーポン",
+  "PROMOS CODE": "",
   "Vouchers": "クーポン",
   "All Campaigns": "すべてのキャンペーン",
   "All Types": "すべてのタイプ",

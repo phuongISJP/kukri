@@ -104,7 +104,7 @@
     </div>
     <div class="panel-body" *ngIf="campaignClosures.length > 0">
       <div>
-        <div class="row">
+        <div class="row" *ngIf="currencyCode">
           <div class="col-md-2 col-sm-6">
             <div
               class="panel panel-default mb20 mini-box panel-hovered fix-box">
@@ -315,3 +315,4 @@
   (confirmPopup)="closeEmailCheckPopup()" 
   [isVisible]="isShowEmailCheckPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
+<loader [isLoaderVisible]="isCampaignClosureSummaryLoading"></loader>

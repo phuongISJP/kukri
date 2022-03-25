@@ -4,5 +4,6 @@ export const env = {
     istoolsUrl: 'https://istools.accesstrade.in.th',
     countryCode: 'TH',
     isCountrySelectionEnabled: false,
-    defaultSelectedCountryCode: ''
+    defaultSelectedCountryCode: '',
+    findCampaignClosureSummaryInterval: 3000
 };

@@ -44,6 +44,7 @@ import { BaseReport } from '../../../../shared/models/reports/base-report.model'
 export class CustomReportComponent extends DateBasedReportComponent {
     conditions: CustomReportConditions;
     periodBase = periodBase;
+    isDisplaySearchResult: boolean;
 
     // Google charts table
     report: CustomReport[];
@@ -98,6 +99,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new CustomReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -117,6 +119,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.conversionDate ) {
             this.customReportTableColumnNames = customReportTableColumnNames;
             this.chartSeriesNames = customReportChartSeriesNames;

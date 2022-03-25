@@ -739,7 +739,6 @@
   "MEDIA_BUYER": "กลุ่มซื้อโฆษณา",
   "COMPARISON": "กลุ่มเปรียบเทียบราคา",
   "MEDIA": "กลุ่มสื่อ",
-  "SHOPEE_AMBASSADORS": "กลุ่มทูตของ Shopee",
 
   "ORGANIC_SEARCH": "ออร์แกนิคเสิร์ช (ยอดทราฟฟิคแบบไม่เสียค่าใช้จ่าย)",
   "PAID_SEARCH": "เพดเสิร์ช (ยอดทราฟฟิคแบบเสียค่าใช้จ่าย)",
@@ -810,6 +809,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "บัตรกำนัลและโค้ดส่วนลด",
+  "VOUCHERS AND ": "บัตรกำนัลและโค้ดส่วนลด",
+  "PROMOS CODE": "",
   "Vouchers": "บัตรกำนัล",
   "All Campaigns": "ทุกแคมเปญ",
   "All Types": "ทุกประเภท",
