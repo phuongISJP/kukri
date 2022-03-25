@@ -28,13 +28,14 @@ export class PausedCampaignsComponent extends BaseCampaignsListingComponent {
 
     loadCampaigns() {
         this.isLoading = true;
+        this.hasMultipleCampaignGroup = false;
+        this.selectedTabName = campaignTabName.paused;
+        this.campaignTabDescription = campaignTabDescription.paused;
+
+        
         this.campaignService.listPausedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns;
-
-                this.hasMultipleCampaignGroup = false;
-                this.selectedTabName = campaignTabName.paused;
-                this.campaignTabDescription = campaignTabDescription.paused;
 
                 this.isFailed = false;
                 this.isLoading = false;

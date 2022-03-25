@@ -1,0 +1,244 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Observable, of, throwError } from 'rxjs';
+import { CampaignService, SiteService } from 'src/app';
+import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item } from 'src/app';
+import { BaseCampaignsListingComponent } from '../../../../../app';
+
+class MockCampaignService {
+    applyCampaignsAndGetResponseStatus( siteId: number, campaignIds: number[] ): Observable<number> {
+        return null;
+    }
+}
+
+class MockSiteService {
+    getCurrentSiteId() { }
+}
+
+class MockRouter {
+}
+
+export class MockActivatedRoute {
+}
+
+describe('BaseCampaignsListingComponent', () => {
+    let underTest: BaseCampaignsListingComponent;
+
+    const mockCampaignService = new MockCampaignService();
+    const mockSiteService = new MockSiteService();
+    const mockActivatedRoute = new MockActivatedRoute();
+    const mockRouter = new MockRouter();
+
+    const currentSiteId: number = 2;
+    const searchedKeyword = "keyword";
+    const searchedCategories = "0|1";
+    const searchedCampaignTypes = "CPA|CPL";
+    const searchedCustomerCountries = "IDN|JPN";
+
+    const campaignId = 15;
+    const campaignName = "Test campaign";
+    const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: Router, useValue: mockRouter },
+            ]
+        });
+    });
+
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router],
+        ( campaignService: CampaignService,
+            siteService: SiteService,
+            activatedRoute: ActivatedRoute,
+            router: Router ) => {
+                underTest = new BaseCampaignsListingComponent(
+                    campaignService,
+                    siteService,
+                    activatedRoute,
+                    router );
+                }
+    ) );
+
+    it( 'Method ngOnInit SHOULD call correct methods and set values WHEN called', () => {
+        // given
+        let route = TestBed.get(ActivatedRoute);
+        route.queryParams = Observable.from( [{
+            'keyword': searchedKeyword,
+            'categories': searchedCategories,
+            'campaignTypes': searchedCampaignTypes,
+            'customerCountries': searchedCustomerCountries
+        }] );
+
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
+        spyOn( underTest, 'loadCampaigns' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.siteId ).toBe( currentSiteId );
+        expect( underTest.keyword ).toBe( searchedKeyword );
+        expect( underTest.selectedCampaignCategories ).toBe( searchedCategories );
+        expect( underTest.selectedCampaignTypes ).toBe( searchedCampaignTypes );
+        expect( underTest.selectedCountries ).toBe( searchedCustomerCountries );
+        expect( underTest.loadCampaigns ).toHaveBeenCalled();
+    });
+
+    it( 'Method countSelectedCheckBox SHOULD set correct values WHEN displayCheckbox is true', () => {
+        // given
+        const campaign: Campaign = new Campaign( campaignId, campaignName );
+    
+        spyOn( underTest, 'displayCheckbox' ).and.returnValue( true );
+
+        // when
+        underTest.countSelectedCheckBox( campaign );
+
+        // then
+        expect( underTest.selectedCampaigns[campaignId] ).toBeTruthy();
+        expect( underTest.countSelectedCampaign ).toBe( 1 );
+    });
+
+    it( 'Method countSelectedCheckBox SHOULD set correct values WHEN displayCheckbox is false', () => {
+        // given
+        const campaign: Campaign = new Campaign( campaignId, campaignName );
+    
+        spyOn( underTest, 'displayCheckbox' ).and.returnValue( false );
+
+        // when
+        underTest.countSelectedCheckBox( campaign );
+
+        // then
+        expect( underTest.selectedCampaigns[campaignId] ).toBeFalsy();
+        expect( underTest.countSelectedCampaign ).toBe( 0 );
+    });
+
+    it( 'Method confirmApplications SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
+        // given
+        underTest.selectedCampaigns = { "123": true, "456": true, "789": true };
+        spyOn( underTest, 'setPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmApplications();
+
+        // then
+        expect( underTest.applyingCampaignIds ).not.toBeNull();
+        expect( underTest.applyingCampaignIds.length ).toBe( 3 );
+        expect( underTest.applyingCampaignIds[0] ).toBe( 123 );
+        expect( underTest.applyingCampaignIds[1] ).toBe( 456 );
+        expect( underTest.applyingCampaignIds[2] ).toBe( 789 );
+        expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
+    });
+    
+    it( 'Method confirmApplication SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
+        // given
+        const campaignId: number = 222;
+        spyOn( underTest, 'setPopupConfiguration' ).and.stub();
+
+        // when
+        underTest.confirmApplication( campaignId );
+
+        // then
+        expect( underTest.applyingCampaignIds ).not.toBeNull();
+        expect( underTest.applyingCampaignIds.length ).toBe( 1 );
+        expect( underTest.applyingCampaignIds[0] ).toBe( 222 );
+        expect( underTest.setPopupConfiguration ).toHaveBeenCalled();
+    });
+
+    it( 'Method setPopupConfiguration SHOULD set correct data and call setPopupConfiguration method WHEN called', () => {
+        // given
+        underTest.isVisibleConfirmPopup = false;
+
+        // when
+        underTest.setPopupConfiguration();
+
+        // then
+        expect( underTest.popupConfiguration.title ).toBe( 'Confirmation' );
+        expect( underTest.popupConfiguration.actionCancellationButtonName ).toBe( 'No' );
+        expect( underTest.popupConfiguration.actionConfirmationButtonName ).toBe( 'Yes' );
+        expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeTruthy();
+        expect( underTest.popupConfiguration.messageWithInnerHtml ).toBe(
+            'I have read and accepted all <br/>'
+            + 'promoting conditions of the selected <br/>'
+            + 'campaigns. <br/>' );
+        expect( underTest.isVisibleConfirmPopup ).toBeTruthy();
+    });
+
+    it( 'Method confirmPopup SHOULD call applyCampaigns method WHEN isConfirmedApplication is true', () => {
+        // given
+        const applyingCampginIds: number[] = [222];
+        underTest.applyingCampaignIds = applyingCampginIds;
+        spyOn( underTest, 'applyCampaigns' ).and.stub();
+
+        // when
+        underTest.confirmPopup( true );
+
+        // then
+        expect( underTest.applyCampaigns ).toHaveBeenCalled();
+        expect( underTest.applyingCampaignIds ).toBe( applyingCampginIds );
+    });
+
+    it( 'Method confirmPopup SHOULD not call applyCampaigns method and set correct data WHEN isConfirmedApplication is false', () => {
+        // given
+        const applyingCampginIds: number[] = [222];
+        underTest.applyingCampaignIds = applyingCampginIds;
+        spyOn( underTest, 'applyCampaigns' ).and.stub();
+
+        // when
+        underTest.confirmPopup( false );
+
+        // then
+        expect( underTest.applyCampaigns ).not.toHaveBeenCalled();
+        expect( underTest.applyingCampaignIds.length ).toBe( 0 );
+        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
+    });
+
+    it( 'Method applyCampaigns SHOULD set correct data and call ngOnInit method WHEN applying campaigns is success', () => {
+        // given
+        const siteId = 9999;
+        const applyingCampginIds: number[] = [222];
+        const selectedCampaigns = { "2222": true };
+        underTest.siteId = siteId;
+        underTest.applyingCampaignIds = applyingCampginIds;
+        underTest.selectedCampaigns = selectedCampaigns;
+        underTest.countSelectedCampaign = 1;
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( of( 200 ) );
+        spyOn( underTest, 'ngOnInit' ).and.stub();
+
+        // when
+        underTest.applyCampaigns();
+
+        // then
+        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
+        expect( underTest.selectedCampaigns ).toEqual( {});
+        expect( underTest.countSelectedCampaign ).toBe( 0 );
+        expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
+        expect( underTest.ngOnInit ).toHaveBeenCalled();
+    });
+
+    it( 'Method applyCampaigns SHOULD not set correct data and not call ngOnInit method WHEN occurred error', () => {
+        // given
+        const siteId = 9999;
+        const applyingCampaignIds: number[] = [222];
+        const selectedCampaigns = { "2222": true };
+        underTest.siteId = siteId;
+        underTest.applyingCampaignIds = applyingCampaignIds;
+        underTest.selectedCampaigns = selectedCampaigns;
+        underTest.countSelectedCampaign = 1;
+        spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( throwError( "" ) );
+        spyOn( underTest, 'ngOnInit' ).and.stub();
+
+        // when
+        underTest.applyCampaigns();
+
+        // then
+        expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
+        expect( underTest.selectedCampaigns ).toBe( selectedCampaigns );
+        expect( underTest.countSelectedCampaign ).toBe( 1 );
+        expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampaignIds );
+        expect( underTest.ngOnInit ).not.toHaveBeenCalled();
+    });
+});

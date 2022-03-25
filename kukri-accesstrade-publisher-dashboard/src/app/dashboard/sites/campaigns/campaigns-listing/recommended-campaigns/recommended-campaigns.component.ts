@@ -32,6 +32,10 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
 
     loadCampaigns() {
         this.isLoading = true;
+        this.hasMultipleCampaignGroup = true;
+        this.selectedTabName = campaignTabName.recommended;
+        this.campaignTabDescription = campaignTabDescription.available;
+
         forkJoin( [
             this.campaignService.listFeaturedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
             this.campaignService.listFastestGrowingCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries ),
@@ -43,10 +47,6 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                     new CampaignGroup( campaignGroupName.fastestCampaign, data[1] ),
                     new CampaignGroup( campaignGroupName.TopCampaign, data[2] )
                 ];
-
-                this.hasMultipleCampaignGroup = true;
-                this.selectedTabName = campaignTabName.recommended;
-                this.campaignTabDescription = campaignTabDescription.available;
 
                 this.isFailed = false;
                 this.isLoading = false;

@@ -9,7 +9,6 @@ import {
     CampaignCount
 } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
     SiteService,
@@ -30,7 +29,7 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
 export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     keyword: string;
     isLoading: boolean;
-    isFailed: boolean;
+    isFailed: boolean = false;
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
 
@@ -90,7 +89,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isFailed = true;
             } );
 
-        const currentTab = this.router.url.split(/[//]+/).pop().split(/[/?]+/).shift();
+        const currentTab = this.getCurrentTab();
         this.selectedTabName = currentTab[0].toUpperCase() + currentTab.substr(1).toLowerCase();
 
         this.route.queryParams.subscribe( params => {
@@ -110,6 +109,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.isFailed = true;
                 });
         });
+    }
+
+    getCurrentTab() {
+        return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
     }
 
     changeTab( tabName: string ) {
@@ -141,6 +144,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.selectedCountries = selectedCountries;
     }
 
+    search() {
+        this.searchedKeyword = this.keyword;
+        this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
+        this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
+        this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
+        this.navigateCampaignTab( [] );
+    }
+
     navigateCampaignTab( path: string[] ) {
         this.router.navigate( path, {
             queryParams: {
@@ -150,14 +161,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 customerCountries: this.searchedCountries
             }, replaceUrl: true
         });
-    }
-
-    search() {
-        this.searchedKeyword = this.keyword;
-        this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-        this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
-        this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
-        this.navigateCampaignTab([]);
     }
 
     transform( searchedItem: string ) {

@@ -28,13 +28,14 @@ export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
 
     loadCampaigns() {
         this.isLoading = true;
+        this.hasMultipleCampaignGroup = false;
+        this.selectedTabName = campaignTabName.rejected;
+        this.campaignTabDescription = campaignTabDescription.rejected;
+
+        
         this.campaignService.listRejectedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns;
-
-                this.hasMultipleCampaignGroup = false;
-                this.selectedTabName = campaignTabName.available;
-                this.campaignTabDescription = campaignTabDescription.rejected;
 
                 this.isFailed = false;
                 this.isLoading = false;

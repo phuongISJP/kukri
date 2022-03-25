@@ -28,13 +28,13 @@ export class AppliedCampaignsComponent extends BaseCampaignsListingComponent {
 
     loadCampaigns() {
         this.isLoading = true;
+        this.hasMultipleCampaignGroup = false;
+        this.selectedTabName = campaignTabName.applied;
+        this.campaignTabDescription = campaignTabDescription.applied;
+
         this.campaignService.listAppliedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns;
-
-                this.hasMultipleCampaignGroup = false;
-                this.selectedTabName = campaignTabName.applied;
-                this.campaignTabDescription = campaignTabDescription.applied;
 
                 this.isFailed = false;
                 this.isLoading = false;

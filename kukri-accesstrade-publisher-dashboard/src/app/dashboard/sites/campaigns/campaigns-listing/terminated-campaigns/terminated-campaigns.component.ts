@@ -28,13 +28,14 @@ export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent 
 
     loadCampaigns() {
         this.isLoading = true;
+        this.hasMultipleCampaignGroup = false;
+        this.selectedTabName = campaignTabName.terminated;
+        this.campaignTabDescription = campaignTabDescription.terminated;
+
+        
         this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns;
-
-                this.hasMultipleCampaignGroup = false;
-                this.selectedTabName = campaignTabName.terminated;
-                this.campaignTabDescription = campaignTabDescription.terminated;
 
                 this.isFailed = false;
                 this.isLoading = false;

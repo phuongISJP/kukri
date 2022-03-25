@@ -28,14 +28,13 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
 
     loadCampaigns() {
         this.isLoading = true;
+        this.hasMultipleCampaignGroup = false;
+        this.selectedTabName = campaignTabName.affiliated;
+        this.campaignTabDescription = campaignTabDescription.affiliated;
+
         this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns;
-                console.log(this.campaigns)
-
-                this.hasMultipleCampaignGroup = false;
-                this.selectedTabName = campaignTabName.affiliated;
-                this.campaignTabDescription = campaignTabDescription.affiliated;
 
                 this.isFailed = false;
                 this.isLoading = false;

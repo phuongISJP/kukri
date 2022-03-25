@@ -80,42 +80,6 @@ export class CampaignService {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/featured-summary${parameters}` );
     }
 
-    searchCampaigns(
-        siteId: number,
-        keyword: string,
-        selectedCategories: ItemGroup[],
-        selectedCampaignTypes: Checkbox[],
-        selectedAffiliationStatuses: Checkbox[],
-        selectedCountriesCodes: Checkbox[] ): Observable<any> {
-        let parameters: string[] = [`siteId=${siteId}`, 'limit=1000&page=1'];
-
-        if ( selectedCategories && selectedCategories.length > 0 ) {
-            let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
-            parameters.push( `categories=${categories}` );
-        }
-
-        if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
-            let campaignTypes: string = this.checkboxNamesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
-            parameters.push( `campaignTypes=${campaignTypes}` );
-        }
-
-        if ( selectedAffiliationStatuses && selectedAffiliationStatuses.length > 0 ) {
-            let affiliationStatuses: string = this.checkboxNamesPipe.transform( selectedAffiliationStatuses, apiParamValueSeparator );
-            parameters.push( `affiliationStatuses=${affiliationStatuses}` );
-        }
-
-        if ( selectedCountriesCodes.length > 0 ) {
-            let countryCodes: string = this.checkboxNamesPipe.transform( selectedCountriesCodes, apiParamValueSeparator );
-            parameters.push( `countryCodes=${countryCodes}` );
-        }
-
-        if ( keyword && keyword.length > 0 ) {
-            parameters.push( `keyword=${keyword}` );
-        }
-
-        return this.apiService.getData( `/v1/campaigns?${parameters.join( apiParamSeparator )}` );
-    }
-
     applyCampaigns( siteId: number, campaignIds: number[] ): Observable<boolean> {
         return this.apiService.postDataAndExtractResult( `/v1/campaigns/affiliate`,
             {
@@ -200,17 +164,14 @@ export class CampaignService {
         }
     
         if ( selectedCategories && selectedCategories.length > 0 ) {
-//            let categories: string = this.itemValuesPipe.transform( selectedCategories, apiParamValueSeparator );
             parameters.push( `categories=${selectedCategories}` );
         }
     
         if ( selectedCampaignTypes && selectedCampaignTypes.length > 0 ) {
-//            let campaignTypes: string = this.itemValuesPipe.transform( selectedCampaignTypes, apiParamValueSeparator );
             parameters.push( `campaignTypes=${selectedCampaignTypes}` );
         }
     
         if ( selectedCountries && selectedCountries.length > 0 ) {
-//            let customerCountries: string = this.itemValuesPipe.transform( selectedCountries, apiParamValueSeparator );
             parameters.push( `customerCountries=${selectedCountries}` );
         }
 
