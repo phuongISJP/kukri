@@ -332,7 +332,7 @@ export class CampaignClosureComponent implements OnInit {
     private setCloseCampaignPopup() {
         this.showCloseCampaignPopup = true;
         this.closeConfirmationPopupConfiguration.title = "Close Campaign";
-        this.closeConfirmationPopupConfiguration.message = "Are you sure you'd like to close the selected campaigns? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
+        this.closeConfirmationPopupConfiguration.messageWithInnerHtml = "Are you sure you'd like to close the selected campaigns? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
         this.closeConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.closeConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.closeConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
@@ -343,7 +343,7 @@ export class CampaignClosureComponent implements OnInit {
     private setFinishValidationPopup() {
         this.showFinishValidatePopup = true;
         this.finishValidateConfirmationPopupConfiguration.title = "Finish validation";
-        this.finishValidateConfirmationPopupConfiguration.message = "Are you sure you'd like to finish validation and pend the selected campaigns for merchant's payment? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
+        this.finishValidateConfirmationPopupConfiguration.messageWithInnerHtml = "Are you sure you'd like to finish validation and pend the selected campaigns for merchant's payment? <br> It's will take a little time, We will inform you (" + this.email + ") when it's done!";
         this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.finishValidateConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.finishValidateConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
@@ -361,7 +361,7 @@ export class CampaignClosureComponent implements OnInit {
         this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateEmailMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowEmailCheckPopup = true;
-                this.emailCheckPopupConfiguration.message = localizedString;
+                this.emailCheckPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
