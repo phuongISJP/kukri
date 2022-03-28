@@ -9,7 +9,7 @@ import {
     ShorterUrlService,
     SiteService
 } from '../../shared/services';
-import { ProductDetails, Campaign } from '../../shared/models';
+import { ProductDetails, Campaign, Site } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 
 @Component( {
@@ -26,6 +26,8 @@ export class ProductComponent extends BaseComponent implements OnInit {
     successMessage: string = "";
     shortedUrl: string = "";
     isEcommerceCampaign: boolean = false;
+    sites: Map<string, Site[]> = new Map();
+    selectedSite: Site;
 
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -45,25 +47,56 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.route.params.subscribe( params => {
             this.productId = params.productId;
             this.showLoader();
-            this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
-                    this.productDetails = response;
-                    this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
-                    if ( this.productDetails.isAffiliated ) {
-                        this.setShortedUrl();
-                    } else {
-                        this.applyCampaign( url => this.setShortedUrl() )
-                    }
-                    this.campaignService.getCampaignDetails( Number(this.siteId), this.productDetails.campaignId ).subscribe(
-                        (campaignDetails) => {
-                            this.isEcommerceCampaign = this.isECommerce(campaignDetails);
-                        }
-                    );
-                },
-                error => {
-                    this.hideLoader();
-                    this.navigatePageNotFound();
-                } );
+            this.findProducts( this.siteId );
+            this.findSites();
         } );
+    }
+
+    findProducts( siteId ) {
+        this.productService.findProductDetails( siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
+            this.productDetails = response;
+            this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
+            if ( this.productDetails.isAffiliated ) {
+                this.setShortedUrl();
+            } else {
+                this.applyCampaign( url => this.setShortedUrl() )
+            }
+            this.campaignService.getCampaignDetails( Number(this.siteId), this.productDetails.campaignId ).subscribe(
+                (campaignDetails) => {
+                    this.isEcommerceCampaign = this.isECommerce(campaignDetails);
+                }
+            );
+        },
+        error => {
+            this.hideLoader();
+            this.navigatePageNotFound();
+        } );
+    }
+
+    findSites() {
+        this.siteService.listSites().subscribe(sites => {
+            this.setSite(sites);
+        });
+    }
+
+    setSite(sites: Site[]) {
+        const sortedSites = sites.sort((site1, site2) => {
+            return site1.socialMediaType.localeCompare(site2.socialMediaType) ||
+            site1.name.localeCompare(site2.name)
+        });
+        sortedSites.forEach((site: Site) =>{
+            if (site.id.toString() == this.siteId) {
+                this.selectedSite = site;
+            }
+            if (this.sites.has(site.socialMediaType)) {
+                let temp: Site[] = this.sites.get(site.socialMediaType);
+                temp.push(site);
+                this.sites.set(site.socialMediaType, temp);
+            } else {
+                let temp: Site[] = [site];
+                this.sites.set(site.socialMediaType, temp);
+            }
+        });
     }
 
     setShortedUrl(): void {
@@ -168,5 +201,19 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
      isECommerce(campaignDetails: Campaign) {
         return campaignDetails.categories.filter((category) => category.name == 'E-COMMERCE').length != 0;
+     }
+
+     switchSite(site: Site) {
+        this.selectedSite = site;
+        this.siteService.setCurrentSiteId( site.id );
+        this.siteId = site.id.toString();
+        this.findProducts( site.id );
+     }
+
+     getOtherName(): string {
+         if (this.selectedSite) {
+            return this.selectedSite.name.split(' ').map(i => i.charAt(0)).join('').toString().toUpperCase();
+         }
+         return '';
      }
 }

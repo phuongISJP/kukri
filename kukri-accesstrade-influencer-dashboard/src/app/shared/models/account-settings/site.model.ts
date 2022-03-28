@@ -11,5 +11,6 @@ export class Site {
     public description;
     public traffic: string;
     public leadGeneration: string;
+    public socialMediaType: string;
 
 }

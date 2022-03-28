@@ -9,10 +9,13 @@ import {
     ProductDetails,
     RewardDetails,
     SiteService,
-    ShorterUrlService
+    ShorterUrlService,
+    Site,
+    socialMediaType
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { FileService } from "../../../app/shared/services/common/file.service";
+import { stringify } from 'querystring';
 
 class MockLocation {
     back(): void { }
@@ -34,15 +37,10 @@ class MockCampaignService {
 class MockActivatedRoute {
     params: Observable<Params> = null;
 };
-class MockResponse {
-    productDetails: ProductDetails;
-    constructor( productDetails: ProductDetails ) {
-        this.productDetails = productDetails;
-    }
-};
 
 class MockSiteService {
     getCurrentSiteId(): string { return null };
+    listSites(): Site[] { return null };
 };
 
 class MockNgNavigatorShareService {
@@ -119,7 +117,9 @@ describe( 'ProductComponent', () => {
         expectedProductDetails.isAffiliated = true;
 
         const siteId = 2;
+        const expectedSites = [new Site()];
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( underTest, 'findSites' ).and.stub();
         spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -352,6 +352,50 @@ describe( 'ProductComponent', () => {
         // then
         expect( message ).toBe( underTest.successMessage );
         expect( underTest.canShowSuccessMessage ).toBeTruthy();
+    });
+
+    it( 'Method findSites SHOULD call set site method WHEN called', () => {
+        // given
+        const expectedSites = [ new Site() ];
+        spyOn( underTest, 'setSite' ).and.stub();
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( expectedSites ) );
+
+        // when
+        underTest.findSites();
+
+        // then
+        expect( underTest.setSite ).toHaveBeenCalledWith( expectedSites );
+    });
+
+    it( 'Method findSites SHOULD correct site data WHEN called', () => {
+        // given
+        underTest.siteId = "12";
+        let site1: Site = new Site();
+        site1.id = 68390;
+        site1.name = "test2";
+        site1.url = "url2";
+        site1.socialMediaType = socialMediaType.facebook;
+        let site2: Site = new Site();
+        site2.id = 68391;
+        site2.name = "test1";
+        site2.url = "url1";
+        site2.socialMediaType = socialMediaType.facebook;
+        let site3: Site = new Site();
+        site3.id = 12;
+        site3.name = "test3";
+        site3.url = "url3";
+        site3.socialMediaType = socialMediaType.other;
+        const sites = [ site1, site2, site3 ];
+        let expectedSites: Map<string, Site[]> = new Map();
+        expectedSites.set( socialMediaType.facebook, [ site2, site1 ] );
+        expectedSites.set( socialMediaType.other, [ site3 ] );
+
+        // when
+        underTest.setSite( sites );
+
+        // then
+        expect( underTest.selectedSite ).toBe( site3 );
+        expect( underTest.sites ).toEqual( expectedSites );
     });
 
     function initProductDetails(): ProductDetails {

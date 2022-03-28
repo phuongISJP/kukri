@@ -1,9 +1,9 @@
-import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Injectable, Optional } from '@angular/core';
+import { Observable, of } from 'rxjs';
 
 import { ApiService } from '../common';
 import { Site } from '../../models';
-import { localStorageName } from '../../constants';
+import { localStorageName, socialMediaType } from '../../constants';
 
 @Injectable()
 export class SiteService {
