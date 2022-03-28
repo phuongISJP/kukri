@@ -150,6 +150,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended );
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.of( campaignCount ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
+      spyOn( underTest, 'setCurrentTabCount' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -197,6 +198,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended );
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
+      spyOn( underTest, 'setCurrentTabCount' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -213,6 +215,7 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
       expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
       expect( underTest.createCampaignTabItems ).not.toHaveBeenCalled();
+      expect( underTest.setCurrentTabCount ).not.toHaveBeenCalled();
 
       expect( underTest.isLoading ).toBeFalsy();
       expect( underTest.isFailed ).toBeTruthy();
@@ -221,6 +224,7 @@ describe('CampaignsListingComponent', () => {
 
   it( 'Method changeTab SHOULD set selectedTabName and call navigateCampaignTab method WHEN called', () => {
       // given
+      spyOn( underTest, 'setCurrentTabCount' ).and.stub();
       spyOn( underTest, 'navigateCampaignTab' ).and.stub();
 
       // when

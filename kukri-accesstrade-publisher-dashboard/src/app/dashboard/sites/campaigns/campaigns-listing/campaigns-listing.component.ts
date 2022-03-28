@@ -54,6 +54,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     searchedCampaignTypes: string = '';
     searchedCountries: string = '';
 
+    selectedTabCount:number | string = '0';
+
     constructor(
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -93,15 +95,21 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.selectedTabName = currentTab[0].toUpperCase() + currentTab.substr(1).toLowerCase();
 
         this.route.queryParams.subscribe( params => {
-            this.keyword = params['keyword'] ? params['keyword'] : '';
-            this.selectedCampaignCategories = params['categories'] ? this.transform( params['categories'] ) : [];
-            this.selectedCampaignTypes = params['campaignTypes'] ? this.transform( params['campaignTypes'] ) : [];
-            this.selectedCountries = params['customerCountries'] ? this.transform( params['customerCountries'] ) : [];
+            this.searchedKeyword = params['keyword'];
+            this.searchedCampaignCategories = params['categories'];
+            this.searchedCampaignTypes = params['campaignTypes'];
+            this.searchedCountries = params['customerCountries'];
+
+            this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
+            this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
+            this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
+            this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
 
             this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
                 .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
                     this.createCampaignTabItems();
+                    this.setCurrentTabCount();
                     this.isLoading = false;
                 },
                 error => {
@@ -115,7 +123,13 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
     }
 
+    setCurrentTabCount() {
+        var selectedTab = this.campaignTabs.find( campaignTab => campaignTab.name == this.selectedTabName );
+        this.selectedTabCount = selectedTab.value;
+    }
+
     changeTab( tabName: string ) {
+        this.setCurrentTabCount();
         this.selectedTabName = tabName;
         this.navigateCampaignTab( [`/dashboard/sites/campaigns/listing/${this.selectedTabName.toLowerCase()}`] );
     }

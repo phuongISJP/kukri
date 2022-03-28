@@ -29,7 +29,7 @@ export class BaseCampaignsListingComponent {
     hasMultipleCampaignGroup = true;
     campaignTabDescription: string = '';
     recommendedCampaigns: CampaignGroup[] = [];
-    campaigns: Campaign[];
+    campaigns: Campaign[] = [];
     applyingCampaignIds: number[] = [];
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;

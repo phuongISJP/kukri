@@ -114,6 +114,7 @@ ul li a:hover {
 .row .field-name{
     font-size: 12px;
     color: #555555;
+    height: 20px;
 }
 
 .campaign-tab{
@@ -144,4 +145,8 @@ ul li a:hover {
 
 .h-27px {
     height:27px;
+}
+
+.mh-100px {
+    min-height: 100px
 }

@@ -52,4 +52,9 @@
     </div>
 </div>
 <router-outlet></router-outlet>
+<div *ngIf="selectedTabCount == '0'" class="col-md-12 mt10">
+    <div class="panel pd10 mh-100px">
+        {{"No campaigns found at the moment." | translate}}
+    </div>
+</div>
 <loader [isLoaderVisible]="isLoading"></loader>
