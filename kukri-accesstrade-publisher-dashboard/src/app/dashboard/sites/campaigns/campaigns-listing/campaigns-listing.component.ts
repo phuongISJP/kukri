@@ -71,7 +71,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     ngOnInit() {
-        this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.setCurrency();
@@ -95,6 +94,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.selectedTabName = currentTab[0].toUpperCase() + currentTab.substr(1).toLowerCase();
 
         this.route.queryParams.subscribe( params => {
+            this.isLoading = true;
             this.searchedKeyword = params['keyword'];
             this.searchedCampaignCategories = params['categories'];
             this.searchedCampaignTypes = params['campaignTypes'];
