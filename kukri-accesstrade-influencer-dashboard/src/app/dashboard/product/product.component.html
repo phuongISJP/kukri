@@ -4,7 +4,7 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <span class="h5 mb-0"  *ngIf="productDetails">{{productDetails.name | unescape | truncatePipe : 10}}</span>
+            <span class="h5 mb-0 w-100"  *ngIf="productDetails">{{productDetails.name | unescape | truncatePipe : 10}}</span>
             <div class="w-100">
                 <div class="custom-search-cont align-items-center rounded-circle d-flex float-right">
                     <div class="cat-side px-2">
