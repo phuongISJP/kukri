@@ -36,6 +36,15 @@ export class Campaign {
     pausedDate: Date;
     highestRewardSummaries: HighestRewardSummaries[];
     campaignStatus: string;
+    deviceTypes: string[];
+    customerCountries: string[];
+    requiredActionLocal: string;
+    requiredActionEnglish: string;
+    rejectConditionLocal: string;
+    rejectConditionEnglish: string;
+    validationTermLocal: string;
+    validationTermEnglish: string;
+    conversionWindow: string;
 
     constructor( id: number, name: string ) {
         this.id = id;

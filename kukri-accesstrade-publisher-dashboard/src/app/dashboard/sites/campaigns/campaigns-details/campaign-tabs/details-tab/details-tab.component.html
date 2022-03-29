@@ -48,13 +48,13 @@
       <div class="col-md-6 col-xs-6 pd0">
         <div class="conversion-details-label text-font-bold">{{"Conversion Window" | translate}}</div>
         <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{conversionWindow}}</div>
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.conversionWindow == null ? ' - ' : campaign.conversionWindow}}</div>
       </div>
       <div class="col-md-6 col-xs-6 pd0">
         <div class="campaign-details-lable-padding">
           <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
           <div
-            class="conversion-details-label pd4 text-font-normal height-fit-content">{{validationTerm}}</div>
+            class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.validationTerm == null ? ' - ' : campaign.validationTerm}}</div>
         </div>
       </div>
     </div>
@@ -65,13 +65,13 @@
     <div class="col-md-6 col-xs-6 pd0">
       <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
       <div
-        class="conversion-details-label pd4 text-font-normal height-fit-content">{{requiredAction}}</div>
+        class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.requiredAction == null ? ' - ' : campaign.requiredAction}}</div>
     </div>
     <div class="col-md-6 col-xs-6 pd0">
       <div class="campaign-details-lable-padding">
         <div class="conversion-details-label text-font-bold">{{"Reject Condition" | translate}}</div>
         <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{rejectCondition}}</div>
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.rejectCondition == null ? ' - ' : campaign.rejectCondition}}</div>
       </div>
     </div>
     </div>
@@ -128,7 +128,7 @@
               class="btn ion btn-icon-circle icon {{trafficRestriction.value | siteStatusIconClass}}"
               title="{{trafficRestriction.value}}"></button><div class="pl6">{{trafficRestriction.name}}</div><br>
           </div>
-          <div class="traffic-restriction-options">
+          <div *ngIf="isShowBrandBiddingDetection" class="traffic-restriction-options">
           <button type="button"
             class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
             title="{{brandBiddingDetection.value}}"></button>
@@ -153,7 +153,7 @@
         <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
         <div class="countries-lable" [class.expand]="showFullCountries">
           <div class="pd4 text-font-normal">
-            <div class="" *ngFor="let targetCountry of targetCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
+            <div class="" *ngFor="let targetCountry of campaign.customerCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
             </div>
           </div>
         </div>
