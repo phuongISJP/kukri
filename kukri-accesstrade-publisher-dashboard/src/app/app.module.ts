@@ -27,6 +27,7 @@ import {
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
+import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
 
 @NgModule({
     imports: [
@@ -37,6 +38,7 @@ import { MatDialogModule } from '@angular/material';
         SignUpModule,
         DashboardModule,
         AccountActivationModule,
+        BrandBiddingKeywordsModule,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
@@ -48,7 +50,7 @@ import { MatDialogModule } from '@angular/material';
         MatDialogModule
     ],
     declarations: [
-        AppComponent,
+        AppComponent
     ],
     entryComponents: [NotificationComponent],
     exports: [AppComponent],

@@ -16,7 +16,7 @@
   </div>
 </div>
 
-<div class="col-md-12 campaign-details">
+<div *ngIf="!isLoading && !isFailed" class="col-md-12 campaign-details">
   <div class="col-md-8 col-xs-12 pd0 pt10">
     <div class="campaign-header">
       <div class="campaign-logo">
