@@ -1,0 +1,80 @@
+.ui-checkbox {
+    margin-bottom: 0px;
+}
+
+.nested-checkbox {
+    margin-left: 16px;
+    padding: 3px 0px;
+}
+
+.search-box {
+    padding: 8px;
+    border: 1px solid #E0E0E0;
+    box-sizing: border-box;
+    border-radius: 2px;
+    width: 100%;
+}
+
+.search-box-outline {
+    text-align: center;
+}
+
+.dropdown-menu {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.ui-select-bootstrap .ui-select-choices-group .ui-select-choices-group-label {
+    font-weight: 400;
+    color: #333;
+    padding: 3px 0;
+}
+
+.sub-item{
+    flex-grow:1;
+    text-align:right;
+}
+.sub-items .sub-item:last-child >span{
+    display: none;
+}
+
+
+.all-checklist  .custom-control {
+    position: relative;
+    padding-left: 0;
+}
+.all-checklist  .custom-control-label {
+    width: 100%;
+}
+
+.all-checklist  .custom-control-label::before,
+.all-checklist  .custom-control-label::after {
+    width: 1.5rem;
+    height: 1.5rem;
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: initial;
+}
+.all-checklist .custom-control-input:checked~.custom-control-label {
+    color: #ef6507;
+}
+.category-checklist .custom-control-input:checked~.custom-control-label::before {
+    color: #fff;
+    border-color: #ef6507;
+    background-color: #ef6507;
+}
+.collapse-btn::after {
+    font-family: FontAwesome;
+    content: "\f078";
+    position: relative;
+    top: 0;
+    right: 4px;
+}
+.collapse-btn[aria-expanded="true"]::after {
+    -webkit-transform: rotate(180deg);
+    -moz-transform: rotate(180deg);
+    -ms-transform: rotate(180deg);
+    -o-transform: rotate(180deg);
+    transform: rotate(180deg);
+}

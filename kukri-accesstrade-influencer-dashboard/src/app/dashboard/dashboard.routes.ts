@@ -10,6 +10,7 @@ import { SearchRoutes } from './search/search.routes';
 import { PageNotFoundRoutes } from './page-not-found/page-not-found.routes';
 import { CreativeSearchRoutes } from './creative/creative-search/creative-search.routes';
 import { BrandRoutes } from './brand/brand.routes';
+import { AccountRoutes } from './account/account.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -24,6 +25,7 @@ export const DashboardRoutes: Route[] = [
             ...PageNotFoundRoutes,
             ...CreativeSearchRoutes,
             ...BrandRoutes,
+            ...AccountRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent
