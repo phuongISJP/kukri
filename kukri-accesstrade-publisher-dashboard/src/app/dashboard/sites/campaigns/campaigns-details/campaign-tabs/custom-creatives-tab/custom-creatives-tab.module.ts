@@ -1,14 +1,20 @@
 import { NgModule } from '@angular/core';
 import { ClipModule } from 'ng2-clip';
-import { BaseModule, PipesModule } from '../../../../../../shared/modules';
+import { BaseModule, PipesModule, SingleAutocompleteModule } from '../../../../../../shared/modules';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CustomCreativesTabComponent } from './custom-creatives-tab.component';
+import { FormsModule } from '@angular/forms';
+import { CustomFormsModule } from 'ng2-validation';
 
 @NgModule( {
     imports: [
         BaseModule,
         PipesModule,
-        ClipModule
+        ClipModule,
+        CustomFormsModule,
+        FormsModule,
+        MatTabsModule,
+        SingleAutocompleteModule
     ],
     declarations: [CustomCreativesTabComponent],
     exports: [CustomCreativesTabComponent]

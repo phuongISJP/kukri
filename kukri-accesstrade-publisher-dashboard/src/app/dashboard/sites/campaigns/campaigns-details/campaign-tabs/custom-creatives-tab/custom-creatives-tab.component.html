@@ -1,1 +1,15 @@
-<p>custom-creatives-tab works!</p>
+<div [class.expand]="showFullDescription">
+    <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
+    <div class="form-group">
+        <div class="pd16">
+            <div [hidden]="!isCustomCreativeAvailable" >
+                <label class="control-label">{{"Landing URL" | translate}}<i class="text-danger"> * </i></label>
+                <input type="url" class="form-control" name="landingUrl" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
+                <p *ngIf="landingUrlValidation.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+                <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
+            </div>
+        </div>
+    </div>
+    </form>
+</div>
