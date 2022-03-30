@@ -29,7 +29,7 @@
                         <div class="overlay"></div>
                         <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
                             <div class="inner scrollbar scrollbar-sunny-morning thin">
-                                <div class="inner-content" *ngFor="let siteArray of sites | keyvalue">
+                                <div class="inner-content" *ngFor="let siteArray of sites | keyvalue: sortNull">
                                     <span class="dropdown-title">{{siteArray.key}}</span>
                                     <div *ngFor="let site of siteArray.value">
                                         <a class="dropdown-item active" *ngIf="(selectedSite.name === site.name) else loading"

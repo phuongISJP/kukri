@@ -11,6 +11,7 @@ import {
 } from '../../shared/services';
 import { ProductDetails, Campaign, Site } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
+import { socialMediaType } from 'src/app/shared';
 
 @Component( {
     selector: 'app-product',
@@ -94,6 +95,11 @@ export class ProductComponent extends BaseComponent implements OnInit {
                 this.sites.set(site.socialMediaType, [site]);
             }
         });
+        if (this.sites.has(socialMediaType.other)) {
+            const otherSites = this.sites.get(socialMediaType.other);
+            this.sites.delete(socialMediaType.other);
+            this.sites.set(socialMediaType.other, otherSites);
+        }
     }
 
     setShortedUrl(): void {
@@ -151,7 +157,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     copyLink( $isCopied: boolean ) {
         if ( $isCopied ) {
-            this.showSuccessMessage( 'Link copied successful!' )
+            this.showSuccessMessage( 'Link copied successful!' );
         }
     }
 
@@ -192,25 +198,30 @@ export class ProductComponent extends BaseComponent implements OnInit {
         } );
     }
 
-     back() {
-         this.location.back();
-     }
+    back() {
+        this.location.back();
+    }
 
-     isECommerce(campaignDetails: Campaign) {
+    isECommerce(campaignDetails: Campaign) {
         return campaignDetails.categories.filter((category) => category.name == 'E-COMMERCE').length != 0;
-     }
+    }
 
-     switchSite(site: Site) {
+    switchSite(site: Site) {
         this.selectedSite = site;
-        this.siteService.setCurrentSiteId( site.id );
+        this.siteService.setCurrentSiteId(site.id);
         this.siteId = site.id.toString();
-        this.findProducts( this.siteId );
-     }
+        this.findProducts(this.siteId);
+        if (this.canShowSuccessMessage) {
+            this.closeSuccessMessage();
+        }
+    }
 
-     getOtherName(): string {
-         if (this.selectedSite) {
+    getOtherName(): string {
+        if (this.selectedSite) {
             return this.selectedSite.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase();
-         }
-         return '';
-     }
+        }
+        return '';
+    }
+
+    sortNull() {}
 }

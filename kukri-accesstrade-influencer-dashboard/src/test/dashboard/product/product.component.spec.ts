@@ -373,9 +373,11 @@ describe( 'ProductComponent', () => {
         let site1: Site = createSite(68390, "test2", "url2", socialMediaType.facebook);
         let site2: Site = createSite(68391, "test1", "url1", socialMediaType.facebook);
         let site3: Site = createSite(12, "test3", "url3", socialMediaType.other);
-        const sites = [ site1, site2, site3 ];
+        let site4: Site = createSite(68392, "test4", "url4", socialMediaType.youtube);
+        const sites = [ site1, site2, site3, site4 ];
         let expectedSites: Map<string, Site[]> = new Map();
         expectedSites.set( socialMediaType.facebook, [ site2, site1 ] );
+        expectedSites.set( socialMediaType.youtube, [ site4 ] );
         expectedSites.set( socialMediaType.other, [ site3 ] );
 
         // when
