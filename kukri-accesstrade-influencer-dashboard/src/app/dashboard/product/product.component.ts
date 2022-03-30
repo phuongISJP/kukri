@@ -62,9 +62,9 @@ export class ProductComponent extends BaseComponent implements OnInit {
             } else {
                 this.applyCampaign( url => this.setShortedUrl() )
             }
-            this.campaignService.getCampaignDetails( Number(this.siteId), this.productDetails.campaignId ).subscribe(
-                (campaignDetails) => {
-                    this.isEcommerceCampaign = this.isECommerce(campaignDetails);
+            this.campaignService.getCampaignDetails( Number( this.siteId ), this.productDetails.campaignId ).subscribe(
+                ( campaignDetails ) => {
+                    this.isEcommerceCampaign = this.isECommerce( campaignDetails );
                 }
             );
         },
@@ -81,24 +81,24 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     setSite(sites: Site[]) {
-        const sortedSites = sites.sort((site1, site2) => {
-            return site1.socialMediaType.localeCompare(site2.socialMediaType) ||
-            site1.name.localeCompare(site2.name)
+        const sortedSites = sites.sort( ( site1, site2 ) => {
+            return site1.socialMediaType.localeCompare( site2.socialMediaType ) ||
+            site1.name.localeCompare( site2.name )
         });
         sortedSites.forEach((site: Site) =>{
-            if (site.id.toString() == this.siteId) {
+            if ( site.id.toString() == this.siteId) {
                 this.selectedSite = site;
             }
-            if (this.sites.has(site.socialMediaType)) {
-                this.sites.set(site.socialMediaType, this.sites.get(site.socialMediaType).concat(site));
+            if (this.sites.has( site.socialMediaType )) {
+                this.sites.set( site.socialMediaType, this.sites.get( site.socialMediaType ).concat(site));
             } else {
                 this.sites.set(site.socialMediaType, [site]);
             }
         });
-        if (this.sites.has(socialMediaType.other)) {
-            const otherSites = this.sites.get(socialMediaType.other);
-            this.sites.delete(socialMediaType.other);
-            this.sites.set(socialMediaType.other, otherSites);
+        if (this.sites.has( socialMediaType.other )) {
+            const otherSites = this.sites.get( socialMediaType.other );
+            this.sites.delete( socialMediaType.other );
+            this.sites.set( socialMediaType.other, otherSites );
         }
     }
 
@@ -206,18 +206,18 @@ export class ProductComponent extends BaseComponent implements OnInit {
         return campaignDetails.categories.filter((category) => category.name == 'E-COMMERCE').length != 0;
     }
 
-    switchSite(site: Site) {
+    switchSite( site: Site ) {
         this.selectedSite = site;
-        this.siteService.setCurrentSiteId(site.id);
+        this.siteService.setCurrentSiteId( site.id );
         this.siteId = site.id.toString();
-        this.findProducts(this.siteId);
+        this.findProducts( this.siteId );
         if (this.canShowSuccessMessage) {
             this.closeSuccessMessage();
         }
     }
 
     getOtherName(): string {
-        if (this.selectedSite) {
+        if ( this.selectedSite ) {
             return this.selectedSite.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase();
         }
         return '';
