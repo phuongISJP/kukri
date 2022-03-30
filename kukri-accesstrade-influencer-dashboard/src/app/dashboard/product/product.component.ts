@@ -52,7 +52,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         } );
     }
 
-    findProducts( siteId ) {
+    findProducts( siteId: string ) {
         this.productService.findProductDetails( siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
             this.productDetails = response;
             this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
@@ -89,12 +89,9 @@ export class ProductComponent extends BaseComponent implements OnInit {
                 this.selectedSite = site;
             }
             if (this.sites.has(site.socialMediaType)) {
-                let temp: Site[] = this.sites.get(site.socialMediaType);
-                temp.push(site);
-                this.sites.set(site.socialMediaType, temp);
+                this.sites.set(site.socialMediaType, this.sites.get(site.socialMediaType).concat(site));
             } else {
-                let temp: Site[] = [site];
-                this.sites.set(site.socialMediaType, temp);
+                this.sites.set(site.socialMediaType, [site]);
             }
         });
     }
@@ -207,7 +204,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.selectedSite = site;
         this.siteService.setCurrentSiteId( site.id );
         this.siteId = site.id.toString();
-        this.findProducts( site.id );
+        this.findProducts( this.siteId );
      }
 
      getOtherName(): string {

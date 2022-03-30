@@ -370,21 +370,9 @@ describe( 'ProductComponent', () => {
     it( 'Method findSites SHOULD correct site data WHEN called', () => {
         // given
         underTest.siteId = "12";
-        let site1: Site = new Site();
-        site1.id = 68390;
-        site1.name = "test2";
-        site1.url = "url2";
-        site1.socialMediaType = socialMediaType.facebook;
-        let site2: Site = new Site();
-        site2.id = 68391;
-        site2.name = "test1";
-        site2.url = "url1";
-        site2.socialMediaType = socialMediaType.facebook;
-        let site3: Site = new Site();
-        site3.id = 12;
-        site3.name = "test3";
-        site3.url = "url3";
-        site3.socialMediaType = socialMediaType.other;
+        let site1: Site = createSite(68390, "test2", "url2", socialMediaType.facebook);
+        let site2: Site = createSite(68391, "test1", "url1", socialMediaType.facebook);
+        let site3: Site = createSite(12, "test3", "url3", socialMediaType.other);
         const sites = [ site1, site2, site3 ];
         let expectedSites: Map<string, Site[]> = new Map();
         expectedSites.set( socialMediaType.facebook, [ site2, site1 ] );
@@ -397,6 +385,15 @@ describe( 'ProductComponent', () => {
         expect( underTest.selectedSite ).toBe( site3 );
         expect( underTest.sites ).toEqual( expectedSites );
     });
+
+    function createSite(id: number, name: string, url: string, socialMediaType: string): Site {
+        let site: Site = new Site();
+        site.id = id;
+        site.name = name;
+        site.url = url;
+        site.socialMediaType = socialMediaType;
+        return site;
+    }
 
     function initProductDetails(): ProductDetails {
         const expectedProductDetails = new ProductDetails();

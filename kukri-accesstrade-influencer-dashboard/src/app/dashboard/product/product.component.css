@@ -219,3 +219,7 @@ table tr td {
   font-weight: 500;
   font-size: 20px;
 }
+
+.white-space-normal {
+  white-space: normal !important;
+}
