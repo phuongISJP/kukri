@@ -16,6 +16,7 @@ class MockSiteService {
 }
 
 class MockRouter {
+    navigate(): void { };
 }
 
 export class MockActivatedRoute {
@@ -27,7 +28,7 @@ describe('BaseCampaignsListingComponent', () => {
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
-    const mockRouter = new MockRouter();
+    let mockRouter = new MockRouter();
 
     const currentSiteId: number = 2;
     const searchedKeyword = "keyword";
