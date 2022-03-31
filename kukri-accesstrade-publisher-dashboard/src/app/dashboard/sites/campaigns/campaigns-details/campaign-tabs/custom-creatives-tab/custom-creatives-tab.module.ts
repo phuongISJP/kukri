@@ -5,17 +5,20 @@ import { MatTabsModule } from '@angular/material/tabs';
 import { CustomCreativesTabComponent } from './custom-creatives-tab.component';
 import { FormsModule } from '@angular/forms';
 import { CustomFormsModule } from 'ng2-validation';
+import { MatPaginatorModule, MatStepperModule } from '@angular/material';
 
 @NgModule( {
     imports: [
         BaseModule,
         PipesModule,
         ClipModule,
+        CustomCreativeLinksModule,
         CustomFormsModule,
         FormsModule,
-        MatTabsModule,
         SingleSelectorModule,
-        CustomCreativeLinksModule,
+        MatTabsModule,
+        MatPaginatorModule,
+        MatStepperModule
     ],
     declarations: [CustomCreativesTabComponent],
     exports: [CustomCreativesTabComponent]

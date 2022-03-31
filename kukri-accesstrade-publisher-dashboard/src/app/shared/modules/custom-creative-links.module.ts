@@ -8,6 +8,8 @@ import { TutorialOverlayModule } from "./tutorial-overlay.module";
 import { TutorialTooltipModule } from "./tutorial-tooltip.module";
 import { PopupModule } from './popup.module';
 import { CustomCreativeLinksComponent } from "../components";
+import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
+import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 
 @NgModule( {
     imports: [
@@ -19,7 +21,12 @@ import { CustomCreativeLinksComponent } from "../components";
         LoaderModule,
         TutorialOverlayModule,
         TutorialTooltipModule,
-        PopupModule
+        PopupModule,
+        MatStepperModule,
+        MatTabsModule,
+        FormsModule,
+        MatNativeDateModule,
+        ReactiveFormsModule,
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],

@@ -356,13 +356,11 @@ export class CustomCreativesTabComponent implements OnInit {
     this.cleanUpSubIdFields(3);
   }
 
-    openOnlySelectedCreative( i: number ) {
+  openOnlySelectedCreative( i: number ) {
     var targetCreativeStatus = this.customCreatives[i].isDisplayCreativeLinks;
     this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
     this.customCreatives[i].isDisplayCreativeLinks = !targetCreativeStatus;
     }
-
-
   private showFailedAlert() {
       this.alertFailSwitch = !this.alertFailSwitch;
   }

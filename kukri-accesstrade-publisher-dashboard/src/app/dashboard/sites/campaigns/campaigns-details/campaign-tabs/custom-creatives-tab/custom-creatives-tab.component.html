@@ -104,7 +104,7 @@
           </a>
         </div>
         <br>
-        <div class="col-md-4 col-sm-8">
+        <div class="col-md-4 col-sm-8" [hidden]="!showSubIds">
           <div class="common-button-area">
             <div class="col-md-6 col-sm-6 d-inline-xs">
               <button class="btn btn-light btn-clear-sub-id text-left" type="button" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
@@ -133,3 +133,4 @@
   </div>
 
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

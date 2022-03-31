@@ -1,4 +1,4 @@
-import {Component, Input, EventEmitter, Output} from '@angular/core';
+import {Component, Input, EventEmitter, Output, ViewEncapsulation} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { LocalStorageService, PublisherAccountService } from "../../services";
@@ -33,9 +33,6 @@ export class CustomCreativeLinksComponent {
     constructor() { }
 
     ngOnInit() {
-        console.log("component test;this.isDisplayCreativeLinks; ", this.isDisplayCreativeLinks)
-        console.log("component test;this.customCreative; ", this.customCreative)
-        console.log("component test;creativeBoxWidth; ", this.creativeBoxWidth)
     }
 
     
