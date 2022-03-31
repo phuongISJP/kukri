@@ -2,7 +2,7 @@ import { Component, Input } from '@angular/core';
 import { Campaign, Item, ItemGroup, Reward, BrandBidding } from '../../../../../../shared/models';
 import { affiliationStatus, rewardType } from '../../../../../../shared/constants';
 import { CampaignService, SiteService } from '../../../../../../shared/services';
-import { campaignStatus } from "../../../../../../shared/constants";
+import { campaignStatus, statusType } from "../../../../../../shared/constants";
 
 @Component({
   selector: 'app-details-tab',
@@ -33,6 +33,7 @@ export class DetailsTabComponent {
     isLoading: boolean = false;
     isFailed: boolean = false;
     isShowBrandBiddingDetection: boolean = false;
+    defaultValue =' - ';
 
     constructor(
         private campaignService: CampaignService
@@ -40,7 +41,6 @@ export class DetailsTabComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        console.log(this.campaign.selfConversion);
         this.updateTrafficRestriction();
         if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
             this.campaignService.getBrandBiddingKeyordsBy( this.campaign.id )
@@ -55,19 +55,8 @@ export class DetailsTabComponent {
 
     }
     
-    updateTrafficRestriction(){
-        if ( this.campaign.selfConversion === 'ALLOWED' ) {
-            this.trafficRestrictions.push( new Item( 'Self Conversion', 'APPROVED' ) )
-        }
-        else {
-            this.trafficRestrictions.push( new Item( 'Self Conversion', 'REJECTED' ) )
-        }
-        
-        if ( this.campaign.pointBack === true ) {
-            this.trafficRestrictions.push( new Item( 'Incentive Traffic', 'APPROVED' ) )
-        }
-        else {
-            this.trafficRestrictions.push( new Item( 'Incentive Traffic', 'REJECTED' ) )
-        }
+    updateTrafficRestriction() {
+        this.trafficRestrictions.push( new Item( 'Self Conversion', this.campaign.selfConversion === 'ALLOWED' ? statusType.approved : statusType.rejected ) );
+        this.trafficRestrictions.push( new Item( 'Incentive Traffic', this.campaign.pointBack ? statusType.approved : statusType.rejected ) );
     }
 }

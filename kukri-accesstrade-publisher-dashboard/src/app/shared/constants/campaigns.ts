@@ -120,3 +120,11 @@ export module campaignTabDescription{
     export const paused: string = 'The campaigns which have been paused';
     export const terminated: string = 'The campaigns which have been terminated';
 }
+
+/**
+ *  Status typed
+ */
+export module statusType {
+    export const approved: string = 'APPROVED';
+    export const rejected: string = 'REJECTED';
+};

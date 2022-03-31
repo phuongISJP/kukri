@@ -107,9 +107,6 @@
           </a></div>
       </div>
     </div>
-
-
-
   </div>
 </div>
 
@@ -157,7 +154,7 @@
             </div>
           </div>
         </div>
-        <div class="pd4  text-font-normal">
+        <div *ngIf="campaign.customerCountries.length > 5" class="pd4  text-font-normal">
           <a href="javascript:;"
             (click)="showFullCountries = !showFullCountries">
           <div *ngIf="showFullCountries">{{"Show less" | translate}}</div>
