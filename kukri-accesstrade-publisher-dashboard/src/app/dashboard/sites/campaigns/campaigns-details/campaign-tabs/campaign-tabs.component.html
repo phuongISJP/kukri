@@ -15,18 +15,13 @@
       <app-creatives-tab></app-creatives-tab>
     </div>
     </mat-tab>
-    <div *ngIf="isCustomCreativeAvailable">
-      <mat-tab label="{{'Custom Creatives' | translate}}">
-      <div class="col-md-12 col-xs-12 pd0">
-        <app-custom-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-custom-creatives-tab>
-       </div>
-      </mat-tab>
-    </div>
-    <div *ngIf="!isCustomCreativeAvailable">
-      <mat-tab label="{{'Edit Creatives' | translate}}">
-      <div class="col-md-12 col-xs-12 pd0">
-        <app-custom-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-custom-creatives-tab>
-      </div>
+    <div *ngIf="isAffiliatedCampaign">
+      <mat-tab label="{{customCreativeTabName | translate}}">
+        <ng-template matTabContent>
+          <div class="col-md-12 col-xs-12 pd0">
+          <app-custom-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus" [campaignTabAvailable]="isCustomCreativeAvailable"></app-custom-creatives-tab>
+          </div>
+       </ng-template>
       </mat-tab>
     </div>
     <mat-tab label="{{'Product Feed' | translate}}">

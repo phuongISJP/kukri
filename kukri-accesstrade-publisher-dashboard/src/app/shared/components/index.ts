@@ -10,3 +10,4 @@ export * from './notifications/notifications.component';
 export * from './creative-links';
 export * from './search-checkbox/search-checkbox.component';
 export * from './campaigns-search/campaigns-search.component';
+export * from './custom-creative-links';

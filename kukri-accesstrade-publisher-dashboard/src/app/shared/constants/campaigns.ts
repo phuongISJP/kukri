@@ -120,3 +120,8 @@ export module campaignTabDescription{
     export const paused: string = 'The campaigns which have been paused';
     export const terminated: string = 'The campaigns which have been terminated';
 }
+
+export module customCreativeTabName{
+    export const customCreative: string = 'Custom Creatives';
+    export const editCreative: string = 'Edit Creatives';
+}

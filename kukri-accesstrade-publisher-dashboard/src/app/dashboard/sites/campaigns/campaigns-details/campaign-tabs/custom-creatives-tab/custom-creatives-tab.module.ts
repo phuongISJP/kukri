@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { ClipModule } from 'ng2-clip';
-import { BaseModule, PipesModule, SingleAutocompleteModule } from '../../../../../../shared/modules';
+import { BaseModule, CustomCreativeLinksModule, PipesModule, SingleSelectorModule } from '../../../../../../shared/modules';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CustomCreativesTabComponent } from './custom-creatives-tab.component';
 import { FormsModule } from '@angular/forms';
@@ -14,7 +14,8 @@ import { CustomFormsModule } from 'ng2-validation';
         CustomFormsModule,
         FormsModule,
         MatTabsModule,
-        SingleAutocompleteModule
+        SingleSelectorModule,
+        CustomCreativeLinksModule,
     ],
     declarations: [CustomCreativesTabComponent],
     exports: [CustomCreativesTabComponent]

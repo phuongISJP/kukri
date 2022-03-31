@@ -28,18 +28,21 @@ export class CustomCreativesTabComponent implements OnInit {
 
   @Input() campaign: Campaign;
   @Input() campaignStatus: String;
+  @Input() campaignTabAvailable: boolean;
 
-  isLoading: boolean = false;
+    isLoading: boolean = false;
     alertFailSwitch: boolean;
     isAlertWarningSwitch: boolean;
     hasInvalidSubId = false;
     campaignId: number;
     siteId: number;
-    isCustomCreativeAvailable: boolean;
+    isCustomCreativeAvailable: boolean
+    //showSubIds: boolean = false;
+    showSubIds: boolean = true;
     newCustomCreative: CustomCreative = new CustomCreative();
     selectedCustomCreative: CustomCreative = new CustomCreative();
     originalCreatives: ItemGroup[] = [];
-    selectedOriginalCreative: Item;
+    selectedOriginalCreative: ItemGroup = new ItemGroup( " ", undefined );
     copiedLink: string;
     customCreatives: CustomCreative[] = [];
     subIdTabSelected: number = 0;
@@ -57,7 +60,7 @@ export class CustomCreativesTabComponent implements OnInit {
     optTabLabel = ADDITIONAL_SUB_ID.OPT_SUB_ID_LABEL;
     customTabLabel = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
     selectedIndex: number = 0;
-    maxLegthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
+    maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     errorMessages = new Set<SubIdErrorMessage>();
 
@@ -71,17 +74,15 @@ export class CustomCreativesTabComponent implements OnInit {
   ngOnInit() {
       this.isLoading = true;
       this.isCreativeLinksDisplay = false;
-      this.creativeLinks = new CreativeLinks();
       this.siteId = this.siteService.getCurrentSiteId();
       this.campaignId = this.campaign.id;
-
+      this.creativeLinks = new CreativeLinks();
+      this.isCustomCreativeAvailable=this.campaignTabAvailable;
       if (!this.isCustomCreativeAvailable) {
           this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
               this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
               if(this.newCustomCreative.isQuickLink){
                   this.selectedOriginalCreative = this.originalCreatives[0];
-              } else {
-                  this.selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
               }
           });
       }
@@ -91,8 +92,7 @@ export class CustomCreativesTabComponent implements OnInit {
               this.customCreatives = customCreatives;
               return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
           } ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
-          console.log("AcceptableUrl:", this.acceptedUrls);
-          this.acceptedUrls = acceptedUrls;
+              this.acceptedUrls = acceptedUrls;
 
           let acceptedLandingUrlsPatterns: string[] = [];
           let acceptedImageUrlsPatterns: string[] = [];
@@ -171,9 +171,10 @@ export class CustomCreativesTabComponent implements OnInit {
                   return this.creativeService.listCustomCreatives( this.siteId, this.campaignId );
               } ).subscribe( ( customCreatives: CustomCreative[] ) => {
                   this.customCreatives = customCreatives;
+                  this.cleanUpAllSubIdFields();
                   this.isLoading = false;
                   this.showWarningAlert();
-              },
+                },
               error => {
                   this.showFailedAlert();
                   this.isLoading = false;
@@ -205,18 +206,18 @@ export class CustomCreativesTabComponent implements OnInit {
       }
   }
 
-  cleanUpSubIdFields(): void {
-      switch (this.subIdTabSelected) {
-          case 1:
+  cleanUpSubIdFields( selectedSubIdTab: number ): void {
+      switch (selectedSubIdTab) {
+          case 0:
               this.utms = this.initAdditionalSubId(ADDITIONAL_SUB_ID.UTMS);
               break;
-          case 2:
+          case 1:
               this.targets = this.initAdditionalSubId(ADDITIONAL_SUB_ID.TARGETS);
               break;
-          case 3:
+          case 2:
               this.opts = this.initAdditionalSubId(ADDITIONAL_SUB_ID.OPTS);
               break;
-          case 4:
+          case 3:
               this.subIds = this.subIds.map(item => new SubId());
               this.setDefaultLabelCustomSubIds();
               break;
@@ -347,6 +348,20 @@ export class CustomCreativesTabComponent implements OnInit {
   hasDuplicates( name: string ) {
       return name !== "" && this.subIds.filter( subId => subId.name == name ).length > 1;
   }
+
+  cleanUpAllSubIdFields(){
+    this.cleanUpSubIdFields(0);
+    this.cleanUpSubIdFields(1);
+    this.cleanUpSubIdFields(2);
+    this.cleanUpSubIdFields(3);
+  }
+
+    openOnlySelectedCreative( i: number ) {
+    var targetCreativeStatus = this.customCreatives[i].isDisplayCreativeLinks;
+    this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
+    this.customCreatives[i].isDisplayCreativeLinks = !targetCreativeStatus;
+    }
+
 
   private showFailedAlert() {
       this.alertFailSwitch = !this.alertFailSwitch;

@@ -1,0 +1,20 @@
+<div class="custom-creative-links" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
+<br>
+<div *ngIf="customCreative.affiliateLink" class="row form-group">
+    <div class="form-group display-only">
+      <label class="col-md-12 control-label">{{"Affiliate Link" | translate}}</label>
+      <div class="col-md-10 control-label text-left">
+        <pre class="text-left"><code>{{customCreative.affiliateLink}}</code></pre>
+      </div>
+      <div class="col-md-1 col-xs-1 w11-xs text-right">
+        <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink" (onClip)="onCopy($event, creativeLink.affiliateLink);"></i>
+      </div>
+      <div class="col-md-1 col-xs-1 w11-xs text-right">
+        <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)" title="{{'Share link' | translate}}"></i>
+      </div>	
+    </div>
+    
+  </div>
+</div>
+
+
