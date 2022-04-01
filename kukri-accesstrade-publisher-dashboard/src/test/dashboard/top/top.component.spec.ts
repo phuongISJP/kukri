@@ -809,6 +809,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( underTest, "setEmail" ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -827,6 +828,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
         expect( underTest.hasCarouselStyle ).toBeFalsy();
+        expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup once and viewed before", fakeAsync(() => {
