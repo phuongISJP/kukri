@@ -4,40 +4,40 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <span class="h5 mb-0">
-                {{account.name}}
+            <span class="h5 mb-0 font-weight-bold">
+                {{site.name}}
             </span>
             <a (click)="delete()"class="ml-auto mr-3" style="color:#EF6507"> {{"Delete" | translate}}</a>
         </div>
     </div>
 </nav>
-<div class="main-content active" role="main">
+<div class="h-100 active" role="main">
     <div class="container max-mob-size bg-medium-light pb-3 pt-70 h-100">
         <section class="card bg-white mx-3 mb-70">
             <div class="mx-3 my-1">
                 <span class="text-muted font-14">{{"Social Media Account Name" | translate}}</span>
-                <h6>{{account.name}}</h6>
+                <h6 class="font-weight-bold">{{site.name}}</h6>
             </div>
             <div class="mx-3 my-1">
                 <span class="text-muted font-14">{{"Social Media Account URL" | translate}}</span>
-                <h6>{{account.url}}</h6>
+                <h6 class="font-weight-bold">{{site.url}}</h6>
             </div>
             <div class="mx-3 my-1">
                 <span class="text-muted font-14">{{"Total Followers" | translate}}</span>
-                <h6>{{account.totalFollowers}}</h6>
+                <h6 class="font-weight-bold">{{totalFollowers}}</h6>
             </div>
             <div class="mx-3 my-1">
                 <span class="text-muted font-14">{{"Available Promotion Category" | translate}}</span>
                 <div class="d-flex">
-                    <div *ngFor="let category of account.categories" class="category-bg">
-                        <span class="font-12">{{category}}</span>
+                    <div *ngFor="let category of site.categories" class="category-bg">
+                        <span class="font-12">{{category.name}}</span>
                     </div>
                 </div>
             </div>
         </section>
         <div class="buttonCont fixed-bottom">
             <div class="share-cont max-mob-size p-3 mx-auto">
-                <a (click)="redirectTo(account.accountId)" class="btn btn-block btn-primary rounded-circle">{{"Edit account" | translate}}</a>
+                <a (click)="redirectTo(site.id)" class="btn btn-block btn-primary rounded-circle">{{"Edit account" | translate}}</a>
             </div>
         </div>
         <at-popup [popupConfiguration]="deleteAccountPopupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="showDeleteAccountPopup"></at-popup>

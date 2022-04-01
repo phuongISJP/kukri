@@ -12,11 +12,9 @@ export class MultiCheckboxComponent {
     @Input() itemGroups: ItemGroup<any>[];
     @Input() selectedItemGroup: Item<any>[];
     @Input() elementId: string = '';
-    @Input() placeHolder: string = '';
     @Input() selectorName: string = '';
     @Output() onItemChanged: EventEmitter<Item<any>[]> = new EventEmitter<Item<any>[]>();
     searchedItemGroups: ItemGroup<any>[];
-    keyword: string = '';
 
     ngOnInit() {
         this.searchedItemGroups = this.itemGroups;

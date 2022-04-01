@@ -1,6 +1,6 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { Item, ItemGroup, SocialMediaAccount, TotalFollowerLevel, totalFollowerLevels } from 'src/app/shared';
+import { Item, ItemGroup, Site, TotalFollowerLevel, totalFollowerLevels } from 'src/app/shared';
 
 @Component({
   selector: 'app-social-media-account-editor',
@@ -8,7 +8,7 @@ import { Item, ItemGroup, SocialMediaAccount, TotalFollowerLevel, totalFollowerL
   styleUrls: ['../social-media-accounts.component.css']
 })
 export class SocialMediaAccountEditorComponent implements OnInit {
-  account: SocialMediaAccount;
+  site: Site;
   socialMediaAccountName: string = "";
   socialMediaAccountUrl: string = "";
   totalFollowers: string = "";
@@ -28,23 +28,27 @@ export class SocialMediaAccountEditorComponent implements OnInit {
     const promotionCategoriesData = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
       new ItemGroup('EDUCATION', 'EDUCATION'),
       new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
-    this.account = new SocialMediaAccount(1, "John Doe", "https://facebook.com/johndoe", "LEVEL2", ["Beauty&Health", "Fashion", "FINANCIAL SERVICES"]);
-    this.socialMediaAccountName = this.account.name;
-    this.socialMediaAccountUrl = this.account.url;
-    this.totalFollowers = this.account.totalFollowers;
-    this.promotionCategories = [];
+    this.site = new Site();
+    this.site.id = 1;
+    this.site.name = "John Doe";
+    this.site.url = "https://facebook.com/johndoe";
+    this.site.categories = [new Item("Beauty&Health", "Beauty&Health"), new Item("Fashion", "Fashion"), new Item("FINANCIAL SERVICES", "FINANCIAL SERVICES")];
+    this.site.totalFollowers = "LEVEL2";
+    this.socialMediaAccountName = this.site.name;
+    this.socialMediaAccountUrl = this.site.url;
+    this.totalFollowers = this.site.totalFollowers;
     this.initTotalFollowerLevels();
     
-    this.selectedPromotionCategories = this.account.categories.map(category => new Item<string>(category, category, true));
+    this.selectedPromotionCategories = this.site.categories.map(category => new Item(category.name, category.value, true));
     promotionCategoriesData.forEach(data => {
-      if (this.account.categories) {
-        if (this.account.categories.find(category => category === data.name)) {
+      if (this.site.categories) {
+        if (this.site.categories.some(category => category.name === data.name)) {
           this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, true));
         }
         else if (data.items) {
           let items: Item<string>[] = [];
           data.items.forEach(item => {
-            if (this.account.categories.find(category => category === item.name)) {
+            if (this.site.categories.find(category => category.name === item.name)) {
               items.push(new Item<string>(item.name, item.value, true));
             } else {
               items.push(new Item<string>(item.name, item.value, false));

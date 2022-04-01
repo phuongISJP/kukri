@@ -11,5 +11,20 @@ export class Site {
     public description;
     public traffic: string;
     public leadGeneration: string;
-
+    public socialMediaType: string;
+    public totalFollowers: string;
+    constructor(id?: number, name?: string, url?: string, status?: string,
+        type?: string, categories?: Item<string>[], description?: string, traffic?: string, leadGeneration?: string, socialMediaType?: string, totalFollowers?: string) {
+        this.id = id;
+        this.name = name;
+        this.url = url;
+        this.status = status;
+        this.type = type;
+        this.categories = categories;
+        this.description = description;
+        this.traffic = traffic;
+        this.leadGeneration = leadGeneration;
+        this.socialMediaType = socialMediaType;
+        this.totalFollowers = totalFollowers;
+    }
 }

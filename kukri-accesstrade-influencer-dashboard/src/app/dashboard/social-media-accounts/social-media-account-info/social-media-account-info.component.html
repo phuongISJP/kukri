@@ -10,24 +10,39 @@
         </div>
     </div>
 </nav>
-<div class="main-content active" role="main">
-    <div class="container max-mob-size bg-medium-light pb-3 pt-70 h-100">
-        <section class="card bg-white mx-3 mb-70">
-            <div class="social-account align-items-center d-flex mx-3 my-1 border-bottom-line" *ngFor="let account of accounts">
-                <span class="m-3"><i class="fa fa-brands fa-facebook-square fa-3x"></i></span>
-                <div class="ellipsis">
-                    <h6>{{account.name}}</h6>
-                    <span class="text-muted">{{account.url}}</span>
-                </div>
-                <a routerLink="/dashboard/account/social-media-accounts/{{account.accountId}}/account-details" class="back-btn mr-2 ml-auto">
-                    <i class="fa fa-solid fa-chevron-right"></i>
-                </a>
+<div class="container max-mob-size bg-medium-light pb-3 pt-70 scrollbar">
+    <section class="card bg-white mx-3 mb-70">
+        <div class="social-account align-items-center d-flex mx-3 my-1 border-bottom-line" *ngFor="let site of sites">
+            <span class="m-3 social-media-icon">
+                <i *ngIf="site.socialMediaType !== 'OTHER'" class="fa fa-2x" [ngClass]="{
+                        'fa-facebook-square': site.socialMediaType === 'FACEBOOK',
+                        'fa-youtube': site.socialMediaType === 'YOUTUBE',
+                        'fa-line': site.socialMediaType === 'LINE',
+                        'fa-instagram-square': site.socialMediaType === 'INSTAGRAM',
+                        'fa-twitter-square': site.socialMediaType === 'TWITTER',
+                        'fa-tiktok': site.socialMediaType === 'TIKTOK',
+                        'fa-pinterest-square': site.socialMediaType === 'PINTEREST',
+                        'fa-twitch': site.socialMediaType === 'TWITCH',
+                        'fa-linkedin': site.socialMediaType === 'LINKEDIN'
+                    }"></i>
+                <span class="social-media-text" *ngIf="site?.socialMediaType === 'OTHER'">
+                    {{getOtherName(site)}}
+                </span>
+            </span>
+            <div class="ellipsis">
+                <h6>{{site.name}}</h6>
+                <span class="text-muted">{{site.url}}</span>
             </div>
-        </section>
-        <div class="buttonCont fixed-bottom">
-            <div class="share-cont max-mob-size p-3 mx-auto">
-                <a [routerLink]="'/dashboard/account/social-media-accounts/add-account'" class="btn btn-block btn-primary rounded-circle">{{"Add account" | translate}}</a>
-            </div>
+            <a routerLink="/dashboard/account/social-media-accounts/{{site.id}}/account-details"
+                class="back-btn mr-2 ml-auto">
+                <i class="fa fa-solid fa-chevron-right"></i>
+            </a>
+        </div>
+    </section>
+    <div class="buttonCont fixed-bottom">
+        <div class="share-cont max-mob-size p-3 mx-auto">
+            <a [routerLink]="'/dashboard/account/social-media-accounts/add-account'"
+                class="btn btn-block btn-primary rounded-circle">{{"Add account" | translate}}</a>
         </div>
     </div>
 </div>

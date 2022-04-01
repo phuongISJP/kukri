@@ -94,3 +94,46 @@ input[type=radio]:checked+span{
     color: #7F7F7F!important;
     border-color: #D3D3D3;
 }
+.main-cont {
+    height: calc(100vh);
+}
+.scrollbar {
+    overflow-y: scroll;
+    height: 100%;
+}
+.social-media-icon{
+    width: 44px;
+    height: 44px;
+    background-color: #F8F9FA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+}
+.social-media-icon .fa-facebook-square{
+    color: #4267B2;
+}
+.social-media-icon .fa-youtube{
+    color:red;
+}
+.social-media-icon .fa-line{
+    color: #00B900;
+}
+.social-media-icon .fa-instagram-square{
+    color: #262626;
+}
+.social-media-icon .fa-twitter-square{
+    color: #1DA1F2;
+}
+.social-media-icon .fa-tiktok{
+    color: #010101;
+}
+.social-media-icon .fa-pinterest-square{
+    color: #C8232C;
+}
+.social-media-icon .fa-twitch{
+    color: #6441A5;
+}
+.social-media-icon .fa-linkedin{
+    color: #0E76A8;
+}

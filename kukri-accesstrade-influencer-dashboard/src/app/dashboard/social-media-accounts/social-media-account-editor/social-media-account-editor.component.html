@@ -21,11 +21,11 @@
                         <p *ngIf="accountName.errors?.required" class="text-left required-text">{{"Required" | translate}}</p>
                     </div>
                     <div class="mb-3">
-                        <input type="text" class="border-radius-20 form-control  height-input-text" name="url"
+                        <input type="url" pattern="https://.*" class="border-radius-20 form-control  height-input-text" name="url"
                             placeholder="{{'Social media account URL' | translate}}" [(ngModel)]="socialMediaAccountUrl"
-                            #url="ngModel" [class.has-error]="url.errors?.required" required>
+                            #url="ngModel" [class.has-error]="url.errors" required>
                         <p *ngIf="url.errors?.required" class="text-left required-text">{{"Required" | translate}}</p>
-                        <p *ngIf="!url.errors" class="text-muted font-14">ex: https://facebook.com/johndoe</p>
+                        <p *ngIf="!url.errors?.required" class="text-muted font-14">ex: https://facebook.com/johndoe</p>
                     </div>
                 </div>
                 <div class="mb-3">
@@ -51,7 +51,7 @@
                     </div>
                     <multi-checkbox name="promotionCategories" [selectedItemGroup]="selectedPromotionCategories.slice()"
                         [elementId]="'promotionCategories'" [selectorName]="'Categories'"
-                        [itemGroups]="promotionCategories" [placeHolder]="'All Categories'"
+                        [itemGroups]="promotionCategories"
                         (onItemChanged)="onPromotionCategoryChanged($event)">
                     </multi-checkbox>
                 </div>
