@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
@@ -354,7 +354,7 @@ describe( 'ProductComponent', () => {
         expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
 
-    it( 'Method findSites SHOULD call set site method WHEN called', () => {
+    it( 'Method findSites SHOULD call set site method WHEN called', fakeAsync(() => {
         // given
         const expectedSites = [ new Site() ];
         spyOn( underTest, 'setSite' ).and.stub();
@@ -362,10 +362,11 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.findSites();
+        tick(50);
 
         // then
         expect( underTest.setSite ).toHaveBeenCalledWith( expectedSites );
-    });
+    }));
 
     it( 'Method findSites SHOULD correct site data WHEN called', () => {
         // given

@@ -17,7 +17,7 @@
                             'fa-tiktok': selectedSite.socialMediaType === 'TIKTOK',
                             'fa-pinterest-square': selectedSite.socialMediaType === 'PINTEREST',
                             'fa-twitch': selectedSite.socialMediaType === 'TWITCH',
-                            'fa-linkedin': selectedSite.socialMediaType === 'LINKEDIN'
+                            'fa-linkedin-square': selectedSite.socialMediaType === 'LINKEDIN'
                         }"></i>
                         <span class="social-media-text" *ngIf="!selectedSite || selectedSite?.socialMediaType === 'OTHER'">
                             {{getOtherName()}}
