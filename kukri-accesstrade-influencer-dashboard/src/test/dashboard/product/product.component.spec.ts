@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
@@ -8,11 +8,14 @@ import {
     CampaignService,
     ProductDetails,
     RewardDetails,
+    ShorterUrlService,
+    Site,
     SiteService,
-    ShorterUrlService
+    socialMediaType
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { FileService } from "../../../app/shared/services/common/file.service";
+import { stringify } from 'querystring';
 
 class MockLocation {
     back(): void { }
@@ -34,15 +37,10 @@ class MockCampaignService {
 class MockActivatedRoute {
     params: Observable<Params> = null;
 };
-class MockResponse {
-    productDetails: ProductDetails;
-    constructor( productDetails: ProductDetails ) {
-        this.productDetails = productDetails;
-    }
-};
 
 class MockSiteService {
     getCurrentSiteId(): string { return null };
+    listSites(): Site[] { return null };
 };
 
 class MockNgNavigatorShareService {
@@ -119,7 +117,9 @@ describe( 'ProductComponent', () => {
         expectedProductDetails.isAffiliated = true;
 
         const siteId = 2;
+        const expectedSites = [new Site()];
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( underTest, 'findSites' ).and.stub();
         spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -353,6 +353,50 @@ describe( 'ProductComponent', () => {
         expect( message ).toBe( underTest.successMessage );
         expect( underTest.canShowSuccessMessage ).toBeTruthy();
     });
+
+    it( 'Method findSites SHOULD call set site method WHEN called', fakeAsync(() => {
+        // given
+        const expectedSites = [ new Site() ];
+        spyOn( underTest, 'setSite' ).and.stub();
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( expectedSites ) );
+
+        // when
+        underTest.findSites();
+        tick(50);
+
+        // then
+        expect( underTest.setSite ).toHaveBeenCalledWith( expectedSites );
+    }));
+
+    it( 'Method findSites SHOULD correct site data WHEN called', () => {
+        // given
+        underTest.siteId = "12";
+        let site1: Site = createSite(68390, "test2", "url2", socialMediaType.facebook);
+        let site2: Site = createSite(68391, "test1", "url1", socialMediaType.facebook);
+        let site3: Site = createSite(12, "test3", "url3", socialMediaType.other);
+        let site4: Site = createSite(68392, "test4", "url4", socialMediaType.youtube);
+        const sites = [ site1, site2, site3, site4 ];
+        let expectedSites: Map<string, Site[]> = new Map();
+        expectedSites.set( socialMediaType.facebook, [ site2, site1 ] );
+        expectedSites.set( socialMediaType.youtube, [ site4 ] );
+        expectedSites.set( socialMediaType.other, [ site3 ] );
+
+        // when
+        underTest.setSite( sites );
+
+        // then
+        expect( underTest.selectedSite ).toBe( site3 );
+        expect( underTest.sites ).toEqual( expectedSites );
+    });
+
+    function createSite(id: number, name: string, url: string, socialMediaType: string): Site {
+        let site: Site = new Site();
+        site.id = id;
+        site.name = name;
+        site.url = url;
+        site.socialMediaType = socialMediaType;
+        return site;
+    }
 
     function initProductDetails(): ProductDetails {
         const expectedProductDetails = new ProductDetails();
