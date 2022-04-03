@@ -1,5 +1,4 @@
 .campaign-custom-creatives {
-  display: flex;
   flex-direction: column;
   align-items: flex-start;
   padding: 16px;
@@ -9,6 +8,8 @@
   align-self: stretch;
   flex-grow: 0;
   margin: 0px 0px;
+  display: block;
+  text-overflow: ellipsis;
   }
 
 .custom-creative-label{
@@ -18,6 +19,13 @@
   font-style: normal;
   display: flex;
   padding-top: 20px;
+}
+
+.btn-overflow {
+  overflow: hidden;
+  white-space: nowrap;
+  display: block;
+  text-overflow: ellipsis;
 }
 
 .btn-clear-sub-id {
@@ -42,8 +50,13 @@
   border-bottom: hidden;
 }
 
-.mat-tab-group-sub-id .mat-tab-labels .mat-tab-label-active .mat-tab-label-content {
-  background-color: #E6E6E6;
+.mat-step-icon-state-number.mat-step-icon,
+.mat-step-icon-content > span {
+  background-color: #F7F7F7;
+}
+
+.mat-tab-label-content > i{
+ margin-left: 5px;
 }
 
 .mat-tab-group-sub-id .mat-tab-header {
@@ -56,7 +69,6 @@
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.075);
   border-radius: 2px;
   text-align: left;
-  text-overflow: ellipsis;
 }
 
 .btn-creative-name.active {
@@ -75,3 +87,11 @@
  .cdk-mouse-focused  {
   background-color: transparent!important;
  }
+
+ .display-flex {
+  display: flex;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}

@@ -1,15 +1,12 @@
-import {Component, Input, EventEmitter, Output, ViewEncapsulation} from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { TutorialContainingPageBaseComponent } from "../../../dashboard/tutorial-containing-page-base/tutorial-containing-page-base.component";
-import { LocalStorageService, PublisherAccountService } from "../../services";
-import { onboardingStatus, defaultPopupActionsButtonName, defaultPopupOptions } from "../../constants";
-import { PopupConfiguration, CreativeLinks, CustomCreative } from '../../models';
-import { Router } from '@angular/router';
-import { env } from "../../../../environments/environment";
+import {Component, Input, ViewEncapsulation} from '@angular/core';
+import { CustomCreative } from '../../models';
+import { MatStepper } from '@angular/material';
+
 @Component( {
     selector: 'app-custom-creative-links',
     templateUrl: './custom-creative-links.component.html',
-    styleUrls: ['./custom-creative-links.component.css']
+    styleUrls: ['./custom-creative-links.component.css'],
+    encapsulation: ViewEncapsulation.None
 } )
 
 export class CustomCreativeLinksComponent {
@@ -23,22 +20,51 @@ export class CustomCreativeLinksComponent {
     alertFinalUrlCopiedSuccessSwitch: boolean;
     isAlertWarningSwitch: boolean;
     isLoading: boolean = false;
-    firstAffiliateLinkPopupConfiguration: PopupConfiguration;
     isGetAnAffiliateLinkPopupAllowed: boolean = false
-    creativeBoxWidth=window.innerWidth * 0.45;
 
+    @Input() creativeBoxWidth: number = 0;
     @Input() isDisplayCreativeLinks: boolean;
-    @Input() customCreative:CustomCreative;
+    @Input() customCreative: CustomCreative;
+    @Input() isNew: boolean = false;
 
     constructor() { }
 
     ngOnInit() {
+        console.log("finalUrl:",this.customCreative.finalUrl);
     }
 
-    
     onCopy( isCopied: boolean, copiedLink: string ) {
         if ( isCopied ) {
             this.copiedLink = copiedLink;
+            this.showCopiedSuccessAlert();
+        } else {
+            this.showCopiedFailedAlert();
         }
+    }
+
+    showCopiedSuccessAlert() {
+        switch ( this.copiedLink ) {
+            case this.customCreative.affiliateLink:
+                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+                break;
+            case this.customCreative.textLink:
+                this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
+                break;
+            case this.customCreative.imageLink:
+                this.alertBannerCopiedSuccessSwitch = !this.alertBannerCopiedSuccessSwitch;
+                break;
+            case this.customCreative.trackingTemplate:
+                this.alertTrackingTemplateCopiedSuccessSwitch = !this.alertTrackingTemplateCopiedSuccessSwitch;
+                break;
+            case this.customCreative.finalUrl:
+                this.alertFinalUrlCopiedSuccessSwitch = !this.alertFinalUrlCopiedSuccessSwitch;
+                break;
+            default:
+                break;
+        }
+    }
+
+    showCopiedFailedAlert() {
+        this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
     }
 }

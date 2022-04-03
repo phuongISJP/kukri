@@ -3,6 +3,7 @@
     padding: 16px;
     border: 1px solid #4AAB4E;
     border-radius: 2px;
+    margin: 0px 10px;
   }
 
   ::ng-deep .mat-vertical-stepper-content {
@@ -22,6 +23,16 @@
  .link-name-medium{
   font-weight: 500;
   margin: 8px 0px;
+}
+
+.new-creative{
+  margin: 16px 0px;
+
+}
+
+.new-creative .ion{
+  font-size:18;
+  color: #464646;
 }
 
  .link-copy > i{
@@ -45,4 +56,20 @@
 .mat-step-header .mat-step-icon-selected, .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
   background-color:#F7F7F7 !important;
   color:#464646 !important;
+}
+
+.affiliate-link-area {
+  border: none;
+   width: 100%;
+  width: -moz-available;
+  width: -webkit-fill-available;
+  width: stretch;
+  height: 20px;
+  resize: none;
+  overflow: hidden;
+  word-break: break-all;
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 20px;
+  margin: 8px;
 }
