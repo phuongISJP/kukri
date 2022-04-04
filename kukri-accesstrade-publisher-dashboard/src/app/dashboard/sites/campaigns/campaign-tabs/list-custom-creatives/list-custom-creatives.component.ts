@@ -97,6 +97,10 @@ export class ListCustomCreativesComponent {
                 acceptedImageUrlsPatterns.push( this.acceptedUrls.imageUrls[ i ].validationValue );
             }
 
+            for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
+                acceptedImageUrlsPatterns.push( this.acceptedUrls.imageUrls[ i ].validationValue );
+            }
+
             this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
             this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
             if ( !this.acceptedLandingUrlsPattern.trim() ) {
