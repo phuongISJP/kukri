@@ -36,7 +36,7 @@ export class CustomCreativesTabComponent implements OnInit {
     showSubIds: boolean = false;
     newCustomCreative: CustomCreative = new CustomCreative();
     originalCreatives: ItemGroup[] = [];
-    selectedOriginalCreative: ItemGroup = new ItemGroup( " ", undefined );
+    selectedOriginalCreative: ItemGroup = new ItemGroup( "", undefined );
 
     customCreatives: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
@@ -66,8 +66,6 @@ export class CustomCreativesTabComponent implements OnInit {
     isCustomSubIdTabNamesValid: boolean = true
     isCustomSubIdTabValuesValid: boolean = true
     isMobileView: boolean;
-    creativeBoxWidth: number;
-    paseSize: number;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
     }
@@ -77,7 +75,6 @@ export class CustomCreativesTabComponent implements OnInit {
         this.siteId = this.siteService.getCurrentSiteId();
         this.campaignId = this.campaign.id;
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
-        this.creativeBoxWidth = document.getElementById( 'new-creative' ).clientWidth - 16;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
         if ( !this.isCustomCreativeAvailable ) {
             this.creativeService.listOriginalCreatives( this.siteId, this.campaignId ).subscribe( ( originalCreatives: OriginalCreativeDetails[] ) => {
@@ -133,10 +130,8 @@ export class CustomCreativesTabComponent implements OnInit {
     setGroupedCustomCreatives() {
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( 2 );
-            this.paseSize = Math.ceil( this.customCreatives.length / 10 );
         } else {
             this.groupedCustomCreatives = this.createGroup( 3 );
-            this.paseSize = Math.ceil( this.customCreatives.length / 15 );
         }
     }
 
