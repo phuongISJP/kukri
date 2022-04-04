@@ -13,16 +13,19 @@
           </span>)
         </span>
         <input type="url" class="col-md-12 col-xs-12 form-control" name="landingUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
+        <p *ngIf="landingUrlValidation.errors?.required"></p>
         <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
         <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
       </div>
       <div [hidden]="isCustomCreativeAvailable">
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>
         <single-selector name="originalCreatives" [hasChildren]="false" [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives" (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>
+        <p *ngIf="!selectedOriginalCreative"></p>
       </div>
-
+      
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Creative Name" | translate}}<i class="text-danger"> * </i></label>
       <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name" #creativeNameValidation="ngModel" required>
+      <p *ngIf="creativeNameValidation.errors?.required"></p>
 
       <div [hidden]="!isCustomCreativeAvailable">
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}</label>
@@ -113,14 +116,14 @@
         </mat-tab-group>
       </div>
       <div class="col-md-12 col-xs-12 custom-creative-label form-group">
-        <div class="col-md-6 col-xs-4">
+        <div class="col-md-6 col-xs-4" >
           <a href="javascript:;" (click)="showSubIds = !showSubIds">
             <div *ngIf="showSubIds">{{"Hide Sub IDs" | translate}}</div>
             <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
           </a>
         </div>
         <br>
-        <div class="col-md-6 col-xs-8" [hidden]="!showSubIds">
+        <div class="col-md-6 col-xs-8">
           <div class="common-button-area">
             <div class="col-md-6 col-xs-6 d-inline-xs">
               <button class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>

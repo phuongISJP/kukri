@@ -1,6 +1,6 @@
 import {Component, Input, ViewEncapsulation} from '@angular/core';
 import { CustomCreative } from '../../models';
-import { MatStepper } from '@angular/material';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -27,7 +27,7 @@ export class CustomCreativeLinksComponent {
     @Input() customCreative: CustomCreative;
     @Input() isNew: boolean = false;
 
-    constructor() { }
+    constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
 
     ngOnInit() {
     }
@@ -66,4 +66,17 @@ export class CustomCreativeLinksComponent {
     showCopiedFailedAlert() {
         this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
     }
+
+    share( affiliateLink: string ) {
+        this.ngNavigatorShareService.share( {
+            title: '',
+            url: affiliateLink,
+            files: []
+        } ).then(() => {
+            return;
+        } ).catch(( error ) => {
+            console.log( 'Error occurs while sharing in: ' + error );
+        } );
+    }
+
 }

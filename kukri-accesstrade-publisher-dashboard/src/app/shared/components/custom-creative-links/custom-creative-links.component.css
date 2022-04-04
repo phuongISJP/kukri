@@ -27,7 +27,6 @@
 
 .new-creative {
   margin: 16px 0px;
-
 }
 
 .new-creative .ion {
@@ -35,12 +34,20 @@
   color: #464646;
 }
 
-.link-copy>i {
+.link-copy-icon >i {
   font-size: 24px;
 }
 
-.link-copy {
+.link-copy-icon {
   padding: 6px;
+}
+
+.copy-link > input{
+  border: 1px solid #E0E0E0;
+  background-color: #FFFFFF;
+  color: #3F51B5;
+  padding: 8px;
+  border-radius: 2px;
 }
 
 .mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {

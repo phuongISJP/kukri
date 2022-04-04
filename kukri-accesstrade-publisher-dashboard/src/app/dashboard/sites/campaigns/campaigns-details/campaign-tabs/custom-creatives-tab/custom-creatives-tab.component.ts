@@ -34,8 +34,8 @@ export class CustomCreativesTabComponent implements OnInit {
     campaignId: number;
     siteId: number;
     isCustomCreativeAvailable: boolean
-    //showSubIds: boolean = false;
-    showSubIds: boolean = true;
+    showSubIds: boolean = false;
+    //showSubIds: boolean = true;
     newCustomCreative: CustomCreative = new CustomCreative();
     originalCreatives: ItemGroup[] = [];
     selectedOriginalCreative: ItemGroup = new ItemGroup( " ", undefined );
@@ -150,13 +150,14 @@ export class CustomCreativesTabComponent implements OnInit {
         } );
     }
 
-    validateOriginalCreative( creativeNameValidation: boolean ) {
+    validateOriginalCreative( creativeNameValidation: any ) {
         return this.validatorDefaultFields( creativeNameValidation );
     }
 
-    validateDefaultField( landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
-   return this.validatorDefaultFields( landingUrlValidation ) && this.validatorDefaultFields( creativeNameValidation ) && this.validatorDefaultFields( imageUrlValidation );
+    validateDefaultField(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
+        return this.validatorDefaultFields( landingUrlValidation ) && this.validatorDefaultFields( creativeNameValidation ) && this.validatorDefaultFields( imageUrlValidation );
     }
+
     validateUtmSubIds() {
         this.isUtmSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.utms );
     }
@@ -240,8 +241,10 @@ export class CustomCreativesTabComponent implements OnInit {
     }
 
     validatorDefaultFields( creativeValidation: any ): boolean {
-        if ( creativeValidation.required || creativeValidation.url || creativeValidation.pattern ) {
-            return false;
+        if ( creativeValidation ) {
+            if ( creativeValidation.required || creativeValidation.url || creativeValidation.pattern ) {
+                return false;
+            }
         } return true
     }
 

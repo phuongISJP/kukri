@@ -28,35 +28,34 @@
   </div>
   <div *ngIf="customCreative.affiliateLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Affiliate Link" | translate}}</label>
-    <div class="col-md-10 col-xs-10">
-      <input type="url" class="col-md-12 form-control" [value]=customCreative.affiliateLink [disabled]="true">
+    <div class="col-md-10 col-xs-10 copy-link">
+      <input type="url" class="col-md-12" [value]=customCreative.affiliateLink [disabled]="true">
     </div>
-    <div class="col-md-1 col-xs-1 link-copy">
+    <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"
         (onClip)="onCopy($event, customCreative.affiliateLink);"></i>
     </div>
-    <div class="col-md-1 col-xs-1 link-copy">
-      <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)"
-        title="{{'Share link' | translate}}"></i>
+    <div class="col-md-1 col-xs-1 link-copy-icon">
+      <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)"></i>
     </div>
   </div>
 
   <div *ngIf="customCreative.textLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Text Link Code" | translate}}</label>
-    <div class="col-md-11 col-xs-11">
-      <pre class="text-left"><code>{{customCreative.textLink}}</code></pre>
+    <div class="col-md-11 col-xs-11 copy-link">
+      <input type="url" class="col-md-12" [value]=customCreative.textLink [disabled]="true">
     </div>
-    <div class="col-md-1 col-xs-1 link-copy">
+    <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.textLink"
         (onClip)="onCopy($event, customCreative.textLink);"></i>
     </div>
   </div>
   <div *ngIf="customCreative.imageLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Banner Link Code" | translate}}</label>
-    <div class="col-md-11 col-xs-11">
-      <pre class="text-left"><code>{{customCreative.imageLink}}</code></pre>
+    <div class="col-md-11 col-xs-11 copy-link">
+      <input type="url" class="col-md-12" [value]=customCreative.imageLink [disabled]="true">
     </div>
-    <div class="col-md-1 col-xs-1 link-copy">
+    <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.imageLink"
         (onClip)="onCopy($event, customCreative.imageLink);"></i>
     </div>
@@ -75,10 +74,10 @@
         <mat-step [completed]="true">
           <ng-template matStepLabel>{{"Copy Tracking Template and add to Google Ads setting" | translate}}</ng-template>
           <label class="col-md-12 col-xs-12 link-name-normal">{{"Tracking Template" | translate}}</label>
-            <div class="col-md-11 col-xs-11">
-              <pre class="text-left"><code>{{customCreative.trackingTemplate}}</code></pre>
+            <div class="col-md-11 col-xs-11 copy-link">
+              <input type="url" class="col-md-12" [value]=customCreative.trackingTemplate [disabled]="true">
             </div>
-            <div class="col-md-1 col-xs-1 link-copy">
+            <div class="col-md-1 col-xs-1 link-copy-icon">
               <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}"
                 [clip]="customCreative.trackingTemplate"
                 (onClip)="onCopy($event, customCreative.trackingTemplate);"></i>
@@ -89,10 +88,10 @@
         <mat-step [completed]="true">
           <ng-template matStepLabel>{{"Copy Final URL and add to Google Ads setting" | translate}}</ng-template>
           <label class="col-md-12 col-xs-12 link-name-normal">{{"Final URL" | translate}}</label>
-          <div class="col-md-11 col-xs-11">
-            <pre class="text-left"><code>{{customCreative.finalUrl}}</code></pre>
+          <div class="col-md-11 col-xs-11 copy-link">
+            <input type="url" class="col-md-12" [value]=customCreative.finalUrl [disabled]="true">
           </div>
-          <div class="col-md-1 col-xs-1 link-copy">
+          <div class="col-md-1 col-xs-1 link-copy-icon">
             <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.finalUrl"
               (onClip)="onCopy($event, customCreative.finalUrl);"></i>
           </div>
