@@ -2,7 +2,7 @@ import { Routes } from "@angular/router";
 import { SocialMediaAccountsRoutes } from "../social-media-accounts/social-media-accounts.routes";
 import { AccountComponent } from "./account.component";
 
-export const AccountRoutes: Routes=[
+export const AccountRoutes: Routes = [
     {
         path: 'account',
         component: AccountComponent,
@@ -10,4 +10,4 @@ export const AccountRoutes: Routes=[
                 ...SocialMediaAccountsRoutes
         ]
     }
-]
+];

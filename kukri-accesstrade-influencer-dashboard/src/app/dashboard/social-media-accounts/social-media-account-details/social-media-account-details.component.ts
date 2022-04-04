@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { Item, Site, totalFollowerLevels } from 'src/app/shared';
 import { PopupConfiguration } from 'src/app/shared/models/popup';
 import { Location } from '@angular/common';
-import { slideInOutAnimation } from 'src/app/shared/animations';
+
 @Component({
   templateUrl: './social-media-account-details.component.html',
   styleUrls: ['../social-media-accounts.component.css']

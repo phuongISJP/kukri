@@ -1,6 +1,11 @@
 import { OnInit } from '@angular/core';
-import { Item, ItemGroup, Site, TotalFollowerLevel, totalFollowerLevels } from 'src/app/shared';
-import { Location } from '@angular/common';
+import {
+    Item,
+    ItemGroup,
+    Site,
+    TotalFollowerLevel,
+    totalFollowerLevels
+} from 'src/app/shared';
 
 export class CommonComponent implements OnInit {
   site: Site;

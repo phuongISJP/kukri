@@ -1,5 +1,4 @@
-import { Component, OnInit } from '@angular/core';
-import { Location } from '@angular/common';
+import { Component } from '@angular/core';
 import { Site } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 

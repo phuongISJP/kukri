@@ -1,6 +1,5 @@
-import { Location } from '@angular/common';
-import { Component, OnInit } from '@angular/core';
-import { Item, ItemGroup, Site, TotalFollowerLevel, totalFollowerLevels } from 'src/app/shared';
+import { Component } from '@angular/core';
+import { Item, ItemGroup, Site } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({

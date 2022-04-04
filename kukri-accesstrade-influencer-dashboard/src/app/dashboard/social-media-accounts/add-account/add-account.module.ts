@@ -4,7 +4,7 @@ import { FormsModule } from "@angular/forms";
 import { AddAccountComponent } from './add-account.component';
 import { AlertModule, MultiCheckboxModule } from 'src/app/shared/modules';
 
-@NgModule({
+@NgModule( {
     declarations: [AddAccountComponent],
     exports: [AddAccountComponent],
     imports: [
@@ -13,6 +13,6 @@ import { AlertModule, MultiCheckboxModule } from 'src/app/shared/modules';
         MultiCheckboxModule,
         AlertModule
     ]
-})
+} )
 export class AddAccountModule {
 }

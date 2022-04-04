@@ -30,7 +30,7 @@ export class SocialMediaAccountsComponent implements OnInit {
     this.location.back();
   }
 
-  delete(){
+  delete() {
     const childRouteComp = this.componentRef as SocialMediaAccountDetailsComponent;
     this.componentRef.delete();
   }

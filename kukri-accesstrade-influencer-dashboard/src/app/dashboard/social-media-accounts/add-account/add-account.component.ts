@@ -1,20 +1,20 @@
 import { Component } from '@angular/core';
-import { Item, ItemGroup, TotalFollowerLevel } from 'src/app/shared';
-import { Location } from '@angular/common';
+import { Item, ItemGroup } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
-@Component({
-  templateUrl: '../common/common.component.html',
-  styleUrls: ['../social-media-accounts.component.css']
 
-})
+@Component( {
+    templateUrl: '../common/common.component.html',
+    styleUrls: ['../social-media-accounts.component.css']
+
+} )
 export class AddAccountComponent extends CommonComponent {
-  submitButton = 'Add account';
-  titlePage = 'Add Account';
-  page = 'add';
+    submitButton = 'Add account';
+    titlePage = 'Add Account';
+    page = 'add';
 
-  constructor() {
-    super();
-  }
+    constructor() {
+        super();
+    }
 
   ngOnInit() {
     let eCommerce = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
