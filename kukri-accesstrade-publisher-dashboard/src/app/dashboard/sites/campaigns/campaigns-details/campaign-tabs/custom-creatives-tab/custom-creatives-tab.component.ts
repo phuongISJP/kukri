@@ -35,7 +35,6 @@ export class CustomCreativesTabComponent implements OnInit {
     siteId: number;
     isCustomCreativeAvailable: boolean
     showSubIds: boolean = false;
-    //showSubIds: boolean = true;
     newCustomCreative: CustomCreative = new CustomCreative();
     originalCreatives: ItemGroup[] = [];
     selectedOriginalCreative: ItemGroup = new ItemGroup( " ", undefined );
