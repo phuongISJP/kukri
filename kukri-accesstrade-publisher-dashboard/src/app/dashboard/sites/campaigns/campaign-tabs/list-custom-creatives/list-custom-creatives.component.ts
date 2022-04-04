@@ -69,6 +69,7 @@ export class ListCustomCreativesComponent {
         this.isCreativeLinksDisplay = false;
         this.creativeLinks = new CreativeLinks();
         this.siteId = this.siteService.getCurrentSiteId();
+
         if (!this.isCustomCreativeAvailable) {
             this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
                 this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
@@ -87,14 +88,11 @@ export class ListCustomCreativesComponent {
             } ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
 
             this.acceptedUrls = acceptedUrls;
+
             let acceptedLandingUrlsPatterns: string[] = [];
             let acceptedImageUrlsPatterns: string[] = [];
             for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
                 acceptedLandingUrlsPatterns.push( this.acceptedUrls.landingUrls[ i ].validationValue );
-            }
-
-            for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
-                acceptedImageUrlsPatterns.push( this.acceptedUrls.imageUrls[ i ].validationValue );
             }
 
             for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
