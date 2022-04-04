@@ -1,8 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable } from "rxjs/Observable";
 import {
     CustomCreative,
-    onboardingStatus,
     CustomCreativeLinksComponent
 } from "../../../../app";
 
@@ -10,7 +8,7 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 
 class MockNgNavigatorShareService {
     share(): Promise<any> {
-        return new Promise(() => { } );
+        return new Promise( () => { } );
     }
 }
 
@@ -20,18 +18,18 @@ describe( "CustomCreativeLinksComponent Test", () => {
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
     const dashboard = '/dashboard';
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService }
             ]
-        });
-    });
+        } );
+    } );
 
     beforeEach( inject( [NgNavigatorShareService],
         ( ngNavigatorShareService: NgNavigatorShareService ) => {
             underTest = new CustomCreativeLinksComponent( ngNavigatorShareService );
-        }) );
+        } ) );
 
     it( "Method onCopy SHOULD call correct method WHEN copied successfully", () => {
         // given
@@ -47,7 +45,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.copiedLink ).toBe( copiedLink );
         expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
         expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
-    });
+    } );
 
     it( "Method onCopy SHOULD call correct method WHEN not copied successfully", () => {
         // given
@@ -63,14 +61,16 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.copiedLink ).toBeUndefined();
         expect( underTest.showCopiedFailedAlert ).toHaveBeenCalled();
         expect( underTest.showCopiedSuccessAlert ).not.toHaveBeenCalled();
-    });
-
+    } );
 
     it( "Method showCopiedSuccessAlert SHOULD set alertTextLinkCopiedSuccessSwitch alert WHEN text link is copied", () => {
         // given
         const expectedCopiedLink = 'textLink';
-        underTest.customCreative.textLink = expectedCopiedLink
+        const customCreative = new CustomCreative();
         underTest.copiedLink = expectedCopiedLink;
+        customCreative.affiliateLink = 'affiliateLink';
+        customCreative.textLink = expectedCopiedLink
+        underTest.customCreative = customCreative;
 
         // when
         underTest.showCopiedSuccessAlert();
@@ -81,7 +81,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.alertBannerCopiedSuccessSwitch ).toBeFalsy();
         expect( underTest.alertTrackingTemplateCopiedSuccessSwitch ).toBeFalsy();
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
-    });
+    } );
 
     it( 'Method share SHOULD call service correctly WHEN called', () => {
         // given
@@ -97,4 +97,4 @@ describe( "CustomCreativeLinksComponent Test", () => {
             files: []
         } );
     } );
-});
+} );

@@ -28,8 +28,8 @@
   </div>
   <div *ngIf="customCreative.affiliateLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Affiliate Link" | translate}}</label>
-    <div class="col-md-10 col-xs-10 copy-link">
-      <input type="url" class="col-md-12" [value]=customCreative.affiliateLink [disabled]="true">
+    <div class="col-md-10 col-xs-10">
+      <pre class="text-left copy-link"><code>{{customCreative.affiliateLink}}</code></pre>
     </div>
     <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"
@@ -42,8 +42,8 @@
 
   <div *ngIf="customCreative.textLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Text Link Code" | translate}}</label>
-    <div class="col-md-11 col-xs-11 copy-link">
-      <input type="url" class="col-md-12" [value]=customCreative.textLink [disabled]="true">
+    <div class="col-md-11 col-xs-11">
+      <pre class="text-left copy-link"><code>{{customCreative.textLink}}</code></pre>
     </div>
     <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.textLink"
@@ -52,8 +52,8 @@
   </div>
   <div *ngIf="customCreative.imageLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Banner Link Code" | translate}}</label>
-    <div class="col-md-11 col-xs-11 copy-link">
-      <input type="url" class="col-md-12" [value]=customCreative.imageLink [disabled]="true">
+    <div class="col-md-11 col-xs-11">
+      <pre class="text-left copy-link"><code>{{customCreative.imageLink}}</code></pre>
     </div>
     <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.imageLink"
@@ -69,13 +69,13 @@
       <alert [alertClassName]="'alert-success'" [alertSwitch]="alertFinalUrlCopiedSuccessSwitch"
         messages="{{'Final URL is copied.' | translate}}"></alert>
     </div>
-    <mat-vertical-stepper [linear]="true" #stepper >
+    <mat-vertical-stepper [linear]="false" #stepper >
       <div *ngIf="customCreative.trackingTemplate">
         <mat-step [completed]="true">
           <ng-template matStepLabel>{{"Copy Tracking Template and add to Google Ads setting" | translate}}</ng-template>
           <label class="col-md-12 col-xs-12 link-name-normal">{{"Tracking Template" | translate}}</label>
-            <div class="col-md-11 col-xs-11 copy-link">
-              <input type="url" class="col-md-12" [value]=customCreative.trackingTemplate [disabled]="true">
+            <div class="col-md-11 col-xs-11">
+              <pre class="text-left copy-link"><code>{{customCreative.trackingTemplate}}</code></pre>
             </div>
             <div class="col-md-1 col-xs-1 link-copy-icon">
               <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}"
@@ -85,11 +85,11 @@
         </mat-step>
       </div>
       <div *ngIf="customCreative.finalUrl">
-        <mat-step [completed]="true">
+        <mat-step [completed]="false">
           <ng-template matStepLabel>{{"Copy Final URL and add to Google Ads setting" | translate}}</ng-template>
           <label class="col-md-12 col-xs-12 link-name-normal">{{"Final URL" | translate}}</label>
-          <div class="col-md-11 col-xs-11 copy-link">
-            <input type="url" class="col-md-12" [value]=customCreative.finalUrl [disabled]="true">
+          <div class="col-md-11 col-xs-11">
+            <pre class="text-left copy-link"><code>{{customCreative.trackingTemplate}}</code></pre>
           </div>
           <div class="col-md-1 col-xs-1 link-copy-icon">
             <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.finalUrl"
@@ -97,7 +97,7 @@
           </div>
         </mat-step>
       </div>
-      <mat-step [completed]="true">
+      <mat-step [completed]="false">
         <ng-template matStepLabel>{{"Start your promotion on Google Ads" | translate}}</ng-template>
       </mat-step>
     </mat-vertical-stepper>

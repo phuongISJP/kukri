@@ -1,11 +1,10 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { Campaign, CreativeService, GoogleChartsService, LocalizationService, SiteService } from 'src/app/shared';
+import { Campaign, CreativeService, GoogleChartsService, SiteService } from 'src/app/shared';
 import {
     AcceptedUrls,
     CustomCreative,
     SubId,
     SubIdGroup,
-    CreativeLinks,
     AdditionalSubId,
     Item,
     ItemGroup
@@ -39,10 +38,6 @@ export class CustomCreativesTabComponent implements OnInit {
     originalCreatives: ItemGroup[] = [];
     selectedOriginalCreative: ItemGroup = new ItemGroup( " ", undefined );
 
-    // not sure for custom creative display page
-    copiedLink: string;
-    showErrorMessage: boolean = false;
-
     customCreatives: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
 
@@ -72,8 +67,9 @@ export class CustomCreativesTabComponent implements OnInit {
     isCustomSubIdTabValuesValid: boolean = true
     isMobileView: boolean;
     creativeBoxWidth: number;
+    paseSize: number;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, protected localizationService: LocalizationService, private googleChartsService: GoogleChartsService ) {
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
     }
 
     ngOnInit() {
@@ -91,7 +87,6 @@ export class CustomCreativesTabComponent implements OnInit {
                 }
             } );
         }
-
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
@@ -138,8 +133,10 @@ export class CustomCreativesTabComponent implements OnInit {
     setGroupedCustomCreatives() {
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( 2 );
+            this.paseSize = Math.ceil( this.customCreatives.length / 10 );
         } else {
             this.groupedCustomCreatives = this.createGroup( 3 );
+            this.paseSize = Math.ceil( this.customCreatives.length / 15 );
         }
     }
 
@@ -150,11 +147,11 @@ export class CustomCreativesTabComponent implements OnInit {
     }
 
     validateOriginalCreative( creativeNameValidation: any ) {
-        return this.validatorDefaultFields( creativeNameValidation );
+        return this.validatorDefaultField( creativeNameValidation );
     }
 
-    validateDefaultField(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
-        return this.validatorDefaultFields( landingUrlValidation ) && this.validatorDefaultFields( creativeNameValidation ) && this.validatorDefaultFields( imageUrlValidation );
+    validateDefaultFields(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
+        return this.validatorDefaultField( landingUrlValidation ) && this.validatorDefaultField( creativeNameValidation ) && this.validatorDefaultField( imageUrlValidation );
     }
 
     validateUtmSubIds() {
@@ -177,69 +174,7 @@ export class CustomCreativesTabComponent implements OnInit {
         this.isCustomSubIdTabNamesValid = this.validatorAllCustomSubIdValues();
     }
 
-    generateByOriginalCreative( creativeNameValidation: boolean ) {
-        this.setOriginalCreative();
-        this.generate();
-    }
-
-    generate() {
-        this.isLoading = true;
-        this.newCustomCreative.subIds = [];
-        this.setAdditionalSubIdsItem( this.utms );
-        this.setAdditionalSubIdsItem( this.targets );
-        this.setAdditionalSubIdsItem( this.opts );
-        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
-                this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
-            }
-        }
-        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
-            .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
-                this.createdCustomCreative = response.data;
-                this.isDisplayCreatedCreative = true;
-                if ( response.isStatusOk ) {
-                    this.customCreatives.push( this.createdCustomCreative );
-                    this.newCustomCreative = new CustomCreative();
-                    this.setGroupedCustomCreatives();
-                }
-                this.showSubIds = false;
-                this.isLoading = false;
-            } );
-    }
-
-    cleanUpSubIdFields( selectedSubIdTab: number ): void {
-        switch ( selectedSubIdTab ) {
-            case 0:
-                this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
-                break;
-            case 1:
-                this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
-                break;
-            case 2:
-                this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
-                break;
-            case 3:
-                this.subIds = this.subIds.map( item => new SubId() );
-                this.setDefaultLabelCustomSubIds();
-                break;
-            default:
-                break;
-        }
-    }
-
-    initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
-        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.placeHolder ) );
-    }
-
-    setOriginalCreative() {
-        if ( !this.isCustomCreativeAvailable ) {
-            if ( this.selectedOriginalCreative ) {
-                this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
-            }
-        }
-    }
-
-    validatorDefaultFields( creativeValidation: any ): boolean {
+    validatorDefaultField( creativeValidation: any ): boolean {
         if ( creativeValidation ) {
             if ( creativeValidation.required || creativeValidation.url || creativeValidation.pattern ) {
                 return false;
@@ -279,6 +214,73 @@ export class CustomCreativesTabComponent implements OnInit {
         } return true;
     }
 
+    generateByOriginalCreative() {
+        this.setOriginalCreative();
+        this.generate();
+    }
+
+    generate() {
+        this.isLoading = true;
+        this.newCustomCreative.subIds = [];
+        this.setAdditionalSubIdsItem( this.utms );
+        this.setAdditionalSubIdsItem( this.targets );
+        this.setAdditionalSubIdsItem( this.opts );
+        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
+            if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
+                this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
+            }
+        }
+        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
+            .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
+                this.createdCustomCreative = response.data;
+                this.isDisplayCreatedCreative = true;
+                if ( response.isStatusOk ) {
+                    this.customCreatives.push( this.createdCustomCreative );
+                    this.newCustomCreative = new CustomCreative();
+                    this.setGroupedCustomCreatives();
+                }
+                this.showSubIds = false;
+                this.isLoading = false;
+            } );
+    }
+
+    cleanUpSubIdFields( selectedSubIdTab: number ): void {
+        switch ( selectedSubIdTab ) {
+            case 0:
+                this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
+                this.isUtmSubIdTabValid = true;
+                break;
+            case 1:
+                this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
+                this.isTargetSubIdTabValid = true;
+                break;
+            case 2:
+                this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
+                this.isOptSubIdTabValid = true;
+                break;
+            case 3:
+                this.subIds = this.subIds.map( item => new SubId() );
+                this.setDefaultLabelCustomSubIds();
+                this.isCustomSubIdTabNamesValid = true;
+                this.isCustomSubIdTabValuesValid = true;
+                break;
+            default:
+                break;
+        }
+    }
+
+    initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
+        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.placeHolder ) );
+    }
+
+    setOriginalCreative() {
+        if ( !this.isCustomCreativeAvailable ) {
+            if ( this.selectedOriginalCreative ) {
+                this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
+            }
+        }
+    }
+
     setAdditionalSubIdsItem( additionalSubIds: AdditionalSubId[] ) {
         additionalSubIds.filter( subId => subId.value ).forEach( subId => {
             this.newCustomCreative.subIds.push( new Item( subId.label, subId.value ) );
@@ -316,7 +318,7 @@ export class CustomCreativesTabComponent implements OnInit {
             case TAB_VALUE.OTP_TAB:
                 return this.isAdditionalSubIdsEmpty( this.opts );
             case TAB_VALUE.CUSTOM_Tab:
-                return this.isSubIdsEmpty( this.subIds );
+                return this.isSubIdsEmpty( );
             default:
                 return false;
         }
@@ -326,7 +328,7 @@ export class CustomCreativesTabComponent implements OnInit {
         return additionalSubIds.every( subId => subId.value.length == 0 );
     }
 
-    isSubIdsEmpty( subIds: SubId[] ) {
+    isSubIdsEmpty( ) {
         return this.subIds.every( subId => ( subId.name.length == 0 && subId.value.length == 0 ) );
     }
 
