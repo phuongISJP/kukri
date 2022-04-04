@@ -60,7 +60,6 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
       }
     });
     this.isNew = false;
-    console.log(this.limit);
   }
 
 
