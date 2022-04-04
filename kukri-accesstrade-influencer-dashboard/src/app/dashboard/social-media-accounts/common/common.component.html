@@ -1,13 +1,3 @@
-<nav class="navbar navbar-expand-lg fixed-top p-0 bg-white">
-    <div class="container max-mob-size bg-white h-100 px-2 px-md-3">
-        <div class="header w-100 align-items-center d-flex ">
-            <a (click)="back()" class="back-btn mr-2"><i class="fas fa-times"></i></a>
-            <h5 class="w-100 text-center">
-                {{titlePage | translate}}
-            </h5>
-        </div>
-    </div>
-</nav>
 <div class="container max-mob-size bg-white p-3 pt-6 scrollbar">
     <div class="mb-5">
         <div class="form-group">
@@ -62,7 +52,7 @@
             <alert *ngIf="isNew && countAvailablePromotionCategorySelection === 1"
                 [alertClassName]="'alert-success border-radius-5'" [iconClassName]="'fa fa-solid fa-check'"
                 messages="{{'You have chosen one category' | translate}}"></alert>
-            <alert *ngIf="isNew && countAvailablePromotionCategorySelection === 2"
+            <alert *ngIf="isNew && isCheckedTwoTimes"
                 [alertClassName]="'alert-warning border-radius-5'"
                 messages="{{'You can choose maximum 2 categories' | translate}}"></alert>
             <div class="categories-checked">

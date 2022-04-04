@@ -14,7 +14,8 @@ export class CommonComponent implements OnInit {
   countAvailablePromotionCategorySelection: number = 0;
   isNew: boolean = false;
   limit: number = 2;
-  constructor(protected location: Location) {
+  isCheckedTwoTimes: boolean = false;
+  constructor() {
   }
 
   ngOnInit() {
@@ -27,6 +28,9 @@ export class CommonComponent implements OnInit {
 
   onPromotionCategoryChanged(selectedPromotionCategories: Item<string>[]) {
     this.selectedPromotionCategories = selectedPromotionCategories;
+    if(selectedPromotionCategories.length == this.limit && !this.isCheckedTwoTimes){
+      this.isCheckedTwoTimes = true;
+    }
   }
 
   onProgessChecked(countChecked: number) {
@@ -35,9 +39,5 @@ export class CommonComponent implements OnInit {
 
   submitSocialMediaAccountForm() {
 
-  }
-
-  back() {
-    this.location.back();
   }
 }

@@ -8,6 +8,8 @@ import { CommonComponent } from '../common/common.component';
   styleUrls: ['../social-media-accounts.component.css']
 })
 export class SocialMediaAccountInfoComponent extends CommonComponent {
+  titlePage = 'Social Media Accounts';
+  page = 'info';
   sites: Site[] = [
     new Site(1, "John Doe", "https://facebook.com/johndoe", "APPROVED", null, null, null, null, null, "FACEBOOK", "0 ~ 999"),
     new Site(2, "Insta Gram", "https://instagram.com/adamlevis", "APPROVED", null, null, null, null, null, "INSTAGRAM", "0 ~ 999"),
@@ -17,8 +19,8 @@ export class SocialMediaAccountInfoComponent extends CommonComponent {
     new Site(6, "pinterest", "https://twitter.com/johndoefgfgggggggggggggggggggggggggggggggggggggggg", null, null, null, null, null, null, "PINTEREST", "0 ~ 999"),
     new Site(7, "John Doe", "https://twitter.com/johndoefgfgggggggggggggggggggggggggggggggggggggggg", null, null, null, null, null, null, "OTHER", "0 ~ 999")
   ]
-  constructor(protected location: Location) {
-    super(location);
+  constructor() {
+    super();
   }
 
   ngOnInit() {

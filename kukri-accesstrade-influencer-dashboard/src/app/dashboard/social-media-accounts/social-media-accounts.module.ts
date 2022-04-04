@@ -5,9 +5,11 @@ import { RouterModule } from "@angular/router";
 import { SocialMediaAccountDetailsModule } from "./social-media-account-details/social-media-account-details.module";
 import { SocialMediaAccountEditorModule } from "./social-media-account-editor/social-media-account-editor.module";
 import { SocialMediaAccountInfoModule } from "./social-media-account-info/social-media-account-info.module";
+import { BaseModule } from "src/app/shared/modules";
 
 @NgModule({
     imports: [
+        BaseModule,
         RouterModule,
         SocialMediaAccountInfoModule,
         AddAccountModule,

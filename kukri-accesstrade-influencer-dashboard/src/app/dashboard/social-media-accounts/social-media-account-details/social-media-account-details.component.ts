@@ -6,11 +6,11 @@ import { Location } from '@angular/common';
 import { slideInOutAnimation } from 'src/app/shared/animations';
 @Component({
   templateUrl: './social-media-account-details.component.html',
-  styleUrls: ['../social-media-accounts.component.css'],
-  animations: [slideInOutAnimation],
-  host: { '[@slideInOutAnimation]': '', }
+  styleUrls: ['../social-media-accounts.component.css']
 })
 export class SocialMediaAccountDetailsComponent implements OnInit {
+  titlePage: string;
+  page = 'details';
   readonly site: Site = new Site();
   showDeleteAccountPopup: boolean = false;
   deleteAccountPopupConfiguration = new PopupConfiguration();
@@ -29,6 +29,7 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
     this.site.categories = this.site.categories.sort((category1, category2) => {
       return category1.name.localeCompare(category2.name)
     });
+    this.titlePage = this.site.name;
   }
   redirectTo(id: string) {
     this.router.navigate(['/dashboard/account/social-media-accounts/edit/', id]);

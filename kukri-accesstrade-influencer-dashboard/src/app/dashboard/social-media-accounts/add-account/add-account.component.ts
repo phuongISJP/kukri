@@ -10,8 +10,10 @@ import { CommonComponent } from '../common/common.component';
 export class AddAccountComponent extends CommonComponent {
   submitButton = 'Add account';
   titlePage = 'Add Account';
-  constructor(protected location: Location) {
-    super(location);
+  page = 'add';
+
+  constructor() {
+    super();
   }
 
   ngOnInit() {

@@ -10,8 +10,10 @@ import { CommonComponent } from '../common/common.component';
 export class SocialMediaAccountEditorComponent extends CommonComponent {
   submitButton = 'Update';
   titlePage = 'Edit Account';
-  constructor(protected location: Location) {
-    super(location);
+  page = 'edit';
+
+  constructor() {
+    super();
   }
 
   ngOnInit() {
