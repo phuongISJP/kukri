@@ -29,7 +29,7 @@
   <div *ngIf="customCreative.affiliateLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Affiliate Link" | translate}}</label>
     <div class="col-md-10 col-xs-10">
-      <input type="url" class="col-md-12 form-control" value=customCreative.affiliateLink [disabled]="true">
+      <input type="url" class="col-md-12 form-control" [value]=customCreative.affiliateLink [disabled]="true">
     </div>
     <div class="col-md-1 col-xs-1 link-copy">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"

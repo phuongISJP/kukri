@@ -155,7 +155,7 @@ export class CustomCreativesTabComponent implements OnInit {
     }
 
     validateDefaultField( landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
-        return this.validatorDefaultFields( landingUrlValidation ) && this.validatorDefaultFields( creativeNameValidation ) && this.validatorDefaultFields( imageUrlValidation );
+   return this.validatorDefaultFields( landingUrlValidation ) && this.validatorDefaultFields( creativeNameValidation ) && this.validatorDefaultFields( imageUrlValidation );
     }
     validateUtmSubIds() {
         this.isUtmSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.utms );
@@ -231,7 +231,6 @@ export class CustomCreativesTabComponent implements OnInit {
         return additionalSubIds.map( item => new AdditionalSubId( item.label, item.placeHolder ) );
     }
 
-
     setOriginalCreative() {
         if ( !this.isCustomCreativeAvailable ) {
             if ( this.selectedOriginalCreative ) {
@@ -297,6 +296,7 @@ export class CustomCreativesTabComponent implements OnInit {
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
         this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks = !targetCreativeStatus
     }
+
     createGroup( size: number ) {
         return this.customCreatives
             .map( ( x, index ) => {
@@ -320,8 +320,8 @@ export class CustomCreativesTabComponent implements OnInit {
         }
     }
 
-    isAdditionalSubIdsEmpty( subIds: AdditionalSubId[] ) {
-        return this.subIds.every( subId => subId.value.length == 0 );
+    isAdditionalSubIdsEmpty( additionalSubIds: AdditionalSubId[] ) {
+        return additionalSubIds.every( subId => subId.value.length == 0 );
     }
 
     isSubIdsEmpty( subIds: SubId[] ) {

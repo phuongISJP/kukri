@@ -30,7 +30,6 @@ export class CustomCreativeLinksComponent {
     constructor() { }
 
     ngOnInit() {
-        console.log("finalUrl:",this.customCreative.finalUrl);
     }
 
     onCopy( isCopied: boolean, copiedLink: string ) {

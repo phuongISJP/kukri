@@ -1,66 +1,68 @@
 .custom-creative-links {
-    margin: 0px;
-    padding: 16px;
-    border: 1px solid #4AAB4E;
-    border-radius: 2px;
-    margin: 0px 10px;
-  }
-
-  ::ng-deep .mat-vertical-stepper-content {
-      visibility: visible !important;
-      height: 100% !important;
-  }
-
-  ::ng-deep .mat-vertical-stepper-header{
-    pointer-events: none !important;
+  margin: 0px;
+  padding: 16px;
+  border: 1px solid #4AAB4E;
+  border-radius: 2px;
+  margin: 0px 10px;
 }
 
-  .link-name-normal{
-    font-weight: 400;
-    margin: 8px 0px;
- }
+.mat-vertical-stepper-content {
+  visibility: visible !important;
+  height: 100% !important;
+}
 
- .link-name-medium{
+.mat-vertical-stepper-header {
+  pointer-events: none !important;
+}
+
+.link-name-normal {
+  font-weight: 400;
+  margin: 8px 0px;
+}
+
+.link-name-medium {
   font-weight: 500;
   margin: 8px 0px;
 }
 
-.new-creative{
+.new-creative {
   margin: 16px 0px;
 
 }
 
-.new-creative .ion{
-  font-size:18;
+.new-creative .ion {
+  font-size: 18;
   color: #464646;
 }
 
- .link-copy > i{
-   font-size: 24px;
- }
+.link-copy>i {
+  font-size: 24px;
+}
 
- .link-copy {
+.link-copy {
   padding: 6px;
 }
 
-.mat-vertical-stepper-header.mat-step-header .mat-step-icon-content{
-  background-color:#F7F7F7 !important;
-  color:#464646 !important;
+.mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {
+  background-color: #F7F7F7 !important;
+  color: #464646 !important;
 }
 
-.mat-vertical-stepper-content{
+.mat-vertical-stepper-content {
   font-weight: 500;
-  color:#464646 !important;
+  color: #464646 !important;
 }
 
-.mat-step-header .mat-step-icon-selected, .mat-step-header .mat-step-icon-state-done, .mat-step-header .mat-step-icon-state-edit {
-  background-color:#F7F7F7 !important;
-  color:#464646 !important;
+.mat-step-header .mat-step-icon-selected,
+.mat-step-header .mat-step-icon-state-done,
+.mat-step-header .mat-step-icon-state-edit {
+  background-color: #F7F7F7 !important;
+  color: #464646 !important;
 }
 
 .affiliate-link-area {
   border: none;
-   width: 100%;
+  width: 100%;
   width: -moz-available;
   width: -webkit-fill-available;
   width: stretch;
