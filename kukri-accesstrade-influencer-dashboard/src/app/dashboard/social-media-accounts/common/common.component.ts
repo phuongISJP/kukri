@@ -33,7 +33,7 @@ export class CommonComponent implements OnInit {
     }
   }
 
-  onProgessChecked(countChecked: number) {
+  onProgressChecked(countChecked: number) {
     this.countAvailablePromotionCategorySelection = countChecked;
   }
 
