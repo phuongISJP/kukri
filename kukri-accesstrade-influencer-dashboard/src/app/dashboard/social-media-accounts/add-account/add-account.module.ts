@@ -1,19 +1,18 @@
-import { NgModule } from "@angular/core";
+import { NgModule } from '@angular/core';
+import { BaseModule } from "../../../shared/modules/base.module";
 import { FormsModule } from "@angular/forms";
-import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
-import { BaseModule, MultiCheckboxModule } from "src/app/shared/modules";
-import { AlertModule } from "src/app/shared/modules/alert.module";
-import { AddAccountComponent } from "./add-account.component";
+import { AddAccountComponent } from './add-account.component';
+import { AlertModule, MultiCheckboxModule } from 'src/app/shared/modules';
 
 @NgModule({
-    imports: [BaseModule,
-        FormsModule,
-        AlertModule,
-        MultiCheckboxModule
-    ],
     declarations: [AddAccountComponent],
-    exports: [AddAccountComponent]
+    exports: [AddAccountComponent],
+    imports: [
+        BaseModule,
+        FormsModule,
+        MultiCheckboxModule,
+        AlertModule
+    ]
 })
 export class AddAccountModule {
-
 }

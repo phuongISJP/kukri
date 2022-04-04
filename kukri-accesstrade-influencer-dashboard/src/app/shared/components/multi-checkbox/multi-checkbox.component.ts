@@ -12,24 +12,32 @@ export class MultiCheckboxComponent {
     @Input() itemGroups: ItemGroup<any>[];
     @Input() selectedItemGroup: Item<any>[];
     @Input() elementId: string = '';
-    @Input() selectorName: string = '';
+    @Input() limit: number;
     @Output() onItemChanged: EventEmitter<Item<any>[]> = new EventEmitter<Item<any>[]>();
+    @Output() onChecked: EventEmitter<number> = new EventEmitter<number>();
     searchedItemGroups: ItemGroup<any>[];
+    checked: number;
+    countChecked: number;
 
     ngOnInit() {
         this.searchedItemGroups = this.itemGroups;
+        this.checked = this.selectedItemGroup.length;
+        this.countChecked = this.selectedItemGroup.length;
     }
 
     change(selectedItem: Item<any>) {
         if (selectedItem.checked) {
             this.selectedItemGroup.push(new Item(selectedItem.name, selectedItem.value, true));
+            this.checked++;
+            this.countChecked++;
         } else {
             this.selectedItemGroup.forEach((item, index) => {
                 if (item.value == selectedItem.value)
                     this.selectedItemGroup.splice(index, 1);
             });
+            this.checked--;
         }
         this.onItemChanged.emit(this.selectedItemGroup);
-        
+        this.onChecked.emit(this.countChecked);
     }
 }

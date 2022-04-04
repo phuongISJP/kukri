@@ -26,11 +26,11 @@
                             </div>
                        </div>
                        <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="row  {{popupConfiguration.actionConfirmationButtonClass}}">
-                            <div class="col-sm-6" *ngIf="popupConfiguration.actionCancellationButtonName">
+                            <div class="col-6" *ngIf="popupConfiguration.actionCancellationButtonName">
                                   <button class="btn btn-outline-secondary rounded-circle w-100 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName}}
                                   </button>
                             </div>
-                            <div class="col-sm-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
+                            <div class="col-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
                                   <button class="btn btn-primary rounded-circle w-100 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName}}
                                   </button>
                             </div>

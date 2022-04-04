@@ -3,7 +3,7 @@
         <div *ngFor="let itemGroup of searchedItemGroups; let idx = index " class="custom-control custom-checkbox py-2">
             <div *ngIf="!itemGroup.items">
                 <input id="itemGroup{{idx}}" type="checkbox" class="custom-control-input ml-auto"
-                    [(ngModel)]="itemGroup.checked" (change)="change(itemGroup)">
+                    [(ngModel)]="itemGroup.checked" (change)="change(itemGroup)" [disabled]="checked==limit && !itemGroup.checked">
                 <label class="custom-control-label d-flex" for="itemGroup{{idx}}">{{itemGroup.name}}</label>
             </div>
             <div *ngIf="itemGroup.items" class="d-flex">
@@ -34,13 +34,13 @@
                 <div class="all-checklist category-checklist pl-3 pb-3">
                     <div class="custom-control custom-checkbox py-2">
                         <input type="checkbox" class="custom-control-input ml-auto" [(ngModel)]="itemGroup.checked"
-                            (change)="change(itemGroup)" id="checkCateAll-{{idx}}">
+                            (change)="change(itemGroup)" id="checkCateAll-{{idx}}" [disabled]="checked==limit && !itemGroup.checked">
                         <label class="custom-control-label" for="checkCateAll-{{idx}}">All</label>
                     </div>
                     <div *ngFor="let item of itemGroup.items; let index = index"
                         class="custom-control custom-checkbox py-2">
                         <input type="checkbox" id="checkSubCate-{{idx}}-{{index}}" class="custom-control-input ml-auto"
-                            [(ngModel)]="item.checked" (change)="change(item)">
+                            [(ngModel)]="item.checked" (change)="change(item)" [disabled]="checked==limit && !item.checked">
                         <label class="custom-control-label" for="checkSubCate-{{idx}}-{{index}}">{{item.name}}</label>
                     </div>
                 </div>

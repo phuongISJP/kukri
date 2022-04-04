@@ -1,21 +1,17 @@
 import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Item, ItemGroup, Site, TotalFollowerLevel, totalFollowerLevels } from 'src/app/shared';
+import { CommonComponent } from '../common/common.component';
 
 @Component({
-  selector: 'app-social-media-account-editor',
-  templateUrl: './social-media-account-editor.component.html',
+  templateUrl: '../common/common.component.html',
   styleUrls: ['../social-media-accounts.component.css']
 })
-export class SocialMediaAccountEditorComponent implements OnInit {
-  site: Site;
-  socialMediaAccountName: string = "";
-  socialMediaAccountUrl: string = "";
-  totalFollowers: string = "";
-  totalFollowerLevels: TotalFollowerLevel[] = totalFollowerLevels;
-  promotionCategories: ItemGroup<string>[] = [];
-  selectedPromotionCategories: Item<string>[] = [];
-  constructor(private location: Location) {
+export class SocialMediaAccountEditorComponent extends CommonComponent {
+  submitButton = 'Update';
+  titlePage = 'Edit Account';
+  constructor(protected location: Location) {
+    super(location);
   }
 
   ngOnInit() {
@@ -32,13 +28,13 @@ export class SocialMediaAccountEditorComponent implements OnInit {
     this.site.id = 1;
     this.site.name = "John Doe";
     this.site.url = "https://facebook.com/johndoe";
-    this.site.categories = [new Item("Beauty&Health", "Beauty&Health"), new Item("Fashion", "Fashion"), new Item("FINANCIAL SERVICES", "FINANCIAL SERVICES")];
+    this.site.categories = [new Item("Beauty&Health", "Beauty&Health"), new Item("FINANCIAL SERVICES", "FINANCIAL SERVICES")];
     this.site.totalFollowers = "LEVEL2";
     this.socialMediaAccountName = this.site.name;
     this.socialMediaAccountUrl = this.site.url;
     this.totalFollowers = this.site.totalFollowers;
     this.initTotalFollowerLevels();
-    
+
     this.selectedPromotionCategories = this.site.categories.map(category => new Item(category.name, category.value, true));
     promotionCategoriesData.forEach(data => {
       if (this.site.categories) {
@@ -63,29 +59,19 @@ export class SocialMediaAccountEditorComponent implements OnInit {
         this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
       }
     });
+    this.isNew = false;
+    console.log(this.limit);
   }
 
-  updateAccount() {
-  }
 
-  onPromotionCategoryChanged(selectedPromotionCategories: ItemGroup<string>[]) {
-    this.selectedPromotionCategories = selectedPromotionCategories;
-  }
-
-  back() {
-    this.location.back();
-  }
   initTotalFollowerLevels() {
     this.totalFollowerLevels.forEach(totalFollowerLevel => {
-      if(totalFollowerLevel.level === this.totalFollowers){
+      if (totalFollowerLevel.level === this.totalFollowers) {
         totalFollowerLevel.checked = true;
-      }else{
+      } else {
         totalFollowerLevel.checked = false;
-      }})
-  }
-
-  changeTotalFollowers(event: any){
-    this.totalFollowers = event.target.value;
+      }
+    })
   }
 }
 

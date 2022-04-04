@@ -1,23 +1,21 @@
 import { NgModule } from "@angular/core";
-import { AlertModule, BaseModule, MultiCheckboxModule, PopupModule } from "src/app/shared/modules";
-import { FormsModule } from "@angular/forms";
-import { AddAccountModule } from "./add-account/add-account.module";
-import { SocialMediaAccountInfoModule } from "./social-media-account-info/social-media-accoint-info.module";
 import { SocialMediaAccountsComponent } from "./social-media-accounts.component";
-import { SocialMediaAccountDetailsComponent } from "./social-media-account-details/social-media-account-details.component";
-import { SocialMediaAccountEditorComponent } from "./social-media-account-editor/social-media-account-editor.component";
+import { AddAccountModule } from "./add-account/add-account.module";
+import { RouterModule } from "@angular/router";
+import { SocialMediaAccountDetailsModule } from "./social-media-account-details/social-media-account-details.module";
+import { SocialMediaAccountEditorModule } from "./social-media-account-editor/social-media-account-editor.module";
+import { SocialMediaAccountInfoModule } from "./social-media-account-info/social-media-account-info.module";
 
 @NgModule({
-    imports: [BaseModule,
-        FormsModule,
-        MultiCheckboxModule,
-        AddAccountModule,
+    imports: [
+        RouterModule,
         SocialMediaAccountInfoModule,
-        PopupModule,
-        AlertModule
+        AddAccountModule,
+        SocialMediaAccountDetailsModule,
+        SocialMediaAccountEditorModule
     ],
-    declarations: [SocialMediaAccountsComponent, SocialMediaAccountDetailsComponent, SocialMediaAccountEditorComponent],
-    exports: [SocialMediaAccountsComponent, SocialMediaAccountDetailsComponent, SocialMediaAccountEditorComponent]
+    declarations: [SocialMediaAccountsComponent],
+    exports: [SocialMediaAccountsComponent]
 })
 export class SocialMediaAccountsModule{
 

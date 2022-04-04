@@ -1,25 +1,17 @@
-import { Component} from '@angular/core';
-import { BaseComponent, Item, ItemGroup, TotalFollowerLevel } from 'src/app/shared';
-import { totalFollowerLevels } from '../../../shared/constants';
+import { Component } from '@angular/core';
+import { Item, ItemGroup, TotalFollowerLevel } from 'src/app/shared';
 import { Location } from '@angular/common';
-import { slideInOutAnimation } from 'src/app/shared/animations';
-
+import { CommonComponent } from '../common/common.component';
 @Component({
-  templateUrl: './add-account.component.html',
-  styleUrls: ['../social-media-accounts.component.css'],
-  animations: [slideInOutAnimation],
+  templateUrl: '../common/common.component.html',
+  styleUrls: ['../social-media-accounts.component.css']
+
 })
-export class AddAccountComponent extends BaseComponent {
-  socialMediaAccountName: string = "";
-  socialMediaAccountUrl: string = "";
-  totalFollowers: string = "";
-  totalFollowerLevels: TotalFollowerLevel[] = totalFollowerLevels;
-  promotionCategories: ItemGroup<string>[] = [];
-  selectedPromotionCategories: Item<string>[] = [];
-  countTotalFollowersSelection: number = 0;
-  countAvailablePromotionCategorySelection: number = 0;
-  constructor(private location: Location) {
-    super();
+export class AddAccountComponent extends CommonComponent {
+  submitButton = 'Add account';
+  titlePage = 'Add Account';
+  constructor(protected location: Location) {
+    super(location);
   }
 
   ngOnInit() {
@@ -35,22 +27,6 @@ export class AddAccountComponent extends BaseComponent {
       new ItemGroup('EDUCATION', 'EDUCATION'),
       new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
     this.totalFollowers = this.totalFollowerLevels[0].level;
-  }
-
-  addAccount() {
-  }
-
-  onPromotionCategoryChanged(selectedPromotionCategories: ItemGroup<string>[]) {
-    this.selectedPromotionCategories = selectedPromotionCategories;
-    this.countAvailablePromotionCategorySelection++;
-  }
-
-  back() {
-    this.location.back();
-  }
-
-  changeTotalFollowers(event: any) {
-    this.totalFollowers = event.target.value;
-    this.countTotalFollowersSelection++;
+    this.isNew = true;
   }
 }

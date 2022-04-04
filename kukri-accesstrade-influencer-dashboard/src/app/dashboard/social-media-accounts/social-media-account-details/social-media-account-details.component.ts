@@ -3,10 +3,12 @@ import { Router } from '@angular/router';
 import { Item, Site, totalFollowerLevels } from 'src/app/shared';
 import { PopupConfiguration } from 'src/app/shared/models/popup';
 import { Location } from '@angular/common';
+import { slideInOutAnimation } from 'src/app/shared/animations';
 @Component({
-  selector: 'app-social-media-account-details',
   templateUrl: './social-media-account-details.component.html',
   styleUrls: ['../social-media-accounts.component.css'],
+  animations: [slideInOutAnimation],
+  host: { '[@slideInOutAnimation]': '', }
 })
 export class SocialMediaAccountDetailsComponent implements OnInit {
   readonly site: Site = new Site();
@@ -21,7 +23,7 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
     this.site.id = 1;
     this.site.name = "John Doe";
     this.site.url = "https://facebook.com/johndoe";
-    this.site.categories = [ new Item("FINANCIAL SERVICES"), new Item("Beauty&Health")];
+    this.site.categories = [new Item("FINANCIAL SERVICES"), new Item("Beauty&Health")];
     this.site.totalFollowers = "LEVEL2";
     this.totalFollowers = totalFollowerLevels.find(level => level.level === this.site.totalFollowers).rank;
     this.site.categories = this.site.categories.sort((category1, category2) => {

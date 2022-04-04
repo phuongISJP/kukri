@@ -3,10 +3,11 @@ import { BaseModule } from "src/app/shared/modules";
 import { SocialMediaAccountInfoComponent } from "./social-media-account-info.component";
 
 @NgModule({
-    imports: [BaseModule],
     declarations: [SocialMediaAccountInfoComponent],
-    exports: [SocialMediaAccountInfoComponent]
+    exports: [SocialMediaAccountInfoComponent],
+    imports: [
+        BaseModule
+    ]
 })
 export class SocialMediaAccountInfoModule {
-
 }
