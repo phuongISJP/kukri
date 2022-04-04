@@ -55,6 +55,8 @@ export class BaseCampaignsListingComponent {
             this.selectedCampaignCategories = params['categories'];
             this.selectedCampaignTypes = params['campaignTypes'];
             this.selectedCountries = params['customerCountries'];
+            this.selectedCampaigns = {};
+            this.countSelectedCampaign = 0;
             this.loadCampaigns();
         });
     };

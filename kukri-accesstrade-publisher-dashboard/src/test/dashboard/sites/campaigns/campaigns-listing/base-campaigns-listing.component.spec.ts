@@ -86,6 +86,8 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.selectedCampaignCategories ).toBe( searchedCategories );
         expect( underTest.selectedCampaignTypes ).toBe( searchedCampaignTypes );
         expect( underTest.selectedCountries ).toBe( searchedCustomerCountries );
+        expect( underTest.selectedCampaigns ).toEqual( {} );
+        expect( underTest.countSelectedCampaign ).toBe( 0 );
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
     });
 
