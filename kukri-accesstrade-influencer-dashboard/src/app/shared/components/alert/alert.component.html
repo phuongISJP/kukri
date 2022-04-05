@@ -1,0 +1,4 @@
+<div class="alert-constant {{alertClassName}}" [hidden]="!isActivated || !this.messages">
+     <span *ngIf="iconClassName" class="mr-1"><i class="{{iconClassName}}"></i></span>
+     <span>{{messages}}</span>
+</div>

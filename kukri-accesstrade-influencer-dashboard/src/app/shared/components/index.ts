@@ -5,3 +5,6 @@ export * from './single-selector/single-selector.component';
 export * from './page-title/page-title.component';
 export * from './sort-drop-down/sort-drop-down.component';
 export * from './footer/footer.component';
+export * from './multi-checkbox/multi-checkbox.component';
+export * from './alert/alert.component';
+export * from './popup/popup.component';
