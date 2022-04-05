@@ -31,7 +31,7 @@
                 <div class="form-group">
                     <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="8" name="zipCode" [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required>
+                        <input type="text" class="form-control" maxlength="10" name="zipCode" [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required>
                         <p *ngIf="zipCode.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                     </div>
                 </div>
