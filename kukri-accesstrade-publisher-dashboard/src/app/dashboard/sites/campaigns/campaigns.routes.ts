@@ -3,6 +3,7 @@ import { CampaignsComponent } from './campaigns.component';
 import { CampaignAdvancedSearchComponent } from './campaign-advanced-search/campaign-advanced-search.component';
 import { CampaignsListingComponent } from './campaigns-listing/campaigns-listing.component';
 import { CampaignsDetailsComponent } from './campaigns-details/campaigns-details.component';
+import { AvailableCampaignsComponent } from './available-campaigns/available-campaigns.component';
 
 export const CampaignsRoutes: Routes = [
     {
@@ -47,6 +48,11 @@ export const CampaignsRoutes: Routes = [
             {
                 path: 'listing/:tab',
                 component: CampaignsListingComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'available/:id/:name',
+                component: AvailableCampaignsComponent,
                 pathMatch: 'full'
             }
         ]
