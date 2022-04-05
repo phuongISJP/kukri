@@ -43,7 +43,7 @@ export class DetailsTabComponent {
         this.isLoading = true;
         this.updateTrafficRestriction();
         if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
-            this.campaignService.getBrandBiddingKeyordsBy( this.campaign.id )
+            this.campaignService.getBrandBiddingKeywordsBy( this.campaign.id )
                 .subscribe(( brandBidding: BrandBidding ) => {
                     this.isShowBrandBiddingDetection = true;
                     this.isLoading = false;

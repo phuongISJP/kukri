@@ -32,7 +32,6 @@ export class CampaignsDetailsComponent {
             if ( this.campaignId ) {
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe(( campaign: Campaign ) => {
-                        console.log(campaign);
                         this.campaign = campaign;
                         this.isLoading = false;
                     }, error => {

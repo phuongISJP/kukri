@@ -11,7 +11,7 @@ import { campaignStatus } from "../../app";
 
 class MockCampaignService {
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> { return null };
-    getBrandBiddingKeyordsBy( campaignId: number ): Observable<BrandBidding> {return null };
+    getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {return null };
 }
 
 class MockActivatedRoute {
@@ -98,20 +98,20 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         expect( underTest.updateFailedMessageAndStatusBy ).toHaveBeenCalledWith( 'Failed to show Brand Bidding keywords. Please try again.' );
     } );
 
-    it( 'Method findBrandBiddingKeywords SHOULD set brandBiddingkeywords method WHEN API call is sucessful', () => {
+    it( 'Method findBrandBiddingKeywords SHOULD set brandBiddingkeywords method WHEN API call is successful', () => {
         // given
         underTest.campaignId = campaignId;
         underTest.isLoading = true;
-        underTest.brandBiddingkeywords = '';
+        underTest.brandBiddingKeywords = '';
         const brandBidding: BrandBidding= new BrandBidding(['keyword1', 'keyword2']);
-        spyOn( mockCampaignService, 'getBrandBiddingKeyordsBy' ).and.returnValue( Observable.of( brandBidding ) );
+        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.of( brandBidding ) );
 
         // when
         underTest.findBrandBiddingKeywords();
 
         // then
-        expect( mockCampaignService.getBrandBiddingKeyordsBy ).toHaveBeenCalledWith( campaignId );
-        expect( underTest.brandBiddingkeywords ).toEqual('keyword1,keyword2');
+        expect( mockCampaignService.getBrandBiddingKeywordsBy ).toHaveBeenCalledWith( campaignId );
+        expect( underTest.brandBiddingKeywords ).toEqual('keyword1,keyword2');
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
@@ -119,14 +119,14 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         // given
         underTest.campaignId = campaignId;
         const error = new Error();
-        spyOn( mockCampaignService, 'getBrandBiddingKeyordsBy' ).and.returnValue( Observable.throw( error ) );
+        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.throw( error ) );
         spyOn( underTest, 'updateFailedMessageAndStatusBy' ).and.stub();
 
         // when
         underTest.findBrandBiddingKeywords();
 
         // then
-        expect( mockCampaignService.getBrandBiddingKeyordsBy ).toHaveBeenCalledWith( campaignId );
+        expect( mockCampaignService.getBrandBiddingKeywordsBy ).toHaveBeenCalledWith( campaignId );
         expect( underTest.updateFailedMessageAndStatusBy ).toHaveBeenCalledWith( 'Currently no protected keywords added for the campaign.' );
     } );
 

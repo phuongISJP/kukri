@@ -208,7 +208,7 @@ export class CampaignService {
         return `${separator}${parameters.join( apiParamSeparator )}`;
     }
 
-    getBrandBiddingKeyordsBy( campaignId: number ): Observable<BrandBidding> {
+    getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/brand-bidding/keywords` );
     }
 }

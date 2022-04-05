@@ -34,14 +34,16 @@
           </div>
         </div>
         <div class="vertical-line"></div>
-        <div class="campaign-name">
-          <div>{{ campaign.name }}</div>
+        <div>
+            <div class="campaign-name pt">
+              <div>{{ campaign.name }}</div>
+            </div>
         </div>
       </div>
       <div class="horizontal-line"></div>
       <div class="keyword-content">
-        <div class="keyword-header">Protected Brand Bidding Keywords</div>
-        <div class="keywords">{{ brandBiddingkeywords }}</div>
+        <div class="keyword-header">PROTECTED BRAND BIDDING KEYWORDS</div>
+        <div class="keywords">{{ brandBiddingKeywords }}</div>
       </div>
       </div>
        <div *ngIf="!isLoading && isFailed">

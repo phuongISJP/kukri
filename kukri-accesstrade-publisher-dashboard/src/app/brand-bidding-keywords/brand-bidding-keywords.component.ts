@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignService, SiteService, LocalStorageService } from '../shared/services';
+import { ActivatedRoute } from '@angular/router';
+import { CampaignService, SiteService } from '../shared/services';
 import { Campaign, BrandBidding } from '../shared/models';
 import { campaignStatus } from "../shared/constants";
-import { forkJoin } from 'rxjs/observable/forkJoin';
 
 @Component( {
     selector: 'app-brand-bidding-keywords',
@@ -14,13 +13,11 @@ export class BrandBiddingKeywordsComponent {
 
     isLoading: boolean = false;
     isFailed: boolean = false;
-    currentCampaignStatus: string;
     campaignId: number;
     campaign: Campaign;
-    brandBiddingkeywords: string = "";
+    brandBiddingKeywords: string = "";
     noImagePath = 'assets/images/no-image.png';
     errorMessage: string = "";
-    failedToShowErrorMessage: string = 'Failed to show Brand Bidding keywords. Please try again.';
 
     constructor( protected route: ActivatedRoute,
         private campaignService: CampaignService
@@ -48,9 +45,9 @@ export class BrandBiddingKeywordsComponent {
     }
 
     findBrandBiddingKeywords() {
-        this.campaignService.getBrandBiddingKeyordsBy( this.campaignId )
+        this.campaignService.getBrandBiddingKeywordsBy( this.campaignId )
             .subscribe(( brandBidding: BrandBidding ) => {
-                this.brandBiddingkeywords = brandBidding.keywords.toString();
+                this.brandBiddingKeywords = brandBidding.keywords.toString();
                 this.isLoading = false;
             }, error => {
                 this.updateFailedMessageAndStatusBy( 'Currently no protected keywords added for the campaign.' );
