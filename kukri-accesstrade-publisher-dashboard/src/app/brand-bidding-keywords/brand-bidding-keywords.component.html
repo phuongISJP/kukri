@@ -36,7 +36,8 @@
         <div class="vertical-line"></div>
         <div>
             <div class="campaign-name pt">
-              <div>{{ campaign.name }}</div>
+              <div class="hidden-xs">{{ campaign.name }}</div>
+              <div class="visible-xs">{{ campaign.name | truncatePipe : 30}}</div>
             </div>
         </div>
       </div>

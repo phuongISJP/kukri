@@ -67,3 +67,8 @@
     padding-top: 12.5px;
 }
 
+@media screen and (max-width: 768px) {
+    .pt {
+        padding-top: 0;
+    }
+}
