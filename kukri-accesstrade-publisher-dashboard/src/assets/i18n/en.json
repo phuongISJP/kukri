@@ -518,8 +518,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "Failed to apply for an affiliation with the selected campaigns.",
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "Recommended",
-  "Recommended": "Recommended Campaigns",
+  "Recommended": "Recommended",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Conversion Report",

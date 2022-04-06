@@ -22,7 +22,7 @@ export class CampaignsDetailsComponent {
     originTab: string = '';
     campaignId: number;
 
-    constructor( protected route: ActivatedRoute, private campaignService: CampaignService, private siteService: SiteService ) { }
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { }
 
     ngOnInit() {
 
@@ -96,6 +96,7 @@ Commission Rate : 6.3% Required action: purchase & payment completed. Reject con
     updateTab() {
         this.route.params.subscribe( params => {
             this.originTab = params['tab'];
+            console.log(this.originTab);
             if ( this.originTab == campaignTabName.recommended || this.originTab == campaignTabName.available || this.originTab == campaignTabName.terminated ) {
                 this.campaign.affiliationStatus = affiliationStatus.unaffiliated;
             }

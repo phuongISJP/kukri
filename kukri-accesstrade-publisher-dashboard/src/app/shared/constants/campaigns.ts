@@ -1,4 +1,5 @@
 import { countryCodes } from './common';
+import { ItemGroup} from '../models';
 
 /**
  *  Reward types
@@ -12,7 +13,12 @@ export module rewardType {
 /**
  *  Campaign types
  */
-export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS']
+/*export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS']*/
+export const campaignTypes: ItemGroup[] =[
+    new ItemGroup('CPC', 'CPC'),
+    new ItemGroup('CPL', 'CPL'),
+    new ItemGroup('CPA', 'CPA'),
+    new ItemGroup('CPS', 'CPS') ];
 
 /**
  *  Affiliation statues
@@ -95,7 +101,7 @@ export module campaignStatus {
 };
 
 export module campaignTabName {
-    export const recommended: string = 'Recommended Campaigns';
+    export const recommended: string = 'Recommended';
     export const available: string = 'Available';
     export const applied: string = 'Applied';
     export const affiliated: string = 'Affiliated';

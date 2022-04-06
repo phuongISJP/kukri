@@ -16,7 +16,7 @@
                             <div class="col-md-3">
                                 <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control">
                                     <div class="input-group" style="width: 100%">
-                                        <input type="text" name="keyword" placeholder="{{'Keyword' | translate}}" class="ui-select-search form-control ng-untouched ng-pristine ng-valid" style="padding-left: 10px; min-height: 35px;">
+                                        <input type="text" name="keyword" [(ngModel)]="keyword" placeholder="{{'Keyword' | translate}}" class="ui-select-search form-control ng-untouched ng-pristine ng-valid" style="padding-left: 10px; min-height: 35px;">
                                     </div>
                                 </div>
                             </div>
@@ -51,124 +51,10 @@
         </ul>
     </div>
 </div>
-<div class="col-md-12">
-    <div class="panel pd10">
-        <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
-        <div class="row" *ngIf="countSelectedCampaign > 0">
-            <div class="col-md-2 pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
-            <div class="col-md-1"><button class="btn btn-success" type="button" (click)="confirmApplications()">{{"Apply All" | translate}}</button>
-        </div>
-        </div>
+<router-outlet></router-outlet>
+<div *ngIf="selectedTabCount == '0'" class="col-md-12 mt10">
+    <div class="panel pd10 mh-100px">
+        {{"No campaigns found at the moment." | translate}}
     </div>
 </div>
-<div *ngIf="hasMultipleCampaignGroup">
-    <div *ngFor="let campaignsGroup of recommendedCampaigns">
-        <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">
-            <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
-            <div class="overflow-x-auto">
-                <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
-                    <div *ngFor="let campaign of campaignsGroup.campaigns | campaignFilter :keyword; let first = first">
-                        <div class="col-md-2 col-xs-2 campaign-card" [style.width]="campaignBoxWidthForMobile">
-                            <div class="campaign-block bg-white">
-                                <ng-container *ngIf="(campaign.affiliationStatus == 'NEW') || (campaign.affiliationStatus == 'REJECTED'); then displayCheckbox; else hiddenCheckbox">
-                                </ng-container>
-                                <ng-template #displayCheckbox>
-                                    <div class="ui-checkbox ui-checkbox-success text-right">
-                                        <label>
-                                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">
-                                            <span></span>
-                                        </label>
-                                    </div>
-                                </ng-template>
-                                <ng-template #hiddenCheckbox>
-                                    <label><br></label>
-                                </ng-template>
-                                <div class="mt3 campaign-logo">
-                                <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Recommended Campaigns']"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                                <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Recommended Campaigns']" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>   
-                                </div>
-                                <div class="text-left p0-xs category-name">{{campaign.categories | itemNames}}</div>
-                                <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Recommended Campaigns']"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
-                                <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Recommended Campaigns']" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div> 
-                                
-                                <div class="row">
-                                    <div class="text-left field-name">{{"Reward" | translate}}:</div>
-                                    <div class="text-right reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode}}</div>
-                                </div>
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
-                                    <button class="btn btn-success my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
-                                </div>
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.applying">
-                                    <div class="row padding-top-13px">
-                                        <div class="text-left field-name">{{"Applied On" | translate}}:</div>
-                                        <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
-                                    </div>
-                                </div>
-                                <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved" class="text-center affiliated-link padding-top-13px">
-                                    <a href="javascript:;">{{"Get Affiliate Link" | translate}}</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<div *ngIf="!hasMultipleCampaignGroup">
-    <div class="col-md-12 mt10 control-label">
-        <div *ngFor="let campaign of campaigns | campaignFilter :keyword; let first = first">
-            <div class="col-md-2 col-xs-6 campaign-card">
-                <div class="campaign-block bg-white">
-                    <div *ngIf="(selectedTabName == 'Available') || (selectedTabName == 'Rejected')" class="ui-checkbox ui-checkbox-success text-right">
-                        <label>
-                            <input type="checkbox" [(ngModel)]="selectedCampaigns[campaign.id]" (click)="countSelectedCheckBox(campaign)">
-                            <span></span>
-                        </label>
-                    </div>
-                    <div class="campaign-logo">
-                        
-                          <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName]"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                          <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>   
-                    </div>
-                    <div class="text-left category-name">{{campaign.categories | itemNames}}</div>
-                    <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName]"><div class="text-left campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
-                    <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName]" target="_blank"><div class="text-left campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div> 
-                    
-                    <div class="row">
-                        <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
-                            <div class="text-left field-name">{{"Reward" | translate}}:</div>
-                            <div class="text-right reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode}}</div>
-                        </div>
-                    </div>
-                    <div *ngIf="selectedTabName == 'Available'">
-                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply now" | translate}}</button>
-                    </div>
-                    <div *ngIf="selectedTabName == 'Applied'" class="row">
-                        <div class="text-left field-name">{{"Applied On" | translate}}:</div>
-                        <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
-                    </div>
-                    <div *ngIf="selectedTabName == 'Affiliated'" class="text-center affiliated-link padding-top-10px">
-                        <a href="javascript:;">{{"Get Affiliate Link" | translate}}</a>
-                    </div>
-                    <div *ngIf="selectedTabName == 'Rejected'">
-                        <div class="row">
-                            <div class="text-left field-name">{{"Rejected On" | translate}}:</div>
-                            <div class="text-right field-name">{{campaign.rejectedDate | customDate: datePipeDateFormat}}</div>
-                        </div>
-                        <button class="btn btn-success w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
-                    </div>
-                    <div *ngIf="selectedTabName == 'Paused'" class="row">
-                        <div class="text-left field-name">{{"Paused on" | translate}}:</div>
-                        <div class="text-right field-name">{{campaign.pausedDate | customDate: datePipeDateFormat}}</div>
-                    </div>
-                    <div *ngIf="selectedTabName == 'Terminated'" class="row">
-                        <div class="text-left field-name">{{"Terminated on" | translate}}:</div>
-                        <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
+<loader [isLoaderVisible]="isLoading"></loader>
