@@ -11,7 +11,7 @@ import { campaignStatus } from "../../app";
 
 class MockCampaignService {
     getCampaignDetails( siteId: number, campaignId: number ): Observable<Campaign> { return null };
-    getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {return null };
+    getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> { return null };
 }
 
 class MockActivatedRoute {
@@ -19,7 +19,7 @@ class MockActivatedRoute {
 }
 
 class MockSiteService {
-    getCurrentSiteId(): number {return null}
+    getCurrentSiteId(): number { return null }
 }
 
 describe( 'BrandBiddingKeywordsComponent Test', () => {
@@ -29,11 +29,12 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const siteId: number = 1;
     const campaignId: number = 15;
+
     beforeEach(() => {
         mockActivatedRoute = {
                 'params': Observable.from( [{ 'id': campaignId }] )
-            };
-        
+        };
+
         TestBed.configureTestingModule( {
             providers: [
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
@@ -51,7 +52,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD call updateFailedMessageAndStatusBy method WHEN campaign status is terminated', () => {
         // given
-        const campaign = new Campaign( 1, 'campaign-name');
+        const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.terminated;
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
@@ -67,7 +68,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD call findBrandBiddingKeywords method WHEN campaign status is running', () => {
         // given
-        const campaign = new Campaign( 1, 'campaign-name');
+        const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.running;
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
@@ -83,7 +84,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD call updateFailedMessageAndStatusBy method WHEN error in API call', () => {
         // given
-        const campaign = new Campaign( 1, 'campaign-name');
+        const campaign = new Campaign( 1, 'campaign-name' );
         campaign.campaignStatus = campaignStatus.running;
         const error = new Error();
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throw( error ) );
@@ -103,7 +104,7 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         underTest.campaignId = campaignId;
         underTest.isLoading = true;
         underTest.brandBiddingKeywords = '';
-        const brandBidding: BrandBidding= new BrandBidding(['keyword1', 'keyword2']);
+        const brandBidding: BrandBidding= new BrandBidding( [ 'keyword1', 'keyword2' ] );
         spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.of( brandBidding ) );
 
         // when
@@ -138,11 +139,11 @@ describe( 'BrandBiddingKeywordsComponent Test', () => {
         underTest.errorMessage = '';
 
         // when
-        underTest.updateFailedMessageAndStatusBy(message);
+        underTest.updateFailedMessageAndStatusBy( message );
 
         // then
         expect( underTest.isFailed ).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.errorMessage ).toEqual(message);
+        expect( underTest.errorMessage ).toEqual( message );
     } );
 });
