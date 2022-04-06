@@ -24,9 +24,9 @@ describe( 'CampaignService Test', () => {
     const mockItemValuesPipe = new ItemValuesPipe();
 
     const keyword = '';
-    const selectedCampaignCategories = [];
-    const selectedCampaignTypes = [];
-    const selectedCountries = [];
+    const selectedCampaignCategories = '';
+    const selectedCampaignTypes = '';
+    const selectedCountries = '';
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -82,43 +82,6 @@ describe( 'CampaignService Test', () => {
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
     });
 
-    it( 'Method searchCampaigns SHOULD return call correct API request and return correct data WHEN called', () => {
-        // given
-        const siteId = 13;
-        const keyword = "keyword";
-        const isGlobalPublisher = true;
-        const selectedCategories: ItemGroup[] = [
-            new ItemGroup( 'test', 1 )
-        ];
-        const selectedCampaignTypes: Checkbox[] = [
-            new Checkbox( 'CPC', true ),
-            new Checkbox( 'CPL', false ),
-            new Checkbox( 'CPA', false )
-        ];
-        const selectedAffiliationStatuses: Checkbox[] = [
-            new Checkbox( 'Pending', true ),
-            new Checkbox( 'Approved', true ),
-            new Checkbox( 'Rejected', false )
-        ];
-        const selectedCountriesCodes: Checkbox[] = [
-            new Checkbox( 'SG', true ),
-            new Checkbox( 'TH', true ),
-            new Checkbox( 'VN', false )
-        ];
-        const url: string = '/v1/campaigns?siteId=13&limit=1000&page=1&categories=1&campaignTypes=CPC||&affiliationStatuses=Pending|Approved|&countryCodes=SG|TH|&keyword=keyword';
-        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-        spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
-
-        // when
-        const actual = underTest.searchCampaigns( siteId, keyword, selectedCategories, selectedCampaignTypes, selectedAffiliationStatuses, selectedCountriesCodes );
-
-        // then
-        actual.subscribe( value => {
-            expect( value ).toBeTruthy();
-        });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
-    });
-
     it( 'Method listFastestGrowingCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 1;
@@ -134,7 +97,7 @@ describe( 'CampaignService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listFastestGrowingCampaigns(siteId);
+        const actual = underTest.listFastestGrowingCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         actual.subscribe( value => {
@@ -158,7 +121,7 @@ describe( 'CampaignService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listTopCampaigns(siteId);
+        const actual = underTest.listTopCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         actual.subscribe( value => {
@@ -177,7 +140,7 @@ describe( 'CampaignService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listPausedCampaigns(siteId);
+        const actual = underTest.listPausedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         actual.subscribe( value => {
@@ -195,7 +158,7 @@ describe( 'CampaignService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listTerminatedCampaigns( siteId );
+        const actual = underTest.listTerminatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         actual.subscribe( value => {
@@ -211,7 +174,7 @@ describe( 'CampaignService Test', () => {
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.listFeaturedCampaigns( siteId );
+        const actual = underTest.listFeaturedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
 
         // then
         actual.subscribe( value => {
@@ -237,10 +200,6 @@ describe( 'CampaignService Test', () => {
 
     it( 'Method createListCampaignParameter SHOULD return empty WHEN all search conditions are empty', () => {
         // given
-        const keyword = '';
-        const selectedCampaignCategories = [];
-        const selectedCampaignTypes = [];
-        const selectedCountries = [];
         const targetSeparator = '?';
 
         const expected = '';
@@ -255,9 +214,6 @@ describe( 'CampaignService Test', () => {
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by keyword', () => {
         // given
         const keyword = 'keyword';
-        const selectedCampaignCategories = [];
-        const selectedCampaignTypes = [];
-        const selectedCountries = [];
         const targetSeparator = '?';
 
         const expected = '?keyword=keyword';
@@ -272,9 +228,7 @@ describe( 'CampaignService Test', () => {
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignCategories', () => {
         // given
         const keyword = '';
-        const selectedCampaignCategories = [new Item( 'Travel & Leisure', 1 )];
-        const selectedCampaignTypes = [];
-        const selectedCountries = [];
+        const selectedCampaignCategories = '1';
         const targetSeparator = '?';
 
         const expected = '?categories=1';
@@ -288,10 +242,7 @@ describe( 'CampaignService Test', () => {
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCampaignTypes', () => {
         // given
-        const keyword = '';
-        const selectedCampaignCategories = [];
-        const selectedCampaignTypes = [new Item( 'CPA', 0 )];
-        const selectedCountries = [];
+        const selectedCampaignTypes = '0';
         const targetSeparator = '?';
 
         const expected = '?campaignTypes=0';
@@ -305,10 +256,7 @@ describe( 'CampaignService Test', () => {
 
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN searching by selectedCountries', () => {
         // given
-        const keyword = '';
-        const selectedCampaignCategories = [];
-        const selectedCampaignTypes = [];
-        const selectedCountries = [new Item( 'IDN', 'IDN' )];
+        const selectedCountries = 'IDN';
         const targetSeparator = '?';
 
         const expected = '?customerCountries=IDN';
@@ -323,9 +271,9 @@ describe( 'CampaignService Test', () => {
     it( 'Method createListCampaignParameter SHOULD return correct parameter WHEN all search conditions are not empty', () => {
         // given
         const keyword = 'keyword';
-        const selectedCampaignCategories = [new Item( 'Travel & Leisure', 1 )];
-        const selectedCampaignTypes = [new Item( 'CPA', 0 )];
-        const selectedCountries = [new Item( 'IND', 'IDN' )];
+        const selectedCampaignCategories = '1';
+        const selectedCampaignTypes = '0';
+        const selectedCountries = 'IDN';
         const targetSeparator = '?';
 
         const expected = '?keyword=keyword&categories=1&campaignTypes=0&customerCountries=IDN';
@@ -356,10 +304,6 @@ describe( 'CampaignService Test', () => {
     it( 'Method listUnaffiliatedCampaigns SHOULD call correct API request and return correct data WHEN called', () => {
         // given
         const siteId = 1;
-        const keyword = '';
-        const selectedCampaignCategories = [];
-        const selectedCampaignTypes = [];
-        const selectedCountries = [];
 
         const expected: Campaign[] = [new Campaign( 1, 'test' )];
         const url: string = '/v1/publishers/me/sites/1/campaigns/unaffiliated?limit=1000&page=1';

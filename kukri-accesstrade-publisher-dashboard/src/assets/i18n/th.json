@@ -518,7 +518,6 @@
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
   "Recommended Campaigns": "ข้อเสนอแนะ",
-  "Recommended": "แคมเปญที่แนะนำ",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",

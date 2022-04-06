@@ -518,8 +518,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "Đăng ký affiliation thất bại với những campaign đã chọn.",
   
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "Đề xuất",
-  "Recommended": "Campaign Đề xuất",
+  "Recommended": "Đề xuất",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Báo cáo Conversion",
