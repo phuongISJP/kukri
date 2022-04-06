@@ -517,8 +517,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "Apply untuk campaign yang terpilih tidak berhasil.",
   
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "Direkomendasi",
-  "Recommended": "Campaign yang direkomendasi",
+  "Recommended": "Direkomendasi",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Laporan Konversi",
@@ -738,7 +737,6 @@
   "MEDIA_BUYER": "Pembeli Media",
   "COMPARISON": "Situs Perbandingan",
   "MEDIA": "Media",
-  "SHOPEE_AMBASSADORS": "Shopee Ambassadors",
 
   "ORGANIC_SEARCH": "Pencarian Organik",
   "PAID_SEARCH": "Pencarian Berbayar",
@@ -809,6 +807,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Voucher dan Kode Promo",
+  "VOUCHERS AND ": "Voucher dan ",
+  "PROMOS CODE": "Kode Promo",
   "Vouchers": "Voucher",
   "All Campaigns": "Semua Kategori",
   "All Types": "Semua Tipe",

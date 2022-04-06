@@ -77,6 +77,7 @@ Commission Rate : 6.3% Required action: purchase & payment completed. Reject con
     updateTab() {
         this.route.params.subscribe( params => {
             this.originTab = params['tab'];
+            console.log(this.originTab);
             if ( this.originTab == campaignTabName.recommended || this.originTab == campaignTabName.available || this.originTab == campaignTabName.terminated ) {
                 this.campaign.affiliationStatus = affiliationStatus.unaffiliated;
             }

@@ -518,8 +518,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "Failed to apply for an affiliation with the selected campaigns.",
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "Recommended",
-  "Recommended": "Recommended Campaigns",
+  "Recommended": "Recommended",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Conversion Report",
@@ -740,7 +739,6 @@
   "MEDIA_BUYER": "Media Buyer",
   "COMPARISON": "Comparison",
   "MEDIA": "Media",
-  "SHOPEE_AMBASSADORS": "Shopee Ambassadors",
 
   "ORGANIC_SEARCH": "Organic Search",
   "PAID_SEARCH": "Paid Search",
@@ -811,6 +809,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Vouchers and promos code",
+  "VOUCHERS AND ": "Vouchers and ",
+  "PROMOS CODE": "promos code",
   "Vouchers": "Vouchers",
   "All Campaigns": "All Campaigns",
   "All Types": "All Types",

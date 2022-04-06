@@ -9,7 +9,7 @@ import { Observable } from "rxjs";
 import {
     CampaignClosureConditions
 } from '../../models';
-import { campaignClosurePath, campaignClosureSummaryPath, pendingForMerchantPaymentConfigurationsPath } from "../../constants/campaign-closure";
+import { campaignClosurePath, campaignClosureFindSummaryPath, campaignClosureRequestSummaryPath, pendingForMerchantPaymentConfigurationsPath } from "../../constants/campaign-closure";
 import { ApiService, MomentService } from "../common";
 
 
@@ -53,7 +53,15 @@ export class CampaignClosureService {
      * Get campaign closure summary from Gurkha API.
      * @returns {Observable<any>}
      */
-    getCampaignClosureSummary (conditions: CampaignClosureConditions): Observable<any> {
+    findSummary (cacheKey: String): Observable<any> {
+        return this.apiService.getData(campaignClosureFindSummaryPath + `?key=${cacheKey}`);
+    }
+
+    /**
+     * Get cacheKey for summary campaign closure from Gurkha API.
+     * @returns {Observable<any>}
+     */
+    requestSummary (conditions: CampaignClosureConditions): Observable<any> {
         let parameters: string[] = [
             `fromDate=${this.createDateParameterForFromMonths(conditions.fromMonth)}`,
             `toDate=${this.createDateParameterForToMonths(conditions.toMonth)}`
@@ -65,7 +73,7 @@ export class CampaignClosureService {
             parameters.push(`status=${conditions.selectedCampaignClosureStatus}`);
         }
         this.createCampaignIdsParameter(conditions.campaignIds, conditions.selectedCampaigns, parameters);
-        return this.apiService.getData(campaignClosureSummaryPath + `?${parameters.join(apiParamSeparator)}`);
+        return this.apiService.getPlainText(campaignClosureRequestSummaryPath + `?${parameters.join(apiParamSeparator)}`);
     }
 
     /**

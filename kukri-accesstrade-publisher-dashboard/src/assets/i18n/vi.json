@@ -518,8 +518,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "Đăng ký affiliation thất bại với những campaign đã chọn.",
   
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "Đề xuất",
-  "Recommended": "Campaign Đề xuất",
+  "Recommended": "Đề xuất",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "Báo cáo Conversion",
@@ -739,7 +738,6 @@
   "MEDIA_BUYER": "Người mua sản phẩm truyền thông",
   "COMPARISON": "Web so sánh",
   "MEDIA": "Sản phẩm truyền thông",
-  "SHOPEE_AMBASSADORS": "Đại sứ Shopee",
 
   "ORGANIC_SEARCH": "Công cụ tìm kiếm tự nhiên",
   "PAID_SEARCH": "Công cụ tìm kiếm tính phí",
@@ -810,6 +808,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "Phiếu giảm giá và mã giảm giá",
+  "VOUCHERS AND ": "Phiếu giảm giá ",
+  "PROMOS CODE": "và mã giảm giá",
   "Vouchers": "Phiếu giảm giá",
   "All Campaigns": "Chiến dịch",
   "All Types": "Loại khuyến mãi",

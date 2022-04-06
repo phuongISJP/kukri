@@ -517,8 +517,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "選択したキャンペーンの申請に失敗しました。",
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "おすすめ",
-  "Recommended": "おすすめキャンペーン",
+  "Recommended": "おすすめ",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "成果レポート",
@@ -738,7 +737,6 @@
   "MEDIA_BUYER": "メディアバイヤー",
   "COMPARISON": "比較サイト",
   "MEDIA": "オウンドメディア",
-  "SHOPEE_AMBASSADORS": "Shopeeアンバサダー",
 
   "ORGANIC_SEARCH": "オーガニック検索",
   "PAID_SEARCH": "有料検索",
@@ -809,6 +807,8 @@
 
   "__VOUCHER__": "voucher.component.html",
   "VOUCHERS AND PROMOS CODE": "クーポン",
+  "VOUCHERS AND ": "クーポン",
+  "PROMOS CODE": "",
   "Vouchers": "クーポン",
   "All Campaigns": "すべてのキャンペーン",
   "All Types": "すべてのタイプ",

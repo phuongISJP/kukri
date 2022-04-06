@@ -8,7 +8,8 @@ export const env = {
     istoolsUrl: 'http://localhost:8080/istools',
     countryCode: 'default',
     isCountrySelectionEnabled: true,
-    defaultSelectedCountryCode: ''
+    defaultSelectedCountryCode: '',
+    findCampaignClosureSummaryInterval: 2000
 };
 
 /*
