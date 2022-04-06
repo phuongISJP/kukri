@@ -21,6 +21,7 @@ import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creativ
     selector: 'app-custom-creatives-tab',
     templateUrl: './custom-creatives-tab.component.html',
     styleUrls: ['./custom-creatives-tab.component.css'],
+    encapsulation: ViewEncapsulation.None
 } )
 export class CustomCreativesTabComponent implements OnInit {
 
@@ -28,7 +29,7 @@ export class CustomCreativesTabComponent implements OnInit {
     @Input() campaignStatus: String;
     @Input() campaignTabAvailable: boolean;
 
-    isLoading: boolean;
+    isLoading: boolean = false;
     campaignId: number;
     siteId: number;
     isCustomCreativeAvailable: boolean
@@ -65,7 +66,7 @@ export class CustomCreativesTabComponent implements OnInit {
     isCustomSubIdTabNamesValid: boolean = true
     isCustomSubIdTabValuesValid: boolean = true
     isMobileView: boolean;
-    creativeBoxWidth: number;
+        creativeBoxWidth: number;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
     }
