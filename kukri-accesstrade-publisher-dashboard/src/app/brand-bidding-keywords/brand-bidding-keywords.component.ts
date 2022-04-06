@@ -20,21 +20,20 @@ export class BrandBiddingKeywordsComponent {
     errorMessage: string = "";
 
     constructor( protected route: ActivatedRoute,
-        private campaignService: CampaignService
-        , private siteService: SiteService ) { }
+        private campaignService: CampaignService,
+        private siteService: SiteService ) { }
 
     ngOnInit() {
         this.isLoading = true;
         this.route.params.subscribe( params => {
-            this.campaignId = params['id'];
+            this.campaignId = params[ 'id' ];
             if ( this.campaignId ) {
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
-                    .subscribe(( campaign: Campaign ) => {
+                    .subscribe( ( campaign: Campaign ) => {
                         this.campaign = campaign;
                         if ( this.campaign.campaignStatus == campaignStatus.terminated ) {
                             this.updateFailedMessageAndStatusBy( 'Currently campaign is terminated.' );
-                        }
-                        else {
+                        } else {
                             this.findBrandBiddingKeywords();
                         }
                     }, error => {
@@ -46,7 +45,7 @@ export class BrandBiddingKeywordsComponent {
 
     findBrandBiddingKeywords() {
         this.campaignService.getBrandBiddingKeywordsBy( this.campaignId )
-            .subscribe(( brandBidding: BrandBidding ) => {
+            .subscribe( ( brandBidding: BrandBidding ) => {
                 this.brandBiddingKeywords = brandBidding.keywords.toString();
                 this.isLoading = false;
             }, error => {
