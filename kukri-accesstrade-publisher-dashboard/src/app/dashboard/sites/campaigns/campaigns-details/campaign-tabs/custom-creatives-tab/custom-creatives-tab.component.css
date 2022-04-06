@@ -21,6 +21,10 @@
   padding-top: 20px;
 }
 
+.creative-selector .dropdown-select-button {
+  min-height: 30px;
+}
+
 .btn-overflow {
   overflow: hidden;
   white-space: nowrap;

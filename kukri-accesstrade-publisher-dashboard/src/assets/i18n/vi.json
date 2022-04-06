@@ -425,7 +425,7 @@
   "Copy": "Sao chép",
   "customize": "Tùy chỉnh",
 
-  "__LIST CUSTOM CREATIVE__": "list-custom-creatives.component.html",
+  "__CUSTOM CREATIVE__": "custom-creatives-tab.component.html",
   "Failed to show the custom creatives.": "Phát sinh lỗi hiển thị tùy chỉnh Creatives",
   "Landing URL": "Landing URL",
   "Accepted URL Formats": "Chấp nhận định dạng URL",
@@ -461,6 +461,13 @@
   "For Google Ads only": "Chỉ dành cho Google Ads",
   "Original Creative": "Creative gốc",
   "NOTICE: Please set both Tracking Template and Final URL to Google Ads. Only setting Final URL in Google Ads will not work.": "CHÚ Ý: Nên cấu hình cả \"URL mẫu\" và \"URL sau khi hoàn thiện\" vào trong Google Ads, nếu không Google Ads sẽ không hoạt động đúng.",
+  "Google Ads parallel tracking setting": "CÀI ĐẶT GOOGLE ADS PARALLEL TRACKING",
+  "Copy Tracking Template and add to Google Ads setting": "Sao chép Tracking Template và thêm vào cài đặt của Google Ads",
+  "Copy Final URL and add to Google Ads setting": "Sao chép Final URL và thêm vào cài đặt của Google Ads",
+  "Start your promotion on Google Ads": "Bắt đầu quảng cáo của bạn trên Google Ads",
+  "For more information, please visit ": "Để biết thêm thông tin, vui lòng truy cập",
+  "Show Sub IDs": "Hiện Sub ID",
+  "Hide Sub IDs": "Ẩn Sub ID",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Phát sinh lỗi khi hiển thị/sao chép đường dẫn",

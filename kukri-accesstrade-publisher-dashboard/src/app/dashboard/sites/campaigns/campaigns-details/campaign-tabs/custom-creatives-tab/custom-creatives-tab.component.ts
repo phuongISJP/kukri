@@ -21,7 +21,6 @@ import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creativ
     selector: 'app-custom-creatives-tab',
     templateUrl: './custom-creatives-tab.component.html',
     styleUrls: ['./custom-creatives-tab.component.css'],
-    encapsulation: ViewEncapsulation.None
 } )
 export class CustomCreativesTabComponent implements OnInit {
 
@@ -29,7 +28,7 @@ export class CustomCreativesTabComponent implements OnInit {
     @Input() campaignStatus: String;
     @Input() campaignTabAvailable: boolean;
 
-    isLoading: boolean = false;
+    isLoading: boolean;
     campaignId: number;
     siteId: number;
     isCustomCreativeAvailable: boolean
@@ -66,6 +65,7 @@ export class CustomCreativesTabComponent implements OnInit {
     isCustomSubIdTabNamesValid: boolean = true
     isCustomSubIdTabValuesValid: boolean = true
     isMobileView: boolean;
+    creativeBoxWidth: number;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
     }
@@ -76,6 +76,7 @@ export class CustomCreativesTabComponent implements OnInit {
         this.campaignId = this.campaign.id;
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
+        this.creativeBoxWidth = document.getElementById( 'new-creative' ).clientWidth - 16;
         if ( !this.isCustomCreativeAvailable ) {
             this.creativeService.listOriginalCreatives( this.siteId, this.campaignId ).subscribe( ( originalCreatives: OriginalCreativeDetails[] ) => {
                 this.originalCreatives = originalCreatives.map( originalCreative => new ItemGroup( originalCreative.name, originalCreative.landingUrl ) );
