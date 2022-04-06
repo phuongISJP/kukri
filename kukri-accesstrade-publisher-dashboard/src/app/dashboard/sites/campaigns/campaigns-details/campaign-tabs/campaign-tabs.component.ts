@@ -25,6 +25,7 @@ export class CampaignTabsComponent {
   isProductFeedAvailable: boolean;
   isImageCreativeGroupAvailable: boolean;
   isTextLinksAvailable: boolean;
+  affiliationStatuses: any = affiliationStatus;
 
   constructor( private creativeService: CreativeService,
     private siteService: SiteService ) { }
