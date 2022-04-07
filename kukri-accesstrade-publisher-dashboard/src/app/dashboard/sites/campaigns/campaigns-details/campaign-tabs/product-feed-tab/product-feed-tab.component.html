@@ -1,1 +1,14 @@
-<p>product-feed-tab works!</p>
+<div class="product-feed">
+  <div class="product-feed-title">{{"Product Feed" | translate}}</div>
+  <div class="display-flex pt8">
+    <div class="product-feed-link-block">
+      <textarea class="product-feed-link-area">{{productFeedUrl}}</textarea>
+    </div>
+    <div class="pd6">
+      <i class="ion ion-ios-copy product-feed-link-icon" clip="{{productFeedUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink()"></i>
+    </div>
+    <div class="pd6">
+      <a href="{{productFeedUrl}}"><i class="ion ion-archive product-feed-link-icon" title="{{'Download' | translate}}"></i></a>
+    </div>
+  </div>
+</div>
