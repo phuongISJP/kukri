@@ -56,9 +56,9 @@ describe( 'ProductFeedTabComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockCreativeService.getProductFeedUrl ).toHaveBeenCalledWith( siteId, campaignId );
-    });
+    } );
 
-    it('Method ngOnInit SHOULD set correct data WHEN api call is success.', () => {
+    it('Method ngOnInit SHOULD set correct data WHEN api call is success', () => {
         // given
         const productFeed: ProductFeed = new ProductFeed();
         const productFeedUrl: string = 'product feed url';
@@ -75,5 +75,21 @@ describe( 'ProductFeedTabComponent Test', () => {
         expect( underTest.productFeedUrl ).toBe( productFeedUrl );
         expect( underTest.isLoading ).toBeFalsy();
         expect( mockCreativeService.getProductFeedUrl ).toHaveBeenCalledWith( siteId, campaignId );
-    });
+    } );
+
+    it('Method onCopyLink SHOULD set correct data WHEN given true', () => {
+        // when
+        underTest.onCopyLink( true );
+
+        // then
+        expect( underTest.alertCopiedSwitch ).toBeTruthy();
+    } );
+
+    it('Method onCopyLink SHOULD do nothing WHEN given false', () => {
+        // when
+        underTest.onCopyLink( false );
+
+        // then
+        expect( underTest.alertCopiedSwitch ).toBeFalsy();
+    } );
 } );

@@ -19,6 +19,7 @@ export class ProductFeedTabComponent implements OnInit {
     isLoading: boolean = false;
     campaignId: number;
     productFeedUrl: string = '';
+    alertCopiedSwitch: boolean;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
@@ -34,5 +35,9 @@ export class ProductFeedTabComponent implements OnInit {
             });
     }
 
-    onCopyLink(){ }
+    onCopyLink( isCopied: boolean ){
+        if ( isCopied ) {
+            this.alertCopiedSwitch = !this.alertCopiedSwitch;
+        }
+    }
 }

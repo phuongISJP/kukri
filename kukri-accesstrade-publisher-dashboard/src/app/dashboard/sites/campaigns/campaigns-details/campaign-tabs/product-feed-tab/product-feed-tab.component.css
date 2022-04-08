@@ -2,6 +2,15 @@
     margin: 16px;
 }
 
+.copy-message {
+    background: #B9F1E4;
+    border: 1px solid #B0EFDB;
+    box-sizing: border-box;
+    border-radius: 2px;
+    padding: 10px 13px;
+    margin-bottom: 16px;
+}
+
 .product-feed-title {
     font-family: 'Roboto';
     font-style: normal;
