@@ -145,7 +145,7 @@
     <app-custom-creative-links [isDisplayCreativeLinks]="isDisplayCreatedCreative" [customCreative]="createdCustomCreative" [isNew]="true" [creativeBoxWidth]="creativeBoxWidth">
     </app-custom-creative-links>
   </div>
-  <div class="mt10 control-label button-paginaor">
+  <div class="mt10 control-label">
     <div *ngFor="let customCreativeGroup of groupedCustomCreatives" role="group">
       <div class="row col-md-12 col-xs-12 display-flex flex-wrap">
         <div *ngFor="let customCreative of customCreativeGroup" class="display-flex flex-wrap" [class.col-xs-6]="isMobileView" [class.col-xs-4]="!isMobileView">

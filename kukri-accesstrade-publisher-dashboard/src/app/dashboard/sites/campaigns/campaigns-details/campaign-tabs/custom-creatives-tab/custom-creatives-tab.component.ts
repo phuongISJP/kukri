@@ -32,8 +32,9 @@ export class CustomCreativesTabComponent implements OnInit {
     isLoading: boolean = false;
     campaignId: number;
     siteId: number;
-    isCustomCreativeAvailable: boolean
+    isCustomCreativeAvailable: boolean;
     showSubIds: boolean = false;
+
     newCustomCreative: CustomCreative = new CustomCreative();
     originalCreatives: ItemGroup[] = [];
     selectedOriginalCreative: ItemGroup = new ItemGroup( "", undefined );
@@ -59,14 +60,13 @@ export class CustomCreativesTabComponent implements OnInit {
 
     createdCustomCreative: CustomCreative = new CustomCreative();
     isDisplayCreatedCreative: boolean = false;
-
     isUtmSubIdTabValid: boolean = true;
     isTargetSubIdTabValid: boolean = true;
     isOptSubIdTabValid: boolean = true;
-    isCustomSubIdTabNamesValid: boolean = true
-    isCustomSubIdTabValuesValid: boolean = true
+    isCustomSubIdTabNamesValid: boolean = true;
+    isCustomSubIdTabValuesValid: boolean = true;
     isMobileView: boolean;
-        creativeBoxWidth: number;
+    creativeBoxWidth: number;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
     }

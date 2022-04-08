@@ -16,7 +16,6 @@ describe( "CustomCreativeLinksComponent Test", () => {
 
     let underTest: CustomCreativeLinksComponent;
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
-    const dashboard = '/dashboard';
 
     beforeEach( () => {
         TestBed.configureTestingModule( {

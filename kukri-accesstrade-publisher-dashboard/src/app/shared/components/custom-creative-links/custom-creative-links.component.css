@@ -1,5 +1,4 @@
 .custom-creative-links {
-  margin: 0px;
   padding: 16px;
   border: 1px solid #4AAB4E;
   border-radius: 2px;
@@ -25,13 +24,11 @@
   margin: 8px 0px;
 }
 
-.new-creative {
-  margin: 16px 0px;
-}
-
-.new-creative .ion {
-  font-size: 18;
+.ion-android-close {
+  right: 6px;
+  font-size: 18px;
   color: #464646;
+  margin-top:10.5px;
 }
 
 .link-copy-icon >i {
@@ -41,12 +38,23 @@
 .link-copy-icon {
   padding: 6px;
 }
+
 .copy-link {
   border: 1px solid #E0E0E0;
   background-color: #FFFFFF;
   color: #3F51B5;
   padding: 8px;
   border-radius: 2px;
+}
+
+.copy-link > code {
+  font-family: inherit;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.5px;
 }
 
 .mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {

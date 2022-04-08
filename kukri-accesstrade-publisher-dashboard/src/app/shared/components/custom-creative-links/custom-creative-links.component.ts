@@ -10,21 +10,19 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 } )
 
 export class CustomCreativeLinksComponent {
-    isVisible: boolean = false;
-    copiedLink: string;
     alertAffiliateCopiedSuccessSwitch: boolean;
-    alertTextLinkCopiedSuccessSwitch: boolean;
     alertBannerCopiedSuccessSwitch: boolean;
     alertCopiedFailedSwitch: boolean;
-    alertTrackingTemplateCopiedSuccessSwitch: boolean;
     alertFinalUrlCopiedSuccessSwitch: boolean;
-    isAlertWarningSwitch: boolean;
+    alertTextLinkCopiedSuccessSwitch: boolean;
+    alertTrackingTemplateCopiedSuccessSwitch: boolean;
+    copiedLink: string;
     isLoading: boolean = false;
-    isGetAnAffiliateLinkPopupAllowed: boolean = false
+    isVisible: boolean = false;
 
     @Input() creativeBoxWidth: number = 0;
-    @Input() isDisplayCreativeLinks: boolean;
     @Input() customCreative: CustomCreative;
+    @Input() isDisplayCreativeLinks: boolean;
     @Input() isNew: boolean = false;
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
@@ -78,5 +76,4 @@ export class CustomCreativeLinksComponent {
             console.log( 'Error occurs while sharing in: ' + error );
         } );
     }
-
 }

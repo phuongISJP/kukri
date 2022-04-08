@@ -1,7 +1,17 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import {
-    CreativeService, CustomCreative, LocalizationService, SiteService, SubIdGroup, ListCustomCreativesComponent, SubId, AcceptedUrls, ADDITIONAL_SUB_ID, SubIdErrorMessage, AdditionalSubId, Item, GoogleChartsService, ItemGroup, Campaign
+    AcceptedUrls,
+    ADDITIONAL_SUB_ID,
+    AdditionalSubId,
+    Campaign,
+    CreativeService,
+    CustomCreative,
+    GoogleChartsService,
+    ItemGroup,
+    SiteService,
+    SubId,
+    SubIdGroup
 } from '../../../../../../../app';
 
 import { Assert } from '../../../../../../assert';
@@ -105,7 +115,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         expect( underTest.creativeBoxWidth ).toBe( -16 );
     });
 
-    it( 'Method ngOnInit SHOULD set no list custom creative link and set isloading false WHEN occurred error', () => {
+    it( 'Method ngOnInit SHOULD set no list custom creative link and set isLoading false WHEN occurred error', () => {
         // given
         const siteId = 101;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
@@ -165,10 +175,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
 
     it( 'Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
       // given
-      const subIdOne = new SubId();
-      const subIdTwo = new SubId();
-      var subIds: SubId[] = [subIdOne, subIdTwo];
-      underTest.subIds = subIds;
+      underTest.subIds = [new SubId(), new SubId()];
 
       // when
      underTest.setDefaultLabelCustomSubIds();
@@ -275,9 +282,8 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
 
     it('Method cleanUpSubIdFields SHOULD set default value for custom tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        let subIds = Array({ "label": "label1", "name": "name1", "value": "value1" },
-            { "label": "label2", "name": "name2", "value": "value2" });
-        underTest.subIds = subIds;
+        underTest.subIds = Array({ "label": "label1", "name": "name1", "value": "value1" },
+        { "label": "label2", "name": "name2", "value": "value2" });
         spyOn( underTest, 'setDefaultLabelCustomSubIds' ).and.stub();
         underTest.isCustomSubIdTabNamesValid = false;
         underTest.isCustomSubIdTabValuesValid = false;
@@ -391,7 +397,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         spyOn( underTest, 'generate' ).and.stub();
 
         // when
-        let actual = underTest.generateByOriginalCreative( );
+        underTest.generateByOriginalCreative( );
 
         // then
         expect( underTest.setOriginalCreative ).toHaveBeenCalled();
@@ -399,13 +405,11 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
     } );
 
     function initSubIds(): Array<SubId> {
-        const subIds: Array<SubId> = Array(
-            {"label": "", "name": "name1", "value": "value1"},
-            {"label": "", "name": "name2", "value": "value2"},
-            {"label": "", "name": "name3", "value": "value3"},
-            {"label": "", "name": "name1", "value": "value1"}
-            );
-        return subIds;
+        return Array(
+            { "label": "", "name": "name1", "value": "value1" },
+            { "label": "", "name": "name2", "value": "value2" },
+            { "label": "", "name": "name3", "value": "value3" },
+            { "label": "", "name": "name1", "value": "value1" }
+        );;
     }
-
 } );

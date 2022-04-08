@@ -1,23 +1,20 @@
 .campaign-custom-creatives {
-  flex-direction: column;
   align-items: flex-start;
-  padding: 16px;
-  left: 0px;
-  background: #FFFFFF;
-  flex: none;
   align-self: stretch;
-  flex-grow: 0;
-  margin: 0px 0px;
+  background: #FFFFFF;
+  padding: 16px;
   display: block;
+  flex-direction: column;
+  flex: none;
   text-overflow: ellipsis;
 }
 
 .custom-creative-label {
+  display: flex;
   text-align: left;
   font-weight: 500;
-  line-height: 20px;
   font-style: normal;
-  display: flex;
+  line-height: 20px;
   padding-top: 20px;
 }
 
@@ -26,16 +23,15 @@
 }
 
 .btn-overflow {
-  overflow: hidden;
-  white-space: nowrap;
   display: block;
+  overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .btn-clear-sub-id {
   background: #FFFFFF;
-  border: 1px solid;
-  border-color: #4CAF50;
+  border: 1px solid #4CAF50;
   box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.075);
   border-radius: 2px;
 }
