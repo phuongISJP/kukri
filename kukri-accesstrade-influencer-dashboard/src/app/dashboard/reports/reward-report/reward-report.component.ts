@@ -1,6 +1,6 @@
 import { slideInOutAnimation } from '../../../shared/animations';
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../../../shared/components';
 import {
     RewardReport,
@@ -37,7 +37,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     rewardReports: RewardReport[] = [];
 
     public constructor(
-        private router: Router,
+        private route: ActivatedRoute,
         private countryService: CountryService,
         private localStorageService: LocalStorageService,
         private momentService: MomentService,
@@ -72,13 +72,18 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     loadRewardData() {
-        const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), this.limit, this.rewardReports.length );
+        const siteId = this.getSiteIdParameter();
+        const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), siteId ? siteId : '0', this.limit, this.rewardReports.length );
         this.reportService.getConversionGroupedByTransactionReport( conditions, this.zoneId ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = this.rewardReports.concat( rewardReports );
                 this.hideLoader();
             }
         );
+    }
+
+    getSiteIdParameter(): string {
+        return this.route.snapshot.queryParamMap.get('siteId');
     }
 
     onScrollDown() {

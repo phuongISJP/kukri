@@ -1,7 +1,6 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
-import { Observable, of } from 'rxjs';
+import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
+import { Observable } from 'rxjs';
 import {
     RewardReportComponent,
     RewardReport,
@@ -10,9 +9,6 @@ import {
     MomentService,
     ReportService
 } from '../../../../app';
-
-export class MockRouter {
-}
 
 export class MockCountryService {
     getCountryCode(): string { return null; }
@@ -39,43 +35,47 @@ export class MockReportService {
         return null;
     }
 }
+
+class MockActivatedRoute {
+};
+
 describe("RewardReportComponent", () => {
     let underTest: RewardReportComponent;
-    const mockRouter: MockRouter = new MockRouter();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockMomentService: MockMomentService = new MockMomentService();
     const mockReportService: MockReportService = new MockReportService();
+    const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
 
     beforeEach( () => {
         TestBed.configureTestingModule({
             providers: [
-                        { provide: Router, useValue: mockRouter },
                         { provide: CountryService, useValue: mockCountryService },
                         { provide: LocalStorageService, useValue: mockLocalStorageService },
                         { provide: MomentService, useValue: mockMomentService },
-                        { provide: ReportService, useValue: mockReportService }
+                        { provide: ReportService, useValue: mockReportService },
+                        { provide: ActivatedRoute, useValue: mockActivatedRoute }
             ]
         });
     });
     
-    beforeEach( inject ([Router, CountryService, LocalStorageService, MomentService, ReportService],
-            (router: Router,
+    beforeEach( inject ([ActivatedRoute, CountryService, LocalStorageService, MomentService, ReportService],
+            (activatedRoute: ActivatedRoute,
              countryService: CountryService,
              localStorageService: LocalStorageService,
              momentService: MomentService,
-             reportService: ReportService) => {
-                 underTest = new RewardReportComponent(router, countryService, 
+             reportService: ReportService
+             ) => {
+                 underTest = new RewardReportComponent(activatedRoute, countryService,
                     localStorageService, momentService, reportService);
              })
     );
     
-    it('Method ngOnInit SHOULD set correct report data WHEN API call is successful', ()  => {
+    it('Method ngOnInit SHOULD set correct report data WHEN API call is successful', fakeAsync(()  => {
         // given
         const expectedCountryCode = 'ID';
         const expectedZonedId: string = "Asia/Kuala_Lumpur";
         const expectedTime: string = "2020-03-01";
-        const expectedSiteId: number = 2;
         const expectedRewards = initRewardReport();
         spyOn( mockCountryService, 'getCountryCode').and.returnValue( expectedCountryCode );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
@@ -85,9 +85,11 @@ describe("RewardReportComponent", () => {
         spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'getSiteIdParameter' ).and.returnValue( '10' );
 
         // when
         underTest.ngOnInit();
+        tick(50);
 
         // then
         expect( underTest.countryCode ).toEqual(expectedCountryCode);
@@ -97,7 +99,7 @@ describe("RewardReportComponent", () => {
         expect( underTest.rewardReports ).toEqual( expectedRewards );
         expect ( underTest.showLoader ).toHaveBeenCalled();
         expect ( underTest.hideLoader ).toHaveBeenCalled();
-    });
+    }));
 
     it( 'Method loadReportData SHOULD set currentTime as pageTime WHEN pageTime exist', () => {
         // given

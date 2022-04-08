@@ -10,6 +10,7 @@ import { SingleSelectorModule } from './single-selector.module';
 import { PageTitleModule } from './page-title.module';
 import { SortDropDownModule } from './sort-drop-down.module';
 import { FooterModule } from './footer.module';
+import { SocialMediaSelectorModule } from './social-media-selector.module';
 
 @NgModule( {
     exports: [
@@ -23,7 +24,8 @@ import { FooterModule } from './footer.module';
         SingleSelectorModule,
         PageTitleModule,
         SortDropDownModule,
-        FooterModule
+        FooterModule,
+        SocialMediaSelectorModule
     ]
 })
 
