@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CampaignsDetailsComponent } from '../campaigns-details/campaigns-details.component';
+import { CampaignService, SiteService } from '../../../../shared/services';
 
 @Component( {
     selector: 'app-campaigns-details',
@@ -11,8 +12,8 @@ import { CampaignsDetailsComponent } from '../campaigns-details/campaigns-detail
 export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
     isLoading: boolean = false;
 
-    constructor( protected route: ActivatedRoute ) { 
-        super( route );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { 
+        super( route, campaignService, siteService );
     }
 
     ngOnInit() {

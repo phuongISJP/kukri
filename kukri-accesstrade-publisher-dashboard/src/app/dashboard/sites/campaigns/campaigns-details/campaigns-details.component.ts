@@ -3,6 +3,7 @@ import { ActivatedRoute } from '@angular/router';
 import { Item, ItemGroup, Reward } from 'src/app';
 import { Campaign } from '../../../../shared/models';
 import { affiliationStatus, campaignTabName, rewardType } from '../../../../shared/constants';
+import { CampaignService, SiteService } from '../../../../shared/services';
 
 @Component({
   selector: 'app-campaigns-details',
@@ -11,16 +12,39 @@ import { affiliationStatus, campaignTabName, rewardType } from '../../../../shar
 })
 export class CampaignsDetailsComponent {
 
-    campaign: Campaign = new Campaign( 1, 'Time to plan your blissful end-of-year retreat! 🌴 Check out our special hotel and resort deals' );
+    isLoading: boolean = false;
+    isFailed: boolean = false;
+    campaign: Campaign ;
     noImagePath = 'assets/images/no-image.png';
     quickLinkUrl: string;
     affiliationStatuses: any = affiliationStatus;
     datePipeDateFormat: string = 'MMM DD';
     originTab: string = '';
+    campaignId: number;
 
-    constructor(protected route: ActivatedRoute) { }
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { }
 
     ngOnInit() {
+
+        this.isLoading = true;
+        this.route.params.subscribe( params => {
+            this.campaignId = params['id'];
+            if ( this.campaignId ) {
+                this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
+                    .subscribe(( campaign: Campaign ) => {
+                        this.campaign = campaign;
+                        this.isLoading = false;
+                    }, error => {
+                        this.updateDefaultCampaignDetails();
+                        this.isFailed = true;
+                        this.isLoading = false;
+                    });
+            }
+        });
+    }
+
+    updateDefaultCampaignDetails() {
+        this.campaign = new Campaign( 10, 'Time to plan your blissful end-of-year retreat! 🌴 Check out our special hotel and resort deals' );
         this.campaign.imageUrl = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/d34ab169b70c9dcd35e62896010cd9ff/logo_20211013075302.png';
         this.campaign.categories = [new Item( 'Travel & Leisure', 1 )];
         this.campaign.affiliatedDate = new Date( '2018-01-01' );
@@ -38,7 +62,7 @@ export class CampaignsDetailsComponent {
         this.campaign.affiliationStatus = affiliationStatus.approved;
         this.updateTab();
     }
-
+ 
     getCampaignDescription() {
         return `Airasia Food is now in Thailand too. Enjoy FREE MEALS+ FREE DELIVERY at Airasia Food Thailand. FREE X2 when ordering airasia food
 
