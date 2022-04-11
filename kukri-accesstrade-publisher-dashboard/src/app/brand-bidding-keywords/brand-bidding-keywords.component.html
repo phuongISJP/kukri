@@ -1,0 +1,56 @@
+<div class="display-flex">
+  <div class="col-xs-12 pd0 header-logo">
+    <div class="site-head fixedHeader header-logo">
+      <header>
+        <ul class="list-unstyled left-elems">
+          <li>
+            <div class="site-logo center visible-xs">
+              <a href="#/dashboard"> <span><img
+                  class="logo-image"
+                  src="assets/images/accesstrade_logo_white.png"
+                  height="34" width="74"></span>
+              </a>
+            </div>
+            <div class="site-logo ml43 hidden-xs">
+              <a href="#/dashboard"> <span><img
+                  src="assets/images/accesstrade_logo_white.png"
+                  height="40" width="108"></span>
+              </a>
+            </div>
+          </li>
+        </ul>
+      </header>
+    </div>
+  </div>
+  <div class="col-xs-12 pd0">
+    <div class="brand-bidding-keywords">
+    <div *ngIf="!isLoading && !isFailed" class="content">
+      <div class="campaign-content">
+        <div class="campaign-header">
+          <div class="campaign-logo">
+            <a href="javascript:void(0)"> <img class="campaign-logo"
+              src="{{ campaign.imageUrl || noImagePath}}">
+            </a>
+          </div>
+        </div>
+        <div class="vertical-line"></div>
+        <div>
+            <div class="campaign-name pt">
+              <div class="hidden-xs">{{ campaign.name }}</div>
+              <div class="visible-xs">{{ campaign.name | truncatePipe : 30}}</div>
+            </div>
+        </div>
+      </div>
+      <div class="horizontal-line"></div>
+      <div class="keyword-content">
+        <div class="keyword-header">PROTECTED BRAND BIDDING KEYWORDS</div>
+        <div class="keywords">{{ brandBiddingKeywords }}</div>
+      </div>
+      </div>
+       <div *ngIf="!isLoading && isFailed">
+           {{ errorMessage }}
+       </div>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

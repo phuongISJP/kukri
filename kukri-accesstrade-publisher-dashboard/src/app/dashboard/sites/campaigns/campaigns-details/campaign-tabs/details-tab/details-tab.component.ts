@@ -1,6 +1,8 @@
 import { Component, Input } from '@angular/core';
-import { Campaign, Item, ItemGroup, Reward } from '../../../../../../shared/models';
+import { Campaign, Item, ItemGroup, Reward, BrandBidding } from '../../../../../../shared/models';
 import { affiliationStatus, rewardType } from '../../../../../../shared/constants';
+import { CampaignService, SiteService } from '../../../../../../shared/services';
+import { campaignStatus, statusType } from "../../../../../../shared/constants";
 
 @Component({
   selector: 'app-details-tab',
@@ -17,14 +19,9 @@ export class DetailsTabComponent {
     quickLinkUrl: string;
     
     currencyCode ='IDR';
-    conversionWindow = '7 days after the affiliate link is clicked';
-    validationTerm = '10 days after the action';
-    requiredAction = 'Visitors/visitors must click on the banner and make a purchase at the web publisher as a condition for getting a reward.';
-    rejectCondition=`Please note that commissions will not be awarded on orders that you originally referred but was completed using codes from our Rewards program. These are codes that start with three letters followed by three or four numbers. It's important to ensure that you do not include any codes from our Rewards program on your site and to make it clear to your users to use only the available offers on your site.`;
 
-    trafficRestrictions = [new Item( 'Self Conversion', 'APPROVED' ), new Item( 'Incentive Traffic', 'APPROVED' )];
+    trafficRestrictions = [];
     targetDevices =[new Item( 'Desktop', 'APPROVED' ), new Item( 'Android', 'APPROVED' ),new Item( 'Iphone', 'APPROVED' ), new Item( 'Ipad', 'REJECTED' ),new Item( 'PC', 'REJECTED' )];
-    targetCountries =[ 'Thailand', 'Singapore', 'Malaysia', 'Indonesia','Vietnam', 'Japan'];
 
     isBrandBiddingDetectionEnabled = true;
     brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
@@ -32,8 +29,34 @@ export class DetailsTabComponent {
     isCampaignTerminated = false;
     subCategories = [new Item( 'Sports / Gadgets / Fashion', 1 )];
     subRewards = ['Sports(~2%)','Gadget(0.5%)', 'Fashion(2%)', 'Fashion1(2%)','Sports1(~2%)','Gadget1(0.5%)'];
-    constructor() { }
+
+    isLoading: boolean = false;
+    isFailed: boolean = false;
+    isShowBrandBiddingDetection: boolean = false;
+    defaultValue =' - ';
+
+    constructor(
+        private campaignService: CampaignService
+        , private siteService: SiteService ) { }
 
     ngOnInit() {
+        this.isLoading = true;
+        this.updateTrafficRestriction();
+        if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
+            this.campaignService.getBrandBiddingKeywordsBy( this.campaign.id )
+                .subscribe(( brandBidding: BrandBidding ) => {
+                    this.isShowBrandBiddingDetection = true;
+                    this.isLoading = false;
+                }, error => {
+                    this.isLoading = false;
+                    this.isFailed = true;
+                });
+        }
+
+    }
+    
+    updateTrafficRestriction() {
+        this.trafficRestrictions.push( new Item( 'Self Conversion', this.campaign.selfConversion === 'ALLOWED' ? statusType.approved : statusType.rejected ) );
+        this.trafficRestrictions.push( new Item( 'Incentive Traffic', this.campaign.pointBack ? statusType.approved : statusType.rejected ) );
     }
 }

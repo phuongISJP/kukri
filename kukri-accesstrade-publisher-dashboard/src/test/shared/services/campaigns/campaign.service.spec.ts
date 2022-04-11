@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ItemGroup, Checkbox, Item, Campaign } from '../../../../app/shared/models';
+import { ItemGroup, Checkbox, Item, Campaign, BrandBidding } from '../../../../app/shared/models';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../../../app/shared/pipes';
 import { ApiService, CampaignService } from '../../../../app/shared/services';
-
+import { Assert } from '../../../assert';
 import { of, Observable } from 'rxjs';
 
 export class MockApiService {
@@ -330,6 +330,21 @@ describe( 'CampaignService Test', () => {
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+    });
+
+    it( 'Method getBrandBiddingKeywordsBy SHOULD call correct API request and return correct data WHEN called', () => {
+        // given
+        const campaignId = 2222;
+        const expected: BrandBidding = new BrandBidding( ['keyword'] );
+        const url: string = '/v1/publishers/me/campaigns/2222/brand-bidding/keywords';
+        spyOn( mockApiService, 'getData' ).and.returnValue( expected );
+
+        // when
+        const actual = underTest.getBrandBiddingKeywordsBy( campaignId );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
+        Assert.assertSame( expected, actual );
     });
 
     function createCampaign(): Campaign {
