@@ -17,8 +17,6 @@ export class CustomCreativeLinksComponent {
     alertTextLinkCopiedSuccessSwitch: boolean;
     alertTrackingTemplateCopiedSuccessSwitch: boolean;
     copiedLink: string;
-    isLoading: boolean = false;
-    isVisible: boolean = false;
 
     @Input() creativeBoxWidth: number = 0;
     @Input() customCreative: CustomCreative;

@@ -50,6 +50,10 @@
   border-bottom: hidden;
 }
 
+.mat-tab-group-sub-id .mat-tab-header {
+  border-bottom: 0px !important;
+}
+
 .mat-step-icon-state-number.mat-step-icon,
 .mat-step-icon-content>span {
   background-color: #F7F7F7;
@@ -57,10 +61,6 @@
 
 .mat-tab-label-content>i {
   margin-left: 5px;
-}
-
-.mat-tab-group-sub-id .mat-tab-header {
-  border-bottom: 0px !important;
 }
 
 .btn-creative-name {

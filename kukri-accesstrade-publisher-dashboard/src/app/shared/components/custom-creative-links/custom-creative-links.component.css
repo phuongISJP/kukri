@@ -8,10 +8,17 @@
 .mat-vertical-stepper-content {
   visibility: visible !important;
   height: auto !important;
+  font-weight: 500;
+  color: #464646;
 }
 
 .mat-vertical-stepper-header {
   pointer-events: none !important;
+}
+
+.mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {
+  background-color: #F7F7F7 ;
+  color: #464646;
 }
 
 .link-name-normal {
@@ -55,23 +62,6 @@
   display: flex;
   align-items: center;
   letter-spacing: 0.5px;
-}
-
-.mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {
-  background-color: #F7F7F7 !important;
-  color: #464646 !important;
-}
-
-.mat-vertical-stepper-content {
-  font-weight: 500;
-  color: #464646 !important;
-}
-
-.mat-step-header .mat-step-icon-selected,
-.mat-step-header .mat-step-icon-state-done,
-.mat-step-header .mat-step-icon-state-edit {
-  background-color: #F7F7F7 !important;
-  color: #464646 !important;
 }
 
 .affiliate-link-area {
