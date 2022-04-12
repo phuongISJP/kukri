@@ -418,7 +418,6 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method showDownloadConfirmationPopup SHOULD set email update popup configuration WHEN can not find the given email', () => {
         // given
-        const email = 'email';
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( undefined ) );
         spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
@@ -438,7 +437,6 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method showDownloadConfirmationPopup SHOULD handle error WHEN can not call getEmail', () => {
         // given
-        const email = 'email';
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( "" ) );
         spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
         spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();

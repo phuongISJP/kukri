@@ -357,8 +357,8 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     confirmDownloadProcess( isConfirmed: boolean ) {
+        this.isLoading = true;
         if( isConfirmed ) {
-            this.isLoading = true;
             this.isShowDownloadConfirmationPopup = false;
             this.prepareDownloadConditions();
             this.campaignClosureService.asyncExport( this.conditions ).subscribe(
@@ -382,7 +382,6 @@ export class CampaignClosureComponent implements OnInit {
         this.isShowDownloadInformationPopup = false;
     }
 
-    
     confirmDownloadFailPopup() {
         this.isShowDownloadFailPopup = false;
     }
@@ -439,7 +438,7 @@ export class CampaignClosureComponent implements OnInit {
 
     setDownloadConfirmationPopupConfiguration() {
         this.downloadConfirmationPopupConfiguration.title = "Download";
-        this.downloadConfirmationPopupConfiguration.message = "A download link will be sent to your email address " + this.email + " when the report is ready.";
+        this.downloadConfirmationPopupConfiguration.messageWithInnerHtml = "A download link will be sent to your email address " + this.email + " when the report is ready.";
         this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
         this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
@@ -449,7 +448,7 @@ export class CampaignClosureComponent implements OnInit {
     setDownloadProcessInformationPopConfiguration() {
         this.isShowDownloadInformationPopup = true;
         this.downloadInformationPopupConfiguration.title = "Your request has been accepted!";
-        this.downloadInformationPopupConfiguration.message = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.";
+        this.downloadInformationPopupConfiguration.messageWithInnerHtml = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.";
         this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
@@ -457,7 +456,7 @@ export class CampaignClosureComponent implements OnInit {
     setDownloadFailPopupConfiguration( errorResponse: any ) {
         this.isShowDownloadFailPopup = true;
         this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
-        this.downloadFailPopupConfiguration.message = "<span class='wrapped-err-msg'>"+ "Error code: " + errorResponse.status + "<br><br>" + "Error message: " + errorResponse.error.errorMessage +"</span>";
+        this.downloadFailPopupConfiguration.messageWithInnerHtml = "<span class='wrapped-err-msg'>"+ "Error code: " + errorResponse.status + "<br><br>" + "Error message: " + errorResponse.error.errorMessage +"</span>";
         this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
@@ -465,7 +464,7 @@ export class CampaignClosureComponent implements OnInit {
     setEmailUpdatePopupConfiguration() {
         this.isShowEmailUpdatePopup = true;
         this.emailUpdatePopupConfiguration.title = "Download";
-        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
+        this.emailUpdatePopupConfiguration.messageWithInnerHtml = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
             + " and try again.";
         this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
