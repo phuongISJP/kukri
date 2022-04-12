@@ -14,3 +14,26 @@ thead, th {
 .card-body {
     padding-bottom: 10rem !important;
 }
+
+.overlay {
+    background: white !important;
+}
+
+.back-btn {
+    font-size: 24px;
+    padding-left: 15px;
+    margin-top: 0.8rem;
+}
+
+.title-styles {
+    padding-left: 35px;
+}
+
+.custom-search-cont {
+  margin-top: 0.5rem;
+  margin-right: 0.5rem;
+}
+
+.dropdown-menu {
+  padding-top: 3px !important;
+}

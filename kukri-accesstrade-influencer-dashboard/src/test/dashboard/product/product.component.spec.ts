@@ -196,7 +196,7 @@ describe( 'ProductComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/404']);
     });
 
-    it( 'Method applyCampaign SHOULD call hideLoader and set isAffiliated to true WHEN API call is successful', () => {
+    it( 'Method applyCampaign SHOULD call hideLoader and set isAffiliated to true WHEN API call is successful', fakeAsync(() => {
         // given
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
@@ -207,12 +207,13 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.applyCampaign(url => { });
+        tick( 50 );
 
         // then
         expect( underTest.showLoader ).toHaveBeenCalledWith();
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
         expect( underTest.productDetails.isAffiliated ).toEqual(true);
-    });
+    }));
 
     it( 'Method openProductLandingUrl SHOULD navigate to landing page WHEN called', () => {
         // given

@@ -15,13 +15,19 @@ export class SocialMediaSelectorComponent implements OnInit {
     sites: Map<string, Site[]> = new Map();
     selectedSite: Site;
     @Input() haveAllSelector: boolean = false;
+    @Input() defaultSiteId: string;
     @Output() onItemChanged: EventEmitter<Site> = new EventEmitter<Site>();
 
     constructor(private siteService: SiteService) {
-        this.siteId = this.siteService.getCurrentSiteId();
     }
 
     ngOnInit(): void {
+        if (this.defaultSiteId) {
+            this.siteId = this.defaultSiteId;
+            this.selectedSite = new Site( 0, 'All' );
+        } else {
+            this.siteId = this.siteService.getCurrentSiteId();
+        }
         this.siteService.listSites().subscribe(sites => {
             this.setSite(sites);
         });
@@ -66,7 +72,7 @@ export class SocialMediaSelectorComponent implements OnInit {
     sortNull() {}
 
     clickAll() {
-        this.selectedSite = new Site(0, "ALL");
+        this.selectedSite = new Site( 0, 'All' );
         this.onItemChanged.emit( this.selectedSite );
     }
 }

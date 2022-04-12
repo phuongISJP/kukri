@@ -7,3 +7,16 @@
     width: 90% !important;
     display: initial !important;
 }
+
+.header {
+    margin-bottom: 1rem;
+}
+
+.inner {
+    margin-top: 1.5rem;
+}
+
+.dropdown-menu {
+    padding-left: 15px;
+    padding-right: 15px;
+}

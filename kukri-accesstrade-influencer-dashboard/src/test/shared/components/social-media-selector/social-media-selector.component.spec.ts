@@ -28,11 +28,12 @@ describe( 'SocialMediaSelectorComponent', () => {
             underTest = new SocialMediaSelectorComponent( siteService );
         }) );
 
-    it( 'Method ngOnInit SHOULD call set site method WHEN called', fakeAsync(() => {
+    it( 'Method ngOnInit SHOULD call set site method and site id WHEN defualt site id is undefined', fakeAsync(() => {
         // given
         const expectedSites = [ new Site() ];
         spyOn( underTest, 'setSite' ).and.stub();
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( expectedSites ) );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '10' );
 
         // when
         underTest.ngOnInit();
@@ -40,6 +41,24 @@ describe( 'SocialMediaSelectorComponent', () => {
 
         // then
         expect( underTest.setSite ).toHaveBeenCalledWith( expectedSites );
+        expect( underTest.siteId ).toEqual( '10' );
+    }));
+
+    it( 'Method ngOnInit SHOULD call set site method and site id WHEN give default site id', fakeAsync(() => {
+        // given
+        const expectedSites = [ new Site() ];
+        spyOn( underTest, 'setSite' ).and.stub();
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( expectedSites ) );
+        underTest.defaultSiteId = '15';
+
+        // when
+        underTest.ngOnInit();
+        tick(50);
+
+        // then
+        expect( underTest.setSite ).toHaveBeenCalledWith( expectedSites );
+        expect( underTest.siteId ).toEqual( '15' );
+        expect( underTest.selectedSite ).toEqual( new Site( 0, 'All' ) );
     }));
 
     it( 'Method setSite SHOULD correct site data WHEN called', () => {

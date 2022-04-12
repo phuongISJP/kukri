@@ -1,3 +1,4 @@
+import { Location } from '@angular/common';
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
@@ -7,7 +8,8 @@ import {
     CountryService,
     LocalStorageService,
     MomentService,
-    ReportService
+    ReportService,
+    Site
 } from '../../../../app';
 
 export class MockCountryService {
@@ -39,6 +41,10 @@ export class MockReportService {
 class MockActivatedRoute {
 };
 
+class MockLocation {
+
+}
+
 describe("RewardReportComponent", () => {
     let underTest: RewardReportComponent;
     const mockCountryService: MockCountryService = new MockCountryService();
@@ -46,6 +52,7 @@ describe("RewardReportComponent", () => {
     const mockMomentService: MockMomentService = new MockMomentService();
     const mockReportService: MockReportService = new MockReportService();
     const mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
+    const mockLocation: MockLocation = new MockLocation();
 
     beforeEach( () => {
         TestBed.configureTestingModule({
@@ -54,20 +61,22 @@ describe("RewardReportComponent", () => {
                         { provide: LocalStorageService, useValue: mockLocalStorageService },
                         { provide: MomentService, useValue: mockMomentService },
                         { provide: ReportService, useValue: mockReportService },
-                        { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                        { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                        { provide: Location, useValue: mockLocation }
             ]
         });
     });
     
-    beforeEach( inject ([ActivatedRoute, CountryService, LocalStorageService, MomentService, ReportService],
+    beforeEach( inject ([ActivatedRoute, CountryService, LocalStorageService, MomentService, ReportService, Location],
             (activatedRoute: ActivatedRoute,
              countryService: CountryService,
              localStorageService: LocalStorageService,
              momentService: MomentService,
-             reportService: ReportService
+             reportService: ReportService,
+             location: Location
              ) => {
                  underTest = new RewardReportComponent(activatedRoute, countryService,
-                    localStorageService, momentService, reportService);
+                    localStorageService, momentService, reportService, location);
              })
     );
     
@@ -153,6 +162,19 @@ describe("RewardReportComponent", () => {
         // then
         expect( actual).toEqual( expectedUrl );
     } );
+
+    it( 'Method onSocialMediaChanged SHOULD set correct data WHEN called', () => {
+        // given
+        const site: Site = new Site( 10, 'All' );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'loadRewardData' ).and.stub();
+
+        // when
+        underTest.onSocialMediaChanged( site );
+
+        // then
+        expect( underTest.siteId ).toEqual( site.id.toString() );
+    });
 
     function initRewardReport(): RewardReport[] {
         const rewardRaw1 = new RewardReport("2020-03-04T16:10:00+0000", "25342VAI", "35.00", "PENDING");
