@@ -63,8 +63,7 @@ export class CustomCreativesTabComponent implements OnInit {
     isUtmSubIdTabValid: boolean = true;
     isTargetSubIdTabValid: boolean = true;
     isOptSubIdTabValid: boolean = true;
-    isCustomSubIdTabNamesValid: boolean = true;
-    isCustomSubIdTabValuesValid: boolean = true;
+    isCustomSubIdTabValid: boolean = true;
     isMobileView: boolean;
     creativeBoxWidth: number;
 
@@ -163,12 +162,8 @@ export class CustomCreativesTabComponent implements OnInit {
         this.isOptSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.opts );
     }
 
-    validateCustomSubIdNames() {
-        this.isCustomSubIdTabNamesValid = this.validatorAllCustomSubIdNames();
-    }
-
-    validateCustomSubIdValues() {
-        this.isCustomSubIdTabNamesValid = this.validatorAllCustomSubIdValues();
+    validateCustomSubIds() {
+        this.isCustomSubIdTabValid = this.validatorAllCustomSubId();
     }
 
     validatorDefaultField( creativeValidation: any ): boolean {
@@ -195,17 +190,9 @@ export class CustomCreativesTabComponent implements OnInit {
         } return true;
     }
 
-    validatorAllCustomSubIdNames(): boolean {
+    validatorAllCustomSubId(): boolean {
         for ( let subId of this.subIds ) {
-            if ( ( !subId.name && subId.value ) || this.hasDuplicates( subId.name ) ) {
-                return false;
-            }
-        } return true;
-    }
-
-    validatorAllCustomSubIdValues(): boolean {
-        for ( let subId of this.subIds ) {
-            if ( subId.name && !subId.value ) {
+            if ( ( !subId.name && subId.value ) || this.hasDuplicates( subId.name ) || this.validatorCharacterOfSubId( subId.name ) || this.validatorMaxLengthOfSubId( subId.name ) || subId.name && !subId.value || this.validatorCharacterOfSubId( subId.value ) || this.validatorMaxLengthOfSubId( subId.value ) ) {
                 return false;
             }
         } return true;
@@ -258,8 +245,7 @@ export class CustomCreativesTabComponent implements OnInit {
             case 3:
                 this.subIds = this.subIds.map( item => new SubId() );
                 this.setDefaultLabelCustomSubIds();
-                this.isCustomSubIdTabNamesValid = true;
-                this.isCustomSubIdTabValuesValid = true;
+                this.isCustomSubIdTabValid = true;
                 break;
             default:
                 break;

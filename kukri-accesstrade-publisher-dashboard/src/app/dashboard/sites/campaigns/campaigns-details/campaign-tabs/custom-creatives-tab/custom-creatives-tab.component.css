@@ -83,3 +83,11 @@
 .flex-wrap {
   flex-wrap: wrap;
 }
+
+.mat-tab-body-wrapper {
+  display: contents !important;
+}
+
+.mat-tab-body {
+  display: contents !important;
+}
