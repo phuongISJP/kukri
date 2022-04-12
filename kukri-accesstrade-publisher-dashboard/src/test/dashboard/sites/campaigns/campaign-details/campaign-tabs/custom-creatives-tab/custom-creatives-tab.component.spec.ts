@@ -285,8 +285,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         underTest.subIds = Array({ "label": "label1", "name": "name1", "value": "value1" },
         { "label": "label2", "name": "name2", "value": "value2" });
         spyOn( underTest, 'setDefaultLabelCustomSubIds' ).and.stub();
-        underTest.isCustomSubIdTabNamesValid = false;
-        underTest.isCustomSubIdTabValuesValid = false;
+        underTest.isCustomSubIdTabValid = false;
 
         // when
         underTest.cleanUpSubIdFields(3);
@@ -298,8 +297,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         expect( underTest.subIds[0].value ).toEqual('');
         expect( underTest.subIds[1].name ).toEqual('');
         expect( underTest.subIds[1].value ).toEqual('');
-        expect( underTest.isCustomSubIdTabNamesValid ).toBeTruthy();
-        expect( underTest.isCustomSubIdTabNamesValid ).toBeTruthy();
+        expect( underTest.isCustomSubIdTabValid ).toBeTruthy();
     });
 
     it('Method setOriginalCreative SHOULD set landing url WHEN isCustomCreativeAvailable is false and selectedOriginalCreative is not null', () => {
