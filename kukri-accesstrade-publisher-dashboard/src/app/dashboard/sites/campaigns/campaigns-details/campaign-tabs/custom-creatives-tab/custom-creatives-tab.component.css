@@ -45,6 +45,14 @@
   text-transform: inherit;
 }
 
+.mat-tab-group-sub-id .mat-tab-label-active .mat-tab-label-content {
+  background: #E6E6E6;
+}
+
+.mat-tab-group-sub-id .mat-tab-label {
+  opacity: 1;
+}
+
 .mat-tab-group-sub-id .mat-ink-bar {
   visibility: hidden !important;
   border-bottom: hidden;
@@ -54,13 +62,13 @@
   border-bottom: 0px !important;
 }
 
+.mat-tab-label-content>i {
+  margin-left: 5px;
+}
+
 .mat-step-icon-state-number.mat-step-icon,
 .mat-step-icon-content>span {
   background-color: #F7F7F7;
-}
-
-.mat-tab-label-content>i {
-  margin-left: 5px;
 }
 
 .btn-creative-name {
