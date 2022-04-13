@@ -51,6 +51,7 @@ export class CampaignTabsComponent  extends TutorialContainingPageBaseComponent 
         this.scrollService.disable();
         this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe(( campaign: Campaign ) => {
+                console.log(campaign);
                 this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
                 this.isSeoContentAvailable = campaign.seoContentAvailable;
                 this.isProductFeedAvailable = campaign.productFeedAvailable;

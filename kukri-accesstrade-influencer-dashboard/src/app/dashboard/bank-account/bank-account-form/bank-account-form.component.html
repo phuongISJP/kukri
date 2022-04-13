@@ -1,0 +1,50 @@
+<div class="container-fluid bank-account-side-form bg-white height-100 py-3">
+    <alert *ngIf="!isBankAccountFullFilled" [alertClassName]="'alert-warning border-radius-5'"
+        messages="{{'Required for payment' | translate}}"></alert>
+    <div class="col-12 px-0 mb-3">
+        <single-selector name="bank" [placeholder]="'Bank Name'" [selectedItem]="selectedBank" [items]="bankSelector"
+            (onItemChanged)="onBankChanged($event)"></single-selector>
+        <p *ngIf="!selectedBank.name" class="required-text text-left">{{"Required" | translate}}</p>
+    </div>
+    <div class="col-12 px-0 mb-3">
+        <input type="text" class="form-control border-radius-20 height-input-text" name="branchName"
+            [(ngModel)]="bankAccount.branchName" #branchName="ngModel" placeholder="{{'Branch Name' | translate}}"
+            required>
+        <p *ngIf="branchName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+    </div>
+    <div class="col-12 px-0 mb-3">
+        <input type="text" class="form-control border-radius-20 height-input-text" pattern="\d*" maxlength="10"
+            name="zipCode" [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" placeholder="{{'Zip Code' | translate}}"
+            required>
+        <p *ngIf="zipCode.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+        <p *ngIf="zipCode.errors && !zipCode.errors.required" class="required-text text-left">{{"Not valid numbers." |
+            translate}}</p>
+    </div>
+    <div class="col-12 px-0 mb-3">
+        <input type="text" class="form-control border-radius-20 height-input-text" maxlength="512" name="address"
+            [(ngModel)]="bankAccount.address" #address="ngModel" placeholder="{{'Address' | translate}}" required>
+        <p *ngIf="address.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+    </div>
+    <div class="col-12 px-0 mb-3">
+        <single-selector name="bankType" [selectedItem]="selectedBankAccountType" [items]="bankAccountTypeSelector"
+            (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
+        <p *ngIf="!selectedBankAccountType.name" class="required-text text-left">{{"Required" | translate}}</p>
+    </div>
+    <div class="col-12 px-0 mb-3">
+        <input type="text" class="form-control border-radius-20 height-input-text" name="accountHolderName"
+            [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel"
+            placeholder="{{'Account Holder Name' | translate}}" required>
+        <p *ngIf="accountHolderName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+    </div>
+    <div class="col-12 px-0 mb-3">
+        <input type="text" class="form-control border-radius-20 height-input-text" name="accountNumber"
+            [(ngModel)]="bankAccount.accountNumber" #accountNumber="ngModel"
+            placeholder="{{'Account Number' | translate}}" required>
+        <p *ngIf="accountNumber.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+    </div>
+</div>
+<div class="max-mob-size buttonCont fixed-bottom m-auto p-3">
+    <button type="button" class="btn btn-block btn-primary rounded-circle" (click)="update()"
+      [disabled]="!selectedBank.name || branchName.errors || !selectedBankAccountType.name || accountHolderName.errors || accountNumber.errors || zipCode.errors || address.errors">{{
+      "Update" }}</button>
+  </div>

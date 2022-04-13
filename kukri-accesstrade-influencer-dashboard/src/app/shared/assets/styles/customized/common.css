@@ -269,3 +269,8 @@
 a.btn {
     font-family: 'Lato';
 }
+.btn-primary.rounded-circle:disabled{
+    background: #D3D3D3;
+    color: #7F7F7F !important;
+    border-color: #D3D3D3;
+}
