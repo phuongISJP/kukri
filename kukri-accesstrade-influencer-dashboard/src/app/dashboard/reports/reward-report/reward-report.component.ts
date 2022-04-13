@@ -139,7 +139,7 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     onSocialMediaChanged(site : Site) {
         this.siteId = site.id.toString();
         this.showLoader();
-        this.loadRewardData();
+        this.initializeData();
     }
 
     back() {
