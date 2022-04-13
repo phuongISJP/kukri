@@ -1,6 +1,6 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/1.0/config/configuration-file.html
-
+const trace_level = "TRACE";
 module.exports = function (config) {
   config.set({
     basePath: '',
@@ -23,7 +23,7 @@ module.exports = function (config) {
     reporters: ['progress', 'kjhtml'],
     port: 9876,
     colors: true,
-    logLevel: config.LOG_INFO,
+    logLevel: trace_level,
     autoWatch: true,
     browsers: ['ChromeNoSandBox'],
     customLaunchers: {
