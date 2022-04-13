@@ -162,4 +162,7 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         expect( underTest.errorAlertSwitch ).toBeTruthy();
     });
 
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

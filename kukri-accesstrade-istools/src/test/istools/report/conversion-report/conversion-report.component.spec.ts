@@ -747,4 +747,8 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.conditions.selectedCampaigns ).toBe( '3' );
         expect( underTest.conditions.selectedSites ).toBe( '4' );
     }
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 } );

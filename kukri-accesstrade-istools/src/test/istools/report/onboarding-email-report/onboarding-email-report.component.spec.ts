@@ -310,4 +310,8 @@ describe( "OnboardingEmailReportComponent Test", () => {
         expect( underTest.tableOptions ).toBe( tableOptions );
         expect( underTest.tableOptions.options.cssClassNames ).toEqual( { 'tableCell': 'text-center' });
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

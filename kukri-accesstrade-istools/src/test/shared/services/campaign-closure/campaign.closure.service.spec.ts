@@ -232,4 +232,8 @@ describe('CampaignClosureService Test', () => {
         // then
         Assert.assertSame( expected, actual );
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

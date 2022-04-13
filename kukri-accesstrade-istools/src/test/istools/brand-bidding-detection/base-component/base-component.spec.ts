@@ -896,4 +896,8 @@ describe( 'BaseComponent Test', () => {
     function createErrorResponse( errorMessage: string ): Response {
         return new Response( new ResponseOptions( { body: `{"errorMessage": "${errorMessage}"}` }) )
     }
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

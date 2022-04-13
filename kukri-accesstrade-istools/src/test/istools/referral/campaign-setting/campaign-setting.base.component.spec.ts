@@ -464,4 +464,8 @@ describe( 'CampaignSettingBaseComponent test', () => {
         // then
         expect( expectedCampaignResultDetails ).toEqual( actual );
     } );
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 } );

@@ -412,4 +412,8 @@ describe('MomentService Test', () => {
     expect(actual).not.toBeNull();
     expect(actual.format()).toBe(expectedDate.format());
   });
+
+  afterAll(() => {
+      TestBed.resetTestingModule();
+  });
 });

@@ -285,6 +285,10 @@ describe( 'Component: MappingBaseComponent test', () => {
         // then
         expect( actual ).toBe( true );
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 } );
 
 function assertFieldMappingSetting( settingItem: CampaignConversionFieldMappingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {

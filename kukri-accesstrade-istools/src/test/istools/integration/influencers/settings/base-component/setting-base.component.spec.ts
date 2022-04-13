@@ -167,4 +167,8 @@ describe( 'Component: SettingBaseComponent test', () => {
         expect( underTest.errorMessage ).toBe( ' Please try again. <br><br>error message' );
         expect( underTest.isLoading ).toBe( false );
     } );
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 } );

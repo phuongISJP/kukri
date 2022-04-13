@@ -67,4 +67,8 @@ describe( 'Component: DetailsComponent test', () => {
         // then
         expect( underTest.ngOnInit ).toHaveBeenCalled();
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
  });

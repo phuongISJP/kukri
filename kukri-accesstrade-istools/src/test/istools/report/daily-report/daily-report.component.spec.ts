@@ -605,4 +605,8 @@ describe('DailyReportComponent Test', () => {
           }
       })
   }
+
+  afterAll(() => {
+      TestBed.resetTestingModule();
+  });
 });

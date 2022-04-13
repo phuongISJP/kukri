@@ -757,4 +757,8 @@ describe( 'BaseComponent Test', () => {
     function createCampaignBudget( name:string, cap:number, status:string, emailSenderLimit:number ): CampaignBudget {
         return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

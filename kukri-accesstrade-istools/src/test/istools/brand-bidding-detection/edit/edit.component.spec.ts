@@ -60,4 +60,8 @@ describe( 'Component: EditComponent test', () => {
         // then
         expect( underTest.ngOnInit ).toHaveBeenCalled();
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

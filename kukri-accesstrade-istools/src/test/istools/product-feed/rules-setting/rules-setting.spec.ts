@@ -427,4 +427,8 @@ describe( 'RulesSettingComponent Test', () => {
         expect( underTest.errorMessage ).toBe( '' );
         expect( underTest.errorAlertSwitch ).toBeFalsy();
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

@@ -345,4 +345,8 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
         expect( underTest.registerFailPopupConfiguration.message ).toBe( localizedString );
     });
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 });

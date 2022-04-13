@@ -621,4 +621,8 @@ describe( 'CampaignReportComponent Test', () => {
         underTest.conditions = conditions;
         return conditions;
     }
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 } );

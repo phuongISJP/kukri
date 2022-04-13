@@ -393,4 +393,8 @@ describe( 'CampaignClosureComponent Test', () => {
         // then
         expect( underTest.statusToChange ).toBe( statusToChanges.finish );
     } );
+
+    afterAll(() => {
+        TestBed.resetTestingModule();
+    });
 } );
