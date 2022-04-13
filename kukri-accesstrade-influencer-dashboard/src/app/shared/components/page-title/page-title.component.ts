@@ -8,6 +8,7 @@ import { Location } from '@angular/common';
 
 export class PageTitleComponent {
     @Input() title: string;
+    @Input() hideBackButton: boolean = false;
 
     constructor(private location: Location ) {
     }
