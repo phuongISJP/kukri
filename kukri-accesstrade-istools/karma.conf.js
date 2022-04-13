@@ -1,6 +1,6 @@
 // Karma configuration file, see link for more information
 // https://karma-runner.github.io/1.0/config/configuration-file.html
-const trace_level = "TRACE";
+const trace_level = "ALL";
 module.exports = function (config) {
   config.set({
     basePath: '',
@@ -25,12 +25,12 @@ module.exports = function (config) {
     colors: true,
     logLevel: trace_level,
     autoWatch: true,
-    browsers: ['ChromeNoSandBox'],
+    browsers: ['ChromeHeadless'],
     customLaunchers: {
         ChromeNoSandBox: {
-            base: 'ChromeHeadless',
+            base: 'Chrome',
             flags: [
-                '--no-sandbox'
+                '--headless'
             ]
         }
     },singleRun: false,
