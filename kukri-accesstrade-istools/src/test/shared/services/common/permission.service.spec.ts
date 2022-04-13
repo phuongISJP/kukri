@@ -23,6 +23,10 @@ describe( 'Permission Test', () => {
         underTest = permissionService;
     } ) );
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
     it( "Method isAllCountryDataAccessPermitted SHOULD return the correct value WHEN called", () => {
         // given
         const expected = "Result";

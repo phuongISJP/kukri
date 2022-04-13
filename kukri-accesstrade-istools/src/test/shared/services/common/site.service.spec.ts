@@ -24,6 +24,10 @@ describe('SiteService Test', () => {
       underTest = siteService;
   }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method getSites SHOULD return correct data WHEN called', () => {
       // given
       const keyword = 'accesstrade';

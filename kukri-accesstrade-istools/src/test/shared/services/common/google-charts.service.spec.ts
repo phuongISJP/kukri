@@ -53,6 +53,10 @@ describe('GoogleChartsService Test', () => {
       momentService = momentServiceInjection;
   }));
 
+  afterEach(() => {
+      TestBed.resetTestingModule();
+  });
+
   it('Method getTableOptions SHOULD return corect table options WHEN given period comparison is false', () => {
       // given
       const fromDate = new Date('2018-01-01 00:00:00');

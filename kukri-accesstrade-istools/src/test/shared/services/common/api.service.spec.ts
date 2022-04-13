@@ -621,4 +621,8 @@ describe( 'ApiService Test', () => {
         expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', JSON.stringify( data ), requestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     });
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 });

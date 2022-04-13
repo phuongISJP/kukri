@@ -485,7 +485,7 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.conditions.ids ).toBe( '1\n2' );
     } );
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 } );

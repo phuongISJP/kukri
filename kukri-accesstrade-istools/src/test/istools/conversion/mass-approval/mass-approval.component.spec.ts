@@ -359,7 +359,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateFailPopupConfiguration.message ).toBe( localizedString );
     } );
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 } );

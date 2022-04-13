@@ -38,6 +38,10 @@ describe('EmailTemplateService Test', () => {
         underTest = publisherOnboardingEmailService;
     }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
     it('Method getEmailTemplate SHOULD return correct uri WHEN called', () => {
         // given
         const url: string = '/v1/staff/email-template?countryCode=ID&type=0';

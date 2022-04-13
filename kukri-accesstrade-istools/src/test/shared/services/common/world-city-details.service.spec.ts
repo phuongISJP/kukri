@@ -1,7 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ApiService, WorldCityDetailsService } from '../../../../app';
 import { Observable, of } from 'rxjs';
-import { ResponseOptions } from "@angular/http";
 import {
     WorldCityDetails
 } from "../../../../app/shared/models/";
@@ -27,6 +26,10 @@ describe('CampaignService Test', () => {
           worldCityDetailsService: WorldCityDetailsService) => {
       underTest = worldCityDetailsService;
   }));
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 
   it('Method getWorldCitiesAndCountries SHOULD return correct data WHEN called', () => {
         // given

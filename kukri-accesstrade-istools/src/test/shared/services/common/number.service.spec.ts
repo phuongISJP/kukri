@@ -14,6 +14,10 @@ describe('NumberService Test', () => {
       underTest = numberService;
   }));
 
+  afterEach(() => {
+      TestBed.resetTestingModule();
+  });
+
   it('Method getSignumOf SHOULD return plus sign WHEN given two', () => {
       // given
       const num = 2;

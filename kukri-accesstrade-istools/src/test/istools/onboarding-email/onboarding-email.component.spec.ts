@@ -193,7 +193,7 @@ describe( 'OnboardingEmailComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
     });
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 });

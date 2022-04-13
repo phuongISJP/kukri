@@ -17,6 +17,10 @@ describe('FileService Test', () => {
       underTest = fileService;
   }));
 
+  afterEach(() => {
+      TestBed.resetTestingModule();
+  });
+
   it('Method downloadBinaryFile SHOULD call downloadFile WHEN called', () => {
       // given
       const blob = new Blob();

@@ -256,7 +256,7 @@ describe( 'PaymentMassUpdateComponent Test', () => {
         expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalled();
     });
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 } );

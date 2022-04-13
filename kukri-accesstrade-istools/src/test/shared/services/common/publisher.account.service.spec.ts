@@ -24,6 +24,10 @@ describe('PublisherAccountService Test', () => {
       underTest = publisherAccountService;
   }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method getPublisherAccounts SHOULD return correct data WHEN called', () => {
       // given
       const keyword = 'accesstrade';

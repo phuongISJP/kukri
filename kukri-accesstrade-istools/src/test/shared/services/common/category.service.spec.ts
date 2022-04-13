@@ -36,4 +36,8 @@ describe('CategoryService Test', () => {
           expect(value).toBe(expected);
       });
   });
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 });

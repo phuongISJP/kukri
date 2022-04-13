@@ -24,6 +24,10 @@ describe('PublisherAgencyService Test', () => {
       underTest = publisherAgencyService;
   }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method getPublisherAgencies SHOULD return correct data WHEN called', () => {
       // given
       const expected = '/v1/staff/publisher-agencies';

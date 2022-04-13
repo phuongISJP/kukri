@@ -31,6 +31,10 @@ describe( 'MassApprovalService Test', () => {
         underTest = massApprovalService;
     } ) );
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
     it( 'Method updateConversionStatus SHOULD send correct conditions WHEN called', () => {
         // given
         const url: string = '/v1/staff/conversion/mass-approval';

@@ -622,7 +622,7 @@ describe( 'CampaignReportComponent Test', () => {
         return conditions;
     }
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 } );

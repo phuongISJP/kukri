@@ -168,7 +168,7 @@ describe( 'Component: SettingBaseComponent test', () => {
         expect( underTest.isLoading ).toBe( false );
     } );
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 } );

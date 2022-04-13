@@ -19,6 +19,10 @@ describe('LocalizationService Test', () => {
      localStorage.clear();
   });
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method setBooleanItem SHOULD set item one of string WHEN given value is true', () => {
       // given
       const key = 'key';

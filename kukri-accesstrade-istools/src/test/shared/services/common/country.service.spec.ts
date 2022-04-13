@@ -45,7 +45,7 @@ describe( 'CheckboxService Test', () => {
         )
     } );
 
-    it( 'Method getStaffCountryCode SHOULD return correct country code WHEN called', () => {
+    it( 'Method g SHOULD return correct country code WHEN called', () => {
         // given
         const expected: string = "CountryCode";
         spyOn( mockApiService, 'getPlainText' ).and.returnValue( of( expected ) );
@@ -79,4 +79,8 @@ describe( 'CheckboxService Test', () => {
             }
         )
     } );
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 } );

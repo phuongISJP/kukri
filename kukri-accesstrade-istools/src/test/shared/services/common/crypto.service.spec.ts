@@ -30,4 +30,8 @@ describe('CryptoService Test', () => {
       expect(actual).not.toBeNull();
       expect(actual).toContain(expected);
   });
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 });

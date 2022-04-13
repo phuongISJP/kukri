@@ -41,6 +41,10 @@ describe('LocalizationService Test', () => {
       underTest = localizationService;
   }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method localizeMultiple SHOULD update given messages WHEN called', () => {
       // given
       const messages: string[] = ['a', 'b', 'c', 'M'];

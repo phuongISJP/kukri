@@ -641,7 +641,7 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.conditions.selectedStatuses ).toBe( underTest.conversionStatuses );
   }
 
-  afterAll(() => {
+  afterEach(() => {
       TestBed.resetTestingModule();
   });
 });

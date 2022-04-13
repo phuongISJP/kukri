@@ -346,7 +346,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.registerFailPopupConfiguration.message ).toBe( localizedString );
     });
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 });

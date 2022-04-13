@@ -183,4 +183,8 @@ describe('DateRangePickerService Test', () => {
       expect( actualOptions.alwaysShowCalendars ).toBe( false );
       expect( actual.range ).toBe( 'Jan 2018 ~ Jan 2018' );
   } );
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 });

@@ -68,7 +68,7 @@ describe( 'Component: NewComponent test', () => {
         expect( underTest.ngOnInit ).toHaveBeenCalled();
     });
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
  });

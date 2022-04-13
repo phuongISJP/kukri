@@ -14,6 +14,10 @@ describe('StringService Test', () => {
       underTest = stringService;
   }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method encodeBase64 SHOULD return encoded text by base64 WHEN called', () => {
       // given
       const text = 'accesstrade';

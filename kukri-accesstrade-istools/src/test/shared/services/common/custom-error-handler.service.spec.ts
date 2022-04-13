@@ -136,4 +136,8 @@ describe('CustomErrorHandlerService Test', () => {
           expect(value).toBe(400);
       });
   });
+
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
 });

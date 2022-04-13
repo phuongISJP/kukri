@@ -78,6 +78,10 @@ describe( 'Test Super-SignIn Component: ', () => {
             underTest = new SuperSignInComponent( activatedRoute, router, cryptoService, authService, jwtService );
         } ) );
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
     it( 'Method ngOnInit SHOULD authenticate user and navigate to redirectUri WHEN authentication is sucessful', () => {
         // given
         spyOn( mockCryptoService, 'decryptAES256' ).and.callThrough();

@@ -23,4 +23,8 @@ describe('ScrollService Test', () => {
       // when
       underTest.disable();
   }));
+
+  afterEach(() => {
+      TestBed.resetTestingModule();
+  });
 });

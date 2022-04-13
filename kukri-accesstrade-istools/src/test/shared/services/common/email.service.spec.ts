@@ -25,6 +25,10 @@ describe('EmailService Test', () => {
       underTest = emailService;
   }));
 
+  afterEach(() => {
+      TestBed.resetTestingModule();
+  });
+
   it('Method findStaffEmail SHOULD return correct data WHEN called', () => {
       // given
       const expected:string = 'email';

@@ -35,6 +35,10 @@ describe( 'ConversionService Test', () => {
         underTest = conversionService;
     } ) );
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
     it( 'Method registerConversionsWithClickId SHOULD send correct conditions WHEN called', () => {
         // given
         const url: string = '/v1/staff/conversion/with-click-id';

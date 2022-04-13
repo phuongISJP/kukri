@@ -185,7 +185,7 @@ describe( 'DetailsComponent test', () => {
         expect( underTest.setErrorMessage ).not.toHaveBeenCalled();
     });
 
-    afterAll(() => {
+    afterEach(() => {
         TestBed.resetTestingModule();
     });
 });

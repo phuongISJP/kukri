@@ -21,6 +21,10 @@ describe('MomentService Test', () => {
       spyOn(underTest, 'getMoment').and.returnValue(now);
   }));
 
+    afterEach(() => {
+        TestBed.resetTestingModule();
+    });
+
   it('Method getUnixTimeInSeconds SHOULD return correct unix time WHEN called', () => {
       // given
       const expected = now.unix();
@@ -411,9 +415,5 @@ describe('MomentService Test', () => {
     // then
     expect(actual).not.toBeNull();
     expect(actual.format()).toBe(expectedDate.format());
-  });
-
-  afterAll(() => {
-      TestBed.resetTestingModule();
   });
 });
