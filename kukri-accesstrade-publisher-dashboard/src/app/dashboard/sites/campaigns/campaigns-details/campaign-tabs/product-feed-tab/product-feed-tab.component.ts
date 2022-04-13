@@ -1,15 +1,43 @@
-import { Component, OnInit } from '@angular/core';
+import {
+    Component,
+    Input,
+    OnInit,
+    ViewEncapsulation
+} from '@angular/core';
+import { Campaign, ProductFeed } from '../../../../../../shared/models';
+import { CreativeService, SiteService } from '../../../../../../shared/services';
 
 @Component({
-  selector: 'app-product-feed-tab',
-  templateUrl: './product-feed-tab.component.html',
-  styleUrls: ['./product-feed-tab.component.css']
+    selector: 'app-product-feed-tab',
+    templateUrl: './product-feed-tab.component.html',
+    styleUrls: [ './product-feed-tab.component.css' ],
+    encapsulation: ViewEncapsulation.None
 })
 export class ProductFeedTabComponent implements OnInit {
+    @Input() campaign: Campaign;
 
-  constructor() { }
+    isLoading: boolean = false;
+    campaignId: number;
+    productFeedUrl: string = '';
+    alertCopiedSwitch: boolean;
 
-  ngOnInit() {
-  }
+    constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
+    ngOnInit() {
+        this.isLoading = true;
+        this.campaignId = this.campaign.id;
+        this.creativeService.getProductFeedUrl( this.siteService.getCurrentSiteId(), this.campaignId ).subscribe(
+            ( productFeed: ProductFeed ) => {
+                this.productFeedUrl = productFeed.baseUrl;
+                this.isLoading = false;
+            }, error => {
+                this.isLoading = false;
+            });
+    }
+
+    onCopyLink( isCopied: boolean ){
+        if ( isCopied ) {
+            this.alertCopiedSwitch = !this.alertCopiedSwitch;
+        }
+    }
 }

@@ -40,7 +40,7 @@ export class CampaignsComponent {
         ( componentRef.instance ).isCjAffiliateCampaign = isCjAffiliateCampaign;
 
         if ( tab == campaignTab.customCreatives ) {
-            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, anchorText, selectedOriginalCreative, false, isQuickLink );
+            ( componentRef.instance ).newCustomCreative = new CustomCreative( landingUrl, imageUrl, anchorText, selectedOriginalCreative, false, isQuickLink, false );
         }
     }
 

@@ -134,3 +134,8 @@ export module statusType {
     export const approved: string = 'APPROVED';
     export const rejected: string = 'REJECTED';
 };
+
+export module customCreativeTabName{
+    export const customCreative: string = 'Custom Creatives';
+    export const editCreative: string = 'Edit Creatives';
+}

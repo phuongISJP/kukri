@@ -61,6 +61,11 @@ export class CampaignsDetailsComponent {
         this.campaign.currency = 'IDR;'
         this.campaign.affiliationStatus = affiliationStatus.approved;
         this.updateTab();
+
+        this.route.params.subscribe( params => {
+            let campaignId: number = parseInt(params['id']);
+            this.campaign.id = campaignId;
+        });
     }
  
     getCampaignDescription() {

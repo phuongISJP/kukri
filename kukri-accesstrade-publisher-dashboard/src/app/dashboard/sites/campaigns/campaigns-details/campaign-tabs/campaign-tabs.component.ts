@@ -1,6 +1,7 @@
 import { Component, ViewEncapsulation, Input  } from '@angular/core';
 import { Campaign } from '../../../../../shared/models';
-import { affiliationStatus } from '../../../../../shared/constants';
+import { affiliationStatus, campaignTab, customCreativeTabName } from '../../../../../shared/constants';
+import { CreativeService, SiteService } from 'src/app/shared';
 
 @Component({
   selector: 'app-campaign-tabs',
@@ -10,18 +11,49 @@ import { affiliationStatus } from '../../../../../shared/constants';
 })
 export class CampaignTabsComponent {
 
-    @Input() campaign: Campaign;
-    @Input() campaignStatus: String;
+  @Input() campaign: Campaign;
+  @Input() campaignStatus: String;
+  @Input() campaignTabAvailable: boolean;
 
-    selectedTabName = '';
-    affiliationStatuses: any = affiliationStatus;
-    selectedTab: number = 0;
-    constructor() { }
+  selectedTabName = '';
+  selectedTab: number = 0;
+  customCreativeTabName = '';
+  isAffiliatedCampaign: boolean;
+  isCustomCreativeAvailable: boolean;
+  isQuickLinkAvailable: boolean;
+  isSeoContentAvailable: boolean;
+  isProductFeedAvailable: boolean;
+  isImageCreativeGroupAvailable: boolean;
+  isTextLinksAvailable: boolean;
+  affiliationStatuses: any = affiliationStatus;
 
-    ngOnInit() {
-        this.selectedTab = 0;
+  constructor( private creativeService: CreativeService,
+    private siteService: SiteService ) { }
+
+  ngOnInit() {
+    this.selectedTab = 0;
+    this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaign.id )
+    .subscribe( ( campaign: Campaign ) => {
+      this.isCustomCreativeAvailable = campaign.customCreativesAvailable;
+      this.isSeoContentAvailable = campaign.seoContentAvailable;
+      this.isProductFeedAvailable = campaign.productFeedAvailable;
+      this.isImageCreativeGroupAvailable = campaign.imageCreativeGroupAvailable;
+      this.isTextLinksAvailable = campaign.textLinksAvailable;
+      this.isQuickLinkAvailable = campaign.quickLinkAvailable;
+      this.setCustomCreativeTabName()
+    } );
+    this.isAffiliatedCampaign = true;
+  }
+
+  changeTab(): void {
+  }
+
+  setCustomCreativeTabName() {
+    if ( this.isCustomCreativeAvailable ) {
+      this.customCreativeTabName = customCreativeTabName.customCreative
     }
-
-    changeTab(): void {
+    else {
+      this.customCreativeTabName = customCreativeTabName.editCreative;
     }
+  }
 }
