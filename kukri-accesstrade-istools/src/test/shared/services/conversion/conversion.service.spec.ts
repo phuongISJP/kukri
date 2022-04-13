@@ -35,7 +35,7 @@ describe( 'ConversionService Test', () => {
         underTest = conversionService;
     } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

@@ -184,7 +184,7 @@ describe('DateRangePickerService Test', () => {
       expect( actual.range ).toBe( 'Jan 2018 ~ Jan 2018' );
   } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

@@ -26,7 +26,7 @@ describe('ProductFeedSynchronizationService Test', () => {
       underTest = productFeedSynchronizationService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

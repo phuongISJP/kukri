@@ -24,7 +24,7 @@ describe('SiteService Test', () => {
       underTest = siteService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

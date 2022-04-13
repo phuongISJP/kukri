@@ -71,7 +71,7 @@ describe( 'Component: NewComponent test', () => {
         expect( underTest.loadSettings ).toHaveBeenCalledWith( campaignId );
     } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 } );

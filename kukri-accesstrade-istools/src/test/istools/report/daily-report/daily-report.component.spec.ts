@@ -606,7 +606,7 @@ describe('DailyReportComponent Test', () => {
       })
   }
 
-  afterEach(() => {
-      TestBed.resetTestingModule();
-  });
+    afterAll( () => {
+        TestBed.resetTestingModule();
+    } );
 });

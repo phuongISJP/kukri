@@ -387,7 +387,7 @@ describe( 'EditComponent test', () => {
         expect( underTest.formatChangePopupConfiguration.actionConfirmationButtonClass ).toBe( 'text-center-xs buttons-xs w30-xs' );
     } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

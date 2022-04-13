@@ -484,7 +484,7 @@ describe( 'Edit Component test', () => {
         expect( actual ).toBeFalsy();
     } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 } );

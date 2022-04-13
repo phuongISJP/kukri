@@ -71,7 +71,7 @@ describe('ReportService Test', () => {
         checkboxNamesPipe = checkboxNamesPipeInjection;
     }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

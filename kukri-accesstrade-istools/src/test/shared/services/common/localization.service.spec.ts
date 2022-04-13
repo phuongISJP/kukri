@@ -41,7 +41,7 @@ describe('LocalizationService Test', () => {
       underTest = localizationService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

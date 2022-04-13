@@ -31,7 +31,7 @@ describe('CryptoService Test', () => {
       expect(actual).toContain(expected);
   });
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

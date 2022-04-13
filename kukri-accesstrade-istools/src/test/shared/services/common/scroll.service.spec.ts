@@ -24,7 +24,7 @@ describe('ScrollService Test', () => {
       underTest.disable();
   }));
 
-  afterEach(() => {
+    afterAll(() => {
       TestBed.resetTestingModule();
   });
 });

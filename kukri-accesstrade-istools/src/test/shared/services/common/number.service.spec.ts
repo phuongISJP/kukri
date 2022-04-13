@@ -14,9 +14,9 @@ describe('NumberService Test', () => {
       underTest = numberService;
   }));
 
-  afterEach(() => {
-      TestBed.resetTestingModule();
-  });
+    afterAll( () => {
+        TestBed.resetTestingModule();
+    } );
 
   it('Method getSignumOf SHOULD return plus sign WHEN given two', () => {
       // given

@@ -27,7 +27,7 @@ describe( 'FieldMappingService Test', () => {
         underTest = fieldMappingService;
     } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

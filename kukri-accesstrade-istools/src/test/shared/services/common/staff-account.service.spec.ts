@@ -24,7 +24,7 @@ describe( 'StaffAccountService Test', () => {
         underTest = staffAccountService;
     } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

@@ -31,7 +31,7 @@ describe( 'MassApprovalService Test', () => {
         underTest = massApprovalService;
     } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

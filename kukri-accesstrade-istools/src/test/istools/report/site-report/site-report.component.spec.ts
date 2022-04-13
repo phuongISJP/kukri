@@ -560,7 +560,7 @@ describe('SiteReportComponent Test', () => {
         return conditions;
     }
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

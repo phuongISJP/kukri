@@ -25,9 +25,9 @@ describe('EmailService Test', () => {
       underTest = emailService;
   }));
 
-  afterEach(() => {
-      TestBed.resetTestingModule();
-  });
+    afterAll( () => {
+        TestBed.resetTestingModule();
+    } );
 
   it('Method findStaffEmail SHOULD return correct data WHEN called', () => {
       // given

@@ -24,7 +24,7 @@ describe('MerchantAccountService Test', () => {
       underTest = merchantAccountService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

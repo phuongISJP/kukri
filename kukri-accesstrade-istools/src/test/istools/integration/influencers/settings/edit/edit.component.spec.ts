@@ -66,7 +66,7 @@ describe( 'Component: EditComponent test', () => {
         expect( underTest.loadSettings ).toHaveBeenCalledWith( campaignId );
     } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 } );

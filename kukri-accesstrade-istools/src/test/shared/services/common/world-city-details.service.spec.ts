@@ -27,7 +27,7 @@ describe('CampaignService Test', () => {
       underTest = worldCityDetailsService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

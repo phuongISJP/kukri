@@ -23,7 +23,7 @@ describe( 'Permission Test', () => {
         underTest = permissionService;
     } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

@@ -758,7 +758,7 @@ describe( 'BaseComponent Test', () => {
         return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

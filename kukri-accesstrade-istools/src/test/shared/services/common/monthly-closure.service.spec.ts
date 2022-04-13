@@ -24,7 +24,7 @@ describe( 'MonthlyClosureService Test', () => {
         underTest = monthlyClosureService;
     } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

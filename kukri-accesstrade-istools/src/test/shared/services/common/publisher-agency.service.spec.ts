@@ -24,7 +24,7 @@ describe('PublisherAgencyService Test', () => {
       underTest = publisherAgencyService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

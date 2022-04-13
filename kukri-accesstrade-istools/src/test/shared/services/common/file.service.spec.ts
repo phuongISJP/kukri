@@ -17,9 +17,9 @@ describe('FileService Test', () => {
       underTest = fileService;
   }));
 
-  afterEach(() => {
-      TestBed.resetTestingModule();
-  });
+    afterAll( () => {
+        TestBed.resetTestingModule();
+    } );
 
   it('Method downloadBinaryFile SHOULD call downloadFile WHEN called', () => {
       // given

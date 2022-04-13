@@ -103,7 +103,7 @@ describe( 'AffiliationMassRestrictionService Test', () => {
         expect( actual ).toEqual( [] );
     });
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

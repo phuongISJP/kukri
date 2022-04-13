@@ -19,7 +19,7 @@ describe('LocalizationService Test', () => {
      localStorage.clear();
   });
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

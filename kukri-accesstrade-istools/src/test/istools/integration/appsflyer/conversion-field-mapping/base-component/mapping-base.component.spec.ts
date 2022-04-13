@@ -286,7 +286,7 @@ describe( 'Component: MappingBaseComponent test', () => {
         expect( actual ).toBe( true );
     });
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 } );

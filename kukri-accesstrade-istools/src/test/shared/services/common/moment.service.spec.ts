@@ -21,7 +21,7 @@ describe('MomentService Test', () => {
       spyOn(underTest, 'getMoment').and.returnValue(now);
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

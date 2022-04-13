@@ -37,7 +37,7 @@ describe('CategoryService Test', () => {
       });
   });
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

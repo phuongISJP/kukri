@@ -38,7 +38,7 @@ describe('EmailTemplateService Test', () => {
         underTest = publisherOnboardingEmailService;
     }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

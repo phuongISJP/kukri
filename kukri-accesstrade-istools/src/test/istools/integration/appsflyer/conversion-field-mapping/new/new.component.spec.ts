@@ -57,7 +57,7 @@ describe( 'Component: NewComponent test', () => {
         expect( underTest.loadCampaignDetails ).toHaveBeenCalled();
     } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 } );

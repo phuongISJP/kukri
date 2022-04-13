@@ -53,9 +53,9 @@ describe('GoogleChartsService Test', () => {
       momentService = momentServiceInjection;
   }));
 
-  afterEach(() => {
-      TestBed.resetTestingModule();
-  });
+    afterAll( () => {
+        TestBed.resetTestingModule();
+    } );
 
   it('Method getTableOptions SHOULD return corect table options WHEN given period comparison is false', () => {
       // given

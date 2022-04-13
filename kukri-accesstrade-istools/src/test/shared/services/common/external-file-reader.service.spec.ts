@@ -27,7 +27,7 @@ describe( 'ExternalFileReaderService Test', () => {
         http = httpInjection;
     }) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

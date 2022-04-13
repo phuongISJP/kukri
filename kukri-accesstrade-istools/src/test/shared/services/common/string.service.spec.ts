@@ -14,7 +14,7 @@ describe('StringService Test', () => {
       underTest = stringService;
   }));
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

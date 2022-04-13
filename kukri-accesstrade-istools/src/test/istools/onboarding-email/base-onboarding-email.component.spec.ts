@@ -384,7 +384,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( underTest.previewIframeHeight ).toBe( expectedHeight );
     } );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 });

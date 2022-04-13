@@ -78,7 +78,7 @@ describe( 'Test Super-SignIn Component: ', () => {
             underTest = new SuperSignInComponent( activatedRoute, router, cryptoService, authService, jwtService );
         } ) );
 
-    afterEach(() => {
+    afterAll(() => {
         TestBed.resetTestingModule();
     });
 

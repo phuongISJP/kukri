@@ -31,7 +31,7 @@ describe('CheckboxNamesPipe Test', () => {
       Assert.assertSame(expected, actual);
   });
 
-  afterEach(() => {
-      TestBed.resetTestingModule();
-  });
+    afterAll( () => {
+        TestBed.resetTestingModule();
+    } );
 });

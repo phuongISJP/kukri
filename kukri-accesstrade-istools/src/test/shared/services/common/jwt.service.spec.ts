@@ -40,8 +40,11 @@ describe( 'JwtService Test', () => {
 
     afterEach(async(() => {
         localStorage.clear();
-        TestBed.resetTestingModule();
     }));
+
+    afterAll( async( () => {
+        TestBed.resetTestingModule();
+    } ) );
 
     it( 'Method loadAuthInfo SHOULD get correct items from localStorage WHEN called', () => {
         // given
