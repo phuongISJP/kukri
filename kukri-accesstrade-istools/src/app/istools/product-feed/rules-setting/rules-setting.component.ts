@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from "@angular/router";
-import { urlRegex } from '../../../shared/constants';
+import { urlPattern } from '../../../shared/constants';
 import { RulesSetting, Url } from '../../../shared/models';
 import { CampaignService, CreativeService } from '../../../shared/services';
 
@@ -94,7 +94,7 @@ export class RulesSettingComponent implements OnInit {
     }
 
     validateUrl( url: string ): boolean {
-        return url != null && url.length < urlLimitLength && new RegExp( urlRegex ).test( url );
+        return url != null && url.length < urlLimitLength && urlPattern.test( url );
     }
 
     updateUrls() {
