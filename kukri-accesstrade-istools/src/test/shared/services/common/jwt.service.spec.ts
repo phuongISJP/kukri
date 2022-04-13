@@ -20,12 +20,12 @@ describe( 'JwtService Test', () => {
     let stringService: StringService;
     let http: MockHttp;
 
-    beforeEach(() => {
+    beforeEach(async(() => {
         TestBed.configureTestingModule( {
             providers: [JwtService, MomentService, StringService,
                 { provide: HttpClient, useValue: new MockHttp() }]
         });
-    });
+    }));
 
     beforeEach( inject( [JwtService, MomentService, StringService, HttpClient], (
         jwtService: JwtService,
@@ -38,13 +38,10 @@ describe( 'JwtService Test', () => {
         underTest = jwtService;
     }) );
 
-    afterEach(() => {
+    afterEach(async(() => {
         localStorage.clear();
-    });
-
-    afterEach(() => {
         TestBed.resetTestingModule();
-    });
+    }));
 
     it( 'Method loadAuthInfo SHOULD get correct items from localStorage WHEN called', () => {
         // given
