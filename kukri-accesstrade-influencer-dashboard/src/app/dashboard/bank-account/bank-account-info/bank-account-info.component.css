@@ -64,3 +64,7 @@ td {
     font-family: 'Roboto-regular';
     font-style: normal;
 }
+
+.max-mob-size {
+    max-width: 720px !important;
+}

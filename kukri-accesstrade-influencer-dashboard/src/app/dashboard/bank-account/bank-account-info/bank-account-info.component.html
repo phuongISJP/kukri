@@ -34,7 +34,7 @@
                   <div class="icon-background">
                     <i class="fa fa-university icon-btn"></i>
                   </div>
-                  <h5 class="font-weight-400 font-size-16 account-text">{{ 'Bank Account' | translate }}</h5>
+                  <h5 class="font-weight-400 font-size-16 account-text" [class.flex-grow-1]="isBankAccountFullFilled">{{ 'Bank Account' | translate }}</h5>
                   <ng-container *ngIf="!isBankAccountFullFilled">
                   	<div class="container-icon flex-grow-1">
 	                    <span class="badge badge-danger badge-pill">!</span>
