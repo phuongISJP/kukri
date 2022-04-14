@@ -223,7 +223,7 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
         // given
-        const token = ['token'];
+        const token = 'token';
         spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
         spyOn( underTest, 'generateToken' ).and.returnValue( token );
 
