@@ -9,6 +9,17 @@ import {
 
 declare const require: any;
 
+let specReporter = new SpecReporter( {
+    spec: {
+        displayStacktrace: true
+    },
+    summary: {
+        displayDuration: false
+    }
+} );
+
+jasmine.getEnv().addReporter( specReporter );
+
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
