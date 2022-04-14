@@ -3,3 +3,4 @@ export * from './home';
 export * from './product';
 export * from './reports';
 export * from './brand';
+export * from './account';

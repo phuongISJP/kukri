@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import {
-    BankAccountInfoComponent,
+    AccountInfoComponent,
     BankAccountService,
     PublisherAccountService,
     BankAccount,
@@ -30,8 +30,8 @@ class MockCountryService {
     getPublisherCountryCode() {}
 }
 
-describe('BankAccountInfoComponent', () => {
-    let underTest: BankAccountInfoComponent;
+describe('AccountInfoComponent', () => {
+    let underTest: AccountInfoComponent;
     const mockLocation: MockLocation = new MockLocation();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockBankAccountService = new MockBankAccountService();
@@ -48,7 +48,7 @@ describe('BankAccountInfoComponent', () => {
  
     beforeEach( inject( [BankAccountService, PublisherAccountService, CountryService],
             (bankAccountService: BankAccountService, publisherAccountService: PublisherAccountService, countryService: CountryService) => {
-        underTest = new BankAccountInfoComponent(bankAccountService, publisherAccountService, countryService);
+        underTest = new AccountInfoComponent(bankAccountService, publisherAccountService, countryService);
     } ) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {

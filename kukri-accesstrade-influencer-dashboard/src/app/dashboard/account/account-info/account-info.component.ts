@@ -6,12 +6,12 @@ import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from 'src/environments/environment';
 
 @Component( {
-    templateUrl: 'bank-account-info.component.html',
-    styleUrls: ['./bank-account-info.component.css', '../bank-account.component.css'],
+    templateUrl: 'account-info.component.html',
+    styleUrls: ['./account-info.component.css', '../../bank-account/bank-account.component.css'],
     encapsulation: ViewEncapsulation.None
 })
 
-export class BankAccountInfoComponent extends BaseComponent {
+export class AccountInfoComponent extends BaseComponent {
     bankAccount: BankAccount;
     account: Account;
     isBankAccountFullFilled: boolean = false;
