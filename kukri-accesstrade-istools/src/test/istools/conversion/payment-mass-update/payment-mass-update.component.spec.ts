@@ -209,7 +209,7 @@ describe( 'PaymentMassUpdateComponent Test', () => {
         // given
         spyOn( underTest, 'updateBase' ).and.stub();
         underTest.selectedCountryCode = 'ID';
-        underTest.today = '2020-07-11';
+        underTest.today = '2020-07-10';
 
         // when
         underTest.update();
