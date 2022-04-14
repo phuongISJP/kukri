@@ -49,6 +49,7 @@ td {
 .account-text {
     margin-bottom: 0px !important;
     padding-left: 10px;
+    font-family: 'Roboto-regular';
 }
 
 .icon-background {
@@ -60,6 +61,6 @@ td {
 }
 
 .account-name {
-  font-family: 'Roboto-regular';
-  font-style: normal;
+    font-family: 'Roboto-regular';
+    font-style: normal;
 }

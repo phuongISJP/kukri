@@ -7,13 +7,13 @@
       </div>
       <div class="col text-center">
         <div class="mt-2 mb-2">
-          <h5 class="font-weight-700 font-size-18 mb-0 text-nowrap account-name">{{account.firstName}} {{account.lastName}}</h5>
+          <h5 class="font-weight-400 font-size-16 mb-0 text-nowrap account-name">{{account.firstName}} {{account.lastName}}</h5>
         </div>
         <div class="mb-2">
-          <span class="text-soft-gray text-nowrap" style="font-size: 14px;"><i class="fa fa-envelope"></i> {{account.email}}</span>
+          <span class="text-soft-gray text-nowrap font-size-14"><i class="fa fa-envelope"></i> {{account.email}}</span>
         </div>
         <div class="mb-2">
-          <span class="text-soft-gray" style="font-size: 14px;"><i class="fa fa-star"></i> Super point</span>
+          <span class="text-soft-gray font-size-14"><i class="fa fa-star"></i> Super point</span>
           <a [href]="superPointPageLink" target="_blank" class="ml-4">
             <span class="text-orangered">{{"View" | translate}}</span>
           </a>
@@ -34,7 +34,7 @@
                   <div class="icon-background">
                     <i class="fa fa-university icon-btn"></i>
                   </div>
-                  <h5 class="font-weight-700 font-size-18 account-text">{{ 'Bank Account' | translate }}</h5>
+                  <h5 class="font-weight-400 font-size-16 account-text">{{ 'Bank Account' | translate }}</h5>
                   <ng-container *ngIf="!isBankAccountFullFilled">
                   	<div class="container-icon flex-grow-1">
 	                    <span class="badge badge-danger badge-pill">!</span>
@@ -47,7 +47,7 @@
                   <div class="icon-background">
                     <i class="fa fa-users icon-btn"></i>
                   </div>
-                  <h5 class="font-weight-700 font-size-18 account-text flex-grow-1">{{ 'Social Media Accounts' | translate }}</h5>
+                  <h5 class="font-weight-400 font-size-16 account-text flex-grow-1">{{ 'Social Media Accounts' | translate }}</h5>
                   <a class="text-dark ti-angle-right font-weight-bold font-size-24"></a>
                 </div>
               </div>
