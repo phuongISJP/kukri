@@ -61,7 +61,7 @@ describe( 'AuthService Test', () => {
         // then
         actual.subscribe( value => {
             expect( value ).not.toBeNull();
-            expect( value ).toBe( "123" );
+            expect( value ).toBe( credentials );
             expect( stringService.hashMd5 ).toHaveBeenCalledWith( password );
             expect( stringService.hashSha256 ).toHaveBeenCalledWith( id + ':' + hashMd5 );
             expect( underTest.authenticate ).toHaveBeenCalledWith( id, hashSha256 );
