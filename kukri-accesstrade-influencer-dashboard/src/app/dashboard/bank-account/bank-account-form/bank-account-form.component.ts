@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input} from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { Location } from '@angular/common';
 import {
@@ -21,6 +21,8 @@ export class BankAccountFormComponent extends BaseComponent {
   bankAccountTypeSelector: Item<number>[] = bankAccountTypes;
   selectedBankAccountType: Item<string> = new Item<string>();
   isBankAccountFullFilled: boolean = false;
+  initialValue: BankAccount= new BankAccount();
+  @Input() page: string;
 
   constructor(private location: Location,
     private bankAccountService: BankAccountService,
@@ -33,7 +35,6 @@ export class BankAccountFormComponent extends BaseComponent {
     forkJoin([this.bankAccountService.getBankAccount(),
     this.bankAccountService.listBank()]
     ).subscribe(data => {
-      console.log(data[1]);
       this.bankAccount = data[0];
       this.bankAccountTypeSelector.forEach(accountType => {
         if (accountType.name == this.bankAccount.accountType) {
@@ -48,6 +49,7 @@ export class BankAccountFormComponent extends BaseComponent {
         }
       }
       this.isBankAccountFullFilled = this.isFullFilled(this.bankAccount);
+      this.initialValue = Object.assign({}, this.bankAccount);
       this.hideLoader();
     },
       error => {
@@ -62,7 +64,6 @@ export class BankAccountFormComponent extends BaseComponent {
   onBankAccountTypeChanged(selectedBankAccountType: Item<string>) {
     this.selectedBankAccountType = selectedBankAccountType;
   }
-
 
   isFullFilled(bankAccount: BankAccount) {
     return !!(bankAccount.bankName && bankAccount.branchName && bankAccount.accountType
@@ -96,5 +97,17 @@ export class BankAccountFormComponent extends BaseComponent {
 
   public back() {
     this.location.back();
+  }
+
+  hasChange() {
+    this.bankAccount.bankId = Number(this.selectedBank.value);
+    this.bankAccount.accountType = this.selectedBankAccountType.name;
+    let haschange = false;
+    Object.keys(this.bankAccount).forEach(key => {
+      if (this.bankAccount[key] != this.initialValue[key]) {
+        haschange = true;
+      }
+    });
+    return haschange;
   }
 }

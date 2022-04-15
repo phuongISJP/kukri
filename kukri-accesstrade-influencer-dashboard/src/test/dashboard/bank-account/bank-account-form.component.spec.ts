@@ -94,7 +94,7 @@ describe('BankAccountFormComponent', () => {
         expect( underTest.selectedBank ).toEqual( expected );
     });
 
-    it( 'Method onBankAccountTypeChanged SHOULD set selectedBankAccountType WHEN called with given parametor', () => {
+    it( 'Method onBankAccountTypeChanged SHOULD set selectedBankAccountType WHEN called with given parameter', () => {
         // given
         const expected = new Item<string>('SAVINGS', '2');
         const currentBankAccountType = new Item<string>('CURRENT', '1');

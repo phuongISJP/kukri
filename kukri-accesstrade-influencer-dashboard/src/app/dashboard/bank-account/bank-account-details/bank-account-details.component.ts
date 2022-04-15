@@ -8,9 +8,11 @@ import { Account, BankAccount, BankAccountService, BaseComponent, CountryService
 export class BankAccountDetailsComponent extends BaseComponent {
   bankAccount: BankAccount;
   account: Account;
+  href: string;
   constructor( private bankAccountService: BankAccountService,
                private publisherAccountService: PublisherAccountService) { 
       super();
+      this.href = '/dashboard/account';
   }
 
   ngOnInit() {

@@ -1,4 +1,4 @@
-<page-title [title]="'Bank Account'"></page-title>
+<page-title [title]="'Bank Account'" [href]="href"></page-title>
 <div class="bank-account-side-form container-fluid h-100 bg-medium-light py-3" *ngIf="account">
     <div class="card tab2-card">
         <div class="card-body">
@@ -9,33 +9,33 @@
                         id="top-profile" role="tabpanel">
                         <div class="mx-3 my-1">
                             <span class="text-muted font-14">{{ 'Bank Name' | translate }}</span>
-                            <h6>{{bankAccount.bankName}}</h6>
+                            <p>{{bankAccount.bankName}}</p>
                         </div>
                         <div class="mx-3 my-1">
                             <span class="text-muted font-14">{{ 'Branch Name' | translate }}</span>
-                            <h6>{{bankAccount.branchName}}</h6>
+                            <p>{{bankAccount.branchName}}</p>
                         </div>
                         <div class="mx-3 my-1">
                             <span class="text-muted font-14">{{ 'Zip Code' | translate }}</span>
-                            <h6>{{bankAccount.zipCode}}</h6>
+                            <p>{{bankAccount.zipCode}}</p>
                         </div>
                         <div class="mx-3 my-1">
                             <span class="text-muted font-14">{{ 'Address' | translate }}</span>
-                            <h6>{{bankAccount.address}}</h6>
+                            <p>{{bankAccount.address}}</p>
                         </div>
                         <div class="line"></div>
                         <div class="mx-3 my-1">
                             <span class="text-muted font-14">{{ 'Account Holder Name' | translate }}</span>
-                            <h6>{{bankAccount.accountHolderName}}</h6>
+                            <p>{{bankAccount.accountHolderName}}</p>
                         </div>
                         <div class="row mx-0">
                             <div class="col-6">
                                 <span class="text-muted font-14">{{ 'Account Type' | translate }}</span>
-                                <h6>{{bankAccount.accountType}}</h6>
+                                <p>{{bankAccount.accountType}}</p>
                             </div>
                             <div class="col-6">
                                 <span class="text-muted font-14">{{ 'Account Number' | translate }}</span>
-                                <h6>{{bankAccount.accountNumber}}</h6>
+                                <p>{{bankAccount.accountNumber}}</p>
                             </div>
                         </div>
                     </div>
