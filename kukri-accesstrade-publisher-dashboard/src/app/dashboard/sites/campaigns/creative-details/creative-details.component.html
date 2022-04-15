@@ -4,9 +4,9 @@
   </div>
 </div>
 <div *ngIf="!isLoading && !isFailed" class="col-md-12">
-  <div class="col-md-8 col-xs-12 mt20">
+  <div class="col-md-8 col-xs-12 mt20 creative-details-block">
     <div class="creative-details">
-      <div class="creative-group-block">
+      <div class="creative-group-name-block col-md-12 col-xs-12">
         <div class="creative-group-name-icon">
           <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
         </div>
@@ -14,32 +14,34 @@
           <label>{{creativeGroup.name}}</label>
         </div>
       </div>
-      <div class="creative-group-block">
-        <div class="creative-group-image">
+      <div class="col-md-12 col-xs-12">
+        <div class="creative-image col-md-4 col-xs-12">
           <img #creativeElement src="{{mainCreative.imageUrl}}">
         </div>
-        <div class="creative-group-details">
-          <div class="creative-group-description-area">
-              <label class="creative-group-description-label">{{creativeGroup.description}}</label>
+        <div class="creative-group-details col-md-8 col-xs-12">
+          <div class="creative-group-description">
+              <label>{{creativeGroup.description}}</label>
           </div>
-          <div class="creative-valid-until-title">
+          <div class="creative-valid-until-title col-md-12 col-xs-12">
               <label>Valid until</label>
           </div>
-          <div class="creative-valid-until">
+          <div class="creative-valid-until col-md-12 col-xs-12">
             <label>Nov 31 2021</label>
           </div>
-          <div class="creative-sizes-title">
-            <label>Sizes</label>
-          </div>
-          <div class="creative-sizes">
-            <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl">
-              <option *ngFor="let creative of creativeGroup.creatives">{{creative.width}} x {{creative.height}}</option>
-            </select>
+          <div class="col-md-12 col-xs-12 creative-sizes-block">
+            <div class="creative-sizes-title col-md-12 col-xs-12">
+              <label>Sizes</label>
+            </div>
+            <div class="creative-sizes col-md-12 col-xs-12">
+              <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl">
+                <option *ngFor="let creative of creativeGroup.creatives">{{creative.width}} x {{creative.height}}</option>
+              </select>
+            </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="creative-links-tab">
+    <div class="col-md-12 col-xs-12 creative-links-tab">
       <app-creative-tabs [creative]="mainCreative" [campaignId]="campaignId"></app-creative-tabs>
     </div>
   </div>

@@ -1,30 +1,28 @@
 <div class="creatives">
-  <div *ngFor="let bannerGroup of bannerGroups; let i = index" class="creative-group">
+  <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
     <div class="creative-group-image mb16">
       <img src="{{selectedCreatives[i].imageUrl}}">
     </div>
     <div class="creative-group-contents mb16">
       <div>
-        <label class="creative-group-title">{{bannerGroup.name}}</label>
+        <label class="creative-group-title">{{creativeGroup.name}}</label>
       </div>
       <div>
-        <label class="creative-group-description">{{bannerGroup.description}}</label>
+        <label class="creative-group-description hidden-xs">{{creativeGroup.description | truncatePipe : 100}}</label>
+        <label class="creative-group-description visible-xs">{{creativeGroup.description | truncatePipe : 20}}</label>
       </div>
       <div class="mt20">
-        <div>
-          <label class="creative-group-sizes-label">Sizes</label>
+        <div class="creative-group-sizes-title">
+          <label>Sizes</label>
         </div>
-        <div>
-          <label class="creative-group-sizes">
-            <span *ngFor="let creative of bannerGroup.creatives; let i = index">{{creative.width}} x {{creative.height}}
-              <span *ngIf="i + 1 != bannerGroup.creatives.length"> · </span>
-            </span>
-          </label>
+        <div class="creative-group-sizes">
+          <label class="hidden-xs">{{creativeGroupSizesForPc[i]}}</label>
+          <label class="visible-xs">{{creativeGroupSizesForMobile[i]}}</label>
         </div>
       </div>
     </div>
     <div class="mb16 icon-area">
-      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/', campaign.id, 'creative', bannerGroup.id, 'affiliateLink']">
+      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/', campaign.id, 'creative', creativeGroup.id, 'affiliateLink']">
         <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
       </a>
     </div>
