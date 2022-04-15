@@ -1,0 +1,80 @@
+.pd0 {
+    padding: 0px;
+}
+
+.mat-tab-list .mat-tab-header .mat-tab-label-container .mat-tab-labels {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 8px 0px 0px;
+    position: static;
+    height: 50px;
+    background: #FFFFFF;
+    flex: none;
+    order: 1;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.mat-tab-labels > .mat-tab-label {
+    min-width: 82px;
+    height: 50px;
+    padding: 16px 14px 14px 16px
+}
+
+.mat-tab-label-content {
+    position: static;
+    width: fit-content;
+    min-width: 50px;
+    height: 20px;
+    left: 16px;
+    top: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #555555;
+    flex: none;
+    order: 1;
+    align-self: flex-start;
+    flex-grow: 0;
+    margin: 0px 4px
+}
+
+.mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar
+    {
+    height: 3px;
+    background: #E91E63;
+}
+
+.mat-tab-label-container {
+    width: 765px;
+}
+
+.mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination {
+    display: none !important;
+}
+
+.mat-tab-label-container {
+    overflow: visible !important;
+}
+
+.mat-tab-header::-webkit-scrollbar {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .mat-tab-label-container {
+        width: 582px;
+    }
+    .mat-tab-list .mat-tab-header .mat-tab-label-container .mat-tab-labels {
+        width: 582px;
+    }
+    .mat-tab-labels>.mat-tab-label {
+        min-width: 50px;
+    }
+    .mat-tab-label-content {
+        min-width: 30px;
+    }
+}

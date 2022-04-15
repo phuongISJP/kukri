@@ -1,0 +1,112 @@
+.creatives {
+    /* margin: 16px; */
+}
+
+.creative-group-contents {
+    width: 100%;
+    margin-left: 8px;
+}
+
+.creative-group {
+    margin: 16px;
+    display: flex;
+
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+}
+
+.creative-group-image img {
+    max-width: 100px;
+    max-height: 100px;
+    width:100px;
+    height:100px;
+}
+
+.creative-group-image {
+    -webkit-box-align:center;
+    -webkit-box-pack:center;
+    display:-webkit-box;
+    width: 100px !important;
+}
+
+.creative-image {
+    object-fit: contain;
+    width: 100px;
+    height: 100px;
+}
+
+.creative-group-title {
+    width: 100%;
+    height: 20px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    margin-bottom: 0px !important;
+}
+
+.creative-group-description {
+    width: 100%;
+    height: 20px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    margin-bottom: 0px !important;
+}
+
+.creative-group-sizes-label {
+    height: 26px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    margin-bottom: 0px !important;
+}
+
+.creative-group-sizes {
+    height: 14px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 14px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    margin-bottom: 0px !important;
+}
+
+.icon-area {
+    padding: 16px;
+}
+
+.creative-link-icon {
+    width: 9px;
+    height: 68px;
+    font-family: 'Ionicons';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 26px;
+    color: #555555;
+    transform: matrix(1, 0, 0, -1, 0, 0);
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+.mb16 {
+    margin-bottom: 16px;
+}
+
+.mt20 {
+    margin-top: 20px;
+}

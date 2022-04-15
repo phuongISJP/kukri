@@ -22,6 +22,7 @@ export class CustomCreativeLinksComponent {
     @Input() customCreative: CustomCreative;
     @Input() isDisplayCreativeLinks: boolean;
     @Input() isNew: boolean = false;
+    @Input() isAffiliateLink: boolean = true;
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
 

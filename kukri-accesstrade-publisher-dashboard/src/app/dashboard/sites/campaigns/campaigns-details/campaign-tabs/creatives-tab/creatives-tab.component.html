@@ -1,1 +1,32 @@
-<p>creatives-tab works!</p>
+<div class="creatives">
+  <div *ngFor="let bannerGroup of bannerGroups; let i = index" class="creative-group">
+    <div class="creative-group-image mb16">
+      <img src="{{selectedCreatives[i].imageUrl}}">
+    </div>
+    <div class="creative-group-contents mb16">
+      <div>
+        <label class="creative-group-title">{{bannerGroup.name}}</label>
+      </div>
+      <div>
+        <label class="creative-group-description">{{bannerGroup.description}}</label>
+      </div>
+      <div class="mt20">
+        <div>
+          <label class="creative-group-sizes-label">Sizes</label>
+        </div>
+        <div>
+          <label class="creative-group-sizes">
+            <span *ngFor="let creative of bannerGroup.creatives; let i = index">{{creative.width}} x {{creative.height}}
+              <span *ngIf="i + 1 != bannerGroup.creatives.length"> · </span>
+            </span>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="mb16 icon-area">
+      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/', campaign.id, 'creative', bannerGroup.id, 'affiliateLink']">
+        <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
+      </a>
+    </div>
+  </div>
+</div>

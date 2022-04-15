@@ -1,0 +1,80 @@
+.creative-affiliated-links {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+
+.creative-affiliated-links div.custom-creative-links {
+    border: 0px !important;
+    margin: 0px !important;
+    width: 100% !important;
+}
+
+
+
+/***************************************/
+
+.creative-quick-link-block {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+
+.pdl-pdr-0 {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+
+.creative-link-title {
+    margin: 16px 16px 8px 16px;
+}
+
+.creative-link-title label {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+
+.creative-quick-link-url-block {
+    margin: 0px 16px 16px 16px;
+}
+
+.creative-quick-link-url {
+}
+
+.creative-quick-url pre {
+    padding: 8px !important;
+}
+
+/*
+.link-copy-icon {
+    margin-left: 6px;
+    padding: 6px !important;
+}
+
+.link-copy-icon i {
+    font-family: 'Ionicons';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 26px;
+}
+*/
+.google-tracking-setting{
+    height: 20px;
+    margin: 16px;
+}
+
+.google-tracking-setting label {
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+}
