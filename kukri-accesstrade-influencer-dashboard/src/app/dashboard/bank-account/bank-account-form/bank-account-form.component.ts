@@ -79,7 +79,7 @@ export class BankAccountFormComponent extends BaseComponent {
       (isBankAccountUpdated: boolean) => {
         this.hideLoader();
         if (isBankAccountUpdated) {
-          this.router.navigate(['/dashboard/account/bank-account/details']);
+          this.router.navigate(['/dashboard/account/bank-account']);
         }
       },
       error => {
