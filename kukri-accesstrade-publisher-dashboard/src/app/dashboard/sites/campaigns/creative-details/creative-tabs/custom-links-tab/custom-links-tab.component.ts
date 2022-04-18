@@ -4,13 +4,10 @@ import {
     OnInit,
     ViewEncapsulation
 } from '@angular/core';
-import { Campaign, ProductFeed } from '../../../../../../shared/models';
-import { CreativeService, SiteService } from '../../../../../../shared/services';
 
 @Component({
     selector: 'app-creative-customize-links-tab',
     templateUrl: './custom-links-tab.component.html',
-    styleUrls: [ './custom-links-tab.component.css' ],
     encapsulation: ViewEncapsulation.None
 })
 export class CustomLinksTabComponent implements OnInit {
@@ -20,10 +17,8 @@ export class CustomLinksTabComponent implements OnInit {
     isLoading: boolean = false;
     isFailed: boolean = false;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
+    constructor(  ) { }
 
     ngOnInit() {
-console.log('CustomLinksTabComponent');
-console.log(this.campaignId);
     }
 }

@@ -8,7 +8,9 @@
     <div class="creative-details">
       <div class="creative-group-name-block col-md-12 col-xs-12">
         <div class="creative-group-name-icon">
-          <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
+          <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/details', campaignId, creativeTabName]">
+            <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
+          </a>
         </div>
         <div class="creative-group-name">
           <label>{{creativeGroup.name}}</label>

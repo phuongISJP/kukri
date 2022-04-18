@@ -12,7 +12,7 @@ import {
     Reward,
     VoucherConditions
 } from '../../../../shared/models';
-import { CampaignService, CreativeService, SiteService } from '../../../../shared/services';
+import { CreativeService, SiteService } from '../../../../shared/services';
 
 @Component({
   selector: 'app-campaigns-details',
@@ -34,17 +34,16 @@ export class CreativeDetailsComponent {
 
     constructor(
         protected route: ActivatedRoute,
-        protected campaignService: CampaignService,
         protected creativeService: CreativeService,
         protected siteService: SiteService ) { }
 
     ngOnInit() {
-console.log('CreativeDetailsComponent');
         this.isLoading = true;
-        this.route.params.subscribe( params => {
-            this.campaignId = params['campaignId'];
-            this.creativeGroupId = params['creativeGroupId'];
-            this.creativeTabName = params['tab'];
+        this.route.params.subscribe( parameters => {
+            this.campaignId = parameters['campaignId'];
+            this.creativeGroupId = parameters['creativeGroupId'];
+            this.creativeTabName = parameters['tab'];
+console.log( this.creativeTabName );
             if ( this.campaignId && this.creativeGroupId && this.creativeTabName ) {
                 this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe( ( creativeGroups: BannerGroup[] ) => {
@@ -52,13 +51,12 @@ console.log('CreativeDetailsComponent');
                         this.creativeGroup = this.creativeGroups.find( creativeGroups => creativeGroups.id == this.creativeGroupId );
                         this.mainCreative = this.creativeGroup.creatives[0];
                         this.isLoading = false;
-console.log(this.campaignId);
-console.log(this.mainCreative);
                     }, error => {
                         this.isFailed = true;
                         this.isLoading = false;
                     });
             }
         });
+
     }
 }

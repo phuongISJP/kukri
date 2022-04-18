@@ -1,6 +1,6 @@
 import {Component, Input, ViewEncapsulation} from '@angular/core';
-import { CustomCreative } from '../../models';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { CustomCreative } from '../../models';
 
 @Component( {
     selector: 'app-custom-creative-links',

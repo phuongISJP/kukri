@@ -22,10 +22,6 @@ export class CreativeTabsComponent {
     constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
     ngOnInit() {
-console.log('CreativeTabsComponent');
-        this.selectedTab = 0;
-console.log(this.creative);
-console.log(this.campaignId);
     }
 
     changeTab(): void {

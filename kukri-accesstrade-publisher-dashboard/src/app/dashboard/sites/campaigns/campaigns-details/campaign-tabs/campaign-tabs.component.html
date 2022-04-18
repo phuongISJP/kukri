@@ -14,7 +14,7 @@
     <div *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
       <mat-tab label="{{'Banners' | translate}}">
       <div class="col-md-12 col-xs-12 pd0">
-        <app-creatives-tab [campaign]="campaign"></app-creatives-tab>
+        <app-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-creatives-tab>
       </div>
       </mat-tab>
     </div>

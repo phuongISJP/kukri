@@ -10,6 +10,7 @@ import { CreativeService, SiteService} from '../../../../../../shared/services';
 export class CreativesTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
+    @Input() campaignStatus: string;
 
     isLoading: boolean = false;
     creativeGroups: BannerGroup[];
@@ -26,6 +27,8 @@ export class CreativesTabComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+console.log('CreativesTabComponent');
+console.log(this.campaignStatus);
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaign.id ).subscribe(
             ( creativeGroups: BannerGroup[] ) => {
                 this.creativeGroups = creativeGroups;
