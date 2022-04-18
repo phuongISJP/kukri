@@ -6,6 +6,7 @@ import {
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting
 } from '@angular/platform-browser-dynamic/testing';
+import { SpecReporter } from "jasmine-spec-reporter";
 
 declare const require: any;
 
