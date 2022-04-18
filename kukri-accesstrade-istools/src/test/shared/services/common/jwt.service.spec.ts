@@ -20,12 +20,12 @@ describe( 'JwtService Test', () => {
     let stringService: StringService;
     let http: MockHttp;
 
-    beforeEach(() => {
+    beforeEach(async(() => {
         TestBed.configureTestingModule( {
             providers: [JwtService, MomentService, StringService,
                 { provide: HttpClient, useValue: new MockHttp() }]
         });
-    });
+    }));
 
     beforeEach( inject( [JwtService, MomentService, StringService, HttpClient], (
         jwtService: JwtService,
@@ -38,9 +38,9 @@ describe( 'JwtService Test', () => {
         underTest = jwtService;
     }) );
 
-    afterEach(() => {
+    afterEach(async(() => {
         localStorage.clear();
-    });
+    }));
 
     it( 'Method loadAuthInfo SHOULD get correct items from localStorage WHEN called', () => {
         // given
@@ -219,7 +219,7 @@ describe( 'JwtService Test', () => {
 
     it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
         // given
-        const token = ['token'];
+        const token = 'token';
         spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
         spyOn( underTest, 'generateToken' ).and.returnValue( token );
 
