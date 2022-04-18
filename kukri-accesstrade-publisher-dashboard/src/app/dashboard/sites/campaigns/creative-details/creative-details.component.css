@@ -75,7 +75,6 @@
 
 .creative-group-description {
     padding: 16px;
-    height: 100px;
 }
 
 .creative-group-description label {
@@ -87,14 +86,15 @@
     letter-spacing: 0.5px;
     color: #555555;
     height: 120px;
-    display: block !important;
-    white-space: pre-line !important;
+    display: inline-block !important;
+    word-wrap: break-word;
 }
 
 .creative-valid-until-title {
     height: 28px;
     padding-left: 16px;
     padding-right: 16px;
+    margin-top: 16px;
 }
 
 .creative-valid-until-title label {

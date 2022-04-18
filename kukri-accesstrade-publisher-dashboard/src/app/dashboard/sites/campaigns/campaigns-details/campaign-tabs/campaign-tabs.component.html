@@ -28,14 +28,14 @@
       </mat-tab>
     </div>
     <div *ngIf="isProductFeedAvailable">
-    <mat-tab label="{{'Product Feed' | translate}}">
+      <mat-tab label="{{'Product Feed' | translate}}">
         <ng-template matTabContent>
-    <div>
+          <div>
             <app-product-feed-tab [campaign]="campaign"></app-product-feed-tab>
-    </div>
+          </div>
         </ng-template>
-    </mat-tab>
-   </div>
-   </div>
+      </mat-tab>
+    </div>
+    </div>
   </mat-tab-group>
 </div>

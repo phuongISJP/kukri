@@ -1,7 +1,5 @@
-import { Component, ViewEncapsulation, Input  } from '@angular/core';
+import { Component, Input, ViewEncapsulation  } from '@angular/core';
 import { Banner, Campaign } from '../../../../../shared/models';
-import { affiliationStatus, campaignTab, customCreativeTabName } from '../../../../../shared/constants';
-import { CreativeService, SiteService } from 'src/app/shared';
 
 @Component({
   selector: 'app-creative-tabs',
@@ -14,12 +12,7 @@ export class CreativeTabsComponent {
     @Input() creative: Banner;
     @Input() campaignId: number;
 
-    selectedTabName = '';
-    selectedTab: number = 0;
-    customCreativeTabName = '';
-    affiliationStatuses: any = affiliationStatus;
-
-    constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
+    constructor() { }
 
     ngOnInit() {
     }

@@ -8,7 +8,7 @@
     <div class="creative-details">
       <div class="creative-group-name-block col-md-12 col-xs-12">
         <div class="creative-group-name-icon">
-          <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/details', campaignId, creativeTabName]">
+          <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
             <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
           </a>
         </div>
@@ -21,18 +21,22 @@
           <img #creativeElement src="{{mainCreative.imageUrl}}">
         </div>
         <div class="creative-group-details col-md-8 col-xs-12">
-          <div class="creative-group-description">
-              <label>{{creativeGroup.description}}</label>
+          <div class="creative-group-description hidden-xs">
+              <label>{{creativeGroup.description | truncatePipe : 450}}</label>
           </div>
+          <div class="creative-group-description visible-xs">
+              <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
+          </div>
+          
           <div class="creative-valid-until-title col-md-12 col-xs-12">
-              <label>Valid until</label>
+              <label>{{'Valid until' | translate}}</label>
           </div>
           <div class="creative-valid-until col-md-12 col-xs-12">
             <label>Nov 31 2021</label>
           </div>
           <div class="col-md-12 col-xs-12 creative-sizes-block">
             <div class="creative-sizes-title col-md-12 col-xs-12">
-              <label>Sizes</label>
+              <label>{{'Sizes' | translate}}</label>
             </div>
             <div class="creative-sizes col-md-12 col-xs-12">
               <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl">

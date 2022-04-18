@@ -30,7 +30,6 @@ export class AffiliateLinksTabComponent implements OnInit {
         this.creativeService.getQuickLink( this.siteService.getCurrentSiteId(), this.campaignId )
             .subscribe( ( quickLink: QuickLink ) => {
                 this.createCustomCreative( this.creative, quickLink.affiliateLink );
-                // this.creativeBoxWidth = 800;
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;

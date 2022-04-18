@@ -14,9 +14,6 @@ export class CustomLinksTabComponent implements OnInit {
 
     @Input() campaignId: number;
 
-    isLoading: boolean = false;
-    isFailed: boolean = false;
-
     constructor(  ) { }
 
     ngOnInit() {

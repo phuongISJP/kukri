@@ -30,8 +30,8 @@ describe( 'CreativeDetailsComponent Test', () => {
     const campaignId: number = 111;
     const siteId: number = 2222;
     const creativeGroupId: number = 33;
-    const creativeTabName = 'tab';
-    const urlParameters = { 'campaignId': campaignId, 'creativeGroupId': creativeGroupId, 'tab': creativeTabName };
+    const campaignStatus = 'Affiliated';
+    const urlParameters = { 'campaignId': campaignId, 'creativeGroupId': creativeGroupId, 'campaignStatus': campaignStatus };
 
     beforeEach( () => {
         TestBed.configureTestingModule({

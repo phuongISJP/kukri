@@ -5,7 +5,8 @@
     </div>
     <div class="creative-group-contents mb16">
       <div>
-        <label class="creative-group-title">{{creativeGroup.name}}</label>
+        <label class="creative-group-title hidden-xs">{{creativeGroup.name}}</label>
+        <label class="creative-group-title visible-xs">{{creativeGroup.name | truncatePipe : 25}}</label>
       </div>
       <div>
         <label class="creative-group-description hidden-xs">{{creativeGroup.description | truncatePipe : 100}}</label>

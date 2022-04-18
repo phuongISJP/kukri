@@ -1,17 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { affiliationStatus, campaignTabName, rewardType } from '../../../../shared/constants';
-import {
-    Banner,
-    BannerGroup,
-    Campaign,
-    CreativeLinks,
-    Item,
-    ItemGroup,
-    Reward,
-    VoucherConditions
-} from '../../../../shared/models';
+import { Banner, BannerGroup } from '../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../shared/services';
 
 @Component({
@@ -26,7 +15,7 @@ export class CreativeDetailsComponent {
 
     campaignId: number;
     creativeGroupId: number;
-    creativeTabName: string = '';
+    campaignStatus: string = '';
 
     creativeGroup: BannerGroup;
     creativeGroups: BannerGroup[];
@@ -42,9 +31,8 @@ export class CreativeDetailsComponent {
         this.route.params.subscribe( parameters => {
             this.campaignId = parameters['campaignId'];
             this.creativeGroupId = parameters['creativeGroupId'];
-            this.creativeTabName = parameters['tab'];
-console.log( this.creativeTabName );
-            if ( this.campaignId && this.creativeGroupId && this.creativeTabName ) {
+            this.campaignStatus = parameters['campaignStatus'];
+            if ( this.campaignId && this.creativeGroupId && this.campaignStatus ) {
                 this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe( ( creativeGroups: BannerGroup[] ) => {
                         this.creativeGroups = creativeGroups;
