@@ -30,6 +30,9 @@ export class ReportService {
         if ( conditions.toDate ) {
             parameters.push( `toDate=${this.createDateParameterForDays( conditions.toDate, zoneId)}` );
         }
+        if ( conditions.siteId != '0' ) {
+            parameters.push( `siteId=${conditions.siteId}` );
+        }
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/grouped-by-transaction?${parameters.join( apiParamSeparator )}`);
     }
