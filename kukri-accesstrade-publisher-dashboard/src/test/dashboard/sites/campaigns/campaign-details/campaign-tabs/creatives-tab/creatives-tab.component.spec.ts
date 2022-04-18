@@ -23,7 +23,7 @@ describe( 'CreativesTabComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const campaignId: number = 111;
     const siteId: number = 2222;
-    const creativeImageSizeMaxLengthForMobileDisplay: number = 2;
+    const creativeImageSizeMaxLengthForMobileDisplay: number = 1;
     const creativeImageSizeMaxLengthForPcDisplay: number = 10;
 
     beforeEach( () => {

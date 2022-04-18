@@ -18,7 +18,7 @@ export class CreativesTabComponent implements OnInit {
     creativeGroupSizes: string[] = [];
     creativeGroupSizesForPc: string[] = [];
     creativeGroupSizesForMobile: string[] = [];
-    creativeImageSizeMaxLengthForMobileDisplay: number = 2;
+    creativeImageSizeMaxLengthForMobileDisplay: number = 1;
     creativeImageSizeMaxLengthForPcDisplay: number = 10;
 
     constructor(
