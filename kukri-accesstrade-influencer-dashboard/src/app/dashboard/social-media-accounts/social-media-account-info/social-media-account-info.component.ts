@@ -11,6 +11,7 @@ export class SocialMediaAccountInfoComponent extends CommonComponent {
   titlePage = 'Social Media Accounts';
   page = 'info';
   sites: Site[];
+  backHref: string = '/dashboard/account';
 
   constructor(protected siteService: SiteService,
     protected router: Router) {

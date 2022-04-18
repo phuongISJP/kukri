@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs-compat/observable/forkJoin';
-import { CategoryService, Item, ItemGroup, Site, SiteService, socialMediaType, SOCIAL_MEDIA_TYPE_URL } from 'src/app/shared';
+import { CategoryService, Item, ItemGroup, SiteService } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({
