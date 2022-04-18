@@ -71,10 +71,6 @@ describe('ReportService Test', () => {
         checkboxNamesPipe = checkboxNamesPipeInjection;
     }));
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
   it('Method encodeURIComponent SHOULD return encoded string WHEN called', () => {
       // given
       const zonedDateTime = '2018-08-01T00:00:00+07:00';

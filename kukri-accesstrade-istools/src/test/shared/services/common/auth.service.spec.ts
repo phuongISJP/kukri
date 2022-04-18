@@ -177,7 +177,4 @@ describe( 'AuthService Test', () => {
         expect( localStorage.getItem( secretKey ) ).toBeNull();
     });
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });

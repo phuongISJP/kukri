@@ -42,10 +42,6 @@ describe( 'JwtService Test', () => {
         localStorage.clear();
     }));
 
-    afterAll( async( () => {
-        TestBed.resetTestingModule();
-    } ) );
-
     it( 'Method loadAuthInfo SHOULD get correct items from localStorage WHEN called', () => {
         // given
         const userUid = 'userUid';

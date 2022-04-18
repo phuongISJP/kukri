@@ -360,7 +360,4 @@ describe('CampaignService Test', () => {
     return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit, currencyCode );
   }
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });

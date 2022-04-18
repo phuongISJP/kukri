@@ -24,10 +24,6 @@ describe( 'MonthlyClosureService Test', () => {
         underTest = monthlyClosureService;
     } ) );
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
     it( 'Method getClosedMonths SHOULD return correct closedMonths WHEN called', () => {
         // given
         const expected: ClosureTargetMonth[] = [{ countryCode: "ID", targetMonth: "2019-01" }, { countryCode: "MY", targetMonth: "2019-06" }];

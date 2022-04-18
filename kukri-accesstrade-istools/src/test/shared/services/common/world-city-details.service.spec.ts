@@ -27,10 +27,6 @@ describe('CampaignService Test', () => {
       underTest = worldCityDetailsService;
   }));
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
   it('Method getWorldCitiesAndCountries SHOULD return correct data WHEN called', () => {
         // given
         const city : string = 'kyo';

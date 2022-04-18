@@ -137,7 +137,4 @@ describe('CustomErrorHandlerService Test', () => {
       });
   });
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });

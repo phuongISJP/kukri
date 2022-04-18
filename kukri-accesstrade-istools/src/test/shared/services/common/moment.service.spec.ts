@@ -21,10 +21,6 @@ describe('MomentService Test', () => {
       spyOn(underTest, 'getMoment').and.returnValue(now);
   }));
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
   it('Method getUnixTimeInSeconds SHOULD return correct unix time WHEN called', () => {
       // given
       const expected = now.unix();

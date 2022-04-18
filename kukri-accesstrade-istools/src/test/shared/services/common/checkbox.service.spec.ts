@@ -30,7 +30,4 @@ describe('CheckboxService Test', () => {
       expect(actual[2]).toEqual(new Checkbox('c', false));
   });
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });

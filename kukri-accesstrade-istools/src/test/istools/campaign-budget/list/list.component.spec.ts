@@ -353,8 +353,4 @@ describe( 'ListComponent Test', () => {
     function createCampaignBudget( budgetId: number ): CampaignBudget {
         return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });

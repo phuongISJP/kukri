@@ -24,10 +24,6 @@ describe('MerchantAccountService Test', () => {
       underTest = merchantAccountService;
   }));
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
   it('Method getMerchantAccounts SHOULD return correct data WHEN called', () => {
       // given
       const keyword = 'accesstrade';

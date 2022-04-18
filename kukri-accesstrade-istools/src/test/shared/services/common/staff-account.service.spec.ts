@@ -24,10 +24,6 @@ describe( 'StaffAccountService Test', () => {
         underTest = staffAccountService;
     } ) );
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
     it( 'Method getEmail SHOULD return login staff email WHEN called', () => {
         // given
         const expected = 'staff@accesstrade.com';

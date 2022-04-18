@@ -144,7 +144,4 @@ describe('MultilineNumberValidatorDirective Test', () => {
       Assert.assertSame(expected, actual);
   });
 
-  afterAll(() => {
-      TestBed.resetTestingModule();
-  });
 });

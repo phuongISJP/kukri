@@ -622,7 +622,4 @@ describe( 'ApiService Test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });

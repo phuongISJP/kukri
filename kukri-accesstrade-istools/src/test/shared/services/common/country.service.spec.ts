@@ -80,7 +80,4 @@ describe( 'CheckboxService Test', () => {
         )
     } );
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

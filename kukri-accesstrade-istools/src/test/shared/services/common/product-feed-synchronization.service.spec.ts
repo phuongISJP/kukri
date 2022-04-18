@@ -26,10 +26,6 @@ describe('ProductFeedSynchronizationService Test', () => {
       underTest = productFeedSynchronizationService;
   }));
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
   it('Method synchronizeProductFeed SHOULD return correct data WHEN called', () => {
       // given
       const expected = 200;
