@@ -136,5 +136,4 @@ describe('CustomErrorHandlerService Test', () => {
           expect(value).toBe(400);
       });
   });
-
 });

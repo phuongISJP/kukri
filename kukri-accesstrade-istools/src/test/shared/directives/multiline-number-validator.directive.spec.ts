@@ -143,5 +143,4 @@ describe('MultilineNumberValidatorDirective Test', () => {
       // then
       Assert.assertSame(expected, actual);
   });
-
 });

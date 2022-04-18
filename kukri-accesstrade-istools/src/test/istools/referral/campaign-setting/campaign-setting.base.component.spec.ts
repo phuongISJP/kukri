@@ -9,7 +9,6 @@ import {
     ReferralCampaignSettingModel
 } from "../../../../app/shared/";
 import { CampaignSettingBaseComponent } from "../../../../app/istools/referral/campaign-setting/campaign-setting.base.component";
-import { Error } from "tslint/lib/error";
 import { HttpErrorResponse } from "@angular/common/http";
 import {
     CampaignResultDetailModel,
@@ -464,5 +463,4 @@ describe( 'CampaignSettingBaseComponent test', () => {
         // then
         expect( expectedCampaignResultDetails ).toEqual( actual );
     } );
-
 } );

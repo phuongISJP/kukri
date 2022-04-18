@@ -36,5 +36,4 @@ describe('CategoryService Test', () => {
           expect(value).toBe(expected);
       });
   });
-
 });

@@ -30,5 +30,4 @@ describe('CheckboxNamesPipe Test', () => {
       // then
       Assert.assertSame(expected, actual);
   });
-
 });

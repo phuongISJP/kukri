@@ -383,4 +383,5 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         // then
         expect( underTest.previewIframeHeight ).toBe( expectedHeight );
     } );
+
 });

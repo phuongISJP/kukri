@@ -29,5 +29,4 @@ describe('CheckboxService Test', () => {
       expect(actual[1]).toEqual(new Checkbox('b', false));
       expect(actual[2]).toEqual(new Checkbox('c', false));
   });
-
 });

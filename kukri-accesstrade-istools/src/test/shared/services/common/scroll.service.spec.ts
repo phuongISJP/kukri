@@ -23,5 +23,4 @@ describe('ScrollService Test', () => {
       // when
       underTest.disable();
   }));
-
 });

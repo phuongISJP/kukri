@@ -11,8 +11,6 @@ import {
     PermissionService
 } from '../../../../app/shared/services/';
 import { BaseComponent } from 'src/app/istools/campaign-budget/base-component';
-import { Response, ResponseOptions } from "@angular/http";
-
 
 class MockActivatedRoute {
     params: Observable<Params> = null;
@@ -757,5 +755,4 @@ describe( 'BaseComponent Test', () => {
     function createCampaignBudget( name:string, cap:number, status:string, emailSenderLimit:number ): CampaignBudget {
         return new CampaignBudget( budgetId, name, month, type, cap, progress, status, emailSenderLimit, currencyCode );
     }
-
 });

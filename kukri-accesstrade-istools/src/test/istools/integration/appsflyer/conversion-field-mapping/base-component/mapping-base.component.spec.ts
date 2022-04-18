@@ -285,7 +285,6 @@ describe( 'Component: MappingBaseComponent test', () => {
         // then
         expect( actual ).toBe( true );
     });
-
 } );
 
 function assertFieldMappingSetting( settingItem: CampaignConversionFieldMappingItem, expectedValue: string, expectedIsSplit: boolean, expectedSeparator: string, expectedTargetIndex: number ): void {

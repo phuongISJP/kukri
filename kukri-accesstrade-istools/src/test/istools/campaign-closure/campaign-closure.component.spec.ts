@@ -393,5 +393,4 @@ describe( 'CampaignClosureComponent Test', () => {
         // then
         expect( underTest.statusToChange ).toBe( statusToChanges.finish );
     } );
-
 } );
