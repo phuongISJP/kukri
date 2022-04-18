@@ -382,6 +382,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.stub();
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.stub();
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
         spyOn( underTest, "isMonthlyConditions" ).and.returnValue( false );
 
         // when
@@ -418,6 +419,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
         spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
 
         // when
@@ -454,6 +456,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
         spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
 
         // when

@@ -42,3 +42,4 @@ export const statesBoolean = [
 ];
 
 export const urlRegex = '^(https?://)[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]';
+export const urlPattern: RegExp = new RegExp( urlRegex );
