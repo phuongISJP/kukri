@@ -63,6 +63,9 @@ class MockCampaignClosureService {
     getPendingForMerchantPaymentConfigurations(): Observable<any> {
         return null;
     }
+    asyncExport(conditions: CampaignClosureConditions): Observable<any>{
+        return null;
+    }
 };
 
 class MockItemValuesPipe {
@@ -392,5 +395,114 @@ describe( 'CampaignClosureComponent Test', () => {
 
         // then
         expect( underTest.statusToChange ).toBe( statusToChanges.finish );
+    } );
+
+    it( 'Method showDownloadConfirmationPopup SHOULD set correct data WHEN called', () => {
+        // given
+        const email = 'email';
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
+        spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
+        spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
+        spyOn( underTest, 'processError' ).and.stub();
+
+        // when
+        underTest.showDownloadConfirmationPopup();
+
+        // then
+        expect( underTest.setDownloadConfirmationPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.email ).toEqual( email );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBeTruthy();
+        expect( underTest.setEmailUpdatePopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.processError ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method showDownloadConfirmationPopup SHOULD set email update popup configuration WHEN can not find the given email', () => {
+        // given
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( undefined ) );
+        spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
+        spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
+        spyOn( underTest, 'processError' ).and.stub();
+
+        // when
+        underTest.showDownloadConfirmationPopup();
+
+        // then
+        
+        expect( underTest.email ).toEqual( undefined );
+        expect( underTest.setEmailUpdatePopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.isShowDownloadConfirmationPopup ).toBeFalsy();
+        expect( underTest.setDownloadConfirmationPopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.processError ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method showDownloadConfirmationPopup SHOULD handle error WHEN can not call getEmail', () => {
+        // given
+        spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( "" ) );
+        spyOn( underTest, 'setDownloadConfirmationPopupConfiguration' ).and.stub();
+        spyOn( underTest, 'setEmailUpdatePopupConfiguration' ).and.stub();
+        spyOn( underTest, 'processError' ).and.stub();
+
+        // when
+        underTest.showDownloadConfirmationPopup();
+
+        // then
+        expect( underTest.email ).toEqual( undefined );
+        expect( underTest.isShowDownloadConfirmationPopup ).toBeFalsy();
+        expect( underTest.setEmailUpdatePopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.setDownloadConfirmationPopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.processError ).toHaveBeenCalled();
+    } );
+
+    it( 'Method confirmDownloadProcess SHOULD set correct data and show download process information popup WHEN called', () => {
+        // given
+        spyOn( underTest, 'prepareDownloadConditions' ).and.stub();
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+        spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
+        spyOn( mockCampaignClosureService, 'asyncExport' ).and.returnValue( of( 200 ) );
+
+        // when
+        underTest.confirmDownloadProcess( true );
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
+        expect( underTest.setDownloadFailPopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.prepareDownloadConditions ).toHaveBeenCalled();
+    } );
+
+    it( 'Method confirmDownloadProcess SHOULD set correct data and show download fail popup WHEN can not call asyncExport ', () => {
+        // given
+        spyOn( underTest, 'prepareDownloadConditions' ).and.stub();
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+        spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
+        spyOn( mockCampaignClosureService, 'asyncExport' ).and.returnValue( throwError( "" ) );
+
+        // when
+        underTest.confirmDownloadProcess( true );
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
+        expect( underTest.prepareDownloadConditions ).toHaveBeenCalled();
+    } );
+
+    it( 'Method confirmDownloadProcess SHOULD set correct data and does not call asyncExport WHEN given isConffirmed is false  ', () => {
+        // given
+        spyOn( underTest, 'prepareDownloadConditions' ).and.stub();
+        spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
+        spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
+        spyOn( mockCampaignClosureService, 'asyncExport' ).and.stub();
+
+        // when
+        underTest.confirmDownloadProcess( false );
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isShowDownloadConfirmationPopup  ).toBeFalsy();
+        expect( underTest.prepareDownloadConditions ).not.toHaveBeenCalled();
+        expect( mockCampaignClosureService.asyncExport ).not.toHaveBeenCalled();
+        expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.setDownloadFailPopupConfiguration ).not.toHaveBeenCalled();
     } );
 } );

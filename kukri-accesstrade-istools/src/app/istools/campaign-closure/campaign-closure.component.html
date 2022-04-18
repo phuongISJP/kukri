@@ -95,8 +95,9 @@
         <div class="row">
           <div class="form-group control-label">
             <div class="col-md-8">
-              <button class="btn btn-success" type="button"
-                (click)="search()">{{"Search" | translate}}</button>
+              <button class="btn btn-success" type="button" (click)="showDownloadConfirmationPopup()" [disabled]="campaignIds.invalid">
+                {{"Download" | translate}}</button>
+              <button class="btn btn-success btn-search" type="button" (click)="search()">{{"Search" | translate}}</button>
             </div>
           </div>
         </div>
@@ -314,5 +315,13 @@
   [popupConfiguration]="emailCheckPopupConfiguration" 
   (confirmPopup)="closeEmailCheckPopup()" 
   [isVisible]="isShowEmailCheckPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)"
+  [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadInformationPopupConfiguration"
+  (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()"
+  [isVisible]="isShowDownloadFailPopup"></at-popup>
+<at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()"
+  [isVisible]="isShowEmailUpdatePopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
 <loader [isLoaderVisible]="isCampaignClosureSummaryLoading"></loader>
