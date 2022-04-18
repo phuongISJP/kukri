@@ -67,5 +67,4 @@ describe( 'Component: NewComponent test', () => {
         // then
         expect( underTest.ngOnInit ).toHaveBeenCalled();
     });
-
  });

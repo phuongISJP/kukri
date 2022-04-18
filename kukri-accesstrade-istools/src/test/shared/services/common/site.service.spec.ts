@@ -24,7 +24,6 @@ describe('SiteService Test', () => {
       underTest = siteService;
   }));
 
-
   it('Method getSites SHOULD return correct data WHEN called', () => {
       // given
       const keyword = 'accesstrade';
