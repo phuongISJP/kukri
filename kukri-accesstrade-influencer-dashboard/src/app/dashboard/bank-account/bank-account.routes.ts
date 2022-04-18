@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { BankAccountComponent } from './bank-account.component';
-import { BankAccountInfoComponent } from './bank-account-info/bank-account-info.component';
+import { NewBankAccountComponent } from './new-bank-account/new-bank-account.component';
 import { BankAccountEditorComponent } from './bank-account-editor/bank-account-editor.component';
 import { BankAccountDetailsComponent } from './bank-account-details/bank-account-details.component';
 
@@ -10,8 +10,8 @@ export const BankAccountRoutes: Routes = [
         component: BankAccountComponent,
         children: [
             {
-                path: '',
-                component: BankAccountInfoComponent,
+                path: 'new',
+                component: NewBankAccountComponent,
                 pathMatch: 'full'
             },
             {
@@ -20,7 +20,7 @@ export const BankAccountRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'details',
+                path: '',
                 component: BankAccountDetailsComponent,
                 pathMatch: 'full'
             }

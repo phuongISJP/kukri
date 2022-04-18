@@ -1,27 +1,30 @@
 <div class="container-fluid bank-account-side-form bg-white height-100 py-3">
-    <alert *ngIf="!isBankAccountFullFilled" [alertClassName]="'alert-warning border-radius-5'"
-        messages="{{'Required for payment' | translate}}"></alert>
     <div class="col-12 px-0 mb-3">
         <single-selector name="bank" [placeholder]="'Bank Name'" [selectedItem]="selectedBank" [items]="bankSelector"
             (onItemChanged)="onBankChanged($event)"></single-selector>
-        <p *ngIf="!selectedBank.name" class="required-text text-left">{{"Required" | translate}}</p>
     </div>
     <div class="col-12 px-0 mb-3">
         <input type="text" class="form-control border-radius-20 height-input-text" name="branchName"
             [(ngModel)]="bankAccount.branchName" #branchName="ngModel" placeholder="{{'Branch Name' | translate}}"
-            [class.has-error]="branchName.invalid" required>
-        <p *ngIf="branchName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+            [class.has-error]="branchName.invalid && (branchName.dirty || branchName.touched) && branchName.errors?.required" required>
+        <div *ngIf="branchName.invalid && (branchName.dirty || branchName.touched)">
+            <p *ngIf="branchName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+        </div>
     </div>
     <div class="col-12 px-0 mb-3">
         <input type="text" class="form-control border-radius-20 height-input-text" maxlength="10"
             name="zipCode" [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" placeholder="{{'Zip Code' | translate}}"
-            [class.has-error]="zipCode.invalid" required>
-        <p *ngIf="zipCode.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+            [class.has-error]="zipCode.invalid && (zipCode.dirty || zipCode.touched) && zipCode.errors?.required" required>
+        <div *ngIf="zipCode.invalid && (zipCode.dirty || zipCode.touched)">
+            <p *ngIf="zipCode.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+        </div>
     </div>
     <div class="col-12 px-0 mb-3">
         <input type="text" class="form-control border-radius-20 height-input-text" maxlength="512" name="address"
-            [(ngModel)]="bankAccount.address" #address="ngModel" [class.has-error]="address.invalid" placeholder="{{'Address' | translate}}" required>
-        <p *ngIf="address.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+            [(ngModel)]="bankAccount.address" #address="ngModel" [class.has-error]="address.invalid && (address.dirty || address.touched) && address.errors?.required" placeholder="{{'Address' | translate}}" required>
+        <div *ngIf="address.invalid && (address.dirty || address.touched)">
+            <p *ngIf="address.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+        </div>
     </div>
     <div class="col-12 px-0 mb-3">
         <single-selector name="bankType" [selectedItem]="selectedBankAccountType" [items]="bankAccountTypeSelector"
@@ -31,14 +34,18 @@
     <div class="col-12 px-0 mb-3">
         <input type="text" class="form-control border-radius-20 height-input-text" name="accountHolderName"
             [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel"
-            [class.has-error]="accountHolderName.invalid" placeholder="{{'Account Holder Name' | translate}}" required>
-        <p *ngIf="accountHolderName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+            [class.has-error]="accountHolderName.invalid && (accountHolderName.dirty || accountHolderName.touched) && accountHolderName.errors?.required" placeholder="{{'Account Holder Name' | translate}}" required>
+        <div *ngIf="accountHolderName.invalid && (accountHolderName.dirty || accountHolderName.touched)">
+            <p *ngIf="accountHolderName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+        </div>
     </div>
     <div class="col-12 px-0 mb-3">
         <input type="text" class="form-control border-radius-20 height-input-text" name="accountNumber"
             [(ngModel)]="bankAccount.accountNumber" #accountNumber="ngModel"
-            [class.has-error]="accountNumber.invalid" placeholder="{{'Account Number' | translate}}" required>
-        <p *ngIf="accountNumber.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+            [class.has-error]="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched) && accountNumber.errors?.required" placeholder="{{'Account Number' | translate}}" required>
+        <div *ngIf="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched)">
+            <p *ngIf="accountNumber.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
+        </div>
     </div>
 </div>
 <ng-container *ngIf="page =='edit'">
