@@ -70,8 +70,4 @@ describe( 'Component: NewComponent test', () => {
         expect( underTest.loadCampaignParameter ).toHaveBeenCalled();
         expect( underTest.loadSettings ).toHaveBeenCalledWith( campaignId );
     } );
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

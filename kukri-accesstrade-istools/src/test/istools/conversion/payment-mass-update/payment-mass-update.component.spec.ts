@@ -255,8 +255,4 @@ describe( 'PaymentMassUpdateComponent Test', () => {
         expect( underTest.today ).toBe('2020-07-13');
         expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalled();
     });
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

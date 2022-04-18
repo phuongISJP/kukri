@@ -483,8 +483,4 @@ describe( 'Edit Component test', () => {
         // then
         expect( actual ).toBeFalsy();
     } );
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

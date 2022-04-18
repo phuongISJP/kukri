@@ -65,8 +65,4 @@ describe( 'Component: EditComponent test', () => {
         expect( underTest.loadCampaignParameter ).toHaveBeenCalled();
         expect( underTest.loadSettings ).toHaveBeenCalledWith( campaignId );
     } );
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

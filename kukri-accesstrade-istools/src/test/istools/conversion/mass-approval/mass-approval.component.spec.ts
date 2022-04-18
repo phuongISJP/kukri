@@ -358,8 +358,4 @@ describe( 'MassApprovalComponent Test', () => {
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
         expect( underTest.updateFailPopupConfiguration.message ).toBe( localizedString );
     } );
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

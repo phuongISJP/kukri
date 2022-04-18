@@ -748,7 +748,4 @@ describe( 'ConversionReportComponent Test', () => {
         expect( underTest.conditions.selectedSites ).toBe( '4' );
     }
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

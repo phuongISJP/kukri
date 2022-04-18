@@ -640,8 +640,4 @@ describe('CampaignReportComponent Test', () => {
       expect( underTest.conditions.selectedCampaignStatuses ).toBe( underTest.campaignStatuses );
       expect( underTest.conditions.selectedStatuses ).toBe( underTest.conversionStatuses );
   }
-
-    afterAll(() => {
-      TestBed.resetTestingModule();
-  });
 });

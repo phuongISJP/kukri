@@ -27,10 +27,6 @@ describe( 'FieldMappingService Test', () => {
         underTest = fieldMappingService;
     } ) );
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
     it( 'Method getFieldMappings SHOULD return correct data WHEN called', () => {
         // given
         const expected = "data";

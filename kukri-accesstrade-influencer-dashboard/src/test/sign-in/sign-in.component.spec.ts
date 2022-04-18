@@ -544,8 +544,4 @@ describe( 'SignInComponent Test', () => {
         //then
         expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
     } );
-
-    afterEach(() => {
-        TestBed.resetTestingModule();
-    } );
 } );

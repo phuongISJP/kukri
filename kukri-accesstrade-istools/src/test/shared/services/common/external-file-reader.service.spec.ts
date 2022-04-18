@@ -27,10 +27,6 @@ describe( 'ExternalFileReaderService Test', () => {
         http = httpInjection;
     }) );
 
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
-
     it( 'Method read SHOULD work correctly WHEN no error occurs', () => {
         // given
         const path = 'path';

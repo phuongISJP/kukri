@@ -123,8 +123,4 @@ describe( 'CampaignSettingComponent test', () => {
         expect( underTest.componentReference.setCampaignReferralSetting ).toHaveBeenCalled();
         expect( underTest.componentReference.extractRefereeActions ).toHaveBeenCalled();
     } );
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 } );

@@ -102,8 +102,4 @@ describe( 'AffiliationMassRestrictionService Test', () => {
         // then
         expect( actual ).toEqual( [] );
     });
-
-    afterAll(() => {
-        TestBed.resetTestingModule();
-    });
 });
