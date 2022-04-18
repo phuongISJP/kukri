@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { Item, Site, totalFollowerLevels } from 'src/app/shared';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Site, SiteService, totalFollowerLevels } from 'src/app/shared';
 import { PopupConfiguration } from 'src/app/shared/models/popup';
 import { Location } from '@angular/common';
 
@@ -11,26 +11,52 @@ import { Location } from '@angular/common';
 export class SocialMediaAccountDetailsComponent implements OnInit {
   titlePage: string;
   page = 'details';
-  readonly site: Site = new Site();
+  backHref: string = '/dashboard/account/social-media-accounts';
+  site: Site = new Site();
   showDeleteAccountPopup: boolean = false;
   deleteAccountPopupConfiguration = new PopupConfiguration();
-  isLoading = false;
+  isLoading: boolean = false;
+  isFailed: boolean = false;
+  isDeletionFailed: boolean = false;
   totalFollowers: string = "";
-  constructor(private router: Router, private location: Location) {
+  currentSiteId: number;
 
+  constructor(private router: Router,
+    private location: Location,
+    private siteService: SiteService,
+    private route: ActivatedRoute) {
   }
+
   ngOnInit() {
-    this.site.id = 1;
-    this.site.name = "John Doe";
-    this.site.url = "https://facebook.com/johndoe";
-    this.site.categories = [new Item("FINANCIAL SERVICES"), new Item("Beauty&Health")];
-    this.site.totalFollowers = "LEVEL2";
-    this.totalFollowers = totalFollowerLevels.find(level => level.level === this.site.totalFollowers).rank;
-    this.site.categories = this.site.categories.sort((category1, category2) => {
-      return category1.name.localeCompare(category2.name)
-    });
-    this.titlePage = this.site.name;
+    this.getCurrentSiteIdFromPathParam();
+    this.findSite();
   }
+
+  findSite() {
+    this.siteService.getSite(this.currentSiteId).subscribe(site => {
+      this.site = site;
+      this.totalFollowers = this.findTotalFollowerLevelRank();
+      this.site.categories = this.site.categories.sort((category1, category2) => {
+        return category1.name.localeCompare(category2.name)
+      });
+      this.titlePage = this.site.name;
+    });
+  }
+
+  findTotalFollowerLevelRank(){
+    if(totalFollowerLevels.find(level => level.level === this.site.totalFollowerLevel)){
+      return totalFollowerLevels.find(level => level.level === this.site.totalFollowerLevel).rank;
+    } else {
+      return '';
+    }
+  }
+
+  getCurrentSiteIdFromPathParam() {
+    this.route.params.subscribe(params => {
+      this.currentSiteId = params.accountId;
+    });
+  }
+
   redirectTo(id: string) {
     this.router.navigate(['/dashboard/account/social-media-accounts/edit/', id]);
   }
@@ -61,7 +87,25 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
     this.setDeleteAccountPopup();
   }
 
-  back() {
-    this.location.back();
+  confirmDeleateAccount(isDeletionConfirmed: boolean) {
+    if (isDeletionConfirmed) {
+      this.isLoading = true;
+      this.siteService.deleteSite(this.currentSiteId).subscribe(
+        (isDeleted: boolean) => {
+          this.isFailed = false;
+          this.isDeletionFailed = false;
+          this.isLoading = false;
+          this.showDeleteAccountPopup = false;
+          this.location.back();
+        },
+        error => { this.isDeletionFailed = true; this.isLoading = false; this.showDeleteAccountPopup = false; }
+      );
+    } else {
+      this.cancelDeletion();
+    }
+  }
+
+  cancelDeletion() {
+    this.showDeleteAccountPopup = false;
   }
 }

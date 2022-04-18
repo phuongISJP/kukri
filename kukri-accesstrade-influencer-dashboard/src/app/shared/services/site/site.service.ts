@@ -24,4 +24,12 @@ export class SiteService {
     setCurrentSiteId( currentSiteId: number ): void {
         localStorage.setItem( localStorageName.currentSiteId, currentSiteId.toString() );
     }
+
+    upsertSite( site: Site ): Observable<Site> {
+        return this.apiService.putDataAndExtractData( '/v1/publishers/me/sites', site );
+    }
+
+    deleteSite( siteId: number ): Observable<boolean> {
+        return this.apiService.deleteData( `/v1/publishers/me/sites/${siteId}` );
+    }
 }

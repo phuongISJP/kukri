@@ -1,10 +1,13 @@
 import { OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import {
-    Item,
-    ItemGroup,
-    Site,
-    TotalFollowerLevel,
-    totalFollowerLevels
+  Item,
+  ItemGroup,
+  Site,
+  SiteService,
+  SOCIAL_MEDIA_TYPE_URL,
+  TotalFollowerLevel,
+  totalFollowerLevels
 } from 'src/app/shared';
 
 export class CommonComponent implements OnInit {
@@ -20,7 +23,11 @@ export class CommonComponent implements OnInit {
   isNew: boolean = false;
   limit: number = 2;
   isCheckedTwoTimes: boolean = false;
-  constructor() {
+  isLoading: boolean = false;
+  isFailed: boolean = false;
+
+  constructor(protected siteService: SiteService,
+    protected router: Router) {
   }
 
   ngOnInit() {
@@ -33,7 +40,7 @@ export class CommonComponent implements OnInit {
 
   onPromotionCategoryChanged(selectedPromotionCategories: Item<string>[]) {
     this.selectedPromotionCategories = selectedPromotionCategories;
-    if(selectedPromotionCategories.length == this.limit && !this.isCheckedTwoTimes){
+    if (selectedPromotionCategories.length == this.limit && !this.isCheckedTwoTimes) {
       this.isCheckedTwoTimes = true;
     }
   }
@@ -43,6 +50,41 @@ export class CommonComponent implements OnInit {
   }
 
   submitSocialMediaAccountForm() {
+    this.isLoading = true;
+    this.isFailed = false;
+    this.site.name = this.socialMediaAccountName;
+    this.site.url = this.socialMediaAccountUrl;
+    this.getSocialMediaTypeBy(this.socialMediaAccountUrl);
+    this.site.totalFollowerLevel = this.totalFollowers;
+    this.site.categories = [];
+    this.site.categories = this.selectedPromotionCategories.map(item => new Item(item.name, item.value));
+    this.siteService.upsertSite(this.site).subscribe(
+      (updatedSite: Site) => {
+        if (updatedSite && updatedSite.id > 0) {
+          if (this.isNew) {
+            this.router.navigate(['/dashboard/account/social-media-accounts']);
+          } else {
+            this.router.navigate(['/dashboard/account/social-media-accounts', updatedSite.id, 'account-details']);
+          }
+        } else {
+          this.isFailed = true;
+          this.isLoading = false;
+        }
+      },
+      error => {
+        this.isFailed = true;
+        this.isLoading = false;
+      }
+    );
+  }
 
+  getSocialMediaTypeBy(url: string) {
+    SOCIAL_MEDIA_TYPE_URL.forEach((value: Array<string>, key: string) => {
+      value.forEach(element => {
+        if (url.includes(element)) {
+          this.site.socialMediaType = key;
+        }
+      });
+    });
   }
 }
