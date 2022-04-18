@@ -2,7 +2,7 @@
   <div *ngIf="isNew">
     <br>
     <div class="row">
-      <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Link successfully generated!" | translate}}</h4>
+      <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Link is generated successfully!" | translate}}</h4>
       <a (click)="isDisplayCreativeLinks = !isDisplayCreativeLinks;" class="col-md-1 col-xs-1 ion ion-android-close"></a>
     </div>
     <hr>
@@ -19,7 +19,7 @@
   </div>
   
   <div class="row form-group" *ngIf="isNew">
-    <label class="col-md-12 col-xs-12 link-name-medium">{{"Creative name" | translate}}</label>
+    <label class="col-md-12 col-xs-12 link-name-medium">{{"creativeName" | translate}}</label>
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
   <div *ngIf="customCreative.affiliateLink" class="row form-group">

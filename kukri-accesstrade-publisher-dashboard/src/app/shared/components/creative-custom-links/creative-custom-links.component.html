@@ -23,7 +23,7 @@
         <p *ngIf="!selectedOriginalCreative"></p>
       </div>
       
-      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Creative Name" | translate}}<i class="text-danger"> * </i></label>
+      <label class="col-md-12 col-xs-12 custom-creative-label">{{"creativeName" | translate}}<i class="text-danger"> * </i></label>
       <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name" #creativeNameValidation="ngModel" required>
       <p *ngIf="creativeNameValidation.errors?.required"></p>
 

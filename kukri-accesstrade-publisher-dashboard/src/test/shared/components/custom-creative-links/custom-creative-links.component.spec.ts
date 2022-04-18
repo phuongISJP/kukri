@@ -7,6 +7,7 @@ import {
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
 class MockNgNavigatorShareService {
+    canShare() { };
     share(): Promise<any> {
         return new Promise( () => { } );
     }
@@ -82,8 +83,9 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.alertFinalUrlCopiedSuccessSwitch ).toBeFalsy();
     } );
 
-    it( 'Method share SHOULD call service correctly WHEN called', () => {
+    it( 'Method share SHOULD call service correctly WHEN canShare is true', () => {
         // given
+        spyOn( mockNgNavigatorShareService, 'canShare' ).and.returnValue( true );
         spyOn( mockNgNavigatorShareService, 'share' ).and.returnValue( Promise.resolve( "UNKNOWN" ) );
 
         // when
@@ -95,5 +97,17 @@ describe( "CustomCreativeLinksComponent Test", () => {
             url: 'shorterUrl',
             files: []
         } );
+    } );
+
+    it( 'Method share SHOULD not share WHEN canShare is false', () => {
+        // given
+        spyOn( mockNgNavigatorShareService, 'canShare' ).and.returnValue( false );
+        spyOn( mockNgNavigatorShareService, 'share' ).and.stub();
+
+        // when
+        underTest.share( 'shorterUrl' );
+
+        // then
+        expect( mockNgNavigatorShareService.share ).not.toHaveBeenCalled(  );
     } );
 } );

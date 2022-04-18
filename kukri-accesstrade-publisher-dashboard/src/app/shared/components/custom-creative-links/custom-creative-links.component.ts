@@ -65,14 +65,14 @@ export class CustomCreativeLinksComponent {
     }
 
     share( affiliateLink: string ) {
-        this.ngNavigatorShareService.share( {
-            title: '',
-            url: affiliateLink,
-            files: []
-        } ).then(() => {
-            return;
-        } ).catch(( error ) => {
-            console.log( 'Error occurs while sharing in: ' + error );
-        } );
+        if ( this.ngNavigatorShareService.canShare() ) {
+            this.ngNavigatorShareService.share( {
+                title: '',
+                url: affiliateLink,
+                files: []
+            } ).then( () => {
+                return;
+            } );
+        }
     }
 }
