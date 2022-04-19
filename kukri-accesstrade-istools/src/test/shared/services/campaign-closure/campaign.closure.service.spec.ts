@@ -19,6 +19,9 @@ export class MockApiService {
         return null;
     }
 
+    putDataAndExtractResult(path: string, data: any): Observable<any> {
+        return null;
+    }
 }
 
 export class MockMomentService {
@@ -231,5 +234,36 @@ describe('CampaignClosureService Test', () => {
 
         // then
         Assert.assertSame( expected, actual );
+    });
+
+    it('Method asyncExport SHOULD return correct data WHEN called', () => {
+        // Given
+        const conditions = new CampaignClosureConditions('2022-02', '2022-03');
+        const expected = 200;
+        spyOn( underTest, 'createCampaignIds' ).and.returnValue( '1,2' );
+        spyOn( underTest, 'createDateParameterStartDate' ).and.returnValue( '2022-02' );
+        spyOn( underTest, 'createDateParameterEndDate' ).and.returnValue( '2022-02' );
+        spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of(200) );
+
+        // when
+        const actual = underTest.asyncExport(conditions);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
+    });
+
+    it( 'Method createCampaignIds SHOULD create correct parameters WHEN given campaign IDs and selected campaigns', () => {
+        // given
+        const campaignIds = '1\n2\n3';
+        const selectedCampaigns = '10|15';
+        const expectedParameters: string[] = ['1', '2', '3', '10', '15'];
+  
+        // when
+        let actual = underTest.createCampaignIds( campaignIds, selectedCampaigns );
+  
+        // then
+        expect( actual ).toEqual( expectedParameters );
     });
 });
