@@ -1,12 +1,20 @@
-.creative-details {
+.creative-details-block {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+}
+
+.creative-details-block div {
     background: #FFFFFF;
+}
+
+.creative-details {
     flex: none;
     align-self: stretch;
     flex-grow: 0;
-    margin: 0px 0px;
+    margin-right: 10px;
 }
 
-.creative-group-block {
+.creative-group-name-block {
     display: flex;
 }
 
@@ -43,14 +51,17 @@
     color: #464646;
 }
 
-.creative-group-image {
+.creative-contents {
+    display: flex;
+}
+
+.creative-image {
     -webkit-box-align:center;
     -webkit-box-pack:center;
     display:-webkit-box;
-    /* width: 300px !important; */
 }
 
-.creative-group-image img {
+.creative-image img {
     max-width: 300px;
     max-height: 300px;
     width: 300px;
@@ -58,16 +69,15 @@
 }
 
 .creative-group-details {
-    width: 100%;
-    padding-right: 16px;
+    padding-right: 0px !important;
+    padding-left: 0px !important;
 }
 
-.creative-group-description-area {
+.creative-group-description {
     padding: 16px;
-    height: 100px;
 }
 
-.creative-group-description-label {
+.creative-group-description label {
     font-family: 'Roboto';
     font-style: normal;
     font-weight: 400;
@@ -75,12 +85,16 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #555555;
+    height: 120px;
+    display: inline-block !important;
+    word-wrap: break-word;
 }
 
 .creative-valid-until-title {
     height: 28px;
     padding-left: 16px;
     padding-right: 16px;
+    margin-top: 16px;
 }
 
 .creative-valid-until-title label {
@@ -115,11 +129,22 @@
     color: #FFFFFF;
     background: #F44336;
     border-radius: 2px;
+    padding-left: 12px;
 }
 
+.creative-sizes-block {
+    padding-left: 16px;
+    padding-right: 16px;
+    margin-bottom: 20px;
+}
+
+.creative-sizes-block div {
+    padding-left: 0px !important;
+    padding-right: 16px !important;
+}
 .creative-sizes-title {
+    margin-top: 16px;
     height: 28px;
-    margin: 16px 16px 0px 16px;
 }
 
 .creative-sizes-title label {
@@ -132,17 +157,10 @@
     color: #464646;
 }
 
-.creative-sizes {
-    margin-left: 16px;
-    margin-right: 16px;
-}
-
 .creative-sizes select {
     border: 1px solid #EEEEEE;
-
     width: 240.25px;
     height: 20px;
-
     font-family: 'Roboto';
     font-style: normal;
     font-weight: 400;
@@ -152,6 +170,7 @@
     align-items: center;
     letter-spacing: 0.5px;
     color: #AAAAAA;
+    background: #FFFFFF;
 }
 
 .creative-links-tab {
@@ -160,8 +179,8 @@
     align-self: stretch;
     flex-grow: 0;
     margin-top: 10px;
+    margin-bottom: 20px;
 }
-
 
 .mt20 {
     margin-top: 20px;

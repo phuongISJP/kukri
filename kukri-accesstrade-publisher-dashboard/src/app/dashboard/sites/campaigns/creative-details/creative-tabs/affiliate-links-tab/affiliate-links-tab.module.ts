@@ -1,9 +1,8 @@
 import { NgModule } from '@angular/core';
-import { MatStepperModule } from '@angular/material';
+import { MatTabsModule, MatStepperModule } from '@angular/material';
 import { ClipModule } from 'ng2-clip';
-import { BaseModule, CustomCreativeLinksModule, SingleSelectorModule } from '../../../../../../shared/modules';
-import { MatTabsModule } from '@angular/material/tabs';
 import { AffiliateLinksTabComponent } from './affiliate-links-tab.component';
+import { BaseModule, CustomCreativeLinksModule } from '../../../../../../shared/modules';
 
 @NgModule( {
     imports: [

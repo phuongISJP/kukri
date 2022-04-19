@@ -1,11 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
-
 import { Banner, BannerGroup, Campaign } from '../../../../../../shared/models';
-
-import {
-    CreativeService,
-    SiteService
-} from '../../../../../../shared/services';
+import { CreativeService, SiteService} from '../../../../../../shared/services';
 
 @Component({
   selector: 'app-creatives-tab',
@@ -15,10 +10,16 @@ import {
 export class CreativesTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
+    @Input() campaignStatus: string;
 
     isLoading: boolean = false;
-    bannerGroups: BannerGroup[];
+    creativeGroups: BannerGroup[];
     selectedCreatives: Banner[];
+    creativeGroupSizes: string[] = [];
+    creativeGroupSizesForPc: string[] = [];
+    creativeGroupSizesForMobile: string[] = [];
+    creativeImageSizeMaxLengthForMobileDisplay: number = 1;
+    creativeImageSizeMaxLengthForPcDisplay: number = 10;
 
     constructor(
         private creativeService: CreativeService,
@@ -27,16 +28,44 @@ export class CreativesTabComponent implements OnInit {
 
     ngOnInit() {
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaign.id ).subscribe(
-            ( bannerGroups: BannerGroup[] ) => {
-                this.bannerGroups = bannerGroups;
-                this.selectedCreatives = this.bannerGroups.map(
-                    bannerGroup => 
-                        bannerGroup.creatives.find(c => c.imageUrl === bannerGroup.imageUrl )
-                            || bannerGroup.creatives[0]
+            ( creativeGroups: BannerGroup[] ) => {
+                this.creativeGroups = creativeGroups;
+                this.selectedCreatives = this.creativeGroups.map(
+                    creativeGroup =>
+                        creativeGroup.creatives.find(c => c.imageUrl === creativeGroup.imageUrl )
+                            || creativeGroup.creatives[0]
                 );
+                this.getCreativeGroupSizes( this.creativeGroups );
                 this.isLoading = false;
             }, error => {
                 this.isLoading = false;
             } );
+    }
+
+    getCreativeGroupSizes( creativeGroups: BannerGroup[] ) {
+        creativeGroups.forEach(
+            creativeGroup => {
+                const creativeSizes: string[] =
+                    creativeGroup.creatives.map( creative =>
+                        creative.width + ' x ' + creative.height );
+                this.creativeGroupSizesForPc.push( this.getCreativeSize( creativeSizes, this.creativeImageSizeMaxLengthForPcDisplay ) );
+                this.creativeGroupSizesForMobile.push( this.getCreativeSize( creativeSizes, this.creativeImageSizeMaxLengthForMobileDisplay ) );
+            }
+        );
+    }
+
+    getCreativeSize( creativeSizes: string[], maxIndex: number ): string {
+        let creativeSize: string = '';
+        const sizes: string[] = creativeSizes.filter( (size, index) => index < maxIndex );
+        for ( let i = 0; i < sizes.length; i++ ) {
+            creativeSize += sizes[i]
+            if ( (i + 1) < sizes.length ) {
+                creativeSize += " · ";
+            }
+        }
+        if ( maxIndex < creativeSizes.length ) {
+            creativeSize += " ..."
+        }
+        return creativeSize;
     }
 }

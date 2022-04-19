@@ -1,6 +1,6 @@
 import {Component, Input, ViewEncapsulation} from '@angular/core';
-import { CustomCreative } from '../../models';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { CustomCreative } from '../../models';
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -65,14 +65,14 @@ export class CustomCreativeLinksComponent {
     }
 
     share( affiliateLink: string ) {
-        this.ngNavigatorShareService.share( {
-            title: '',
-            url: affiliateLink,
-            files: []
-        } ).then(() => {
-            return;
-        } ).catch(( error ) => {
-            console.log( 'Error occurs while sharing in: ' + error );
-        } );
+        if ( this.ngNavigatorShareService.canShare() ) {
+            this.ngNavigatorShareService.share( {
+                title: '',
+                url: affiliateLink,
+                files: []
+            } ).then( () => {
+                return;
+            } );
+        }
     }
 }

@@ -21,6 +21,7 @@ export class CampaignsDetailsComponent {
     datePipeDateFormat: string = 'MMM DD';
     originTab: string = '';
     campaignId: number;
+    campaignTab: string = '';
     isDisplayCampaignDetails = true;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { }
@@ -30,6 +31,7 @@ export class CampaignsDetailsComponent {
         this.isLoading = true;
         this.route.params.subscribe( params => {
             this.campaignId = params['id'];
+            this.originTab = params['tab'];
             if ( this.campaignId ) {
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe(( campaign: Campaign ) => {
