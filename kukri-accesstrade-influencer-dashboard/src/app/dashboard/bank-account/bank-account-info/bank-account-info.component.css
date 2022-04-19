@@ -1,0 +1,40 @@
+td {
+  border-top: none; 
+}
+
+.img-fluid {
+  height: 100px;
+  width: 100px;
+}
+
+.bank-account-container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: white;
+}
+
+.container-item-max-width {
+  max-width: 140px !important;
+}
+
+.container-icon {
+  width: 20px;
+}
+
+.badge-danger{
+  background-color: #ff4c3b !important;
+}
+
+.text-required{
+  font-size: 12px;
+  padding-top: 1px;
+}
+
+.bank-account-side-form {
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
+
+.card-body {
+    padding: 1rem;
+}

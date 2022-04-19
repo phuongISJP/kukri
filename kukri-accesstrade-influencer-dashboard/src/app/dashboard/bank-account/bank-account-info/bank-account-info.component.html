@@ -1,0 +1,87 @@
+<div class="bank-account-side-form container-fluid height-100" *ngIf="account">
+  <div class="card">
+    <div class="card-body row d-flex">
+      <div class="ml-3">
+        <img alt="" class="img-fluid img-90 rounded-circle blur-up lazyloaded" src="{{account.profilePictureUrl}}">
+      </div>
+      <div class="col">
+        <div class="mt-2 mb-2">
+          <h5 class="font-weight-700 font-size-18 mb-0 text-nowrap">{{account.firstName}} {{account.lastName}}</h5>
+        </div>
+        <div class="mb-2">
+          <span class="text-soft-gray text-nowrap" style="font-size: 14px;"><i class="fa fa-envelope"></i> {{account.email}}</span>
+        </div>
+        <div class="mb-2">
+          <span class="text-soft-gray" style="font-size: 14px;"><i class="fa fa-star"></i> Super point</span>
+          <a [href]="superPointPageLink" target="_blank" class="float-right">
+            <span class="text-orangered">{{"View" | translate}}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pt-10 pb-60">
+    <div class="card tab2-card">
+      <div class="card-body">
+        <div class="tab-content">
+          <div role="tabpanel" class="tab-pane active ng-star-inserted"
+            aria-labelledby="ngb-tab-2" id="ngb-tab-2-panel">
+            <div aria-labelledby="top-profile-tab"
+              class="tab-pane fade show active ng-star-inserted"
+              id="top-profile" role="tabpanel">
+                <div class="bank-account-container">
+                  <h5 class="font-weight-700 font-size-18 flex-grow-1 container-item-max-width">{{ 'Bank Account' | translate }}</h5>
+                  <ng-container *ngIf="!isBankAccountFullFilled">
+                  	<div class="container-icon">
+	                    <span class="badge badge-danger badge-pill">!</span>
+	                </div>
+	                <h5 class="text-danger text-required">{{ 'Required for payment' | translate }}</h5>
+                  </ng-container>
+                </div>
+                <div class="table-responsive profile-table">
+                  <table class="table table-responsive">
+                    <tbody class="text-left">
+                      <tr>
+                        <td width="150px">{{ 'Bank Name' | translate }}:</td>
+                        <td>{{bankAccount.bankName}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Branch Name' | translate }}:</td>
+                        <td>{{bankAccount.branchName}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Zip Code' | translate }}:</td>
+                        <td>{{bankAccount.zipCode}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Address' | translate }}:</td>
+                        <td>{{bankAccount.address}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Account Type' | translate }}:</td>
+                        <td>{{bankAccount.accountType}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Account Holder Name' | translate }}:</td>
+                        <td>{{bankAccount.accountHolderName}}</td>
+                      </tr>
+                      <tr>
+                        <td>{{ 'Account Number' | translate }}:</td>
+                        <td>{{bankAccount.accountNumber}}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <div class="button-container">
+                    <button type="button" class="btn flex-grow-1 edit-button text-white"
+                      [routerLink]="['/dashboard/bank-account/edit']">{{ 'Edit' | translate }}</button>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-footer [selectedPage]="'bank'"></app-footer>
+</div>
