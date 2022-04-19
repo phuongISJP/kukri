@@ -1,0 +1,36 @@
+.campaign-creative-links{
+    padding:16px;
+}
+
+.creative-panel {
+    padding: 14px;
+    display: grid;
+}
+
+.row {
+    align-items: center;
+    justify-content: center;
+}
+
+label {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px
+}
+
+.creative-link-icon {
+    font-family: 'Ionicons';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    color: #555555;
+    transform: matrix(1, 0, 0, -1, 0, 0);
+    display: flex;
+    align-items: center;
+    text-align: center;
+}
+
+hr{
+    border-bottom: 1px solid #E4E4E4;
+}

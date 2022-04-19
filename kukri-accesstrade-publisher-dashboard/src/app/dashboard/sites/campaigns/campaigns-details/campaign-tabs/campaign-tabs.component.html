@@ -6,11 +6,13 @@
      </div>
    </mat-tab>
    <div *ngIf="campaign.affiliationStatus === affiliationStatuses.approved && campaignStatus!=='Terminated'">
-    <mat-tab label="{{'Quick Link' | translate}}">
-    <div>
-      <app-affiliate-link-tab></app-affiliate-link-tab>
+    <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
+      <mat-tab label="{{'Affiliate links' | translate}}">
+          <div>
+            <app-affiliate-link-tab [campaign]="campaign" [campaignTabAvailable]="isTextLinksAvailable"></app-affiliate-link-tab>
+          </div>
+      </mat-tab>
     </div>
-    </mat-tab>
     <div *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
       <mat-tab label="{{'Banners' | translate}}">
       <div class="col-md-12 col-xs-12 pd0">

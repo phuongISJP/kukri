@@ -21,6 +21,7 @@ export class CampaignsDetailsComponent {
     datePipeDateFormat: string = 'MMM DD';
     originTab: string = '';
     campaignId: number;
+    isDisplayCampaignDetails = true;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { }
 

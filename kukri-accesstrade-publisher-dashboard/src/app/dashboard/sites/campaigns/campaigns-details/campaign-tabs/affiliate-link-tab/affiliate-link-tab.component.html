@@ -1,1 +1,30 @@
-<p>affiliate-link-tab works!</p>
+<div class="campaign-creative-links" [class.expand]="showFullDescription">
+    <div class="creative-panel">
+        <div *ngIf="quickLinkUrl" class="row">
+            <label class="col-md-11 col-xs-11 d-inline-block">{{"Quick Link" | translate}}</label>
+            <div class="col-md-1 col-xs-1 mb16">
+                <a [routerLink]="['/dashboard/sites/campaigns/', campaignId, 'creative', '1', quickLinkUrl]">
+                    <i class="ion ion-chevron-right creative-link-icon"></i>
+                </a>
+            </div>
+        </div>
+        <div *ngIf="!quickLinkUrl" class="message">
+            {{"No quick link is available for this campaign." | translate}}
+        </div>
+    </div>
+    <hr>
+    <div *ngFor="let textLink of textLinks">
+        <div class="creative-panel">
+            <div class="row">
+                <label class="col-md-11 col-xs-11 d-inline-block">{{textLink.text}}</label>
+                <div class="col-md-1 col-xs-1 mb16">
+                    <a [routerLink]="['/dashboard/sites/campaigns/', campaignId, 'creative', '1', textLink.landingUrl]">
+                        <i class="ion ion-chevron-right creative-link-icon"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

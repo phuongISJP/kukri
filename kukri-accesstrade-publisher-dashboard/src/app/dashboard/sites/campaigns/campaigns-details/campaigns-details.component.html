@@ -16,7 +16,7 @@
   </div>
 </div>
 
-<div *ngIf="!isLoading && !isFailed" class="col-md-12 campaign-details">
+<div *ngIf="!isLoading && !isFailed" [hidden]="!isDisplayCampaignDetails" class="col-md-12 campaign-details">
   <div class="col-md-8 col-xs-12 pd0 pt10">
     <div class="campaign-header">
       <div class="campaign-logo">
@@ -85,6 +85,9 @@
     <div class="campaign-tabs">
       <app-campaign-tabs [campaign]="campaign" [campaignStatus]="originTab"></app-campaign-tabs>
     </div>
+  </div>
+  <div *ngIf="!isLoading && !isFailed" [hidden]="isDisplayCampaignDetails" class="col-md-12 campaign-details">
+  
   </div>
   <div class="col-md-4 col-xs-12 pd0">
     <div class="similar-category-campaign-list">
