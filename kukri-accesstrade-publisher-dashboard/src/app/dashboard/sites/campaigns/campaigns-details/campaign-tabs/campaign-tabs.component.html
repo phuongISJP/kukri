@@ -9,7 +9,7 @@
     <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
       <mat-tab label="{{'Affiliate links' | translate}}">
           <div>
-            <app-affiliate-link-tab [campaign]="campaign" [campaignTabAvailable]="isTextLinksAvailable"></app-affiliate-link-tab>
+            <app-affiliate-link-tab [campaign]="campaign" [campaignStatus]="campaignStatus" [campaignTabAvailable]="isTextLinksAvailable"></app-affiliate-link-tab>
           </div>
       </mat-tab>
     </div>

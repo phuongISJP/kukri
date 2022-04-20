@@ -216,3 +216,15 @@
         float: none;
     }
 }
+
+.creative-title{
+    padding: 16px 2px;
+}
+
+hr{
+    border-bottom: 1px solid #E4E4E4;
+}
+
+.back-to-affiliate-links{
+    padding-top: 7px;
+}

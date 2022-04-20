@@ -467,6 +467,7 @@
   "For more information, please visit ": "更多資訊請至",
   "Show Sub IDs": "查看追蹤標籤",
   "Hide Sub IDs": "隱藏追蹤標籤",
+  "Affiliate link is generated successfully!": "已成功建立推廣網址",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "無法查看或複製文案推廣碼",

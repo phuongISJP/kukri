@@ -467,6 +467,7 @@
   "For more information, please visit":"更なる情報はごちらを参照してください",
   "Show Sub IDs":"サブIDを表示",
   "Hide Sub IDs":"サブIDを隠す",
+  "Affiliate link is generated successfully!": "アフィリエイトリンクが生成されました。",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "テキストリンクの参照またはコピーに失敗しました。",

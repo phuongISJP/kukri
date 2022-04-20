@@ -468,6 +468,7 @@
   "For more information, please visit ": "Để biết thêm thông tin, vui lòng truy cập",
   "Show Sub IDs": "Hiện Sub ID",
   "Hide Sub IDs": "Ẩn Sub ID",
+  "Affiliate link is generated successfully!": "Liên kết Affiliate được tạo thành công!",
 
   "__LIST TEXT LINKS__": "list-text-links.component.html",
   "Failed to show/copy the text links.": "Phát sinh lỗi khi hiển thị/sao chép đường dẫn",

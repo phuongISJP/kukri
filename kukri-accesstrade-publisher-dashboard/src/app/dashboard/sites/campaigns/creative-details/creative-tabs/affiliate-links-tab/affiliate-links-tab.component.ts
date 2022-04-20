@@ -4,7 +4,7 @@ import {
     OnInit,
     ViewEncapsulation
 } from '@angular/core';
-import { Banner, CustomCreative, QuickLink } from '../../../../../../shared/models';
+import { CreativeLinks, CustomCreative, QuickLink } from '../../../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../../../shared/services';
 
 @Component({
@@ -15,13 +15,13 @@ import { CreativeService, SiteService } from '../../../../../../shared/services'
 })
 export class AffiliateLinksTabComponent implements OnInit {
 
-    @Input() creative: Banner;
+    @Input() creative: CreativeLinks;
     @Input() campaignId: number;
 
     isLoading: boolean = false;
     isFailed: boolean = false;
     creativeBoxWidth: number;
-    creativeLinks: CustomCreative = new CustomCreative();
+    creativeLinks: CustomCreative;
 
     constructor( private creativeService: CreativeService, private siteService: SiteService ) { }
 
@@ -37,7 +37,7 @@ export class AffiliateLinksTabComponent implements OnInit {
             });
     }
 
-    createCustomCreative( creative: Banner, quickLinkUrl: string ) {
+    createCustomCreative( creative: CreativeLinks, quickLinkUrl: string ) {
         this.creativeLinks = new CustomCreative();
         this.creativeLinks.affiliateLink = quickLinkUrl ? quickLinkUrl : creative.affiliateLink;
         this.creativeLinks.imageLink = creative.imageLink;
