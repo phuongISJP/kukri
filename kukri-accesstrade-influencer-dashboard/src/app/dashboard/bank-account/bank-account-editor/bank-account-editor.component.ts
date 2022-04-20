@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Location } from '@angular/common';
 import { BankAccountFormComponent } from '../bank-account-form/bank-account-form.component';
 import { BankAccountService} from 'src/app/shared';
 import { Router } from '@angular/router';
@@ -9,9 +8,9 @@ import { Router } from '@angular/router';
 })
 
 export class BankAccountEditorComponent extends BankAccountFormComponent{
-    constructor(location: Location, bankAccountService: BankAccountService,
+    constructor(bankAccountService: BankAccountService,
         router: Router) {
-        super(location, bankAccountService, router);
+        super(bankAccountService, router);
         this.titlePage ="Edit Account";
         this.isPageEdit = true;
         this.isTextCenter = true;

@@ -20,8 +20,8 @@ export class BankAccountFormComponent extends BaseComponent {
   isPageEdit: boolean = false;
   isTextCenter: boolean = false;
   titlePage: string;
-  constructor( private location: Location,
-     private bankAccountService: BankAccountService,
+  constructor(
+    private bankAccountService: BankAccountService,
     private router: Router) {
     super();
     
@@ -90,10 +90,6 @@ export class BankAccountFormComponent extends BaseComponent {
     formData.append('_content', JSON.stringify(this.bankAccount));
     formData.append('_content_type', 'application/json');
     return formData;
-  }
-
-  public back() {
-    this.location.back();
   }
 
   hasChange() {

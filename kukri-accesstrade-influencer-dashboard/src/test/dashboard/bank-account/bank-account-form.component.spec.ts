@@ -25,7 +25,6 @@ export class MockBankAccountService {
 
 describe('BankAccountFormComponent', () => {
     let underTest: BankAccountFormComponent;
-    const mockLocation: MockLocation = new MockLocation();
     const mockRouter: MockRouter = new MockRouter();
     const mockBankAccountService = new MockBankAccountService();
     
@@ -33,15 +32,14 @@ describe('BankAccountFormComponent', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: BankAccountService, useValue: mockBankAccountService },
-                { provide: Location, useValue: mockLocation },
                 { provide: Router, useValue: mockRouter },
            ]
          });
     });
  
-    beforeEach( inject( [Location, BankAccountService, Router],
-            (location: Location, bankAccountService: BankAccountService, router: Router) => {
-        underTest = new BankAccountFormComponent(location, bankAccountService, router);
+    beforeEach( inject( [BankAccountService, Router],
+            (bankAccountService: BankAccountService, router: Router) => {
+        underTest = new BankAccountFormComponent(bankAccountService, router);
     } ) );
 
     it( 'Method ngOnInit SHOULD return data correctly WHEN API call is successful', () => {
@@ -107,34 +105,37 @@ describe('BankAccountFormComponent', () => {
         expect( underTest.selectedBankAccountType ).toEqual( expected );
     });
 
-    it( 'Method update SHOULD navigate to previous page and hide loader WHEN update API is success', () => {
+    it( 'Method update SHOULD navigate to bank account details page and hide loader WHEN update API is success', () => {
         // given
         const expectedBankAccount = initBankAccount();
         spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockRouter, 'navigate' ).and.stub();
 
         // when
         underTest.update();
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ '/dashboard/account/bank-account' ]);
     });
 
-    it( 'Method update SHOULD not navigate to previous page and hide loader WHEN update API is not success', () => {
+    it( 'Method update SHOULD not navigate to bank account details page and hide loader WHEN update API is not success', () => {
         // given
         const expectedBankAccount = initBankAccount();
         spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'back' ).and.stub();
+        spyOn( mockRouter, 'navigate' ).and.stub();
 
         // when
         underTest.update();
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.back ).not.toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
+   
     });
 
     it( 'Method prepareFormData SHOULD return correct formData WHEN called', () => {
@@ -146,7 +147,7 @@ describe('BankAccountFormComponent', () => {
         underTest.bankAccount = bankAccount;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'back' ).and.stub();
+        // spyOn( underTest, 'back' ).and.stub();
 
         // when
         const actual = underTest.prepareFormData();

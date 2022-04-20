@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { BankAccountService } from 'src/app/shared';
@@ -10,9 +9,9 @@ import { BankAccountFormComponent } from '../bank-account-form/bank-account-form
 
 export class NewBankAccountComponent extends BankAccountFormComponent{
     href: string;
-    constructor(location: Location, bankAccountService: BankAccountService,
+    constructor(bankAccountService: BankAccountService,
         router: Router) { 
-        super(location, bankAccountService, router);
+        super(bankAccountService, router);
         this.href = '/dashboard/account';
         this.titlePage ="Bank Account";
         this.isPageEdit = false;
