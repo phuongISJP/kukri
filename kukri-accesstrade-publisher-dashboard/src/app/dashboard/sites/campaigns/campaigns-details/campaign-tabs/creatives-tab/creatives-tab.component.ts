@@ -19,7 +19,7 @@ export class CreativesTabComponent implements OnInit {
     creativeGroupSizesForPc: string[] = [];
     creativeGroupSizesForMobile: string[] = [];
     creativeImageSizeMaxLengthForMobileDisplay: number = 1;
-    creativeImageSizeMaxLengthForPcDisplay: number = 10;
+    creativeImageSizeMaxLengthForPcDisplay: number = 5;
 
     constructor(
         private creativeService: CreativeService,

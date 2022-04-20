@@ -7,15 +7,15 @@
     background: #FFFFFF;
 }
 
-.creative-details {
-    flex: none;
-    align-self: stretch;
-    flex-grow: 0;
+.creative-group-details {
     margin-right: 10px;
+    height: auto;
+    overflow: hidden;
 }
 
 .creative-group-name-block {
     display: flex;
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
 }
 
 .creative-group-name-icon {
@@ -39,8 +39,14 @@
     padding: 20px 20px 20px 20px;
 }
 
+.creative-details {
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    display: flex;
+}
+
 .creative-group-name label {
-    font-family: 'Roboto';
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -51,14 +57,14 @@
     color: #464646;
 }
 
-.creative-contents {
-    display: flex;
-}
-
 .creative-image {
     -webkit-box-align:center;
     -webkit-box-pack:center;
     display:-webkit-box;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
+    float: left;
+    width: 300px;
 }
 
 .creative-image img {
@@ -68,9 +74,11 @@
     height: 300px;
 }
 
-.creative-group-details {
+.creative-contents {
     padding-right: 0px !important;
     padding-left: 0px !important;
+    float: right;
+    height:auto;
 }
 
 .creative-group-description {
@@ -78,27 +86,25 @@
 }
 
 .creative-group-description label {
-    font-family: 'Roboto';
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 400;
-    font-size: 14px;
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #555555;
-    height: 120px;
     display: inline-block !important;
     word-wrap: break-word;
+    margin-bottom: 0px;
 }
 
 .creative-valid-until-title {
     height: 28px;
     padding-left: 16px;
     padding-right: 16px;
-    margin-top: 16px;
 }
 
 .creative-valid-until-title label {
-    font-family: 'Roboto';
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 500;
     font-size: 14px;
@@ -116,7 +122,7 @@
 .creative-valid-until label{
     width: 86px;
     height: 12px;
-    font-family: 'Roboto';
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 500;
     font-size: 10px;
@@ -148,7 +154,7 @@
 }
 
 .creative-sizes-title label {
-    font-family: 'Roboto';
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 500;
     font-size: 14px;
@@ -157,11 +163,15 @@
     color: #464646;
 }
 
+.creative-sizes {
+    height: 20px;
+}
+
 .creative-sizes select {
     border: 1px solid #EEEEEE;
     width: 240.25px;
     height: 20px;
-    font-family: 'Roboto';
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 400;
     font-size: 14px;
@@ -184,4 +194,25 @@
 
 .mt20 {
     margin-top: 20px;
+}
+
+@media screen and (max-width: 767px) {
+    .creative-group-details-xs {
+        margin-right: 0px;
+    }
+
+  .creative-details-xs {
+        display: contents;
+    }
+
+    .creative-image-xs {
+        float: none;
+        display: block;
+        margin-left: auto;
+        margin-right: auto
+    }
+
+    .creative-contents-xs {
+        float: none;
+    }
 }
