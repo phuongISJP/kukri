@@ -18,7 +18,7 @@
       </div>
       <div class="creative-details creative-details-xs">
         <div class="creative-image creative-image-xs">
-          <img #creativeElement src="{{mainCreative.imageUrl}}">
+          <img #creativeElement src="{{creative.imageUrl}}">
         </div>
         <div class="creative-contents creative-contents-xs">
           <div class="creative-group-description hidden-xs">
@@ -48,7 +48,7 @@
       </div>
     </div>
     <div class="col-md-12 col-xs-12 creative-links-tab creative-links-tab-xs">
-      <app-creative-tabs [creative]="mainCreative" [campaignId]="campaignId"></app-creative-tabs>
+      <app-creative-tabs [creative]="creative" [campaignId]="campaignId"></app-creative-tabs>
     </div>
   </div>
   <div class="col-md-4 col-xs-12 pd0">

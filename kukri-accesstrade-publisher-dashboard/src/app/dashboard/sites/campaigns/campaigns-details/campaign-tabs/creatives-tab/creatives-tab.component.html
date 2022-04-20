@@ -23,7 +23,7 @@
       </div>
     </div>
     <div class="mb16 icon-area">
-      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/', campaign.id, 'creative', creativeGroup.id, campaignStatus]">
+      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns', campaign.id, campaignStatus, 'creative']" [state]=creativeGroup>
         <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
       </a>
     </div>

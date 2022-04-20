@@ -14,37 +14,25 @@ export class CreativeDetailsComponent {
     isFailed: boolean = false;
 
     campaignId: number;
-    creativeGroupId: number;
     campaignStatus: string = '';
-
     creativeGroup: BannerGroup;
-    creativeGroups: BannerGroup[];
-    mainCreative: Banner;
+    creative: Banner;
 
-    constructor(
-        protected route: ActivatedRoute,
-        protected creativeService: CreativeService,
-        protected siteService: SiteService ) { }
+    constructor( protected route: ActivatedRoute ) { }
 
     ngOnInit() {
         this.isLoading = true;
         this.route.params.subscribe( parameters => {
             this.campaignId = parameters['campaignId'];
-            this.creativeGroupId = parameters['creativeGroupId'];
             this.campaignStatus = parameters['campaignStatus'];
-            if ( this.campaignId && this.creativeGroupId && this.campaignStatus ) {
-                this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaignId )
-                    .subscribe( ( creativeGroups: BannerGroup[] ) => {
-                        this.creativeGroups = creativeGroups;
-                        this.creativeGroup = this.creativeGroups.find( creativeGroups => creativeGroups.id == this.creativeGroupId );
-                        this.mainCreative = this.creativeGroup.creatives[0];
-                        this.isLoading = false;
-                    }, error => {
-                        this.isFailed = true;
-                        this.isLoading = false;
-                    });
+            if ( this.campaignId && this.campaignStatus ) {
+                this.creativeGroup = window.history.state;
+                this.creative = this.creativeGroup.creatives[0];
+                this.isLoading = false;
+            } else {
+                this.isFailed = true;
+                this.isLoading = false;
             }
-        });
-
+        } );
     }
 }
