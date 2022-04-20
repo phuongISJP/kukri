@@ -1,19 +1,23 @@
 import { Component } from '@angular/core';
 import { Location } from '@angular/common';
+import { BankAccountFormComponent } from '../bank-account-form/bank-account-form.component';
+import { BankAccountService} from 'src/app/shared';
+import { Router } from '@angular/router';
 
 @Component( {
-    templateUrl: 'bank-account-editor.component.html'
+    templateUrl: '../bank-account-form/bank-account-form.component.html'
 })
 
-export class BankAccountEditorComponent{
-
-    constructor(private location: Location) {
+export class BankAccountEditorComponent extends BankAccountFormComponent{
+    constructor(location: Location, bankAccountService: BankAccountService,
+        router: Router) {
+        super(location, bankAccountService, router);
+        this.titlePage ="Edit Account";
+        this.isPageEdit = true;
+        this.isTextCenter = true;
     }
 
     ngOnInit() {
-    }
-
-    public back() {
-        this.location.back();
+        super.ngOnInit();
     }
 }

@@ -12,6 +12,7 @@ export class PageTitleComponent {
     @Input() href: string;
     @Input() hideBackButton: boolean = false;
     @Input() isTextCenter: boolean = false;
+    @Input() isPageEdit: boolean = false;
     constructor(private location: Location,
         private router: Router ) {
     }

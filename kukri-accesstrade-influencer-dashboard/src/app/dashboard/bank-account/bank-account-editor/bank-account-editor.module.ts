@@ -1,13 +1,16 @@
 import { NgModule } from '@angular/core';
-import { BaseModule } from '../../../shared/modules';
-import { BankAccountFormModule } from '../bank-account-form/bank-account-form.module';
+import { FormsModule } from '@angular/forms';
+import { PageTitleModule } from 'src/app/shared/modules/page-title.module';
+import { AlertModule, BaseModule } from '../../../shared/modules';
 
 import { BankAccountEditorComponent } from './bank-account-editor.component';
 
 @NgModule({
     imports: [
+        PageTitleModule,
+        AlertModule,
         BaseModule,
-        BankAccountFormModule
+        FormsModule
     ],
     declarations: [BankAccountEditorComponent],
     exports: [BankAccountEditorComponent]

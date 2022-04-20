@@ -1,4 +1,3 @@
-import { Component, Input} from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { Location } from '@angular/common';
 import {
@@ -10,10 +9,6 @@ import {
 } from 'src/app/shared';
 import { Router } from '@angular/router';
 
-@Component({
-  selector: 'app-bank-account-form',
-  templateUrl: './bank-account-form.component.html'
-})
 export class BankAccountFormComponent extends BaseComponent {
   bankAccount?: BankAccount = new BankAccount();
   bankSelector: Item<string>[] = [];
@@ -22,12 +17,14 @@ export class BankAccountFormComponent extends BaseComponent {
   selectedBankAccountType: Item<string> = new Item<string>();
   isBankAccountFullFilled: boolean = false;
   initialValue: BankAccount= new BankAccount();
-  @Input() page: string;
-
-  constructor(private location: Location,
-    private bankAccountService: BankAccountService,
+  isPageEdit: boolean = false;
+  isTextCenter: boolean = false;
+  titlePage: string;
+  constructor( private location: Location,
+     private bankAccountService: BankAccountService,
     private router: Router) {
     super();
+    
   }
 
   ngOnInit() {

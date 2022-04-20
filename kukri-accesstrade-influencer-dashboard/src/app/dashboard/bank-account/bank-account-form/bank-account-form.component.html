@@ -1,3 +1,10 @@
+<page-title [title]="titlePage" [href]="href" [isPageEdit]="isPageEdit" [isTextCenter]="isTextCenter"></page-title>
+<ng-container *ngIf="!isPageEdit">
+    <div class="mx-3 mt-3">
+        <alert [alertClassName]="'alert-warning border-radius-5 mb-0'"
+            messages="{{'Required for payment' | translate}}"></alert>
+    </div>
+</ng-container>
 <div class="container-fluid bank-account-side-form bg-white height-100 py-3">
     <div class="col-12 px-0 mb-3">
         <single-selector name="bank" [placeholder]="'Bank Name'" [selectedItem]="selectedBank" [items]="bankSelector"
@@ -48,17 +55,8 @@
         </div>
     </div>
 </div>
-<ng-container *ngIf="page =='edit'">
-    <div class="max-mob-size buttonCont fixed-bottom m-auto p-3">
-        <button type="button" class="btn btn-block btn-primary rounded-circle" (click)="update()"
-            [disabled]="!hasChange()">{{"Update" | translate }}</button>
-    </div>
-
-</ng-container>
-<ng-container *ngIf="page !='edit'">
-    <div class="max-mob-size buttonCont fixed-bottom m-auto p-3">
-        <button type="button" class="btn btn-block btn-primary rounded-circle" (click)="update()"
-            [disabled]="!selectedBank.name || branchName.errors || !selectedBankAccountType.name || accountHolderName.errors || accountNumber.errors || zipCode.errors || address.errors">
-            {{"Update" | translate }}</button>
-    </div>
-</ng-container>
+<div class="max-mob-size buttonCont fixed-bottom m-auto p-3">
+    <button type="button" class="btn btn-block btn-primary rounded-circle" (click)="update()"
+        [disabled]="!hasChange() ||!selectedBank.name || branchName.errors || !selectedBankAccountType.name || accountHolderName.errors || accountNumber.errors || zipCode.errors || address.errors">
+        {{"Update" | translate }}</button>
+</div>

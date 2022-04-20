@@ -2,6 +2,6 @@
   <h5
     class="text-dark w-100 " [class.text-center]="isTextCenter" style="margin: 0 30px;">{{ title | translate }}</h5>
   <a *ngIf="!hideBackButton"
-    class="text-dark position-absolute ti-arrow-left font-weight-bold"
+    class="text-dark position-absolute font-weight-bold" [ngClass]="isPageEdit? 'fas fa-times' : 'ti-arrow-left' "
     (click)="back()"> </a>
 </div>
