@@ -24,7 +24,7 @@ describe( 'CreativesTabComponent Test', () => {
     const campaignId: number = 111;
     const siteId: number = 2222;
     const creativeImageSizeMaxLengthForMobileDisplay: number = 1;
-    const creativeImageSizeMaxLengthForPcDisplay: number = 10;
+    const creativeImageSizeMaxLengthForPcDisplay: number = 5;
 
     beforeEach( () => {
         TestBed.configureTestingModule({

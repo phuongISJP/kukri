@@ -5,8 +5,8 @@
 </div>
 <div *ngIf="!isLoading && !isFailed" class="col-md-12">
   <div class="col-md-8 col-xs-12 mt20 creative-details-block">
-    <div class="creative-details">
-      <div class="creative-group-name-block col-md-12 col-xs-12">
+    <div class="creative-group-details creative-group-details-xs">
+      <div class="creative-group-name-block">
         <div class="creative-group-name-icon">
           <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
             <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
@@ -16,11 +16,11 @@
           <label>{{creativeGroup.name}}</label>
         </div>
       </div>
-      <div class="col-md-12 col-xs-12">
-        <div class="creative-image col-md-4 col-xs-12">
+      <div class="creative-details creative-details-xs">
+        <div class="creative-image creative-image-xs">
           <img #creativeElement src="{{mainCreative.imageUrl}}">
         </div>
-        <div class="creative-group-details col-md-8 col-xs-12">
+        <div class="creative-contents creative-contents-xs">
           <div class="creative-group-description hidden-xs">
               <label>{{creativeGroup.description | truncatePipe : 450}}</label>
           </div>
@@ -28,17 +28,17 @@
               <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
           </div>
           
-          <div class="creative-valid-until-title col-md-12 col-xs-12">
+          <div class="creative-valid-until-title">
               <label>{{'Valid until' | translate}}</label>
           </div>
-          <div class="creative-valid-until col-md-12 col-xs-12">
+          <div class="creative-valid-until">
             <label>Nov 31 2021</label>
           </div>
-          <div class="col-md-12 col-xs-12 creative-sizes-block">
-            <div class="creative-sizes-title col-md-12 col-xs-12">
+          <div class="creative-sizes-block">
+            <div class="creative-sizes-title">
               <label>{{'Sizes' | translate}}</label>
             </div>
-            <div class="creative-sizes col-md-12 col-xs-12">
+            <div class="creative-sizes">
               <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl">
                 <option *ngFor="let creative of creativeGroup.creatives">{{creative.width}} x {{creative.height}}</option>
               </select>
@@ -47,7 +47,7 @@
         </div>
       </div>
     </div>
-    <div class="col-md-12 col-xs-12 creative-links-tab">
+    <div class="col-md-12 col-xs-12 creative-links-tab creative-links-tab-xs">
       <app-creative-tabs [creative]="mainCreative" [campaignId]="campaignId"></app-creative-tabs>
     </div>
   </div>
