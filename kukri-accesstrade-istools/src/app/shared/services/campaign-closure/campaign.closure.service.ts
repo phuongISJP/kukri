@@ -100,6 +100,23 @@ export class CampaignClosureService {
     }
 
     /**
+     * send conditions export campaign closure to Gurkha API for downloading process.
+     * @param {CampaignClosureConditions} conditions
+     * @returns {Observable<any>}
+     */
+    asyncExport (conditions: CampaignClosureConditions): Observable<any> {
+       const request =
+        {
+            'countryCode': conditions.countryCode,
+            'campaignIds': this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns ),
+            'fromDate': this.createDateParameterStartDate(conditions.fromMonth),
+            'toDate': this.createDateParameterEndDate(conditions.toMonth),
+            'status': conditions.selectedCampaignClosureStatus
+        };
+        return this.apiService.putDataAndExtractResult( '/v1/staff/campaign-closure/async-export', request );
+    }
+
+    /**
      * Returns encoded string.
      * @param {string} str - the string to encode
      * @return encoded string
@@ -131,6 +148,27 @@ export class CampaignClosureService {
     }
 
     /**
+     * Create campaign IDs
+     * @param {string} campaignIds - the campaign IDs
+     * @param {string} selectedCampaigns - the selected campaigns
+     * @return campaignIds that are formatted.
+     */
+    createCampaignIds( campaignIds: string, selectedCampaigns: string ): string[] {
+        let formattedCampaignIds: string = '';
+        if ( campaignIds && campaignIds.length > 0 ) {
+            formattedCampaignIds += campaignIds.replace( /\n/gi, apiParamValueSeparator );
+        }
+        if ( selectedCampaigns && selectedCampaigns.length > 0 ) {
+            formattedCampaignIds += formattedCampaignIds.length > 0 ?
+                apiParamValueSeparator + selectedCampaigns : selectedCampaigns;
+        }
+        if ( formattedCampaignIds.length > 0 ) {
+            return formattedCampaignIds.split( apiParamValueSeparator );
+        }
+        return [];
+    }
+
+    /**
      * Returns date parameter for from month.
      * @param {string} date - the raw date.
      * @return encoded date with timezone
@@ -148,6 +186,24 @@ export class CampaignClosureService {
     createDateParameterForToMonths(date: string) {
         const dateTime = this.momentService.getEndOfMonthsUtcBy(date);
         return this.encodeURIComponent(dateTime.format());
+    }
+
+    /**
+     * Returns date parameter start date.
+     * @param {string} date - the raw date.
+     * @return string date
+     */
+    createDateParameterStartDate(date: string) {
+        return this.momentService.getStartOfMonthsUtcBy(date).format('YYYY-MM-DDTHH:mm:ssZZ');
+    }
+
+    /**
+     * Returns date parameter end date.
+     * @param {string} date - the raw date.
+     * @return string date 
+     */
+    createDateParameterEndDate(date: string) {
+        return this.momentService.getEndOfMonthsUtcBy(date).format('YYYY-MM-DDTHH:mm:ssZZ');
     }
 
 }
