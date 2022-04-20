@@ -31,7 +31,7 @@ export const CampaignsRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: ':campaignId/creative/:creativeGroupId/:campaignStatus',
+                path: ':campaignId/:campaignStatus/creative',
                 component: CreativeDetailsComponent,
                 pathMatch: 'full'
             },
