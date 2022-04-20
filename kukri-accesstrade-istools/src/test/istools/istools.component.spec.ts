@@ -1,4 +1,3 @@
-import { TestBed, async } from '@angular/core/testing';
 import { IstoolsComponent } from '../../app';
 
 describe('Component: IsTools', () => {

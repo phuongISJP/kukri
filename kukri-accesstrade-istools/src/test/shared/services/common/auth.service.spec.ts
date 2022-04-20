@@ -1,6 +1,6 @@
-import { TestBed, inject, async, } from '@angular/core/testing';
-import { AuthService, StringService, ApiService } from '../../../../app';
-import { HttpClient, HttpResponse } from '@angular/common/http';
+import { async, inject, TestBed, } from '@angular/core/testing';
+import { ApiService, AuthService, StringService } from '../../../../app';
+import { HttpClient } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 
 export class MockApiService { }
