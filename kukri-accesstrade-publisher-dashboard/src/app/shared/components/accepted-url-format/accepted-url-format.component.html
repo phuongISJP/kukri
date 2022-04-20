@@ -12,6 +12,12 @@
             translate}}</h4>
         </div>
         <div class="vertical-line"></div>
+        <div class="col-md-12 col-xs-12">
+          <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
+            messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
+            messages="{{'link is copied.' | translate}}"></alert>
+        </div>
         <div class="modal-body">
           <div *ngFor="let landingUrl of landingUrls" class="row form-group">
             <div class="col-md-11 col-xs-11">

@@ -3,12 +3,14 @@ import { CommonModule } from '@angular/common';
 import { AcceptedUrlFormatComponent } from '../components';
 import { TranslateModule } from "@ngx-translate/core";
 import { ClipModule } from 'ng2-clip';
+import { AlertModule } from './alert.module';
 
 @NgModule( {
     imports: [
         CommonModule,
         TranslateModule.forRoot(),
-        ClipModule
+        ClipModule,
+        AlertModule
     ],
     declarations: [AcceptedUrlFormatComponent],
     exports: [AcceptedUrlFormatComponent],

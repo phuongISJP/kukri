@@ -31,9 +31,9 @@ export class AcceptedUrlFormatComponent {
         this.isVisible = isVisible;
     };
 
-    constructor(  ) {
+    constructor() {
     }
-
+    
     onCopy( isCopied: boolean, copiedLink: string ) {
         if ( isCopied ) {
             this.copiedLink = copiedLink;
