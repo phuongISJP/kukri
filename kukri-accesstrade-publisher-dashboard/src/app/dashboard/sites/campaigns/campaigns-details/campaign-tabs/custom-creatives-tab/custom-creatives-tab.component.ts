@@ -7,7 +7,8 @@ import {
     SubIdGroup,
     AdditionalSubId,
     Item,
-    ItemGroup
+    ItemGroup,
+    AcceptedUrl
 } from '../../../../../../shared/models';
 import {
     defaultAcceptedLandingUrlsPattern,
@@ -67,6 +68,16 @@ export class CustomCreativesTabComponent implements OnInit {
     isMobileView: boolean;
     creativeBoxWidth: number;
 
+    readonly allowedCreativeGroupPerPage: number = 5;
+    isDisplayPagination: boolean = true;
+    creativeStartIndex: number = 1;
+    creativeEndIndex: number;
+    totalCreativeCount: number;
+    pageIndex: number = 1;
+    maximumCreativePerPage: number;
+    isVisible = false;
+    landingUrls: AcceptedUrl[]=[];
+
     constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
     }
 
@@ -88,6 +99,7 @@ export class CustomCreativesTabComponent implements OnInit {
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
+                this.totalCreativeCount = this.customCreatives.length;
                 this.setGroupedCustomCreatives();
                 return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
             } ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
@@ -131,9 +143,17 @@ export class CustomCreativesTabComponent implements OnInit {
     setGroupedCustomCreatives() {
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( 2 );
+            this.updatePaginationDetails(2);
         } else {
             this.groupedCustomCreatives = this.createGroup( 3 );
+            this.updatePaginationDetails(3);
         }
+    }
+
+    updatePaginationDetails( creativeCount: number ): void {
+        this.maximumCreativePerPage = this.allowedCreativeGroupPerPage * creativeCount;
+        this.creativeEndIndex = this.allowedCreativeGroupPerPage * creativeCount * this.pageIndex;
+        this.isDisplayPagination = this.totalCreativeCount > this.creativeEndIndex;
     }
 
     setDefaultLabelCustomSubIds(): void {
@@ -220,6 +240,7 @@ export class CustomCreativesTabComponent implements OnInit {
                 this.isDisplayCreatedCreative = true;
                 if ( response.isStatusOk ) {
                     this.customCreatives.push( this.createdCustomCreative );
+                    this.totalCreativeCount = this.customCreatives.length;
                     this.newCustomCreative = new CustomCreative();
                     this.setGroupedCustomCreatives();
                 }
@@ -315,9 +336,45 @@ export class CustomCreativesTabComponent implements OnInit {
         return this.subIds.every( subId => ( subId.name.length == 0 && subId.value.length == 0 ) );
     }
 
+    goToPreviousPage() {
+        if ( this.pageIndex > 1 ) {
+            this.closeAllCreatives();
+            this.pageIndex = this.pageIndex - 1;
+            this.creativeEndIndex = this.creativeStartIndex - 1;
+            this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
+        }
+    }
+
+    goToNextPage() {
+        if ( this.pageIndex <  Math.floor(this.totalCreativeCount/ this.maximumCreativePerPage) + 1) {
+            this.closeAllCreatives();
+            this.pageIndex = this.pageIndex + 1;
+            this.creativeStartIndex = this.creativeEndIndex + 1;
+            let maximumCreativesCount = this.creativeEndIndex + this.maximumCreativePerPage;
+            this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
+        }
+    }
+
+    closeAllCreatives(){
+        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false ); 
+    }
+
+    isShow( index: number ): boolean {
+        return index >= ( this.pageIndex * this.allowedCreativeGroupPerPage ) - this.allowedCreativeGroupPerPage && index < this.pageIndex * this.allowedCreativeGroupPerPage
+    }
+ 
     private generateSubIdAdditional(): void {
         this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
         this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
         this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
     }
+
+    openAcceptedUrlFormat(urls: AcceptedUrl[]) {
+        this.isVisible = true;
+        this.landingUrls = urls
+    }
+
+    closeAcceptedUrlFormat() {
+        this.isVisible = false;
+      }
 }

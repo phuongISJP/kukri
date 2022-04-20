@@ -16,3 +16,4 @@ export * from './creative-links.module';
 export * from './search-checkbox.module';
 export * from './campaigns-search.module';
 export * from './custom-creative-links.module';
+export * from './accepted-url-format.module';

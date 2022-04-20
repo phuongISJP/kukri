@@ -2,16 +2,7 @@
   <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
     <div class="col-md-12 col-xs-12 form-group">
       <div [hidden]="!isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<i class="text-danger"> * </i></label>
-        <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
-          ( {{"Accepted URL Formats" | translate}}
-          <span class="help-tip">
-            <a class="help-tip-icon">?</a>
-            <span>
-              <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
-            </span>
-          </span>)
-        </span>
+        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i class="text-danger"> * </i></label>
         <input type="url" class="col-md-12 col-xs-12 form-control" name="landingUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
         <p *ngIf="landingUrlValidation.errors?.required"></p>
         <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
@@ -28,16 +19,7 @@
       <p *ngIf="creativeNameValidation.errors?.required"></p>
 
       <div [hidden]="!isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}</label>
-        <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
-          ( {{"Accepted URL Formats" | translate}}
-          <span class="help-tip">
-            <a class="help-tip-icon">?</a>
-            <span>
-              <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
-            </span>
-          </span>)
-        </span>
+        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a><i class="text-danger"> * </i></label>
         <input type="url" class="form-control" name="imageUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
         <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
         <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
@@ -142,9 +124,9 @@
   <div class="col-md-12 col-xs-12 mt10 control-label" id="new-creative">
     <app-custom-creative-links [isDisplayCreativeLinks]="isDisplayCreatedCreative" [customCreative]="createdCustomCreative" [isNew]="true" [creativeBoxWidth]="creativeBoxWidth"></app-custom-creative-links>
   </div>
-  <div class="mt10 control-label">
-    <div *ngFor="let customCreativeGroup of groupedCustomCreatives" role="group">
-      <div class="row col-md-12 col-xs-12 display-flex flex-wrap">
+  <div *ngIf="!isLoading" class="mt10 control-label">
+    <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">
+      <div *ngIf="isShow(index)" class="row col-md-12 col-xs-12 display-flex flex-wrap">
         <div *ngFor="let customCreative of customCreativeGroup" class="display-flex flex-wrap" [class.col-xs-6]="isMobileView" [class.col-xs-4]="!isMobileView">
           <button type="button" class="btn btn-block btn-creative-name d-inline-block btn-overflow" [ngClass]="{ 'active' : customCreative.isDisplayCreativeLinks }" (click)="openOnlySelectedCreative(customCreative.id)">
             <i class="fa " [class.fa-plus]="!customCreative.isDisplayCreativeLinks" [class.fa-minus]="customCreative.isDisplayCreativeLinks"></i>
@@ -157,9 +139,17 @@
         </div>
       </div>
     </div>
+    <div *ngIf="isDisplayPagination" class="row col-md-12 col-xs-12">
+      <div class="col-4 pagination">
+         <div class="pagination-arrow"><a href="javascript:;" (click)="goToPreviousPage()"><i class="arrow ion-chevron-left" [ngClass]="{'enable-arrow-color': creativeStartIndex > 1 ,'disable-arrow-color': creativeStartIndex == 1}"></i></a></div>
+         <div class ="pagination-message">Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries</div>
+         <div class="pagination-arrow"><a href="javascript:;" (click)="goToNextPage()"><i class="arrow ion-chevron-right" [ngClass]="{'enable-arrow-color': creativeEndIndex < totalCreativeCount ,'disable-arrow-color': creativeEndIndex == totalCreativeCount}"></i></a></div>
+      </div>
+    </div>
     <div *ngIf="customCreatives.length == 0">
       {{"You don't have any custom creatives at the moment." | translate}}
     </div>
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-accepted-url-format [landingUrls]="landingUrls" (closeAcceptedUrlFormat)="closeAcceptedUrlFormat()" [isVisible]="isVisible"></at-accepted-url-format>

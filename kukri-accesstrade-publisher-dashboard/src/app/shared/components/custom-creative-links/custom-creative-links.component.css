@@ -80,3 +80,19 @@
   line-height: 20px;
   margin: 8px;
 }
+
+code {
+  -webkit-user-select: all;
+  user-select: all;
+}
+
+code:focus {
+  animation: select 100ms step-end forwards;
+}
+
+@keyframes select {
+  to {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}

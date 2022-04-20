@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { ClipModule } from 'ng2-clip';
-import { BaseModule, CustomCreativeLinksModule, PipesModule, SingleSelectorModule } from '../../../../../../shared/modules';
+import { BaseModule, CustomCreativeLinksModule, PipesModule, SingleSelectorModule, AcceptedUrlFormatModule } from '../../../../../../shared/modules';
 import { MatTabsModule } from '@angular/material/tabs';
 import { CustomCreativesTabComponent } from './custom-creatives-tab.component';
 import { FormsModule } from '@angular/forms';
@@ -17,7 +17,8 @@ import { MatStepperModule } from '@angular/material';
         FormsModule,
         SingleSelectorModule,
         MatTabsModule,
-        MatStepperModule
+        MatStepperModule,
+        AcceptedUrlFormatModule
     ],
     declarations: [CustomCreativesTabComponent],
     exports: [CustomCreativesTabComponent]

@@ -99,3 +99,39 @@
 .mat-tab-body {
   display: contents !important;
 }
+
+.pagination{
+    height: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 22px 0px 22px 0px;
+}
+
+.pagination-arrow{
+    height: 16px;
+    width: 16px;
+}
+
+.pagination-message{
+    margin: 0px 16px 0px 16px;
+    width: 216px;
+}
+
+.enable-arrow-color{
+    color: #464646;
+}
+
+.disable-arrow-color{
+   color: #AAAAAA;
+}
+
+.accepted-url-format {
+    font-size: 12px;
+    margin-right: 4px;
+}
+
+.dash {
+    margin-right: 4px;
+    margin-left: 4px;
+}
