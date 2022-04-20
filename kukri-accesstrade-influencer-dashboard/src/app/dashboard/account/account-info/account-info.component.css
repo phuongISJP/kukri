@@ -1,0 +1,70 @@
+td {
+  border-top: none; 
+}
+
+.img-fluid {
+  height: 100px;
+  width: 100px;
+}
+
+.account-container {
+  display: flex;
+  flex-wrap: wrap;
+  background-color: white;
+  align-items: center;
+}
+
+.container-item-max-width {
+  max-width: 140px !important;
+}
+
+.container-icon {
+  width: 20px;
+  padding-left: 10px;
+}
+
+.badge-danger{
+  background-color: #DC3545 !important;
+}
+
+.text-required{
+  font-size: 12px;
+  padding-top: 1px;
+}
+
+.bank-account-side-form {
+  padding-top: 15px !important;
+  padding-bottom: 15px !important;
+}
+
+.card-body {
+    padding: 1rem;
+}
+
+.icon-btn {
+    font-size: 24px;
+    margin-top: 8px;
+}
+
+.account-text {
+    margin-bottom: 0px !important;
+    padding-left: 10px;
+    font-family: 'Roboto-regular';
+}
+
+.icon-background {
+    background-color: #F8F9FA;
+    border-radius: 10px;
+    width: 40px;
+    height: 40px;
+    text-align: center;
+}
+
+.account-name {
+    font-family: 'Roboto-regular';
+    font-style: normal;
+}
+
+.max-mob-size {
+    max-width: 720px !important;
+}

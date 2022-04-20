@@ -10,7 +10,8 @@ import { Router } from "@angular/router";
 export class PageTitleComponent {
     @Input() title: string;
     @Input() href: string;
-
+    @Input() hideBackButton: boolean = false;
+    @Input() isTextCenter: boolean = false;
     constructor(private location: Location,
         private router: Router ) {
     }

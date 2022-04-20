@@ -1,7 +1,7 @@
 <div class="navbar bg-white title-header border-bottom-line">
   <h5
-    class="text-dark w-100" style="margin: 0 30px;">{{ title | translate }}</h5>
-  <a
+    class="text-dark w-100 " [class.text-center]="isTextCenter" style="margin: 0 30px;">{{ title | translate }}</h5>
+  <a *ngIf="!hideBackButton"
     class="text-dark position-absolute ti-arrow-left font-weight-bold"
     (click)="back()"> </a>
 </div>
