@@ -7,7 +7,7 @@ export class Site {
     public url: string;
     public status: string;
     public type: string;
-    public categories: Item<string>[] = [];
+    public categories: Item<any>[] = [];
     public description;
     public traffic: string;
     public leadGeneration: string;

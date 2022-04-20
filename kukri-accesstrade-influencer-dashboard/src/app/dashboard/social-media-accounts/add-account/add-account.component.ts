@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { CategoryService, Item, ItemGroup, Site, SiteService } from 'src/app/shared';
+import { CategoryService, ItemGroup, Site, SiteService } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({
@@ -22,6 +22,7 @@ export class AddAccountComponent extends CommonComponent {
   ngOnInit() {
     this.isNew = true;
     this.site = new Site;
+    this.totalFollowers = this.totalFollowerLevels[0].level;
     this.findCategories();
   }
 

@@ -9,6 +9,7 @@ import {
   TotalFollowerLevel,
   totalFollowerLevels
 } from 'src/app/shared';
+import { socialMediaType } from 'src/app/shared';
 
 export class CommonComponent implements OnInit {
   site: Site;
@@ -16,8 +17,8 @@ export class CommonComponent implements OnInit {
   socialMediaAccountUrl: string = "";
   totalFollowers: string = "";
   totalFollowerLevels: TotalFollowerLevel[] = totalFollowerLevels;
-  promotionCategories: ItemGroup<string>[] = [];
-  selectedPromotionCategories: Item<string>[] = [];
+  promotionCategories: ItemGroup<any>[] = [];
+  selectedPromotionCategories: Item<any>[] = [];
   countTotalFollowersSelection: number = 0;
   countAvailablePromotionCategorySelection: number = 0;
   isNew: boolean = false;
@@ -54,7 +55,7 @@ export class CommonComponent implements OnInit {
     this.isFailed = false;
     this.site.name = this.socialMediaAccountName;
     this.site.url = this.socialMediaAccountUrl;
-    this.getSocialMediaTypeBy(this.socialMediaAccountUrl);
+    this.site.socialMediaType = this.getSocialMediaTypeBy(this.socialMediaAccountUrl);
     this.site.totalFollowerLevel = this.totalFollowers;
     this.site.categories = [];
     this.site.categories = this.selectedPromotionCategories.map(item => new Item(item.name, item.value));
@@ -79,12 +80,14 @@ export class CommonComponent implements OnInit {
   }
 
   getSocialMediaTypeBy(url: string) {
+    let socialAccountMediaType = socialMediaType.other;
     SOCIAL_MEDIA_TYPE_URL.forEach((value: Array<string>, key: string) => {
       value.forEach(element => {
         if (url.includes(element)) {
-          this.site.socialMediaType = key;
+          socialAccountMediaType =  key;
         }
       });
     });
+    return socialAccountMediaType;
   }
 }

@@ -23,7 +23,7 @@ export class SocialMediaAccountsComponent implements OnInit {
   private get titlePage() {
     return this.componentRef && this.componentRef.titlePage;
   }
-  private get href() {
+  private get backHref() {
     return this.componentRef && this.componentRef.backHref;
   }
 
@@ -32,11 +32,11 @@ export class SocialMediaAccountsComponent implements OnInit {
   }
 
   back() {
-    if(this.componentRef.backHref){
+    if (this.componentRef.backHref) {
       this.router.navigate([this.componentRef.backHref]);
-  }else{
+    } else {
       this.location.back();
-  }
+    }
   }
 
   delete() {
