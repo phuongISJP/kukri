@@ -147,7 +147,6 @@ describe('BankAccountFormComponent', () => {
         underTest.bankAccount = bankAccount;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        // spyOn( underTest, 'back' ).and.stub();
 
         // when
         const actual = underTest.prepareFormData();
