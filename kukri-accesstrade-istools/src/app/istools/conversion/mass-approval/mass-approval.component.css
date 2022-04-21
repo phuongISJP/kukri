@@ -1,0 +1,9 @@
+.inline-flex {
+    display: inline-flex;
+}
+
+.date-picker {
+    display: block;
+    margin-left: 15px;
+    margin-top: -10px;
+}

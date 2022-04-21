@@ -4,7 +4,9 @@ import {
     DailyReport,
     DailyReportConditions,
     GoogleTableOptions,
-    BaseReport
+    BaseReport,
+    Item,
+    ItemGroup
 } from '../../../../shared/models';
 import {
     dailyReportChartSeriesNames,
@@ -19,7 +21,8 @@ import {
     columnNameForChangeTitle,
     tablePageSizes,
     numberOfElementComparisonReportGroup,
-    periodBase
+    periodBase,
+    conversionStatus
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -38,7 +41,8 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
-templateUrl: 'daily-report.component.html'
+templateUrl: 'daily-report.component.html',
+styleUrls: ['./daily-report.component.css']
 } )
 export class DailyReportComponent extends DateBasedReportComponent {
     conditions: DailyReportConditions;
@@ -78,6 +82,12 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+        this.dateTypeForSelector = [
+            new ItemGroup(periodBase.conversionDate),
+            new ItemGroup(periodBase.confirmationDate)
+        ];
+        this.selectedConversionStatus = new Item(conversionStatus.all) ;
+        this.selectedDateType = new Item(periodBase.conversionDate);
     }
 
     ngOnInit() {
@@ -88,6 +98,7 @@ export class DailyReportComponent extends DateBasedReportComponent {
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -210,8 +221,29 @@ export class DailyReportComponent extends DateBasedReportComponent {
     }
 
     changePendingStatusToAll() {
-        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
-            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        if ( this.conditions.selectedConversionStatus == conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = conversionStatus.all;
+            this.selectedConversionStatus = new Item(conversionStatus.all);
+        }
+    }
+
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
+    }
+    
+    onDateTypeChanged(selectedDateType : Item){
+        this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+             this.changePendingStatusToAll();
         }
     }
 }

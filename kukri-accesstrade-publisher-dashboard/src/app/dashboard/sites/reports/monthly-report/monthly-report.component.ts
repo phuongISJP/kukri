@@ -4,7 +4,9 @@ import {
     MonthlyReport,
     MonthlyReportConditions,
     GoogleTableOptions,
-    BaseReport
+    BaseReport,
+    ItemGroup,
+    Item
 } from '../../../../shared/models';
 import {
     reportColumnName,
@@ -19,7 +21,8 @@ import {
     columnNameForChangeTitle,
     tablePageSizes,
     numberOfElementComparisonReportGroup,
-    periodBase
+    periodBase,
+    conversionStatus
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -38,7 +41,8 @@ import { MonthBasedReportComponent } from '../month-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
-    templateUrl: 'monthly-report.component.html'
+    templateUrl: 'monthly-report.component.html',
+    styleUrls: ['./monthly-report.component.css']
 } )
 
 export class MonthlyReportComponent extends MonthBasedReportComponent {
@@ -62,7 +66,6 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     currentTablePageSize: number;
     exportFileLocalizationNames = exportFileLocalizationNames;
     monthlyReportTableColumnNames: string[] = [];
-
     constructor( creativeService: CreativeService,
          siteService: SiteService,
          campaignService: CampaignService,
@@ -80,6 +83,12 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+        this.dateTypeForSelector = [
+            new ItemGroup(periodBase.conversionDate),
+            new ItemGroup(periodBase.confirmationDate)
+        ];
+        this.selectedConversionStatus = new Item( conversionStatus.all ) ;
+        this.selectedDateType = new Item(periodBase.conversionDate);
     }
 
     ngOnInit() {
@@ -90,6 +99,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -212,8 +222,29 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
     }
 
     changePendingStatusToAll() {
-        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
-            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        if ( this.conditions.selectedConversionStatus == conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = conversionStatus.all;
+            this.selectedConversionStatus = new Item(conversionStatus.all);
         }
+    }
+
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
+    }
+
+    onDateTypeChanged(selectedDateType : Item){
+        this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+             this.changePendingStatusToAll();
+        } 
     }
 }

@@ -22,7 +22,7 @@
                 <div class="row">
                     <div class="form-group" >
                         <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
                             <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)" [required]="true" [showId] ="true"> </single-autocomplete>
                         </div>
                     </div>
@@ -30,15 +30,20 @@
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Confirmation Date" | translate}}</label>
-                        <div class="col-md-3 control-label">
+                        <div class="col-md-4 control-label">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{today}}" [(ngModel)]="conditions.selectedConfirmationDate">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.today}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                     <span>{{"Today" | translate}}</span>
                                 </label>
                                 <label class="ui-radio-inline" *ngIf="hasPermissionOfActionApproveCsv">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{lastDayOfClosedTargetMonth}}" [(ngModel)]="conditions.selectedConfirmationDate">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
                                     <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }}</span>
+                                </label>
+                                <label class="ui-radio-inline inline-flex">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
+                                    <span>{{"Custom" | translate}}</span>
+                                    <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
                                 </label>
                             </div>
                         </div>
@@ -60,7 +65,7 @@
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"ID Type" | translate}}</label>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline">
                                     <input type="radio" name="selectedConversionIdType" value="{{updateIdType.conversionId}}" [(ngModel)]="conditions.selectedConversionIdType">

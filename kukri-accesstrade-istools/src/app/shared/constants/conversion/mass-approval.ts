@@ -51,3 +51,9 @@ export module conversionUpdateMessages {
     export const updateStaffEmailUrl: string = "/s/account-setting";
     export const registerSuccessMessage: string = "It may take several minutes for the system to register the report. Please kindly wait for the email. Thank you.";
 }
+
+export module conversionConfirmationTimeType {
+    export const today: string = "TODAY";
+    export const endOfTargetMonth: string = "END_OF_TARGET_MONTH";
+    export const custom: string = "CUSTOM";
+}

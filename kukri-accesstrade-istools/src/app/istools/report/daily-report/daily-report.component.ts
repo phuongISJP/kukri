@@ -25,7 +25,6 @@ import {
     PermissionService
 } from '../../../shared/services';
 import {
-    DailyReport,
     DailyReportConditions,
     DailyReportItem
 } from '../../../shared/models';
@@ -67,11 +66,11 @@ export class DailyReportComponent extends DateBasedReportComponent<DailyReportIt
         this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.loadNonEmptySiteTypes();
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
+        this.initConversionStatuses();
     }
 
     initConditions(): void {
