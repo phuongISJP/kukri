@@ -3,8 +3,7 @@ import {
     defaultAcceptedLandingUrlsPattern,
     siteSubIdLimit,
     ADDITIONAL_SUB_ID,
-    TAB_VALUE,
-    creativeType
+    TAB_VALUE
 } from '../../constants';
 import {
     AdditionalSubId,
@@ -13,12 +12,10 @@ import {
     Item,
     ItemGroup,
     SubId,
-    SubIdGroup,
-    CreativeLinks
+    SubIdGroup
 } from '../../models';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CreativeService, GoogleChartsService, SiteService } from '../../services';
-
 
 @Component( {
     selector: 'app-creative-custom-links',
@@ -31,8 +28,6 @@ export class CreativeCustomLinksComponent {
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
-    @Input() creative: CreativeLinks;
-    @Input() creativeType: number;
 
     isLoading: boolean = false;
     siteId: number;
@@ -82,7 +77,6 @@ export class CreativeCustomLinksComponent {
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
-        this.setDefaultCreativeValue();
 
         if ( !this.isCustomCreativeAvailable ) {
             this.creativeService.listOriginalCreatives( this.siteId, this.campaignId ).subscribe( ( originalCreatives: OriginalCreativeDetails[] ) => {
@@ -327,19 +321,4 @@ private generateSubIdAdditional(): void {
     this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
     this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
 }
-
-setDefaultCreativeValue(){
-    switch ( this.creativeType ) {
-        case creativeType.quickLink:
-            this.newCustomCreative.landingUrl=this.creative.landingUrl;
-            break;
-        case creativeType.text:
-            this.newCustomCreative.landingUrl=this.creative.landingUrl;
-            this.newCustomCreative.anchorText=this.creative.title;
-            break;
-        default:
-            break;
-    }
-}
-
 }

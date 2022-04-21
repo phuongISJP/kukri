@@ -14,8 +14,6 @@ import { CreativeLinks } from 'src/app/shared';
 export class CustomLinksTabComponent implements OnInit {
 
     @Input() campaignId: number;
-    @Input() creative: CreativeLinks;
-    @Input() creativeType: number;
 
     constructor(  ) { }
 

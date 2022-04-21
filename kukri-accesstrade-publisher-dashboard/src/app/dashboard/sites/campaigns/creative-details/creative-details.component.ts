@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup, CreativeLinks } from '../../../../shared/models';
-import { CreativeService, SiteService } from '../../../../shared/services';
 import { creativeType } from '../../../../shared/constants';
 @Component({
   selector: 'app-campaigns-details',
@@ -27,18 +26,7 @@ export class CreativeDetailsComponent implements OnInit {
         this.campaignId = parameters['campaignId'];
         this.campaignStatus = parameters['campaignStatus'];
         this.creativeType = parameters['creativeType'];
-        if ( this.campaignId && this.campaignStatus ) {
-          if ( this.creativeType == creativeType.quickLink ) {
-            const quickLink = window.history.state;
-            this.createCreativeLinks( quickLink );
-            this.creativeLinks.title = 'Quick Link';
-          }
-          if ( this.creativeType == creativeType.text ) {
-            const textCreative = window.history.state;
-            this.createCreativeLinks( textCreative );
-            this.creativeLinks.title = textCreative.text;
-            this.creativeLinks.textLink = textCreative.textLink;
-          }
+        if ( this.campaignId && this.campaignStatus && this.creativeType) {
           if ( this.creativeType == creativeType.image ) {
             this.isImageCreative = true;
             this.creativeGroup = window.history.state;
@@ -47,8 +35,20 @@ export class CreativeDetailsComponent implements OnInit {
             this.creativeLinks.title = this.creative.name;
             this.creativeLinks.imageLink = this.creative.imageLink;
             this.isLoading = false;
+          } else if ( this.creativeType == creativeType.quickLink ) {
+            const quickLink = window.history.state;
+            this.createCreativeLinks( quickLink );
+            this.creativeLinks.title = 'Quick Link';
+          } else if ( this.creativeType == creativeType.text ) {
+            const textCreative = window.history.state;
+            this.createCreativeLinks( textCreative );
+            this.creativeLinks.title = textCreative.text;
+            this.creativeLinks.textLink = textCreative.textLink;
           }
-        }
+        } else {
+          this.isFailed = true;
+          this.isLoading = false;
+      }
       } );
     }
 

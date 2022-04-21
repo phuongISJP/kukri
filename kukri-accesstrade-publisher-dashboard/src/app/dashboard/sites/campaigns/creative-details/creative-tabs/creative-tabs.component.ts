@@ -11,8 +11,7 @@ export class CreativeTabsComponent {
 
     @Input() creative: CreativeLinks;
     @Input() campaignId: number;
-    @Input() creativeType: number;
-    
+
     constructor() { }
 
     ngOnInit() {
