@@ -69,6 +69,7 @@ export class CustomCreativesTabComponent implements OnInit {
     creativeBoxWidth: number;
 
     readonly allowedCreativeGroupPerPage: number = 5;
+    readonly increment: number = 5
     isDisplayPagination: boolean = true;
     creativeStartIndex: number = 1;
     creativeEndIndex: number;
@@ -346,7 +347,8 @@ export class CustomCreativesTabComponent implements OnInit {
     }
 
     goToNextPage() {
-        if ( this.pageIndex <  Math.floor(this.totalCreativeCount/ this.maximumCreativePerPage) + 1) {
+        if ( this.totalCreativeCount > this.maximumCreativePerPage &&
+            this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
             this.closeAllCreatives();
             this.pageIndex = this.pageIndex + 1;
             this.creativeStartIndex = this.creativeEndIndex + 1;
@@ -360,15 +362,10 @@ export class CustomCreativesTabComponent implements OnInit {
     }
 
     isShow( index: number ): boolean {
-        return index >= ( this.pageIndex * this.allowedCreativeGroupPerPage ) - this.allowedCreativeGroupPerPage && index < this.pageIndex * this.allowedCreativeGroupPerPage
+        return index >= ( this.pageIndex * this.allowedCreativeGroupPerPage ) - this.allowedCreativeGroupPerPage &&
+            index < this.pageIndex * this.allowedCreativeGroupPerPage
     }
  
-    private generateSubIdAdditional(): void {
-        this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
-        this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
-        this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
-    }
-
     openAcceptedUrlFormat(urls: AcceptedUrl[]) {
         this.isVisible = true;
         this.landingUrls = urls
@@ -377,4 +374,10 @@ export class CustomCreativesTabComponent implements OnInit {
     closeAcceptedUrlFormat() {
         this.isVisible = false;
       }
+
+    private generateSubIdAdditional(): void {
+        this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
+        this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
+        this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
+    }
 }

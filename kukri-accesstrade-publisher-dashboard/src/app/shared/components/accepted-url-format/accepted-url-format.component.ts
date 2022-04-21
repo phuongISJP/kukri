@@ -33,7 +33,7 @@ export class AcceptedUrlFormatComponent {
 
     constructor() {
     }
-    
+
     onCopy( isCopied: boolean, copiedLink: string ) {
         if ( isCopied ) {
             this.copiedLink = copiedLink;

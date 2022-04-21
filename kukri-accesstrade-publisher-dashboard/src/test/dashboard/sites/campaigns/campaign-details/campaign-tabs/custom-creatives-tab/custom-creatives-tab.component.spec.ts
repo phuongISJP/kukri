@@ -153,24 +153,28 @@ describe( 'CustomCreativesTabComponent Test', () => {
         // given
         underTest.isMobileView = true;
         spyOn( underTest, 'createGroup').and.stub();
+        spyOn( underTest, 'updatePaginationDetails').and.stub();
 
         // when
         underTest.setGroupedCustomCreatives();
 
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith(2);
+        expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith(2);
     } );
 
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
         underTest.isMobileView = false;
         spyOn( underTest, 'createGroup').and.stub();
+        spyOn( underTest, 'updatePaginationDetails').and.stub();
 
         // when
         underTest.setGroupedCustomCreatives();
 
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith(3);
+        expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith(3);
     } );
 
     it( 'Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
@@ -400,6 +404,97 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         // then
         expect( underTest.setOriginalCreative ).toHaveBeenCalled();
         expect( underTest.generate ).toHaveBeenCalled();
+    } );
+
+    it( 'Method goToPreviousPage SHOULD set correct values WHEN previous page is available and called', () => {
+        // given
+        underTest.pageIndex = 2;
+        underTest.creativeStartIndex = 15;
+        underTest.maximumCreativePerPage = 15;
+        spyOn( underTest, 'closeAllCreatives' ).and.stub();
+
+        // when
+        underTest.goToPreviousPage();
+
+        // then
+        Assert.assertSame( underTest.pageIndex, 1 );
+        Assert.assertSame( underTest.creativeEndIndex, 14 );
+        Assert.assertSame( underTest.creativeStartIndex, 0 );
+        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
+    });
+
+    it( 'Method goToPreviousPage SHOULD notupdate any values WHEN previous page is not available and called', () => {
+        // given
+        underTest.pageIndex = 1;
+        underTest.creativeStartIndex = 0;
+        underTest.maximumCreativePerPage = 15;
+        spyOn( underTest, 'closeAllCreatives' ).and.stub();
+
+        // when
+        underTest.goToPreviousPage();
+
+        // then
+        Assert.assertSame( underTest.pageIndex, 1 );
+        Assert.assertSame( underTest.creativeStartIndex, 0 );
+        expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method goToNextPage SHOULD set correct values WHEN next page is available and called', () => {
+        // given
+        underTest.pageIndex = 1;
+        underTest.totalCreativeCount = 30;
+        underTest.creativeEndIndex = 14;
+        underTest.maximumCreativePerPage = 15;
+        spyOn( underTest, 'closeAllCreatives' ).and.stub();
+
+        // when
+        underTest.goToNextPage();
+
+        // then
+        Assert.assertSame( underTest.pageIndex, 2 );
+        Assert.assertSame( underTest.creativeEndIndex, 29 );
+        Assert.assertSame( underTest.creativeStartIndex, 15 );
+        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
+    });
+
+    it( 'Method goToNextPage SHOULD set correct values WHEN next page is not available and called', () => {
+        // given
+        underTest.pageIndex = 1;
+        underTest.totalCreativeCount = 15;
+        underTest.creativeEndIndex = 15;
+        underTest.maximumCreativePerPage = 15;
+        spyOn( underTest, 'closeAllCreatives' ).and.stub();
+
+        // when
+        underTest.goToNextPage();
+
+        // then
+        Assert.assertSame( underTest.pageIndex, 1 );
+        Assert.assertSame( underTest.creativeEndIndex, 15 );
+        Assert.assertSame( underTest.creativeStartIndex, 1 );
+        expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
+    });
+
+    it('Method isShow SHOULD return true WHEN the index is inbetween display creatives ', () => {
+        // given
+        underTest.pageIndex = 1;
+
+        // when
+        let actual = underTest.isShow(1);
+
+        // then
+        expect(actual).toBeTruthy();
+    } );
+
+    it('Method isShow SHOULD return true WHEN the index is not inbetween display creatives ', () => {
+        // given
+        underTest.pageIndex = 1;
+
+        // when
+        let actual = underTest.isShow(15);
+
+        // then
+        expect(actual).toBeFalsy();
     } );
 
     function initSubIds(): Array<SubId> {
