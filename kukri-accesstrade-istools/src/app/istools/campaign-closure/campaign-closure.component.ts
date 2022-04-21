@@ -19,7 +19,9 @@ import {
     defaultPopupActionsButtonName,
     conversionUpdateMessages,
     conversionUpdateEmailParamNames,
-    conversionLocalizationMessages
+    conversionLocalizationMessages,
+    ResponseStatusCodes,
+    staffAccountSettingPage
 } from '../../shared/constants';
 import {
     CampaignClosureConditions,
@@ -78,6 +80,14 @@ export class CampaignClosureComponent implements OnInit {
     isShowEmailCheckPopup: boolean = false;
     pendingForMerchantPaymentConfigurations: PendingForMerchantPaymentConfiguration[] = [];
     campaignClosureActionType: string = '';
+    isShowDownloadConfirmationPopup: boolean = false;
+    isShowDownloadInformationPopup: boolean = false;
+    isShowDownloadFailPopup: boolean = false;
+    isShowEmailUpdatePopup: boolean = false;
+    downloadConfirmationPopupConfiguration = new PopupConfiguration();
+    downloadInformationPopupConfiguration = new PopupConfiguration();
+    downloadFailPopupConfiguration = new PopupConfiguration();
+    emailUpdatePopupConfiguration = new PopupConfiguration();
 
     constructor(
         private countryService: CountryService,
@@ -329,6 +339,66 @@ export class CampaignClosureComponent implements OnInit {
             : statusToChanges.close;
     }
 
+    showDownloadConfirmationPopup(): void {
+        this.staffAccountService.getEmail().subscribe(
+            ( email: string ) => {
+                if ( email ) {
+                    this.email = email;
+                    this.isShowDownloadConfirmationPopup = true;
+                    this.setDownloadConfirmationPopupConfiguration();
+                } else {
+                    this.setEmailUpdatePopupConfiguration();
+                }
+            },
+            error => {
+                this.processError( error );
+            }
+        );
+    }
+
+    confirmDownloadProcess( isConfirmed: boolean ) {
+        this.isLoading = true;
+        if( isConfirmed ) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.prepareDownloadConditions();
+            this.campaignClosureService.asyncExport( this.conditions ).subscribe(
+                success => {
+                    this.isLoading = false;
+                    this.setDownloadProcessInformationPopConfiguration();
+                },
+                error => {
+                    this.isLoading = false;
+                    this.setDownloadFailPopupConfiguration( error );
+                }
+            );
+        } else {
+            this.isLoading = false;
+            this.isShowDownloadConfirmationPopup = false;
+        }
+    }
+
+    confirmDownloadInformationPopup() {
+        this.isLoading = false;
+        this.isShowDownloadInformationPopup = false;
+    }
+
+    confirmDownloadFailPopup() {
+        this.isShowDownloadFailPopup = false;
+    }
+
+    confirmEmailUpdatePopup() {
+        this.isLoading = false;
+        this.isShowEmailUpdatePopup = false;
+        this.isShowDownloadInformationPopup = false;
+    }
+
+    processError( error: any ): void {
+        if ( !( error instanceof Response ) || error.status != ResponseStatusCodes.notFound ) {
+            this.isFailed = true;
+        }
+        this.isLoading = false;
+    }
+
     private setCloseCampaignPopup() {
         this.showCloseCampaignPopup = true;
         this.closeConfirmationPopupConfiguration.title = "Close Campaign";
@@ -364,5 +434,44 @@ export class CampaignClosureComponent implements OnInit {
                 this.emailCheckPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
+    }
+
+    setDownloadConfirmationPopupConfiguration() {
+        this.downloadConfirmationPopupConfiguration.title = "Download";
+        this.downloadConfirmationPopupConfiguration.messageWithInnerHtml = "A download link will be sent to your email address " + this.email + " when the report is ready.";
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadConfirmationPopupConfiguration.actionCancellationButtonName = "Cancel";
+        this.downloadConfirmationPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
+        this.downloadConfirmationPopupConfiguration.isActionConfirmationButtonLeft = false;
+    }
+
+    setDownloadProcessInformationPopConfiguration() {
+        this.isShowDownloadInformationPopup = true;
+        this.downloadInformationPopupConfiguration.title = "Your request has been accepted!";
+        this.downloadInformationPopupConfiguration.messageWithInnerHtml = "It may take several minutes for the system to prepare the report. Please kindly wait for the email. Thank you.";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadInformationPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    setDownloadFailPopupConfiguration( errorResponse: any ) {
+        this.isShowDownloadFailPopup = true;
+        this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
+        this.downloadFailPopupConfiguration.messageWithInnerHtml = "<span class='wrapped-err-msg'>"+ "Error code: " + errorResponse.status + "<br><br>" + "Error message: " + errorResponse.error.errorMessage +"</span>";
+        this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
+        this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    setEmailUpdatePopupConfiguration() {
+        this.isShowEmailUpdatePopup = true;
+        this.emailUpdatePopupConfiguration.title = "Download";
+        this.emailUpdatePopupConfiguration.messageWithInnerHtml = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
+            + " and try again.";
+        this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
+        this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
+    }
+
+    prepareDownloadConditions() {
+        this.conditions.countryCode = this.selectedCountryCode;
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
     }
 }
