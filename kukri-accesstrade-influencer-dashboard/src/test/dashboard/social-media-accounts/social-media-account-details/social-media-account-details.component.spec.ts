@@ -1,14 +1,9 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Location } from '@angular/common';
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { SiteService } from 'src/app/shared/services';
 import { ItemGroup, Site } from 'src/app/shared/models';
 import { Observable } from 'rxjs';
 import { SocialMediaAccountDetailsComponent } from 'src/app/dashboard/social-media-accounts';
-
-class MockLocation {
-    back(): void { }
-};
 
 class MockRouter {
     navigate(): void { };
@@ -29,7 +24,6 @@ describe('SocialMediaAccountDetailsComponent', () => {
     let underTest: SocialMediaAccountDetailsComponent;
     let mockRouter: MockRouter = new MockRouter();
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
-    const mockLocation = new MockLocation();
     const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
@@ -45,7 +39,6 @@ describe('SocialMediaAccountDetailsComponent', () => {
 
         TestBed.configureTestingModule({
             providers: [
-                { provide: Location, useValue: mockLocation },
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute }
@@ -53,13 +46,12 @@ describe('SocialMediaAccountDetailsComponent', () => {
         });
     });
 
-    beforeEach(inject([Router, Location, SiteService, ActivatedRoute],
+    beforeEach(inject([Router, SiteService, ActivatedRoute],
         (
             router: Router,
-            location: Location,
             siteService: SiteService,
             route: ActivatedRoute) => {
-            underTest = new SocialMediaAccountDetailsComponent(router, location, siteService, route);
+            underTest = new SocialMediaAccountDetailsComponent(router, siteService, route);
         }));
 
     it('Method findSite SHOULD set correct values WHEN called', () => {

@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from "@angular/router";
 import { SiteService } from 'src/app/shared/services';
-import { ItemGroup, Site } from 'src/app/shared/models';
+import { Item, ItemGroup, Site } from 'src/app/shared/models';
 import { Observable } from 'rxjs';
 import { CommonComponent } from 'src/app/dashboard/social-media-accounts/common/common.component';
 import { url } from 'inspector';
@@ -115,6 +115,84 @@ describe('CommonComponent', () => {
 
         // then
         expect( actual ).toBe(expectedSocialMediaType);
+    });
+
+    it('Method isChangedTextInfo SHOULD return true WHEN change socialMediaAccountName', () => {
+        // given
+        const site: Site = new Site();
+        site.name = "siteName 1";
+        underTest.site = site;
+        underTest.socialMediaAccountName = "siteName 2";
+
+        // when
+        const actual = underTest.isChangedTextInfo();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it('Method isChangedTextInfo SHOULD return false WHEN not change socialMediaAccountName and socialMediaAccountUrl', () => {
+        // given
+        const site: Site = new Site();
+        site.name = "siteName 1";
+        site.url = "siteUrl 1";
+        underTest.site = site;
+        underTest.socialMediaAccountName = "siteName 1";
+        underTest.socialMediaAccountUrl = "siteUrl 1";
+
+        // when
+        const actual = underTest.isChangedTextInfo();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it('Method isChangedCategory SHOULD return true WHEN selectedPromotionCategories not exist in site categories ', () => {
+        // given
+        const categories: ItemGroup<any>[] = [new ItemGroup<any>( itemName, itemValue )];
+        const selectedPromotionCategories: Item<any>[] = [new Item("abc", itemValue, true)];
+        const site: Site = new Site();
+        site.categories = categories;
+        underTest.site = site;
+        underTest.selectedPromotionCategories = selectedPromotionCategories;
+
+        // when
+        const actual = underTest.isChangedCategory();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it('Method isChangedCategory SHOULD return true WHEN selectedPromotionCategories size is not the same with site categories ', () => {
+        // given
+        const categories: ItemGroup<any>[] = [new ItemGroup<any>( itemName, itemValue ), new ItemGroup<any>( itemName, itemValue )];
+        const selectedPromotionCategories: Item<any>[] = [new Item(itemName, itemValue, true)];
+        const site: Site = new Site();
+        site.categories = categories;
+        underTest.site = site;
+        underTest.selectedPromotionCategories = selectedPromotionCategories;
+
+        // when
+        const actual = underTest.isChangedCategory();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it('Method isChangedCategory SHOULD return false WHEN selectedPromotionCategories exist in site categories ', () => {
+        // given
+        const categories: ItemGroup<any>[] = [new ItemGroup<any>( itemName, itemValue )];
+        const selectedPromotionCategories: Item<any>[] = [new Item(itemName, itemValue, true)];
+        const site: Site = new Site();
+        site.categories = categories;
+        underTest.site = site;
+        underTest.selectedPromotionCategories = selectedPromotionCategories;
+
+        // when
+        const actual = underTest.isChangedCategory();
+
+        // then
+        expect( actual ).toBeFalsy();
     });
 
     function setUpData() {

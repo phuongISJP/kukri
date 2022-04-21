@@ -106,6 +106,9 @@ export class CommonComponent implements OnInit {
 
   isChangedCategory(): boolean {
     let isChangeCategory = false;
+    if (this.selectedPromotionCategories.length != this.site.categories.length){
+      isChangeCategory = true; 
+    }
     this.selectedPromotionCategories.forEach(data => {
       if (this.site.categories) {
         if (!this.site.categories.some(category => category.name === data.name)) {

@@ -22,7 +22,6 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
   currentSiteId: number;
 
   constructor(private router: Router,
-    private location: Location,
     private siteService: SiteService,
     private route: ActivatedRoute) {
   }
