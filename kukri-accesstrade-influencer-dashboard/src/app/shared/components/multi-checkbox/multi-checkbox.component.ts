@@ -40,4 +40,9 @@ export class MultiCheckboxComponent {
         this.onItemChanged.emit(this.selectedItemGroup);
         this.onChecked.emit(this.countChecked);
     }
+
+    @Input( "checked" )
+    set setChecked( checked: number ) {
+        this.checked = checked;
+    }
 }

@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { CategoryService, ItemGroup, Site, SiteService } from 'src/app/shared';
+import { CategoryService, ItemGroup, Site, SiteService, totalFollowerLevels } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({
@@ -9,7 +9,7 @@ import { CommonComponent } from '../common/common.component';
 
 })
 export class AddAccountComponent extends CommonComponent {
-  submitButton = 'Add account';
+  submitButton = 'Add';
   titlePage = 'Add Account';
   page = 'add';
 
@@ -22,7 +22,7 @@ export class AddAccountComponent extends CommonComponent {
   ngOnInit() {
     this.isNew = true;
     this.site = new Site;
-    this.totalFollowers = this.totalFollowerLevels[0].level;
+    this.initTotalFollowerLevels();
     this.findCategories();
   }
 
@@ -33,5 +33,13 @@ export class AddAccountComponent extends CommonComponent {
         this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
       });
     });
+  }
+
+  initTotalFollowerLevels() {
+    this.totalFollowerLevels.forEach(totalFollowerLevel => {
+      totalFollowerLevel.checked = false;
+    })
+    this.totalFollowerLevels[0].checked = true;
+    this.totalFollowers = this.totalFollowerLevels[0].level;
   }
 }

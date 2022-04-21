@@ -87,5 +87,3 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
     })
   }
 }
-
-

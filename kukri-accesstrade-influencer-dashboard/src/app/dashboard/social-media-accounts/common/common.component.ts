@@ -5,6 +5,7 @@ import {
   ItemGroup,
   Site,
   SiteService,
+  siteTypes,
   SOCIAL_MEDIA_TYPE_URL,
   TotalFollowerLevel,
   totalFollowerLevels
@@ -26,6 +27,7 @@ export class CommonComponent implements OnInit {
   isCheckedTwoTimes: boolean = false;
   isLoading: boolean = false;
   isFailed: boolean = false;
+  changeCount: number = 0;
 
   constructor(protected siteService: SiteService,
     protected router: Router) {
@@ -37,13 +39,17 @@ export class CommonComponent implements OnInit {
   changeTotalFollowers(event: any) {
     this.totalFollowers = event.target.value;
     this.countTotalFollowersSelection++;
+    this.changeCount++;
   }
 
   onPromotionCategoryChanged(selectedPromotionCategories: Item<string>[]) {
-    this.selectedPromotionCategories = selectedPromotionCategories;
+    this.selectedPromotionCategories = selectedPromotionCategories.sort((categorie1, categorie2) => {
+      return categorie1.name.localeCompare(categorie2.name)
+    });
     if (selectedPromotionCategories.length == this.limit && !this.isCheckedTwoTimes) {
       this.isCheckedTwoTimes = true;
     }
+    this.changeCount++;
   }
 
   onProgressChecked(countChecked: number) {
@@ -55,9 +61,9 @@ export class CommonComponent implements OnInit {
     this.isFailed = false;
     this.site.name = this.socialMediaAccountName;
     this.site.url = this.socialMediaAccountUrl;
+    this.site.type = siteTypes.INFLUENCER;
     this.site.socialMediaType = this.getSocialMediaTypeBy(this.socialMediaAccountUrl);
     this.site.totalFollowerLevel = this.totalFollowers;
-    this.site.categories = [];
     this.site.categories = this.selectedPromotionCategories.map(item => new Item(item.name, item.value));
     this.siteService.upsertSite(this.site).subscribe(
       (updatedSite: Site) => {

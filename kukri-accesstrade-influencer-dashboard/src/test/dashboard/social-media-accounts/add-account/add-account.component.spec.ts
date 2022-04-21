@@ -54,12 +54,14 @@ describe('AddAccountComponent', () => {
     it('Method ngOnInit SHOULD set correct values WHEN called', () => {
         // given
         spyOn( underTest, 'findCategories' ).and.stub();
+        spyOn( underTest, 'initTotalFollowerLevels' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(underTest.findCategories).toHaveBeenCalled();
+        expect(underTest.initTotalFollowerLevels).toHaveBeenCalled();
         expect(underTest.isNew ).toBe(true);
         expect(underTest.site ).toEqual(new Site);
     });
