@@ -5,12 +5,10 @@
     </div>
     <div class="creative-group-contents mb16 txt-div-wrapper">
       <div>
-        <label class="creative-group-title hidden-xs">{{creativeGroup.name}}</label>
-        <label class="creative-group-title visible-xs">{{creativeGroup.name | truncatePipe : 25}}</label>
+        <label class="creative-group-title ellipsis">{{creativeGroup.name}}</label>
       </div>
       <div>
-        <label class="creative-group-description hidden-xs">{{creativeGroup.description | truncatePipe : 100}}</label>
-        <label class="creative-group-description visible-xs">{{creativeGroup.description | truncatePipe : 20}}</label>
+        <label class="creative-group-description ellipsis">{{creativeGroup.description}}</label>
       </div>
       <div class="mt20 txt-div-wrapper">
         <div class="creative-group-sizes-title">

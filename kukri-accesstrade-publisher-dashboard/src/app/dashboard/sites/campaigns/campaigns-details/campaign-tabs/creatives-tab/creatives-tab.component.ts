@@ -63,9 +63,6 @@ export class CreativesTabComponent implements OnInit {
                 creativeSize += " · ";
             }
         }
-        // if ( maxIndex < creativeSizes.length ) {
-        // creativeSize += " ..."
-        // }
         return creativeSize;
     }
 }
