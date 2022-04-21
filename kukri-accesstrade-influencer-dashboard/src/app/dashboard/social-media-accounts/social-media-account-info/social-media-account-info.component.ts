@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Site, SiteService } from 'src/app/shared';
+import { Site, SiteService, siteStatus } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({
@@ -29,6 +29,8 @@ export class SocialMediaAccountInfoComponent extends CommonComponent {
   findSites() {
     this.siteService.listSites().subscribe(sites => {
       this.sites = sites;
+      const approvedSite = sites.find(site => site.status == siteStatus.approved);
+      this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null)
     });
   }
 }

@@ -5,8 +5,7 @@
                 <input autofocus type="text" class="form-control border-radius-20 height-input-text"
                     [class.has-error]="accountName.invalid && (accountName.dirty || accountName.touched) && accountName.errors?.required"
                     name="accountName" placeholder="{{'Social media account name' | translate}}"
-                    [(ngModel)]="socialMediaAccountName" #accountName="ngModel"
-                    (ngModelChange)="changeCount = changeCount + 1" required>
+                    [(ngModel)]="socialMediaAccountName" #accountName="ngModel" required>
                 <div *ngIf="accountName.invalid && (accountName.dirty || accountName.touched)">
                     <p *ngIf="accountName.errors?.required" class="text-left required-text">{{"Required" | translate}}
                     </p>
@@ -16,8 +15,7 @@
                 <input type="url" pattern="https://.*" class="border-radius-20 form-control  height-input-text"
                     name="url" placeholder="{{'Social media account URL' | translate}}"
                     [(ngModel)]="socialMediaAccountUrl" #url="ngModel"
-                    [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors"
-                    (ngModelChange)="changeCount = changeCount + 1" required>
+                    [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors" required>
                 <div *ngIf="url.invalid && (url.dirty || url.touched)">
                     <p *ngIf="url.errors?.required" class="text-left required-text">{{"Required" | translate}}</p>
                 </div>
@@ -72,7 +70,8 @@
             <div class="share-cont bg-white max-mob-size p-3 mx-auto">
                 <button type="button" class="btn btn-block btn-primary rounded-circle"
                     (click)="submitSocialMediaAccountForm()"
-                    [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0 || changeCount === 0">
+                    [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0 
+                    || (!isChangedTextInfo() && !isChangedTotalFollowers && !isChangedCategory())">
                     {{submitButton | translate }}
                 </button>
             </div>

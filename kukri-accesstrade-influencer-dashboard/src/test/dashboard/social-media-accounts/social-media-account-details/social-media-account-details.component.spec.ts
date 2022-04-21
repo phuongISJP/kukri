@@ -108,18 +108,17 @@ describe('SocialMediaAccountDetailsComponent', () => {
         expect( underTest.showDeleteAccountPopup ).toBeFalsy();
     });
 
-    it( 'Method confirmDeleateAccount SHOULD redirect to previous page WHEN isDeletionConfirmed and deleteSite successfully', () => {
+    it( 'Method confirmDeleateAccount SHOULD redirect to social media accounts page WHEN isDeletionConfirmed and deleteSite successfully', () => {
         // given
         const isDeletionConfirmed = true;
         spyOn( mockSiteService, 'deleteSite' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockLocation, 'back' ).and.stub();
 
         // when
         underTest.confirmDeleateAccount(isDeletionConfirmed);
 
         // then
         expect( underTest.isLoading ).toBeFalsy;
-        expect( mockLocation.back ).toHaveBeenCalledWith();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account/social-media-accounts']);
     });
 
 });

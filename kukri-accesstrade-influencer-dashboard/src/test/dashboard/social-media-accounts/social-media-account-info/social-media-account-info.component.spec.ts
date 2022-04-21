@@ -13,6 +13,9 @@ class MockRouter {
 
 class MockSiteService {
     listSites() { };
+    setCurrentSiteId(): void {
+        return;
+    }
 };
 
 describe('SocialMediaAccountInfoComponent', () => {
@@ -44,12 +47,14 @@ describe('SocialMediaAccountInfoComponent', () => {
         let site4: Site = createSite(68392, "test4", "url4", socialMediaType.youtube);
         const sites = [site1, site2, site3, site4];
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
         // when
         underTest.findSites();
 
         // then
         expect(underTest.sites).toEqual(sites);
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 68390 );
     });
 
     it('Method getOtherName SHOULD return correct data WHEN called', () => {
@@ -70,6 +75,7 @@ describe('SocialMediaAccountInfoComponent', () => {
         site.id = id;
         site.name = name;
         site.url = url;
+        site.status = 'APPROVED';
         site.socialMediaType = socialMediaType;
         return site;
     }

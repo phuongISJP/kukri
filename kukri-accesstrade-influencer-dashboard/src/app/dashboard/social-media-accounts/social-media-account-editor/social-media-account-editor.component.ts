@@ -53,7 +53,17 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
         promotionCategoriesData.forEach(data => {
           if (this.site.categories) {
             if (this.site.categories.some(category => category.name === data.name)) {
-              this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, true));
+              let items: Item<any>[] = [];
+              if (data.items) {
+                data.items.forEach(item => {
+                  if (this.site.categories.find(category => category.name === item.name)) {
+                    items.push(new Item<any>(item.name, item.value, true));
+                  } else {
+                    items.push(new Item<any>(item.name, item.value, false));
+                  }
+                })
+              }
+              this.promotionCategories.push(new ItemGroup<any>(data.name, data.value, items, true));
             }
             else if (data.items) {
               let items: Item<string>[] = [];

@@ -27,7 +27,7 @@ export class CommonComponent implements OnInit {
   isCheckedTwoTimes: boolean = false;
   isLoading: boolean = false;
   isFailed: boolean = false;
-  changeCount: number = 0;
+  isChangedTotalFollowers: boolean = false;
 
   constructor(protected siteService: SiteService,
     protected router: Router) {
@@ -39,7 +39,11 @@ export class CommonComponent implements OnInit {
   changeTotalFollowers(event: any) {
     this.totalFollowers = event.target.value;
     this.countTotalFollowersSelection++;
-    this.changeCount++;
+    if (this.site.totalFollowerLevel != this.totalFollowers) {
+      this.isChangedTotalFollowers = true;
+    } else {
+      this.isChangedTotalFollowers = false;
+    }
   }
 
   onPromotionCategoryChanged(selectedPromotionCategories: Item<string>[]) {
@@ -49,7 +53,6 @@ export class CommonComponent implements OnInit {
     if (selectedPromotionCategories.length == this.limit && !this.isCheckedTwoTimes) {
       this.isCheckedTwoTimes = true;
     }
-    this.changeCount++;
   }
 
   onProgressChecked(countChecked: number) {
@@ -90,10 +93,26 @@ export class CommonComponent implements OnInit {
     SOCIAL_MEDIA_TYPE_URL.forEach((value: Array<string>, key: string) => {
       value.forEach(element => {
         if (url.includes(element)) {
-          socialAccountMediaType =  key;
+          socialAccountMediaType = key;
         }
       });
     });
     return socialAccountMediaType;
+  }
+
+  isChangedTextInfo(): boolean {
+    return this.socialMediaAccountName != this.site.name || this.socialMediaAccountUrl != this.site.url;
+  }
+
+  isChangedCategory(): boolean {
+    let isChangeCategory = false;
+    this.selectedPromotionCategories.forEach(data => {
+      if (this.site.categories) {
+        if (!this.site.categories.some(category => category.name === data.name)) {
+          isChangeCategory = true;
+        }
+      }
+    });
+    return isChangeCategory;
   }
 }

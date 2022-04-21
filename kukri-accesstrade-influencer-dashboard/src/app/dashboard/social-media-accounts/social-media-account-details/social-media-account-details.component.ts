@@ -43,12 +43,9 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
     });
   }
 
-  findTotalFollowerLevelRank(){
-    if(totalFollowerLevels.find(level => level.level === this.site.totalFollowerLevel)){
-      return totalFollowerLevels.find(level => level.level === this.site.totalFollowerLevel).rank;
-    } else {
-      return '';
-    }
+  findTotalFollowerLevelRank() {
+    const totalFollowerLevel = totalFollowerLevels.find(level => level.level === this.site.totalFollowerLevel)
+    return totalFollowerLevel ? totalFollowerLevel.rank : '';
   }
 
   getCurrentSiteIdFromPathParam() {
@@ -96,7 +93,7 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
           this.isDeletionFailed = false;
           this.isLoading = false;
           this.showDeleteAccountPopup = false;
-          this.location.back();
+          this.router.navigate(['/dashboard/account/social-media-accounts']);
         },
         error => { this.isDeletionFailed = true; this.isLoading = false; this.showDeleteAccountPopup = false; }
       );
@@ -108,4 +105,5 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
   cancelDeletion() {
     this.showDeleteAccountPopup = false;
   }
+  
 }
