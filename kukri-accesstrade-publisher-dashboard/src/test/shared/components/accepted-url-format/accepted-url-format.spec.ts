@@ -4,7 +4,10 @@ import {
 
 describe( "AcceptedUrlFormatComponent Test", () => {
 
-    const underTest: AcceptedUrlFormatComponent = new AcceptedUrlFormatComponent();
+    let underTest: AcceptedUrlFormatComponent;
+    beforeEach(() => {
+        underTest = new AcceptedUrlFormatComponent();
+    });
 
     it( "Method onCopy SHOULD call correct method WHEN copied successfully", () => {
         // given
