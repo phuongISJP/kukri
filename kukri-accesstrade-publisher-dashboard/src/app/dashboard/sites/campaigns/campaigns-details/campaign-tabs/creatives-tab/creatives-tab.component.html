@@ -17,8 +17,8 @@
           <label>Sizes</label>
         </div>
         <div class="creative-group-sizes">
-          <label class="hidden-xs">{{creativeGroupSizesForPc[i]}}</label>
-          <label class="visible-xs">{{creativeGroupSizesForMobile[i]}}</label>
+          <label class="hidden-xs ellipsis">{{creativeGroupSizesForPc[i]}}</label>
+          <label class="visible-xs ellipsis">{{creativeGroupSizesForMobile[i]}}</label>
         </div>
       </div>
     </div>
@@ -29,3 +29,4 @@
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

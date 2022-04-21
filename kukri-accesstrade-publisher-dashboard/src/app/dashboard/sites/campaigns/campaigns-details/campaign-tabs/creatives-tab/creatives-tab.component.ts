@@ -15,11 +15,10 @@ export class CreativesTabComponent implements OnInit {
     isLoading: boolean = false;
     creativeGroups: BannerGroup[];
     selectedCreatives: Banner[];
-    creativeGroupSizes: string[] = [];
     creativeGroupSizesForPc: string[] = [];
     creativeGroupSizesForMobile: string[] = [];
     creativeImageSizeMaxLengthForMobileDisplay: number = 1;
-    creativeImageSizeMaxLengthForPcDisplay: number = 5;
+    creativeImageSizeMaxLengthForPcDisplay: number = 10;
 
     constructor(
         private creativeService: CreativeService,
@@ -27,6 +26,7 @@ export class CreativesTabComponent implements OnInit {
     ) { }
 
     ngOnInit() {
+        this.isLoading = true;
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaign.id ).subscribe(
             ( creativeGroups: BannerGroup[] ) => {
                 this.creativeGroups = creativeGroups;
@@ -58,14 +58,14 @@ export class CreativesTabComponent implements OnInit {
         let creativeSize: string = '';
         const sizes: string[] = creativeSizes.filter( (size, index) => index < maxIndex );
         for ( let i = 0; i < sizes.length; i++ ) {
-            creativeSize += sizes[i]
+            creativeSize += sizes[i];
             if ( (i + 1) < sizes.length ) {
                 creativeSize += " · ";
             }
         }
-        if ( maxIndex < creativeSizes.length ) {
-            creativeSize += " ..."
-        }
+        // if ( maxIndex < creativeSizes.length ) {
+        // creativeSize += " ..."
+        // }
         return creativeSize;
     }
 }

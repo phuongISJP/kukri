@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup } from '../../../../shared/models';
-import { CreativeService, SiteService } from '../../../../shared/services';
 
 @Component({
   selector: 'app-campaigns-details',

@@ -1,5 +1,4 @@
 import { Component, Input, ViewEncapsulation  } from '@angular/core';
-import { Banner, Campaign } from '../../../../../shared/models';
 
 @Component({
   selector: 'app-creative-tabs',
