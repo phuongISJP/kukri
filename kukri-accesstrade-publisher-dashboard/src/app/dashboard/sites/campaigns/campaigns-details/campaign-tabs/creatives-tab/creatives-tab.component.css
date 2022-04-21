@@ -2,20 +2,21 @@
     margin: 16px;
     display: flex;
     border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+    text-overflow: ellipsis;
 }
 
 .creative-group-image {
-    -webkit-box-align:center;
-    -webkit-box-pack:center;
-    display:-webkit-box;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    display: -webkit-box;
     width: 100px !important;
 }
 
 .creative-group-image img {
     max-width: 100px;
     max-height: 100px;
-    width:100px;
-    height:100px;
+    width: 100px;
+    height: 100px;
 }
 
 .creative-group-contents {
@@ -61,7 +62,7 @@
     margin-bottom: 0px !important;
 }
 
-.creative-group-sizes label{
+.creative-group-sizes label {
     height: 14px;
     font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
@@ -105,4 +106,10 @@
     text-overflow: ellipsis;
     white-space: nowrap;
     width: 100%;
+}
+
+.txt-div-wrapper {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }

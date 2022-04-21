@@ -3,7 +3,7 @@
     <div class="creative-group-image mb16">
       <img src="{{selectedCreatives[i].imageUrl}}">
     </div>
-    <div class="creative-group-contents mb16">
+    <div class="creative-group-contents mb16 txt-div-wrapper">
       <div>
         <label class="creative-group-title hidden-xs">{{creativeGroup.name}}</label>
         <label class="creative-group-title visible-xs">{{creativeGroup.name | truncatePipe : 25}}</label>
@@ -12,11 +12,11 @@
         <label class="creative-group-description hidden-xs">{{creativeGroup.description | truncatePipe : 100}}</label>
         <label class="creative-group-description visible-xs">{{creativeGroup.description | truncatePipe : 20}}</label>
       </div>
-      <div class="mt20">
+      <div class="mt20 txt-div-wrapper">
         <div class="creative-group-sizes-title">
           <label>Sizes</label>
         </div>
-        <div class="creative-group-sizes">
+        <div class="creative-group-sizes txt-div-wrapper">
           <label class="hidden-xs ellipsis">{{creativeGroupSizesForPc[i]}}</label>
           <label class="visible-xs ellipsis">{{creativeGroupSizesForMobile[i]}}</label>
         </div>
