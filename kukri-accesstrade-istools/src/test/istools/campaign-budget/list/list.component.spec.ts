@@ -290,6 +290,7 @@ describe( 'ListComponent Test', () => {
     it( 'Method confirmPopup SHOULD call cancelDeletion method WHEN given isDeletionConfirmed is false', () => {
         // given
         const isDeletionConfirmed = false;
+        underTest.campaignBudgetToDelete = createCampaignBudget( budgetId );
         spyOn( underTest, 'cancelDeletion' ).and.stub();
         spyOn( underTest, 'deleteCampaignBudget' ).and.stub();
 
