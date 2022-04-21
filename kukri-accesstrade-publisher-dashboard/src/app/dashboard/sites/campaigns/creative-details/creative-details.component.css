@@ -189,7 +189,9 @@
     align-self: stretch;
     flex-grow: 0;
     margin-top: 10px;
-    margin-bottom: 20px;
+    margin-right: 10px;
+    padding-left: 0px !important;
+    padding-right: 0px !important;
 }
 
 .mt20 {
@@ -214,5 +216,10 @@
 
     .creative-contents-xs {
         float: none;
+    }
+    
+    .creative-links-tab-xs {
+        margin-right: 0px;
+        margin-bottom: 20px;
     }
 }
