@@ -28,8 +28,7 @@ export class AddAccountComponent extends CommonComponent {
 
   findCategories() {
     this.categoryService.getCategories().subscribe(categories => {
-      const promotionCategoriesData = categories;
-      promotionCategoriesData.forEach(data => {
+      categories.forEach(data => {
         this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
       });
     });
