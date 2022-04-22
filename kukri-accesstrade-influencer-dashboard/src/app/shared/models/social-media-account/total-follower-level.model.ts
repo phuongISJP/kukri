@@ -6,5 +6,5 @@ export class TotalFollowerLevel{
         this.level = level;
         this.rank = rank;
         this.checked = checked;
-     }
+    }
 }

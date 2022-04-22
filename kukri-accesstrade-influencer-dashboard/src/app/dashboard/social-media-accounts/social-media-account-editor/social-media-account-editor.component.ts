@@ -1,5 +1,7 @@
 import { Component } from '@angular/core';
-import { Item, ItemGroup, Site } from 'src/app/shared';
+import { ActivatedRoute, Router } from '@angular/router';
+import { forkJoin } from 'rxjs-compat/observable/forkJoin';
+import { CategoryService, Item, ItemGroup, SiteService } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({
@@ -10,59 +12,80 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
   submitButton = 'Update';
   titlePage = 'Edit Account';
   page = 'edit';
+  currentSiteId: number;
+  isLoading: boolean = false;
 
-  constructor() {
-    super();
+  constructor(
+    protected siteService: SiteService,
+    protected route: ActivatedRoute,
+    protected router: Router,
+    protected categoryService: CategoryService) {
+    super(siteService, router);
   }
 
   ngOnInit() {
-    let item1 = new ItemGroup('E-COMMERCE', 'E-COMMERCE');
-    item1.items = [new Item('Beauty&Health', 'Beauty&Health'),
-    new Item('Books/Media', 'Books/Media'),
-    new Item('Clothing/Apparel', 'Clothing/Apparel'),
-    new Item('Fashion', 'Fashion'),
-    new Item('Computer&Electronics', 'Computer&Electronics')];
-    const promotionCategoriesData = [item1, new ItemGroup('FINANCIAL SERVICES', 'FINANCIAL SERVICES'),
-      new ItemGroup('EDUCATION', 'EDUCATION'),
-      new ItemGroup('ENTERTAINMENT', 'ENTERTAINMENT')];
-    this.site = new Site();
-    this.site.id = 1;
-    this.site.name = "John Doe";
-    this.site.url = "https://facebook.com/johndoe";
-    this.site.categories = [new Item("Beauty&Health", "Beauty&Health"), new Item("FINANCIAL SERVICES", "FINANCIAL SERVICES")];
-    this.site.totalFollowers = "LEVEL2";
-    this.socialMediaAccountName = this.site.name;
-    this.socialMediaAccountUrl = this.site.url;
-    this.totalFollowers = this.site.totalFollowers;
-    this.initTotalFollowerLevels();
-
-    this.selectedPromotionCategories = this.site.categories.map(category => new Item(category.name, category.value, true));
-    promotionCategoriesData.forEach(data => {
-      if (this.site.categories) {
-        if (this.site.categories.some(category => category.name === data.name)) {
-          this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, true));
-        }
-        else if (data.items) {
-          let items: Item<string>[] = [];
-          data.items.forEach(item => {
-            if (this.site.categories.find(category => category.name === item.name)) {
-              items.push(new Item<string>(item.name, item.value, true));
-            } else {
-              items.push(new Item<string>(item.name, item.value, false));
-            }
-          })
-          this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, items, false));
-        }
-        else {
-          this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
-        }
-      } else {
-        this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
-      }
-    });
     this.isNew = false;
+    this.getCurrentSiteIdFromPathParam();
+    this.initSiteData();
   }
 
+  getCurrentSiteIdFromPathParam() {
+    this.route.params.subscribe(params => {
+      this.currentSiteId = params.accountId;
+    });
+  }
+
+  initSiteData() {
+    this.isLoading = true;
+    forkJoin([
+      this.siteService.getSite(this.currentSiteId),
+      this.categoryService.getCategories()
+    ]).subscribe(
+      ([siteDetails, categories]) => {
+        this.site = siteDetails;
+        this.site.id = this.currentSiteId;
+        this.socialMediaAccountName = this.site.name;
+        this.socialMediaAccountUrl = this.site.url;
+        this.totalFollowers = this.site.totalFollowerLevel;
+        this.initTotalFollowerLevels();
+        this.selectedPromotionCategories = this.site.categories.map(category => new Item(category.name, category.value, true));
+        const promotionCategoriesData = categories;
+        promotionCategoriesData.forEach(data => {
+          if (this.site.categories) {
+            if (this.site.categories.some(category => category.name === data.name)) {
+              let items: Item<any>[] = [];
+              if (data.items) {
+                data.items.forEach(item => {
+                  if (this.site.categories.find(category => category.name === item.name)) {
+                    items.push(new Item<any>(item.name, item.value, true));
+                  } else {
+                    items.push(new Item<any>(item.name, item.value, false));
+                  }
+                })
+              }
+              this.promotionCategories.push(new ItemGroup<any>(data.name, data.value, items, true));
+            }
+            else if (data.items) {
+              let items: Item<string>[] = [];
+              data.items.forEach(item => {
+                if (this.site.categories.find(category => category.name === item.name)) {
+                  items.push(new Item<string>(item.name, item.value, true));
+                } else {
+                  items.push(new Item<string>(item.name, item.value, false));
+                }
+              })
+              this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, items, false));
+            }
+            else {
+              this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
+            }
+          } else {
+            this.promotionCategories.push(new ItemGroup<string>(data.name, data.value, data.items, false));
+          }
+          this.isLoading = false;
+        });
+      });
+  }
 
   initTotalFollowerLevels() {
     this.totalFollowerLevels.forEach(totalFollowerLevel => {
@@ -74,5 +97,3 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
     })
   }
 }
-
-

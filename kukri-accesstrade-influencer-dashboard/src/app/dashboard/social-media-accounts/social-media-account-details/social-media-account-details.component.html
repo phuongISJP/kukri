@@ -26,10 +26,10 @@
     </section>
     <div class="buttonCont fixed-bottom">
         <div class="share-cont max-mob-size p-3 mx-auto">
-            <a (click)="redirectTo(site.id)" class="btn btn-block btn-primary rounded-circle">{{"Edit account" |
+            <a (click)="redirectTo(currentSiteId)" class="btn btn-block btn-primary rounded-circle">{{"Edit account" |
                 translate}}</a>
         </div>
     </div>
-    <at-popup [popupConfiguration]="deleteAccountPopupConfiguration" (confirmPopup)="confirmPopup($event)"
+    <at-popup [popupConfiguration]="deleteAccountPopupConfiguration" (confirmPopup)="confirmDeleateAccount($event)"
         [isVisible]="showDeleteAccountPopup"></at-popup>
 </div>
