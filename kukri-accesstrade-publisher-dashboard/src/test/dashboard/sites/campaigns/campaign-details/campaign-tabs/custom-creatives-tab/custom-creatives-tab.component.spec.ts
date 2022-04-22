@@ -475,23 +475,23 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
     });
 
-    it('Method isShow SHOULD return true WHEN the index is inbetween display creatives ', () => {
+    it('Method isCustomCreativeVisibleForPaging SHOULD return true WHEN the index is in between display creatives ', () => {
         // given
         underTest.pageIndex = 1;
 
         // when
-        let actual = underTest.isShow(1);
+        let actual = underTest.isCustomCreativeVisibleForPaging(1);
 
         // then
         expect(actual).toBeTruthy();
     } );
 
-    it('Method isShow SHOULD return true WHEN the index is not inbetween display creatives ', () => {
+    it('Method isCustomCreativeVisibleForPaging SHOULD return true WHEN the index is not in between display creatives ', () => {
         // given
         underTest.pageIndex = 1;
 
         // when
-        let actual = underTest.isShow(15);
+        let actual = underTest.isCustomCreativeVisibleForPaging(15);
 
         // then
         expect(actual).toBeFalsy();

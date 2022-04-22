@@ -69,14 +69,13 @@ export class CustomCreativesTabComponent implements OnInit {
     creativeBoxWidth: number;
 
     readonly allowedCreativeGroupPerPage: number = 5;
-    readonly increment: number = 5
     isDisplayPagination: boolean = true;
     creativeStartIndex: number = 1;
     creativeEndIndex: number;
     totalCreativeCount: number;
     pageIndex: number = 1;
     maximumCreativePerPage: number;
-    isVisible = false;
+    isVisibleAcceptedUrlFormat = false;
     landingUrls: AcceptedUrl[]=[];
 
     constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
@@ -361,18 +360,18 @@ export class CustomCreativesTabComponent implements OnInit {
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false ); 
     }
 
-    isShow( index: number ): boolean {
+    isCustomCreativeVisibleForPaging( index: number ): boolean {
         return index >= ( this.pageIndex * this.allowedCreativeGroupPerPage ) - this.allowedCreativeGroupPerPage &&
             index < this.pageIndex * this.allowedCreativeGroupPerPage
     }
  
     openAcceptedUrlFormat(urls: AcceptedUrl[]) {
-        this.isVisible = true;
+        this.isVisibleAcceptedUrlFormat = true;
         this.landingUrls = urls
     }
 
     closeAcceptedUrlFormat() {
-        this.isVisible = false;
+        this.isVisibleAcceptedUrlFormat = false;
       }
 
     private generateSubIdAdditional(): void {

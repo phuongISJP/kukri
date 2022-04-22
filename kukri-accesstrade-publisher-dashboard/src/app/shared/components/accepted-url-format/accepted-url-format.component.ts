@@ -17,7 +17,7 @@ export class AcceptedUrlFormatComponent {
     copiedLink: string;
     alertCopiedFailedSwitch: boolean;
     alertCopiedSuccessSwitch: boolean;
-    isVisible: boolean = false;
+    isVisibleAcceptedUrlFormat: boolean = false;
     landingUrls: AcceptedUrl[];
     @Output() closeAcceptedUrlFormat = new EventEmitter<boolean>();
 
@@ -26,9 +26,9 @@ export class AcceptedUrlFormatComponent {
         this.landingUrls = landingUrls;
     };
 
-    @Input( 'isVisible' )
-    set setVisible( isVisible: boolean ) {
-        this.isVisible = isVisible;
+    @Input( 'isVisibleAcceptedUrlFormat' )
+    set setisVisibleAcceptedUrlFormat( isVisibleAcceptedUrlFormat: boolean ) {
+        this.isVisibleAcceptedUrlFormat = isVisibleAcceptedUrlFormat;
     };
 
     constructor() {

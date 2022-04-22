@@ -1,19 +1,19 @@
 .copy-link {
-  border: 1px solid #E0E0E0;
-  background-color: #FFFFFF;
-  color: #3F51B5;
-  padding: 8px;
-  border-radius: 2px;
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+    color: #3F51B5;
+    padding: 8px;
+    border-radius: 2px;
 }
 
-.copy-link > code {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  letter-spacing: 0.5px;
+.copy-link>code {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
 }
 
 .vertical-line {
@@ -25,17 +25,15 @@
 }
 
 code {
-  -webkit-user-select: all;
-  user-select: all;
+    -webkit-user-select: all;
+    user-select: all;
 }
 
 code:focus {
-  animation: select 100ms step-end forwards;
+    animation: select 100ms step-end forwards;
 }
 
-@keyframes select {
-  to {
-    -webkit-user-select: text;
+@keyframes select {to { -webkit-user-select:text;
     user-select: text;
-  }
+}
 }

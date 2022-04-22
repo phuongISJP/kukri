@@ -1,5 +1,5 @@
-<div *ngIf="!isPopupOk" tabindex="-1" role="dialog" class="modal"
-  [class.center-block]="isVisible">
+<div *ngIf="isVisibleAcceptedUrlFormat" tabindex="-1" role="dialog" class="modal"
+  [class.center-block]="isVisibleAcceptedUrlFormat">
   <div class="modal-dialog">
     <div class="modal-content">
       <div class="modal-style">
@@ -33,4 +33,4 @@
     </div>
   </div>
 </div>
-<div class="modal-backdrop in" [hidden]="!isVisible"></div>
+<div class="modal-backdrop in" [hidden]="!isVisibleAcceptedUrlFormat"></div>
