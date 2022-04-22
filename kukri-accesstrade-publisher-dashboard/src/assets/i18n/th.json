@@ -56,6 +56,7 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "ส่งลิงค์ใหม่อีกครั้ง",
   "We have sent the activation link to your email address.": "ทางเราได้ส่งลิงค์เพื่อเปิดใช้งานแอคเคาท์ไปทางอีเมลของคุณแล้ว.",
+  "Failed to sent the activation link to your email address.": "ไม่สามารถส่งลิงค์เปิดใช้งานไปยังอีเมลของคุณ",
  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "แผงควบคุมของพับบลิชเชอร์",
@@ -525,8 +526,12 @@
   "Date Type": "แสดงรายงาน",
   "Conversion Date": "วันที่เกิดผล",
   "Confirmation Date": "วันที่ได้รับอนุมัติ",
+  "CONVERSION_DATE": "วันที่เกิดผล",
+  "CONFIRMATION_DATE": "วันที่ได้รับอนุมัติ",
+  "PAID_DATE": "วันที่จ่าย",
   "Conversion Status": "สถานะ conversion",
   "APPROVED": "อนุมัติ",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "ยอดจ่ายที่อนุมัติ และ ยังไม่ได้รับการอนุมัติ จากเจ้าของแคมเปญ",
   "PENDING": "รอการอนุมัติ",
   "REJECTED": "ปฎิเสธ",
   "Conversion": "Conversion",
@@ -714,7 +719,7 @@
   "Try it out": "ลองทำกันเลย",
 
   "Please confirm your email": "โปรดยืนยันอีเมลของคุณ",
-  "emailVerificationMessage": "<p>คุณต้องเปิดใช้งานบัญชีของคุณโดยคลิกที่ลิงก์การเปิดใช้งานในอีเมลที่เราส่งไปยังที่อยู่อีเมล์ของคุณ เพื่อให้สามารถดำเนินการต่อไปได้ และรับชำระเงินค่าคอมมิชชั่นสำหรับยอดขายของคุณ</p><p>ถ้าไม่ได้รับอีเมล กรุณาคลิก <a href='{{resendActivationPage}}'>ที่นี่</a> เพื่อส่งใหม่อีกครั้ง  ถ้าไม่พบอีเมล์ในกล่องขาเข้า กรุณาตรวจสอบอีเมล์ในกล่องเมล์ขยะ</p><p>ถ้ามีข้อสงสัย กรุณาคลิก <a href='{{supportPage}}'>ที่นี่</a> เพื่อติดต่อเรา</p>",
+  "emailVerificationMessage": "<p>คุณต้องเปิดใช้งานบัญชีของคุณโดยคลิกที่ลิงก์การเปิดใช้งานในอีเมลที่เราส่งไปยังที่อยู่อีเมล์ของคุณ เพื่อให้สามารถดำเนินการต่อไปได้ และรับชำระเงินค่าคอมมิชชั่นสำหรับยอดขายของคุณ</p><p>หากคุณไม่ได้รับอีเมล โปรดคลิกที่ปุ่ม ลิงก์สำหรับเปิดใช้งานด้านล่าง เพื่อส่งอีกครั้ง  </p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i>ถ้าไม่พบอีเมล์ในกล่องขาเข้า กรุณาตรวจสอบอีเมล์ในกล่องเมล์ขยะ</div><p>ต้องการความช่วยเหลือ? <b><u><a href='{{supportPage}}'>ติดต่อเรา</a></u></b></p>",
 
   "Question": "คำถาม",
   "How can we contact you?": "พวกเราจะติดต่อคุณได้อย่างไร?",

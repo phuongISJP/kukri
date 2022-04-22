@@ -29,10 +29,12 @@ import {
     ReportService,
     SiteService,
     EmailService,
-    PermissionService
+    PermissionService,
+    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { CountryService } from "../../../../app/shared/services/common/country.service";
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 };
@@ -107,7 +109,9 @@ class MockPublisherAgencyService {
 };
 
 class MockCountryService {
-
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
 }
 
 class MockEmailService {
@@ -168,7 +172,7 @@ describe('DailyReportComponent Test', () => {
       FileService, CheckboxService, CheckboxFilterPipe, ItemValuesPipe,
       MerchantAccountService, PublisherAccountService,
       CampaignService, SiteService, ReportService, GoogleChartsService,
-      CategoryService, CountryService, EmailService, PermissionService],
+      CategoryService, PublisherAgencyService, CountryService, EmailService, PermissionService],
       ( dateRangePickerService: DateRangePickerService,
           momentService: MomentService,
           localizationService: LocalizationService,
@@ -221,9 +225,7 @@ describe('DailyReportComponent Test', () => {
       const toDate = '2018-10-17';
       const days = 365;
       underTest.conditions = new DailyReportConditions( fromDate, toDate );
-      const checkboxes = [new Checkbox('a', true)];
       spyOn( underTest, 'initConditions' ).and.stub();
-      spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
       spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
@@ -231,6 +233,7 @@ describe('DailyReportComponent Test', () => {
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
+      spyOn( underTest, 'initConversionStatuses').and.stub();
 
       // when
       underTest.ngOnInit();
@@ -238,8 +241,7 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.initConditions ).toHaveBeenCalled();
       expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, days );
-      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledWith( underTest.conversionStatus );
-      expect( underTest.conversionStatuses ).toEqual( checkboxes );
+      expect( underTest.initConversionStatuses).toHaveBeenCalled();
       expect( underTest.loadNonEmptySiteTypes ).toHaveBeenCalled();
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
@@ -527,7 +529,7 @@ describe('DailyReportComponent Test', () => {
       // then
       expect( underTest.loadReportItems ).toHaveBeenCalledWith( campaignReportObservable, underTest.doNext);
   });
-
+  
   function setUpSelectedSearchConditions(): void {
       underTest.conversionStatuses = [new Checkbox( 'APPROVED', true )];
       underTest.campaignTypes = [new Checkbox( 'CPA', true )];

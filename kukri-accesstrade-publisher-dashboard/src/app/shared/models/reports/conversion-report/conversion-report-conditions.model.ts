@@ -1,3 +1,4 @@
+import { ItemGroup } from '../..';
 import { conversionStatus, periodBase } from '../../../constants/reports';
 
 export class ConversionReportConditions {
@@ -5,8 +6,7 @@ export class ConversionReportConditions {
     public toDate: string;
     public selectedPeriodBase: string;
     public selectedConversionStatus: string;
-    public selectedCampaignId: number;
-    public selectedCampaignName: string;
+    public selectedCampaigns : ItemGroup[];
     public invoiceNumber: string;
 
     constructor( fromDate: string, toDate: string ) {

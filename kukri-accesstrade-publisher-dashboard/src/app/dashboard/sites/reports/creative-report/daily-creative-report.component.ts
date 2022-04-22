@@ -33,7 +33,8 @@ import { DateBasedReportComponent } from '../date-based-report.component';
 import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
-    templateUrl: 'daily-creative-report.component.html'
+    templateUrl: 'daily-creative-report.component.html',
+    styleUrls: ['./daily-creative-report.component.css']
 })
 
 export class DailyCreativeReportComponent extends DateBasedReportComponent {
@@ -95,6 +96,7 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
                 this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
                 this.loadCreatives(selectedCampaign);
                 this.onCreativeChanged(selectedCreative);
+                this.initConversionStatus();
                 this.showReport();
             } else {
                 this.loadConditions( localStorageName.dailyCreativeReport );
@@ -177,5 +179,10 @@ export class DailyCreativeReportComponent extends DateBasedReportComponent {
             isColumnPercentageType,
             isComparisonColumnPercentageType,
             this.isInDateRangeComparison )
+    }
+
+    onStatusChanged(selectedStatus: Item) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
     }
 }

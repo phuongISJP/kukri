@@ -1,6 +1,9 @@
+import { ItemGroup } from "../..";
+
 export module conversionStatus {
     export const all: string = 'ALL';
     export const approved: string = 'APPROVED';
+    export const approvedAndPendingForMerchant: string = "APPROVED AND PENDING FOR MERCHANT'S PAYMENT";
     export const pending: string = 'PENDING';
     export const rejected: string = 'REJECTED';
 };
