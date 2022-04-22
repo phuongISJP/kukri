@@ -1,6 +1,6 @@
 .creative-details-block {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
 
 .creative-details-block div {
@@ -19,7 +19,7 @@
 }
 
 .creative-group-name-icon {
-    padding: 20px 0px 20px 20px;
+    padding: 20px 0 20px 20px;
 }
 
 .back-icon {
@@ -40,8 +40,8 @@
 }
 
 .creative-details {
-    padding-left: 0px !important;
-    padding-right: 0px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
     display: flex;
 }
 
@@ -61,8 +61,8 @@
     -webkit-box-align:center;
     -webkit-box-pack:center;
     display:-webkit-box;
-    padding-left: 0px !important;
-    padding-right: 0px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
     float: left;
     width: 300px;
 }
@@ -75,8 +75,8 @@
 }
 
 .creative-contents {
-    padding-right: 0px !important;
-    padding-left: 0px !important;
+    padding-right: 0 !important;
+    padding-left: 0 !important;
     float: right;
     height:auto;
 }
@@ -94,7 +94,7 @@
     color: #555555;
     display: inline-block !important;
     word-wrap: break-word;
-    margin-bottom: 0px;
+    margin-bottom: 0;
 }
 
 .creative-valid-until-title {
@@ -145,7 +145,7 @@
 }
 
 .creative-sizes-block div {
-    padding-left: 0px !important;
+    padding-left: 0 !important;
     padding-right: 16px !important;
 }
 .creative-sizes-title {
@@ -190,8 +190,8 @@
     flex-grow: 0;
     margin-top: 10px;
     margin-right: 10px;
-    padding-left: 0px !important;
-    padding-right: 0px !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
 }
 
 .mt20 {
@@ -200,7 +200,7 @@
 
 @media screen and (max-width: 767px) {
     .creative-group-details-xs {
-        margin-right: 0px;
+        margin-right: 0;
     }
 
   .creative-details-xs {
@@ -219,7 +219,7 @@
     }
     
     .creative-links-tab-xs {
-        margin-right: 0px;
+        margin-right: 0;
         margin-bottom: 20px;
     }
 }

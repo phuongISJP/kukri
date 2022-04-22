@@ -34,7 +34,7 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .creative-group-description {
@@ -47,7 +47,7 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .creative-group-sizes-title label {
@@ -59,7 +59,7 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .creative-group-sizes label {
@@ -71,7 +71,7 @@
     line-height: 14px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .icon-area {
