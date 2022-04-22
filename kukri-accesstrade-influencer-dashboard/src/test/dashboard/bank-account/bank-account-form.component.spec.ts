@@ -1,48 +1,53 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable} from 'rxjs';
 import {
-    BankAccountEditorComponent,
     BankAccountService,
     BankAccount,
     Item
 } from '../../../app';
 import { Router } from '@angular/router';
 import { Location } from '@angular/common';
+import { BankAccountFormComponent } from 'src/app/dashboard/bank-account/bank-account-form/bank-account-form.component';
 
 export class MockLocation {
     back(): void { }
 };
 
-class MockBankAccountService {
+export class MockRouter {
+    navigate(): void { };
+};
+
+export class MockBankAccountService {
     getBankAccount(): Observable<BankAccount> { return null };
-    listBank(): Observable<Item<string>[]> { return null };
+    listBank(): Observable<Item<string>[]>{ return null};
     updateBankAccount(): Observable<boolean> { return null };
 };
 
-describe('BankAccountEditorComponent', () => {
-    let underTest: BankAccountEditorComponent;
-    const mockLocation: MockLocation = new MockLocation();
+describe('BankAccountFormComponent', () => {
+    let underTest: BankAccountFormComponent;
+    const mockRouter: MockRouter = new MockRouter();
     const mockBankAccountService = new MockBankAccountService();
+    
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: BankAccountService, useValue: mockBankAccountService },
-                { provide: Location, useValue: mockLocation },
+                { provide: Router, useValue: mockRouter },
            ]
          });
     });
  
-    beforeEach( inject( [Location, BankAccountService],
-            (location: Location, bankAccountService: BankAccountService) => {
-        underTest = new BankAccountEditorComponent(location, bankAccountService);
+    beforeEach( inject( [BankAccountService, Router],
+            (bankAccountService: BankAccountService, router: Router) => {
+        underTest = new BankAccountFormComponent(bankAccountService, router);
     } ) );
 
-    it( 'Method ngOnInit SHOULD set correct product details WHEN APIs call is successful', () => {
+    it( 'Method ngOnInit SHOULD return data correctly WHEN API call is successful', () => {
         // given
         const expectedBankAccount = initBankAccount();
-        const expectBankSelector = initBankSelector();
+        const expectedListBank = initBankSelector();
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
-        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( expectBankSelector ) );
+        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( expectedListBank ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -51,10 +56,9 @@ describe('BankAccountEditorComponent', () => {
 
         // then
         expect( underTest.bankAccount ).toEqual( expectedBankAccount );
-        expect( underTest.bankSelector ).toEqual( expectBankSelector );
-        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect ( underTest.hideLoader ).toHaveBeenCalled();
     });
-    
+
     it( 'Method ngOnInit SHOULD set selectedBankAccountType and selectedBank WHEN bank and account type are available', () => {
         // given
         const expectedBankAccount = initBankAccount();
@@ -88,7 +92,7 @@ describe('BankAccountEditorComponent', () => {
         expect( underTest.selectedBank ).toEqual( expected );
     });
 
-    it( 'Method onBankAccountTypeChanged SHOULD set selectedBankAccountType WHEN called with given parametor', () => {
+    it( 'Method onBankAccountTypeChanged SHOULD set selectedBankAccountType WHEN called with given parameter', () => {
         // given
         const expected = new Item<string>('SAVINGS', '2');
         const currentBankAccountType = new Item<string>('CURRENT', '1');
@@ -101,36 +105,37 @@ describe('BankAccountEditorComponent', () => {
         expect( underTest.selectedBankAccountType ).toEqual( expected );
     });
 
-    it( 'Method update SHOULD navigate to previous page and hide loader WHEN update API is success', () => {
+    it( 'Method update SHOULD navigate to bank account details page and hide loader WHEN update API is success', () => {
         // given
         const expectedBankAccount = initBankAccount();
         spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'back' ).and.stub();
+        spyOn( mockRouter, 'navigate' ).and.stub();
 
         // when
         underTest.update();
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.back ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalledWith([ '/dashboard/account/bank-account' ]);
     });
 
-    it( 'Method update SHOULD not navigate to previous page and hide loader WHEN update API is not success', () => {
+    it( 'Method update SHOULD not navigate to bank account details page and hide loader WHEN update API is not success', () => {
         // given
         const expectedBankAccount = initBankAccount();
         spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( Observable.of( false ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'back' ).and.stub();
+        spyOn( mockRouter, 'navigate' ).and.stub();
 
         // when
         underTest.update();
 
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.back ).not.toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
+   
     });
 
     it( 'Method prepareFormData SHOULD return correct formData WHEN called', () => {
@@ -142,24 +147,12 @@ describe('BankAccountEditorComponent', () => {
         underTest.bankAccount = bankAccount;
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'back' ).and.stub();
 
         // when
         const actual = underTest.prepareFormData();
 
         // then
         expect( actual ).toEqual(expected);
-    });
-
-    it( 'Method back SHOULD move to the previous page WHEN called', () => {
-        // given
-        spyOn( mockLocation, 'back' ).and.stub();
-
-        // when
-        underTest.back();
-
-        // then
-        expect( mockLocation.back ).toHaveBeenCalledWith();
     });
 
     function initBankAccount(): BankAccount {
@@ -172,11 +165,12 @@ describe('BankAccountEditorComponent', () => {
         bankAccount.accountNumber = "47605962945";
         return bankAccount;
     }
+
     function initBankSelector(): Item<string>[] {
         const bank1 = new Item<string>('Bank1', '1');
         const bank2 = new Item<string>('Bank2', '2');
         const bank3 = new Item<string>('Bank3', '3');
-        
         return [bank1, bank2, bank3];
     }
 });
+

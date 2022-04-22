@@ -1,5 +1,6 @@
 import { Component, Input, Output } from "@angular/core";
 import { Location } from '@angular/common';
+import { Router } from "@angular/router";
 
 @Component({
     selector: "page-title",
@@ -8,12 +9,19 @@ import { Location } from '@angular/common';
 
 export class PageTitleComponent {
     @Input() title: string;
+    @Input() href: string;
     @Input() hideBackButton: boolean = false;
-
-    constructor(private location: Location ) {
+    @Input() isTextCenter: boolean = false;
+    @Input() isPageEdit: boolean = false;
+    constructor(private location: Location,
+        private router: Router ) {
     }
     
     back() {
-        this.location.back();
+        if(this.href){
+            this.router.navigate([this.href]);
+        }else{
+            this.location.back();
+        }
     }
 }
