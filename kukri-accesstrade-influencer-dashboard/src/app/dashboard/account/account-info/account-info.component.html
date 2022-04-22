@@ -32,16 +32,27 @@
                 <div aria-labelledby="top-profile-tab"
                   class="tab-pane fade show active ng-star-inserted"
                   id="top-profile" role="tabpanel">
-                    <div class="account-container" [routerLink]="['/dashboard/bank-account/edit']">
+                    <div class="account-container" *ngIf="!isBankAccountFullFilled"
+                      [routerLink]="['/dashboard/account/bank-account/new']">
                       <div class="icon-background">
                         <i class="fa fa-university icon-btn"></i>
                       </div>
-                      <h5 class="font-weight-400 font-size-16 account-text" [class.flex-grow-1]="isBankAccountFullFilled">{{ 'Bank Account' | translate }}</h5>
-                      <ng-container *ngIf="!isBankAccountFullFilled">
+                      <h5 class="font-weight-400 font-size-16 account-text">
+                        {{ 'Bank Account' | translate }}</h5>
+                      <ng-container>
                         <div class="container-icon flex-grow-1">
                           <span class="badge badge-danger badge-pill">!</span>
-                      </div>
+                        </div>
                       </ng-container>
+                      <a class="text-dark ti-angle-right font-weight-bold font-size-24"></a>
+                    </div>
+                    <div class="account-container" *ngIf="isBankAccountFullFilled"
+                      [routerLink]="['/dashboard/account/bank-account']">
+                      <div class="icon-background">
+                        <i class="fa fa-university icon-btn"></i>
+                      </div>
+                      <h5 class="font-weight-400 font-size-16 account-text flex-grow-1">
+                        {{ 'Bank Account' | translate }}</h5>
                       <a class="text-dark ti-angle-right font-weight-bold font-size-24"></a>
                     </div>
                     <hr />
