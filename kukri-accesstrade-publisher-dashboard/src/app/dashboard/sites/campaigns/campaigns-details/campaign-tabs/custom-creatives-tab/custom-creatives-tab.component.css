@@ -10,7 +10,6 @@
 }
 
 .custom-creative-label {
-    display: flex;
     text-align: left;
     font-weight: 500;
     font-style: normal;
@@ -135,4 +134,12 @@
 .dash {
     margin-right: 4px;
     margin-left: 4px;
+}
+
+.pt-20 {
+    padding-top: 20px;
+}
+
+.pl-10 {
+    padding-left: 10px;
 }

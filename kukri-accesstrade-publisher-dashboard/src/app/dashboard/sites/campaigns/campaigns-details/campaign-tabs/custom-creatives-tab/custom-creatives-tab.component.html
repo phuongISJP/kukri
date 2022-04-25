@@ -95,26 +95,54 @@
           </mat-tab>
         </mat-tab-group>
       </div>
-      <div class="col-md-12 col-xs-12 custom-creative-label form-group">
-        <div class="col-md-6 col-xs-4">
-          <a href="javascript:;" (click)="showSubIds = !showSubIds">
-            <div *ngIf="showSubIds">{{"Hide Sub IDs" | translate}}</div>
-            <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
-          </a>
-        </div>
-        <br>
-        <div class="col-md-6 col-xs-8">
-          <div class="common-button-area">
-            <div class="col-md-6 col-xs-6 d-inline-xs">
-              <button class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
+      <div class="visible-xs">
+        <div class="col-xs-12 custom-creative-label form-group" [class.display-flex]="!showSubIds">
+          <div class="col-xs-12">
+            <a href="javascript:;" (click)="showSubIds = !showSubIds" >
+              <div *ngIf="showSubIds" class="pl-10">{{"Hide Sub IDs" | translate}}</div>
+              <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
+            </a>
+          </div>
+          <br>
+          <div class="col-xs-12">
+            <div class="common-button-area" [class.pt-20]="showSubIds">
+              <div *ngIf="showSubIds" class="col-xs-6 d-inline-xs">
+                <button class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
+              </div>
+              <div class="d-inline-xs"  [class.col-xs-12]="!showSubIds" [class.col-xs-6]="showSubIds">
+                <button *ngIf="isCustomCreativeAvailable" class="btn btn-block btn-success btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateDefaultFields(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)"
+                  (click)="generate()">{{"Generate" | translate}}</button>
+                <button *ngIf="!isCustomCreativeAvailable" class="btn btn-block btn-success text-right btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateOriginalCreative(creativeNameValidation.errors)"
+                  (click)="generateByOriginalCreative()">{{"Generate" | translate}}</button>
+              </div>
             </div>
-            <div class="col-md-6 col-xs-6 d-inline-xs">
-              <button *ngIf="isCustomCreativeAvailable" class="btn btn-block btn-success btn-generate btn-overflow" type="button"
-                [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateDefaultFields(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)"
-                (click)="generate()">{{"Generate" | translate}}</button>
-              <button *ngIf="!isCustomCreativeAvailable" class="btn btn-block btn-success text-right btn-generate btn-overflow" type="button"
-                [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateOriginalCreative(creativeNameValidation.errors)"
-                (click)="generateByOriginalCreative()">{{"Generate" | translate}}</button>
+          </div>
+        </div>
+      </div>
+      <div class="hidden-xs">
+        <div class="col-md-12 custom-creative-label form-group display-flex">
+          <div class="col-md-6 ">
+            <a href="javascript:;" (click)="showSubIds = !showSubIds">
+              <div *ngIf="showSubIds">{{"Hide Sub IDs" | translate}}</div>
+              <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
+            </a>
+          </div>
+          <br>
+          <div class="col-md-6">
+            <div class="common-button-area">
+              <div class="col-md-6 d-inline-xs" >
+                <button *ngIf="showSubIds" class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
+              </div>
+              <div class="col-md-6 d-inline-xs">
+                <button *ngIf="isCustomCreativeAvailable" class="btn btn-block btn-success btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateDefaultFields(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)"
+                  (click)="generate()">{{"Generate" | translate}}</button>
+                <button *ngIf="!isCustomCreativeAvailable" class="btn btn-block btn-success text-right btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateOriginalCreative(creativeNameValidation.errors)"
+                  (click)="generateByOriginalCreative()">{{"Generate" | translate}}</button>
+              </div>
             </div>
           </div>
         </div>

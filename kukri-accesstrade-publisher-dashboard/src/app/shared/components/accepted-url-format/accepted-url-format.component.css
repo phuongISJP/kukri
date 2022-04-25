@@ -33,7 +33,21 @@ code:focus {
     animation: select 100ms step-end forwards;
 }
 
+.center-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+}
+
 @keyframes select {to { -webkit-user-select:text;
     user-select: text;
 }
+}
+@media screen and (max-width: 768px) {
+    .modal-body {
+        overflow-y: scroll;
+        height: 50%;
+    }
 }
