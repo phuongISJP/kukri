@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable } from 'rxjs/Observable';
+import { Observable, of } from 'rxjs';
 import {
     AcceptedUrls,
     ADDITIONAL_SUB_ID,
@@ -11,7 +11,8 @@ import {
     ItemGroup,
     SiteService,
     SubId,
-    SubIdGroup
+    SubIdGroup,
+    LocalizationService
 } from '../../../../../../../app';
 
 import { Assert } from '../../../../../../assert';
@@ -52,31 +53,41 @@ class MockGoogleChartsService {
     }
 }
 
+class MockLocalizationService {
+    localizeWithParameters( localizationString: string, parameters = {}): Observable<string> {
+        return null;
+    }
+}
+
 describe( 'CustomCreativesTabComponent Test', () => {
     let underTest: CustomCreativesTabComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockGoogleChartsService = new MockGoogleChartsService();
+    const mockLocalizationService = new MockLocalizationService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: GoogleChartsService, useValue: mockGoogleChartsService }
+                { provide: GoogleChartsService, useValue: mockGoogleChartsService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, GoogleChartsService],
+    beforeEach( inject( [CreativeService, SiteService, GoogleChartsService, LocalizationService],
         ( creativeService: CreativeService,
             siteService: SiteService,
-            googleChartsService: GoogleChartsService ) => {
+            googleChartsService: GoogleChartsService,
+            localizationService: LocalizationService ) => {
             underTest = new CustomCreativesTabComponent(
                 creativeService,
                 siteService,
-                googleChartsService );
-        } ) );
+                googleChartsService,
+                localizationService );
+        }) );
 
     it('Method ngOnInit SHOULD work correctly WHEN not occurred error', () => {
         // given
@@ -412,6 +423,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         underTest.creativeStartIndex = 15;
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
+        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
 
         // when
         underTest.goToPreviousPage();
@@ -421,6 +433,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         Assert.assertSame( underTest.creativeEndIndex, 14 );
         Assert.assertSame( underTest.creativeStartIndex, 0 );
         expect( underTest.closeAllCreatives ).toHaveBeenCalled();
+        expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
     });
 
     it( 'Method goToPreviousPage SHOULD notupdate any values WHEN previous page is not available and called', () => {
@@ -429,6 +442,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         underTest.creativeStartIndex = 0;
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
+        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
 
         // when
         underTest.goToPreviousPage();
@@ -437,6 +451,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         Assert.assertSame( underTest.pageIndex, 1 );
         Assert.assertSame( underTest.creativeStartIndex, 0 );
         expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
+        expect( underTest.localizePaginationMessage ).not.toHaveBeenCalled();
     });
 
     it( 'Method goToNextPage SHOULD set correct values WHEN next page is available and called', () => {
@@ -446,6 +461,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         underTest.creativeEndIndex = 14;
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
+        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
 
         // when
         underTest.goToNextPage();
@@ -455,6 +471,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         Assert.assertSame( underTest.creativeEndIndex, 29 );
         Assert.assertSame( underTest.creativeStartIndex, 15 );
         expect( underTest.closeAllCreatives ).toHaveBeenCalled();
+        expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
     });
 
     it( 'Method goToNextPage SHOULD set correct values WHEN next page is not available and called', () => {
@@ -464,6 +481,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         underTest.creativeEndIndex = 15;
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
+        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
 
         // when
         underTest.goToNextPage();
@@ -473,6 +491,7 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         Assert.assertSame( underTest.creativeEndIndex, 15 );
         Assert.assertSame( underTest.creativeStartIndex, 1 );
         expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
+        expect( underTest.localizePaginationMessage ).not.toHaveBeenCalled();
     });
 
     it('Method isCustomCreativeVisibleForPaging SHOULD return true WHEN the index is in between display creatives ', () => {
@@ -496,6 +515,24 @@ it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear S
         // then
         expect(actual).toBeFalsy();
     } );
+
+    it( 'Method localizePaginationMessage SHOULD return correct message WHEN called ', () => {
+        // given
+        underTest.pageIndex = 1;
+        underTest.localizedPaginationMessage = "";
+        underTest.creativeStartIndex = 1;
+        underTest.creativeEndIndex = 15
+        underTest.totalCreativeCount = 30;
+        const expected: String = "message";
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of(expected) );
+
+        // when
+        underTest.localizePaginationMessage();
+
+        // then
+        expect( underTest.localizedPaginationMessage ).toEqual( expected );
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalled();
+    });
 
     function initSubIds(): Array<SubId> {
         return Array(

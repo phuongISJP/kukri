@@ -887,5 +887,6 @@
   "Conversion Window":"Khung thời gian",
   "Validation Term":"Xác nhận điều khoản",
   "Required Action":"Hành động cần thiết",
-  "Reject Condition":"Điều kiện từ chối"
+  "Reject Condition":"Điều kiện từ chối",
+  "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục"
 }

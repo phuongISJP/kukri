@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { Campaign, CreativeService, GoogleChartsService, SiteService } from 'src/app/shared';
+import { Campaign, CreativeService, GoogleChartsService, SiteService, LocalizationService } from 'src/app/shared';
 import {
     AcceptedUrls,
     CustomCreative,
@@ -77,8 +77,10 @@ export class CustomCreativesTabComponent implements OnInit {
     maximumCreativePerPage: number;
     isVisibleAcceptedUrlFormat = false;
     landingUrls: AcceptedUrl[]=[];
+    paginationMessage : string = "PaginationMessage {}";
+    localizedPaginationMessage : string = "";
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService, private localizationService: LocalizationService ) {
     }
 
     ngOnInit() {
@@ -154,6 +156,9 @@ export class CustomCreativesTabComponent implements OnInit {
         this.maximumCreativePerPage = this.allowedCreativeGroupPerPage * creativeCount;
         this.creativeEndIndex = this.allowedCreativeGroupPerPage * creativeCount * this.pageIndex;
         this.isDisplayPagination = this.totalCreativeCount > this.creativeEndIndex;
+        if ( this.isDisplayPagination ) {
+            this.localizePaginationMessage();
+        }
     }
 
     setDefaultLabelCustomSubIds(): void {
@@ -342,6 +347,7 @@ export class CustomCreativesTabComponent implements OnInit {
             this.pageIndex = this.pageIndex - 1;
             this.creativeEndIndex = this.creativeStartIndex - 1;
             this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
+            this.localizePaginationMessage();
         }
     }
 
@@ -353,6 +359,7 @@ export class CustomCreativesTabComponent implements OnInit {
             this.creativeStartIndex = this.creativeEndIndex + 1;
             let maximumCreativesCount = this.creativeEndIndex + this.maximumCreativePerPage;
             this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
+            this.localizePaginationMessage();
         }
     }
 
@@ -378,5 +385,16 @@ export class CustomCreativesTabComponent implements OnInit {
         this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
         this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
         this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
+    }
+
+    localizePaginationMessage() {
+        const localizationParameters: { [key: string]: string } = {};
+        localizationParameters["creativeStartIndex"] = this.creativeStartIndex.toString();
+        localizationParameters["creativeEndIndex"] = this.creativeEndIndex.toString();
+        localizationParameters["totalCreativeCount"] = this.totalCreativeCount.toString();
+        this.localizationService.localizeWithParameters( this.paginationMessage, localizationParameters ).subscribe(
+            localizedMessage => {
+                this.localizedPaginationMessage = localizedMessage;
+            });
     }
 }
