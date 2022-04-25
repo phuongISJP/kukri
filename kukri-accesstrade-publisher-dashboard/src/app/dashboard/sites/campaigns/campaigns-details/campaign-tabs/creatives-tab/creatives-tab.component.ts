@@ -1,11 +1,12 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Banner, BannerGroup, Campaign } from '../../../../../../shared/models';
 import { CreativeService, SiteService} from '../../../../../../shared/services';
 
 @Component({
-  selector: 'app-creatives-tab',
-  templateUrl: './creatives-tab.component.html',
-  styleUrls: ['./creatives-tab.component.css']
+    selector: 'app-creatives-tab',
+    templateUrl: './creatives-tab.component.html',
+    styleUrls: ['./creatives-tab.component.css'],
+    encapsulation: ViewEncapsulation.None
 })
 export class CreativesTabComponent implements OnInit {
 

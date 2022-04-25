@@ -1,3 +1,4 @@
+<div *ngIf="!isLoading && !isFailed">
 <div class="creatives">
   <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
     <div class="creative-group-image mb16">
@@ -28,3 +29,4 @@
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
+</div>

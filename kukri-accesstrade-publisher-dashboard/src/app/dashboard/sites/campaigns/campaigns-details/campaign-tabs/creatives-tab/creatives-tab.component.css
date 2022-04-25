@@ -1,5 +1,5 @@
 .creative-group {
-    margin: 16px;
+    margin: 16px 16px 0 16px;
     display: flex;
     border-bottom: 1px solid rgba(224, 224, 224, 0.5);
     text-overflow: ellipsis;
