@@ -1,4 +1,4 @@
-import {Component, Input, ViewEncapsulation} from '@angular/core';
+import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative } from '../../models';
 

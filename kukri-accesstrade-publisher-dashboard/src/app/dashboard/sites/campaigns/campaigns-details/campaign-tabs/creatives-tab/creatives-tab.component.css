@@ -113,3 +113,11 @@
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
+.mat-tab-body-wrapper {
+    display: contents !important;
+}
+
+.mat-tab-body {
+    display: contents !important;
+}

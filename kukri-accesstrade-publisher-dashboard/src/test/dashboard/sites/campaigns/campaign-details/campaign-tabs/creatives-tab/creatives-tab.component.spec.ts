@@ -74,8 +74,8 @@ describe( 'CreativesTabComponent Test', () => {
         underTest.ngOnInit();
 
         // then
-        expect( underTest.creativeGroups ).toBe( creativeGroups );
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.creativeGroups ).toBe( creativeGroups );
         expect( mockCreativeService.listBanners ).toHaveBeenCalledWith( siteId, campaignId );
     } );
 
@@ -109,7 +109,7 @@ describe( 'CreativesTabComponent Test', () => {
         const actual: string = underTest.getCreativeSize( creativeSizes, maxIndex );
     
         // then
-        expect( actual ).toBe( 'a · b ...' );
+        expect( actual ).toBe( 'a · b' );
     } );
 
     it('Method getCreativeSize SHOULD set correct data WHEN given creativeSizes length is given maxIndex', () => {

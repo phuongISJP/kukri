@@ -39,7 +39,7 @@
               <label>{{'Sizes' | translate}}</label>
             </div>
             <div class="creative-sizes">
-              <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl">
+              <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl; changeCreative($event.target.selectedIndex)">
                 <option *ngFor="let creative of creativeGroup.creatives">{{creative.width}} x {{creative.height}}</option>
               </select>
             </div>

@@ -30,6 +30,7 @@ export class CreativesTabComponent implements OnInit {
         this.isLoading = true;
         this.creativeService.listBanners( this.siteService.getCurrentSiteId(), this.campaign.id ).subscribe(
             ( creativeGroups: BannerGroup[] ) => {
+                this.isLoading = false;
                 this.creativeGroups = creativeGroups;
                 this.selectedCreatives = this.creativeGroups.map(
                     creativeGroup =>
@@ -37,7 +38,6 @@ export class CreativesTabComponent implements OnInit {
                             || creativeGroup.creatives[0]
                 );
                 this.getCreativeGroupSizes( this.creativeGroups );
-                this.isLoading = false;
             }, error => {
                 this.isLoading = false;
             } );
