@@ -888,6 +888,8 @@
   "Conversion Window":"Conversion Window",
   "Validation Term":"Validation Term",
   "Required Action":"Required Action",
-  "Reject Condition":"Reject Condition"
-  
+  "Reject Condition":"Reject Condition",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "Sizes"
 }

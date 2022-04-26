@@ -886,5 +886,8 @@
   "Conversion Window":"成果発生期間",
   "Validation Term":"承認期間",
   "Required Action":"成果地点",
-  "Reject Condition":"却下理由"
+  "Reject Condition":"却下理由",
+  
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "サイズ"
 }

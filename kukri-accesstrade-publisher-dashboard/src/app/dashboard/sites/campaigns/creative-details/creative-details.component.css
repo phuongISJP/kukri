@@ -97,47 +97,6 @@
     margin-bottom: 0;
 }
 
-.creative-valid-until-title {
-    height: 28px;
-    padding-left: 16px;
-    padding-right: 16px;
-}
-
-.creative-valid-until-title label {
-    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 20px;
-    letter-spacing: 0.5px;
-    color: #464646;
-}
-
-.creative-valid-until {
-    height: 12px;
-    padding-left: 16px;
-    padding-right: 16px;
-}
-
-.creative-valid-until label{
-    width: 86px;
-    height: 12px;
-    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
-    font-style: normal;
-    font-weight: 500;
-    font-size: 10px;
-    line-height: 12px;
-    display: flex;
-    align-items: center;
-    text-align: center;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    color: #FFFFFF;
-    background: #F44336;
-    border-radius: 2px;
-    padding-left: 12px;
-}
-
 .creative-sizes-block {
     padding-left: 16px;
     padding-right: 16px;

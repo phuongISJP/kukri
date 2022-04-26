@@ -886,5 +886,8 @@
   "Conversion Window":"Jangka Waktu",
   "Validation Term":"Persyaratan validasi",
   "Required Action":"Tindakan yang Diperlukan",
-  "Reject Condition":"Kondisi Penolakan"
+  "Reject Condition":"Kondisi Penolakan",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "Ukuran"
 }

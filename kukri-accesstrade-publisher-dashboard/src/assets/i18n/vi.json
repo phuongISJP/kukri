@@ -887,5 +887,8 @@
   "Conversion Window":"Khung thời gian",
   "Validation Term":"Xác nhận điều khoản",
   "Required Action":"Hành động cần thiết",
-  "Reject Condition":"Điều kiện từ chối"
+  "Reject Condition":"Điều kiện từ chối",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "Kích cỡ"
 }

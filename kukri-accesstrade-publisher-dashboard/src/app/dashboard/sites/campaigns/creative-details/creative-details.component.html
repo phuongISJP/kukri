@@ -27,16 +27,9 @@
           <div class="creative-group-description visible-xs">
               <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
           </div>
-          
-          <div class="creative-valid-until-title">
-              <label>{{'Valid until' | translate}}</label>
-          </div>
-          <div class="creative-valid-until">
-            <label>Nov 31 2021</label>
-          </div>
           <div class="creative-sizes-block">
             <div class="creative-sizes-title">
-              <label>{{'Sizes' | translate}}</label>
+              <label>{{"Sizes" | translate}}</label>
             </div>
             <div class="creative-sizes">
               <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl; changeCreative($event.target.selectedIndex)">
