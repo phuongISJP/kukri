@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { Campaign, CreativeService, GoogleChartsService, SiteService } from 'src/app/shared';
+import { Campaign, CreativeService, GoogleChartsService, SiteService, LocalizationService } from 'src/app/shared';
+import { TranslateService } from '@ngx-translate/core';
 import {
     AcceptedUrls,
     CustomCreative,
@@ -7,7 +8,8 @@ import {
     SubIdGroup,
     AdditionalSubId,
     Item,
-    ItemGroup
+    ItemGroup,
+    AcceptedUrl
 } from '../../../../../../shared/models';
 import {
     defaultAcceptedLandingUrlsPattern,
@@ -67,7 +69,19 @@ export class CustomCreativesTabComponent implements OnInit {
     isMobileView: boolean;
     creativeBoxWidth: number;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService ) {
+    readonly allowedCreativeGroupPerPage: number = 5;
+    isDisplayPagination: boolean = true;
+    creativeStartIndex: number = 1;
+    creativeEndIndex: number;
+    totalCreativeCount: number;
+    pageIndex: number = 1;
+    maximumCreativePerPage: number;
+    isVisibleAcceptedUrlFormat = false;
+    landingUrls: AcceptedUrl[]=[];
+    paginationMessage : string = "PaginationMessage {}";
+    localizedPaginationMessage : string = "";
+
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService, private localizationService: LocalizationService, private translate: TranslateService ) {
     }
 
     ngOnInit() {
@@ -88,6 +102,7 @@ export class CustomCreativesTabComponent implements OnInit {
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
+                this.totalCreativeCount = this.customCreatives.length;
                 this.setGroupedCustomCreatives();
                 return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
             } ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
@@ -120,6 +135,7 @@ export class CustomCreativesTabComponent implements OnInit {
                     }
                 }
                 this.setDefaultLabelCustomSubIds();
+                this.updateOnLanguageChange();
                 this.isLoading = false;
             },
                 error => {
@@ -131,8 +147,19 @@ export class CustomCreativesTabComponent implements OnInit {
     setGroupedCustomCreatives() {
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( 2 );
+            this.updatePaginationDetails(2);
         } else {
             this.groupedCustomCreatives = this.createGroup( 3 );
+            this.updatePaginationDetails(3);
+        }
+    }
+
+    updatePaginationDetails( creativeCount: number ): void {
+        this.maximumCreativePerPage = this.allowedCreativeGroupPerPage * creativeCount;
+        this.creativeEndIndex = this.allowedCreativeGroupPerPage * creativeCount * this.pageIndex;
+        this.isDisplayPagination = this.totalCreativeCount > this.creativeEndIndex;
+        if ( this.isDisplayPagination ) {
+            this.localizePaginationMessage();
         }
     }
 
@@ -220,10 +247,12 @@ export class CustomCreativesTabComponent implements OnInit {
                 this.isDisplayCreatedCreative = true;
                 if ( response.isStatusOk ) {
                     this.customCreatives.push( this.createdCustomCreative );
+                    this.totalCreativeCount = this.customCreatives.length;
                     this.newCustomCreative = new CustomCreative();
                     this.setGroupedCustomCreatives();
                 }
                 this.showSubIds = false;
+                this.localizePaginationMessage();
                 this.isLoading = false;
             } );
     }
@@ -315,9 +344,66 @@ export class CustomCreativesTabComponent implements OnInit {
         return this.subIds.every( subId => ( subId.name.length == 0 && subId.value.length == 0 ) );
     }
 
+    goToPreviousPage() {
+        if ( this.pageIndex > 1 ) {
+            this.closeAllCreatives();
+            this.pageIndex = this.pageIndex - 1;
+            this.creativeEndIndex = this.creativeStartIndex - 1;
+            this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
+            this.localizePaginationMessage();
+        }
+    }
+
+    goToNextPage() {
+        if ( this.totalCreativeCount > this.maximumCreativePerPage &&
+            this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
+            this.closeAllCreatives();
+            this.pageIndex = this.pageIndex + 1;
+            this.creativeStartIndex = this.creativeEndIndex + 1;
+            let maximumCreativesCount = this.creativeEndIndex + this.maximumCreativePerPage;
+            this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
+            this.localizePaginationMessage();
+        }
+    }
+
+    closeAllCreatives(){
+        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false ); 
+    }
+
+    isCustomCreativeVisibleForPaging( index: number ): boolean {
+        return index >= ( this.pageIndex * this.allowedCreativeGroupPerPage ) - this.allowedCreativeGroupPerPage &&
+            index < this.pageIndex * this.allowedCreativeGroupPerPage
+    }
+ 
+    openAcceptedUrlFormat(urls: AcceptedUrl[]) {
+        this.isVisibleAcceptedUrlFormat = true;
+        this.landingUrls = urls
+    }
+
+    closeAcceptedUrlFormat() {
+        this.isVisibleAcceptedUrlFormat = false;
+      }
+
     private generateSubIdAdditional(): void {
         this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
         this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
         this.opts = this.initAdditionalSubId( ADDITIONAL_SUB_ID.OPTS );
+    }
+
+    localizePaginationMessage() {
+        const localizationParameters: { [key: string]: string } = {};
+        localizationParameters["creativeStartIndex"] = this.creativeStartIndex.toString();
+        localizationParameters["creativeEndIndex"] = this.creativeEndIndex.toString();
+        localizationParameters["totalCreativeCount"] = this.totalCreativeCount.toString();
+        this.localizationService.localizeWithParameters( this.paginationMessage, localizationParameters ).subscribe(
+            localizedMessage => {
+                this.localizedPaginationMessage = localizedMessage;
+            });
+    }
+
+    updateOnLanguageChange() {
+        this.translate.onLangChange.subscribe(() => {
+            this.localizePaginationMessage();
+        });
     }
 }

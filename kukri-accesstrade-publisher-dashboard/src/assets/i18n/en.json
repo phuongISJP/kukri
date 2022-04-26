@@ -888,6 +888,7 @@
   "Conversion Window":"Conversion Window",
   "Validation Term":"Validation Term",
   "Required Action":"Required Action",
-  "Reject Condition":"Reject Condition"
+  "Reject Condition":"Reject Condition",
+  "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries."
   
 }
