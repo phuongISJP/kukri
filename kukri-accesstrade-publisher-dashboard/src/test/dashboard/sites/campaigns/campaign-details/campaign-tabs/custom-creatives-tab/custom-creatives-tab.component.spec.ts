@@ -14,7 +14,7 @@ import {
     SubIdGroup,
     LocalizationService
 } from '../../../../../../../app';
-
+import { TranslateService } from '@ngx-translate/core';
 import { Assert } from '../../../../../../assert';
 import { AcceptedUrl } from '../../../../../../../app/shared/models/campaigns/creatives/accepted-url.model';
 import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
@@ -59,12 +59,16 @@ class MockLocalizationService {
     }
 }
 
+class MockTranslateService {
+}
+
 describe( 'CustomCreativesTabComponent Test', () => {
     let underTest: CustomCreativesTabComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockGoogleChartsService = new MockGoogleChartsService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockTranslateService = new MockTranslateService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -72,21 +76,24 @@ describe( 'CustomCreativesTabComponent Test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: TranslateService, useValue: mockTranslateService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, GoogleChartsService, LocalizationService],
+    beforeEach( inject( [CreativeService, SiteService, GoogleChartsService, LocalizationService, TranslateService],
         ( creativeService: CreativeService,
             siteService: SiteService,
             googleChartsService: GoogleChartsService,
-            localizationService: LocalizationService ) => {
+            localizationService: LocalizationService,
+            translateService: TranslateService ) => {
             underTest = new CustomCreativesTabComponent(
                 creativeService,
                 siteService,
                 googleChartsService,
-                localizationService );
+                localizationService,
+                translateService );
         }) );
 
     it('Method ngOnInit SHOULD work correctly WHEN not occurred error', () => {
@@ -107,6 +114,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( false );
         const htmlElement: HTMLElement = document.createElement( 'new-creative' );
         spyOn( document, 'getElementById' ).and.returnValue( htmlElement );
+        spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -124,6 +132,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         expect( underTest.setDefaultLabelCustomSubIds ).toHaveBeenCalled();
         expect( underTest.isMobileView ).toBeFalsy();
         expect( underTest.creativeBoxWidth ).toBe( -16 );
+        expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
     });
 
     it( 'Method ngOnInit SHOULD set no list custom creative link and set isLoading false WHEN occurred error', () => {
@@ -226,6 +235,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.targets ).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs( underTest.opts ).and.stub();
         spyOn( underTest, 'setGroupedCustomCreatives' ).and.stub();
+        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
 
         // when
         underTest.generate();
@@ -237,6 +247,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.targets );
         expect( underTest.setAdditionalSubIdsItem ).toHaveBeenCalledWith( underTest.opts );
         expect( underTest.setGroupedCustomCreatives ).toHaveBeenCalled( );
+        expect( underTest.localizePaginationMessage ).toHaveBeenCalled( );
     } );
 
 it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear Sub IDs button is clicked', () => {

@@ -1,5 +1,6 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Campaign, CreativeService, GoogleChartsService, SiteService, LocalizationService } from 'src/app/shared';
+import { TranslateService } from '@ngx-translate/core';
 import {
     AcceptedUrls,
     CustomCreative,
@@ -80,7 +81,7 @@ export class CustomCreativesTabComponent implements OnInit {
     paginationMessage : string = "PaginationMessage {}";
     localizedPaginationMessage : string = "";
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService, private localizationService: LocalizationService ) {
+    constructor( private creativeService: CreativeService, private siteService: SiteService, private googleChartsService: GoogleChartsService, private localizationService: LocalizationService, private translate: TranslateService ) {
     }
 
     ngOnInit() {
@@ -134,6 +135,7 @@ export class CustomCreativesTabComponent implements OnInit {
                     }
                 }
                 this.setDefaultLabelCustomSubIds();
+                this.updateOnLanguageChange();
                 this.isLoading = false;
             },
                 error => {
@@ -250,6 +252,7 @@ export class CustomCreativesTabComponent implements OnInit {
                     this.setGroupedCustomCreatives();
                 }
                 this.showSubIds = false;
+                this.localizePaginationMessage();
                 this.isLoading = false;
             } );
     }
@@ -396,5 +399,11 @@ export class CustomCreativesTabComponent implements OnInit {
             localizedMessage => {
                 this.localizedPaginationMessage = localizedMessage;
             });
+    }
+
+    updateOnLanguageChange() {
+        this.translate.onLangChange.subscribe(() => {
+            this.localizePaginationMessage();
+        });
     }
 }
