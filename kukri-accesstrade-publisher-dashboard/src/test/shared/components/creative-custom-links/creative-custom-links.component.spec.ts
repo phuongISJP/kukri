@@ -1,10 +1,13 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
+import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 import {
+    AcceptedUrl,
     AcceptedUrls,
     ADDITIONAL_SUB_ID,
     AdditionalSubId,
     Campaign,
+    CreativeCustomLinksComponent,
     CreativeService,
     CustomCreative,
     GoogleChartsService,
@@ -13,12 +16,10 @@ import {
     SubId,
     SubIdGroup,
     LocalizationService
-} from '../../../../../../../app';
-import { TranslateService } from '@ngx-translate/core';
-import { Assert } from '../../../../../../assert';
-import { AcceptedUrl } from '../../../../../../../app/shared/models/campaigns/creatives/accepted-url.model';
+} from "../../../../app";
+import { Assert } from '../../../assert';
 import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
-import { CustomCreativesTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/custom-creatives-tab';
+
 class MockCreativeService {
     listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
         return null;
@@ -62,16 +63,16 @@ class MockLocalizationService {
 class MockTranslateService {
 }
 
-describe( 'CustomCreativesTabComponent Test', () => {
-    let underTest: CustomCreativesTabComponent;
+describe( "CustomCreativesTabComponent Test", () => {
+    let underTest: CreativeCustomLinksComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockGoogleChartsService = new MockGoogleChartsService();
     const mockLocalizationService = new MockLocalizationService();
     const mockTranslateService = new MockTranslateService();
 
-    beforeEach(() => {
-        TestBed.configureTestingModule({
+    beforeEach( () => {
+        TestBed.configureTestingModule( {
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: SiteService, useValue: mockSiteService },
@@ -84,15 +85,15 @@ describe( 'CustomCreativesTabComponent Test', () => {
 
     beforeEach( inject( [CreativeService, SiteService, GoogleChartsService, LocalizationService, TranslateService],
         ( creativeService: CreativeService,
-            siteService: SiteService,
             googleChartsService: GoogleChartsService,
             localizationService: LocalizationService,
+            siteService: SiteService,
             translateService: TranslateService ) => {
-            underTest = new CustomCreativesTabComponent(
+            underTest = new CreativeCustomLinksComponent(
                 creativeService,
-                siteService,
                 googleChartsService,
                 localizationService,
+                siteService,
                 translateService );
         }) );
 
@@ -105,7 +106,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         const siteId: number = 100;
         const subIdGroups: SubIdGroup =  new SubIdGroup();
         underTest.campaignTabAvailable = true;
-        underTest.campaign = new Campaign( 1, "test" );
+        // underTest.campaign = new Campaign( 1, "test" );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
         spyOn( mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
@@ -145,7 +146,7 @@ describe( 'CustomCreativesTabComponent Test', () => {
         originalCreative.landingUrl = "landingUrl";
         const originalCreatives: OriginalCreativeDetails[] = [originalCreative];
         underTest.campaignTabAvailable = false;
-        underTest.campaign = new Campaign( 1, "test" );
+        // underTest.campaign = new Campaign( 1, "test" );
         const htmlElement: HTMLElement = document.createElement( 'new-creative' );
         spyOn( document, 'getElementById' ).and.returnValue( htmlElement );
         spyOn( mockCreativeService, 'listOriginalCreatives' ).and.returnValue(Observable.of(originalCreatives));
