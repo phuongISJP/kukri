@@ -1,82 +1,96 @@
 .custom-creative-links {
-  padding: 16px;
-  border: 1px solid #4AAB4E;
-  border-radius: 2px;
-  margin: 0px 10px;
+    padding: 16px;
+    border: 1px solid #4AAB4E;
+    border-radius: 2px;
+    margin: 0px 10px;
 }
 
 .mat-vertical-stepper-content {
-  visibility: visible !important;
-  height: auto !important;
-  font-weight: 500;
-  color: #464646;
+    visibility: visible !important;
+    height: auto !important;
+    font-weight: 500;
+    color: #464646;
 }
 
 .mat-vertical-stepper-header {
-  pointer-events: none !important;
+    pointer-events: none !important;
 }
 
 .mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {
-  background-color: #F7F7F7 ;
-  color: #464646;
+    background-color: #F7F7F7;
+    color: #464646;
 }
 
 .link-name-normal {
-  font-weight: 400;
-  margin: 8px 0px;
+    font-weight: 400;
+    margin: 8px 0px;
 }
 
 .link-name-medium {
-  font-weight: 500;
-  margin: 8px 0px;
+    font-weight: 500;
+    margin: 8px 0px;
 }
 
 .ion-android-close {
-  right: 6px;
-  font-size: 18px;
-  color: #464646;
-  margin-top:10.5px;
+    right: 6px;
+    font-size: 18px;
+    color: #464646;
+    margin-top: 10.5px;
 }
 
 .copy-icon {
-  font-size: 24px;
-  cursor: pointer;
+    font-size: 24px;
+    cursor: pointer;
 }
 
 .link-copy-icon {
-  padding: 6px;
+    padding: 6px;
 }
 
 .copy-link {
-  border: 1px solid #E0E0E0;
-  background-color: #FFFFFF;
-  color: #3F51B5;
-  padding: 8px;
-  border-radius: 2px;
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+    color: #3F51B5;
+    padding: 8px;
+    border-radius: 2px;
 }
 
-.copy-link > code {
-  font-family: inherit;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 14px;
-  display: flex;
-  align-items: center;
-  letter-spacing: 0.5px;
+.copy-link>code {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
 }
 
 .affiliate-link-area {
-  border: none;
-  width: 100%;
-  width: -moz-available;
-  width: -webkit-fill-available;
-  width: stretch;
-  height: 20px;
-  resize: none;
-  overflow: hidden;
-  word-break: break-all;
-  font-weight: normal;
-  font-size: 14px;
-  line-height: 20px;
-  margin: 8px;
+    border: none;
+    width: 100%;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    width: stretch;
+    height: 20px;
+    resize: none;
+    overflow: hidden;
+    word-break: break-all;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px;
+}
+
+code {
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+code:focus {
+    animation: select 100ms step-end forwards;
+}
+
+@keyframes select {to { -webkit-user-select:text;
+    user-select: text;
+}
 }

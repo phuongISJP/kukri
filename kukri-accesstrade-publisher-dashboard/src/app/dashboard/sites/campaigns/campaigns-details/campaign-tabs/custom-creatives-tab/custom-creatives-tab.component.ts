@@ -15,7 +15,7 @@ export class CustomCreativesTabComponent implements OnInit {
     campaignId: number;
     isCustomCreativeAvailable: boolean;
 
-    constructor() { }
+    constructor() {}
 
     ngOnInit() {
         this.campaignId = this.campaign.id;

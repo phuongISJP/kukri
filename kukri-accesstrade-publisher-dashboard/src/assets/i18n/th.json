@@ -888,7 +888,9 @@
   "Validation Term":"เงื่อนไขการอนุมัติ",
   "Required Action":"สิ่งที่จำเป็น",
   "Reject Condition":"เหตุผลที่ไม่ผ่านการอนุมัติ",
-  
+
+  "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
+
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "ขนาด"
 }

@@ -890,6 +890,8 @@
   "Required Action":"Required Action",
   "Reject Condition":"Reject Condition",
 
+  "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
+
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Sizes"
 }

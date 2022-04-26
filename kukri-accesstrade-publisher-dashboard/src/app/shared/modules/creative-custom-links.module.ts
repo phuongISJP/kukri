@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
 import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
 import { ClipModule } from 'ng2-clip';
 import { TranslateModule } from "@ngx-translate/core";;
+import { AcceptedUrlFormatModule } from './accepted-url-format.module';
 import { AlertModule } from './alert.module';
 import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
@@ -26,7 +27,8 @@ import { CreativeCustomLinksComponent } from "../components";
         MatNativeDateModule,
         ReactiveFormsModule,
         SingleSelectorModule,
-        CustomCreativeLinksModule
+        CustomCreativeLinksModule,
+        AcceptedUrlFormatModule
     ],
     declarations: [ CreativeCustomLinksComponent ],
     exports: [ CreativeCustomLinksComponent ],
