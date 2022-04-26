@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./third-question.component.css']
 })
 export class ThirdQuestionComponent implements OnInit {
+  titlePage = 'How can we contact you?';
 
   constructor() { }
 

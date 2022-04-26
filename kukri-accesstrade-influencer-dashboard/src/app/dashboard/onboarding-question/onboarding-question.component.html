@@ -1,2 +1,2 @@
-<p>onboarding-question works!</p>
-<router-outlet></router-outlet>
+<p>{{titlePage | translate}}</p>
+<router-outlet (activate)='onActivate($event)' ></router-outlet>

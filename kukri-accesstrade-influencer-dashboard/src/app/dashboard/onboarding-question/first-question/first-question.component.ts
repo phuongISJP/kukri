@@ -6,6 +6,7 @@ import { Component, OnInit } from '@angular/core';
   styleUrls: ['./first-question.component.css']
 })
 export class FirstQuestionComponent implements OnInit {
+  titlePage = 'Can we know more about your social media account?';
 
   constructor() { }
 
