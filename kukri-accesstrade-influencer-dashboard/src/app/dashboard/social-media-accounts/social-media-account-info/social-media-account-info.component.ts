@@ -1,9 +1,8 @@
-
-import { Component} from '@angular/core';
+import { Location } from '@angular/common';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { Site, SiteService, siteStatus } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
-import { Location } from '@angular/common';
-import { Router } from '@angular/router';
 
 @Component({
   templateUrl: './social-media-account-info.component.html',

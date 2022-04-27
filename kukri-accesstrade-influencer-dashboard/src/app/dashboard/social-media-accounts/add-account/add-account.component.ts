@@ -1,11 +1,11 @@
-import { Component} from '@angular/core';
+import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { CategoryService, ItemGroup, Site, SiteService, totalFollowerLevels } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 
 @Component({
   templateUrl: '../common/common.component.html',
-  styleUrls: ['../social-media-accounts.component.css'],
+  styleUrls: ['../social-media-accounts.component.css']
 
 })
 export class AddAccountComponent extends CommonComponent {

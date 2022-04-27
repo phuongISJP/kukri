@@ -6,13 +6,14 @@ import { CommonComponent } from '../common/common.component';
 
 @Component({
   templateUrl: '../common/common.component.html',
-  styleUrls: ['../social-media-accounts.component.css'],
+  styleUrls: ['../social-media-accounts.component.css']
 })
 export class SocialMediaAccountEditorComponent extends CommonComponent {
   submitButton = 'Update';
   page = 'edit';
   currentSiteId: number;
   isLoading: boolean = false;
+
   constructor(
     protected siteService: SiteService,
     protected route: ActivatedRoute,
