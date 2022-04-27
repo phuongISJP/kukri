@@ -1,4 +1,6 @@
-<div class="container max-mob-size bg-white p-3 pt-6 scrollbar">
+<page-title [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
+
+<div class="container max-mob-size bg-white p-3">
     <div class="mb-5">
         <div class="form-group">
             <div class="mb-3">
@@ -66,8 +68,8 @@
                 (onItemChanged)="onPromotionCategoryChanged($event)" (onChecked)="onProgressChecked($event)">
             </multi-checkbox>
         </div>
-        <div class="button-container fixed-bottom">
-            <div class="share-cont bg-white max-mob-size p-3 mx-auto">
+        <div class="fixed-bottom">
+            <div class="max-mob-size buttonCont fixed-bottom m-auto p-3 bg-white">
                 <button type="button" class="btn btn-block btn-primary rounded-circle"
                     (click)="submitSocialMediaAccountForm()"
                     [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0 

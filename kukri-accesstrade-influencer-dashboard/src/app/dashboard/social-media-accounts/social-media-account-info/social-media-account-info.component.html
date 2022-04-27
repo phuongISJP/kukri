@@ -1,4 +1,5 @@
-<div class="container max-mob-size bg-medium-light pb-3 pt-70 scrollbar">
+<page-title [title]="titlePage" [href]="backHref"></page-title>
+<div class="container max-mob-size bg-medium-light pb-3 pt-3 scrollbar" style="height: calc(100vh - 4rem)!important;">
     <section class="card bg-white pd-15">
         <ng-container *ngFor="let site of sites">
             <a routerLink="/dashboard/account/social-media-accounts/{{site.id}}/account-details">
@@ -29,7 +30,7 @@
             <div class="line"></div>
         </ng-container>
     </section>
-    <div class="buttonCont fixed-bottom">
+    <div class="fixed-bottom">
         <div class="share-cont max-mob-size p-3 mx-auto">
             <a [routerLink]="'/dashboard/account/social-media-accounts/add-account'"
                 class="btn btn-block btn-primary rounded-circle">{{"Add account" | translate}}</a>

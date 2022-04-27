@@ -28,6 +28,7 @@ export class CommonComponent implements OnInit {
   isLoading: boolean = false;
   isFailed: boolean = false;
   isChangedTotalFollowers: boolean = false;
+  titlePage: string;
 
   constructor(protected siteService: SiteService,
     protected router: Router) {

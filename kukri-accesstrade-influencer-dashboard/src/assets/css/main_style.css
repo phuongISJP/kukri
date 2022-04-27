@@ -1401,3 +1401,7 @@ a.disabled {
     pointer-events: none;
     cursor: default;
 }
+
+router-outlet{
+    position: relative;
+}
