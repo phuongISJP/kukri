@@ -12,7 +12,6 @@ import { CreativeSearchModule } from './creative/creative-search/creative-search
 import { SearchModule } from './search/search.module';
 import { BrandModule } from './brand/brand.module';
 import { AccountModule } from './account/account.module';
-import { OnboardingQuestionComponent } from './onboarding-question/onboarding-question.component';
 import { OnboardingQuestionModule } from './onboarding-question/onboarding-question.module';
 
 @NgModule( {
