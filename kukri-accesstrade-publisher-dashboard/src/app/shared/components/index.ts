@@ -8,3 +8,4 @@ export * from './language-switch';
 export * from './tutorial';
 export * from './notifications/notifications.component';
 export * from './creative-links';
+export * from './popup-email-verification/popup-email-verification.component';

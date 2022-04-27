@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Location } from '@angular/common';
 import { SocialMediaAccountDetailsComponent } from './social-media-account-details/social-media-account-details.component';
+import { Router } from '@angular/router';
 
 @Component({
   templateUrl: './social-media-accounts.component.html',
@@ -8,7 +9,8 @@ import { SocialMediaAccountDetailsComponent } from './social-media-account-detai
 })
 export class SocialMediaAccountsComponent implements OnInit {
 
-  constructor(private location: Location) { }
+  constructor(private location: Location,
+    private router: Router) { }
 
   ngOnInit() {
   }
@@ -21,13 +23,20 @@ export class SocialMediaAccountsComponent implements OnInit {
   private get titlePage() {
     return this.componentRef && this.componentRef.titlePage;
   }
+  private get backHref() {
+    return this.componentRef && this.componentRef.backHref;
+  }
 
   onActivate(componentRef) {
     this.componentRef = componentRef;
   }
 
   back() {
-    this.location.back();
+    if (this.componentRef.backHref) {
+      this.router.navigate([this.componentRef.backHref]);
+    } else {
+      this.location.back();
+    }
   }
 
   delete() {

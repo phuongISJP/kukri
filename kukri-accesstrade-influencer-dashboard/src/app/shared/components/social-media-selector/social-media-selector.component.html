@@ -1,0 +1,43 @@
+<div class="custom-search-cont align-items-center rounded-circle d-flex float-right">
+    <div class="cat-side px-2">
+        <i *ngIf="selectedSite && selectedSite.socialMediaType !== 'OTHER'" class="fa" [ngClass]="{
+            'fa-facebook-square': selectedSite.socialMediaType === 'FACEBOOK',
+            'fa-youtube': selectedSite.socialMediaType === 'YOUTUBE',
+            'fa-line': selectedSite.socialMediaType === 'LINE',
+            'fa-instagram-square': selectedSite.socialMediaType === 'INSTAGRAM',
+            'fa-twitter-square': selectedSite.socialMediaType === 'TWITTER',
+            'fa-tiktok': selectedSite.socialMediaType === 'TIKTOK',
+            'fa-pinterest-square': selectedSite.socialMediaType === 'PINTEREST',
+            'fa-twitch': selectedSite.socialMediaType === 'TWITCH',
+            'fa-linkedin-square': selectedSite.socialMediaType === 'LINKEDIN',
+            'fa-users': selectedSite.name === 'All'
+        }"></i>
+        <span class="social-media-text" *ngIf="!selectedSite || selectedSite?.socialMediaType === 'OTHER'">
+            {{getOtherName()}}
+        </span>
+    </div>
+    <div class="input-group-prepend dropdown dropdown-masked px-3">
+        <span class="btnToggle relative limit-text-1 white-space-normal" data-toggle="dropdown" id="cat-dropdown" role="button"
+            aria-haspopup="true" aria-expanded="false">{{selectedSite?.name}}</span>
+        <div class="overlay"></div>
+        <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
+            <div class="inner scrollbar scrollbar-sunny-morning thin">
+                <div class="inner-content" *ngIf="haveAllSelector">
+                    <a class="dropdown-item" [ngClass]="selectedSite?.name === 'All' ? 'active' : ''" (click)="clickAll()">All</a>
+                    <hr class="w-90">
+                </div>
+                <div class="inner-content" *ngFor="let siteArray of sites | keyvalue: sortNull">
+                    <span class="dropdown-title">{{siteArray.key}}</span>
+                    <div *ngFor="let site of siteArray.value">
+                        <a class="dropdown-item active" *ngIf="(selectedSite.name === site.name) else loading"
+                            (click)="switchSite(site)">{{site.name}}</a>
+                        <ng-template #loading>
+                            <a class="dropdown-item" (click)="switchSite(site)">{{site.name}}</a>
+                        </ng-template>
+                    </div>
+                    <hr class="w-90">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

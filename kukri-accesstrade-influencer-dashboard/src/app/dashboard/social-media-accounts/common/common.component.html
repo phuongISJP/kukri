@@ -61,7 +61,8 @@
                 </div>
             </div>
             <multi-checkbox name="promotionCategories" [selectedItemGroup]="selectedPromotionCategories.slice()"
-                [elementId]="'promotionCategories'" [itemGroups]="promotionCategories" [limit]="limit"
+                [elementId]="'promotionCategories'" [itemGroups]="promotionCategories"
+                [checked]="selectedPromotionCategories.length" [limit]="limit"
                 (onItemChanged)="onPromotionCategoryChanged($event)" (onChecked)="onProgressChecked($event)">
             </multi-checkbox>
         </div>
@@ -69,7 +70,8 @@
             <div class="share-cont bg-white max-mob-size p-3 mx-auto">
                 <button type="button" class="btn btn-block btn-primary rounded-circle"
                     (click)="submitSocialMediaAccountForm()"
-                    [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0">
+                    [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0 
+                    || (!isChangedTextInfo() && !isChangedTotalFollowers && !isChangedCategory())">
                     {{submitButton | translate }}
                 </button>
             </div>

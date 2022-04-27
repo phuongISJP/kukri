@@ -1,6 +1,17 @@
 <!-- header start -->
 <header>
-   <page-title [title]="'Rewards'"></page-title>
+  <div class="header w-100 align-items-center d-flex">
+    <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+        {{"Rewards" | translate}}
+    </h5>
+    <a
+      class="text-dark position-absolute fa fa-long-arrow-left font-weight-bold back-btn"
+      (click)="back()"> </a>
+    <div class="w-100">
+      <social-media-selector [haveAllSelector]=true [defaultSiteId]="siteId" (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
+    </div>
+  </div>
+  <hr />
   <div class="report-container report-head-line">
     <div class="text-left w-25">
         <a [class.d-none]="!hasPreviousTime"

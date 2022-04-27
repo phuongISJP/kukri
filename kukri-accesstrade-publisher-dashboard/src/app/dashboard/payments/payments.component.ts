@@ -1,19 +1,23 @@
 import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
+    AuthService,
     BankAccountService,
     CountryService,
     DateRangePickerService,
     LocalizationService,
     MomentService,
     PaymentsService,
+    PublisherAccountService,
 } from '../../shared/services';
 import {
     BankAccount,
     PaymentProcessSummary,
     MinimumPaymentDetails,
     Payment,
-    PaymentSummary
+    PaymentSummary,
+    PopupConfiguration,
+    Email
 } from '../../shared/models';
 import {
     yearMonthPipeFormat,
@@ -21,12 +25,18 @@ import {
     monthlyReportDefaultFromMonthsBefore,
     PaymentStatus,
     PaymentProcessStageDetailTitles,
+    supportPage,
+    ResponseStatusCodes,
 } from '../../shared/constants'
 import { MatDialog } from '@angular/material';
 import { InvoiceDetailsComponent } from './invoice-details/invoice-details.component';
 import { ProcessStageComponent as ProcessStageDetailsComponent } from './process-stage-details/process-stage-details.component';
 import { TranslateService } from "@ngx-translate/core";
 import { PaymentProcessType } from 'src/app/shared/models/payments/payment-process.model';
+import { Router } from '@angular/router';
+
+const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
+const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
 @Component({
     templateUrl: 'payments.component.html',
@@ -63,6 +73,13 @@ export class PaymentsComponent {
 
     shouldShowUpdateBankAccountAlert : boolean = false;
     paymentProcessType = PaymentProcessType;
+
+    emailVerificationPopupConfiguration: PopupConfiguration;
+    isShowEmailVerificationPopup: boolean = false;
+    email: Email = new Email();
+    isIncorrectEmail: boolean;
+    isResendActivationLinkSuccess: boolean;
+    isBadRequest: boolean;
     constructor(
         private paymentsService: PaymentsService,
         private momentService: MomentService,
@@ -70,19 +87,71 @@ export class PaymentsComponent {
         private countryService: CountryService,
         private bankAccountService: BankAccountService,
         private dialog: MatDialog,
-        private translateService: TranslateService) {
+        private translateService: TranslateService,
+        private publisherAccountService: PublisherAccountService,
+        private localizationService: LocalizationService,
+        private authService: AuthService,
+        private router: Router) {
     }
 
     ngOnInit() {
-        this.initMonthRangePicker();
-        this.initPaymentData();
         this.getMinimumPaymentDetails();
+        this.initMonthRangePicker();
         this.checkBankAccount();
         this.theMonthBeforeLastMonth = this.momentService.getMonthOfPreviousMonth( this.twoMonthsAgo, 'MMMM' ).toUpperCase();
         this.setMonthBeforeLastMonth();
         this.updateTheMonthBeforeLastMonthOnLanguageChange();
+        this.isAccountActivated();
+        this.setEmail();
     }
 
+    isAccountActivated() {
+        this.emailVerificationPopupConfiguration = new PopupConfiguration();
+        this.publisherAccountService.isAccountActivated().subscribe(
+            ( isAccountActivated: boolean ) => {
+                this.isShowEmailVerificationPopup = !isAccountActivated;
+                if ( this.isShowEmailVerificationPopup ) {
+                    this.setEmailVerificationPopupConfiguration();
+                    this.paymentSummary = new PaymentSummary(0, 0, 0, 0, 0, 0, 0, 0, 0);
+                    this.paymentProcessSummary = new PaymentProcessSummary(0, null);
+                } else {
+                    this.initPaymentData();
+                }
+            }
+        );
+    }
+
+    setEmailVerificationPopupConfiguration() {
+        this.emailVerificationPopupConfiguration.title = "Please confirm your email";
+        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
+        const message: { [key: string]: string } = {};
+        message[localizationEmailVerificationSupportPageParameterName] = supportPage;
+        this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
+            }
+        );
+    }
+
+    resendActivationLinkEmail() {
+        this.isLoading = true;
+        this.authService.resendActivationLinkByEmail( this.email ).subscribe(
+            success => {
+                this.isResendActivationLinkSuccess = true;
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            },
+            ( error: Response ) => {
+                if ( error.status == ResponseStatusCodes.notFound ) {
+                    this.isIncorrectEmail = true;
+                } else {
+                    this.isBadRequest = true;
+                }
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            }
+        );
+    }
 
     initPaymentData() {
         this.isLoading = true;
@@ -295,5 +364,13 @@ export class PaymentsComponent {
         this.payments.forEach( payment => {
             payment.isCheck = hasChecked;
         } );
+    }
+
+    setEmail() {
+        this.publisherAccountService.getEmail().subscribe(
+          ( email: string ) => {
+              this.email.email = email;
+          }
+        );
     }
 }

@@ -54,9 +54,10 @@
   "refereeStatus": "Status",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
- "Resend Activation Link": "Mengirim ulang link aktivasi",
+ "Resend Activation Link": "Kirim Ulang Link Aktivasi",
   "We have sent the activation link to your email address.": "Kami telah mengirimkan link aktivasi ke email anda.",
- 
+  "Failed to sent the activation link to your email address.": "Link aktivasi tidak dapat dikirim ke email Anda.",
+
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Dashboard Publisher",
   "Email or password is not correct.": "Email atau Password salah",
@@ -525,8 +526,12 @@
   "Date Type": "Tipe Tanggal",
   "Conversion Date": "Tanggal Konversi",
   "Confirmation Date": "Tanggal Konfirmasi",
+  "CONVERSION_DATE": "Tanggal Konversi",
+  "CONFIRMATION_DATE": "Tanggal Konfirmasi",
+  "PAID_DATE": "Tanggal Pembayaran komisi",
   "Conversion Status": "Status konversi",
   "APPROVED": "Disetujui",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Disetujui & menunggu pembayaran oleh merchant",
   "PENDING": "Pending",
   "REJECTED": "Ditolak",
   "Conversion": "Konversi",
@@ -712,8 +717,8 @@
   "Let's learn how to start step by step together": "Mari belajar bagaimana memulai selangkah",
   "Try it out": "Cobalah",
 
-  "Please confirm your email": "Harap verifikasi email Anda.",
-  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika Anda belum menerima email, silakan klik <a href='{{resendActivationPage}}'>di sini</a> untuk mengirim ulang. Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</p><p>Jika Anda memiliki pertanyaan, silakan klik <a href='{{supportPage}}'>di sini</a> untuk menghubungi kami.</p>",
+  "Please confirm your email": "Harap verifikasi email Anda",
+  "emailVerificationMessage": "<p>Untuk melanjutkan dengan kami dan mendapatkan bayaran untuk konversi Anda, Anda perlu mengaktifkan akun Anda dengan mengklik link aktivasi di email yang kami kirim ke alamat email Anda.</p><p>Jika anda masih belum mendapat email tersebut, silahkan klik tombol <b>Kirim Ulang Link Aktivasi</b> dibawah untuk kirim ulang email.</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> Kami juga menyarankan Anda untuk memeriksa folder spam Anda jika email tidak dapat ditemukan di kotak masuk Anda.</div><p>Perlu bantuan? <b><u><a href='{{supportPage}}'>Hubungi kami</a></u></b></p>",
 
   "Question": "Pertanyaan",
   "How can we contact you?": "Bagaimana kami menghubungi anda?",

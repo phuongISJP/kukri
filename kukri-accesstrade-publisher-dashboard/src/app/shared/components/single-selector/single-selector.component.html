@@ -21,7 +21,10 @@
   </ul>
   <ul *ngIf="!hasChildren" class="ui-select-choices ui-select-choices-content dropdown-menu" role="menu">
     <div class="ui-select-choices-row" role="button" tabindex="0" *ngFor="let itemGroup of itemGroups">
-      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)" > {{itemGroup.name | translate}} </a>
+      <a href="javascript:void(0)" class="ui-select-choices-row-inner" (click)="select(itemGroup)" [class.ui-select-custom]="itemGroup.name==selectedItem.name">
+        <i class = "fa fa-check"></i>
+        <div>{{itemGroup.name | translate}} </div>
+      </a>
     </div>
   </ul>
 </div>

@@ -11,7 +11,6 @@ import {
 } from '../../shared/services';
 import { ProductDetails, Campaign, Site } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
-import { socialMediaType } from 'src/app/shared';
 
 @Component( {
     selector: 'app-product',
@@ -27,8 +26,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
     successMessage: string = "";
     shortedUrl: string = "";
     isEcommerceCampaign: boolean = false;
-    sites: Map<string, Site[]> = new Map();
-    selectedSite: Site;
 
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -49,7 +46,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.productId = params.productId;
             this.showLoader();
             this.findProducts( this.siteId );
-            this.findSites();
         } );
     }
 
@@ -72,34 +68,6 @@ export class ProductComponent extends BaseComponent implements OnInit {
             this.hideLoader();
             this.navigatePageNotFound();
         } );
-    }
-
-    findSites() {
-        this.siteService.listSites().subscribe(sites => {
-            this.setSite(sites);
-        });
-    }
-
-    setSite(sites: Site[]) {
-        const sortedSites = sites.sort( ( site1, site2 ) => {
-            return site1.socialMediaType.localeCompare( site2.socialMediaType ) ||
-            site1.name.localeCompare( site2.name )
-        });
-        sortedSites.forEach((site: Site) =>{
-            if ( site.id.toString() == this.siteId) {
-                this.selectedSite = site;
-            }
-            if (this.sites.has( site.socialMediaType )) {
-                this.sites.set( site.socialMediaType, this.sites.get( site.socialMediaType ).concat(site));
-            } else {
-                this.sites.set(site.socialMediaType, [site]);
-            }
-        });
-        if (this.sites.has( socialMediaType.other )) {
-            const otherSites = this.sites.get( socialMediaType.other );
-            this.sites.delete( socialMediaType.other );
-            this.sites.set( socialMediaType.other, otherSites );
-        }
     }
 
     setShortedUrl(): void {
@@ -206,22 +174,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
         return campaignDetails.categories.filter((category) => category.name == 'E-COMMERCE').length != 0;
     }
 
-    switchSite( site: Site ) {
-        this.selectedSite = site;
-        this.siteService.setCurrentSiteId( site.id );
-        this.siteId = site.id.toString();
-        this.findProducts( this.siteId );
-        if (this.canShowSuccessMessage) {
-            this.closeSuccessMessage();
-        }
+    onSocialMediaChanged(site : Site) {
+        this.findProducts(site.id.toString());
     }
-
-    getOtherName(): string {
-        if ( this.selectedSite ) {
-            return this.selectedSite.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase();
-        }
-        return '';
-    }
-
-    sortNull() {}
 }

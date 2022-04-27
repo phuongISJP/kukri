@@ -155,6 +155,10 @@
     font-weight: 400;
 }
 
+.font-size-14 {
+    font-size: 14px;
+}
+
 .font-size-16 {
     font-size: 16px;
 }
@@ -267,5 +271,10 @@
 }
 
 a.btn {
-    font-family: 'Lato';
+    font-family: 'Lato-regular';
+}
+.btn-primary.rounded-circle:disabled{
+    background: #D3D3D3;
+    color: #7F7F7F !important;
+    border-color: #D3D3D3;
 }

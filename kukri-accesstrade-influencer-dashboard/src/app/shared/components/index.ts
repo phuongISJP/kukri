@@ -8,3 +8,4 @@ export * from './footer/footer.component';
 export * from './multi-checkbox/multi-checkbox.component';
 export * from './alert/alert.component';
 export * from './popup/popup.component';
+export * from './social-media-selector/social-media-selector.component';

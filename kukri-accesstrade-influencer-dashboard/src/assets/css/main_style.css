@@ -116,7 +116,7 @@ body {
 body.active {
     overflow-y: hidden!important;
 }
-html, body, a, a:visited {
+a, a:visited {
     color: #424242
 }
 body a {
@@ -353,7 +353,7 @@ body a {
 html, body {
     height: 100%;
     min-height: 100vh;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
 }
 a {

@@ -1,9 +1,14 @@
 <div class="report-side-form latest-report-pd">
   <div class="col-md-12">
     <div class="card o-hidden widget-cards mt-3">
-      <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
-          {{"Rewards" | translate}}
-      </h5>
+      <div class="header w-100 align-items-center d-flex">
+        <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+            {{"Rewards" | translate}}
+        </h5>
+        <div class="w-100">
+          <social-media-selector [haveAllSelector]=true (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
+        </div>
+      </div>
       <div class="card-body">
         <div class="user-status table-responsive latest-order-table">
           <table class="table table-bordernone mb-0 text-center">
@@ -29,10 +34,10 @@
         </div>
       </div>
       <div class="text-center pb-15 pt-15">
-        <a class="text-secondary see-more-link py-sm-3"
-          [routerLink]="['/dashboard/reports/reward-report']">{{"See more" | translate}}</a> 
-        <a class="ti-angle-right text-secondary"
-          [routerLink]="['/dashboard/reports/reward-report']"></a>
+          <button type="button" class="btn btn-block btn-primary rounded-circle" [routerLink]="['/dashboard/reports/reward-report']"
+               [queryParams]="{siteId: siteId}">
+              {{"See more" | translate}}&nbsp;<i class="fa fa-long-arrow-right"></i>
+          </button>
       </div>
     </div>
   </div>
@@ -64,10 +69,9 @@
         </div>
       </div>
       <div class="text-center pb-15 pt-15">
-        <a class="text-secondary see-more-link"
-          [routerLink]="['/dashboard/reports/payment-report']">{{"See more" | translate}}</a> 
-        <a class="ti-angle-right text-secondary"
-          [routerLink]="['/dashboard/reports/payment-report']"></a>
+        <button type="button" class="btn btn-block btn-primary rounded-circle" [routerLink]="['/dashboard/reports/payment-report']">
+          {{"See more" | translate}}&nbsp;<i class="fa fa-long-arrow-right"></i>
+        </button>
       </div>
     </div>
   </div>
