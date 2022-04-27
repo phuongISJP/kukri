@@ -1,3 +1,4 @@
+
 <div *ngIf="!isNotifications">
   <div class="page page-dashboard ng-scope">
     <form *ngIf="isShowPublisherOnboardingTaskPanel" role="form" class="form-horizontal ng-pristine ng-valid">
@@ -315,7 +316,10 @@
     </div>
   </div>
   <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="closePopup($event)" [isVisible]="isShowPopupAllow"></at-popup>
-  <at-popup [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="closeEmailVerificationPopup($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup>
+  <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="resendActivationLinkEmail($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>
   <at-popup [popupConfiguration]="publisherOnboardingPopupConfiguration" (confirmPopup)="confirmSkippingOfOnboardingGuide($event)" [isVisible]="isShowPublisherOnboardingPopup"></at-popup>
   <loader [isLoaderVisible]="isLoading"></loader>
+  <alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isBadRequest" messages = "{{'Failed to sent the activation link to your email address.' | translate}} {{'Please try again.' | translate}}"></alert>
+  <alert [alertClassName]="'alert-danger alert-center-top'" [alertSwitch]="isIncorrectEmail" messages = "{{'No account was found for this email address.' | translate}}"></alert>
+  <alert [alertClassName]="'alert-success alert-center-top'" [alertSwitch]="isResendActivationLinkSuccess" messages = "{{'We have sent the activation link to your email address.' | translate}}"></alert>
 </div>

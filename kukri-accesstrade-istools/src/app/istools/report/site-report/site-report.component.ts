@@ -29,12 +29,10 @@ import {
 } from "../../../shared/constants";
 import { DateBasedReportComponent } from "../date-based-report.component";
 import {
-    SiteReport,
     SiteReportConditions,
     SiteReportItem
 } from "../../../shared/models/";
 import { CheckboxFilterPipe, ItemValuesPipe } from "../../../shared/pipes/";
-
 @Component( {
     templateUrl: 'site-report.component.html'
 })
@@ -76,9 +74,9 @@ export class SiteReportComponent extends DateBasedReportComponent<SiteReportItem
         this.loadCategories();
         this.loadCampaignTypes();
         this.loadCampaignStatuses();
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
         this.loadPublisherAgency();
         this.selectedPublisherAgency = notSelectedItem;
+        this.initConversionStatuses();
     }
 
     showReport() {

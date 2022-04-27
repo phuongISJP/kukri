@@ -8,11 +8,13 @@ import {
     ItemGroup,
     PopupConfiguration,
     Report,
-    ReportConditions
+    ReportConditions,
+    PendingForMerchantPaymentConfiguration
 } from '../../shared/models';
 import {
     campaignElementId,
     campaignPlaceHolder,
+    conversionStatus,
     conversionStatuses,
     conversionStatusNames,
     defaultTableOption,
@@ -125,6 +127,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     staffCountryCode: string;
     isPublisherTypeSelectionEnabled: boolean;
     globalCountryCode: string;
+    countriesHasPendingForMerchantPayment: any[];
 
     // Google charts table
     reportItems: M[];
@@ -545,5 +548,26 @@ export class BaseReportComponent<M, C extends ReportConditions> {
             ( globalCountryCode: string ) => {
                 this.globalCountryCode = globalCountryCode;
             });
+    }
+
+    setConversionStatuses() {
+        const statuses = Object.assign([], this.conversionStatus);
+        this.countriesHasPendingForMerchantPayment.some(item => {
+            if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment)
+                return true;
+        }) ? statuses.push(conversionStatus.pendingForMerchantPayment) : statuses;
+        this.conversionStatuses = this.checkboxService.initCheckboxes(statuses);
+    }
+
+    changeConversionStatusAndPublisherType() {
+        this.setPublisherType();
+        this.setConversionStatuses();
+    }
+
+    initConversionStatuses() {
+        this.countryService.getPendingForMerchantPayment().subscribe((response: PendingForMerchantPaymentConfiguration[]) => {
+            this.countriesHasPendingForMerchantPayment = response;
+            this.setConversionStatuses();
+        });
     }
 }

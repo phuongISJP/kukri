@@ -9,6 +9,7 @@ import {
     MonthlyClosureService,
     PermissionService,
     StaffAccountService,
+    DateRangePickerService
 } from '../../../shared/services';
 import {
     conversionStatus,
@@ -21,7 +22,8 @@ import {
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
-    updateIdType
+    updateIdType,
+    conversionConfirmationTimeType
 } from '../../../shared/constants';
 import {
     ConversionMassApprovalConditions,
@@ -31,10 +33,15 @@ import { BaseUpdateComponent } from '../base-update.component';
 import { env } from "../../../../environments/environment";
 
 @Component( {
-    templateUrl: './mass-approval.component.html'
+    templateUrl: './mass-approval.component.html',
+    styleUrls: [
+        './mass-approval.component.css'
+    ]
 } )
 
 export class MassApprovalComponent extends BaseUpdateComponent {
+    readonly previousDateAvailable: number = 0;
+    readonly nextDateAvailable: number = -90;
     conversionStatus = conversionStatus;
     updateIdType = updateIdType;
     email: string = "";
@@ -43,6 +50,9 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     isShowUpdateConfirmPopup: boolean = false;
     isShowUpdateFailPopup: boolean = false;
     isShowUpdateSuccessPopup: boolean = false;
+    dateRangePicker: any;
+    customDate: any;
+    conversionConfirmationTimeType: any = conversionConfirmationTimeType;
 
     conditions = new ConversionMassApprovalConditions();
     emailCheckPopupConfiguration = new PopupConfiguration();
@@ -58,6 +68,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         protected staffAccountService: StaffAccountService,
         private massApprovalService: MassApprovalService,
         protected localizationService: LocalizationService,
+        protected dateRangePickerService: DateRangePickerService
     ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
 
     ngOnInit(): void {
@@ -69,6 +80,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         }
         this.setTodayAsDefault();
         this.hasMassActionApproveCsvShowPermisson();
+        this.setDateRangePicker();
     }
 
     confirmUpdateProcess( isConfirmed: boolean ) {
@@ -145,7 +157,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateConfirmMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowUpdateConfirmPopup = true;
-                this.updateConfirmPopupConfiguration.message = localizedString;
+                this.updateConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
@@ -189,5 +201,34 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateSuccessPopupConfiguration.isActionConfirmationButtonLeft = false;
         this.updateSuccessPopupConfiguration.message = conversionUpdateMessages.updateSuccessMessage;
         this.isShowUpdateSuccessPopup = true;
+    }
+
+    onDateSelected( momentRange: any ): void {
+        this.customDate = this.momentService.formatDate( momentRange.end );
+        this.conditions.selectedConfirmationDate = this.customDate;
+    }
+
+    setDateRangePicker() {
+        this.customDate = this.momentService.getDateToday();
+        this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
+            this.customDate,
+            this.previousDateAvailable,
+            this.nextDateAvailable,
+            this.momentService.longDateFormat
+        );
+    }
+
+    onConfirmationTypeChanged() {
+        switch (this.conditions.selectedConversionConfirmationTimeType) {
+            case conversionConfirmationTimeType.today:
+                this.conditions.selectedConfirmationDate = this.today;
+            break;
+            case conversionConfirmationTimeType.endOfTargetMonth:
+                this.conditions.selectedConfirmationDate = this.lastDayOfClosedTargetMonth;
+            break;
+            case conversionConfirmationTimeType.custom:
+                this.conditions.selectedConfirmationDate = this.customDate;
+            break;
+        }
     }
 }

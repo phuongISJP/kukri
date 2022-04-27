@@ -2,7 +2,9 @@ import { Component } from '@angular/core';
 import {
     MonthlyDeviceReport,
     MonthlyDeviceReportConditions,
-    GoogleTableOptions
+    GoogleTableOptions,
+    ItemGroup,
+    Item
 } from '../../../../../shared/models';
 import {
     reportColumnName,
@@ -32,7 +34,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { periodBase } from '../../../../../shared/constants/reports/report-conditions';
 
 @Component( {
-    templateUrl: 'monthly-device-report.component.html'
+    templateUrl: 'monthly-device-report.component.html',
+    styleUrls: ['./monthly-device-report.component.css']
 })
 
 export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
@@ -53,7 +56,6 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     currentTablePageSize: number;
     monthlyDeviceReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
-
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -72,6 +74,12 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.month];
         this.chartSeriesName = reportColumnName[reportColumnName.impressions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+        this.dateTypeForSelector = [
+            new ItemGroup(periodBase.conversionDate),
+            new ItemGroup(periodBase.confirmationDate)
+        ];
+        this.selectedDateType = new Item(periodBase.conversionDate);
+        this.selectedConversionStatus = new Item(this.conversionStatus.all);
     }
 
     ngOnInit() {
@@ -81,6 +89,7 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -162,6 +171,27 @@ export class MonthlyDeviceReportComponent extends MonthBasedReportComponent {
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
+        }
+    }
+
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
+    }
+
+    onDateTypeChanged(selectedDateType : Item){
+        this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+             this.changePendingStatusToAll();
         }
     }
 }

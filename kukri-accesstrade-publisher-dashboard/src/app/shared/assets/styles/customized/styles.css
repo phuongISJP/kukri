@@ -888,7 +888,34 @@ p .pr5 {
   left: 50%;
   transform: translate(-50%, -50%);
 }
+/* .ui-select-custom {
+  padding-left: 2px!important;
+  font-weight: 600;
+}
+.ui-select-custom :before {
+  left: .4rem;
+  content: '✓';
+  font-weight: 600;
+} */
+.ui-select-bootstrap .ui-select-choices-row > a{
+  display: flex!important;
+}
+.ui-select-bootstrap .ui-select-choices-row > a > .fa{
+  visibility: hidden;
+}
+.ui-select-bootstrap .ui-select-choices-row > a.ui-select-custom > .fa{
+  visibility: visible;
+}
 
 .ng-star-inserted.mat-dialog-container{
   padding: 24px;
+}
+
+.alert-center-top{
+  position: fixed;
+  font-weight: 400;
+  text-align: center;
+  top: 80px;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
