@@ -75,15 +75,16 @@ describe( "CustomCreativesTabComponent Test", () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: SiteService, useValue: mockSiteService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: SiteService, useValue: mockSiteService },
                 { provide: TranslateService, useValue: mockTranslateService }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, GoogleChartsService, LocalizationService, TranslateService],
+    beforeEach(
+        inject( [CreativeService, GoogleChartsService, LocalizationService, SiteService, TranslateService],
         ( creativeService: CreativeService,
             googleChartsService: GoogleChartsService,
             localizationService: LocalizationService,
@@ -95,7 +96,9 @@ describe( "CustomCreativesTabComponent Test", () => {
                 localizationService,
                 siteService,
                 translateService );
-        }) );
+            }
+        ) 
+    );
 
     it('Method ngOnInit SHOULD work correctly WHEN not occurred error', () => {
         // given
@@ -106,7 +109,6 @@ describe( "CustomCreativesTabComponent Test", () => {
         const siteId: number = 100;
         const subIdGroups: SubIdGroup =  new SubIdGroup();
         underTest.campaignTabAvailable = true;
-        // underTest.campaign = new Campaign( 1, "test" );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
         spyOn( mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
@@ -132,7 +134,6 @@ describe( "CustomCreativesTabComponent Test", () => {
         expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( siteId );
         expect( underTest.setDefaultLabelCustomSubIds ).toHaveBeenCalled();
         expect( underTest.isMobileView ).toBeFalsy();
-        expect( underTest.creativeBoxWidth ).toBe( -16 );
         expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
     });
 
@@ -146,7 +147,6 @@ describe( "CustomCreativesTabComponent Test", () => {
         originalCreative.landingUrl = "landingUrl";
         const originalCreatives: OriginalCreativeDetails[] = [originalCreative];
         underTest.campaignTabAvailable = false;
-        // underTest.campaign = new Campaign( 1, "test" );
         const htmlElement: HTMLElement = document.createElement( 'new-creative' );
         spyOn( document, 'getElementById' ).and.returnValue( htmlElement );
         spyOn( mockCreativeService, 'listOriginalCreatives' ).and.returnValue(Observable.of(originalCreatives));
@@ -167,7 +167,6 @@ describe( "CustomCreativesTabComponent Test", () => {
         expect( mockCreativeService.getCustomCreativeAcceptedUrls ).not.toHaveBeenCalled();
         expect( mockSiteService.listSubIds ).not.toHaveBeenCalled();
         expect( underTest.setDefaultLabelCustomSubIds ).not.toHaveBeenCalled();
-        expect( underTest.creativeBoxWidth ).toBe( -16 );
     } );
 
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is true', () => {
