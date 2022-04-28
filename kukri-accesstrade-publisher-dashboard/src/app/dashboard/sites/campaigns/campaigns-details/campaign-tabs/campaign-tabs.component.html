@@ -11,11 +11,15 @@
       <app-affiliate-link-tab></app-affiliate-link-tab>
     </div>
     </mat-tab>
-    <mat-tab label="{{'Banners' | translate}}">
-    <div>
-      <app-creatives-tab></app-creatives-tab>
+    <div *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
+      <mat-tab label="{{'Banners' | translate}}">
+        <ng-template matTabContent>
+          <div class="col-md-12 col-xs-12 pd0">
+            <app-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-creatives-tab>
+          </div>
+        </ng-template>
+      </mat-tab>
     </div>
-    </mat-tab>
     <div *ngIf="isAffiliatedCampaign">
       <mat-tab label="{{customCreativeTabName | translate}}">
         <ng-template matTabContent>
@@ -34,6 +38,6 @@
         </ng-template>
       </mat-tab>
     </div>
-   </div>
+    </div>
   </mat-tab-group>
 </div>

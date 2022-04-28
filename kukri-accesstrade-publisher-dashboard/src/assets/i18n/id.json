@@ -887,5 +887,9 @@
   "Validation Term":"Persyaratan validasi",
   "Required Action":"Tindakan yang Diperlukan",
   "Reject Condition":"Kondisi Penolakan",
-  "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri"
+
+  "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "Ukuran"
 }

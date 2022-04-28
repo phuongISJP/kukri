@@ -1,1 +1,30 @@
-<p>creatives-tab works!</p>
+<div class="creatives">
+  <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
+    <div class="creative-group-image mb16">
+      <img src="{{selectedCreatives[i].imageUrl}}">
+    </div>
+    <div class="creative-group-contents mb16 txt-div-wrapper">
+      <div>
+        <label class="creative-group-title ellipsis">{{creativeGroup.name}}</label>
+      </div>
+      <div>
+        <label class="creative-group-description ellipsis">{{creativeGroup.description}}</label>
+      </div>
+      <div class="mt20 txt-div-wrapper">
+        <div class="creative-group-sizes-title">
+          <label>{{"Sizes" | translate}}</label>
+        </div>
+        <div class="creative-group-sizes txt-div-wrapper">
+          <label class="hidden-xs ellipsis">{{creativeGroupSizesForPc[i]}}</label>
+          <label class="visible-xs">{{creativeGroupSizesForMobile[i]}}...</label>
+        </div>
+      </div>
+    </div>
+    <div class="mb16 icon-area">
+      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns', campaign.id, campaignStatus, 'creative']" [state]=creativeGroup>
+        <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
+      </a>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

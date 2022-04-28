@@ -888,5 +888,9 @@
   "Validation Term":"Xác nhận điều khoản",
   "Required Action":"Hành động cần thiết",
   "Reject Condition":"Điều kiện từ chối",
-  "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục"
+
+  "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "Kích cỡ"
 }

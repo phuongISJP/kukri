@@ -887,5 +887,9 @@
   "Validation Term":"承認期間",
   "Required Action":"成果地点",
   "Reject Condition":"却下理由",
-  "PaginationMessage {}": "全{{totalCreativeCount}}件中{{creativeStartIndex}}件から{{creativeEndIndex}}件までを表示"
+
+  "PaginationMessage {}": "全{{totalCreativeCount}}件中{{creativeStartIndex}}件から{{creativeEndIndex}}件までを表示",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "サイズ"
 }

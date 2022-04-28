@@ -4,3 +4,4 @@ export * from './campaign-tabs';
 export * from './campaign-tabs/list-custom-creatives';
 export * from './campaigns-listing';
 export * from './campaigns-details';
+export * from './creative-details';

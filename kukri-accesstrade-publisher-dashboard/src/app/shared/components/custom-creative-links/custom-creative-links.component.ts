@@ -1,6 +1,6 @@
-import {Component, Input, ViewEncapsulation} from '@angular/core';
-import { CustomCreative } from '../../models';
+import { Component, Input, ViewEncapsulation } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { CustomCreative } from '../../models';
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -22,6 +22,7 @@ export class CustomCreativeLinksComponent {
     @Input() customCreative: CustomCreative;
     @Input() isDisplayCreativeLinks: boolean;
     @Input() isNew: boolean = false;
+    @Input() isAffiliateLink: boolean = true;
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
 
