@@ -1,9 +1,8 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/creative-details/creative-details.component';
 import { Banner, BannerGroup, CreativeLinks, TextLink, QuickLink } from 'src/app/shared/models';
-import { Assert } from 'src/test/assert';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
