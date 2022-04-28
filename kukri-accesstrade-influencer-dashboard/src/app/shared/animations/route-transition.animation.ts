@@ -7,10 +7,8 @@ let toTheRight = [
             position: 'absolute',
             top: 0,
             left: 0,
-            right: 0,
             width: '100%',
-            height: '100%',
-            margin: 'auto',
+            height: '100%'
         } )
     ], optional ),
     query( ':enter', [
@@ -25,16 +23,15 @@ let toTheRight = [
         ] )
     ] ),
 ];
+
 let toTheLeft = [
     query( ':enter, :leave', [
         style( {
             position: 'absolute',
             top: 0,
             left: 0,
-            right: 0,
             width: '100%',
-            height: '100%',
-            margin: 'auto',
+            height: '100%'
         } )
     ], optional ),
     query( ':enter', [
@@ -53,8 +50,9 @@ let toTheLeft = [
 let toUp = [query( ':enter, :leave', [
     style( {
         position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
-        margin: 'auto',
         height: '100%'
     } )
 ], { optional: true } ),
@@ -74,8 +72,9 @@ let toUp = [query( ':enter, :leave', [
 let toDown = [query( ':enter, :leave', [
     style( {
         position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
-        margin: 'auto',
         height: '100%'
     } )
 ], { optional: true } ),
@@ -99,5 +98,5 @@ export const slider =
         transition( 'account => *', toTheRight ),
         transition( '* => account', toTheLeft ),
         transition( '* => AddSocialMediaAccount, * => EditSocialMediaAccount, * => EditBankAccount', toUp ),
-        transition( 'AddSocialMediaAccount => *, EditSocialMediaAccount => *, EditBankAccount => *', toDown ),
+        transition( 'AddSocialMediaAccount => *, EditSocialMediaAccount => *, EditBankAccount => *', toDown )
     ] );

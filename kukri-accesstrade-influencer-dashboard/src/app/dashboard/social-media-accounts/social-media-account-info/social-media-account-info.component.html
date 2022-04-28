@@ -1,11 +1,13 @@
-<page-title [title]="titlePage" [href]="backHref"></page-title>
-<div class="container max-mob-size bg-medium-light pb-3 pt-3 scrollbar" style="height: calc(100vh - 4rem)!important;">
-    <section class="card bg-white pd-15">
-        <ng-container *ngFor="let site of sites">
-            <a routerLink="/dashboard/account/social-media-accounts/{{site.id}}/account-details">
-                <div class="social-account">
-                    <div class="social-media-icon">
-                        <i *ngIf="site.socialMediaType !== 'OTHER'" class="fa fa-2x" [ngClass]="{
+<div class="max-mob-size m-auto">
+    <page-title [title]="titlePage" [href]="backHref" class="max-mob-size m-auto"></page-title>
+    <div class="container max-mob-size bg-medium-light pb-3 pt-3 scrollbar"
+        style="height: calc(100vh - 4rem)!important;">
+        <section class="card bg-white pd-15">
+            <ng-container *ngFor="let site of sites">
+                <a routerLink="/dashboard/account/social-media-accounts/{{site.id}}/account-details">
+                    <div class="social-account">
+                        <div class="social-media-icon">
+                            <i *ngIf="site.socialMediaType !== 'OTHER'" class="fa fa-2x" [ngClass]="{
                             'fa-facebook-square': site.socialMediaType === 'FACEBOOK',
                             'fa-youtube': site.socialMediaType === 'YOUTUBE',
                             'fa-line': site.socialMediaType === 'LINE',
@@ -16,24 +18,25 @@
                             'fa-twitch': site.socialMediaType === 'TWITCH',
                             'fa-linkedin': site.socialMediaType === 'LINKEDIN'
                         }"></i>
-                        <span class="social-media-text" *ngIf="site?.socialMediaType === 'OTHER'">
-                            {{getOtherName(site)}}
-                        </span>
+                            <span class="social-media-text" *ngIf="site?.socialMediaType === 'OTHER'">
+                                {{getOtherName(site)}}
+                            </span>
+                        </div>
+                        <div class="ellipsis">
+                            <p class="font-size-16 mb-1">{{site.name}}</p>
+                            <span class="text-muted">{{site.url}}</span>
+                        </div>
+                        <i class="fa fa-solid fa-chevron-right back-btn mr-2 ml-auto"></i>
                     </div>
-                    <div class="ellipsis">
-                        <p class="font-size-16 mb-1">{{site.name}}</p>
-                        <span class="text-muted">{{site.url}}</span>
-                    </div>
-                    <i class="fa fa-solid fa-chevron-right back-btn mr-2 ml-auto"></i>
-                </div>
-            </a>
-            <div class="line"></div>
-        </ng-container>
-    </section>
-    <div class="fixed-bottom">
-        <div class="share-cont max-mob-size p-3 mx-auto">
-            <a [routerLink]="'/dashboard/account/social-media-accounts/add-account'"
-                class="btn btn-block btn-primary rounded-circle">{{"Add account" | translate}}</a>
+                </a>
+                <div class="line"></div>
+            </ng-container>
+        </section>
+        <div class="fixed-bottom">
+            <div class="max-mob-size p-3 mx-auto">
+                <a [routerLink]="'/dashboard/account/social-media-accounts/add-account'"
+                    class="btn btn-block btn-primary rounded-circle">{{"Add account" | translate}}</a>
+            </div>
         </div>
     </div>
 </div>

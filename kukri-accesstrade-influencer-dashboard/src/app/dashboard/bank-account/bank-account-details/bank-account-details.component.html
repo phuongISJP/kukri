@@ -1,52 +1,55 @@
-<page-title [title]="'Bank Account'" [href]="href"></page-title>
-<div class="bank-account-side-form container-fluid h-100 bg-medium-light py-3" style="height: calc(100vh - 4rem)!important" *ngIf="account">
-    <div class="card tab2-card">
-        <div class="card-body">
-            <div class="tab-content">
-                <div role="tabpanel" class="tab-pane active ng-star-inserted" aria-labelledby="ngb-tab-2"
-                    id="ngb-tab-2-panel">
-                    <div aria-labelledby="top-profile-tab" class="tab-pane fade show active ng-star-inserted"
-                        id="top-profile" role="tabpanel">
-                        <div class="mx-3 my-1">
-                            <span class="text-muted font-14">{{ 'Bank Name' | translate }}</span>
-                            <p>{{bankAccount.bankName}}</p>
-                        </div>
-                        <div class="mx-3 my-1">
-                            <span class="text-muted font-14">{{ 'Branch Name' | translate }}</span>
-                            <p>{{bankAccount.branchName}}</p>
-                        </div>
-                        <div class="mx-3 my-1">
-                            <span class="text-muted font-14">{{ 'Zip Code' | translate }}</span>
-                            <p>{{bankAccount.zipCode}}</p>
-                        </div>
-                        <div class="mx-3 my-1">
-                            <span class="text-muted font-14">{{ 'Address' | translate }}</span>
-                            <p>{{bankAccount.address}}</p>
-                        </div>
-                        <div class="line"></div>
-                        <div class="mx-3 my-1">
-                            <span class="text-muted font-14">{{ 'Account Holder Name' | translate }}</span>
-                            <p>{{bankAccount.accountHolderName}}</p>
-                        </div>
-                        <div class="row mx-0">
-                            <div class="col-6">
-                                <span class="text-muted font-14">{{ 'Account Type' | translate }}</span>
-                                <p>{{bankAccount.accountType}}</p>
+<div class="max-mob-size m-auto">
+    <page-title [title]="'Bank Account'" [href]="href"></page-title>
+    <div class="bank-account-side-form container-fluid h-100 bg-medium-light py-3"
+        style="height: calc(100vh - 4rem)!important" *ngIf="account">
+        <div class="card tab2-card">
+            <div class="card-body">
+                <div class="tab-content">
+                    <div role="tabpanel" class="tab-pane active ng-star-inserted" aria-labelledby="ngb-tab-2"
+                        id="ngb-tab-2-panel">
+                        <div aria-labelledby="top-profile-tab" class="tab-pane fade show active ng-star-inserted"
+                            id="top-profile" role="tabpanel">
+                            <div class="mx-3 my-1">
+                                <span class="text-muted font-14">{{ 'Bank Name' | translate }}</span>
+                                <p>{{bankAccount.bankName}}</p>
                             </div>
-                            <div class="col-6">
-                                <span class="text-muted font-14">{{ 'Account Number' | translate }}</span>
-                                <p>{{bankAccount.accountNumber}}</p>
+                            <div class="mx-3 my-1">
+                                <span class="text-muted font-14">{{ 'Branch Name' | translate }}</span>
+                                <p>{{bankAccount.branchName}}</p>
+                            </div>
+                            <div class="mx-3 my-1">
+                                <span class="text-muted font-14">{{ 'Zip Code' | translate }}</span>
+                                <p>{{bankAccount.zipCode}}</p>
+                            </div>
+                            <div class="mx-3 my-1">
+                                <span class="text-muted font-14">{{ 'Address' | translate }}</span>
+                                <p>{{bankAccount.address}}</p>
+                            </div>
+                            <div class="line"></div>
+                            <div class="mx-3 my-1">
+                                <span class="text-muted font-14">{{ 'Account Holder Name' | translate }}</span>
+                                <p>{{bankAccount.accountHolderName}}</p>
+                            </div>
+                            <div class="row mx-0">
+                                <div class="col-6">
+                                    <span class="text-muted font-14">{{ 'Account Type' | translate }}</span>
+                                    <p>{{bankAccount.accountType}}</p>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-muted font-14">{{ 'Account Number' | translate }}</span>
+                                    <p>{{bankAccount.accountNumber}}</p>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-    <div class="buttonCont fixed-bottom">
-        <div class="share-cont max-mob-size p-3 mx-auto">
-            <a [routerLink]="['/dashboard/account/bank-account/edit']"
-                class="btn btn-block btn-primary rounded-circle">{{"Edit account" | translate}}</a>
+        <div class="buttonCont fixed-bottom">
+            <div class="share-cont max-mob-size p-3 mx-auto">
+                <a [routerLink]="['/dashboard/account/bank-account/edit']"
+                    class="btn btn-block btn-primary rounded-circle">{{"Edit account" | translate}}</a>
+            </div>
         </div>
     </div>
 </div>

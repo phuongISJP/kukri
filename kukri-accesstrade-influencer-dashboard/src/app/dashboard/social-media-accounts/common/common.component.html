@@ -1,81 +1,82 @@
-<page-title [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
-
-<div class="container max-mob-size bg-white p-3">
-    <div class="mb-5">
-        <div class="form-group">
-            <div class="mb-3">
-                <input autofocus type="text" class="form-control border-radius-20 height-input-text"
-                    [class.has-error]="accountName.invalid && (accountName.dirty || accountName.touched) && accountName.errors?.required"
-                    name="accountName" placeholder="{{'Social media account name' | translate}}"
-                    [(ngModel)]="socialMediaAccountName" #accountName="ngModel" required>
-                <div *ngIf="accountName.invalid && (accountName.dirty || accountName.touched)">
-                    <p *ngIf="accountName.errors?.required" class="text-left required-text">{{"Required" | translate}}
-                    </p>
+<div class="max-mob-size m-auto">
+    <page-title [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
+    <div class="container max-mob-size bg-white p-3">
+        <div class="mb-5">
+            <div class="form-group">
+                <div class="mb-3">
+                    <input autofocus type="text" class="form-control border-radius-20 height-input-text"
+                        [class.has-error]="accountName.invalid && (accountName.dirty || accountName.touched) && accountName.errors?.required"
+                        name="accountName" placeholder="{{'Social media account name' | translate}}"
+                        [(ngModel)]="socialMediaAccountName" #accountName="ngModel" required>
+                    <div *ngIf="accountName.invalid && (accountName.dirty || accountName.touched)">
+                        <p *ngIf="accountName.errors?.required" class="text-left required-text">{{"Required" |
+                            translate}}
+                        </p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <input type="url" pattern="https://.*" class="border-radius-20 form-control  height-input-text"
+                        name="url" placeholder="{{'Social media account URL' | translate}}"
+                        [(ngModel)]="socialMediaAccountUrl" #url="ngModel"
+                        [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors" required>
+                    <div *ngIf="url.invalid && (url.dirty || url.touched)">
+                        <p *ngIf="url.errors?.required" class="text-left required-text">{{"Required" | translate}}</p>
+                    </div>
+                    <p *ngIf="url.untouched || !url.errors?.required" class="text-muted font-14">ex:
+                        https://facebook.com/johndoe</p>
                 </div>
             </div>
             <div class="mb-3">
-                <input type="url" pattern="https://.*" class="border-radius-20 form-control  height-input-text"
-                    name="url" placeholder="{{'Social media account URL' | translate}}"
-                    [(ngModel)]="socialMediaAccountUrl" #url="ngModel"
-                    [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors" required>
-                <div *ngIf="url.invalid && (url.dirty || url.touched)">
-                    <p *ngIf="url.errors?.required" class="text-left required-text">{{"Required" | translate}}</p>
-                </div>
-                <p *ngIf="url.untouched || !url.errors?.required" class="text-muted font-14">ex:
-                    https://facebook.com/johndoe</p>
-            </div>
-        </div>
-        <div class="mb-3">
-            <span class="font-size-16 font-weight-bold">{{"Total Followers" | translate}}</span>
-            <div class="line mt-0"></div>
-            <p *ngIf="isNew && countTotalFollowersSelection === 0" class="text-muted font-14">{{"Please select the
-                number of
-                followers" | translate}}</p>
-            <alert *ngIf="isNew && countTotalFollowersSelection === 1"
-                [alertClassName]="'alert-success border-radius-5'" [iconClassName]="'fa fa-solid fa-check'"
-                messages="{{'Nice! You got your follower numbers' | translate}}"></alert>
-            <div class="d-flex align-items-center py-2"
-                *ngFor="let totalFollowerLevel of totalFollowerLevels; let i = index">
-                <label class="form-check-label" for="totalFollowerLevel-{{i}}">
-                    <input class="ml-auto" type="radio" id="totalFollowerLevel-{{i}}" name="totalFollowers"
-                        value="{{totalFollowerLevel.level}}" [checked]="totalFollowerLevel.checked"
-                        (change)="changeTotalFollowers($event)">
-                    <span>{{totalFollowerLevel.rank| translate}}</span>
-                    <div class="check"></div>
-                </label>
-            </div>
-        </div>
-        <div>
-            <span class="font-size-16 font-weight-bold">{{"Available Promotion Category" | translate}}</span>
-            <div class="line mt-0"></div>
-            <p *ngIf="isNew && countAvailablePromotionCategorySelection === 0" class="text-muted font-14 mt-3">{{"Please
-                choose
-                at least one category" | translate}}</p>
-            <alert *ngIf="isNew && countAvailablePromotionCategorySelection === 1"
-                [alertClassName]="'alert-success border-radius-5'" [iconClassName]="'fa fa-solid fa-check'"
-                messages="{{'You have chosen one category' | translate}}"></alert>
-            <alert *ngIf="isNew && isCheckedTwoTimes"
-                [alertClassName]="'alert-warning border-radius-5'"
-                messages="{{'You can choose maximum 2 categories' | translate}}"></alert>
-            <div class="categories-checked">
-                <div *ngFor="let category of selectedPromotionCategories" class="category-bg">
-                    <span class="font-12">{{category.name | translate}}</span>
+                <span class="font-size-16 font-weight-bold">{{"Total Followers" | translate}}</span>
+                <div class="line mt-0"></div>
+                <p *ngIf="isNew && countTotalFollowersSelection === 0" class="text-muted font-14">{{"Please select the
+                    number of
+                    followers" | translate}}</p>
+                <alert *ngIf="isNew && countTotalFollowersSelection === 1"
+                    [alertClassName]="'alert-success border-radius-5'" [iconClassName]="'fa fa-solid fa-check'"
+                    messages="{{'Nice! You got your follower numbers' | translate}}"></alert>
+                <div class="d-flex align-items-center py-2"
+                    *ngFor="let totalFollowerLevel of totalFollowerLevels; let i = index">
+                    <label class="form-check-label" for="totalFollowerLevel-{{i}}">
+                        <input class="ml-auto" type="radio" id="totalFollowerLevel-{{i}}" name="totalFollowers"
+                            value="{{totalFollowerLevel.level}}" [checked]="totalFollowerLevel.checked"
+                            (change)="changeTotalFollowers($event)">
+                        <span>{{totalFollowerLevel.rank| translate}}</span>
+                        <div class="check"></div>
+                    </label>
                 </div>
             </div>
-            <multi-checkbox name="promotionCategories" [selectedItemGroup]="selectedPromotionCategories.slice()"
-                [elementId]="'promotionCategories'" [itemGroups]="promotionCategories"
-                [checked]="selectedPromotionCategories.length" [limit]="limit"
-                (onItemChanged)="onPromotionCategoryChanged($event)" (onChecked)="onProgressChecked($event)">
-            </multi-checkbox>
-        </div>
-        <div class="fixed-bottom">
-            <div class="max-mob-size buttonCont fixed-bottom m-auto p-3 bg-white">
-                <button type="button" class="btn btn-block btn-primary rounded-circle"
-                    (click)="submitSocialMediaAccountForm()"
-                    [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0 
+            <div>
+                <span class="font-size-16 font-weight-bold">{{"Available Promotion Category" | translate}}</span>
+                <div class="line mt-0"></div>
+                <p *ngIf="isNew && countAvailablePromotionCategorySelection === 0" class="text-muted font-14 mt-3">
+                    {{"Please
+                    choose
+                    at least one category" | translate}}</p>
+                <alert *ngIf="isNew && countAvailablePromotionCategorySelection === 1"
+                    [alertClassName]="'alert-success border-radius-5'" [iconClassName]="'fa fa-solid fa-check'"
+                    messages="{{'You have chosen one category' | translate}}"></alert>
+                <alert *ngIf="isNew && isCheckedTwoTimes" [alertClassName]="'alert-warning border-radius-5'"
+                    messages="{{'You can choose maximum 2 categories' | translate}}"></alert>
+                <div class="categories-checked">
+                    <div *ngFor="let category of selectedPromotionCategories" class="category-bg">
+                        <span class="font-12">{{category.name | translate}}</span>
+                    </div>
+                </div>
+                <multi-checkbox name="promotionCategories" [selectedItemGroup]="selectedPromotionCategories.slice()"
+                    [elementId]="'promotionCategories'" [itemGroups]="promotionCategories"
+                    [checked]="selectedPromotionCategories.length" [limit]="limit"
+                    (onItemChanged)="onPromotionCategoryChanged($event)" (onChecked)="onProgressChecked($event)">
+                </multi-checkbox>
+            </div>
+            <div class="fixed-bottom">
+                <div class="max-mob-size buttonCont fixed-bottom m-auto p-3 bg-white">
+                    <button type="button" class="btn btn-block btn-primary rounded-circle"
+                        (click)="submitSocialMediaAccountForm()" [disabled]="url.errors || accountName.errors || selectedPromotionCategories.length === 0 
                     || (!isChangedTextInfo() && !isChangedTotalFollowers && !isChangedCategory())">
-                    {{submitButton | translate }}
-                </button>
+                        {{submitButton | translate }}
+                    </button>
+                </div>
             </div>
         </div>
     </div>
