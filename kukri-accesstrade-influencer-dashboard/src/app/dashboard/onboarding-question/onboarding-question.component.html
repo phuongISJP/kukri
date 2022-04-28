@@ -1,2 +1,9 @@
-<p>{{titlePage | translate}}</p>
-<router-outlet (activate)='onActivate($event)' ></router-outlet>
+<div class="max-mob-size m-auto h-100">
+    <div class="navbar flex-center-display">
+            <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
+    </div>
+    <div class="bg-medium-light h-100 p-3">
+        <h5 class="pb-3">{{titlePage | translate}}</h5>
+        <router-outlet (activate)='onActivate($event)'></router-outlet>
+    </div>
+</div>
