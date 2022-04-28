@@ -259,6 +259,10 @@
     border-bottom: 1px solid #CED4DA;
 }
 
+.border-top-line {
+    border-top: 1px solid #CED4DA;
+}
+
 .font-12 {
     font-size: 12px;
 }

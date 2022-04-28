@@ -3,19 +3,31 @@ import { Routes } from "@angular/router";
 import { BankAccountRoutes } from "../bank-account/bank-account.routes";
 import { SocialMediaAccountsRoutes } from "../social-media-accounts/social-media-accounts.routes";
 import { AccountComponent } from "./account.component";
+import { AccountProfileComponent } from './account-profile/account-profile.component';
+import { AccountEditComponent } from './account-edit/account-edit.component';
 
 export const AccountRoutes: Routes = [
     {
         path: 'account',
         component: AccountComponent,
         children: [
-                {
-                    path: '',
-                    component: AccountInfoComponent,
-                    pathMatch: 'full'
-                },
-                ...SocialMediaAccountsRoutes,
-                ...BankAccountRoutes
+            {
+                path: '',
+                component: AccountInfoComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'profile',
+                component: AccountProfileComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'edit',
+                component: AccountEditComponent,
+                pathMatch: 'full'
+            },
+            ...SocialMediaAccountsRoutes,
+            ...BankAccountRoutes
         ]
     }
 ];

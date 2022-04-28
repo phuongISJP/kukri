@@ -78,6 +78,7 @@
 	"Required": "Diharuskan",
 	"Cancel": "Batal",
 	"Update": "Update",
+	"Length should be less than 64 chars": "Batas panjang 64 huruf",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
 	"Reward Detail": "Detail Konversi",

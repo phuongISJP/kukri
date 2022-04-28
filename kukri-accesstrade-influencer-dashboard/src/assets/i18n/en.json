@@ -79,6 +79,7 @@
 	"Required": "Required",
 	"Cancel": "Cancel",
 	"Update": "Update",
+	"Length should be less than 64 chars": "Length should be less than 64 chars",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
 	"Reward Detail": "Reward Detail",

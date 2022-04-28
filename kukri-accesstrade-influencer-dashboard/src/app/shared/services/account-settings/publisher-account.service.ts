@@ -25,4 +25,8 @@ export class PublisherAccountService {
     getOnboardingQuestionProgress(): Observable<string> {
         return this.apiService.getPlainText('/v1/publishers/me/account/onboarding-question-progress');
     }
+
+    update( account: Account ): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/social-network', account);
+    }
 }

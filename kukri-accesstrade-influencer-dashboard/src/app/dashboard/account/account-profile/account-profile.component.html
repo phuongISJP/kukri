@@ -1,0 +1,48 @@
+<div class="width-100 height-100">
+    <div class="max-width-720 height-100" style="background-color: var(--color-light-grey);">
+        <div class="navbar bg-white title-header border-bottom-line">
+            <h5
+              class="text-dark" style="margin: 0 30px;">Profile</h5>
+            <a class="text-dark position-absolute font-weight-bold ti-arrow-left" (click)="back()"> </a>
+            <a (click)="signOut()">
+                <span class="text-orangered">{{"Sign out" | translate}}</span>
+            </a>
+        </div>
+        <div class="bank-account-side-form container-fluid">
+            <div class="card">
+              <div class="card-body">
+                  <div class="text-center">
+                      <img alt="" class="mt-0 mb-2 img-fluid img-90 rounded-circle blur-up lazyloaded"
+                        src="{{account?.profilePictureUrl}}">
+                  </div>
+                  <div class="col text-center">
+                    <div class="mb-2">
+                        <span class="text-soft-gray text-nowrap font-size-14"><i class="fa fa-envelope"></i> {{account?.email}}</span>
+                    </div>
+                  </div>
+                  <hr />
+                  <div class="w-100 display-flex mb-3">
+                      <div class="w-50">
+                        <div class="profile-title">First Name</div>
+                        <div>{{account?.firstName}}</div>
+                      </div>
+                      <div class="w-50">
+                        <div class="profile-title">Last Name</div>
+                        <div>{{account?.lastName}}</div>
+                      </div>
+                  </div>
+                  <div class="w-100 display-flex">
+                    <div class="w-50">
+                      <div class="profile-title">Phone number</div>
+                      <div>{{account?.phoneNumber}}</div>
+                    </div>
+                </div>
+              </div>
+            </div>
+        </div>
+        <div class="text-center fixed-bottom padding-1">
+            <a class="btn btn-block btn-primary rounded-circle" [routerLink]="['/dashboard/account/edit']">{{"Edit profile" |
+                translate}}</a>
+        </div>
+    </div>
+</div>

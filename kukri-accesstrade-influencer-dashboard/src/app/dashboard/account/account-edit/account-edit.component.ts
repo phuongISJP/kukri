@@ -1,0 +1,39 @@
+import { Location } from '@angular/common';
+import { Component, OnInit } from '@angular/core';
+import { Account, BaseComponent, PublisherAccountService } from 'src/app/shared';
+
+@Component({
+  selector: 'app-account-edit',
+  templateUrl: './account-edit.component.html',
+  styleUrls: ['./account-edit.component.css']
+})
+export class AccountEditComponent extends BaseComponent implements OnInit {
+  account: Account = new Account();
+
+  constructor(private location: Location,
+    private publisherAccountService: PublisherAccountService) {
+    super();
+  }
+
+  ngOnInit() {
+    this.showLoader();
+    this.publisherAccountService.getAccount().subscribe(account => {
+      this.account = account;
+      this.hideLoader();
+    },
+    error => {
+        this.hideLoader();
+    });
+  }
+
+  update() {
+    this.showLoader();
+    this.publisherAccountService.update(this.account).subscribe(result => {
+      this.hideLoader();
+      this.location.back();
+    },
+    error => {
+      this.hideLoader();
+    });
+  }
+}
