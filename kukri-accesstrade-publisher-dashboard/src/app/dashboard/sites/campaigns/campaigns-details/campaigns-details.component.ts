@@ -22,7 +22,6 @@ export class CampaignsDetailsComponent {
     originTab: string = '';
     campaignId: number;
     campaignTab: string = '';
-    isDisplayCampaignDetails = true;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { }
 
