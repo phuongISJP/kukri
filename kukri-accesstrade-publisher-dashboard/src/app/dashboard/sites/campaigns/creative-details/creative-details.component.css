@@ -182,26 +182,7 @@
     }
 }
 
-.creative-title{
-    padding-top:8px;
-}
-
-.creative-title >h5 {
-    display: inline;
-}
-
-.creative-title >a {
-    display: inline;
-    padding: 16px 0px 16px 16px;
-}
-
-hr{
+hr {
     border-bottom: 1px solid #E4E4E4;
     margin-bottom: 0px;
 }
-
-.back-to-affiliate-links{
-    display: inline;
-    padding-top: 7px;
-}
-

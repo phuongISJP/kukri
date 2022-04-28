@@ -41,11 +41,15 @@
       </div>
     </div>
     <div class="creative-links-tab creative-links-tab-xs">
-      <div *ngIf="!isImageCreative" class="creative-title">
+      <div *ngIf="!isImageCreative" class="creative-group-name-block">
+        <div class="creative-group-name-icon">
           <a [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
             <i class="ion ion-arrow-left-c back-icon" title="{{'Back to affiliate links' | translate}}"></i>
           </a>
-          <h5>{{creativeLinks.title | translate}}</h5>
+        </div>
+        <div class="creative-group-name">
+          <label>{{creativeLinks.title | translate}}</label>
+        </div>
           <hr>
       </div>
       <app-creative-tabs [creative]="creativeLinks" [campaignId]="campaignId"></app-creative-tabs>
