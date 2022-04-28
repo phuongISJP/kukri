@@ -7,8 +7,7 @@
                 {{titlePage | translate}}
             </h5>
             <a *ngIf="page === 'details'" (click)="delete()" class="ml-auto mr-3"
-                style="color:#EF6507; font-family: 'Lato';"> {{"Delete" |
-                translate}}</a>
+                style="color:#EF6507; font-family: 'Lato';"> {{ "Delete" | translate }}</a>
         </div>
     </div>
 </nav>
@@ -40,8 +39,7 @@
     </section>
     <div class="fixed-bottom">
         <div class=" max-mob-size p-3 mx-auto">
-            <a (click)="redirectTo(currentSiteId)" class="btn btn-block btn-primary rounded-circle">{{"Edit account" |
-                translate}}</a>
+            <a (click)="redirectTo(currentSiteId)" class="btn btn-block btn-primary rounded-circle">{{ "Edit account" | translate }}</a>
         </div>
     </div>
     <at-popup [popupConfiguration]="deleteAccountPopupConfiguration" (confirmPopup)="confirmDeleateAccount($event)"
