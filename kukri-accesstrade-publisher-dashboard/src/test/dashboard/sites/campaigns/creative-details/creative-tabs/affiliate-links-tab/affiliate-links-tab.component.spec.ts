@@ -1,13 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { CreativeLinks } from 'src/app/shared/models';
 import { AffiliateLinksTabComponent } from 'src/app/dashboard/sites/campaigns/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
-<<<<<<< HEAD
-import { QuickLink, CreativeLinks } from 'src/app/shared/models';
-import { CreativeService, SiteService } from 'src/app/shared/services';
-=======
-import { Banner, CustomCreative, QuickLink } from 'src/app/shared/models';
->>>>>>> feat/10870/affiliate-detail-page-for-banners-tab-prototyping-and-development
-import { Assert } from 'src/test/assert';
 
 describe( 'AffiliateLinksTabComponent Test', () => {
     let underTest: AffiliateLinksTabComponent;
