@@ -887,6 +887,10 @@
   "Conversion Window":"交易期限",
   "Validation Term":"審核時間",
   "Required Action":"交易條件",
-  "Reject Condition":"被否決的理由"
-  
+  "Reject Condition":"被否決的理由",
+
+  "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
+
+  "__CREATIVES_DETAILS__": "creatives-tab.component.html",
+  "Sizes": "尺寸"
 }

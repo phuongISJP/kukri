@@ -2,16 +2,7 @@
   <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
     <div class="col-md-12 col-xs-12 form-group">
       <div [hidden]="!isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<i class="text-danger"> * </i></label>
-        <span *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0">
-          ( {{"Accepted URL Formats" | translate}}
-          <span class="help-tip">
-            <a class="help-tip-icon">?</a>
-            <span>
-              <p *ngFor="let landingUrl of acceptedUrls.landingUrls">{{landingUrl.displayValue}}</p>
-            </span>
-          </span>)
-        </span>
+        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i class="text-danger"> * </i></label>
         <input type="url" class="col-md-12 col-xs-12 form-control" name="landingUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
         <p *ngIf="landingUrlValidation.errors?.required"></p>
         <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
@@ -28,16 +19,7 @@
       <p *ngIf="creativeNameValidation.errors?.required"></p>
 
       <div [hidden]="!isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}</label>
-        <span *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0">
-          ( {{"Accepted URL Formats" | translate}}
-          <span class="help-tip">
-            <a class="help-tip-icon">?</a>
-            <span>
-              <p *ngFor="let imageUrl of acceptedUrls.imageUrls">{{imageUrl.displayValue}}</p>
-            </span>
-          </span>)
-        </span>
+        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a></label>
         <input type="url" class="form-control" name="imageUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
         <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
         <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
@@ -113,38 +95,66 @@
           </mat-tab>
         </mat-tab-group>
       </div>
-      <div class="col-md-12 col-xs-12 custom-creative-label form-group">
-        <div class="col-md-6 col-xs-4">
-          <a href="javascript:;" (click)="showSubIds = !showSubIds">
-            <div *ngIf="showSubIds">{{"Hide Sub IDs" | translate}}</div>
-            <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
-          </a>
-        </div>
-        <br>
-        <div class="col-md-6 col-xs-8">
-          <div class="common-button-area">
-            <div class="col-md-6 col-xs-6 d-inline-xs">
-              <button class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
+      <div class="visible-xs">
+        <div class="col-xs-12 custom-creative-label form-group" [class.display-flex]="!showSubIds">
+          <div class="col-xs-12">
+            <a href="javascript:;" (click)="showSubIds = !showSubIds" >
+              <div *ngIf="showSubIds" class="pl-10">{{"Hide Sub IDs" | translate}}</div>
+              <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
+            </a>
+          </div>
+          <br>
+          <div class="col-xs-12">
+            <div class="common-button-area" [class.pt-20]="showSubIds">
+              <div *ngIf="showSubIds" class="col-xs-6 d-inline-xs">
+                <button class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
+              </div>
+              <div class="d-inline-xs"  [class.col-xs-12]="!showSubIds" [class.col-xs-6]="showSubIds">
+                <button *ngIf="isCustomCreativeAvailable" class="btn btn-block btn-success btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateDefaultFields(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)"
+                  (click)="generate()">{{"Generate" | translate}}</button>
+                <button *ngIf="!isCustomCreativeAvailable" class="btn btn-block btn-success text-right btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateOriginalCreative(creativeNameValidation.errors)"
+                  (click)="generateByOriginalCreative()">{{"Generate" | translate}}</button>
+              </div>
             </div>
-            <div class="col-md-6 col-xs-6 d-inline-xs">
-              <button *ngIf="isCustomCreativeAvailable" class="btn btn-block btn-success btn-generate btn-overflow" type="button"
-                [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateDefaultFields(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)"
-                (click)="generate()">{{"Generate" | translate}}</button>
-              <button *ngIf="!isCustomCreativeAvailable" class="btn btn-block btn-success text-right btn-generate btn-overflow" type="button"
-                [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateOriginalCreative(creativeNameValidation.errors)"
-                (click)="generateByOriginalCreative()">{{"Generate" | translate}}</button>
+          </div>
+        </div>
+      </div>
+      <div class="hidden-xs">
+        <div class="col-md-12 custom-creative-label form-group display-flex">
+          <div class="col-md-6 ">
+            <a href="javascript:;" (click)="showSubIds = !showSubIds">
+              <div *ngIf="showSubIds">{{"Hide Sub IDs" | translate}}</div>
+              <div *ngIf="!showSubIds">{{"Show Sub IDs" | translate}}</div>
+            </a>
+          </div>
+          <br>
+          <div class="col-md-6">
+            <div class="common-button-area">
+              <div class="col-md-6 d-inline-xs" >
+                <button *ngIf="showSubIds" class="btn btn-block btn-light btn-clear-sub-id btn-overflow" type="button" [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
+              </div>
+              <div class="col-md-6 d-inline-xs">
+                <button *ngIf="isCustomCreativeAvailable" class="btn btn-block btn-success btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateDefaultFields(landingUrlValidation.errors, creativeNameValidation.errors, imageUrlValidation.errors)"
+                  (click)="generate()">{{"Generate" | translate}}</button>
+                <button *ngIf="!isCustomCreativeAvailable" class="btn btn-block btn-success text-right btn-generate btn-overflow" type="button"
+                  [disabled]="!isUtmSubIdTabValid || !isTargetSubIdTabValid || !isOptSubIdTabValid || !isCustomSubIdTabValid || !validateOriginalCreative(creativeNameValidation.errors)"
+                  (click)="generateByOriginalCreative()">{{"Generate" | translate}}</button>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </form>
-  <div class="col-md-12 col-xs-12 mt10 control-label" id="creative-links">
-    <app-custom-creative-links [isDisplayCreativeLinks]="isDisplayCreatedCreative" [customCreative]="createdCustomCreative" [isNew]="true" [creativeBoxWidth]="creativeBoxWidth" [isAffiliateLink]="true"></app-custom-creative-links>
+  <div class="col-md-12 col-xs-12 mt10 control-label" id="new-creative">
+    <app-custom-creative-links [isDisplayCreativeLinks]="isDisplayCreatedCreative" [customCreative]="createdCustomCreative" [isNew]="true" [creativeBoxWidth]="creativeBoxWidth"></app-custom-creative-links>
   </div>
-  <div class="mt10 control-label">
-    <div *ngFor="let customCreativeGroup of groupedCustomCreatives" role="group">
-      <div class="row col-md-12 col-xs-12 display-flex flex-wrap">
+  <div *ngIf="!isLoading" class="mt10 control-label">
+    <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">
+      <div *ngIf="isCustomCreativeVisibleForPaging(index)" class="row col-md-12 col-xs-12 display-flex flex-wrap">
         <div *ngFor="let customCreative of customCreativeGroup" class="display-flex flex-wrap" [class.col-xs-6]="isMobileView" [class.col-xs-4]="!isMobileView">
           <button type="button" class="btn btn-block btn-creative-name d-inline-block btn-overflow" [ngClass]="{ 'active' : customCreative.isDisplayCreativeLinks }" (click)="openOnlySelectedCreative(customCreative.id)">
             <i class="fa " [class.fa-plus]="!customCreative.isDisplayCreativeLinks" [class.fa-minus]="customCreative.isDisplayCreativeLinks"></i>
@@ -157,9 +167,17 @@
         </div>
       </div>
     </div>
+    <div *ngIf="isDisplayPagination" class="row col-md-12 col-xs-12">
+      <div class="col-4 pagination mx-auto">
+         <div class="pagination-arrow"><a href="javascript:;" (click)="goToPreviousPage()"><i class="arrow ion-chevron-left" [ngClass]="{'enable-arrow-color': creativeStartIndex > 1 ,'disable-arrow-color': creativeStartIndex == 1}"></i></a></div>
+         <div class ="pagination-message">{{localizedPaginationMessage}}</div>
+         <div class="pagination-arrow"><a href="javascript:;" (click)="goToNextPage()"><i class="arrow ion-chevron-right" [ngClass]="{'enable-arrow-color': creativeEndIndex < totalCreativeCount ,'disable-arrow-color': creativeEndIndex == totalCreativeCount}"></i></a></div>
+      </div>
+    </div>
     <div *ngIf="customCreatives.length == 0">
       {{"You don't have any custom creatives at the moment." | translate}}
     </div>
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-accepted-url-format [landingUrls]="landingUrls" (closeAcceptedUrlFormat)="closeAcceptedUrlFormat()" [isVisibleAcceptedUrlFormat]="isVisibleAcceptedUrlFormat"></at-accepted-url-format>

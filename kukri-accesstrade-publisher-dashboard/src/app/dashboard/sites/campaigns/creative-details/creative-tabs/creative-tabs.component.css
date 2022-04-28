@@ -1,11 +1,11 @@
 .pd0 {
-    padding: 0px;
+    padding: 0;
 }
 
 .mat-tab-list .mat-tab-header .mat-tab-label-container .mat-tab-labels {
     flex-direction: row;
     align-items: flex-start;
-    padding: 8px 0px 0px;
+    padding: 8px 0 0;
     position: static;
     height: 50px;
     background: #FFFFFF;
@@ -13,7 +13,7 @@
     order: 1;
     align-self: stretch;
     flex-grow: 0;
-    margin: 0px 0px;
+    margin: 0 0;
 }
 
 .mat-tab-labels > .mat-tab-label {
@@ -39,7 +39,7 @@
     order: 1;
     align-self: flex-start;
     flex-grow: 0;
-    margin: 0px 4px
+    margin: 0 4px
 }
 
 .mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar

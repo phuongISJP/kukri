@@ -10,6 +10,7 @@ import { PopupModule } from './popup.module';
 import { CustomCreativeLinksComponent } from "../components";
 import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
+import {TextFieldModule} from '@angular/cdk/text-field';
 
 @NgModule( {
     imports: [
@@ -17,7 +18,6 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
         TranslateModule.forRoot(),
         AlertModule,
         ClipModule,
-        LoaderModule,
         LoaderModule,
         TutorialOverlayModule,
         TutorialTooltipModule,
@@ -27,6 +27,7 @@ import { FormsModule, ReactiveFormsModule } from "@angular/forms";
         FormsModule,
         MatNativeDateModule,
         ReactiveFormsModule,
+        TextFieldModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],

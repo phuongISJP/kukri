@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup, CreativeLinks } from '../../../../shared/models';
 import { creativeType } from '../../../../shared/constants';
+
 @Component({
   selector: 'app-campaigns-details',
   templateUrl: './creative-details.component.html',
@@ -59,5 +60,9 @@ export class CreativeDetailsComponent implements OnInit {
       this.creativeLinks.trackingTemplate = creative.trackingTemplate;
       this.creativeLinks.finalUrl = creative.finalUrl;
       this.creativeLinks.landingUrl = creative.landingUrl;
+    }
+
+    changeCreative( index: number ) {
+        this.creative = this.creativeGroup.creatives[index];
     }
 }

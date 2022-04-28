@@ -28,39 +28,26 @@
           <div class="creative-group-description visible-xs">
             <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
           </div>
-
-          <div class="creative-valid-until-title">
-            <label>{{'Valid until' | translate}}</label>
-          </div>
-          <div class="creative-valid-until">
-            <label>Nov 31 2021</label>
-          </div>
           <div class="creative-sizes-block">
             <div class="creative-sizes-title">
-              <label>{{'Sizes' | translate}}</label>
+              <label>{{"Sizes" | translate}}</label>
             </div>
             <div class="creative-sizes">
-              <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl">
-                <option *ngFor="let creative of creativeGroup.creatives">{{creative.width}} x {{creative.height}}
-                </option>
+              <select (change)="creativeElement.src=creativeGroup.creatives[$event.target.selectedIndex].imageUrl; changeCreative($event.target.selectedIndex)">
+                <option *ngFor="let creative of creativeGroup.creatives">{{creative.width}} x {{creative.height}}</option>
               </select>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <div class="col-md-12 col-xs-12 creative-links-tab creative-links-tab-xs">
+    <div class="creative-links-tab creative-links-tab-xs">
       <div *ngIf="!isImageCreative" class="creative-title">
-        <div class="back-to-affiliate-links col-md-1 col-xs-1">
           <a [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
             <i class="ion ion-arrow-left-c back-icon" title="{{'Back to affiliate links' | translate}}"></i>
           </a>
-        </div>
-        <div class="col-md-11 col-xs-11">
           <h5>{{creativeLinks.title | translate}}</h5>
-        </div>
-        <br>
-        <hr>
+          <hr>
       </div>
       <app-creative-tabs [creative]="creativeLinks" [campaignId]="campaignId"></app-creative-tabs>
     </div>

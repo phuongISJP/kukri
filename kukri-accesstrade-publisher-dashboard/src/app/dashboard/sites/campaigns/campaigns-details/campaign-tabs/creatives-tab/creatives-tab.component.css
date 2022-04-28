@@ -1,21 +1,22 @@
 .creative-group {
-    margin: 16px;
+    margin: 16px 16px 0 16px;
     display: flex;
     border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+    text-overflow: ellipsis;
 }
 
 .creative-group-image {
-    -webkit-box-align:center;
-    -webkit-box-pack:center;
-    display:-webkit-box;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    display: -webkit-box;
     width: 100px !important;
 }
 
 .creative-group-image img {
     max-width: 100px;
     max-height: 100px;
-    width:100px;
-    height:100px;
+    width: 100px;
+    height: 100px;
 }
 
 .creative-group-contents {
@@ -33,12 +34,11 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .creative-group-description {
     width: 100%;
-    height: 20px;
     font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
     font-weight: 400;
@@ -46,7 +46,7 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .creative-group-sizes-title label {
@@ -58,10 +58,10 @@
     line-height: 20px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
-.creative-group-sizes label{
+.creative-group-sizes label {
     height: 14px;
     font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-style: normal;
@@ -70,7 +70,7 @@
     line-height: 14px;
     letter-spacing: 0.5px;
     color: #464646;
-    margin-bottom: 0px !important;
+    margin-bottom: 0 !important;
 }
 
 .icon-area {
@@ -98,4 +98,25 @@
 
 .mt20 {
     margin-top: 20px;
+}
+
+.ellipsis {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.txt-div-wrapper {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mat-tab-body-wrapper {
+    display: contents !important;
+}
+
+.mat-tab-body {
+    display: contents !important;
 }
