@@ -1,25 +1,33 @@
 import { NgModule } from "@angular/core";
+import { TextFieldModule } from '@angular/cdk/text-field'
 import { CommonModule } from '@angular/common'
-import { TranslateModule } from "@ngx-translate/core";;
-import { CreativeLinksComponent } from "../components/creative-links/creative-links.component";
-import { AlertModule } from './alert.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms'
+import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
 import { ClipModule } from 'ng2-clip';
+import { TranslateModule } from "@ngx-translate/core";;
+import { AlertModule } from './alert.module';
 import { LoaderModule } from './loader.module';
+import { PopupModule } from './popup.module';
 import { TutorialOverlayModule } from "./tutorial-overlay.module";
 import { TutorialTooltipModule } from "./tutorial-tooltip.module";
-import { PopupModule } from './popup.module';
+import { CreativeLinksComponent } from "../components/creative-links/creative-links.component";
 
 @NgModule( {
     imports: [
-        CommonModule,
-        TranslateModule.forRoot(),
         AlertModule,
         ClipModule,
+        CommonModule,
+        FormsModule,
         LoaderModule,
-        LoaderModule,
+        MatStepperModule,
+        MatTabsModule,
+        MatNativeDateModule,
+        PopupModule,
+        ReactiveFormsModule,
+        TextFieldModule,
+        TranslateModule.forRoot(),
         TutorialOverlayModule,
         TutorialTooltipModule,
-        PopupModule
     ],
     declarations: [ CreativeLinksComponent ],
     exports: [ CreativeLinksComponent ]

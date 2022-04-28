@@ -1,11 +1,11 @@
 import { NgModule } from '@angular/core';
-import { BaseModule, CreativeCustomLinksModule } from '../../../../../../shared/modules';
+import { BaseModule, CustomCreativeLinksModule } from '../../../../../../shared/modules';
 import { CustomCreativesTabComponent } from './custom-creatives-tab.component';
 
 @NgModule( {
     imports: [
         BaseModule,
-        CreativeCustomLinksModule
+        CustomCreativeLinksModule
     ],
     declarations: [CustomCreativesTabComponent],
     exports: [CustomCreativesTabComponent]

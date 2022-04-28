@@ -1,33 +1,34 @@
 import { NgModule } from "@angular/core";
 import { CommonModule } from '@angular/common'
-import { TranslateModule } from "@ngx-translate/core";;
-import { AlertModule } from './alert.module';
-import { ClipModule } from 'ng2-clip';
-import { LoaderModule } from './loader.module';
-import { TutorialOverlayModule } from "./tutorial-overlay.module";
-import { TutorialTooltipModule } from "./tutorial-tooltip.module";
-import { PopupModule } from './popup.module';
-import { CustomCreativeLinksComponent } from "../components";
-import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
 import { FormsModule, ReactiveFormsModule } from "@angular/forms";
-import {TextFieldModule} from '@angular/cdk/text-field';
+import { MatNativeDateModule, MatStepperModule, MatTabsModule } from "@angular/material";
+import { ClipModule } from 'ng2-clip';
+import { TranslateModule } from "@ngx-translate/core";
+import { AcceptedUrlFormatModule } from './accepted-url-format.module';
+import { AlertModule } from './alert.module';
+import { LoaderModule } from './loader.module';
+import { PopupModule } from './popup.module';
+import { SingleSelectorModule } from './single-selector.module';
+import { CreativeLinksModule } from './creative-links.module';
+import { CustomCreativeLinksComponent } from "../components";
+import { BaseModule } from '../modules';
 
 @NgModule( {
     imports: [
-        CommonModule,
-        TranslateModule.forRoot(),
+        AcceptedUrlFormatModule,
         AlertModule,
+        BaseModule,
         ClipModule,
+        CommonModule,
+        CreativeLinksModule,
+        FormsModule,
         LoaderModule,
-        TutorialOverlayModule,
-        TutorialTooltipModule,
-        PopupModule,
+        MatNativeDateModule,
         MatStepperModule,
         MatTabsModule,
-        FormsModule,
-        MatNativeDateModule,
+        PopupModule,
         ReactiveFormsModule,
-        TextFieldModule
+        SingleSelectorModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],
