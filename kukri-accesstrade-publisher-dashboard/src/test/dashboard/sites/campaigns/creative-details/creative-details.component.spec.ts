@@ -15,6 +15,7 @@ describe( 'CreativeDetailsComponent Test', () => {
     const campaignStatus = 'Affiliated';
     const creativeName = 'name';
     const creativeUrl = 'url';
+    const creativeType = 1;
 
     beforeEach( () => {
         TestBed.configureTestingModule({
@@ -30,7 +31,6 @@ describe( 'CreativeDetailsComponent Test', () => {
 
     it('Method ngOnInit SHOULD set correct data WHEN campaignId and creativeType is none in parameters', () => {
         // given
-        const creativeType = 1;
         mockActivatedRoute.params = Observable.of( { 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
 
         // when
@@ -43,9 +43,8 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creative ).toBe( undefined );
     } );
 
-    it('Method ngOnInit SHOULD set correct data WHEN campaignId and creativeType existing and campaignStatus is none', () => {
+    it('Method ngOnInit SHOULD set correct data WHEN campaignId and creativeType are existing and campaignStatus is none', () => {
         // given
-        const creativeType = 1;
         mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'creativeType': creativeType } );
 
         // when
@@ -60,7 +59,6 @@ describe( 'CreativeDetailsComponent Test', () => {
 
     it('Method ngOnInit SHOULD set correct data WHEN creativeType is none', () => {
         // given
-        const creativeType = 1;
         mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus } );
 
         // when
@@ -81,7 +79,6 @@ describe( 'CreativeDetailsComponent Test', () => {
         creativeGroup.creatives = [ creative1, creative2 ];
         spyOnProperty( window.history, 'state', 'get' ).and.returnValue( creativeGroup );
 
-        const creativeType = 1;
         mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
 
         // when
@@ -106,7 +103,6 @@ describe( 'CreativeDetailsComponent Test', () => {
         spyOnProperty( window.history, 'state', 'get' ).and.returnValue( creativeGroup );
         spyOn( underTest, 'createCreativeLinks' )
 
-        const creativeType = 1;
         mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
 
         // when
@@ -131,8 +127,8 @@ describe( 'CreativeDetailsComponent Test', () => {
         spyOnProperty( window.history, 'state', 'get' ).and.returnValue( quickLink );
         spyOn( underTest, 'createCreativeLinks' )
 
-        const creativeType = 11;
-        mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
+        const quickLinkType = 11;
+        mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus, 'creativeType': quickLinkType } );
 
         // when
         underTest.ngOnInit();
@@ -154,8 +150,8 @@ describe( 'CreativeDetailsComponent Test', () => {
         spyOnProperty( window.history, 'state', 'get' ).and.returnValue( textLink );
         spyOn( underTest, 'createCreativeLinks' )
 
-        const creativeType = 2;
-        mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus, 'creativeType': creativeType } );
+        const imageType = 2;
+        mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus, 'creativeType': imageType } );
 
         // when
         underTest.ngOnInit();
