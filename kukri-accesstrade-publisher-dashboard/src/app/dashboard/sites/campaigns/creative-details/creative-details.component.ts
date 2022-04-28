@@ -8,7 +8,7 @@ import { creativeType } from '../../../../shared/constants';
   templateUrl: './creative-details.component.html',
   styleUrls: ['./creative-details.component.css']
 })
-export class CreativeDetailsComponent implements OnInit {
+export class CreativeDetailsComponent {
 
     isLoading: boolean = false;
     isFailed: boolean = false;

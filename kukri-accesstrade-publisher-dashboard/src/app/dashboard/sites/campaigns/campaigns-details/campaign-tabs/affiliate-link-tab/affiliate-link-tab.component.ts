@@ -2,7 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { creativeType } from '../../../../../../shared/constants';
 import { Campaign, QuickLink, TextLink } from '../../../../../../shared/models';
-import { CreativeService, SiteService, LocalStorageService } from '../../../../../../shared/services';
+import { CreativeService, SiteService } from '../../../../../../shared/services';
 
 @Component({
   selector: 'app-affiliate-link-tab',
@@ -13,7 +13,6 @@ export class AffiliateLinkTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
     @Input() campaignStatus: string;
-    @Input() campaignTabAvailable: boolean;
 
     isLoading: boolean = false;
     campaignId: number;
@@ -23,8 +22,7 @@ export class AffiliateLinkTabComponent implements OnInit {
     creativeTypeQuickLink: number = creativeType.quickLink;
     creativeTypeText: number = creativeType.text;
 
-    constructor( private creativeService: CreativeService, private siteService: SiteService,
-        protected localStorageService: LocalStorageService) {
+    constructor( private creativeService: CreativeService, private siteService: SiteService) {
     }
 
     ngOnInit() {

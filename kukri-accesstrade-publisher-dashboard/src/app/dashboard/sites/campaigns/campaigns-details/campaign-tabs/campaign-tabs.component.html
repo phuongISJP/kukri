@@ -9,7 +9,7 @@
     <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
       <mat-tab label="{{'Affiliate links' | translate}}">
           <div>
-            <app-affiliate-link-tab [campaign]="campaign" [campaignStatus]="campaignStatus" [campaignTabAvailable]="isTextLinksAvailable"></app-affiliate-link-tab>
+            <app-affiliate-link-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-affiliate-link-tab>
           </div>
       </mat-tab>
     </div>
@@ -26,7 +26,7 @@
       <mat-tab label="{{customCreativeTabName | translate}}">
         <ng-template matTabContent>
           <div class="col-md-12 col-xs-12 pd0">
-          <app-custom-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus" [campaignTabAvailable]="isCustomCreativeAvailable"></app-custom-creatives-tab>
+          <app-custom-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-custom-creatives-tab>
           </div>
        </ng-template>
       </mat-tab>
