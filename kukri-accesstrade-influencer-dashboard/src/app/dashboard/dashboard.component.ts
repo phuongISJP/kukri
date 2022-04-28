@@ -21,40 +21,42 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         private publisherAccountService: PublisherAccountService) {
         super();
     }
+
     ngOnInit() {
         this.checkOnboardingQuestionProgress();
     }
+
     checkOnboardingQuestionProgress() {
         this.showLoader();
-        forkJoin([
+        forkJoin( [
             this.siteService.listSites(),
             this.publisherAccountService.getOnboardingQuestionProgress()
-        ]).subscribe(
-            ([sites, onboardingQuestionProgress]) => {
-                switch (onboardingQuestionProgress) {
+        ] ).subscribe(
+            ( [sites, onboardingQuestionProgress] ) => {
+                switch ( onboardingQuestionProgress ) {
                     case OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT: {
-                        if (sites.length >= 1) {
-                            const approvedSite: Site = sites.find(site => site.status == siteStatus.approved);
-                            this.router.navigate(['/dashboard/account/social-media-accounts/edit', approvedSite.id]);
+                        if ( sites.length >= 1 ) {
+                            const approvedSite: Site = sites.find( site => site.status == siteStatus.approved );
+                            this.router.navigate( ['/dashboard/account/social-media-accounts/edit', approvedSite.id] );
                         } else {
-                            this.router.navigate(['/dashboard/onboarding-question/first-question']);
+                            this.router.navigate( ['/dashboard/onboarding-question/first-question'] );
                         }
                         break;
                     }
                     case OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE: {
-                        this.router.navigate(['/dashboard/onboarding-question/second-question']);
+                        this.router.navigate( ['/dashboard/onboarding-question/second-question'] );
                         break;
                     }
                     case OnboardingQuestionProgresses.CONTACT_INFO: {
-                        this.router.navigate(['/dashboard/onboarding-question/third-question']);
+                        this.router.navigate( ['/dashboard/onboarding-question/third-question'] );
                         break;
                     }
                     default: {
-                        this.router.navigate(['/dashboard']);
+                        this.router.navigate( ['/dashboard'] );
                         break;
                     }
                 }
                 this.hideLoader();
-            });
+            } );
     }
 }
