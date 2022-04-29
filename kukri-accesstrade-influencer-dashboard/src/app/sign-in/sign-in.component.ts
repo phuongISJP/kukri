@@ -47,7 +47,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
-        private siteService: SiteService,
         private route: ActivatedRoute,
         private cryptoService: CryptoService,
         private countryService: CountryService,
@@ -83,7 +82,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                     success => {
                         this.photoUrl = socialUser.photoUrl;
                         this.jwtService.loadAuthInfo();
-                        this.setCurrentSite( this.completeSignInAction );
+                        this.completeSignInAction ();
                     },
                     error => {
                         this.hideLoader();
@@ -157,15 +156,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         return parameters;
     }
 
-    setCurrentSite( doNext ) {
-        this.siteService.listSites().subscribe(
-            ( sites: Site[] ) => {
-                const approvedSite = sites.find( site => site.status == siteStatus.approved );
-                this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
-                doNext();
-            }
-        );
-    }
+    
 
     completeSignInAction = () => {
         this.hideLoader();

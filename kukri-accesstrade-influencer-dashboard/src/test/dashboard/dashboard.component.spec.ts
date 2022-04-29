@@ -12,6 +12,9 @@ class MockRouter {
 
 class MockSiteService {
     listSites() { };
+    setCurrentSiteId(): void {
+        return;
+    }
 };
 class MockPublisherAccountService {
     getOnboardingQuestionProgress() { };
@@ -41,15 +44,17 @@ describe('Test DashboardComponent: ', () => {
             underTest = new DashboardComponent(siteService, router, publisherAccountService);
         }));
 
-    it('Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
+    it('Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
         spyOn(underTest, 'checkOnboardingQuestionProgress').and.stub();
+        spyOn( underTest, 'setCurrentSite' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(underTest.checkOnboardingQuestionProgress).toHaveBeenCalled();
+        expect( underTest.setCurrentSite ).toHaveBeenCalled();
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to edit page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size greater than or equal to 1', () => {
@@ -138,6 +143,59 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard']);
     });
+
+    it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
+        //given 
+        const site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'site 1';
+        site1.status = 'REVIEWING';
+        const site2: Site = new Site();
+        site2.id = 2;
+        site2.name = 'site 2';
+        site2.status = 'APPROVED';
+        const sites: Site[] = [site1, site2];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
+    } );
+
+    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN listSite do not have approved site', () => {
+        //given 
+        const site1: Site = new Site();
+        site1.id = 1;
+        site1.name = 'site 1';
+        site1.status = 'REVIEWING';
+        const sites: Site[] = [site1];
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
+    } );
+
+    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN get listSites successfully and sites is empty', () => {
+        // given
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
+        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
+    } );
 
     function createSite(id: number, name: string, url: string, socialMediaType: string): Site {
         let site: Site = new Site();

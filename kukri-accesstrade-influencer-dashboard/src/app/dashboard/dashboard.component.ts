@@ -24,6 +24,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.checkOnboardingQuestionProgress();
+        this.setCurrentSite();
     }
 
     checkOnboardingQuestionProgress() {
@@ -58,5 +59,14 @@ export class DashboardComponent extends BaseComponent implements OnInit {
                 }
                 this.hideLoader();
             } );
+    }
+
+    setCurrentSite() {
+        this.siteService.listSites().subscribe(
+            ( sites: Site[] ) => {
+                const approvedSite = sites.find( site => site.status == siteStatus.approved );
+                this.siteService.setCurrentSiteId( approvedSite ? approvedSite.id : null )
+            }
+        );
     }
 }
