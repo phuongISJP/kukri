@@ -150,6 +150,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
 
         // when
         underTest.signIn();
@@ -163,6 +164,7 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.photoUrl ).toEqual( photoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
