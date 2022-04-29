@@ -12,12 +12,14 @@ export const BankAccountRoutes: Routes = [
             {
                 path: 'new',
                 component: NewBankAccountComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
+                data:{ animation: 'NewBankAccount'}
             },
             {
                 path: 'edit',
                 component: BankAccountEditorComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
+                data:{ animation: 'EditBankAccount'}
             },
             {
                 path: '',
