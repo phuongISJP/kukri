@@ -113,4 +113,12 @@ describe('SocialMediaAccountDetailsComponent', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account/social-media-accounts']);
     });
 
+    it( 'Method back SHOULD redirect to social media accounts page WHEN called', () => {
+        // when
+        underTest.back();
+
+        // then
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account/social-media-accounts']);
+    });
+
 });
