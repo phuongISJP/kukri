@@ -141,5 +141,12 @@
 	"results": "ผลลัพธ์",
 	"Filter": "คัดกรอง",
 	"Search brands": "ค้นหาจากยี่ห้อ",
-	"Search categories": "ค้นหาจากประเภท"
+	"Search categories": "ค้นหาจากประเภท",
+
+	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
+	"How can we contact you?": "ช่องทางการติดต่อคุณ",
+	"First name": "ชื่อ",
+	"Last name": "นามสกุล",
+	"Phone number": "เบอร์โทร",
+	"Finish": "สำเร็จ"
 }

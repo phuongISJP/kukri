@@ -89,5 +89,12 @@
 	"Unit Price": "Harga/unit",
 	"Quantity": "Jumlah",
 	"Product ID": "Product ID",
-	"Product List": "Detail Barang"
+	"Product List": "Detail Barang",
+
+	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
+	"How can we contact you?": "Bagaimana kami menghubungi anda?",
+	"First name": "Nama depan",
+	"Last name": "Nama belakang",
+	"Phone number": "Nomor telpon",
+	"Finish": "Selesai"
 }

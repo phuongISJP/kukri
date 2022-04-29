@@ -10,6 +10,7 @@ import { PageTitleModule } from './page-title.module';
 import { SortDropDownModule } from './sort-drop-down.module';
 import { FooterModule } from './footer.module';
 import { SocialMediaSelectorModule } from './social-media-selector.module';
+import { ReactiveFormsModule } from '@angular/forms';
 
 @NgModule( {
     exports: [
@@ -23,7 +24,8 @@ import { SocialMediaSelectorModule } from './social-media-selector.module';
         PageTitleModule,
         SortDropDownModule,
         FooterModule,
-        SocialMediaSelectorModule
+        SocialMediaSelectorModule,
+        ReactiveFormsModule
     ]
 })
 

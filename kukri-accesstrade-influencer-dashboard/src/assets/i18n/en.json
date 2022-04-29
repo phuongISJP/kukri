@@ -90,5 +90,12 @@
 	"Unit Price": "Unit Price",
 	"Quantity": "Quantity",
 	"Product ID": "Product ID",
-	"Product List": "Product List"
+	"Product List": "Product List",
+
+	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
+	"How can we contact you?": "How can we contact you?",
+	"First name": "First name",
+	"Last name": "Last name",
+	"Phone number": "Phone number",
+	"Finish": "Finish"
 }
