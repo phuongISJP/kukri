@@ -6,6 +6,7 @@ import {
 } from '../../constants';
 import { ApiService } from '../common';
 import { Account } from '../../models';
+import { SocialNetwork } from '../../models/account-settings/social-network.model';
  
 @Injectable()
 export class PublisherAccountService {
@@ -24,5 +25,13 @@ export class PublisherAccountService {
 
     getOnboardingQuestionProgress(): Observable<string> {
         return this.apiService.getPlainText('/v1/publishers/me/account/onboarding-question-progress');
+    }
+
+    updateOnboardingQuestionProgress(onboardingQuestionProgress: string): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/onboarding-question-progress', onboardingQuestionProgress);
+    }
+
+    updateSocialNetwork(socialNetwork : SocialNetwork): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/social-network', socialNetwork);
     }
 }
