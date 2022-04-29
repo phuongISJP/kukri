@@ -10,13 +10,13 @@ import { CommonComponent } from '../common/common.component';
 })
 export class AddAccountComponent extends CommonComponent {
   submitButton = 'Add';
-  titlePage = 'Add Account';
   page = 'add';
 
   constructor(protected siteService: SiteService,
     protected router: Router,
     protected categoryService: CategoryService) {
     super(siteService, router);
+    this.titlePage = 'Add Account';
   }
 
   ngOnInit() {

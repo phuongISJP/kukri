@@ -104,5 +104,7 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
   cancelDeletion() {
     this.showDeleteAccountPopup = false;
   }
-  
+  back(){
+    this.router.navigate([this.backHref]);
+  }
 }

@@ -10,7 +10,6 @@ import { CommonComponent } from '../common/common.component';
 })
 export class SocialMediaAccountEditorComponent extends CommonComponent {
   submitButton = 'Update';
-  titlePage = 'Edit Account';
   page = 'edit';
   currentSiteId: number;
   isLoading: boolean = false;
@@ -21,6 +20,7 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
     protected router: Router,
     protected categoryService: CategoryService) {
     super(siteService, router);
+    this.titlePage = 'Edit Account';
   }
 
   ngOnInit() {
