@@ -1,6 +1,13 @@
 import { animate, group, query, style, transition, trigger } from "@angular/animations";
 
 const optional = { optional: true };
+const transitionTimeEffect = '500ms ease';
+const transformXNegative100 = { transform: 'translateX(-100%)' };
+const transformXPositive100 = { transform: 'translateX(100%)' };
+const transformX0 = { transform: 'translateX(0%)' };
+const transformYNegative100 = { transform: 'translateY(-100%)' };
+const transformYPositive100 = { transform: 'translateY(100%)' };
+const transformY0 = { transform: 'translateY(0%)' };
 let toTheRight = [
     query( ':enter, :leave', [
         style( {
@@ -12,16 +19,16 @@ let toTheRight = [
         } )
     ], optional ),
     query( ':enter', [
-        style( { transform: 'translateX(100%)' } )
+        style( transformXPositive100 )
     ] ),
     group( [
         query( ':leave', [
-            animate( '600ms ease', style( { transform: 'translateX(-100%)' } ) )
+            animate( transitionTimeEffect, style( transformXNegative100 ) )
         ], optional ),
         query( ':enter', [
-            animate( '600ms ease', style( { transform: 'translateX(0%)' } ) )
+            animate( transitionTimeEffect, style( transformX0 ) )
         ] )
-    ] ),
+    ] )
 ];
 
 let toTheLeft = [
@@ -35,16 +42,16 @@ let toTheLeft = [
         } )
     ], optional ),
     query( ':enter', [
-        style( { transform: 'translateX(-100%)' } )
+        style( transformXNegative100 )
     ] ),
     group( [
         query( ':leave', [
-            animate( '600ms ease', style( { transform: 'translateX(100%)' } ) )
+            animate( transitionTimeEffect, style( transformXPositive100 ) )
         ], optional ),
         query( ':enter', [
-            animate( '600ms ease', style( { transform: 'translateX(0%)' } ) )
+            animate( transitionTimeEffect, style( transformX0 ) )
         ] )
-    ] ),
+    ] )
 ];
 
 let toUp = [query( ':enter, :leave', [
@@ -57,14 +64,14 @@ let toUp = [query( ':enter, :leave', [
     } )
 ], { optional: true } ),
     query( ':enter', [
-        style( { transform: 'translateY(100%)', } )
+        style( transformYPositive100 )
     ] ),
     group( [
         query( ':leave', [
-            animate( '600ms ease', style( { transform: 'translateY(-100%)', } ) )
+            animate( transitionTimeEffect, style( transformYNegative100 ) )
         ], { optional: true } ),
         query( ':enter', [
-            animate( '600ms ease', style( { transform: 'translateY(0%)' } ) )
+            animate( transitionTimeEffect, style( transformY0 ) )
         ] )
     ] )
 ];
@@ -79,14 +86,14 @@ let toDown = [query( ':enter, :leave', [
     } )
 ], { optional: true } ),
     query( ':enter', [
-        style( { transform: 'translateY(-100%)', } )
+        style( transformYNegative100 )
     ] ),
     group( [
         query( ':leave', [
-            animate( '600ms ease', style( { transform: 'translateY(100%)' } ) )
+            animate( transitionTimeEffect, style( transformYPositive100 ) )
         ], { optional: true } ),
         query( ':enter', [
-            animate( '600ms ease', style( { transform: 'translateY(0%)' } ) )
+            animate( transitionTimeEffect, style( transformY0 ) )
         ] )
     ] )
 ];
