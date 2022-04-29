@@ -1,4 +1,3 @@
-import { Location } from '@angular/common';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
 import { Site, SiteService, siteStatus } from 'src/app/shared';
@@ -15,11 +14,8 @@ export class SocialMediaAccountInfoComponent extends CommonComponent {
   backHref: string = '/dashboard/account';
 
   constructor(protected siteService: SiteService,
-    protected router: Router,
-    protected location: Location
-    ) {
+    protected router: Router) {
     super(siteService, router);
-
   }
   ngOnInit() {
     this.findSites();
