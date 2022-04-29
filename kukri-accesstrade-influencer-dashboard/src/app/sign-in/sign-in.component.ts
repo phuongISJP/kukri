@@ -9,7 +9,6 @@ import {
     documentUrl,
     localStorageName,
     socialNetworkType,
-    siteStatus,
     aes256IV,
     aes256Key,
     defaultLanguageByCountryCode,
@@ -19,8 +18,8 @@ import {
     utmCampaign,
     utmTerm
 } from '../shared/constants';
-import { InfluencerUser, Site, Country } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, SiteService, CryptoService, CountryService, LocalizationService } from '../shared/services';
+import { InfluencerUser, Country } from '../shared/models';
+import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService } from '../shared/services';
 import { take } from 'rxjs/operators';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 

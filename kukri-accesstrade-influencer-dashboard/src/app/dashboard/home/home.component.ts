@@ -13,11 +13,12 @@ import {
     RewardSummaryReport,
     EngagementSummaryReport,
     SummaryReportConditions,
-    Brand
+    Brand,
+    Site
 } from '../../shared/models';
 import { Router } from '@angular/router';
 import {
-    localStorageName
+    localStorageName, OnboardingQuestionProgresses, siteStatus
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { initialize as initializeScript } from './home-initial-script'
@@ -60,16 +61,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
-        this.showLoader();
-        this.publisherAccountService.generateSingleSignOnKey().subscribe(( res: string ) => {
-            const aes256Secret = res;
-            this.academySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=influencer-marketing-19`;
-            this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
-        });
-        this.initConditions();
-        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
-        this.getSummaryReport();
-        this.getCategoryCampaigns();
+        this.checkOnboardingQuestionProgress();
     }
 
     public openSearch() {
@@ -123,5 +115,56 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
     private sortBrands(brands: Brand[]): Brand[] {
         return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
+    }
+
+    checkOnboardingQuestionProgress() {
+        this.showLoader();
+        forkJoin( [
+            this.siteService.listSites(),
+            this.publisherAccountService.getOnboardingQuestionProgress()
+        ] ).subscribe(
+            ( [sites, onboardingQuestionProgress] ) => {
+                const approvedSite: Site = sites.find( site => site.status == siteStatus.approved );
+                switch ( onboardingQuestionProgress ) {
+                    case OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT: {
+                        if ( approvedSite ) {
+                            this.router.navigate( ['/dashboard/account/social-media-accounts/edit', approvedSite.id] );
+                        } else {
+                            this.router.navigate( ['/dashboard/onboarding-question/first-question'] );
+                        }
+                        break;
+                    }
+                    case OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE: {
+                        this.router.navigate( ['/dashboard/onboarding-question/second-question'] );
+                        break;
+                    }
+                    case OnboardingQuestionProgresses.CONTACT_INFO: {
+                        this.router.navigate( ['/dashboard/onboarding-question/third-question'] );
+                        break;
+                    }
+                    default: {
+                        this.handleHomeComponent(approvedSite);
+                        break;
+                    }
+                }
+                this.hideLoader();
+            } );
+    }
+
+    setCurrentSite(approvedSite: Site) {
+        this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null);
+    }
+
+    handleHomeComponent(approvedSite: Site){
+        this.publisherAccountService.generateSingleSignOnKey().subscribe(( res: string ) => {
+            const aes256Secret = res;
+            this.academySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=influencer-marketing-19`;
+            this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
+        });
+        this.setCurrentSite(approvedSite);
+        this.initConditions();
+        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
+        this.getSummaryReport();
+        this.getCategoryCampaigns();
     }
 }
