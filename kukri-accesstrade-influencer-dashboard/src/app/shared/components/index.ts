@@ -1,4 +1,3 @@
-export * from './header/header.component';
 export * from './loader/loader.component';
 export * from './base.component'
 export * from './single-selector/single-selector.component';
