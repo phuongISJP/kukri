@@ -1,0 +1,11 @@
+
+.third-question {
+    height: calc(100vh - 4rem)!important;
+    padding: 0;
+}
+
+.card-content {
+    flex: 1 1 auto;
+    min-height: 1px;
+    padding: 8px 10px;
+}
