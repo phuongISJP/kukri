@@ -51,8 +51,8 @@ export class ThirdQuestionComponent extends BaseComponent implements OnInit {
     this.showLoader();
     const accountInfo = this.getAccountInfo();
     forkJoin([this.publisherAccountService.updateAccountInformation( accountInfo ),
-      this.publisherAccountService.updateQuestionProcess( OnboardingQuestionProgresses.FINISH )]).subscribe(([accountRes, QuestionRes]) => {
-        if (accountRes && QuestionRes == true) {
+      this.publisherAccountService.updateQuestionProcess( OnboardingQuestionProgresses.FINISH )]).subscribe(([accountRes, questionRes]) => {
+        if (accountRes && questionRes) {
           this.router.navigate(['/dashboard']);
           this.hideLoader();
         }
