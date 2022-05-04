@@ -13,7 +13,6 @@ import { Router } from '@angular/router';
 })
 export class ThirdQuestionComponent extends BaseComponent implements OnInit {
   titlePage = OnboardingQuestionProgresses.QUESTION_3_TITLE;
-  isLoading: boolean;
   thirdQuestionForm: FormGroup;
   message: string;
   messageClass: string;

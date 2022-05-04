@@ -83,6 +83,5 @@ describe( 'ThirdQuestionComponent', () => {
         expect( mockRouter.navigate ).not.toHaveBeenCalled();
         expect( underTest.messageClass ).toEqual ( 'alert-danger' );
         expect( underTest.message ).toEqual ( 'Somethings went wrong.' );
-        console.log('end')
     });
 });
