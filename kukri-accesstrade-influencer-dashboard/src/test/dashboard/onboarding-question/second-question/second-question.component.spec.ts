@@ -55,11 +55,21 @@ describe('SecondQuestionComponent', () => {
         expect ( mockRouter.navigate ).toHaveBeenCalledWith(['/dashboard/onboarding-question/third-question']);
     });
 
-    
+    it( 'Method update SHOULD show an error WHEN exception occurred', () => {
+        // given
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockPublisherAccountService, 'updateSocialNetwork' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateOnboardingQuestionProgress' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
-    function initSocialNetwork(): SocialNetwork {
-        const socialNetwork = new SocialNetwork();
-        socialNetwork.affiliateMarketingKnowledgeLevel = AffiliateMarketingKnowledgeLevel.BEGINNER;
-        return socialNetwork;
-    }
+        // when 
+        underTest.submit();
+
+        // then
+        expect( mockPublisherAccountService.updateSocialNetwork ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.updateOnboardingQuestionProgress ).toHaveBeenCalled();
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( mockRouter.navigate ).not.toHaveBeenCalled();
+    });
 });
