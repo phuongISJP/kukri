@@ -148,5 +148,26 @@
 	"First name": "ชื่อ",
 	"Last name": "นามสกุล",
 	"Phone number": "เบอร์โทร",
-	"Finish": "สำเร็จ"
+	"Finish": "สำเร็จ",
+
+	"__ONBOARDING_QUESTION_1__": "first-question.component.html",
+	"Can we know more about your social media account?":"สอบถามข้อมูลเพิ่มเติมสำหรับบัญชีโซเชียลมีเดียของคุณ",
+	"Social media account name":"ชื่อบัญชีโซเชียลมีเดีย",
+	"Social media account URL":"URL บัญชีโซเชียลมีเดีย",
+	"Total Followers":"จำนวนผู้ติดตามทั้งหมด",
+	"Please select the number of followers":"โปรเลือกจำนวนผู้ติดตามของคุณ",
+	"More than":"มากกว่า",
+	"Nice! You got your follower numbers":"เยี่ยม คุณได้ผู้ติดตามเพิ่มขึ้นแล้ว",
+	"Available Promotion Category":"ช่องทางในการโปรโมทที่มีอยู่",
+	"Please choose at least one category":"โปรดเลือกอย่างน้อย 1 หมวดหมู่",
+	"You have chosen one category":"คุณเลือก 1 หมวดหมู่",
+	"You can choose maximum 2 categories":"คุณสามารถเลือกได้สูงสุด 2 หมวดหมู่",
+	"You can add more social media accounts here or do it later on Account page.":"คุุณสามารถเพิ่มบัญชีโซเชียลมีเดีย หรือสามารเพิ่มได้ที่หน้าบัญชี",
+	"Add account": "เพิ่ิ่มบัญชี",
+	"Add": "เพิ่ม",
+	"Next": "ต่อไป",
+	"Social Media Accounts":"บัญชีโซเชียลมีเดีย",
+	"Delete":"ลบ",
+	"Delete the":"ลบ",
+	"account":"บัญชี"
 }

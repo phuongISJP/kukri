@@ -96,5 +96,26 @@
 	"First name": "Nama depan",
 	"Last name": "Nama belakang",
 	"Phone number": "Nomor telpon",
-	"Finish": "Selesai"
+	"Finish": "Selesai",
+
+	"__ONBOARDING_QUESTION_1__": "first-question.component.html",
+	"Can we know more about your social media account?":"Can we know more about your social media account?",
+	"Social media account name":"Nama akun media sosial",
+	"Social media account URL":"ULR akun media sosial",
+	"Total Followers":"Jumlah pengikut",
+	"Please select the number of followers":"Silahkan pilih jumlah pengikut",
+	"More than":"Lebih dari",
+	"Nice! You got your follower numbers":"Selamat! Kamu mendapatkan (number) pengikut",
+	"Available Promotion Category":"Kategori promosi yang tersedia",
+	"Please choose at least one category":"Silahkan pilih minimal 1 kategori",
+	"You have chosen one category":"Kamu harus memilih 1 kategori",
+	"You can choose maximum 2 categories":"Kamu dapat memilih maksimal 2 kategori",
+	"You can add more social media accounts here or do it later on Account page.":"Kamu dapat tambahkan akun media sosial di sini atau pada halaman akun nanti",
+	"Add account": "tambahkan akun",
+	"Add": "tambahkan",
+	"Next": "berikutnya",
+	"Social Media Accounts":"Akun media sosial",
+	"Delete":"Hapus",
+	"Delete the":"Hapus",
+	"account":"akun"
 }

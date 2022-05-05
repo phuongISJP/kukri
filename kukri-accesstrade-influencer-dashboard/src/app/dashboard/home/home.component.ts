@@ -128,9 +128,9 @@ export class HomeComponent extends BaseComponent implements OnInit {
                 switch ( onboardingQuestionProgress ) {
                     case OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT: {
                         if ( approvedSite ) {
-                            this.router.navigate( ['/dashboard/account/social-media-accounts/edit', approvedSite.id] );
+                            this.router.navigate( ['/dashboard/onboarding-question/first-question/edit-account', approvedSite.id] );
                         } else {
-                            this.router.navigate( ['/dashboard/onboarding-question/first-question'] );
+                            this.router.navigate( ['/dashboard/onboarding-question/first-question/add-account'] );
                         }
                         break;
                     }

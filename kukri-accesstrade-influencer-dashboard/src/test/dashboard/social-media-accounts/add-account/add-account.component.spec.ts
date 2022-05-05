@@ -43,12 +43,13 @@ describe('AddAccountComponent', () => {
         });
     });
 
-    beforeEach(inject([SiteService, Router, CategoryService],
+    beforeEach(inject([SiteService, Router, CategoryService, Location],
         (
             siteService: SiteService,
             router: Router,
-            categoryService: CategoryService) => {
-            underTest = new AddAccountComponent(siteService, router, categoryService);
+            categoryService: CategoryService,
+            location: Location) => {
+            underTest = new AddAccountComponent(siteService, router, categoryService, location);
         }));
 
     it('Method ngOnInit SHOULD set correct values WHEN called', () => {

@@ -1,21 +1,24 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { CategoryService, ItemGroup, Site, SiteService, totalFollowerLevels } from 'src/app/shared';
+import { CategoryService, ItemGroup, Site, SiteService } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
+import { Location } from '@angular/common';
 
 @Component({
+  selector: 'add-social-account-selector',
   templateUrl: '../common/common.component.html',
   styleUrls: ['../social-media-accounts.component.css']
 
 })
 export class AddAccountComponent extends CommonComponent {
-  submitButton = 'Add';
+  @Input() submitButton = 'Add';
   page = 'add';
 
   constructor(protected siteService: SiteService,
     protected router: Router,
-    protected categoryService: CategoryService) {
-    super(siteService, router);
+    protected categoryService: CategoryService,
+    protected location: Location) {
+    super(siteService, router, location);
     this.titlePage = 'Add Account';
   }
 

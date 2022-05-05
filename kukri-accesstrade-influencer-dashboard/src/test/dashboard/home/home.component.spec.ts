@@ -246,7 +246,7 @@ describe('HomeComponent', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account/social-media-accounts/edit', 2]);
     });
 
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to first question page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size is 0', () => {
+    it('Method checkOnboardingQuestionProgress SHOULD navigate to first question add account page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size is 0', () => {
         // given
         const sites = [];
         spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
@@ -260,7 +260,7 @@ describe('HomeComponent', () => {
         // then
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/first-question']);
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/first-question/add-account']);
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to second question page WHEN API onboardingQuestionProgress is AFFILIATE_MARKETING_EXPERIENCE', () => {

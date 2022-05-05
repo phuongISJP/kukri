@@ -5,6 +5,7 @@ import { SiteService } from 'src/app/shared/services';
 import { Site } from 'src/app/shared/models';
 import { socialMediaType } from 'src/app/shared/constants';
 import { Observable } from 'rxjs-compat/Observable';
+import { Location } from '@angular/common';
 
 class MockRouter {
     navigate(): void { };
@@ -18,25 +19,32 @@ class MockSiteService {
     }
 };
 
+class MockLocation {
+    back(): void { }
+};
+
 describe('SocialMediaAccountInfoComponent', () => {
     let underTest: SocialMediaAccountInfoComponent;
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
+    const mockLocation = new MockLocation();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: Location, useValue: mockLocation }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, Router],
+    beforeEach(inject([SiteService, Router, Location],
         (
             siteService: SiteService,
-            router: Router) => {
-            underTest = new SocialMediaAccountInfoComponent(siteService, router);
+            router: Router,
+            location: Location) => {
+            underTest = new SocialMediaAccountInfoComponent(siteService, router, location);
         }));
 
     it('Method findSites SHOULD set correct site data WHEN called', () => {

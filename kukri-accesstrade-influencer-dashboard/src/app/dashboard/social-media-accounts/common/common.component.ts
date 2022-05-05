@@ -1,4 +1,4 @@
-import { OnInit } from '@angular/core';
+import { Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import {
   Item,
@@ -10,6 +10,7 @@ import {
   TotalFollowerLevel,
   totalFollowerLevels
 } from 'src/app/shared';
+import { Location } from '@angular/common';
 import { socialMediaType } from 'src/app/shared';
 
 export class CommonComponent implements OnInit {
@@ -29,9 +30,11 @@ export class CommonComponent implements OnInit {
   isFailed: boolean = false;
   isChangedTotalFollowers: boolean = false;
   titlePage: string;
+  @Input() isOnboardingQuestion = false;
 
   constructor(protected siteService: SiteService,
-    protected router: Router) {
+    protected router: Router,
+    protected location: Location) {
   }
 
   ngOnInit() {
@@ -72,8 +75,10 @@ export class CommonComponent implements OnInit {
     this.siteService.upsertSite(this.site).subscribe(
       (updatedSite: Site) => {
         if (updatedSite && updatedSite.id > 0) {
-          if (this.isNew) {
-            this.router.navigate(['/dashboard/account/social-media-accounts']);
+          if (this.isOnboardingQuestion) {
+            this.router.navigate(['/dashboard/onboarding-question/first-question/add-more-account']);
+          } else if (this.isNew) {
+            this.location.back();
           } else {
             this.router.navigate(['/dashboard/account/social-media-accounts', updatedSite.id, 'account-details']);
           }

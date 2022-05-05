@@ -4,8 +4,8 @@ import { SiteService } from 'src/app/shared/services';
 import { Item, ItemGroup, Site } from 'src/app/shared/models';
 import { Observable } from 'rxjs';
 import { CommonComponent } from 'src/app/dashboard/social-media-accounts/common/common.component';
-import { url } from 'inspector';
 import { socialMediaType } from 'src/app/shared/constants';
+import { Location } from '@angular/common';
 
 class MockRouter {
     navigate(): void { };
@@ -17,11 +17,15 @@ class MockSiteService {
     getSite() { };
 };
 
+export class MockLocation {
+    back(): void { }
+};
+
 describe('CommonComponent', () => {
     let underTest: CommonComponent;
     const mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
-
+    const mockLocation: MockLocation = new MockLocation();
     const id = 123;
     const itemName = "Beauty&Health";
     const itemValue = "1";
@@ -33,19 +37,21 @@ describe('CommonComponent', () => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: Router, useValue: mockRouter }
+                { provide: Router, useValue: mockRouter },
+                { provide: Location, useValue: mockLocation }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, Router],
+    beforeEach(inject([SiteService, Router, Location],
         (
             siteService: SiteService,
-            router: Router) => {
-            underTest = new CommonComponent(siteService, router);
+            router: Router,
+            location: Location) => {
+            underTest = new CommonComponent(siteService, router, location);
         }));
 
-    it('Method submitSocialMediaAccountForm SHOULD redirect to correct social-media-accounts page WHEN isNew AND upsertSite successfully', () => {
+    it('Method submitSocialMediaAccountForm SHOULD redirect to previous page WHEN isNew AND upsertSite successfully', () => {
         // given
         const site: Site = new Site();
         site.id = id;
@@ -53,14 +59,14 @@ describe('CommonComponent', () => {
         underTest.isNew = true;
         setUpData();
         spyOn( mockSiteService, 'upsertSite' ).and.returnValue( Observable.of( site ) );
-        spyOn( mockRouter, 'navigate' ).and.stub();
+        spyOn( mockLocation, 'back' ).and.stub();
 
         // when
         underTest.submitSocialMediaAccountForm();
 
         // then
         expect( underTest.isLoading ).toBeFalsy;
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account/social-media-accounts'] );
+        expect( mockLocation.back ).toHaveBeenCalled();
         expect( underTest.site.categories.length ).toBe(1);
         expect( underTest.site.categories[0].name ).toBe(itemName);
         expect( underTest.site.categories[0].value ).toBe(itemValue);

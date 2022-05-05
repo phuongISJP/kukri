@@ -97,5 +97,26 @@
 	"First name": "First name",
 	"Last name": "Last name",
 	"Phone number": "Phone number",
-	"Finish": "Finish"
+	"Finish": "Finish",
+
+	"__ONBOARDING_QUESTION_1__": "first-question.component.html",
+	"Can we know more about your social media account?":"Can we know more about your social media account?",
+	"Social media account name":"Social media account name",
+	"Social media account URL":"Social media account URL",
+	"Total Followers":"Total Followers",
+	"Please select the number of followers":"Please select the number of followers",
+	"More than":"More than",
+	"Nice! You got your follower numbers":"Nice! You got your follower numbers",
+	"Available Promotion Category":"Available Promotion Category",
+	"Please choose at least one category":"Please choose at least one category",
+	"You have chosen one category":"You have chosen one category",
+	"You can choose maximum 2 categories":"You can choose maximum 2 categories",
+	"You can add more social media accounts here or do it later on Account page.":"You can add more social media accounts here or do it later on Account page.",
+	"Add account": "Add account",
+	"Add": "Add",
+	"Next": "Next",
+	"Social Media Accounts":"Social Media Accounts",
+	"Delete":"Delete",
+	"Delete the":"Delete the",
+	"account":"account"
 }

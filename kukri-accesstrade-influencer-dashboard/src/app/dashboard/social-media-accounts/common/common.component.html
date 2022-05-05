@@ -1,5 +1,5 @@
 <div class="max-mob-size m-auto">
-    <page-title [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
+    <page-title *ngIf="!isOnboardingQuestion" [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
     <div class="container max-mob-size bg-white p-3">
         <div class="mb-5">
             <div class="form-group">

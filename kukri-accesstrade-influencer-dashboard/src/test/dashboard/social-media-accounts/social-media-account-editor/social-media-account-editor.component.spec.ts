@@ -25,12 +25,17 @@ class MockSiteService {
     getCurrentSiteId(): string { return null; };
 };
 
+class MockLocation {
+    back(): void { }
+};
+
 describe('SocialMediaAccountEditorComponent', () => {
     let underTest: SocialMediaAccountEditorComponent;
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
+    const mockLocation = new MockLocation();
     const itemName = "Beauty&Health";
     const itemValue = 1;
 
@@ -50,18 +55,20 @@ describe('SocialMediaAccountEditorComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
-                { provide: CategoryService, useValue: mockCategoryService }
+                { provide: CategoryService, useValue: mockCategoryService },
+                { provide: Location, useValue: mockLocation }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ActivatedRoute, Router, CategoryService],
+    beforeEach(inject([SiteService, ActivatedRoute, Router, CategoryService, Location],
         (
             siteService: SiteService,
             route: ActivatedRoute,
             router: Router,
-            categoryService: CategoryService) => {
-            underTest = new SocialMediaAccountEditorComponent(siteService, route, router, categoryService);
+            categoryService: CategoryService,
+            location: Location) => {
+            underTest = new SocialMediaAccountEditorComponent(siteService, route, router, categoryService, location);
         }));
 
     it('Method ngOnInit SHOULD set correct values WHEN called', () => {
