@@ -105,7 +105,7 @@ describe( 'ProductComponent', () => {
             underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService);
         }) );
 
-    it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
+    it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', fakeAsync(() => {
         // given
         const expectedProductDetails = initProductDetails();
         const reward = new RewardDetails();
@@ -132,6 +132,7 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.ngOnInit();
+        tick(50);
 
         // then
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
@@ -140,7 +141,7 @@ describe( 'ProductComponent', () => {
         expect( underTest.shortedUrl ).toBe( expectedShortedUrl );
         expect( underTest.applyCampaign ).not.toHaveBeenCalled();
         expect( underTest.isECommerce ).toHaveBeenCalledWith( campaign );
-    });
+    }));
 
     it( 'Method ngOnInit SHOULD set correct product details and call applyCampaign WHEN API call is successful', () => {
         // given
@@ -307,7 +308,7 @@ describe( 'ProductComponent', () => {
         expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
     });
 
-    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', fakeAsync(() => {
         // given
         underTest.productDetails = initProductDetails();
         underTest.productDetails.id = "123";
@@ -319,10 +320,11 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.downloadImage( );
+        tick(50);
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
-    });
+    }));
 
     it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
         // given

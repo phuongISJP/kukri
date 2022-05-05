@@ -78,6 +78,10 @@
 	"Required": "Diharuskan",
 	"Cancel": "Batal",
 	"Update": "Update",
+	"Length should be less than 64 chars": "Batas panjang 64 huruf",
+	"View profile": "Lihat profil",
+	"Edit profile": "Ubah profil",
+	"Sign out": "Keluar",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
 	"Reward Detail": "Detail Konversi",

@@ -259,6 +259,10 @@
     border-bottom: 1px solid #CED4DA;
 }
 
+.border-top-line {
+    border-top: 1px solid #CED4DA;
+}
+
 .font-12 {
     font-size: 12px;
 }
@@ -273,8 +277,14 @@
 a.btn {
     font-family: 'Lato-regular';
 }
+
 .btn-primary.rounded-circle:disabled{
     background: #D3D3D3;
     color: #7F7F7F !important;
     border-color: #D3D3D3;
+}
+
+.max-width-720 {
+    max-width: 720px;
+    margin: auto;
 }

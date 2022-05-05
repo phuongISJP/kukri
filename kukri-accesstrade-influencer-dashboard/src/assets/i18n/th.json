@@ -105,6 +105,10 @@
 	"Required": "ต้องการ",
 	"Cancel": "ยกเลิก",
 	"Update": "อัพเดท",
+	"Length should be less than 64 chars": "ความยาวไม่น้อยกว่า 64 ตัวอักษร",
+	"View profile": "ดูประวัติ",
+	"Edit profile": "แก้ไขประวัติ",
+	"Sign out": "ออกจากระบบ",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
 	"Reward Detail": "รายละเอียดของรายได้",
