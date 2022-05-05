@@ -308,7 +308,7 @@ describe( 'ProductComponent', () => {
         expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
     });
 
-    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', fakeAsync(() => {
         // given
         underTest.productDetails = initProductDetails();
         underTest.productDetails.id = "123";
@@ -320,10 +320,11 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.downloadImage( );
+        tick(50);
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
-    });
+    }));
 
     it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
         // given

@@ -41,7 +41,7 @@ describe('AccountProfileComponent', () => {
            ]
          });
     });
- 
+
     beforeEach( inject( [Location, Router, PublisherAccountService, AuthService],
             (location: Location, router: Router, publisherAccountService: PublisherAccountService, authService: AuthService) => {
         underTest = new AccountProfileComponent(location, router, publisherAccountService, authService);
@@ -53,14 +53,13 @@ describe('AccountProfileComponent', () => {
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( of( account ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        
 
         // when
         underTest.ngOnInit();
         tick(50);
 
         // then
-        expect( underTest.account ).toBe( account );        
+        expect( underTest.account ).toBe( account );
     }));
 
     it( 'Method signOut SHOULD call correct methods WHEN called', () => {

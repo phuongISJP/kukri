@@ -80,6 +80,9 @@
 	"Cancel": "Cancel",
 	"Update": "Update",
 	"Length should be less than 64 chars": "Length should be less than 64 chars",
+	"View profile": "View profile",
+	"Edit profile": "Edit profile",
+	"Sign out": "Sign out",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
 	"Reward Detail": "Reward Detail",
