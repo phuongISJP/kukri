@@ -9,6 +9,7 @@ import { Account, BaseComponent, PublisherAccountService } from 'src/app/shared'
 })
 export class AccountEditComponent extends BaseComponent implements OnInit {
   account: Account = new Account();
+  currentAccount: Account = new Account();
 
   constructor(private location: Location,
     private publisherAccountService: PublisherAccountService) {
@@ -19,6 +20,7 @@ export class AccountEditComponent extends BaseComponent implements OnInit {
     this.showLoader();
     this.publisherAccountService.getAccount().subscribe(account => {
       this.account = account;
+      this.currentAccount = {...account};
       this.hideLoader();
     },
     error => {
@@ -35,5 +37,11 @@ export class AccountEditComponent extends BaseComponent implements OnInit {
     error => {
       this.hideLoader();
     });
+  }
+
+  hasChanged(): boolean {
+    return this.account.firstName != this.currentAccount.firstName
+        || this.account.lastName != this.currentAccount.lastName
+        || this.account.phoneNumber != this.currentAccount.phoneNumber;
   }
 }

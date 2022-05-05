@@ -67,10 +67,62 @@ describe('AccountEditComponent', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
     }));
 
+    it( 'Method hasChanged SHOULD return false WHEN same value', () => {
+        // given
+        underTest.account = initAccount();
+        underTest.currentAccount = {...initAccount()};
+
+        // when
+        const actual = underTest.hasChanged();
+
+        // then
+        expect( actual ).toBeFalsy();
+    });
+
+    it( 'Method hasChanged SHOULD return true WHEN first name is not same value', () => {
+        // given
+        underTest.account = initAccount();
+        underTest.currentAccount = initAccount();
+        underTest.account.firstName = "test";
+
+        // when
+        const actual = underTest.hasChanged();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method hasChanged SHOULD return true WHEN last name is not same value', () => {
+        // given
+        underTest.account = initAccount();
+        underTest.currentAccount = initAccount();
+        underTest.account.lastName = "test";
+
+        // when
+        const actual = underTest.hasChanged();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
+    it( 'Method hasChanged SHOULD return true WHEN phone number is not same value', () => {
+        // given
+        underTest.account = initAccount();
+        underTest.currentAccount = initAccount();
+        underTest.account.phoneNumber = "test";
+
+        // when
+        const actual = underTest.hasChanged();
+
+        // then
+        expect( actual ).toBeTruthy();
+    });
+
     function initAccount(): any {
         const individual = new Account();
         individual.firstName = "first";
         individual.lastName = "last";
+        individual.phoneNumber = "01012345678";
         individual.email = "email@gmail.com";
 
         return individual;
