@@ -148,5 +148,12 @@
 	"Yes, I know it": "รู้จัก",
 	"Yes, I am experienced in it": "รู้จักและมีประสบการณ์",
 	"Next": "ต่อไป",
-	"Do you know \"affiliate marketing\"?": "คุณรู้จัก Affiliate Marketing หรือไม่?"
+	"Do you know \"affiliate marketing\"?": "คุณรู้จัก Affiliate Marketing หรือไม่?",
+
+	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
+	"How can we contact you?": "ช่องทางการติดต่อคุณ",
+	"First name": "ชื่อ",
+	"Last name": "นามสกุล",
+	"Phone number": "เบอร์โทร",
+	"Finish": "สำเร็จ"
 }

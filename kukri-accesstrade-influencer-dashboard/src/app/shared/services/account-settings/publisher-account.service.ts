@@ -27,11 +27,11 @@ export class PublisherAccountService {
         return this.apiService.getPlainText('/v1/publishers/me/account/onboarding-question-progress');
     }
 
-    updateOnboardingQuestionProgress(onboardingQuestionProgress: string): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/onboarding-question-progress', onboardingQuestionProgress);
+    updateAccountInformation(data): Observable<boolean> {
+        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/social-network', data);
     }
 
-    updateSocialNetwork(socialNetwork : SocialNetwork): Observable<boolean> {
-        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/social-network', socialNetwork);
+    updateQuestionProcess(data): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/onboarding-question-progress', data);
     }
 }

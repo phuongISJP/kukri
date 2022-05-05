@@ -9,7 +9,7 @@ import { SocialNetwork } from 'src/app/shared/models/account-settings/social-net
   styleUrls: ['./second-question.component.css']
 })
 export class SecondQuestionComponent extends BaseComponent implements OnInit {
-  titlePage = 'Do you know "affiliate marketing"?';
+  titlePage = OnboardingQuestionProgresses.QUESTION_2_TITLE;
   affiliateMarketingKnowledgeLevel = AffiliateMakertingKnowledgeLevel;
   socialNetwork = new SocialNetwork();
   constructor(private publisherAccountService: PublisherAccountService,
@@ -27,7 +27,7 @@ export class SecondQuestionComponent extends BaseComponent implements OnInit {
 
   submit() {
     this.showLoader();
-    forkJoin([this.publisherAccountService.updateSocialNetwork(this.socialNetwork), this.publisherAccountService.updateOnboardingQuestionProgress(OnboardingQuestionProgresses.CONTACT_INFO)]).subscribe(data => {
+    forkJoin([this.publisherAccountService.updateAccountInformation(this.socialNetwork), this.publisherAccountService.updateQuestionProcess(OnboardingQuestionProgresses.CONTACT_INFO)]).subscribe(data => {
       if (data[0] && data[1]) {
         this.router.navigate(['/dashboard/onboarding-question/third-question']);
         this.hideLoader();

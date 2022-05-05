@@ -1,15 +1,14 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import { AffiliateMakertingKnowledgeLevel as AffiliateMarketingKnowledgeLevel, PublisherAccountService } from 'src/app';
+import { PublisherAccountService } from 'src/app';
 
-import { BankAccountDetailsComponent } from 'src/app/dashboard/bank-account/bank-account-details/bank-account-details.component';
 import { SecondQuestionComponent } from 'src/app/dashboard/onboarding-question';
 import { SocialNetwork } from 'src/app/shared/models/account-settings/social-network.model';
 
 class MockPublisherAccountService {
-    updateSocialNetwork(socialNetwork: SocialNetwork){}
-    updateOnboardingQuestionProgress(onboardingQuestionProgress: string){}
+    updateAccountInformation(socialNetwork: SocialNetwork){}
+    updateQuestionProcess(onboardingQuestionProgress: string){}
 };
 
 export class MockRouter {
@@ -37,10 +36,10 @@ describe('SecondQuestionComponent', () => {
         underTest = new SecondQuestionComponent(publisherAccountService, router);
     } ) );
 
-    it( 'Method submit SHOULD updateSocialNetwork and updateOnboardingQuestionProgress successfully WHEN called', () => {
+    it( 'Method submit SHOULD updateAccountInformation and updateQuestionProcess successfully WHEN called', () => {
         // given
-        spyOn( mockPublisherAccountService, 'updateSocialNetwork' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockPublisherAccountService, 'updateOnboardingQuestionProgress' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -48,8 +47,8 @@ describe('SecondQuestionComponent', () => {
         underTest.submit();
 
         // then
-        expect( mockPublisherAccountService.updateSocialNetwork ).toHaveBeenCalled();
-        expect( mockPublisherAccountService.updateOnboardingQuestionProgress ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.updateAccountInformation ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.updateQuestionProcess ).toHaveBeenCalled();
         expect ( underTest.showLoader ).toHaveBeenCalled();
         expect ( underTest.hideLoader ).toHaveBeenCalled();
         expect ( mockRouter.navigate ).toHaveBeenCalledWith(['/dashboard/onboarding-question/third-question']);
@@ -59,15 +58,15 @@ describe('SecondQuestionComponent', () => {
         // given
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( mockPublisherAccountService, 'updateSocialNetwork' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockPublisherAccountService, 'updateOnboardingQuestionProgress' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
 
         // when 
         underTest.submit();
 
         // then
-        expect( mockPublisherAccountService.updateSocialNetwork ).toHaveBeenCalled();
-        expect( mockPublisherAccountService.updateOnboardingQuestionProgress ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.updateAccountInformation ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.updateQuestionProcess ).toHaveBeenCalled();
         expect( underTest.showLoader ).toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalled();

@@ -97,5 +97,12 @@
 	"Yes, I know it": "Yes, I know it",
 	"Yes, I am experienced in it": "Yes, I am experienced in it",
 	"Next": "Next",
-	"Do you know \"affiliate marketing\"?": "Do you know \"affiliate marketing\"?"
+	"Do you know \"affiliate marketing\"?": "Do you know \"affiliate marketing\"?",
+	
+	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
+	"How can we contact you?": "How can we contact you?",
+	"First name": "First name",
+	"Last name": "Last name",
+	"Phone number": "Phone number",
+	"Finish": "Finish"
 }
