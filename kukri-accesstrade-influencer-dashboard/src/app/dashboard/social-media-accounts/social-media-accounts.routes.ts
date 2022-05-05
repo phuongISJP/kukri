@@ -13,22 +13,26 @@ export const SocialMediaAccountsRoutes: Routes = [
             {
                 path: '',
                 component: SocialMediaAccountInfoComponent,
-                pathMatch: 'full'   
+                pathMatch: 'full',
+                data:{ animation: 'SocialMediaAccountInfo'}
             },
             {
                 path: 'add-account',
                 component: AddAccountComponent,
-                pathMatch: 'full'   
+                pathMatch: 'full',
+                data:{ animation: 'AddSocialMediaAccount'}
             },
             {
                 path: ':accountId/account-details',
                 component: SocialMediaAccountDetailsComponent,
-                pathMatch: 'full'   
+                pathMatch: 'full',
+                data:{ animation: 'SocialMediaAccountDetails'}  
             },
             {
                 path: 'edit/:accountId',
                 component: SocialMediaAccountEditorComponent,
-                pathMatch: 'full'   
+                pathMatch: 'full',
+                data:{ animation: 'EditSocialMediaAccount'}
             },
         ]
     }

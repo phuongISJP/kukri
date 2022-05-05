@@ -17,7 +17,6 @@ export class SocialMediaAccountInfoComponent extends CommonComponent {
     protected router: Router) {
     super(siteService, router);
   }
-
   ngOnInit() {
     this.findSites();
   }

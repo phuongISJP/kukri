@@ -28,7 +28,7 @@ export class AccountEditComponent extends BaseComponent implements OnInit {
 
   update() {
     this.showLoader();
-    this.publisherAccountService.update(this.account).subscribe(result => {
+    this.publisherAccountService.updateAccountInformation(this.account).subscribe(result => {
       this.hideLoader();
       this.location.back();
     },

@@ -1077,14 +1077,14 @@ input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 30px white inset !important;
 }
 form input {
-    background-color: transparent!important;
+    background-color: transparent;
     /*width: 100%!important;*/
     height: 100%;
-    border: none!important;
-    outline: none!important;
-    -webkit-box-shadow: none!important;
-    -moz-box-shadow: none!important;
-    box-shadow: none!important;
+    border: none;
+    outline: none;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
 }
 
 .dropdown.dropdown-masked {
@@ -1400,4 +1400,8 @@ form input {
 a.disabled {
     pointer-events: none;
     cursor: default;
+}
+
+router-outlet{
+    position: relative;
 }

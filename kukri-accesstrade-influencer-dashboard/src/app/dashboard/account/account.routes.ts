@@ -14,7 +14,8 @@ export const AccountRoutes: Routes = [
             {
                 path: '',
                 component: AccountInfoComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
+                data:{ animation: 'account'}
             },
             {
                 path: 'profile',
