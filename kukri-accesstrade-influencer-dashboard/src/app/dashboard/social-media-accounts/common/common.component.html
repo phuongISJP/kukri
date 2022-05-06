@@ -45,7 +45,7 @@
             <div class="mb-3">
                 <span class="font-size-16 font-weight-bold">{{ "Available Promotion Category" | translate }}</span>
                 <div class="line mt-0"></div>
-                <p *ngIf="isNew && countAvailablePromotionCategorySelection === 0" class="text-muted font-14 mt-3">
+                <p *ngIf="(isNew && countAvailablePromotionCategorySelection === 0) || (!isNew && isOnboardingQuestion)" class="text-muted font-14 mt-3">
                     {{ "Please choose at least one category" | translate }}</p>
                 <alert *ngIf="isNew && countAvailablePromotionCategorySelection === 1"
                     [alertClassName]="'alert-success border-radius-5'" [iconClassName]="'fa fa-solid fa-check'"

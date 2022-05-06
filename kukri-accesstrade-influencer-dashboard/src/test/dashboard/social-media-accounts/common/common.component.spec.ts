@@ -9,6 +9,7 @@ import { Location } from '@angular/common';
 
 class MockRouter {
     navigate(): void { };
+    navigateByUrl(): void { };
 };
 
 class MockSiteService {
@@ -27,7 +28,7 @@ export class MockLocation {
 
 describe('CommonComponent', () => {
     let underTest: CommonComponent;
-    let mockRouter = new MockRouter();
+    const mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
     const mockLocation: MockLocation = new MockLocation();
     const mockPublisherAccountService = new MockPublisherAccountService();
@@ -39,9 +40,6 @@ describe('CommonComponent', () => {
     const totalFollowers = 'LEVEL1';
 
     beforeEach(() => {
-        mockRouter = {
-            navigate: jasmine.createSpy('navigate'),
-        };
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
@@ -67,9 +65,10 @@ describe('CommonComponent', () => {
         site.id = id;
         underTest.site = site;
         underTest.isNew = true;
-        underTest.isOnboardingQuestion = true;
+        underTest.isOnboardingQuestion = true
         setUpData();
         spyOn(mockSiteService, 'upsertSite').and.returnValue(Observable.of(site));
+        spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockPublisherAccountService, 'updateQuestionProcess').and.returnValue(Observable.of(true));
 
         // when
