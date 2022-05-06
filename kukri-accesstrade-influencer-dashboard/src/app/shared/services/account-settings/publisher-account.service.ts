@@ -6,6 +6,7 @@ import {
 } from '../../constants';
 import { ApiService } from '../common';
 import { Account } from '../../models';
+import { SocialNetwork } from '../../models/account-settings/social-network.model';
  
 @Injectable()
 export class PublisherAccountService {

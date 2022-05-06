@@ -147,6 +147,13 @@
 	"Search brands": "ค้นหาจากยี่ห้อ",
 	"Search categories": "ค้นหาจากประเภท",
 
+	"__ONBOARDING_QUESTION_2__": "second-question.component.html",
+	"No, it is new to me": "ไม่, มันใหม่สำหรับคุณ",
+	"Yes, I know it": "รู้จัก",
+	"Yes, I am experienced in it": "รู้จักและมีประสบการณ์",
+	"Next": "ต่อไป",
+	"Do you know \"affiliate marketing\"?": "คุณรู้จัก Affiliate Marketing หรือไม่?",
+
 	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
 	"How can we contact you?": "ช่องทางการติดต่อคุณ",
 	"First name": "ชื่อ",

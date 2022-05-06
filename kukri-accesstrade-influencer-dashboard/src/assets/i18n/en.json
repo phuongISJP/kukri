@@ -96,6 +96,13 @@
 	"Product ID": "Product ID",
 	"Product List": "Product List",
 
+	"__ONBOARDING_QUESTION_2__": "second-question.component.html",
+	"No, it is new to me": "No, it is new to me",
+	"Yes, I know it": "Yes, I know it",
+	"Yes, I am experienced in it": "Yes, I am experienced in it",
+	"Next": "Next",
+	"Do you know \"affiliate marketing\"?": "Do you know \"affiliate marketing\"?",
+	
 	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
 	"How can we contact you?": "How can we contact you?",
 	"First name": "First name",

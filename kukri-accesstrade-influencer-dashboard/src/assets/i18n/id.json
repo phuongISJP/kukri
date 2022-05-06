@@ -95,6 +95,13 @@
 	"Product ID": "Product ID",
 	"Product List": "Detail Barang",
 
+	"__ONBOARDING_QUESTION_2__": "second-question.component.html",
+	"No, it is new to me": "Tidak, saya belum mengetahuinya",
+	"Yes, I know it": "Ya, saya sudah mengetahuinya",
+	"Yes, I am experienced in it": "Ya, saya sudah berpengalaman",
+	"Next": "Berikutnya",
+	"Do you know \"affiliate marketing\"?": "Apakah kamu tahu \"afiliasi marketing\"?",
+
 	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
 	"How can we contact you?": "Bagaimana kami menghubungi anda?",
 	"First name": "Nama depan",

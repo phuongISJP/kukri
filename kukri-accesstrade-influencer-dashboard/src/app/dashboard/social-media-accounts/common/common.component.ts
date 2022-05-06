@@ -11,7 +11,6 @@ import {
   totalFollowerLevels
 } from 'src/app/shared';
 import { socialMediaType } from 'src/app/shared';
-
 export class CommonComponent implements OnInit {
   site: Site;
   socialMediaAccountName: string = "";
