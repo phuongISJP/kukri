@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from "@angular/router";
 import { SocialMediaAccountInfoComponent } from 'src/app/dashboard/social-media-accounts';
-import { SiteService } from 'src/app/shared/services';
+import { PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { Site } from 'src/app/shared/models';
 import { socialMediaType } from 'src/app/shared/constants';
 import { Observable } from 'rxjs-compat/Observable';
@@ -23,28 +23,36 @@ class MockLocation {
     back(): void { }
 };
 
+class MockPublisherAccountService {
+    updateAccountInformation(): Observable<any> { return null };
+    updateQuestionProcess(): Observable<any> { return null };
+};
+
 describe('SocialMediaAccountInfoComponent', () => {
     let underTest: SocialMediaAccountInfoComponent;
     let mockRouter = new MockRouter();
     const mockSiteService = new MockSiteService();
     const mockLocation = new MockLocation();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: Router, useValue: mockRouter },
-                { provide: Location, useValue: mockLocation }
+                { provide: Location, useValue: mockLocation },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, Router, Location],
+    beforeEach(inject([SiteService, Router, Location, PublisherAccountService],
         (
             siteService: SiteService,
             router: Router,
-            location: Location) => {
-            underTest = new SocialMediaAccountInfoComponent(siteService, router, location);
+            location: Location,
+            publisherAccountService: PublisherAccountService) => {
+            underTest = new SocialMediaAccountInfoComponent(siteService, router, location, publisherAccountService);
         }));
 
     it('Method findSites SHOULD set correct site data WHEN called', () => {

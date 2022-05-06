@@ -243,7 +243,7 @@ describe('HomeComponent', () => {
         // then
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/account/social-media-accounts/edit', 2]);
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/first-question/edit-account', 2]);
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to first question add account page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size is 0', () => {

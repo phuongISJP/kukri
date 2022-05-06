@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { BaseComponent } from 'src/app/shared/components/base.component';
-import { OnboardingQuestionProgresses } from 'src/app/shared/constants/onboarding-question-progress';
 import { siteStatus } from 'src/app/shared/constants/site';
 import { Site } from 'src/app/shared/models/account-settings/site.model';
-import { PublisherAccountService } from 'src/app/shared/services/account-settings/publisher-account.service';
 import { SiteService } from 'src/app/shared/services/site/site.service';
 
 @Component({
@@ -16,7 +14,6 @@ export class AddMoreAccountComponent extends BaseComponent implements OnInit {
   sites: Site[];
 
   constructor(
-    private publisherAccountService: PublisherAccountService,
     private siteService: SiteService,
     private router: Router) {
     super();
@@ -39,16 +36,7 @@ export class AddMoreAccountComponent extends BaseComponent implements OnInit {
   }
 
   next() {
-    this.showLoader();
-    this.publisherAccountService.updateQuestionProcess(OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE).subscribe(questionRes => {
-      if (questionRes) {
-        this.router.navigate(['/dashboard/onboarding-question/second-question']);
-        this.hideLoader();
-      }
-    },
-    error => {
-      this.hideLoader();
-    })
+    this.router.navigate(['/dashboard/onboarding-question/second-question']);
   }
 
   redirectAddAccount() {

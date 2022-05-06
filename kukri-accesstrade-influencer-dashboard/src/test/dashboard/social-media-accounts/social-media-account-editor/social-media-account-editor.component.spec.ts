@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Location } from '@angular/common';
 import { ActivatedRoute, Params, Router } from "@angular/router";
-import { CategoryService, SiteService } from 'src/app/shared/services';
+import { CategoryService, PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { Item, ItemGroup, Site } from 'src/app/shared/models';
 import { Observable } from 'rxjs';
 import { SocialMediaAccountEditorComponent } from 'src/app/dashboard/social-media-accounts';
@@ -29,6 +29,11 @@ class MockLocation {
     back(): void { }
 };
 
+class MockPublisherAccountService {
+    updateAccountInformation(): Observable<any> { return null };
+    updateQuestionProcess(): Observable<any> { return null };
+};
+
 describe('SocialMediaAccountEditorComponent', () => {
     let underTest: SocialMediaAccountEditorComponent;
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
@@ -36,6 +41,7 @@ describe('SocialMediaAccountEditorComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
     const mockLocation = new MockLocation();
+    const mockPublisherAccountService = new MockPublisherAccountService();
     const itemName = "Beauty&Health";
     const itemValue = 1;
 
@@ -56,19 +62,21 @@ describe('SocialMediaAccountEditorComponent', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
                 { provide: CategoryService, useValue: mockCategoryService },
-                { provide: Location, useValue: mockLocation }
+                { provide: Location, useValue: mockLocation },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ActivatedRoute, Router, CategoryService, Location],
+    beforeEach(inject([SiteService, ActivatedRoute, Router, CategoryService, Location, PublisherAccountService],
         (
             siteService: SiteService,
             route: ActivatedRoute,
             router: Router,
             categoryService: CategoryService,
-            location: Location) => {
-            underTest = new SocialMediaAccountEditorComponent(siteService, route, router, categoryService, location);
+            location: Location,
+            publisherAccountService: PublisherAccountService) => {
+            underTest = new SocialMediaAccountEditorComponent(siteService, route, router, categoryService, location, publisherAccountService);
         }));
 
     it('Method ngOnInit SHOULD set correct values WHEN called', () => {

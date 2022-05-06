@@ -1,10 +1,10 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from "@angular/router";
-import { PublisherAccountService, SiteService } from 'src/app/shared/services';
-import { ItemGroup, Site } from 'src/app/shared/models';
+import { SiteService } from 'src/app/shared/services';
 import { Observable } from 'rxjs';
 import { AddMoreAccountComponent } from 'src/app/dashboard/onboarding-question/first-question';
 import { socialMediaType } from 'src/app/shared/constants/social-media-type';
+import { Site } from 'src/app/shared/models/account-settings/site.model';
 
 class MockRouter {
     navigate(): void { }
@@ -17,15 +17,9 @@ class MockSiteService {
     }
 };
 
-class MockPublisherAccountService {
-    updateAccountInformation(): Observable<any> { return null };
-    updateQuestionProcess(): Observable<any> { return null };
-};
-
 describe('AddMoreAccountComponent', () => {
     let underTest: AddMoreAccountComponent;
     let mockRouter = new MockRouter();
-    const mockPublisherAccountService = new MockPublisherAccountService();
     const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
@@ -35,19 +29,17 @@ describe('AddMoreAccountComponent', () => {
 
         TestBed.configureTestingModule({
             providers: [
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
-    beforeEach(inject([PublisherAccountService, SiteService, Router],
+    beforeEach(inject([SiteService, Router],
         (
-            publisherAccountService: PublisherAccountService,
             siteService: SiteService,
             router: Router) => {
-            underTest = new AddMoreAccountComponent(publisherAccountService, siteService, router);
+            underTest = new AddMoreAccountComponent(siteService, router);
         }));
 
         it('Method findSites SHOULD set correct site data WHEN called', () => {
@@ -81,18 +73,11 @@ describe('AddMoreAccountComponent', () => {
             expect(actual).toEqual(expected);
         });
 
-        it( 'Method next SHOULD work correctly WHEN called', () => {
-            // given
-            spyOn( underTest, 'showLoader' ).and.stub();
-            spyOn( underTest, 'hideLoader' ).and.stub();
-            spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.of( true ) );
-    
+        it( 'Method next SHOULD redirect to correct url WHEN called', () => {
             // when 
             underTest.next();
     
             // then
-            expect( underTest.showLoader ).toHaveBeenCalled();
-            expect( underTest.hideLoader ).toHaveBeenCalled();
             expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/onboarding-question/second-question']);
         });
 

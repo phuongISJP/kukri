@@ -3,6 +3,8 @@ import { Router } from '@angular/router';
 import {
   Item,
   ItemGroup,
+  OnboardingQuestionProgresses,
+  PublisherAccountService,
   Site,
   SiteService,
   siteTypes,
@@ -34,7 +36,8 @@ export class CommonComponent implements OnInit {
 
   constructor(protected siteService: SiteService,
     protected router: Router,
-    protected location: Location) {
+    protected location: Location,
+    protected publisherAccountService: PublisherAccountService) {
   }
 
   ngOnInit() {
@@ -76,7 +79,15 @@ export class CommonComponent implements OnInit {
       (updatedSite: Site) => {
         if (updatedSite && updatedSite.id > 0) {
           if (this.isOnboardingQuestion) {
-            this.router.navigate(['/dashboard/onboarding-question/first-question/add-more-account']);
+            this.publisherAccountService.updateQuestionProcess(OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE).subscribe(questionRes => {
+              if (questionRes) {
+                this.router.navigate(['/dashboard/onboarding-question/first-question/add-more-account']);
+              }
+            },
+            error => {
+              this.isFailed = true;
+              this.isLoading = false;
+            })
           } else if (this.isNew) {
             this.location.back();
           } else {

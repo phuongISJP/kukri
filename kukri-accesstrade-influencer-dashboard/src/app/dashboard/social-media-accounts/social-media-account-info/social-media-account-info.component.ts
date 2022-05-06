@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { Site, SiteService, siteStatus } from 'src/app/shared';
+import { PublisherAccountService, Site, SiteService, siteStatus } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 import { Location } from '@angular/common';
 
@@ -16,8 +16,9 @@ export class SocialMediaAccountInfoComponent extends CommonComponent {
 
   constructor(protected siteService: SiteService,
     protected router: Router,
-    protected location: Location) {
-    super(siteService, router, location);
+    protected location: Location,
+    protected publisherAccountService: PublisherAccountService) {
+    super(siteService, router, location, publisherAccountService);
   }
   ngOnInit() {
     this.findSites();
