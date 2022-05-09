@@ -388,8 +388,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 if ( referralCampaignId != defaultReferralCampaignId ) {
                         for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
                             if ( this.campaignsForSelector[i].value === referralCampaignId ) {
-                                this.selectedCampaigns = [this.campaignsForSelector[i]];
-                                this.conditions.selectedCampaigns = [this.campaignsForSelector[i]];
+                                this.selectedCampaign = this.campaignsForSelector[i];
+                                this.conditions.selectedCampaignId = Number(this.selectedCampaign.value);
+                                this.conditions.selectedCampaignName = this.selectedCampaign.name;
                             }
                         }
                     }
