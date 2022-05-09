@@ -16,6 +16,7 @@ export class SiteReportConditionsForDownload {
     public conversionStatuses: string[];
     public publisherAgencyId: number;
     public publisherType: string;
+    public isPendingForMerchantPayment: boolean;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

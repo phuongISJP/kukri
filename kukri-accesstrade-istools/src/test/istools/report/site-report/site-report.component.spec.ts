@@ -30,10 +30,12 @@ import {
     SiteReportItem,
     SiteService,
     EmailService,
-    PermissionService
+    PermissionService,
+    conversionStatus
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { SiteReportComponent } from "../../../../app/istools/report/site-report/site-report.component";
+import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 
 class MockDateRangePickerService {
 }
@@ -117,7 +119,9 @@ class MockPublisherAgencyService {
 };
 
 class MockCountryService {
-
+    getPendingForMerchantPayment(): Observable<PendingForMerchantPaymentConfiguration[]>{
+        return null;
+    }
 }
 
 class MockEmailService {
@@ -178,7 +182,7 @@ describe('SiteReportComponent Test', () => {
     beforeEach( inject( [ DateRangePickerService, MomentService, LocalizationService,
             FileService, CheckboxFilterPipe,
             MerchantAccountService, PublisherAccountService,
-            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, CountryService, EmailService, PermissionService ],
+            CampaignService, SiteService, ReportService, GoogleChartsService, CategoryService, CheckboxService, ItemValuesPipe, PublisherAgencyService, CountryService, EmailService, PermissionService ],
         ( dateRangePickerService: DateRangePickerService, momentService: MomentService, localizationService: LocalizationService,
           fileService: FileService, checkboxFilterPipe: CheckboxFilterPipe,
           merchantAccountService: MerchantAccountService, publisherAccountService: PublisherAccountService,
@@ -222,13 +226,13 @@ describe('SiteReportComponent Test', () => {
       spyOn( underTest, 'getActiveCountriesAndSetDefaultSelectedCountryCode' ).and.stub();
       spyOn( underTest, 'initConditions' ).and.stub();
       spyOn( underTest, 'initDateRangePicker' ).and.stub();
-      spyOn( mockCheckboxService, 'initCheckboxes' ).and.returnValue( checkboxes );
       spyOn( underTest, 'loadNonEmptySiteTypes' ).and.stub();
       spyOn( underTest, 'loadCategories' ).and.stub();
       spyOn( underTest, 'loadCampaignTypes' ).and.stub();
       spyOn( underTest, 'loadCampaignStatuses' ).and.stub();
       spyOn( underTest, 'loadPublisherAgency' ).and.stub();
       spyOn( underTest, 'enablePublisherType' ).and.stub();
+      spyOn( underTest, 'initConversionStatuses').and.stub();
 
       // when
       underTest.ngOnInit();
@@ -241,11 +245,10 @@ describe('SiteReportComponent Test', () => {
       expect( underTest.loadCategories ).toHaveBeenCalled();
       expect( underTest.loadCampaignTypes ).toHaveBeenCalled();
       expect( underTest.loadCampaignStatuses ).toHaveBeenCalled();
-      expect( mockCheckboxService.initCheckboxes ).toHaveBeenCalledTimes( 1 );
-      expect( underTest.conversionStatuses ).toEqual( checkboxes );
       expect( underTest.loadPublisherAgency ).toHaveBeenCalled();
       expect( underTest.selectedPublisherAgency).toEqual( notSelectedItem );
       expect( underTest.enablePublisherType ).toHaveBeenCalled();
+      expect( underTest.initConversionStatuses ).toHaveBeenCalled();
   });
 
   it('Method setTablePageSize SHOULD set correct data WHEN called', () => {

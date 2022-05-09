@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { ItemGroup } from '../../../../../app/shared/models/common';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ItemGroup, Item } from '../../../../../app/shared/models/common';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
@@ -22,7 +22,9 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { localStorageName, defaultPeriodForDailyReport } from "../../../../../app/shared/";
+import { AuthService, conversionStatus, Email, localStorageName, periodBase, PopupConfiguration, defaultPeriodForDailyReport } from "../../../../../app/shared/";
+import { Response, ResponseOptions } from "@angular/http";
+
 
 class MockCreativeService {
 
@@ -55,7 +57,6 @@ class MockMomentService {
     getEndDateOfMonthByGivenDate() {
 
     }
-
     getDateDaysBefore() {
     }
 
@@ -78,15 +79,17 @@ class MockReportService {
 }
 
 class MockLocalizationService {
-
-}
+    localizeWithParameters(localizationString: string, parameters = {} ): Observable<string> {
+        return Observable.of( "" );
+    }
+};
 
 class MockFileService {
 
 }
 
 class MockCountryService {
-
+    isPendingFormerchantPayment(){}
 }
 
 class MockSiteService {
@@ -101,12 +104,32 @@ class MockReferralService {
     }
 }
 
+class MockActivatedRoute {
+
+}
+
 class MockPublisherAccountService{
     getCurrency(): Observable<string> {
         return null;
     }
+    isAccountActivated(): Observable<boolean> {
+        return Observable.of( false );
+    }
+
+    getEmail(): Observable<String> {
+        return Observable.of( "" );
+    }
 }
 
+class MockRouter {
+    
+}
+
+class MockAuthService {
+    resendActivationLinkByEmail( email:Email ) : Observable<number> {
+        return Observable.of( null );
+    }
+};
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -121,6 +144,8 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
+    let mockAuthService: MockAuthService = new MockAuthService();
+    let mockRouter = new MockRouter();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -136,13 +161,15 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: FileService, useValue: mockFileService },
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: AuthService, useValue: mockAuthService },
                 { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }},
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, ActivatedRoute],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, Router],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -155,7 +182,9 @@ describe( 'Test ConversionReportComponent: ', () => {
           fileService: FileService,
           countryService: CountryService,
           publisherAccountService: PublisherAccountService,
-          activatedRoute: ActivatedRoute
+          authService: AuthService,
+          activatedRoute: ActivatedRoute,
+          router: Router,
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -169,7 +198,9 @@ describe( 'Test ConversionReportComponent: ', () => {
                 fileService,
                 countryService,
                 publisherAccountService,
-                activatedRoute );
+                authService,
+                activatedRoute,
+                router );
         } ) );
 
     it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
@@ -414,9 +445,8 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
-        expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
-        expect( underTest.conditions.selectedCampaignId ).toBe( campaignId );
-        expect( underTest.conditions.selectedCampaignName ).toBe( campaignName );
+        expect( underTest.selectedCampaigns ).toEqual( [underTest.campaignsForSelector[0]] );
+        expect( underTest.conditions.selectedCampaigns ).toEqual( [underTest.campaignsForSelector[0]] );
     });
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
@@ -525,7 +555,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
     });
 
-    it('Method initConditions SHOULD set correct value WHEN called', () => {
+    it( 'Method initConditions SHOULD set correct value WHEN called', () => {
         // given
         const fromDate = '2020-01-18';
         const toDate = '2020-01-19';
@@ -544,6 +574,334 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
+
+    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const result = true;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+        spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
+
+        // when
+        underTest.initConversionStatus();
+
+        // then
+        expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
+        expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is confirmationDate', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
+        const result = true;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+        spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
+
+        // when
+        underTest.initConversionStatus();
+
+        // then
+        expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
+        expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country do not has approved and pending for merchant payment', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const result = false;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+        spyOn( mockCountryService, 'isPendingFormerchantPayment' ).and.returnValue( of(result) );
+
+        // when
+        underTest.initConversionStatus();
+
+        // then
+        expect( underTest.isPendingAndApprovedForMerchantPayment ).toBe( result);
+        expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method changeConversionStatusSelectorForConversionDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country has approved and pending for merchant payment', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.isPendingAndApprovedForMerchantPayment = true;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.pending),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+
+        // when
+        underTest.changeConversionStatusSelectorForConversionDate();
+
+        // then
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion status selector value WHEN confirmation date is selected and publisher country has approved and pending for merchant payment', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.isPendingAndApprovedForMerchantPayment = true;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.approvedAndPendingForMerchant),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+
+        // when
+        underTest.changeConversionStatusSelectorForConfirmationDate();
+
+        // then
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method changeConversionStatusSelectorForConfirmationDate SHOULD set conversion status selector value WHEN conversion date is selected and publisher country do not has approved and pending for merchant payment', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.isPendingAndApprovedForMerchantPayment = false;
+        const conversionStatuses = [
+            new ItemGroup(conversionStatus.all),
+            new ItemGroup(conversionStatus.approved),
+            new ItemGroup(conversionStatus.rejected)
+        ];
+
+        // when
+        underTest.changeConversionStatusSelectorForConfirmationDate();
+
+        // then
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method changeConversionStatusSelectorForPaidDate SHOULD set conversion status selector value WHEN paid date is selected', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.isPendingAndApprovedForMerchantPayment = true;
+        const conversionStatuses = [ new ItemGroup(conversionStatus.approved)];
+
+        // when
+        underTest.changeConversionStatusSelectorForPaidDate();
+
+        // then
+        expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
+    });
+
+    it( 'Method changeConversionStatusSelector SHOULD set conversion status selector value WHEN conversion date is selected', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.conversionDate;
+        spyOn( underTest, 'changeConversionStatusSelectorForConversionDate' ).and.stub();
+
+        // when
+        underTest.changeConversionStatusSelector();
+
+        // then
+        expect( underTest.changeConversionStatusSelectorForConversionDate ).toHaveBeenCalled();
+    });
+
+    it( 'Method changeConversionStatusSelector SHOULD set conversion status selector value WHEN confirmation date is selected', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.confirmationDate;
+        spyOn( underTest, 'changeConversionStatusSelectorForConfirmationDate' ).and.stub();
+        spyOn( underTest, 'changePendingStatusToAll' ).and.stub();
+
+        // when
+        underTest.changeConversionStatusSelector();
+
+        // then
+        expect( underTest.changeConversionStatusSelectorForConfirmationDate ).toHaveBeenCalled();
+        expect( underTest.changePendingStatusToAll ).toHaveBeenCalled();
+    });
+
+    it( 'Method changeConversionStatusSelector SHOULD set conversion status selector value WHEN paid Date is selected', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedPeriodBase = periodBase.paidDate;
+        spyOn( underTest, 'changeConversionStatusSelectorForPaidDate' ).and.stub();
+        spyOn( underTest, 'changeStatusToApproved' ).and.stub();
+
+        // when
+        underTest.changeConversionStatusSelector();
+
+        // then
+        expect( underTest.changeConversionStatusSelectorForPaidDate ).toHaveBeenCalled();
+        expect( underTest.changeStatusToApproved ).toHaveBeenCalled();
+    });
+
+    it( 'Method changePendingStatusToAll SHOULD set conversion status value is all WHEN conversion status is pending', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.selectedConversionStatus = conversionStatus.pending ;
+        const statusAll = conversionStatus.all
+        const result = new Item(statusAll);
+
+        // when
+        underTest.changePendingStatusToAll();
+
+        // then
+        expect( underTest.selectedConversionStatus ).toEqual(result);
+        expect( underTest.conditions.selectedConversionStatus ).toBe(statusAll);
+    });
+
+    it( 'Method changeStatusToApproved SHOULD set conversion status value is aprroved WHEN it called', () => {
+        // give
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const statusApproved = conversionStatus.approved
+        const result = new Item(statusApproved);
+
+        // when
+        underTest.changeStatusToApproved();
+
+        // then
+        expect( underTest.selectedConversionStatus ).toEqual(result);
+        expect( underTest.conditions.selectedConversionStatus ).toBe(statusApproved);
+    });
+
+    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to true and call setEmailVerificationPopupConfiguration WHEN account is not activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( false ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        underTest.checkAccountActivated();
+
+        // then
+        expect( underTest.isShowEmailVerificationPopup ).toBeTruthy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).toHaveBeenCalled();
+    });
+
+    it( "Method checkAccountActivated SHOULD set isShowEmailVerificationPopup to false and not call setEmailVerificationPopupConfiguration WHEN account is activated", () => {
+        // given
+        spyOn( mockPublisherAccountService, "isAccountActivated" ).and.returnValue( Observable.of( true ) );
+        spyOn( underTest, "setEmailVerificationPopupConfiguration" ).and.stub();
+
+        // when
+        let actual = underTest.checkAccountActivated();
+
+        // then
+        expect( actual ).toBeFalsy;
+        expect( underTest.isShowEmailVerificationPopup ).toBeFalsy();
+        expect( underTest.setEmailVerificationPopupConfiguration ).not.toHaveBeenCalled();
+    });
+
+    it( "Method setEmailVerificationPopupConfiguration SHOULD set correct popupConfiguration WHEN called", () => {
+        // given
+        underTest.emailVerificationPopupConfiguration = new PopupConfiguration;
+        const popupTitle = "Please confirm your email";
+        const popupMessage = "message";
+        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( Observable.of( popupMessage ) );
+
+        // when
+        underTest.setEmailVerificationPopupConfiguration();
+
+        // then
+        expect( underTest.emailVerificationPopupConfiguration ).not.toBeNull();
+        expect( underTest.emailVerificationPopupConfiguration.title ).toEqual( popupTitle );
+        expect( underTest.emailVerificationPopupConfiguration.actionConfirmationButtonName ).toEqual( "Resend Activation Link" );
+        expect( underTest.emailVerificationPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
+    });
+
+    it( 'Method resendActivationLinkEmail SHOULD send activation link email WHEN API call is successful', () => {
+        // given
+        const email = new Email();
+        email.email = "email";
+        underTest.emailToResend = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 200;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( underTest.isResendActivationLinkSuccess ).toBe( true );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+    } );
+
+    it( 'Method resendActivationLinkEmail SHOULD show error message WHEN api call is not successful with error code 404', () => {
+        // given
+        const email = new Email();
+        email.email = "email";
+        underTest.emailToResend = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 404;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isIncorrectEmail ).toBe( true );
+    } );
+
+    it( 'Method resendActivationLinkEmail SHOULD show error message when api call is not successful with error code 500', () => {
+        // given
+        const email = new Email();
+        email.email = "email";
+        underTest.emailToResend = email;
+        const responseMock: Response = new Response( new ResponseOptions() );
+        responseMock.status = 500;
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
+
+        // when
+        underTest.resendActivationLinkEmail();
+
+        // then
+        expect( underTest.isLoading ).toBe( false );
+        expect( mockAuthService.resendActivationLinkByEmail ).toHaveBeenCalledWith( email );
+        expect( underTest.isBadRequest ).toBe( true );
+    } );
+
+    it( 'Method setMail SHOULD set correct email WHEN API call is successful', () => {
+        // given
+        const email = 'email';
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.of( email ) );
+
+        // when
+        underTest.setEmail();
+
+        // then
+        expect( underTest.emailToResend.email ).toEqual( email );
+        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setMail SHOULD not set email WHEN error in API call', () => {
+        // given
+        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
+
+        // when
+        underTest.setEmail();
+
+        // then
+        expect( underTest.emailToResend.email ).toBeUndefined();
+        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
+    } );
 
     function createConversion( reward: number ): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();

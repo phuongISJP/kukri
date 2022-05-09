@@ -25,11 +25,8 @@ import {
     PermissionService
 } from '../../../shared/services';
 import {
-    CampaignReport,
     CampaignReportConditions,
     CampaignReportItem,
-    Checkbox,
-    GoogleTableOptions
 } from '../../../shared/models';
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { CheckboxFilterPipe, ItemValuesPipe, ItemNamesPipe } from '../../../shared/pipes';
@@ -75,7 +72,7 @@ export class CampaignReportComponent extends DateBasedReportComponent<CampaignRe
         this.enablePublisherType();
         this.initConditions();
         this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod );
-        this.conversionStatuses = this.checkboxService.initCheckboxes( this.conversionStatus );
+        this.initConversionStatuses();
     }
 
     initConditions(): void {

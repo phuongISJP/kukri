@@ -56,6 +56,7 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "アクティベーションリンクの再発行",
   "We have sent the activation link to your email address.": "指定のEメールアドレスに、アクティベーションリンクをお送りしました。",
+  "Failed to sent the activation link to your email address.": "リンクの送信に失敗しました",
  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "パートナーダッシュボード",
@@ -531,8 +532,12 @@
   "Date Type": "日付タイプ",
   "Conversion Date": "発生日",
   "Confirmation Date": "確定日",
+  "CONVERSION_DATE": "発生日",
+  "CONFIRMATION_DATE": "確定日",
+  "PAID_DATE": "支払日",
   "Conversion Status": "成果ステータス",
   "APPROVED": "承認",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "承認済み・広告主支払い待ち",
   "PENDING": "保留",
   "REJECTED": "却下",
   "Conversion": "成果",
@@ -719,7 +724,7 @@
   "Try it out": "やってみましょう",
 
   "Please confirm your email": "認証メールをご確認ください。",
-  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は、<a href='{{resendActivationPage}}'>こちら</a>をクリックして再送信してください。また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</p><p>ご質問がある場合は、<a href='{{supportPage}}'>こちら</a>をクリックしてお問い合わせください。</p>",
+  "emailVerificationMessage": "<p>引き続きACCESSTRADEをお使い頂き、成果報酬の支払いをご希望の場合メールアドレスへお送りしたメールのアクティベーションリンクをクリックしてアカウントをアクティベートする必要があります。</p><p>メールを受信されていない場合は<b>「リンクを再発行」</b>ボタンをクリックして再送信してください。</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> また、メールが受信トレイに見つからない場合は、スパムフォルダーをご確認ください。</div><p>ご質問がある？<b><u><a href='{{supportPage}}'>こちらでお問い合わせください。</a></u></b></p>",
 
   "Question": "質問",
   "How can we contact you?": "あなたへの連絡方法は？",

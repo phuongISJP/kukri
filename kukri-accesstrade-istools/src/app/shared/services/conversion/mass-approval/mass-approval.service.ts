@@ -1,6 +1,7 @@
 import { Injectable } from "@angular/core";
 import {
-    updateIdType
+    updateIdType,
+    conversionConfirmationTimeType
 } from "../../../constants/";
 import { Observable } from "rxjs";
 import { ApiService } from "../../common";
@@ -18,27 +19,29 @@ export class MassApprovalService {
      */
     updateConversionStatus( conditions: ConversionMassApprovalConditions ): Observable<boolean> {
         let conversionMassApprovalUpdate = this.createConversionMassApprovalUpdate( conditions );
-        this.createMultipleIdsParameter( conditions.selectedConversionIdType, conditions.ids, conversionMassApprovalUpdate );
+        this.createMultipleIdsParameter( conditions, conversionMassApprovalUpdate );
         return this.apiService.putDataAndExtractResult( '/v1/staff/conversion/mass-approval', conversionMassApprovalUpdate );
     }
 
     /**
-     * Create IDs parameter.
-     * @param {string} idType - conversion id type or transaction id type
-     * @param {string} ids - the ids
+     * Create IDs parameter and set confirmation date by the given confirmation time type.
+     * @param {ConversionMassApprovalConditions} conditions - criteria of the mass approval
      * @param {ConversionMassApprovalUpdate} conversionMassApprovalUpdate - the given conditions for conversion mass approval
      */
-    createMultipleIdsParameter( idType: string, ids: string, conversionMassApprovalUpdate: ConversionMassApprovalUpdate): void {
-        const formattedIds: string[] = ids.split( "\n" );
+    createMultipleIdsParameter( conditions: ConversionMassApprovalConditions, conversionMassApprovalUpdate: ConversionMassApprovalUpdate): void {
+        const formattedIds: string[] = conditions.ids.split( "\n" );
 
-        if ( ids && ids.length > 0 ) {
-            if ( idType == updateIdType.conversionId ) {
+        if ( conditions.ids && conditions.ids.length > 0 ) {
+            if ( conditions.selectedConversionIdType == updateIdType.conversionId ) {
                 conversionMassApprovalUpdate.conversionIds = this.convertConversionIdsFormat(formattedIds);
                 conversionMassApprovalUpdate.transactionIds = [];
             } else {
                 conversionMassApprovalUpdate.transactionIds = formattedIds;
                 conversionMassApprovalUpdate.conversionIds = [];
             }
+        }
+        if ( conversionConfirmationTimeType.custom == conditions.selectedConversionConfirmationTimeType ) {
+            conversionMassApprovalUpdate.confirmationDate = conditions.selectedConfirmationDate;
         }
     }
 
@@ -49,7 +52,7 @@ export class MassApprovalService {
     }
 
     createConversionMassApprovalUpdate( conditions: ConversionMassApprovalConditions ): ConversionMassApprovalUpdate {
-        return new ConversionMassApprovalUpdate( conditions.selectedCampaignId, conditions.selectedCampaignName, conditions.selectedConversionStatus, conditions.selectedConfirmationDate );
+        return new ConversionMassApprovalUpdate( conditions.selectedCampaignId, conditions.selectedCampaignName, conditions.selectedConversionStatus, conditions.selectedConversionConfirmationTimeType );
     }
 
 }

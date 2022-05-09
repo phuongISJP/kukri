@@ -56,7 +56,8 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Gửi lại link kích hoạt",
   "We have sent the activation link to your email address.": "Chúng tôi đã gửi link kích hoạt đến email mà bạn đã cung cấp.",
- 
+  "Failed to sent the activation link to your email address.": "Không gửi được link kích hoạt đến địa chỉ email của bạn",
+
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Bảng điều khiến của Publisher",
   "Email or password is not correct.": "Email hoặc mật khẩu không chính xác.",
@@ -532,8 +533,12 @@
   "Date Type": "Thời điểm",
   "Conversion Date": "Ngày phát sinh",
   "Confirmation Date": "Ngày duyệt",
+  "CONVERSION_DATE": "Ngày phát sinh",
+  "CONFIRMATION_DATE": "Ngày duyệt",
+  "PAID_DATE": "Ngày thanh toán",
   "Conversion Status": "Trạng thái Conversion",
   "APPROVED": "Đã chấp nhận",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Được duyệt và đang chờ Merchant thanh toán",
   "PENDING": "Đang chờ",
   "REJECTED": "Bị từ chối",
   "Conversion": "Conversion",
@@ -720,7 +725,7 @@
   "Try it out": "Hãy thử xem",
 
   "Please confirm your email": "Vui lòng xác thực email của bạn.",
-  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email của chúng tôi, thì hãy nhập chuột vào <a href='{{resendActivationPage}}'>đây</a> để chúng tôi gửi lại cho bạn. Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</p><p>Và nếu có bất kỳ thắc mắc gì thì hãy nhấp chuột vào <a href='{{supportPage}}'>đây</a> để có thể liên hệ với chúng tôi.</p>",
+  "emailVerificationMessage": "<p>Để có thể tiếp tục hợp tác với chúng tôi và được thanh toán đầy đủ hoa hồng cho conversion của bạn, bạn cần phải kích hoạt tài khoản của bạn bằng cách nhấp chuột vào link kích hoạt mà chúng tôi đã gửi vào địa chỉ email mà bạn dùng để đăng ký.</p><p>Nếu bạn chưa nhận được email, vui lòng bấm vào nút <b>Gửi Lại Link Kích Hoạt</b> bên dưới để gửi lại.</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> Bạn cũng nên kiểm tra hộp email spam hoặc hộp email quảng cáo nếu vẫn không nhận được email từ chúng tôi.</div><p>Bạn cần hỗ trợ? <b><u><a href='{{supportPage}}'>Liên hệ chúng tôi.</a></u></b></p>",
 
   "Question": "Câu hỏi",
   "How can we contact you?": "Làm thế nào để chúng tôi có thể liên lạc được với bạn?",

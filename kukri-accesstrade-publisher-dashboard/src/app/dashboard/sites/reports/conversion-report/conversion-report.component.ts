@@ -3,9 +3,12 @@ import {
     ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
-    ItemGroup
+    Email,
+    Item,
+    ItemGroup,
+    PopupConfiguration
 } from '../../../../shared/models';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     conversionStatus,
     defaultPeriodForDailyReport,
@@ -17,9 +20,12 @@ import {
     fixedExportHeaders,
     localStorageName,
     periodBase,
-    periodExportLocalizationNames
+    periodExportLocalizationNames,
+    ResponseStatusCodes,
+    supportPage
 } from '../../../../shared/constants';
 import {
+    AuthService,
     CampaignService,
     CountryService,
     CreativeService,
@@ -35,6 +41,10 @@ import {
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
 
+const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
+const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
+const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
+
 @Component({
     templateUrl: 'conversion-report.component.html'
 })
@@ -43,7 +53,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     conversionReports: ConversionReport[];
     conditions: ConversionReportConditions;
     periodBase = periodBase;
-    conversionStatus = conversionStatus;
     selectedConversionIndex: string = "";
     currentPageSize: number = 10;
     currentPage: number = 1;
@@ -59,7 +68,12 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     paymentDate: string = '';
     paramValue: string = '';
     isPostbackEnabled: boolean = false;
-
+    emailVerificationPopupConfiguration: PopupConfiguration;
+    isShowEmailVerificationPopup: boolean = false;
+    emailToResend = new Email();
+    isIncorrectEmail: boolean;
+    isResendActivationLinkSuccess: boolean;
+    isBadRequest: boolean;
     constructor(
             creativeService: CreativeService,
             siteService: SiteService,
@@ -73,7 +87,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             fileService: FileService,
             countryService: CountryService,
             protected publisherAccountService: PublisherAccountService,
-            private route: ActivatedRoute
+            private authService: AuthService,
+            private route: ActivatedRoute,
+            private router: Router
             ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
@@ -86,6 +102,53 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.loadZoneId();
         this.setCurrency();
         this.findReportByInvoiceAndPaymentDate();
+        this.initConversionStatus();
+        this.checkAccountActivated();
+        this.setEmail();
+    }
+
+    checkAccountActivated() {
+        this.emailVerificationPopupConfiguration = new PopupConfiguration();
+        this.publisherAccountService.isAccountActivated().subscribe(
+            ( isAccountActivated: boolean ) => {
+                this.isShowEmailVerificationPopup = !isAccountActivated;
+                if ( this.isShowEmailVerificationPopup ) {
+                    this.setEmailVerificationPopupConfiguration();
+                }
+            }
+        );
+    }
+
+    setEmailVerificationPopupConfiguration() {
+        this.emailVerificationPopupConfiguration.title = "Please confirm your email";
+        this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
+        let message: { [key: string]: string } = {};
+        message[localizationEmailVerificationSupportPageParameterName] = supportPage;
+        this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
+            ( localizedString: string ) => {
+                this.emailVerificationPopupConfiguration.messageWithInnerHtml = localizedString;
+            }
+        );
+    }
+
+    resendActivationLinkEmail() {
+        this.isLoading = true;
+        this.authService.resendActivationLinkByEmail( this.emailToResend ).subscribe(
+            success => {
+                this.isResendActivationLinkSuccess = true;
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            },
+            ( error: Response ) => {
+                if ( error.status == ResponseStatusCodes.notFound ) {
+                    this.isIncorrectEmail = true;
+                } else {
+                    this.isBadRequest = true;
+                }
+                this.isLoading = false;
+                this.isShowEmailVerificationPopup = false;
+            }
+        );
     }
 
     initConditions() {
@@ -199,13 +262,27 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     changePendingStatusToAll() {
-        if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
-            this.conditions.selectedConversionStatus = this.conversionStatus.all;
+        if ( this.conditions.selectedConversionStatus == conversionStatus.pending ) {
+            this.conditions.selectedConversionStatus = conversionStatus.all;
+            this.selectedConversionStatus = new Item(conversionStatus.all);
+        }
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+             this.changePendingStatusToAll();
+        } else if( this.conditions.selectedPeriodBase == periodBase.paidDate ){
+            this.changeConversionStatusSelectorForPaidDate();
+            this.changeStatusToApproved();
         }
     }
 
     changeStatusToApproved() {
-        this.conditions.selectedConversionStatus = this.conversionStatus.approved;
+        this.conditions.selectedConversionStatus = conversionStatus.approved;
+        this.selectedConversionStatus = new Item( conversionStatus.approved );
     }
 
     setRangePicker() {
@@ -312,9 +389,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 if ( referralCampaignId != defaultReferralCampaignId ) {
                         for ( let i = 0; i < this.campaignsForSelector.length; i++ ) {
                             if ( this.campaignsForSelector[i].value === referralCampaignId ) {
-                                this.selectedCampaign = this.campaignsForSelector[i];
-                                this.conditions.selectedCampaignId = Number(this.selectedCampaign.value);
-                                this.conditions.selectedCampaignName = this.selectedCampaign.name;
+                                this.selectedCampaigns = [this.campaignsForSelector[i]];
+                                this.conditions.selectedCampaigns = [this.campaignsForSelector[i]];
                             }
                         }
                     }
@@ -344,5 +420,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
+    }
+
+    setEmail() {
+        this.publisherAccountService.getEmail().subscribe(
+          ( email: string ) => {
+              this.emailToResend.email = email;
+          }
+        );
     }
 }

@@ -13,6 +13,7 @@ export * from './tutorial-tooltip.module';
 export * from './tutorial-base.module';
 export * from './notifications.module';
 export * from './creative-links.module';
+export * from './popup-email-verification.module';
 export * from './search-checkbox.module';
 export * from './campaigns-search.module';
 export * from './custom-creative-links.module';
