@@ -189,8 +189,8 @@
     height: 35px;
 }
 
-.h-83 {
-    height: 83%!important
+.h-calc-9rem {
+    height: calc(100vh - 9rem);
 }
 
 .ml-minus-5 {
