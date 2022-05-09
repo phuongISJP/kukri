@@ -1,15 +1,17 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs-compat/observable/forkJoin';
-import { CategoryService, Item, ItemGroup, SiteService } from 'src/app/shared';
+import { CategoryService, Item, ItemGroup, PublisherAccountService, SiteService } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
+import { Location } from '@angular/common';
 
 @Component({
+  selector: 'edit-social-account-selector',
   templateUrl: '../common/common.component.html',
   styleUrls: ['../social-media-accounts.component.css']
 })
 export class SocialMediaAccountEditorComponent extends CommonComponent {
-  submitButton = 'Update';
+  @Input() submitButton = 'Update';
   page = 'edit';
   currentSiteId: number;
   isLoading: boolean = false;
@@ -18,8 +20,10 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
     protected siteService: SiteService,
     protected route: ActivatedRoute,
     protected router: Router,
-    protected categoryService: CategoryService) {
-    super(siteService, router);
+    protected categoryService: CategoryService,
+    protected location: Location,
+    protected publisherAccountService: PublisherAccountService) {
+    super(siteService, router, location, publisherAccountService);
     this.titlePage = 'Edit Account';
   }
 
@@ -88,12 +92,14 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
   }
 
   initTotalFollowerLevels() {
-    this.totalFollowerLevels.forEach(totalFollowerLevel => {
-      if (totalFollowerLevel.level === this.totalFollowers) {
-        totalFollowerLevel.checked = true;
-      } else {
-        totalFollowerLevel.checked = false;
-      }
-    })
+    if (this.totalFollowers !== "EMPTY") {
+      this.totalFollowerLevels.forEach(totalFollowerLevel => {
+        if (totalFollowerLevel.level === this.totalFollowers) {
+          totalFollowerLevel.checked = true;
+        } else {
+          totalFollowerLevel.checked = false;
+        }
+      })
+    }
   }
 }

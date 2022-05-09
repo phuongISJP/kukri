@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Location } from '@angular/common';
 import { Router } from "@angular/router";
 import { AddAccountComponent } from 'src/app/dashboard/social-media-accounts/add-account/add-account.component';
-import { CategoryService, SiteService } from 'src/app/shared/services';
+import { CategoryService, PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { ItemGroup, Site } from 'src/app/shared/models';
 import { Observable } from 'rxjs';
 
@@ -23,12 +23,18 @@ class MockSiteService {
     getCurrentSiteId(): string { return null; };
 };
 
+class MockPublisherAccountService {
+    updateAccountInformation(): Observable<any> { return null };
+    updateQuestionProcess(): Observable<any> { return null };
+};
+
 describe('AddAccountComponent', () => {
     let underTest: AddAccountComponent;
     const mockRouter = new MockRouter();
     const mockLocation = new MockLocation();
     const mockSiteService = new MockSiteService();
     const mockCategoryService = new MockCategoryService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
     const itemName = "Beauty&Health";
     const itemValue = 1;
 
@@ -38,17 +44,20 @@ describe('AddAccountComponent', () => {
                 { provide: Location, useValue: mockLocation },
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: CategoryService, useValue: mockCategoryService }
+                { provide: CategoryService, useValue: mockCategoryService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, Router, CategoryService],
+    beforeEach(inject([SiteService, Router, CategoryService, Location, PublisherAccountService],
         (
             siteService: SiteService,
             router: Router,
-            categoryService: CategoryService) => {
-            underTest = new AddAccountComponent(siteService, router, categoryService);
+            categoryService: CategoryService,
+            location: Location,
+            publisherAccountService: PublisherAccountService) => {
+            underTest = new AddAccountComponent(siteService, router, categoryService, location, publisherAccountService);
         }));
 
     it('Method ngOnInit SHOULD set correct values WHEN called', () => {

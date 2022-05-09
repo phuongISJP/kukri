@@ -189,6 +189,10 @@
     height: 35px;
 }
 
+.h-calc-9rem {
+    height: calc(100vh - 9rem);
+}
+
 .ml-minus-5 {
     margin-left: -0.5rem;
 }

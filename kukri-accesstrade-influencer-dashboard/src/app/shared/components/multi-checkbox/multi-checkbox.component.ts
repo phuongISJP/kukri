@@ -25,15 +25,37 @@ export class MultiCheckboxComponent {
         this.countChecked = this.selectedItemGroup.length;
     }
 
-    change(selectedItem: Item<any>) {
+    change(selectedItem: Item<any>, isAll: boolean) {
         if (selectedItem.checked) {
+            if (isAll) {
+                this.searchedItemGroups.forEach(searchedItemGroup => {
+                    if (searchedItemGroup.name === selectedItem.name) {
+                        searchedItemGroup.items.forEach(element => {
+                            this.selectedItemGroup.forEach((item, index) => {
+                                if (item.name === element.name) {
+                                    this.selectedItemGroup.splice(index, 1);
+                                }
+                            });
+                            element.checked = false;
+                            element.isDisable = true;
+                        });
+                    }
+                });
+            }
             this.selectedItemGroup.push(new Item(selectedItem.name, selectedItem.value, true));
-            this.checked++;
             this.countChecked++;
         } else {
             this.selectedItemGroup.forEach((item, index) => {
                 if (item.value == selectedItem.value)
                     this.selectedItemGroup.splice(index, 1);
+            });
+            this.searchedItemGroups.forEach(searchedItemGroup => {
+                if (searchedItemGroup.name === selectedItem.name) {
+                    searchedItemGroup.items.forEach(element => {
+                        element.checked = false;
+                        element.isDisable = false;
+                    });
+                }
             });
             this.checked--;
         }
