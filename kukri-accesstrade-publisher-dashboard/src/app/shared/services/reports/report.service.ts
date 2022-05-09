@@ -157,9 +157,8 @@ export class ReportService {
             }
         }
 
-        if ( conditions.selectedCampaigns && conditions.selectedCampaigns.length > 0 ) {
-             let campaignIds: number[] = conditions.selectedCampaigns.map(item => Number(item.value));
-            parameters.push( `campaignIds=${campaignIds}` );
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            parameters.push( `campaignId=${conditions.selectedCampaignId}` );
         }
 
         if ( conditions.invoiceNumber ) {
@@ -177,8 +176,8 @@ export class ReportService {
         if ( conditions.selectedConversionStatus != conversionStatus.all ) {
             conditionsForDownload.conversionStatuses.push( conditions.selectedConversionStatus );
         }
-        if ( conditions.selectedCampaigns && conditions.selectedCampaigns.length > 0) {
-            conditionsForDownload.campaignIds.push( ...conditions.selectedCampaigns.map(campaign => Number(campaign.value)));
+        if ( conditions.selectedCampaignId && Number( conditions.selectedCampaignId ) > 0 ) {
+            conditionsForDownload.campaignIds.push( Number( conditions.selectedCampaignId ) );
         }
         if ( conditions.invoiceNumber && conditions.selectedPeriodBase == periodBase.paidDate) {
             conditionsForDownload.invoiceNumber = conditions.invoiceNumber;
