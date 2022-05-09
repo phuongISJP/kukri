@@ -36,7 +36,7 @@
                 *ngFor="let totalFollowerLevel of totalFollowerLevels; let i = index">
                 <label class="form-check-label" for="totalFollowerLevel-{{i}}">
                     <input class="ml-auto" type="radio" id="totalFollowerLevel-{{i}}" name="totalFollowers"
-                        value="{{totalFollowerLevel.level}}" [checked]="totalFollowerLevel.checked"
+                        value="{{totalFollowerLevel.level | translate }}" [checked]="totalFollowerLevel.checked"
                         (change)="changeTotalFollowers($event)">
                     <span>{{ totalFollowerLevel.rank | translate }}</span>
                     <div class="check"></div>
