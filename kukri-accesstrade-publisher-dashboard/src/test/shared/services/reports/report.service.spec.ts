@@ -131,8 +131,8 @@ describe( 'ReportService Test', () => {
         const toDate = 'toDate';
         const invoiceNo = 'InvoiceNo';
         const siteId = 123;
-        const campaigns = [new ItemGroup( 'Shopee', 1), new ItemGroup( 'Lazada', 40)];
-        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaigns, invoiceNo );
+        const campaignId = 1;
+        const conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         const conversionReportItems: ConversionReport[] = [];
         const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, 100, 2, false );
 
@@ -146,7 +146,7 @@ describe( 'ReportService Test', () => {
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&campaignIds=1,40&invoiceNumber=InvoiceNo' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&campaignId=1&invoiceNumber=InvoiceNo' );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( fromDate, zoneId );
         expect( underTest.createDateParameterForDays ).toHaveBeenCalledWith( toDate, zoneId, 1 );
     });
@@ -157,14 +157,13 @@ describe( 'ReportService Test', () => {
         const toDate = 'toDate';
         const invoiceNo = 'InvoiceNo';
         const siteId = 123;
-        const campaigns = [new ItemGroup( 'Shopee', 1), new ItemGroup( 'Lazada', 40)];
-        const campaignIds = [1, 40];
+        const campaignId = 1;
         const locale = 'en';
         const expected = 'ok';
-        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaigns, invoiceNo );
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         conditions.selectedPeriodBase = periodBase.conversionDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
-        conversionAsyncExport.campaignIds.push(...campaignIds);
+        conversionAsyncExport.campaignIds.push(campaignId);
         conversionAsyncExport.conversionStatuses.push( conversionStatus.approved );
 
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
@@ -189,15 +188,14 @@ describe( 'ReportService Test', () => {
         const toDate = 'toDate';
         const invoiceNo = 'InvoiceNo';
         const siteId = 123;
-        const campaignIds = [1, 40];
-        const campaigns = [new ItemGroup( 'Shopee', 1), new ItemGroup( 'Lazada', 40)];
+        const campaignId = 1;
         const locale = 'en';
         const expected = 'ok';
-        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaigns, invoiceNo );
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         conditions.selectedPeriodBase = periodBase.paidDate;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.invoiceNumber = invoiceNo;
-        conversionAsyncExport.campaignIds.push(...campaignIds);
+        conversionAsyncExport.campaignIds.push(campaignId);
         conversionAsyncExport.conversionStatuses.push( conversionStatus.approved );
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
@@ -252,16 +250,15 @@ describe( 'ReportService Test', () => {
         const toDate = 'toDate';
         const invoiceNo = 'InvoiceNo';
         const siteId = 123;
-        const campaignIds = [1, 40];
-        const campaigns = [new ItemGroup( 'Shopee', 1), new ItemGroup( 'Lazada', 40)];
+        const campaignId = 1;
         const locale = 'en';
         const expected = 'ok';
-        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaigns, invoiceNo );
+        let conditions: ConversionReportConditions = createConversionReportConditions( fromDate, toDate, campaignId, invoiceNo );
         conditions.selectedPeriodBase = periodBase.paidDate;
         conditions.selectedConversionStatus = conversionStatus.all;
         let conversionAsyncExport: ConversionReportAsyncExport = createConversionReportAsyncExport( '2020-01-19', '2020-01-20', siteId, conditions.selectedPeriodBase, locale );
         conversionAsyncExport.invoiceNumber = invoiceNo;
-        conversionAsyncExport.campaignIds.push(...campaignIds);
+        conversionAsyncExport.campaignIds.push(campaignId);
         
         spyOn( underTest, 'createDateForDays' ).withArgs( fromDate, zoneId ).and.returnValue( '2020-01-19' )
                                                 .withArgs( toDate, zoneId, 1 ).and.returnValue( '2020-01-20' );
@@ -307,9 +304,9 @@ describe( 'ReportService Test', () => {
         return new RefereeReportDetails( [], 1, 2, 3 );
     }
 
-    function createConversionReportConditions( fromDate: string, toDate: string, campaigns: ItemGroup[], invoiceNumber: string ): ConversionReportConditions {
+    function createConversionReportConditions( fromDate: string, toDate: string, campaignId: number, invoiceNumber: string ): ConversionReportConditions {
         const conditions: ConversionReportConditions = new ConversionReportConditions( fromDate, toDate );
-        conditions.selectedCampaigns = campaigns;
+        conditions.selectedCampaignId = campaignId;
         conditions.invoiceNumber = invoiceNumber;
         return conditions;
     }

@@ -445,8 +445,9 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
-        expect( underTest.selectedCampaigns ).toEqual( [underTest.campaignsForSelector[0]] );
-        expect( underTest.conditions.selectedCampaigns ).toEqual( [underTest.campaignsForSelector[0]] );
+        expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
+        expect( underTest.conditions.selectedCampaignId ).toBe( campaignId );
+        expect( underTest.conditions.selectedCampaignName ).toBe( campaignName );
     });
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
