@@ -82,6 +82,7 @@
 	"Length should be less than 64 chars": "Length should be less than 64 chars",
 	"View profile": "View profile",
 	"Edit profile": "Edit profile",
+	"Edit Profile": "Edit Profile",
 	"Sign out": "Sign out",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
@@ -124,10 +125,16 @@
 	"You can choose maximum 2 categories":"You can choose maximum 2 categories",
 	"You can add more social media accounts here or do it later on Account page.":"You can add more social media accounts here or do it later on Account page.",
 	"Add account": "Add account",
+	"Add Account": "Add Account",
 	"Add": "Add",
 	"Next": "Next",
 	"Social Media Accounts":"Social Media Accounts",
 	"Delete":"Delete",
 	"Delete the":"Delete the",
-	"account":"account"
+	"account":"account",
+	"Update account": "Update account",
+	"Edit account": "Edit account",
+
+	"__ACCOUNT_PROFILE__": "account-profile.component.html",
+	"Profile": "Profile"
 }
