@@ -175,6 +175,10 @@ export class ProductComponent extends BaseComponent implements OnInit {
     }
 
     onSocialMediaChanged(site : Site) {
+        this.siteId = site.id.toString();
         this.findProducts(site.id.toString());
+        if (this.canShowSuccessMessage) {
+            this.closeSuccessMessage();
+        }
     }
 }

@@ -10,12 +10,10 @@ import {
     RewardDetails,
     ShorterUrlService,
     Site,
-    SiteService,
-    socialMediaType
+    SiteService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { FileService } from "../../../app/shared/services/common/file.service";
-import { stringify } from 'querystring';
 
 class MockLocation {
     back(): void { }
@@ -353,6 +351,22 @@ describe( 'ProductComponent', () => {
         // then
         expect( message ).toBe( underTest.successMessage );
         expect( underTest.canShowSuccessMessage ).toBeTruthy();
+    });
+
+    it( 'Method onSocialMediaChanged SHOULD set correct values and call findProducts WHEN canShowSuccessMessage', () => {
+        // given
+        const site: Site = new Site( 10, 'All' );
+        underTest.canShowSuccessMessage = true;
+        spyOn( underTest, 'findProducts' ).and.stub();
+        spyOn( underTest, 'closeSuccessMessage' ).and.stub();
+
+        // when
+        underTest.onSocialMediaChanged( site );
+
+        // then
+        expect( underTest.siteId ).toEqual( site.id.toString() );
+        expect( underTest.findProducts ).toHaveBeenCalledWith( site.id.toString() );
+        expect( underTest.closeSuccessMessage ).toHaveBeenCalled();
     });
 
     function initProductDetails(): ProductDetails {
