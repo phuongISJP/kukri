@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { FaqComponent, CountryService, FaqDetails } from '../../../app';
+import { FaqComponent, CountryService, FaqDetails, LocalizationService } from '../../../app';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable } from 'rxjs';
 
@@ -11,25 +11,31 @@ class MockCountryService {
     getFaqDetails():
         Observable<FaqDetails> { return null };
 }
+class MockLocalizationService {
+    localize( message: string ): string {return null}
+}
 
 describe( 'FaqComponent Test', () => {
     let underTest: FaqComponent;
     const mockCountryService = new MockCountryService();
     const mockTranslateService = new MockTranslateService();
+    const mockLocalizationService = new MockLocalizationService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: TranslateService, useValue: mockTranslateService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
 
-    beforeEach( inject( [TranslateService, CountryService],
+    beforeEach( inject( [TranslateService, CountryService, LocalizationService],
         ( translateService: TranslateService,
-            countryService: CountryService ) => {
-            underTest = new FaqComponent( translateService, countryService );
+            countryService: CountryService,
+            localizationService: LocalizationService ) => {
+            underTest = new FaqComponent( translateService, countryService, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct data of FAQ details WHEN API call is successful', () => {
@@ -96,23 +102,25 @@ describe( 'FaqComponent Test', () => {
         underTest.setFAQTemplateKeys();
 
         // then
-        expect( underTest.FAQ[0].question ).toBe( "faqQuestion1ID" );
-        expect( underTest.FAQ[1].question ).toBe( "faqQuestion2ID" );
-        expect( underTest.FAQ[2].question ).toBe( "faqQuestion3ID" );
-        expect( underTest.FAQ[3].question ).toBe( "faqQuestion4ID" );
-        expect( underTest.FAQ[4].question ).toBe( "faqQuestion5ID" );
-        expect( underTest.FAQ[5].question ).toBe( "faqQuestion6ID" );
-        expect( underTest.FAQ[6].question ).toBe( "faqQuestion7ID" );
-        expect( underTest.FAQ[7].question ).toBe( "faqQuestion8ID" );
-        expect( underTest.FAQ[0].answer ).toBe( "faqAnswer1ID" );
-        expect( underTest.FAQ[1].answer ).toBe( "faqAnswer2ID" );
-        expect( underTest.FAQ[2].answer ).toBe( "faqAnswer3ID" );
-        expect( underTest.FAQ[3].answer ).toBe( "faqAnswer4ID" );
-        expect( underTest.FAQ[4].answer ).toBe( "faqAnswer5ID" );
-        expect( underTest.FAQ[5].answer ).toBe( "faqAnswer6ID" );
-        expect( underTest.FAQ[6].answer ).toBe( "faqAnswer7ID_SG" );
-        expect( underTest.FAQ[7].answer ).toBe( "faqAnswer8ID_SG" );
-        expect( underTest.FAQ[6].parameter ).toBe( underTest.faqDetails.minimumAmount );
-        expect( underTest.FAQ[7].parameter ).toBe( underTest.faqDetails.supportTeamEmailAddress );
+        expect( underTest.FAQ[0].question ).toBe( "faqQuestion0ID_SG" );
+        expect( underTest.FAQ[1].question ).toBe( "faqQuestion1ID" );
+        expect( underTest.FAQ[2].question ).toBe( "faqQuestion2ID" );
+        expect( underTest.FAQ[3].question ).toBe( "faqQuestion3ID" );
+        expect( underTest.FAQ[4].question ).toBe( "faqQuestion4ID" );
+        expect( underTest.FAQ[5].question ).toBe( "faqQuestion5ID" );
+        expect( underTest.FAQ[6].question ).toBe( "faqQuestion6ID" );
+        expect( underTest.FAQ[7].question ).toBe( "faqQuestion7ID" );
+        expect( underTest.FAQ[8].question ).toBe( "faqQuestion8ID" );
+        expect( underTest.FAQ[0].answer ).toBe( "faqAnswer0ID_SG" );
+        expect( underTest.FAQ[1].answer ).toBe( "faqAnswer1ID" );
+        expect( underTest.FAQ[2].answer ).toBe( "faqAnswer2ID" );
+        expect( underTest.FAQ[3].answer ).toBe( "faqAnswer3ID" );
+        expect( underTest.FAQ[4].answer ).toBe( "faqAnswer4ID" );
+        expect( underTest.FAQ[5].answer ).toBe( "faqAnswer5ID" );
+        expect( underTest.FAQ[6].answer ).toBe( "faqAnswer6ID" );
+        expect( underTest.FAQ[7].answer ).toBe( "faqAnswer7ID_SG" );
+        expect( underTest.FAQ[8].answer ).toBe( "faqAnswer8ID_SG" );
+        expect( underTest.FAQ[7].parameter ).toBe( underTest.faqDetails.minimumAmount );
+        expect( underTest.FAQ[8].parameter ).toBe( underTest.faqDetails.supportTeamEmailAddress );
     } );
 } );

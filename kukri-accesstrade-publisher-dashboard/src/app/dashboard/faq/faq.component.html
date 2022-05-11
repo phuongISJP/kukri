@@ -22,20 +22,24 @@
                                     <div class="ibox-content" id="accordion">
                                         
                                         <div class="panel panel-default" *ngFor="let faq of FAQ" >
-                                            <div class="panel-heading-accordion" data-toggle="collapse" [attr.data-target]="'#'+(faq.question)" >
-                                                <h5 class="panel-title">
-                                                    <span class="no">{{"faqQuestionSymbol" | translate }}</span>
-                                                    <span class="faq-question">
-                                                        {{ faq.question | translate}}
-                                                    </span>
-                                                </h5>
-                                            </div>
-                                            <div [attr.id]="faq.question" class="panel-collapse collapse" data-parent="#accordion">
-                                                <div class="panel-body">
-                                                    <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> <span>{{ faq.answer | translate: {"param": faq.parameter} }}</span></div>
+                                            <ng-container *ngIf="(faq | keyvalue)?.length">
+                                                <div class="panel-heading-accordion" data-toggle="collapse" [attr.data-target]="'#'+(faq.question)" >
+                                                    <h5 class="panel-title">
+                                                        <span class="no">{{"faqQuestionSymbol" | translate }}</span>
+                                                        <span class="faq-question">
+                                                            {{ faq.question | translate}}
+                                                        </span>
+                                                    </h5>
                                                 </div>
-                                            </div>
-
+                                                <div [attr.id]="faq.question" class="panel-collapse collapse" data-parent="#accordion">
+                                                    <div class="panel-body">
+                                                        <div class="faq-answer"><span class="no">{{"faqAnswerSymbol" | translate}}</span> 
+                                                            <span *ngIf="faq.answerWithInnerHtml" [innerHtml]="faq.answerWithInnerHtml"></span>
+                                                            <span *ngIf="!faq.answerWithInnerHtml">{{ faq.answer | translate: {'param': faq.parameter} }}"</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </ng-container>
                                         </div>
                                     </div>
                                 </div>

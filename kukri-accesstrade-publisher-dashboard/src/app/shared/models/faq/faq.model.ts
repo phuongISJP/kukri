@@ -5,4 +5,5 @@ export class FAQ{
     public question: string;
     public answer: string;
     public parameter: string;
+    public answerWithInnerHtml: string;
 }
