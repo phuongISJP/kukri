@@ -1,8 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { CreativeLinks } from 'src/app/shared/models';
 import { AffiliateLinksTabComponent } from 'src/app/dashboard/sites/campaigns/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
-import { Banner, CustomCreative, QuickLink } from 'src/app/shared/models';
-import { Assert } from 'src/test/assert';
 
 describe( 'AffiliateLinksTabComponent Test', () => {
     let underTest: AffiliateLinksTabComponent;
@@ -19,7 +17,7 @@ describe( 'AffiliateLinksTabComponent Test', () => {
 
     it('Method ngOnInit SHOULD call method WHEN called', () => {
         // given
-        const creative: Banner = new Banner();
+        const creative: CreativeLinks = new CreativeLinks();
         underTest.creative = creative;
         spyOn( underTest, 'createCustomCreative' ).and.stub();
 
@@ -36,7 +34,7 @@ describe( 'AffiliateLinksTabComponent Test', () => {
         const imageLink: string = 'imageLink';
         const trackingTemplate: string = 'trackingTemplate';
         const finalUrl: string = 'finalUrl';
-        const creative: Banner = new Banner();
+        const creative: CreativeLinks = new CreativeLinks();
         creative.affiliateLink = affiliateLink;
         creative.imageLink = imageLink;
         creative.isGoogleAdsUrlsVisible = true;

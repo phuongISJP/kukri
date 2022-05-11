@@ -139,3 +139,9 @@ export module customCreativeTabName{
     export const customCreative: string = 'Custom Creatives';
     export const editCreative: string = 'Edit Creatives';
 }
+
+export module creativeType {
+    export const image: number = 1;
+    export const text: number = 2;
+    export const quickLink: number = 11;
+}

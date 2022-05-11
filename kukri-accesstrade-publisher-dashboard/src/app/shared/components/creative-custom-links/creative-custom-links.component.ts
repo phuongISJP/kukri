@@ -19,7 +19,6 @@ import {
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CreativeService, GoogleChartsService, LocalizationService, SiteService } from '../../services';
 
-
 @Component( {
     selector: 'app-creative-custom-links',
     templateUrl: './creative-custom-links.component.html',

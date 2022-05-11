@@ -5,7 +5,7 @@
 </div>
 <div *ngIf="!isLoading && !isFailed" class="col-md-12">
   <div class="col-md-8 col-xs-12 mt20 creative-details-block">
-    <div class="creative-group-details creative-group-details-xs">
+    <div *ngIf="isImageCreative" class="creative-group-details creative-group-details-xs">
       <div class="creative-group-name-block">
         <div class="creative-group-name-icon">
           <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
@@ -22,10 +22,10 @@
         </div>
         <div class="creative-contents creative-contents-xs">
           <div class="creative-group-description hidden-xs">
-              <label>{{creativeGroup.description | truncatePipe : 450}}</label>
+            <label>{{creativeGroup.description | truncatePipe : 450}}</label>
           </div>
           <div class="creative-group-description visible-xs">
-              <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
+            <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
           </div>
           <div class="creative-sizes-block">
             <div class="creative-sizes-title">
@@ -41,7 +41,18 @@
       </div>
     </div>
     <div class="creative-links-tab creative-links-tab-xs">
-      <app-creative-tabs [creative]="creative" [campaignId]="campaignId"></app-creative-tabs>
+      <div *ngIf="!isImageCreative" class="creative-group-name-block">
+        <div class="creative-group-name-icon">
+          <a [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
+            <i class="ion ion-arrow-left-c back-icon" title="{{'Back to affiliate links' | translate}}"></i>
+          </a>
+        </div>
+        <div class="creative-group-name">
+          <label>{{creativeLinks.title | translate}}</label>
+        </div>
+          <hr>
+      </div>
+      <app-creative-tabs [creative]="creativeLinks" [campaignId]="campaignId"></app-creative-tabs>
     </div>
   </div>
   <div class="col-md-4 col-xs-12 pd0">
