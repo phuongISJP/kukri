@@ -12,3 +12,4 @@ export * from './search-checkbox/search-checkbox.component';
 export * from './campaigns-search/campaigns-search.component';
 export * from './custom-creative-links';
 export * from './accepted-url-format/accepted-url-format.component';
+export * from './popup-email-verification/popup-email-verification.component';

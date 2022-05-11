@@ -7,6 +7,9 @@
   border-radius: 2px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
 }
+.modal-content.width {
+  width: 432px;
+}
 .modal-backdrop {
   background: #555555;
   height: 100%;
@@ -33,6 +36,19 @@
 }
 .modal-header > .close:hover {
   opacity: 1;
+}
+.modal-header.border-bottom {
+  border-bottom: 1px solid #eeeeee;
+}
+.modal-style.width {
+  margin: auto;
+  width: 80%;
+}
+.message-alert {
+  background-color: #C4E3F3;
+  color: #2A617C;
+  font-size: 12px;
+  padding: 15px;
 }
 .modal.modalFadeInScale.in .modal-dialog,
 .modal.modalSlideIn.in .modal-dialog,
@@ -141,6 +157,13 @@
   -webkit-animation: modalRapid 0.5s forwards ease-out;
   -o-animation: modalRapid 0.5s forwards ease-out;
   animation: modalRapid 0.5s forwards ease-out;
+}
+.modal.btn-resend {
+  border: none;
+  float: left;
+  position: relative;
+  left: 25%;
+  padding: 6px 12px;
 }
 @-webkit-keyframes modalRapid {
   0% {

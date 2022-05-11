@@ -7,7 +7,7 @@ import { Assert } from 'src/test/assert';
 
 class MockCreativeService {
     listBanners( siteId: number, campaignId: number ): Observable<BannerGroup[]> {
-        return of(null);
+        return of([]);
     }
 }
 

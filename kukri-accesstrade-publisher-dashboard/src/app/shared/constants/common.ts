@@ -39,7 +39,6 @@ export module countryCodes {
 };
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
-export const resendActivationPage = '#/account-activation/resend-activation-link';
 export const supportPage = '#/dashboard/support';
 export const isTutorialActivated = "isTutorialActivated";
 export const tutorialStepName = "tutorialStep";

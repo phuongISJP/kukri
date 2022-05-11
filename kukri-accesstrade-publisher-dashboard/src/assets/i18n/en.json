@@ -56,6 +56,7 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "Resend Activation Link",
  "We have sent the activation link to your email address.": "We have sent the activation link to your email address.",
+ "Failed to sent the activation link to your email address.": "Failed to sent the activation link to your email address.",
  
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "Publisher Dashboard",
@@ -533,8 +534,12 @@
   "Date Type": "Date type",
   "Conversion Date": "Conversion Date",
   "Confirmation Date": "Confirmation Date",
+  "CONVERSION_DATE": "Conversion Date",
+  "CONFIRMATION_DATE": "Confirmation Date",
+  "PAID_DATE": "Paid Date",
   "Conversion Status": "Conversion Status",
   "APPROVED": "Approved",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "Approved and pending for merchant's payment",
   "PENDING": "Pending",
   "REJECTED": "Rejected",
   "Conversion": "Conversion",
@@ -721,8 +726,8 @@
   "Let's learn how to start step by step together": "Let's learn how to start step by step together",
   "Try it out": "Try it out",
 
-  "Please confirm your email": "Please confirm your email.",
-  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please <a href='{{resendActivationPage}}'>click here</a> to resend. We also recommend you to check your spam folder if the email can not be found in your inbox.</p><p>If you have any questions, please <a href='{{supportPage}}'>click here</a> to contact us.</p>",
+  "Please confirm your email": "Please confirm your email",
+  "emailVerificationMessage": "<p>To continue with us and get paid for your conversions, you need to verify your account by clicking the activation link in the email we sent to your email address.</p><p>If you have not received the email, please click on <b>Resend Activation Link</b> button below to resend.</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> We also recommend you to check your spam folder if the email can not be found in your inbox.</div><p>Need any support? <b><u><a href='{{supportPage}}'>Contact us</a></u></b></p>",
 
   "Question": "Question",
   "How can we contact you?": "How can we contact you?",

@@ -3,7 +3,9 @@ import {
     CustomReports,
     CustomReport,
     CustomReportConditions,
-    GoogleTableOptions
+    GoogleTableOptions,
+    ItemGroup,
+    Item
 } from '../../../../shared/models';
 import {
     customReportChartSeriesNames,
@@ -18,7 +20,8 @@ import {
     columnNameForChangeTitle,
     tablePageSizes,
     numberOfElementComparisonReportGroup,
-    periodBase
+    periodBase,
+    deviceType
 } from '../../../../shared/constants';
 import {
     ReportService,
@@ -38,7 +41,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { BaseReport } from '../../../../shared/models/reports/base-report.model';
 
 @Component( {
-    templateUrl: 'custom-report.component.html'
+    templateUrl: 'custom-report.component.html',
+    styleUrls: ['./custom-report.component.css']
 })
 
 export class CustomReportComponent extends DateBasedReportComponent {
@@ -64,7 +68,6 @@ export class CustomReportComponent extends DateBasedReportComponent {
     currentTablePageSize: number;
     customReportTableColumnNames: string[] = [];
     exportFileLocalizationNames = exportFileLocalizationNames;
-
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -83,6 +86,21 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.chartMajorAxis = reportColumnName[reportColumnName.date];
         this.chartSeriesName = reportColumnName[reportColumnName.conversions];
         this.comparisonChartSeriesName = reportColumnName[reportColumnName.clicks];
+        this.dateTypeForSelector = [
+            new ItemGroup(periodBase.conversionDate),
+            new ItemGroup(periodBase.confirmationDate)
+        ];
+        this.deviceTypeForSelector = [
+            new ItemGroup(deviceType.all),
+            new ItemGroup(deviceType.desktop),
+            new ItemGroup(deviceType.android),
+            new ItemGroup(deviceType.iphone),
+            new ItemGroup(deviceType.androidTab),
+            new ItemGroup(deviceType.ipad)
+        ];
+        this.selectedDeviceType =  new Item(deviceType.all);
+        this.selectedDateType = new Item(periodBase.conversionDate);
+        this.selectedConversionStatus = new Item(this.conversionStatus.all) ;
     }
 
     ngOnInit() {
@@ -93,6 +111,7 @@ export class CustomReportComponent extends DateBasedReportComponent {
         this.loadCampaigns();
         this.updateReportTableAndChartOnLanguageChange();
         this.loadZoneId();
+        this.initConversionStatus();
     }
 
     initConditions() {
@@ -219,6 +238,33 @@ export class CustomReportComponent extends DateBasedReportComponent {
     changePendingStatusToAll() {
         if ( this.conditions.selectedConversionStatus == this.conversionStatus.pending ) {
             this.conditions.selectedConversionStatus = this.conversionStatus.all;
+            this.selectedConversionStatus = new Item(this.conversionStatus.all);
         }
     }
+
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedConversionStatus = selectedStatus;
+        this.conditions.selectedConversionStatus = selectedStatus.name;
+    }
+    
+    onDateTypeChanged(selectedDateType : Item){
+        this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
+    }
+
+    changeConversionStatusSelector(){
+        if( this.conditions.selectedPeriodBase == periodBase.conversionDate){
+            this.changeConversionStatusSelectorForConversionDate();
+        } else if( this.conditions.selectedPeriodBase == periodBase.confirmationDate){
+            this.changeConversionStatusSelectorForConfirmationDate();
+             this.changePendingStatusToAll();
+        }
+    }
+
+    onDeviceTypeChanged(deviceType: Item){
+        this.selectedDeviceType = deviceType;
+        this.conditions.selectedDeviceType = deviceType.name;
+    }
+
 }

@@ -604,3 +604,6 @@ input.disabled-input[disabled] {
     background: none;
     cursor: pointer;
 }
+.ui-checkbox label.ui-checkbox-inline{
+  margin-bottom: 8px;
+}

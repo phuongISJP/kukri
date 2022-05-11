@@ -16,6 +16,7 @@ export class CampaignReportConditionsForDownload {
     public conversionStatuses: string[];
     public countryCode: string;
     public publisherType: string;
+    public isPendingForMerchantPayment: boolean;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

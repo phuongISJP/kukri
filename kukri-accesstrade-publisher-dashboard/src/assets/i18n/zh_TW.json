@@ -56,7 +56,8 @@
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
  "Resend Activation Link": "重送帳號啟動連結",
   "We have sent the activation link to your email address.": "我們已將帳號啟動連結寄送至您的電子信箱",
- 
+  "Failed to sent the activation link to your email address.": "無法重送帳號啟動連結",
+
   "___SIGN IN___": "sign-in.component.html",
   "Publisher Dashboard": "管理平台",
   "Email or password is not correct.": "電子信箱或密碼無效",
@@ -563,6 +564,7 @@
   "Postback Error Count": "Postback錯誤數",
   "Postback Time": "Postback日期",
   "Postback URL": "Postback網址",
+  "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "已確認 / 等待廣告商發款",
 
    "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "素材報表",
@@ -720,7 +722,7 @@
   "Try it out": "試試看",
 
   "Please confirm your email": "請確認帳戶啟動電子郵件",
-  "emailVerificationMessage": "<p>若您仍想使用ACCESSTRADE收款，請點擊我們寄送至您電子信箱的帳號啟動連結。</p><p>如果您未收到帳戶啟動電子郵件，請點擊<a href='{{resendActivationPage}}'>這裡</a>重新傳送電子郵件。如果您的電子信箱裡仍然沒有電子郵件，請確認您的垃圾郵件資料夾。</p><p>如果有其他問題，請點擊<a href='{{supportPage}}'>這裡</a>聯繫我們。</p>",
+  "emailVerificationMessage": "<p>若您仍想使用ACCESSTRADE收款，請點擊我們寄送至您電子信箱的帳號啟動連結。</p><p>如果您未收到帳戶啟動電子郵件，請輕敲建立\"<b>重送帳號啟動連結</b>\"按鈕重新傳送電子郵件。</p><div class=\"message-alert\"><i class=\"fa fa-info-circle\"></i> 如果您的電子信箱裡仍然沒有電子郵件，請確認您的垃圾郵件資料夾。</div><p>需要幫助？<b><u><a href='{{supportPage}}'>請聯繫我們。</a></u></b></p>",
 
   "Question": "問題", 
   "How can we contact you?": "怎麼聯繫您？",

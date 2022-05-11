@@ -20,6 +20,7 @@ export class ConversionReportConditionsForDownload {
     public conversionStatuses: string[];
     public countryCode: string;
     public publisherType: string;
+    public isPendingForMerchantPayment: boolean;
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

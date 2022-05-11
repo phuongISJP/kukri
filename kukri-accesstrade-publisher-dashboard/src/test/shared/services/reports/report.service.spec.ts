@@ -5,6 +5,7 @@ import {
     ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails,
+    ItemGroup,
     RefereeReport,
     RefereeReportConditions,
     RefereeReportDetails
@@ -290,7 +291,7 @@ describe( 'ReportService Test', () => {
 
     function createRefereeReportConditions( fromDate: string, toDate: string, periodBase: string, conversionStatus: string, campaignId: string, refereeType: string ): RefereeReportConditions {
         const conditions: RefereeReportConditions = new RefereeReportConditions( fromDate, toDate );
-        conditions.periodBase = periodBase;
+        conditions.selectedPeriodBase = periodBase;
         conditions.selectedConversionStatus = conversionStatus;
         conditions.selectedCampaignId = campaignId;
         conditions.refereeRegistrationFromDate = refereeRegistrationFromDate;

@@ -1,3 +1,11 @@
+.mat-tab-body-wrapper {
+    display: contents !important;
+}
+
+.mat-tab-body {
+    display: contents !important;
+}
+
 .campaign-creative-links {
     padding: 16px;
 }
