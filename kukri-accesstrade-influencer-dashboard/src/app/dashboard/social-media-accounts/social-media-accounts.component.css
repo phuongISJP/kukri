@@ -128,7 +128,3 @@ input[type=radio]:checked+span {
 .card .line:last-child{
     display: none;
 }
-
-.p-13 {
-    padding: 13px;
-}
