@@ -31,3 +31,7 @@
 .white-space-normal {
   white-space: normal !important;
 }
+
+.inner {
+  overflow-y: auto;
+}
