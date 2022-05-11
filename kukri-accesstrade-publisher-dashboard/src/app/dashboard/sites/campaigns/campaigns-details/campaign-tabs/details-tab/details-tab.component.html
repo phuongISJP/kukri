@@ -1,10 +1,10 @@
 <div class="campaign-details" [class.expand]="showFullDescription">
   <div class="details-label text-font-normal">{{"CAMPAIGN" | translate}}</div>
-  <div class="pd20">
+  <div class="pd20 full-width">
     <div class="display-flex">
       <div class="col-md-4 col-xs-6 pd0">
         <div class="details-sub-label text-font-bold">{{"Period" | translate}}</div>
-        <div class="pd4 campaing-duration text-font-normal">{{campaign.startDate ? (campaign.startDate | date) : '-' }} ~ {{campaign.endDate ? (campaign.startDate | date) : '-' }}</div>
+        <div class="pd4 campaing-duration text-font-normal">{{campaign.startDate ? (campaign.startDate | date) : '' }} {{campaign.startDate || campaign.endDate ? '~' : '-' }} {{campaign.endDate ? (campaign.endDate | date) : '' }}</div>
       </div>
       <div class="col-md-4 col-xs-6 pd0">
       <div class="campaign-details-lable-padding">
@@ -15,10 +15,12 @@
       <div class="col-md-4 col-xs-6 pd0">
       <div class="campaign-details-lable-padding categories-label">
         <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
-        <div class="pd4">
-          <li class="font-bold">{{campaign.categories | itemNames}}</li>
-          <div class="sub-categories">{{subCategories | itemNames}}</div>
+        <div  class="pd4">
+        <div *ngFor="let category of campaign.categories">
+          <li class="font-bold">{{category.name}}</li>
+          <div *ngIf="subCategories.length > 0" class="sub-categories">{{subCategories | itemNames}}</div>
         </div>
+     </div>
       </div>
       </div>
     </div>
@@ -28,7 +30,7 @@
               [class.expand]="showFullDescription"
               [innerHtml]="campaign.displayDescription"></pre></td>
         </tr>
-        <tr class="show-more-center text-font-normal">
+        <tr *ngIf="campaign.displayDescription.length > 500" class="show-more-center text-font-normal">
           <td><a href="javascript:;"
             (click)="showFullDescription = !showFullDescription">
                <div *ngIf="showFullDescription">{{"Show less" | translate}}</div>
@@ -41,48 +43,48 @@
 
 <div class="vertical-line"></div>
 
-<div *ngIf="campaignStatus!=='Terminated'" class="conversion-details">
+<div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="conversion-details">
   <div class="details-label text-font-normal">{{"CONVERSION" | translate}}</div>
-  <div class="pd20">
+  <div class="pd20 full-width">
     <div class="display-flex flex-wrap">
       <div class="col-md-6 col-xs-6 pd0">
         <div class="conversion-details-label text-font-bold">{{"Conversion Window" | translate}}</div>
         <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.conversionWindow == null ? ' - ' : campaign.conversionWindow}}</div>
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{conversionWindow}}</div>
       </div>
       <div class="col-md-6 col-xs-6 pd0">
         <div class="campaign-details-lable-padding">
           <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
           <div
-            class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.validationTerm == null ? ' - ' : campaign.validationTerm}}</div>
+            class="conversion-details-label pd4 text-font-normal height-fit-content">{{validationTerm}}</div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="pd20">
+  <div class="pd20 full-width">
   <div class="display-flex flex-wrap">
     <div class="col-md-6 col-xs-6 pd0">
       <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
       <div
-        class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.requiredAction == null ? ' - ' : campaign.requiredAction}}</div>
+        class="conversion-details-label pd4 text-font-normal height-fit-content">{{requiredAction}}</div>
     </div>
     <div class="col-md-6 col-xs-6 pd0">
       <div class="campaign-details-lable-padding">
         <div class="conversion-details-label text-font-bold">{{"Reject Condition" | translate}}</div>
         <div
-          class="conversion-details-label pd4 text-font-normal height-fit-content">{{campaign.rejectCondition == null ? ' - ' : campaign.rejectCondition}}</div>
+          class="conversion-details-label pd4 text-font-normal height-fit-content">{{rejectCondition}}</div>
       </div>
     </div>
     </div>
   </div>
 </div>
 
-<div *ngIf="campaignStatus!=='Terminated'" class="vertical-line"></div>
+<div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="vertical-line"></div>
 
-<div *ngIf="campaignStatus!=='Terminated'" class="reward-details">
+<div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="reward-details">
   <div class="details-label text-font-normal">{{"REWARD" | translate}}</div>
-  <div class="pd20">
+  <div class="pd20 full-width">
     <div>
       <div class="reward-details-label text-font-bold">{{"Rewards
         by Categories" | translate}}</div>
@@ -110,12 +112,12 @@
   </div>
 </div>
 
-<div *ngIf="campaignStatus!=='Terminated'" class="vertical-line"></div>
+<div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="vertical-line"></div>
 
-<div *ngIf="campaignStatus!=='Terminated'" class="traffic-details"
+<div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="traffic-details"
   [class.expand]="showFullCountries">
   <div class="details-label text-font-normal">{{"Traffic" | translate}}</div>
-  <div class="pd20">
+  <div class="pd20 full-width">
     <div >
       <div class ="col-md-4 col-xs-6">
         <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
@@ -123,13 +125,19 @@
           <div *ngFor="let trafficRestriction of trafficRestrictions" class="traffic-restriction-options">
             <button type="button"
               class="btn ion btn-icon-circle icon {{trafficRestriction.value | siteStatusIconClass}}"
-              title="{{trafficRestriction.value}}"></button><div class="pl6">{{trafficRestriction.name}}</div><br>
+              title="{{trafficRestriction.value}}"></button><div class="pl6">{{trafficRestriction.name| translate}}</div><br>
           </div>
           <div *ngIf="isShowBrandBiddingDetection" class="traffic-restriction-options">
           <button type="button"
             class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
             title="{{brandBiddingDetection.value}}"></button>
-          <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]" target="_blank" class="pl6"><u>{{brandBiddingDetection.name}} </u></a>
+          <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]" target="_blank" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
+          </div>
+          <div *ngIf="!isShowBrandBiddingDetection" class="traffic-restriction-options">
+          <button type="button"
+            class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
+            title="{{brandBiddingDetection.value}}"></button>
+          <a href="javascript:;" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
           </div>
         </div>
       </div>

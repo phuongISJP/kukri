@@ -1,4 +1,5 @@
 import { Item } from '../common/item.model';
+import { ItemGroup } from '../common/item-group.model';
 import { Reward } from './reward.model';
 import { HighestRewardSummaries } from './highest-reward-summaries.model';
 
@@ -7,7 +8,7 @@ export class Campaign {
     name: string;
     url: string;
     imageUrl: string;
-    categories: Item[];
+    categories: ItemGroup[];
     type: string;
     startDate: Date;
     endDate: Date;

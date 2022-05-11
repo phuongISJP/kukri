@@ -104,17 +104,11 @@
     margin-top: 8px;
     height: 36px;
     width: 100%;
-    width: -moz-available;
-    width: -webkit-fill-available;
-    width: stretch;
 }
 
 .affiliate-link-area {
     border: none;
      width: 100%;
-    width: -moz-available;
-    width: -webkit-fill-available;
-    width: stretch;
     height: 20px;
     resize: none;
     overflow: hidden;
@@ -186,6 +180,15 @@
 
 .terminated-campaign{
  padding-top: 32px;   
+}
+
+.campaign-details-block{
+    width: 100%;
+}
+
+.copy-icon {
+    font-size: 24px;
+    cursor: pointer;
 }
 
 @media screen and (max-width: 768px) {

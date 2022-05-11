@@ -239,6 +239,10 @@ u {
   height: auto;
 }
 
+.full-width{
+    width: 100%;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
