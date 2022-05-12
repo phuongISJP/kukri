@@ -5,33 +5,33 @@
             <div class="modal-style">
                 <div class="modal-header clearfix flex-center-display">
                     <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
-                    <h4 class="modal-title">{{popupConfiguration.title}}</h4>
+                    <h4 class="modal-title">{{popupConfiguration.title | translate}}</h4>
                 </div>
                 <div class="modal-body">
                     <div class="row form-group">
                         <div class="col-sm-12 text-left">
-                            <p *ngIf="popupConfiguration.message">{{popupConfiguration.message}}</p>
-                            <div *ngIf="popupConfiguration.messageWithInnerHtml" [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>
+                            <p class="word-wrap-break" *ngIf="popupConfiguration.message">{{popupConfiguration.message | translate}}</p>
+                            <div class="word-wrap-break" *ngIf="popupConfiguration.messageWithInnerHtml" [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>
                         </div>
                     </div>
                     <div class="form-group">
                         <div *ngIf="popupConfiguration.isActionConfirmationButtonLeft" class="row  text-right {{popupConfiguration.actionConfirmationButtonClass}}">
                             <div class="col-sm-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
-                                  <button class="btn {{popupConfiguration.leftButtonStyle}} rounded-circle col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName}}
+                                  <button class="btn {{popupConfiguration.leftButtonStyle}} rounded-circle col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate}}
                                   </button>
                             </div>
                             <div class="col-sm-6" *ngIf="popupConfiguration.actionCancellationButtonName">
-                                  <button class="btn btn-primary rounded-circle col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName}}
+                                  <button class="btn btn-primary rounded-circle col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate}}
                                   </button>
                             </div>
                        </div>
                        <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="row  {{popupConfiguration.actionConfirmationButtonClass}}">
                             <div class="col-6" *ngIf="popupConfiguration.actionCancellationButtonName">
-                                  <button class="btn btn-outline-secondary rounded-circle w-100 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName}}
+                                  <button class="btn btn-outline-secondary rounded-circle w-100 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionCancellationButtonName" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate}}
                                   </button>
                             </div>
                             <div class="col-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
-                                  <button class="btn btn-primary rounded-circle w-100 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName}}
+                                  <button class="btn btn-primary rounded-circle w-100 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate}}
                                   </button>
                             </div>
                        </div>

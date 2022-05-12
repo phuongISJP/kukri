@@ -1406,6 +1406,10 @@ a.disabled {
     cursor: default;
 }
 
+.word-wrap-break {
+    word-wrap: break-word;
+}
+
 router-outlet{
     position: relative;
 }
