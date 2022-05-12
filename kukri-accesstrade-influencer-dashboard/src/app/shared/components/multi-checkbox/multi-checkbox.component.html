@@ -4,10 +4,11 @@
             <div *ngIf="!itemGroup.items || itemGroup.items.length === 0">
                 <input id="itemGroup{{idx}}" type="checkbox" class="custom-control-input ml-auto"
                     [(ngModel)]="itemGroup.checked" (change)="change(itemGroup, false)" [disabled]="checked==limit && !itemGroup.checked">
-                <label class="custom-control-label d-flex" for="itemGroup{{idx}}">{{itemGroup.name}}</label>
+                <label class="custom-control-label d-flex" for="itemGroup{{idx}}">{{itemGroup.name | titlecase}}</label>
             </div>
-            <div *ngIf="itemGroup.items && itemGroup.items.length != 0" class="d-flex">
-                <div class="col-6  px-0 ">{{itemGroup.name}}</div>
+            <a *ngIf="itemGroup.items && itemGroup.items.length != 0" class="d-flex" data-toggle="collapse"
+            href="#collap-{{idx}}" role="button" aria-expanded="false" aria-controls="">
+                <div class="col-8  px-0" [class.disable-text]="checked==limit && isContainCheckedItems(itemGroup.items)">{{itemGroup.name | titlecase}}</div>
                 <div class="sub-items ellipsis text-right mr-4">
                     <ng-container *ngIf="itemGroup.checked">
                         <span class="sub-item">
@@ -25,11 +26,10 @@
                     </ng-container>
                 </div>
                 <div>
-
                     <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
-                        href="#collap-{{idx}}" role="button" aria-expanded="false" aria-controls=""></a>
+                        href="#collap-{{idx}}" role="button" aria-expanded="false" aria-controls="" [class.disable-text]="checked==limit && isContainCheckedItems(itemGroup.items)"></a>
                 </div>
-            </div>
+            </a>
             <div class="collapse" id="collap-{{idx}}">
                 <div class="all-checklist category-checklist pl-3 pb-3">
                     <div class="custom-control custom-checkbox py-2">

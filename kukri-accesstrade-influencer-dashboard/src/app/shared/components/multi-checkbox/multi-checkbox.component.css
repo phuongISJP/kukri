@@ -33,6 +33,7 @@
 .sub-item{
     flex-grow:1;
     text-align:right;
+    color: #6C757D;
 }
 .sub-items .sub-item:last-child >span{
     display: none;
@@ -77,4 +78,8 @@
     -ms-transform: rotate(180deg);
     -o-transform: rotate(180deg);
     transform: rotate(180deg);
+}
+
+.disable-text {
+    color: #7F7F7F !important;
 }

@@ -67,4 +67,10 @@ export class MultiCheckboxComponent {
     set setChecked( checked: number ) {
         this.checked = checked;
     }
+
+    isContainCheckedItems(itemGroups:Item<any>[]){
+        return !itemGroups.some((item) =>{
+            return item.checked;
+        });
+    }
 }
