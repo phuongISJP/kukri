@@ -33,7 +33,7 @@ export class CampaignsDetailsComponent {
     applyingCampaignIds: number[] = [];
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
-        private creativeService: CreativeService, private ngNavigatorShareService: NgNavigatorShareService,
+            protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
         protected router: Router) { }
 
     ngOnInit() {

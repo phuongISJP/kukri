@@ -80,6 +80,15 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         this.categoryService.getCategories()
             .subscribe( categories => {
                 this.campaignCategories = categories;
+                this.campaignCategories.forEach( campaignCategory => {
+                    console.log(campaignCategory);
+                    this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
+                        console.log(selectedCampaignCategories);
+                        if ( campaignCategory.value == selectedCampaignCategories.value ) {
+                            campaignCategory.checked = true;
+                        }
+                    })
+                });
             } );
 
         this.campaignTypes = campaignTypes;
@@ -106,6 +115,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
             this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
             this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+
 
             this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
                 .subscribe(( campaignCount : CampaignCount ) => {
@@ -151,6 +161,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
         this.selectedCampaignCategories = selectedCampaignCategories;
+        console.log(selectedCampaignCategories);
     }
 
     onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {

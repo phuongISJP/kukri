@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignsDetailsComponent } from '../campaigns-details/campaigns-details.component';
-import { CampaignService, SiteService } from '../../../../shared/services';
+import { CampaignService, SiteService, CreativeService } from '../../../../shared/services';
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 @Component( {
     selector: 'app-campaigns-details',
@@ -12,8 +13,10 @@ import { CampaignService, SiteService } from '../../../../shared/services';
 export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
     isLoading: boolean = false;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService ) { 
-        super( route, campaignService, siteService );
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
+        protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
+        protected router: Router ) {
+        super( route, campaignService, siteService, creativeService, ngNavigatorShareService, router );
     }
 
     ngOnInit() {

@@ -1,3 +1,4 @@
+<div *ngIf="!isLoading">
 <div class="col-md-12">
     <div class="panel pd10">
         <div>
@@ -56,5 +57,6 @@
     <div class="panel pd10 mh-100px">
         {{"No campaigns found at the moment." | translate}}
     </div>
+</div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>

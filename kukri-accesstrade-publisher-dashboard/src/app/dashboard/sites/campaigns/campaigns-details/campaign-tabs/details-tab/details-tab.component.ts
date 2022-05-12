@@ -59,7 +59,6 @@ export class DetailsTabComponent {
 
 
         this.campaign.deviceTypes.forEach( deviceType => {
-            console.log( deviceType );
             this.targetDevices.forEach( targetDevice => {
                 if ( deviceType == targetDevice.name ) {
                     targetDevice.value = 'APPROVED';
@@ -71,7 +70,6 @@ export class DetailsTabComponent {
             this.categoryService.getCategories()
                 .subscribe( categories => {
                     this.campaignCategories = categories;
-                    console.log(this.campaignCategories);
                     let campaignCategory = this.campaignCategories.find( campaignCategory => campaignCategory.name === this.campaign.categories[0].name );
                     if ( this.campaign.categories[0].items.length != campaignCategory.items.length ) {
                         this.subCategories = this.campaign.categories[0].items;

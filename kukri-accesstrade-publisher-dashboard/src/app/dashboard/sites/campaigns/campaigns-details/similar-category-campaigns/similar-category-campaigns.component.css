@@ -97,7 +97,6 @@
 }
 
 .reward-details-label {
-    width: 46px;
     height: 20px;
     font-size: 12px;
     margin: 16px 0px 16px 16px;
@@ -105,7 +104,6 @@
 }
 
 .reward-value {
-    width: 28px;
     height: 20px;
     margin-left: 4px;
     color: #4CAF50;
