@@ -27,7 +27,7 @@
                 </div>
                 <div>
                     <a class="collapse-btn font-md font-weight-medium ml-auto d-flex" data-toggle="collapse"
-                        href="#collap-{{idx}}" role="button" aria-expanded="false" aria-controls="" [class.disable-text]="checked==limit && isContainCheckedItems(itemGroup.items)"></a>
+                        href="#collap-{{idx}}" role="button" aria-expanded="false" aria-controls="" [class.disable-text]="checked==limit && !itemGroup.checked && !isContainCheckedItems(itemGroup.items)"></a>
                 </div>
             </a>
             <div class="collapse" id="collap-{{idx}}">
