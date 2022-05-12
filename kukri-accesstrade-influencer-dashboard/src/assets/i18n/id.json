@@ -30,7 +30,7 @@
 	"Home": "Beranda",
 	"Search": "Pencarian",
 	"Report": "Laporan",
-	"Account": "Profil",
+	"Account": "Akun",
 
 	"__SEARCH__": "product-search.component.html",
 	"Brands": "Merek",
@@ -77,10 +77,11 @@
 	"__EDIT ACCOUNT__": "bank-account-editor.component.html",
 	"Required": "Diharuskan",
 	"Cancel": "Batal",
-	"Update": "Update",
+	"Update": "Perbarui",
 	"Length should be less than 64 chars": "Batas panjang 64 huruf",
 	"View profile": "Lihat profil",
 	"Edit profile": "Ubah profil",
+	"Edit Profile": "Ubah Profil",
 	"Sign out": "Keluar",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
@@ -110,7 +111,7 @@
 	"Finish": "Selesai",
 
 	"__ONBOARDING_QUESTION_1__": "first-question.component.html",
-	"Can we know more about your social media account?":"Can we know more about your social media account?",
+	"Can we know more about your social media account?":"Dapatkah kami mengetahui lebih banyak tentang akun media sosial Anda?",
 	"Social media account name":"Nama akun media sosial",
 	"Social media account URL":"ULR akun media sosial",
 	"Total Followers":"Jumlah pengikut",
@@ -122,11 +123,17 @@
 	"You have chosen one category":"Kamu harus memilih 1 kategori",
 	"You can choose maximum 2 categories":"Kamu dapat memilih maksimal 2 kategori",
 	"You can add more social media accounts here or do it later on Account page.":"Kamu dapat tambahkan akun media sosial di sini atau pada halaman akun nanti",
-	"Add account": "tambahkan akun",
-	"Add": "tambahkan",
-	"Next": "berikutnya",
+	"Add account": "Tambahkan akun",
+	"Add Account": "Tambahkan Akun",
+	"Add": "Tambahkan",
+	"Next": "Berikutnya",
 	"Social Media Accounts":"Akun media sosial",
 	"Delete":"Hapus",
 	"Delete the":"Hapus",
-	"account":"akun"
+	"account":"akun",
+	"Update account": "Perbarui akun",
+	"Edit account": "Ubah akun",
+
+	"__ACCOUNT_PROFILE__": "account-profile.component.html",
+	"Profile": "Profil"
 }

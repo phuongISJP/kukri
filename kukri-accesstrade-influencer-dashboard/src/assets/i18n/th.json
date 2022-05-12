@@ -108,6 +108,7 @@
 	"Length should be less than 64 chars": "ความยาวไม่น้อยกว่า 64 ตัวอักษร",
 	"View profile": "ดูประวัติ",
 	"Edit profile": "แก้ไขประวัติ",
+	"Edit Profile": "แก้ไขประวัติ",
 	"Sign out": "ออกจากระบบ",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
@@ -175,10 +176,16 @@
 	"You can choose maximum 2 categories":"คุณสามารถเลือกได้สูงสุด 2 หมวดหมู่",
 	"You can add more social media accounts here or do it later on Account page.":"คุุณสามารถเพิ่มบัญชีโซเชียลมีเดีย หรือสามารเพิ่มได้ที่หน้าบัญชี",
 	"Add account": "เพิ่ิ่มบัญชี",
+	"Add Account": "เพิ่ิ่มบัญชี",
 	"Add": "เพิ่ม",
 	"Next": "ต่อไป",
 	"Social Media Accounts":"บัญชีโซเชียลมีเดีย",
 	"Delete":"ลบ",
 	"Delete the":"ลบ",
-	"account":"บัญชี"
+	"account":"บัญชี",
+	"Update account": "อัพเดทบัญชี",
+	"Edit account": "แก้ไขบัญชี",
+
+	"__ACCOUNT_PROFILE__": "account-profile.component.html",
+	"Profile": "ประวัติ"
 }
