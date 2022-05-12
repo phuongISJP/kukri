@@ -1,5 +1,5 @@
-import { Component, Input, ViewEncapsulation  } from '@angular/core';
-import { Banner } from '../../../../../shared/models';
+import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { CreativeLinks } from '../../../../../shared/models';
 
 @Component({
   selector: 'app-creative-tabs',
@@ -9,7 +9,7 @@ import { Banner } from '../../../../../shared/models';
 })
 export class CreativeTabsComponent {
 
-    @Input() creative: Banner;
+    @Input() creative: CreativeLinks;
     @Input() campaignId: number;
 
     constructor() { }

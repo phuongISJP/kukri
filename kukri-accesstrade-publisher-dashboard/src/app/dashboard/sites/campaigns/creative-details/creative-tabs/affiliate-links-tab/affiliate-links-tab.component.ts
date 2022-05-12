@@ -6,7 +6,7 @@ import {
     SimpleChanges,
     ViewEncapsulation
 } from '@angular/core';
-import { Banner, CustomCreative } from '../../../../../../shared/models';
+import { CreativeLinks, CustomCreative } from '../../../../../../shared/models';
 
 @Component({
     selector: 'app-creative-affiliate-links-tab',
@@ -15,11 +15,10 @@ import { Banner, CustomCreative } from '../../../../../../shared/models';
     encapsulation: ViewEncapsulation.None
 })
 export class AffiliateLinksTabComponent implements OnInit, OnChanges {
-
-    @Input() creative: Banner;
+    @Input() creative: CreativeLinks;
 
     creativeBoxWidth: number;
-    creativeLinks: CustomCreative = new CustomCreative();
+    creativeLinks: CustomCreative;
 
     constructor() { }
 
@@ -33,7 +32,7 @@ export class AffiliateLinksTabComponent implements OnInit, OnChanges {
         }
     }
 
-    createCustomCreative( creative: Banner ) {
+    createCustomCreative( creative: CreativeLinks ) {
         this.creativeLinks = new CustomCreative();
         this.creativeLinks.affiliateLink = creative.affiliateLink;
         this.creativeLinks.imageLink = creative.imageLink;

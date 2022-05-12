@@ -176,9 +176,13 @@
     .creative-contents-xs {
         float: none;
     }
-    
     .creative-links-tab-xs {
         margin-right: 0;
         margin-bottom: 20px;
     }
+}
+
+hr {
+    border-bottom: 1px solid #E4E4E4;
+    margin-bottom: 0px;
 }

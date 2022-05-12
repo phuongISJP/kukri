@@ -1,6 +1,7 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import { Banner, BannerGroup, Campaign } from '../../../../../../shared/models';
 import { CreativeService, SiteService} from '../../../../../../shared/services';
+import { creativeType } from '../../../../../../shared/constants';
 
 @Component({
     selector: 'app-creatives-tab',
@@ -20,6 +21,7 @@ export class CreativesTabComponent implements OnInit {
     creativeGroupSizesForMobile: string[] = [];
     creativeImageSizeMaxLengthForMobileDisplay: number = 1;
     creativeImageSizeMaxLengthForPcDisplay: number = 10;
+    creativeTypeImage: number = creativeType.image;
 
     constructor(
         private creativeService: CreativeService,
