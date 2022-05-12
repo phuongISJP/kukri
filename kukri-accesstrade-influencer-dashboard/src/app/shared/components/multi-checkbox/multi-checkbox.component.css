@@ -83,3 +83,7 @@
 .disable-text {
     color: #7F7F7F !important;
 }
+
+a:hover {
+    color: #212529 !important;
+}

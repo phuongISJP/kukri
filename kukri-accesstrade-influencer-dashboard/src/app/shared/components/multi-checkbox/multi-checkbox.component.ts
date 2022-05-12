@@ -69,7 +69,7 @@ export class MultiCheckboxComponent {
     }
 
     isContainCheckedItems(itemGroups:Item<any>[]){
-        return !itemGroups.some((item) =>{
+        return itemGroups.some((item) =>{
             return item.checked;
         });
     }
