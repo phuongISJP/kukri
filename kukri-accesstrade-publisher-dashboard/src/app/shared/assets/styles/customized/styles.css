@@ -926,6 +926,7 @@ p .pr5 {
   .display-mobile-only {
     display: none;
   }
+}
 
 .alert-center-top{
   position: fixed;
