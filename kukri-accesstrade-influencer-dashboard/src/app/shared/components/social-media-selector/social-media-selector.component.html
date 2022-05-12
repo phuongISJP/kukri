@@ -17,17 +17,18 @@
         </span>
     </div>
     <div class="input-group-prepend dropdown dropdown-masked px-3">
-        <span class="btnToggle relative limit-text-1 white-space-normal" data-toggle="dropdown" id="cat-dropdown" role="button"
+        <span class="btnToggle relative limit-text-1 white-space-normal font-14" data-toggle="dropdown" id="cat-dropdown" role="button"
             aria-haspopup="true" aria-expanded="false">{{selectedSite?.name}}</span>
         <div class="overlay"></div>
-        <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
-            <div class="inner scrollbar scrollbar-sunny-morning thin">
+        <div class="dropdown-menu rounded-0 pt-0 full-index-1" aria-labelledby="cat-dropdown">
+            <div class="inner scrollbar scrollbar-sunny-morning thin box-shadow">
+                <hr class="w-100">
                 <div class="inner-content" *ngIf="haveAllSelector">
                     <a class="dropdown-item" [ngClass]="selectedSite?.name === 'All' ? 'active' : ''" (click)="clickAll()">All</a>
                     <hr class="w-90">
                 </div>
-                <div class="inner-content" *ngFor="let siteArray of sites | keyvalue: sortNull">
-                    <span class="dropdown-title">{{siteArray.key}}</span>
+                <div class="inner-content" *ngFor="let siteArray of sites | keyvalue: sortNull ; last as isLast">
+                    <span class="dropdown-title">{{siteArray.key | titlecase}}</span>
                     <div *ngFor="let site of siteArray.value">
                         <a class="dropdown-item active" *ngIf="(selectedSite.name === site.name) else loading"
                             (click)="switchSite(site)">{{site.name}}</a>
@@ -35,7 +36,7 @@
                             <a class="dropdown-item" (click)="switchSite(site)">{{site.name}}</a>
                         </ng-template>
                     </div>
-                    <hr class="w-90">
+                    <hr class="w-90" *ngIf="!isLast">
                 </div>
             </div>
         </div>

@@ -31,3 +31,11 @@
 .white-space-normal {
   white-space: normal !important;
 }
+
+.inner {
+  overflow-y: auto;
+}
+
+.box-shadow {
+  box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
+}
