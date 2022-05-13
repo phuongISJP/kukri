@@ -1,9 +1,9 @@
-<div class="campaign-creative-links" [class.expand]="showFullDescription">
+<div *ngIf="!isLoading" class="campaign-creative-links" [class.expand]="showFullDescription">
     <div class="creative-panel">
         <div *ngIf="quickLink" class="row">
             <label class="col-md-11 col-xs-11 d-inline-block">{{"Quick Link" | translate}}</label>
             <div class="col-md-1 col-xs-1 mb16">
-                <a [routerLink]="['/dashboard/sites/campaigns', campaign.id, campaignStatus, 'creative', creativeTypeQuickLink]" [state]=quickLink>
+                <a [routerLink]="" (click)="showDetails(creativeTypeQuickLink, quickLink)">
                     <i class="ion ion-chevron-right creative-link-icon"></i>
                 </a>
             </div>
@@ -18,7 +18,7 @@
             <div class="row">
                 <label class="col-md-11 col-xs-11 d-inline-block">{{textLink.text}}</label>
                 <div class="col-md-1 col-xs-1 mb16">
-                    <a [routerLink]="['/dashboard/sites/campaigns', campaign.id, campaignStatus, 'creative', creativeTypeText]" [state]=textLink>
+                    <a [routerLink]="" (click)="showDetails(creativeTypeText, textLink)">
                         <i class="ion ion-chevron-right creative-link-icon"></i>
                     </a>
                 </div>

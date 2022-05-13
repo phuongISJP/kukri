@@ -86,23 +86,27 @@
   <div class="details-label text-font-normal">{{"REWARD" | translate}}</div>
   <div class="pd20 full-width">
     <div>
-      <div class="reward-details-label text-font-bold">{{"Rewards
-        by Categories" | translate}}</div>
+      <div class="reward-details-label text-font-bold">{{"Rewards" | translate}}</div>
       <div>
         <pre
           class="reward-list pre-wrapped text-font-normal roboto-font"
           [class.expand]="showFullRewards"
           [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
       </div>
+      <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0 && campaign.isRewardsByCategoriesVisible">
+      <br>
+      <div class="reward-details-label text-font-bold">{{"Rewards by Categories" | translate}}</div>
       <div>
-        <div class="sub-rewards" [class.expand]="showFullRewards">
-          <div *ngFor="let subReward of subRewards">
-            <div>{{subReward }}</div>
-          </div>
+        <div [class.expand]="showFullRewards">
+          <pre
+          class="reward-list pre-wrapped text-font-normal roboto-font no-bullets sub-rewards"
+          [class.expand]="showFullRewards"
+          [innerHtml]="campaign.categoryRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
         </div>
       </div>
+      </div>
       <div class="show-more-left text-font-normal">
-      <div><a href="javascript:;"
+      <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 4 && campaign.isRewardsByCategoriesVisible" ><a href="javascript:;"
           (click)="showFullRewards = !showFullRewards">
           <div *ngIf="showFullRewards">{{"Show less" | translate}}</div>
           <div *ngIf="!showFullRewards">{{"Show More" | translate}}</div>

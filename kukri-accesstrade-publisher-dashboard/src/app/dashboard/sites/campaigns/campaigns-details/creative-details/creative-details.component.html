@@ -1,14 +1,9 @@
 <div *ngIf="!isLoading && !isFailed">
-  <div class="hidden-xs">
-    <app-campaigns-search></app-campaigns-search>
-  </div>
-</div>
-<div *ngIf="!isLoading && !isFailed" class="col-md-12">
-  <div class="col-md-8 col-xs-12 mt20 creative-details-block">
+  <div class="col-xs-12 creative-details-block">
     <div *ngIf="isImageCreative" class="creative-group-details creative-group-details-xs">
       <div class="creative-group-name-block">
         <div class="creative-group-name-icon">
-          <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
+          <a class="campaign-name-color" [routerLink]="" (click)="hideDetails(2)">
             <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
           </a>
         </div>
@@ -43,7 +38,7 @@
     <div class="creative-links-tab creative-links-tab-xs">
       <div *ngIf="!isImageCreative" class="creative-group-name-block">
         <div class="creative-group-name-icon">
-          <a [routerLink]="['/dashboard/sites/campaigns/details', campaignId, campaignStatus]">
+          <a  [routerLink]="" (click)="hideDetails(1)">
             <i class="ion ion-arrow-left-c back-icon" title="{{'Back to affiliate links' | translate}}"></i>
           </a>
         </div>
@@ -53,11 +48,6 @@
           <hr>
       </div>
       <app-creative-tabs [creative]="creativeLinks" [campaignId]="campaignId"></app-creative-tabs>
-    </div>
-  </div>
-  <div class="col-md-4 col-xs-12 pd0">
-    <div class="similar-category-campaign-list">
-      <app-similar-category-campaigns></app-similar-category-campaigns>
     </div>
   </div>
 </div>

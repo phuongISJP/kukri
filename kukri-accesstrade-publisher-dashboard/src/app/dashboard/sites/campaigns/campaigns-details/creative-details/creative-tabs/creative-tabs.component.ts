@@ -1,5 +1,5 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
-import { CreativeLinks } from '../../../../../shared/models';
+import { CreativeLinks } from '../../../../../../shared/models';
 
 @Component({
   selector: 'app-creative-tabs',

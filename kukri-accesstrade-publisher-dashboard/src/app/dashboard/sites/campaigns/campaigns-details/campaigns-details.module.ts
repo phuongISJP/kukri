@@ -12,6 +12,8 @@ import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
 import { SimilarCategoryCampaignsComponent } from './similar-category-campaigns/similar-category-campaigns.component';
 import { SimilarCategoryCampaignsModule} from './similar-category-campaigns/similar-category-campaigns.module';
+import { CreativeDetailsComponent } from './creative-details/creative-details.component';
+import { CreativeDetailsModule} from './creative-details/creative-details.module';
 
 @NgModule({
     declarations: [CampaignsDetailsComponent],
@@ -25,13 +27,15 @@ import { SimilarCategoryCampaignsModule} from './similar-category-campaigns/simi
         SearchCheckboxModule,
         CampaignsSearchModule,
         CampaignTabsModule,
-        SimilarCategoryCampaignsModule
+        SimilarCategoryCampaignsModule,
+        CreativeDetailsModule
     ],
     exports: [CampaignsDetailsComponent],
     providers: [CampaignService, NgNavigatorShareService],
     entryComponents: [
         CampaignTabsComponent,
-        SimilarCategoryCampaignsComponent
+        SimilarCategoryCampaignsComponent,
+        CreativeDetailsComponent
     ]
 })
 export class CampaignsDetailsModule { }

@@ -1,6 +1,5 @@
 import { countryCodes } from './common';
-import { ItemGroup} from '../models';
-
+import { ItemGroup, Item} from '../models';
 /**
  *  Reward types
  */
@@ -145,3 +144,11 @@ export module creativeType {
     export const text: number = 2;
     export const quickLink: number = 11;
 }
+
+export const campaignTargetDeviceTypes: Item[] = [
+    new Item( 'PC', 'REJECTED' ),
+    new Item( 'Android', 'REJECTED' ),
+    new Item( 'iPhone', 'REJECTED' ),
+    new Item( 'Android Tablet', 'REJECTED' ),
+    new Item( 'iPad', 'REJECTED' )
+];

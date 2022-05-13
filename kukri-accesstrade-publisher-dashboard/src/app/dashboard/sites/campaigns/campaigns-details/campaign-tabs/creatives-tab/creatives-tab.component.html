@@ -1,4 +1,4 @@
-<div class="creatives">
+<div *ngIf="!isLoading" class="creatives">
   <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
     <div class="creative-group-image mb16">
       <img src="{{selectedCreatives[i].imageUrl}}">
@@ -21,7 +21,7 @@
       </div>
     </div>
     <div class="mb16 icon-area">
-      <a class="campaign-name-color" [routerLink]="['/dashboard/sites/campaigns', campaign.id, campaignStatus, 'creative', creativeTypeImage]" [state]=creativeGroup>
+      <a class="campaign-name-color" [routerLink]="" (click)="showDetails(creativeTypeImage, creativeGroup)">
         <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
       </a>
     </div>

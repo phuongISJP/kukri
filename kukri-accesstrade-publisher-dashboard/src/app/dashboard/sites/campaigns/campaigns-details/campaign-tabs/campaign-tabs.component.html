@@ -1,15 +1,15 @@
-<div>
-  <mat-tab-group class="scroll" animationDuration="0ms"  [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight>
+<div *ngIf="!isLoading">
+  <mat-tab-group class="scroll" animationDuration="0ms" (selectedTabChange)="yourFn($event)" [(selectedIndex)]="selectedTab" dynamicHeight>
    <mat-tab label="{{'Details' | translate}}">
      <div class="col-md-12 col-xs-12 pd0">
-      <app-details-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-details-tab>
+      <app-details-tab [campaign]="campaign"></app-details-tab>
      </div>
    </mat-tab>
-   <div *ngIf="campaign.affiliationStatus === affiliationStatuses.approved && campaignStatus!=='Terminated'">
+   <div *ngIf="isAffiliatedCampaign && campaignStatus!=='Terminated'">
     <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
       <mat-tab label="{{'Affiliate links' | translate}}">
           <div>
-            <app-affiliate-link-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-affiliate-link-tab>
+            <app-affiliate-link-tab [campaign]="campaign" (showCreativeDetails)="showDetails($event)"></app-affiliate-link-tab>
           </div>
       </mat-tab>
     </div>
@@ -17,7 +17,7 @@
       <mat-tab label="{{'Banners' | translate}}">
         <ng-template matTabContent>
           <div class="col-md-12 col-xs-12 pd0">
-            <app-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-creatives-tab>
+            <app-creatives-tab [campaign]="campaign" (showCreativeDetails)="showDetails($event)"></app-creatives-tab>
           </div>
         </ng-template>
       </mat-tab>
@@ -26,12 +26,12 @@
       <mat-tab label="{{customCreativeTabName | translate}}">
         <ng-template matTabContent>
           <div class="col-md-12 col-xs-12 pd0">
-          <app-custom-creatives-tab [campaign]="campaign" [campaignStatus]="campaignStatus"></app-custom-creatives-tab>
+          <app-custom-creatives-tab [campaign]="campaign"></app-custom-creatives-tab>
           </div>
        </ng-template>
       </mat-tab>
     </div>
-    <div *ngIf="isProductFeedAvailable">
+    <div *ngIf="isAffiliatedCampaign && isProductFeedAvailable">
       <mat-tab label="{{'Product Feed' | translate}}">
         <ng-template matTabContent>
           <div>
@@ -43,3 +43,4 @@
     </div>
   </mat-tab-group>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

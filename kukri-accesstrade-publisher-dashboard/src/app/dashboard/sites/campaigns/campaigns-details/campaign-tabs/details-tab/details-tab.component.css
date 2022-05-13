@@ -229,7 +229,7 @@ u {
 
 .sub-rewards {
     overflow: hidden;
-    height: 88px;
+    height: 84px;
     padding-left: 20px;
      color: #777777;
 }
@@ -241,6 +241,10 @@ u {
 
 .full-width{
     width: 100%;
+}
+
+.no-bullets {
+    list-style-type: none;
 }
 
 @media screen and (max-width: 768px) {

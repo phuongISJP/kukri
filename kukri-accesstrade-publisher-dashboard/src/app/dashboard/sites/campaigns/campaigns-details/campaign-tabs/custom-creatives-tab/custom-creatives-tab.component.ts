@@ -9,7 +9,6 @@ import { Campaign } from '../../../../../../shared/models';
 export class CustomCreativesTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
-    @Input() campaignStatus: String;
     @Input() campaignTabAvailable: boolean;
 
     campaignId: number;

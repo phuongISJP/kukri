@@ -3,10 +3,9 @@ import {
     Input,
     OnChanges,
     OnInit,
-    SimpleChanges,
     ViewEncapsulation
 } from '@angular/core';
-import { CreativeLinks, CustomCreative } from '../../../../../../shared/models';
+import { CreativeLinks, CustomCreative } from '../../../../../../../shared/models';
 
 @Component({
     selector: 'app-creative-affiliate-links-tab',
@@ -26,10 +25,8 @@ export class AffiliateLinksTabComponent implements OnInit, OnChanges {
         this.createCustomCreative( this.creative );
     }
 
-    ngOnChanges( changes: SimpleChanges ) {
-        if( changes.creative ) {
-            this.createCustomCreative( changes.creative.currentValue );
-        }
+    ngOnChanges() {
+        this.createCustomCreative( this.creative )
     }
 
     createCustomCreative( creative: CreativeLinks ) {

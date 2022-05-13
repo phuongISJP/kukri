@@ -5,12 +5,10 @@ import { ClipModule } from 'ng2-clip';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
 import { BaseModule, CampaignsSearchModule, PipesModule, SearchCheckboxModule } from 'src/app/shared/modules';
-import { CampaignService } from '../../../../shared/services';
+import { CampaignService } from '../../../../../shared/services';
 import { CreativeDetailsComponent } from './creative-details.component';
 import { CreativeTabsComponent } from './creative-tabs/creative-tabs.component';
 import { CreativeTabsModule } from './creative-tabs/creative-tabs.module';
-import { SimilarCategoryCampaignsComponent } from '../campaigns-details/similar-category-campaigns/similar-category-campaigns.component';
-import { SimilarCategoryCampaignsModule} from '../campaigns-details/similar-category-campaigns/similar-category-campaigns.module';
 
 @NgModule({
     declarations: [CreativeDetailsComponent],
@@ -23,14 +21,12 @@ import { SimilarCategoryCampaignsModule} from '../campaigns-details/similar-cate
         InfiniteScrollModule,
         MatExpansionModule,
         PipesModule,
-        SearchCheckboxModule,
-        SimilarCategoryCampaignsModule
+        SearchCheckboxModule
     ],
     exports: [CreativeDetailsComponent],
     providers: [CampaignService, NgNavigatorShareService],
     entryComponents: [
-        CreativeTabsComponent,
-        SimilarCategoryCampaignsComponent
+        CreativeTabsComponent
     ]
 })
 export class CreativeDetailsModule { }

@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Campaign, Item, ItemGroup, Reward, BrandBidding } from '../../../../../../shared/models';
-import { affiliationStatus, rewardType } from '../../../../../../shared/constants';
-import { CampaignService, SiteService, LocalStorageService, CategoryService } from '../../../../../../shared/services';
+import { affiliationStatus, rewardType, campaignTargetDeviceTypes } from '../../../../../../shared/constants';
+import { CampaignService, SiteService, LocalStorageService, CategoryService, PublisherAccountService } from '../../../../../../shared/services';
 import { campaignStatus, statusType, localStorageName } from "../../../../../../shared/constants";
 import { env } from '../../../../../../../environments/environment';
 
@@ -13,21 +13,18 @@ import { env } from '../../../../../../../environments/environment';
 export class DetailsTabComponent {
 
     @Input() campaign: Campaign;
-    @Input() campaignStatus: String;
 
     noImagePath = 'assets/images/no-image.png';
     isAffiliated = false;
     quickLinkUrl: string;
     
-    currencyCode ='IDR';
+    currencyCode: string;
 
     trafficRestrictions = [];
-    targetDevices =[new Item( 'PC', 'REJECTED' ), new Item( 'Android', 'REJECTED' ),new Item( 'iPhone', 'REJECTED' ), new Item( 'Android Tablet', 'REJECTED' ),new Item( 'iPad', 'REJECTED' )];
+    targetDevices: Item[] = campaignTargetDeviceTypes;
 
-    isBrandBiddingDetectionEnabled = true;
     brandBiddingDetection = new Item( 'Brand Bidding', 'APPROVED' );
 
-    isCampaignTerminated = false;
     subCategories = [];
     subRewards = ['Sports(~2%)','Gadget(0.5%)', 'Fashion(2%)', 'Fashion1(2%)','Sports1(~2%)','Gadget1(0.5%)'];
 
@@ -45,7 +42,8 @@ export class DetailsTabComponent {
         private campaignService: CampaignService
         , private siteService: SiteService,
         private localStorageService: LocalStorageService,
-        private categoryService: CategoryService) { }
+        private categoryService: CategoryService,
+        private publisherAccountService: PublisherAccountService) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -56,7 +54,7 @@ export class DetailsTabComponent {
         this.validationTerm = this.getdisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish ); 
         this.requiredAction = this.getdisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish ); 
         this.rejectCondition = this.getdisplayLanguageValue( this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish );
-
+        this.setCurrency();
 
         this.campaign.deviceTypes.forEach( deviceType => {
             this.targetDevices.forEach( targetDevice => {
@@ -111,5 +109,13 @@ export class DetailsTabComponent {
 
     getConversionWindow(): string {
         return  !this.campaign.conversionWindow || this.campaign.conversionWindow.length === 0 ? this.defaultValue : this.campaign.conversionWindow;
+    }
+
+    setCurrency(): void {
+        this.publisherAccountService.getCurrency().subscribe(
+            ( currency: string ) => {
+                this.currencyCode = currency;
+            }
+        );
     }
 }

@@ -5,7 +5,7 @@ import { AffiliateLinksTabModule } from './affiliate-links-tab/affiliate-links-t
 import { CreativeTabsComponent } from './creative-tabs.component';
 import { CustomLinksTabComponent } from './custom-links-tab/custom-links-tab.component';
 import { CustomLinksTabModule } from './custom-links-tab/custom-links-tab.module';
-import { BaseModule, PipesModule } from '../../../../../shared/modules';
+import { BaseModule, PipesModule } from '../../../../../../shared/modules';
 
 @NgModule({
     imports: [

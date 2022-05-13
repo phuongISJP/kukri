@@ -1,7 +1,7 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit , Output, EventEmitter} from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { creativeType } from '../../../../../../shared/constants';
-import { Campaign, QuickLink, TextLink } from '../../../../../../shared/models';
+import { Campaign, QuickLink, TextLink, ShowCreative } from '../../../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../../../shared/services';
 
 @Component({
@@ -12,7 +12,7 @@ import { CreativeService, SiteService } from '../../../../../../shared/services'
 export class AffiliateLinkTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
-    @Input() campaignStatus: string;
+    @Output() showCreativeDetails = new EventEmitter();
 
     isLoading: boolean = false;
     campaignId: number;
@@ -39,5 +39,9 @@ export class AffiliateLinkTabComponent implements OnInit {
                     this.isLoading = false;
                 }
             );
+    }
+
+    showDetails( creativeType: number, creative: any ) {
+        this.showCreativeDetails.emit( new ShowCreative( this.campaignId, this.campaignStatus, creativeType, creative ) );
     }
 }

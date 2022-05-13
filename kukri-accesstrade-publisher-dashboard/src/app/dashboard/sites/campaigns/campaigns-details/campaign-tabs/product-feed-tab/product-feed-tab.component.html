@@ -1,4 +1,4 @@
-<div class="product-feed">
+<div *ngIf="!isLoading" class="product-feed">
   <alert [alertClassName]="'pre-wrapped word-break-all copy-message'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
   <div class="product-feed-title">{{"Product Feed" | translate}}</div>
   <div class="display-flex pt8">
@@ -13,3 +13,4 @@
     </div>
   </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

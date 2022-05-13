@@ -11,7 +11,6 @@ import { CampaignsDetailsModule } from './campaigns-details/campaigns-details.mo
 import { CampaignsListingModule } from './campaigns-listing/campaigns-listing.module';
 import { CampaignTabsComponent } from './campaign-tabs/campaign-tabs.component';
 import { CampaignTabsModule } from './campaign-tabs/campaign-tabs.module';
-import { CreativeDetailsModule } from './creative-details/creative-details.module';
 
 @NgModule({
     imports: [
@@ -20,7 +19,6 @@ import { CreativeDetailsModule } from './creative-details/creative-details.modul
         CampaignsListingModule,
         CampaignTabsModule,
         CommonModule,
-        CreativeDetailsModule,
         RouterModule,
         LoaderModule
     ],

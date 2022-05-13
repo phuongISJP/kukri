@@ -1,5 +1,5 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { Banner, BannerGroup, Campaign } from '../../../../../../shared/models';
+import { Component, Input, OnInit, ViewEncapsulation, Output, EventEmitter} from '@angular/core';
+import { Banner, BannerGroup, Campaign, ShowCreative } from '../../../../../../shared/models';
 import { CreativeService, SiteService} from '../../../../../../shared/services';
 import { creativeType } from '../../../../../../shared/constants';
 
@@ -12,7 +12,7 @@ import { creativeType } from '../../../../../../shared/constants';
 export class CreativesTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
-    @Input() campaignStatus: string;
+    @Output() showCreativeDetails = new EventEmitter();
 
     isLoading: boolean = false;
     creativeGroups: BannerGroup[];
@@ -67,5 +67,10 @@ export class CreativesTabComponent implements OnInit {
             }
         }
         return creativeSize;
+    }
+
+    showDetails( creativeType: number, creative: any ) {
+        console.log('showDetails 1');
+        this.showCreativeDetails.emit( new ShowCreative( this.campaign.id, this.campaignStatus, creativeType, creative ) );
     }
 }

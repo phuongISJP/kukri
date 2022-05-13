@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
 import { Item, ItemGroup, Reward } from 'src/app';
-import { Campaign, QuickLink, PopupConfiguration } from '../../../../shared/models';
+import { Campaign, QuickLink, PopupConfiguration, ShowCreative } from '../../../../shared/models';
 import { affiliationStatus, campaignTabName, rewardType } from '../../../../shared/constants';
 import { CampaignService, SiteService, CreativeService } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
@@ -16,37 +16,45 @@ export class CampaignsDetailsComponent {
 
     isLoading: boolean = false;
     isFailed: boolean = false;
-    campaign: Campaign ;
+
     noImagePath = 'assets/images/no-image.png';
-    quickLink: QuickLink;
-    quickLinkUrl: string;
+    selectedTab: number = 0;
     affiliationStatuses: any = affiliationStatus;
     datePipeDateFormat: string = 'MMM DD';
+
+    campaign: Campaign;
+    quickLink: QuickLink;
+    quickLinkUrl: string;
+
+
     originTab: string = '';
     campaignId: number;
-    campaignTab: string = '';
-    alertCopiedLink: boolean;
+
     isQuickLinkAvailable: boolean;
+
+    applyingCampaignIds: number[] = [];
+    alertCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
     readonly breakLine: string = "<br/>"
-    applyingCampaignIds: number[] = [];
 
-    similarCategory : string;
+    similarCategory: string;
     similarCategoryValue;
     campaigns: Campaign[] = [];
     similarCategoryCampaigns: Campaign[] = [];
-    indexes: number[] = [];
+
+    creative: ShowCreative;
+    isCreativeVisible: boolean;
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
-            protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
-        protected router: Router) { }
+        protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
+        protected router: Router ) { }
 
     ngOnInit() {
         this.isLoading = true;
         this.route.params.subscribe( params => {
             this.campaignId = params['id'];
-            let originListTab = params['originTab'];
+            let originListTab = params['originListTab'];
             this.originTab = originListTab ? originListTab : 'Recommended';
             if ( this.campaignId ) {
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
@@ -85,7 +93,7 @@ export class CampaignsDetailsComponent {
         });
     }
 
-    onCopyLink( isCopied: boolean ){
+    onCopyLink( isCopied: boolean ) {
         if ( isCopied ) {
             this.alertCopiedLink = !this.alertCopiedLink;
         }
@@ -96,16 +104,16 @@ export class CampaignsDetailsComponent {
             title: '',
             url: affiliateLink,
             files: []
-        } ).then(() => {
+        }).then(() => {
             return;
-        } ).catch(( error ) => {
+        }).catch(( error ) => {
             console.log( 'Error occurs while sharing in: ' + error );
-        } );
-    
+        });
+
     }
 
     confirmApplication( campaignId: number ) {
-        if ( this.applyingCampaignIds.indexOf(campaignId) === -1 ) {
+        if ( this.applyingCampaignIds.indexOf( campaignId ) === -1 ) {
             this.applyingCampaignIds.push( campaignId );
         }
         this.setPopupConfiguration();
@@ -167,5 +175,15 @@ export class CampaignsDetailsComponent {
 
     createSimilarCategoryCampaignsBy( campaigns: Campaign[] ) {
         this.similarCategoryCampaigns = campaigns.sort(() => Math.random() - 0.5 ).slice( 0, 5 );
+    }
+
+    showDetails( creative: ShowCreative ) {
+        this.isCreativeVisible = true;
+        this.creative = creative;
+    }
+
+    hideCreativeDetails( selectedTabIndex: number ) {
+        this.selectedTab = selectedTabIndex;
+        this.isCreativeVisible = false;
     }
 }
