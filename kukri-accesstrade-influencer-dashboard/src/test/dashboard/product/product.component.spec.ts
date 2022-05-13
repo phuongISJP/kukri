@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { Observable } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
@@ -8,8 +8,9 @@ import {
     CampaignService,
     ProductDetails,
     RewardDetails,
-    SiteService,
-    ShorterUrlService
+    ShorterUrlService,
+    Site,
+    SiteService
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { FileService } from "../../../app/shared/services/common/file.service";
@@ -34,15 +35,10 @@ class MockCampaignService {
 class MockActivatedRoute {
     params: Observable<Params> = null;
 };
-class MockResponse {
-    productDetails: ProductDetails;
-    constructor( productDetails: ProductDetails ) {
-        this.productDetails = productDetails;
-    }
-};
 
 class MockSiteService {
     getCurrentSiteId(): string { return null };
+    listSites(): Site[] { return null };
 };
 
 class MockNgNavigatorShareService {
@@ -107,7 +103,7 @@ describe( 'ProductComponent', () => {
             underTest = new ProductComponent( route, location, productService, campaignService, router, siteService, ngNavigatorShareService, shorterUrlService, fileService);
         }) );
 
-    it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
+    it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', fakeAsync(() => {
         // given
         const expectedProductDetails = initProductDetails();
         const reward = new RewardDetails();
@@ -134,6 +130,7 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.ngOnInit();
+        tick(50);
 
         // then
         expect( underTest.productDetails ).toEqual( expectedProductDetails );
@@ -142,7 +139,7 @@ describe( 'ProductComponent', () => {
         expect( underTest.shortedUrl ).toBe( expectedShortedUrl );
         expect( underTest.applyCampaign ).not.toHaveBeenCalled();
         expect( underTest.isECommerce ).toHaveBeenCalledWith( campaign );
-    });
+    }));
 
     it( 'Method ngOnInit SHOULD set correct product details and call applyCampaign WHEN API call is successful', () => {
         // given
@@ -198,7 +195,7 @@ describe( 'ProductComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/404']);
     });
 
-    it( 'Method applyCampaign SHOULD call hideLoader and set isAffiliated to true WHEN API call is successful', () => {
+    it( 'Method applyCampaign SHOULD call hideLoader and set isAffiliated to true WHEN API call is successful', fakeAsync(() => {
         // given
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
@@ -209,12 +206,13 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.applyCampaign(url => { });
+        tick( 50 );
 
         // then
         expect( underTest.showLoader ).toHaveBeenCalledWith();
         expect( underTest.hideLoader ).toHaveBeenCalledWith();
         expect( underTest.productDetails.isAffiliated ).toEqual(true);
-    });
+    }));
 
     it( 'Method openProductLandingUrl SHOULD navigate to landing page WHEN called', () => {
         // given
@@ -308,7 +306,7 @@ describe( 'ProductComponent', () => {
         expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
     });
 
-    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', () => {
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', fakeAsync(() => {
         // given
         underTest.productDetails = initProductDetails();
         underTest.productDetails.id = "123";
@@ -320,10 +318,11 @@ describe( 'ProductComponent', () => {
 
         // when
         underTest.downloadImage( );
+        tick(50);
 
         // then
         expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
-    });
+    }));
 
     it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
         // given
@@ -352,6 +351,22 @@ describe( 'ProductComponent', () => {
         // then
         expect( message ).toBe( underTest.successMessage );
         expect( underTest.canShowSuccessMessage ).toBeTruthy();
+    });
+
+    it( 'Method onSocialMediaChanged SHOULD set correct values and call findProducts WHEN canShowSuccessMessage', () => {
+        // given
+        const site: Site = new Site( 10, 'All' );
+        underTest.canShowSuccessMessage = true;
+        spyOn( underTest, 'findProducts' ).and.stub();
+        spyOn( underTest, 'closeSuccessMessage' ).and.stub();
+
+        // when
+        underTest.onSocialMediaChanged( site );
+
+        // then
+        expect( underTest.siteId ).toEqual( site.id.toString() );
+        expect( underTest.findProducts ).toHaveBeenCalledWith( site.id.toString() );
+        expect( underTest.closeSuccessMessage ).toHaveBeenCalled();
     });
 
     function initProductDetails(): ProductDetails {

@@ -10,6 +10,7 @@ import { Item } from "../../models"
 export class SingleSelectorComponent {
     @Input() items: Item<string>[];
     @Input() selectedItem: Item<string>;
+    @Input() placeholder: string;
     @Output() onItemChanged: EventEmitter<Item<string>> = new EventEmitter<Item<string>>();
 
     constructor() {

@@ -13,5 +13,6 @@
 	"No results for key at the moment.": "No results for {{keyword}} at the moment.",
 	"Zip Code": "郵便番号",
 	"Address": "住所（その他）",
-	"Reward drop down": "Reward"
+	"Reward drop down": "Reward",
+	"Length should be less than 64 chars": "64文字以下でご入力ください",
 }

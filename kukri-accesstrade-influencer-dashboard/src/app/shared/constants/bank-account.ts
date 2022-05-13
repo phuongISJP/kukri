@@ -4,12 +4,6 @@ import { Item} from '../models';
  *  BANK ACCOUNT 
  */
 export const bankAccountTypes: Item<number>[] = [
-    {
-        name: "CURRENT",
-        value: 1,
-    },
-    {
-        name: "SAVINGS",
-        value: 2,
-    },
+    new Item("CURRENT", 1),
+    new Item("SAVINGS", 2)
 ];

@@ -108,7 +108,7 @@
 
 
 body {
-    background-color: #00000078;
+    background-color: #fff;
     font-family: 'Roboto-regular';
     color: #212529;
 
@@ -116,7 +116,7 @@ body {
 body.active {
     overflow-y: hidden!important;
 }
-html, body, a, a:visited {
+a, a:visited {
     color: #424242
 }
 body a {
@@ -305,6 +305,9 @@ body a {
     padding-top: 4.8rem!important;
     padding-bottom: 4.8rem!important;
 }
+.mt-4rem {
+    margin-top: 4rem!important;
+}
 
 
 
@@ -353,7 +356,7 @@ body a {
 html, body {
     height: 100%;
     min-height: 100vh;
-    font-size: 15px;
+    font-size: 16px;
     line-height: 1.5;
 }
 a {
@@ -444,6 +447,7 @@ a {
     bottom: 0;
     z-index: 100;
 }
+
 .menuCont ul {
     /*max-width: 640px;*/
     color: #333;
@@ -1077,14 +1081,14 @@ input:-webkit-autofill:active {
     -webkit-box-shadow: 0 0 0 30px white inset !important;
 }
 form input {
-    background-color: transparent!important;
+    background-color: transparent;
     /*width: 100%!important;*/
     height: 100%;
-    border: none!important;
-    outline: none!important;
-    -webkit-box-shadow: none!important;
-    -moz-box-shadow: none!important;
-    box-shadow: none!important;
+    border: none;
+    outline: none;
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
 }
 
 .dropdown.dropdown-masked {
@@ -1400,4 +1404,12 @@ form input {
 a.disabled {
     pointer-events: none;
     cursor: default;
+}
+
+.word-wrap-break {
+    word-wrap: break-word;
+}
+
+router-outlet{
+    position: relative;
 }
