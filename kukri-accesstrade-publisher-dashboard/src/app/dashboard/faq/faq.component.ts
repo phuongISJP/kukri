@@ -3,7 +3,7 @@ import { env } from '../../../environments/environment';
 import { TranslateService } from '@ngx-translate/core';
 import { FAQ, FaqDetails  } from '../../shared/models';
 import { CountryService , LocalizationService} from '../../shared/services';
-import { countryCodes } from 'src/app/shared';
+import { countryCodes, faqAnswer, faqNewbie, faqQuestion } from 'src/app/shared';
 
 @Component( {
     templateUrl: 'faq.component.html'
@@ -54,18 +54,18 @@ export class FaqComponent {
             this.FAQ[i] = new FAQ();
             if (i == trainingContentIndex) {
                 if (this.hasTrainingContent(publisherCountryCode)) {
-                    this.FAQ[i].question = "faqQuestion" + (i) + countryCode + "_" + publisherCountryCode;
-                    this.FAQ[i].answer = "faqAnswer" + (i) + countryCode + "_" + publisherCountryCode;
+                    this.FAQ[i].question = faqQuestion + (i) + countryCode + "_" + faqNewbie;
+                    this.FAQ[i].answer = faqAnswer + (i) + countryCode + "_" + faqNewbie;
                     this.FAQ[i].answerWithInnerHtml = this.localizationService.localize(this.FAQ[i].answer);
                 }
             } else {
-                this.FAQ[i].question = "faqQuestion" + (i) + countryCode;
-                this.FAQ[i].answer = "faqAnswer" + (i) + countryCode;
+                this.FAQ[i].question = faqQuestion + (i) + countryCode;
+                this.FAQ[i].answer = faqAnswer + (i) + countryCode;
                 if (i == minimumAmountParamIndex) {
-                    this.FAQ[i].answer = "faqAnswer" + (i) + countryCode + "_" + publisherCountryCode;
+                    this.FAQ[i].answer = faqAnswer + (i) + countryCode + "_" + publisherCountryCode;
                     this.FAQ[i].parameter = this.faqDetails.minimumAmount;
                 } else if (i == emailParamIndex) {
-                    this.FAQ[i].answer = "faqAnswer" + (i) + countryCode + "_" + publisherCountryCode;
+                    this.FAQ[i].answer = faqAnswer + (i) + countryCode + "_" + publisherCountryCode;
                     this.FAQ[i].parameter = this.faqDetails.supportTeamEmailAddress;
                 }
             }
