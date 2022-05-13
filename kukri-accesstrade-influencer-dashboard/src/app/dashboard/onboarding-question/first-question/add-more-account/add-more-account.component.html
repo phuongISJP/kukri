@@ -1,0 +1,40 @@
+<div class="max-mob-size m-auto h-75 scrollbar" style="overflow-x: hidden">
+    <section class="card p-3">
+        <ng-container *ngFor="let site of sites">
+            <div class="social-accounts">
+                <div class="social-media-icon">
+                    <i *ngIf="site.socialMediaType !== 'OTHER'" class="fa fa-2x" [ngClass]="{
+                        'fa-facebook-square': site.socialMediaType === 'FACEBOOK',
+                        'fa-youtube': site.socialMediaType === 'YOUTUBE',
+                        'fa-line': site.socialMediaType === 'LINE',
+                        'fa-instagram-square': site.socialMediaType === 'INSTAGRAM',
+                        'fa-twitter-square': site.socialMediaType === 'TWITTER',
+                        'fa-tiktok': site.socialMediaType === 'TIKTOK',
+                        'fa-pinterest-square': site.socialMediaType === 'PINTEREST',
+                        'fa-twitch': site.socialMediaType === 'TWITCH',
+                        'fa-linkedin-square': site.socialMediaType === 'LINKEDIN'
+                    }"></i>
+                    <span class="social-media-text" *ngIf="site?.socialMediaType === 'OTHER'">
+                        {{getOtherName(site)}}
+                    </span>
+                </div>
+                <div class="ellipsis">
+                    <p class="font-size-16 mb-1">{{site.name}}</p>
+                    <span class="text-muted">{{site.url}}</span>
+                </div>
+            </div>
+            <div class="line"></div>
+        </ng-container>
+        <div class="d-flex align-items-center py-2">
+            <a (click)="redirectAddAccount()" class="ti-plus font-weight-bold font-size-16" style="color:#EF6507"><span
+                    style="font-family: 'Lato-regular';"> {{"Add account" | translate}}</span></a>
+        </div>
+    </section>
+    <p class="note">{{"You can add more social media accounts here or do it later on Account page." | translate}}</p>
+</div>
+<div class="fixed-bottom">
+    <div class="share-cont max-mob-size p-3 mx-auto">
+        <a (click)="next()" class="btn btn-block btn-primary rounded-circle">{{"Next" |
+            translate}}</a>
+    </div>
+</div>

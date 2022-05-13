@@ -1,0 +1,63 @@
+import { Component, ViewEncapsulation } from '@angular/core';
+import { BankAccount, Account, Site } from '../../../shared/models';
+import { BankAccountService, CountryService, PublisherAccountService } from '../../../shared/services';
+import { BaseComponent } from '../../../shared/components';
+import { forkJoin } from 'rxjs/observable/forkJoin';
+import { env } from 'src/environments/environment';
+
+@Component( {
+    templateUrl: 'account-info.component.html',
+    styleUrls: ['./account-info.component.css', '../../bank-account/bank-account.component.css']
+})
+
+export class AccountInfoComponent extends BaseComponent {
+    bankAccount: BankAccount;
+    account: Account; 
+    isBankAccountFullFilled: boolean = false;
+    superPointPageLink: string = '';
+    coursesLink: string = '';
+    inpageLink: string = '';
+    constructor( private bankAccountService: BankAccountService,
+                 private publisherAccountService: PublisherAccountService,
+                 private countryService: CountryService) { 
+        super();
+    }
+
+    ngOnInit() {
+        this.showLoader();
+        this.generateSuperLoginLinks();
+        forkJoin( [
+            this.publisherAccountService.getAccount(),
+            this.bankAccountService.getBankAccount()
+        ] ).subscribe(
+            ( [account, bankAccount] ) => {
+                this.account = account;
+                this.bankAccount = bankAccount;
+                this.isBankAccountFullFilled = this.isFullFilled( this.bankAccount );
+                this.hideLoader();
+            },
+            error => {
+                this.hideLoader();
+            });
+    }
+
+    isFullFilled( bankAccount: BankAccount ) {
+        return !!( bankAccount.bankName && bankAccount.branchName && bankAccount.accountType
+            && bankAccount.accountHolderName && bankAccount.accountNumber );
+    }
+
+    generateSuperLoginLinks() {
+        forkJoin( [ this.publisherAccountService.generateSingleSignOnKey(),
+                    this.countryService.getPublisherCountryCode() ] ).subscribe( data => {
+            const aes256Secret = data[0];
+            const publisherCountryCode = data[1].toLowerCase();
+            this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
+            this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+            this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${publisherCountryCode}`;
+        } );
+    }
+
+    getSuperPointPageLink() {
+        return env.superPointPageLink;
+    }
+}

@@ -1,12 +1,13 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import {
     CountryService,
     ReportService,
     MomentService,
     LatestReportComponent,
     RewardReport,
-    Payment
+    Payment,
+    SiteService
 } from '../../../../app';
 
 export class MockCountryService {
@@ -30,25 +31,31 @@ class MockMomentService {
     }
 };
 
+class MockSiteService {
+    getCurrentSiteId(): string { return '2' };
+};
+
 describe( "LatestReportComponent", () => {
     let underTest: LatestReportComponent;
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockReportService: MockReportService = new MockReportService();
     const mockMomentService: MockMomentService = new MockMomentService();
+    const mockSiteService: MockSiteService = new MockSiteService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: ReportService, useValue: mockReportService },
-                { provide: MomentService, useValue: mockMomentService }
+                { provide: MomentService, useValue: mockMomentService },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         });
     });
 
-    beforeEach( inject( [CountryService, ReportService, MomentService],
-        ( countryService: CountryService, reportService: ReportService, momentService: MomentService ) => {
-            underTest = new LatestReportComponent( countryService, reportService, momentService );
+    beforeEach( inject( [CountryService, ReportService, MomentService, SiteService],
+        ( countryService: CountryService, reportService: ReportService, momentService: MomentService, siteService: SiteService ) => {
+            underTest = new LatestReportComponent( countryService, reportService, momentService, siteService );
         }) );
 
     it( 'Method ngOnInit SHOULD set correct report data WHEN API call is successful', () => {
@@ -91,7 +98,7 @@ describe( "LatestReportComponent", () => {
         const reports = [payment1, payment2, payment3, payment4];
         const expectedToMonth = '2020-04';
         spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedToMonth );
-        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
 
         // when
         underTest.loadPayments();

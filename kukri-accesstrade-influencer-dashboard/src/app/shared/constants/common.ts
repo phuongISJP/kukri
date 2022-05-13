@@ -3,19 +3,19 @@ import { Item } from "../models/common/item.model";
 export const influencerDashboardUrl = 'https://influencer.accesstrade.global/#/';
 export const documentUrl: string = 'https://accesstrade.global/';
 export const availableLanguages: Item<string>[] = [
-    { name: "en", value: "English" },
-    { name: "id", value: "Bahasa Indonesia" },
-    { name: "ja", value: "日本語" },
-    { name: "th", value: "ภาษาไทย" },
-    { name: "vi", value: "Tiếng Việt" }
+    new Item("en", "English"),
+    new Item("id", "Bahasa Indonesia"),
+    new Item("ja", "日本語"),
+    new Item("th", "ภาษาไทย"),
+    new Item("vi", "Tiếng Việt")
 ];
 
 export const defaultLanguageByCountryCode: Item<string>[] = [
-    { name: "vn", value: "vi" },
-    { name: "th", value: "th" },
-    { name: "id", value: "id" },
-    { name: "sg", value: "en" },
-    { name: "my", value: "en" }
+    new Item("vn", "vi"),
+    new Item("th", "th"),
+    new Item("id", "id"),
+    new Item("sg", "en"),
+    new Item("my", "en")
 ];
 export const languageCodeSeparator: string = '-';
 
@@ -29,11 +29,11 @@ export module countryCodes {
 export const SCHEME_HTTP = 'http://';
 export const SCHEME_HTTPS = 'https://';
 export const availableCurrencies: Item<string>[] = [
-    { name: "MY", value: "RM" },
-    { name: "ID", value: "Rp" },
-    { name: "SG", value: "$" },
-    { name: "TH", value: "฿" },
-    { name: "VN", value: "₫" }
+    new Item("MY", "RM"),
+    new Item("ID", "Rp"),
+    new Item("SG", "$"),
+    new Item("TH", "฿"),
+    new Item("VN", "₫")
 ];
 export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';

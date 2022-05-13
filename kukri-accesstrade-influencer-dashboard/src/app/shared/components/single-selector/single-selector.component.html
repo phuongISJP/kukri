@@ -1,11 +1,17 @@
 <div class="dropdown single-selector">
-   <button type="button" class="btn-default btn-block dropdown-toggle border-radius-5 height-input-text dropdown-select-button" data-toggle="dropdown">
+   <button type="button" class="btn-default btn-block dropdown-toggle border-radius-20 height-input-text dropdown-select-button  text-left" data-toggle="dropdown">
     <span>
       <span >{{selectedItem.name | translate }} </span>
+      <ng-container *ngIf="!selectedItem.name">
+        <span class="text-muted">{{placeholder | translate }} </span>
+      </ng-container>
     </span>
     <i class="caret pull-right" role="button" tabindex="0"></i>
   </button>
   <ul class="dropdown-select-choices dropdown-menu" role="menu">
+    <div role="button" tabindex="0" hidden>
+      <a href="javascript:void(0)" class="dropdown-text" > {{ 'placeholder'| translate}} </a>
+    </div>
     <div role="button" tabindex="0" *ngFor="let item of items">
       <a href="javascript:void(0)" class="dropdown-text" (click)="select(item)" > {{item.name | translate}} </a>
     </div>

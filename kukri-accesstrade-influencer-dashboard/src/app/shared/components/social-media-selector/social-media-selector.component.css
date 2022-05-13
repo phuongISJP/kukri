@@ -1,0 +1,41 @@
+.custom-search-cont {
+  width: auto;
+  height: 2.6rem;
+  flex-grow: 0;
+  border: 1px solid #ced4da;
+}
+
+.float-right {
+  float: right;
+}
+
+.social-media-text {
+  font-family: 'Roboto-regular';
+  font-weight: bold;
+  font-size: 16px;
+  color: #EF6507;
+}
+
+.w-90 {
+  width: 90% !important;
+}
+
+.dropdown-title {
+  padding: 0.25rem 1.5rem;
+  padding-top: 0.9rem!important;
+  padding-bottom: 0.9rem!important;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.white-space-normal {
+  white-space: normal !important;
+}
+
+.inner {
+  overflow-y: auto;
+}
+
+.box-shadow {
+  box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
+}

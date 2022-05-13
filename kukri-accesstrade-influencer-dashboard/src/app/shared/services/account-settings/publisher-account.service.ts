@@ -6,6 +6,7 @@ import {
 } from '../../constants';
 import { ApiService } from '../common';
 import { Account } from '../../models';
+import { SocialNetwork } from '../../models/account-settings/social-network.model';
  
 @Injectable()
 export class PublisherAccountService {
@@ -20,5 +21,17 @@ export class PublisherAccountService {
         const userUid = localStorage.getItem( localStorageName.userUid );
         const secretKey = localStorage.getItem( localStorageName.secretKey );
         return this.apiService.getPlainText( `/v1/publishers/me/account/sso-key?accountId=${accountId}&userUid=${userUid}&secretKey=${secretKey}` );
+    }
+
+    getOnboardingQuestionProgress(): Observable<string> {
+        return this.apiService.getPlainText('/v1/publishers/me/account/onboarding-question-progress');
+    }
+
+    updateAccountInformation(data): Observable<boolean> {
+        return this.apiService.putFormDataAndExtractResult('/v1/publishers/me/account/social-network', data);
+    }
+
+    updateQuestionProcess(data): Observable<boolean> {
+        return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/onboarding-question-progress', data);
     }
 }
