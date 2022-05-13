@@ -7,13 +7,12 @@ import { env } from 'src/environments/environment';
 
 @Component( {
     templateUrl: 'account-info.component.html',
-    styleUrls: ['./account-info.component.css', '../../bank-account/bank-account.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./account-info.component.css', '../../bank-account/bank-account.component.css']
 })
 
 export class AccountInfoComponent extends BaseComponent {
     bankAccount: BankAccount;
-    account: Account;
+    account: Account; 
     isBankAccountFullFilled: boolean = false;
     superPointPageLink: string = '';
     coursesLink: string = '';
