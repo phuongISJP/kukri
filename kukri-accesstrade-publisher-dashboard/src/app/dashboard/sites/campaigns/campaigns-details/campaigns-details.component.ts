@@ -32,6 +32,12 @@ export class CampaignsDetailsComponent {
     readonly breakLine: string = "<br/>"
     applyingCampaignIds: number[] = [];
 
+    similarCategory : string;
+    similarCategoryValue;
+    campaigns: Campaign[] = [];
+    similarCategoryCampaigns: Campaign[] = [];
+    indexes: number[] = [];
+
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
             protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
         protected router: Router) { }
@@ -48,6 +54,7 @@ export class CampaignsDetailsComponent {
                         this.campaign = campaign;
                         this.isLoading = false;
                         console.log(campaign);
+                        this.findSimilarCategoryCampaigns(campaign.categories);
                         if ( campaign.affiliationStatus == affiliationStatus.approved ) {
                             this.isLoading = true;
                             this.creativeService.listCreativeAvailabilities( this.siteService.getCurrentSiteId(), this.campaign.id )
@@ -137,5 +144,28 @@ export class CampaignsDetailsComponent {
                 this.isFailed = true;
             }
         );
+    }
+
+    findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
+        if ( categories && categories.length > 0 ) {
+            this.similarCategory = categories[0].name;
+            this.similarCategoryValue = categories[0].value;
+            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', '', '', '' )
+                .subscribe( campaigns => {
+                    this.campaigns = campaigns.content;
+                    this.campaigns = this.campaigns.filter( campiagn => campiagn.id != this.campaign.id );
+                    this.createSimilarCategoryCampaignsBy( this.campaigns );
+                    this.isFailed = false;
+                    this.isLoading = false;
+                },
+                error => {
+                    this.isFailed = true;
+                    this.isLoading = false;
+                });
+        }
+    }
+
+    createSimilarCategoryCampaignsBy( campaigns: Campaign[] ) {
+        this.similarCategoryCampaigns = campaigns.sort(() => Math.random() - 0.5 ).slice( 0, 5 );
     }
 }
