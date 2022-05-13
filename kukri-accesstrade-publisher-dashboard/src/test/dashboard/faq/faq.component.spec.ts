@@ -102,7 +102,7 @@ describe( 'FaqComponent Test', () => {
         underTest.setFAQTemplateKeys();
 
         // then
-        expect( underTest.FAQ[0].question ).toBe( "faqQuestion0ID_SG" );
+        expect( underTest.FAQ[0].question ).toBe( "faqQuestion0ID_newbie" );
         expect( underTest.FAQ[1].question ).toBe( "faqQuestion1ID" );
         expect( underTest.FAQ[2].question ).toBe( "faqQuestion2ID" );
         expect( underTest.FAQ[3].question ).toBe( "faqQuestion3ID" );
@@ -111,7 +111,7 @@ describe( 'FaqComponent Test', () => {
         expect( underTest.FAQ[6].question ).toBe( "faqQuestion6ID" );
         expect( underTest.FAQ[7].question ).toBe( "faqQuestion7ID" );
         expect( underTest.FAQ[8].question ).toBe( "faqQuestion8ID" );
-        expect( underTest.FAQ[0].answer ).toBe( "faqAnswer0ID_SG" );
+        expect( underTest.FAQ[0].answer ).toBe( "faqAnswer0ID_newbie" );
         expect( underTest.FAQ[1].answer ).toBe( "faqAnswer1ID" );
         expect( underTest.FAQ[2].answer ).toBe( "faqAnswer2ID" );
         expect( underTest.FAQ[3].answer ).toBe( "faqAnswer3ID" );
