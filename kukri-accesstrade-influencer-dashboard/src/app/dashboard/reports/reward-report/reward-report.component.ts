@@ -22,7 +22,8 @@ import { Location } from '@angular/common';
     templateUrl: './reward-report.component.html',
     styleUrls: ['../reports.component.css', './reward-report.component.css'],
     animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', }
+    host: { '[@slideInOutAnimation]': '', },
+    encapsulation: ViewEncapsulation.None
 })
 
 export class RewardReportComponent extends BaseComponent implements OnInit {

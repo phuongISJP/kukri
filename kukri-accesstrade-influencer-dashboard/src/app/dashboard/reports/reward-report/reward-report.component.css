@@ -1,6 +1,6 @@
 thead, th {
-  padding-left: 1.5rem !important;
-  padding-right: 1.5rem !important;
+  padding-left: 15px !important;
+  padding-right: 15px !important;
 }
 
 .background-white {
@@ -11,7 +11,7 @@ thead, th {
     padding: 0px;
 }
 
-.card-body {
+.card-body-reward {
     padding-bottom: 10rem !important;
 }
 
@@ -19,13 +19,13 @@ thead, th {
     background: white !important;
 }
 
-.back-btn {
+.reward-report .back-btn {
     font-size: 24px;
     padding-left: 15px;
     margin-top: 0.8rem;
 }
 
-.title-styles {
+.reward-report .title-styles {
     padding-left: 35px;
 }
 
@@ -34,6 +34,10 @@ thead, th {
   margin-right: 0.5rem;
 }
 
-.dropdown-menu {
+.social-media-selector-reward .dropdown-menu {
   padding-top: 3px !important;
+}
+
+.social-media-selector-reward .inner{
+  margin-top: 19px;
 }

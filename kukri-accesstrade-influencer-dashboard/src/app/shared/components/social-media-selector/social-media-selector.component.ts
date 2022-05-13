@@ -6,8 +6,7 @@ import { SiteService } from "../../services";
 @Component({
     selector: "social-media-selector",
     templateUrl: 'social-media-selector.component.html',
-    styleUrls: ['./social-media-selector.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./social-media-selector.component.css']
 })
 
 export class SocialMediaSelectorComponent implements OnInit {

@@ -7,7 +7,8 @@ import { PAYMENT_DATE_FORMAT, apiParamSeparator, socialMediaType } from '../../.
 @Component( {
     selector: 'app-latest-report',
     templateUrl: './latest-report.component.html',
-    styleUrls: ['./latest-report.component.css', '../reports.component.css']
+    styleUrls: ['./latest-report.component.css', '../reports.component.css'],
+    encapsulation: ViewEncapsulation.None
 })
 
 export class LatestReportComponent extends BaseComponent implements OnInit {

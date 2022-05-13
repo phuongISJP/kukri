@@ -3,7 +3,7 @@
     margin-right: 0.5rem;
 }
 
-.btn-block {
+.btn-nav {
     width: 90% !important;
     display: initial !important;
 }
@@ -12,11 +12,11 @@
     margin-bottom: 1rem;
 }
 
-.inner {
+.last-report .inner {
     margin-top: 1.5rem;
 }
 
-.dropdown-menu {
+.last-report .dropdown-menu {
     padding-left: 15px;
     padding-right: 15px;
 }
