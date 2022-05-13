@@ -25,7 +25,8 @@ export const AccountRoutes: Routes = [
             {
                 path: 'edit',
                 component: AccountEditComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
+                data:{ animation: 'editProfile'}
             },
             ...SocialMediaAccountsRoutes,
             ...BankAccountRoutes

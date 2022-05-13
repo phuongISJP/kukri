@@ -1,6 +1,6 @@
 <div class="max-mob-size m-auto">
     <page-title *ngIf="!isOnboardingQuestion" [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
-    <div class="container max-mob-size bg-white p-3 card mb-5">
+    <div class="container max-mob-size bg-white p-3 card mb-5 scrollbar" [class.mt-4rem]="!isOnboardingQuestion">
         <div class="form-group">
             <div class="mb-3">
                 <input autofocus type="text" class="form-control border-radius-20 height-input-text"
@@ -56,7 +56,7 @@
                 messages="{{'You can choose maximum 2 categories' | translate}}"></alert>
             <div class="categories-checked">
                 <div *ngFor="let category of selectedPromotionCategories" class="category-bg">
-                    <span class="font-12">{{category.name | translate}}</span>
+                    <span class="font-12">{{category.name | translate | titlecase}}</span>
                 </div>
             </div>
             <multi-checkbox name="promotionCategories" [selectedItemGroup]="selectedPromotionCategories.slice()"
