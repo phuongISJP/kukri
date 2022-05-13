@@ -1,6 +1,6 @@
 <div *ngIf="!isLoading && !isFailed">
   <div class="hidden-xs">
-    <app-campaigns-search></app-campaigns-search>
+    <app-campaigns-search [tab]="originTab"></app-campaigns-search>
   </div>
   <div class="visible-xs">
     <div class="back-to-block display-flex">
@@ -90,7 +90,7 @@
          <app-creative-details [showCreative]="creative" (hideCreativeDetails)="hideCreativeDetails($event)"></app-creative-details>
    </div>
   <div class="col-md-4 col-xs-12 pd0">
-    <div class="similar-category-campaign-list">
+    <div *ngIf="!isLoading && !isFailed" class="similar-category-campaign-list">
       <app-similar-category-campaigns [similarCategory]="similarCategory" [similarCategoryCampaigns]="similarCategoryCampaigns"></app-similar-category-campaigns>
     </div>
   </div>

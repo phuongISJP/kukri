@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import {
     apiParamValueSeparator,
@@ -26,6 +26,8 @@ import { ItemValuesPipe } from '../../pipes';
   styleUrls: ['./campaigns-search.component.css']
 })
 export class CampaignsSearchComponent {
+
+    @Input() tab: string;
 
     keyword: string;
     isLoading: boolean;
@@ -120,7 +122,7 @@ export class CampaignsSearchComponent {
         this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
         this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
         this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
-        this.navigateCampaignTab( [] );
+        this.navigateCampaignTab( ['dashboard/sites/campaigns/listing', this.tab] );
     }
 
     navigateCampaignTab( path: string[] ) {

@@ -155,12 +155,15 @@ export class CampaignsDetailsComponent {
     }
 
     findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
+        this.isLoading = true;
         if ( categories && categories.length > 0 ) {
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value;
             this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', '', '', '' )
                 .subscribe( campaigns => {
                     this.campaigns = campaigns.content;
+                    console.log('data');
+                    console.log(this.campaigns)
                     this.campaigns = this.campaigns.filter( campiagn => campiagn.id != this.campaign.id );
                     this.createSimilarCategoryCampaignsBy( this.campaigns );
                     this.isFailed = false;
@@ -174,6 +177,8 @@ export class CampaignsDetailsComponent {
     }
 
     createSimilarCategoryCampaignsBy( campaigns: Campaign[] ) {
+        console.log('after data');
+        console.log(this.campaigns)
         this.similarCategoryCampaigns = campaigns.sort(() => Math.random() - 0.5 ).slice( 0, 5 );
     }
 
