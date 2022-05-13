@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Site, SiteService, totalFollowerLevels } from 'src/app/shared';
+import { LocalizationService, Site, SiteService, totalFollowerLevels } from 'src/app/shared';
 import { PopupConfiguration } from 'src/app/shared/models/popup';
-import { Location } from '@angular/common';
+
+const localizationStringDeleteSite: string = "Delete the \"{}\" account: {}?";
+const localizationDeleteSiteName: string = "siteNameToDelete";
+const localizationDeleteSiteUrl: string = "siteUrlToDelete";
 
 @Component({
   templateUrl: './social-media-account-details.component.html',
@@ -23,7 +26,8 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
 
   constructor(private router: Router,
     private siteService: SiteService,
-    private route: ActivatedRoute) {
+    private route: ActivatedRoute,
+    protected localizationService: LocalizationService) {
   }
 
   ngOnInit() {
@@ -64,7 +68,12 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
     this.deleteAccountPopupConfiguration.actionCancellationButtonName = "Cancel";
     this.deleteAccountPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
     this.deleteAccountPopupConfiguration.isActionConfirmationButtonLeft = false;
-    this.deleteAccountPopupConfiguration.messageWithInnerHtml = 'Delete the <span class="font-weight-bold">"' + this.site.name + '"</span> account: <br> ' + this.site.url + '?';
+    let message: {[key:string] : string } = {};
+    message[localizationDeleteSiteName] = this.site.name;
+    message[localizationDeleteSiteUrl] = this.site.url;
+    this.localizationService.localizeWithParameters(localizationStringDeleteSite, message).subscribe(
+      (localizedString: string) => {this.deleteAccountPopupConfiguration.messageWithInnerHtml = localizedString;}
+    );
   }
 
   processConfirmStatus() {

@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router } from "@angular/router";
-import { SiteService } from 'src/app/shared/services';
+import { LocalizationService, SiteService } from 'src/app/shared/services';
 import { ItemGroup, Site } from 'src/app/shared/models';
 import { Observable } from 'rxjs';
 import { SocialMediaAccountDetailsComponent } from 'src/app/dashboard/social-media-accounts';
@@ -20,11 +20,16 @@ class MockActivatedRoute {
     queryParams: Observable<Params> = null;
 };
 
+class MockLocalizationService {
+    localize() {};
+}
+
 describe('SocialMediaAccountDetailsComponent', () => {
     let underTest: SocialMediaAccountDetailsComponent;
     let mockRouter: MockRouter = new MockRouter();
     let mockActivatedRoute: MockActivatedRoute = new MockActivatedRoute();
     const mockSiteService = new MockSiteService();
+    const mockLocalizationService = new MockLocalizationService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -41,17 +46,19 @@ describe('SocialMediaAccountDetailsComponent', () => {
             providers: [
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         });
     });
 
-    beforeEach(inject([Router, SiteService, ActivatedRoute],
+    beforeEach(inject([Router, SiteService, ActivatedRoute, LocalizationService],
         (
             router: Router,
             siteService: SiteService,
-            route: ActivatedRoute) => {
-            underTest = new SocialMediaAccountDetailsComponent(router, siteService, route);
+            route: ActivatedRoute,
+            localizationService: LocalizationService) => {
+            underTest = new SocialMediaAccountDetailsComponent(router, siteService, route, localizationService);
         }));
 
     it('Method findSite SHOULD set correct values WHEN called', () => {

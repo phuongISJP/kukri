@@ -305,6 +305,9 @@ body a {
     padding-top: 4.8rem!important;
     padding-bottom: 4.8rem!important;
 }
+.mt-4rem {
+    margin-top: 4rem!important;
+}
 
 
 
@@ -444,6 +447,7 @@ a {
     bottom: 0;
     z-index: 100;
 }
+
 .menuCont ul {
     /*max-width: 640px;*/
     color: #333;
@@ -1400,6 +1404,10 @@ form input {
 a.disabled {
     pointer-events: none;
     cursor: default;
+}
+
+.word-wrap-break {
+    word-wrap: break-word;
 }
 
 router-outlet{
