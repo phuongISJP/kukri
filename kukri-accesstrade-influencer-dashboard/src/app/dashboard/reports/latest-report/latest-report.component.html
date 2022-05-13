@@ -1,4 +1,4 @@
-<div class="report-side-form latest-report-pd">
+<div class="report-side-form latest-report-pd latest-report">
   <div class="col-md-12">
     <div class="card o-hidden widget-cards mt-3">
       <div class="header w-100 align-items-center d-flex">
@@ -6,10 +6,10 @@
             {{"Rewards" | translate}}
         </h5>
         <div class="w-100">
-          <social-media-selector [haveAllSelector]=true (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
+          <social-media-selector class="last-report" [haveAllSelector]=true (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
         </div>
       </div>
-      <div class="card-body">
+      <div class="card-body card-body-report">
         <div class="user-status table-responsive latest-order-table">
           <table class="table table-bordernone mb-0 text-center">
             <thead>
@@ -34,7 +34,7 @@
         </div>
       </div>
       <div class="text-center pb-15 pt-15">
-          <button type="button" class="btn btn-block btn-primary rounded-circle" [routerLink]="['/dashboard/reports/reward-report']"
+          <button type="button" class="btn btn-nav btn-primary rounded-circle" [routerLink]="['/dashboard/reports/reward-report']"
                [queryParams]="{siteId: siteId}">
               {{"See more" | translate}}&nbsp;<i class="fa fa-long-arrow-right"></i>
           </button>
@@ -46,7 +46,7 @@
       <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
           {{"Payments" | translate}}
       </h5>
-      <div class="card-body pt-5">
+      <div class="card-body card-body-report pt-5">
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center">
             <thead>
@@ -69,7 +69,7 @@
         </div>
       </div>
       <div class="text-center pb-15 pt-15">
-        <button type="button" class="btn btn-block btn-primary rounded-circle" [routerLink]="['/dashboard/reports/payment-report']">
+        <button type="button" class="btn btn-nav btn-primary rounded-circle" [routerLink]="['/dashboard/reports/payment-report']">
           {{"See more" | translate}}&nbsp;<i class="fa fa-long-arrow-right"></i>
         </button>
       </div>
