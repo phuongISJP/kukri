@@ -1,4 +1,4 @@
-<div class="campaign-details" [class.expand]="showFullDescription">
+<div *ngIf="!isLoading" class="campaign-details" [class.expand]="showFullDescription">
   <div class="details-label text-font-normal">{{"CAMPAIGN" | translate}}</div>
   <div class="pd20 full-width">
     <div class="display-flex">

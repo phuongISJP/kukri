@@ -3,8 +3,8 @@
     <div *ngIf="isImageCreative" class="creative-group-details creative-group-details-xs">
       <div class="creative-group-name-block">
         <div class="creative-group-name-icon">
-          <a class="campaign-name-color" [routerLink]="" (click)="hideDetails(2)">
-            <i class="ion ion-arrow-left-c back-icon" title="{{'Back to creatives' | translate}}"></i>
+          <a class="campaign-name-color" (click)="hideDetails(2)">
+            <i class="ion ion-arrow-left-c back-icon cursor-pointer" title="{{'Back to creatives' | translate}}"></i>
           </a>
         </div>
         <div class="creative-group-name">
@@ -38,8 +38,8 @@
     <div class="creative-links-tab creative-links-tab-xs">
       <div *ngIf="!isImageCreative" class="creative-group-name-block">
         <div class="creative-group-name-icon">
-          <a  [routerLink]="" (click)="hideDetails(1)">
-            <i class="ion ion-arrow-left-c back-icon" title="{{'Back to affiliate links' | translate}}"></i>
+          <a   (click)="hideDetails(1)">
+            <i class="ion ion-arrow-left-c back-icon cursor-pointer" title="{{'Back to affiliate links' | translate}}"></i>
           </a>
         </div>
         <div class="creative-group-name">

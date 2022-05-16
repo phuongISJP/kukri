@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter, ViewEncapsulation } from '@angular/core';
 import { forkJoin } from 'rxjs';
 import { creativeType } from '../../../../../../shared/constants';
 import { Campaign, QuickLink, TextLink, ShowCreative } from '../../../../../../shared/models';
@@ -7,7 +7,8 @@ import { CreativeService, SiteService } from '../../../../../../shared/services'
 @Component( {
     selector: 'app-affiliate-link-tab',
     templateUrl: './affiliate-link-tab.component.html',
-    styleUrls: ['./affiliate-link-tab.component.css']
+    styleUrls: ['./affiliate-link-tab.component.css'],
+    encapsulation: ViewEncapsulation.None
 })
 export class AffiliateLinkTabComponent implements OnInit {
 

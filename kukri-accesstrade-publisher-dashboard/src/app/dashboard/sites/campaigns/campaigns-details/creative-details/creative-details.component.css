@@ -157,6 +157,10 @@
     margin-top: 20px;
 }
 
+.cursor-pointer {
+    cursor: pointer;
+}
+
 @media screen and (max-width: 767px) {
     .creative-group-details-xs {
         margin-right: 0;

@@ -163,10 +163,8 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.popupConfiguration.actionCancellationButtonName ).toBe( 'No' );
         expect( underTest.popupConfiguration.actionConfirmationButtonName ).toBe( 'Yes' );
         expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeTruthy();
-        expect( underTest.popupConfiguration.messageWithInnerHtml ).toBe(
-            'I have read and accepted all <br/>'
-            + 'promoting conditions of the selected <br/>'
-            + 'campaigns. <br/>' );
+        expect( underTest.popupConfiguration.message ).toBe(
+            'I have read and accepted all promoting conditions of the selected campaigns' );
         expect( underTest.isVisibleConfirmPopup ).toBeTruthy();
     });
 
