@@ -43,4 +43,5 @@
 
 .non-scroll {
   overflow: hidden !important;
+  max-height: none !important;
 }
