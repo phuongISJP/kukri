@@ -16,6 +16,7 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
 
     @Input() similarCategory : string;
     @Input() similarCategoryCampaigns: Campaign[];
+    @Input() similarCategoryValue : number;
 
     isLoading: boolean = false;
 

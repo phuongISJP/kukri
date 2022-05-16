@@ -156,7 +156,7 @@ export class CampaignsDetailsComponent {
         if ( categories && categories.length > 0 ) {
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value;
-            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', '', '', '' )
+            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', this.similarCategoryValue, '', '' )
                 .subscribe( campaigns => {
                     this.campaigns = campaigns.content;
                     this.campaigns = this.campaigns.filter( campiagn => campiagn.id != this.campaign.id );

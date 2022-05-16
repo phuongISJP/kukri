@@ -3,7 +3,7 @@
     <p>More in {{similarCategory}}</p>
   </div>
   <div *ngIf="isShowSeeAll" class="text-font-normal see-all-label">
-    <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/listing/available']" [queryParams]="{categories: similarCategoryValue}" target="_blank">
+    <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/listing/available']" [queryParams]="{categories: similarCategoryValue}" queryParamsHandling="merge" target="_blank">
       {{"See all" | translate}}</a>
   </div>
   <div *ngIf="isShowSeeAll" class="right-arrow-icon">
