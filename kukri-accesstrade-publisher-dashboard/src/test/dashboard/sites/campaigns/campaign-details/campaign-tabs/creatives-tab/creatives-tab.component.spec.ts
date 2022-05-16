@@ -63,6 +63,7 @@ describe( 'CreativesTabComponent Test', () => {
     it('Method ngOnInit SHOULD set correct data WHEN api call is success', () => {
         // given
         const creativeGroup: BannerGroup = new BannerGroup();
+        creativeGroup.creatives = [];
         const creativeGroups: BannerGroup[] = [ creativeGroup ];
         underTest.campaign = new Campaign( campaignId, '' );
 

@@ -4,6 +4,9 @@ import {
     OnInit,
     ViewEncapsulation
 } from '@angular/core';
+import {
+    CustomCreative
+} from 'src/app/shared/models';
 import { CreativeLinks } from 'src/app/shared';
 
 @Component({
@@ -14,6 +17,8 @@ import { CreativeLinks } from 'src/app/shared';
 export class CustomLinksTabComponent implements OnInit {
 
     @Input() campaignId: number;
+    @Input() isCustomCreativeAvailable: boolean= false;
+    @Input()  newCustomCreative: CustomCreative = new CustomCreative();
 
     constructor(  ) { }
 

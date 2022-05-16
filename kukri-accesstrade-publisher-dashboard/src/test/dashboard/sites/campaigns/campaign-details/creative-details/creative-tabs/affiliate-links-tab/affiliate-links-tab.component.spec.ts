@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { CreativeLinks } from 'src/app/shared/models';
-import { AffiliateLinksTabComponent } from 'src/app/dashboard/sites/campaigns/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
+import { AffiliateLinksTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-tabs/affiliate-links-tab/affiliate-links-tab.component';
 
 describe( 'AffiliateLinksTabComponent Test', () => {
     let underTest: AffiliateLinksTabComponent;

@@ -17,6 +17,7 @@ export class ProductFeedTabComponent implements OnInit {
     @Input() campaign: Campaign;
 
     isLoading: boolean = false;
+    alertFailSwitch: boolean;
     campaignId: number;
     productFeedUrl: string = '';
     alertCopiedSwitch: boolean;
@@ -31,13 +32,20 @@ export class ProductFeedTabComponent implements OnInit {
                 this.productFeedUrl = productFeed.baseUrl;
                 this.isLoading = false;
             }, error => {
+                this.showFailedAlert();
                 this.isLoading = false;
             });
+    }
+
+    private showFailedAlert(){
+        this.alertFailSwitch = !this.alertFailSwitch;
     }
 
     onCopyLink( isCopied: boolean ){
         if ( isCopied ) {
             this.alertCopiedSwitch = !this.alertCopiedSwitch;
+        } else {
+            this.showFailedAlert();
         }
     }
 }

@@ -18,7 +18,7 @@ export class CreativeDetailsComponent {
     creativeGroup: BannerGroup;
     creative: Banner;
     creativeLinks: CreativeLinks;
-    //creativeType: number;
+    isQuickLink: boolean = false;
 
     @Input() showCreative: ShowCreative;
     @Output() hideCreativeDetails = new EventEmitter();
@@ -35,10 +35,12 @@ export class CreativeDetailsComponent {
                   this.creativeGroup = this.showCreative.creative;
                   this.creative = this.creativeGroup.creatives[0];
                   this.createCreativeLinks( this.creative );
-                  this.creativeLinks.title = this.creative.name;
+                  this.creativeLinks.title = this.creativeGroup.name;
                   this.creativeLinks.imageLink = this.creative.imageLink;
+                  this.creativeLinks.imageUrl = this.creative.imageUrl;
                   this.isLoading = false;
             } else if ( this.showCreative.creativeType == creativeType.quickLink ) {
+                this.isQuickLink = true;
                 const quickLink = this.showCreative.creative;
                 this.createCreativeLinks( quickLink );
                 this.creativeLinks.title = 'Quick Link';
@@ -48,12 +50,12 @@ export class CreativeDetailsComponent {
                 this.creativeLinks.title = textCreative.text;
                 this.creativeLinks.textLink = textCreative.textLink;
             }
+            this.creativeLinks.creativeType = this.showCreative.creativeType;
             this.isLoading = false;
         } else {
             this.isFailed = true;
             this.isLoading = false;
         }
-        
     }
 
     createCreativeLinks( creative ) {
@@ -72,7 +74,6 @@ export class CreativeDetailsComponent {
     }
 
     hideDetails( selectedTabIndex: number ) {
-        console.log('hideDetails' + selectedTabIndex);
         this.hideCreativeDetails.emit( selectedTabIndex );
     }
 }

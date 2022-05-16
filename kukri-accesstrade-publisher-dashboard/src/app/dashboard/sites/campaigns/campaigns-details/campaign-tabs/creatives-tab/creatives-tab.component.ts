@@ -13,8 +13,10 @@ export class CreativesTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
     @Output() showCreativeDetails = new EventEmitter();
+    @Input() isCustomCreativeAvailable: boolean= false;
 
     isLoading: boolean = false;
+    isFailed: boolean = false;
     creativeGroups: BannerGroup[];
     selectedCreatives: Banner[];
     creativeGroupSizesForPc: string[] = [];
@@ -25,7 +27,7 @@ export class CreativesTabComponent implements OnInit {
 
     constructor(
         private creativeService: CreativeService,
-        private siteService: SiteService,
+        private siteService: SiteService
     ) { }
 
     ngOnInit() {
@@ -41,6 +43,7 @@ export class CreativesTabComponent implements OnInit {
                 );
                 this.getCreativeGroupSizes( this.creativeGroups );
             }, error => {
+                this.isFailed = true;
                 this.isLoading = false;
             } );
     }
@@ -70,7 +73,6 @@ export class CreativesTabComponent implements OnInit {
     }
 
     showDetails( creativeType: number, creative: any ) {
-        console.log('showDetails 1');
-        this.showCreativeDetails.emit( new ShowCreative( this.campaign.id, this.campaignStatus, creativeType, creative ) );
+        this.showCreativeDetails.emit( new ShowCreative( this.campaign.id, this.campaign.campaignStatus, creativeType, creative, this.isCustomCreativeAvailable, false ) );
     }
 }

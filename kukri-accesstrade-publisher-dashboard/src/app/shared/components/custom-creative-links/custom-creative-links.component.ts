@@ -30,15 +30,15 @@ export class CustomCreativeLinksComponent {
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
+    @Input()  newCustomCreative: CustomCreative = new CustomCreative();
 
     isLoading: boolean = false;
     siteId: number;
     isCustomCreativeAvailable: boolean;
     showSubIds: boolean = false;
 
-    newCustomCreative: CustomCreative = new CustomCreative();
     originalCreatives: ItemGroup[] = [];
-    selectedOriginalCreative: ItemGroup = new ItemGroup( "", undefined );
+    selectedOriginalCreative: Item = new ItemGroup( "", undefined );
 
     customCreatives: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
@@ -90,18 +90,39 @@ export class CustomCreativeLinksComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        console.log(this.newCustomCreative);
+        console.log(this.newCustomCreative.selectedOriginalCreative);
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
 
-        if ( !this.isCustomCreativeAvailable ) {
-            this.creativeService.listOriginalCreatives( this.siteId, this.campaignId ).subscribe( ( originalCreatives: OriginalCreativeDetails[] ) => {
-                this.originalCreatives = originalCreatives.map( originalCreative => new ItemGroup( originalCreative.name, originalCreative.landingUrl ) );
-                if ( this.newCustomCreative.isQuickLink ) {
-                    this.selectedOriginalCreative = this.originalCreatives[0];
-                }
-            } );
+/*        if ( !this.isCustomCreativeAvailable ) {
+            this.selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
+            if ( !this.selectedOriginalCreative ) {
+                this.selectedOriginalCreative = new ItemGroup( "", undefined );
+            }
+            if ( this.newCustomCreative.isQuickLink ) {
+                this.creativeService.listOriginalCreatives( this.siteId, this.campaignId ).subscribe(( originalCreatives: OriginalCreativeDetails[] ) => {
+                    this.originalCreatives = originalCreatives.map( originalCreative => new ItemGroup( originalCreative.name, originalCreative.landingUrl ) );
+                });
         }
+        }
+*/      
+   
+        if (!this.isCustomCreativeAvailable) {
+            this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
+                this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
+                if(this.newCustomCreative.isQuickLink){
+                    this.selectedOriginalCreative = this.originalCreatives[0];
+                } else {
+                    const selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;;
+                    if ( selectedOriginalCreative ) {
+                        this.selectedOriginalCreative = selectedOriginalCreative;
+                    }
+                }
+            });
+        }
+        
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;

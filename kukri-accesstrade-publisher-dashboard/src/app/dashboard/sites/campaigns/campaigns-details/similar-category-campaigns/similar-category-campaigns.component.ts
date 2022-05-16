@@ -25,8 +25,6 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
     constructor( private router: Router, private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
-        console.log(this.similarCategory);
-        console.log(this.similarCategoryCampaigns);
         if(this.similarCategory && this.similarCategoryCampaigns && this.similarCategoryCampaigns.length > 0){
             this.isLoading = true;
             this.isShowsimilarCategoryCampaigns = true;
@@ -34,7 +32,6 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
                 this.isShowSeeAll = true;
             }*/
             this.isShowSeeAll = true;
-            console.log(  this.similarCategoryCampaigns );
             this.isLoading = false;
         }
     }

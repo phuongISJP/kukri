@@ -61,7 +61,6 @@ export class CampaignsDetailsComponent {
                     .subscribe(( campaign: Campaign ) => {
                         this.campaign = campaign;
                         this.isLoading = false;
-                        console.log(campaign);
                         this.findSimilarCategoryCampaigns(campaign.categories);
                         if ( campaign.affiliationStatus == affiliationStatus.approved ) {
                             this.isLoading = true;
@@ -162,8 +161,6 @@ export class CampaignsDetailsComponent {
             this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', '', '', '' )
                 .subscribe( campaigns => {
                     this.campaigns = campaigns.content;
-                    console.log('data');
-                    console.log(this.campaigns)
                     this.campaigns = this.campaigns.filter( campiagn => campiagn.id != this.campaign.id );
                     this.createSimilarCategoryCampaignsBy( this.campaigns );
                     this.isFailed = false;
@@ -177,8 +174,6 @@ export class CampaignsDetailsComponent {
     }
 
     createSimilarCategoryCampaignsBy( campaigns: Campaign[] ) {
-        console.log('after data');
-        console.log(this.campaigns)
         this.similarCategoryCampaigns = campaigns.sort(() => Math.random() - 0.5 ).slice( 0, 5 );
     }
 

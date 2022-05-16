@@ -1,4 +1,4 @@
-<div>
+<div *ngIf="!isLoading">
   <mat-tab-group class="scroll" animationDuration="0ms"  [(selectedIndex)]="selectedTab" (selectedTabChange)="changeTab()" dynamicHeight >
     <mat-tab label="{{'Affiliate Link' | translate}}">
       <div class="col-md-12 col-xs-12 pd0">
@@ -7,7 +7,7 @@
     </mat-tab>
     <mat-tab label="{{'customize' | translate}}">
       <div class="col-md-12 col-xs-12 pd0">
-        <app-creative-customize-links-tab [campaignId]="campaignId"></app-creative-customize-links-tab>
+        <app-creative-customize-links-tab [campaignId]="campaignId" [newCustomCreative]="newCustomCreative" [isCustomCreativeAvailable]="isCustomCreativeAvailable"></app-creative-customize-links-tab>
       </div>
     </mat-tab>
   </mat-tab-group>

@@ -1,4 +1,4 @@
-<div *ngIf="!isLoading && !isFailed && isShowsimilarCategoryCampaigns" class="display-flex">
+<div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="display-flex">
   <div class="more-in-label text-font-normal">
     <p>More in {{similarCategory}}</p>
   </div>
@@ -10,7 +10,7 @@
     <i class="fa fa-arrow-right"></i>
   </div>
 </div>
-<div *ngIf="!isLoading && !isFailed && isShowsimilarCategoryCampaigns" class="col-md-12 col-xs-12 pd0">
+<div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="col-md-12 col-xs-12 pd0">
 <div class="similar-category-campaigns">
   <div class="col-md-12 col-xs-12 pd0" *ngFor="let campaign of similarCategoryCampaigns">
     <div class="campaign-header">

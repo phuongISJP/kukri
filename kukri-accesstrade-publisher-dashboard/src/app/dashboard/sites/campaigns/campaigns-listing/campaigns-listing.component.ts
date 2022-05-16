@@ -81,9 +81,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             .subscribe( categories => {
                 this.campaignCategories = categories;
                 this.campaignCategories.forEach( campaignCategory => {
-                    console.log(campaignCategory);
                     this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
-                        console.log(selectedCampaignCategories);
                         if ( campaignCategory.value == selectedCampaignCategories.value ) {
                             campaignCategory.checked = true;
                         }
@@ -142,8 +140,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     changeTab( tabName: string ) {
-        this.setCurrentTabCount();
         this.selectedTabName = tabName;
+        this.setCurrentTabCount();
         this.navigateCampaignTab( [`/dashboard/sites/campaigns/listing/${this.selectedTabName.toLowerCase()}`] );
     }
 
@@ -161,7 +159,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
         this.selectedCampaignCategories = selectedCampaignCategories;
-        console.log(selectedCampaignCategories);
     }
 
     onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {
