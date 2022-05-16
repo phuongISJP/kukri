@@ -26,7 +26,7 @@
                     <a class="dropdown-item" [ngClass]="selectedSite?.name === 'All' ? 'active' : ''" (click)="clickAll()">All</a>
                     <hr class="w-90">
                 </div>
-                <div class="inner-content" *ngFor="let siteArray of sites | keyvalue: sortNull ; last as isLast">
+                <div class="inner-content non-scroll" *ngFor="let siteArray of sites | keyvalue: sortNull ; last as isLast">
                     <span class="dropdown-title">{{siteArray.key | titlecase}}</span>
                     <div *ngFor="let site of siteArray.value">
                         <a class="dropdown-item active" *ngIf="(selectedSite.name === site.name) else loading"
