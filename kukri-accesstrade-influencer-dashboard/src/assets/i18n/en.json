@@ -79,7 +79,7 @@
 	"Required": "Required",
 	"Cancel": "Cancel",
 	"Update": "Update",
-	"Length should be less than 64 chars": "Length should be less than 64 chars",
+	"Length should be 64 chars or less": "Length should be 64 chars or less",
 	"View profile": "View profile",
 	"Edit profile": "Edit profile",
 	"Edit Profile": "Edit Profile",

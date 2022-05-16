@@ -19,7 +19,7 @@
                     required>
                 <div *ngIf="(firstName.invalid && (firstName.dirty || firstName.touched)) || firstName.value?.length > 64">
                     <p *ngIf="firstName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
-                    <p *ngIf="firstName.value?.length > 64" class="required-text text-left">{{"Length should be less than 64 chars" | translate}}</p>
+                    <p *ngIf="firstName.value?.length > 64" class="required-text text-left">{{"Length should be 64 chars or less" | translate}}</p>
                 </div>
             </div>
             <div class="col-6">
@@ -29,7 +29,7 @@
                     required>
                 <div *ngIf="(lastName.invalid && (lastName.dirty || lastName.touched)) || lastName.value?.length > 64">
                     <p *ngIf="lastName.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
-                    <p *ngIf="lastName.value?.length > 64" class="required-text text-left">{{"Length should be less than 64 chars" | translate}}</p>
+                    <p *ngIf="lastName.value?.length > 64" class="required-text text-left">{{"Length should be 64 chars or less" | translate}}</p>
                 </div>
             </div>
         </div>
@@ -41,7 +41,7 @@
                     required>
                 <div *ngIf="(phoneNumber.invalid && (phoneNumber.dirty || phoneNumber.touched)) || phoneNumber.value?.length > 64">
                     <p *ngIf="phoneNumber.errors?.required" class="required-text text-left">{{"Required" | translate}}</p>
-                    <p *ngIf="phoneNumber.value?.length > 64" class="required-text text-left">{{"Length should be less than 64 chars" | translate}}</p>
+                    <p *ngIf="phoneNumber.value?.length > 64" class="required-text text-left">{{"Length should be 64 chars or less" | translate}}</p>
                 </div>
             </div>
         </div>
