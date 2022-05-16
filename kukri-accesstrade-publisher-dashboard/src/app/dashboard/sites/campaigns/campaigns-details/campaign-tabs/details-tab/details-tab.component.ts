@@ -83,14 +83,6 @@ export class DetailsTabComponent {
     setCategories() {
         if ( this.campaign.categories.length == 1 ) {
             this.subCategories = this.campaign.categories[0].items;
-           /* this.categoryService.getCategories()
-                .subscribe( categories => {
-                    this.campaignCategories = categories;
-                    let campaignCategory = this.campaignCategories.find( campaignCategory => campaignCategory.name === this.campaign.categories[0].name );
-                    if ( this.campaign.categories[0].items.length != campaignCategory.items.length ) {
-                        this.subCategories = this.campaign.categories[0].items;
-                    }
-                });*/
         }
     }
 

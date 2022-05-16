@@ -890,6 +890,10 @@
   "Validation Term":"審核時間",
   "Required Action":"交易條件",
   "Reject Condition":"被否決的理由",
+  "Protected Brand Bidding Keywords":"禁止用於廣告競價的品牌關鍵字",
+  "Currently campaign is terminated.":"品牌活動已結束",
+  "Failed to show Brand Bidding keywords. Please try again.":"無法查看禁止用於廣告競價的品牌關鍵字。請稍後再試一次。",
+  "Currently no protected keywords added for the campaign.":"本活動無禁止用於廣告競價的品牌關鍵字",
 
   "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
 

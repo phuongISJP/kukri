@@ -893,6 +893,10 @@
   "Validation Term":"Persyaratan validasi",
   "Required Action":"Tindakan yang Diperlukan",
   "Reject Condition":"Kondisi Penolakan",
+  "Protected Brand Bidding Keywords":"Kata Kunci Brand Bidding yang Dilindungi",
+  "Currently campaign is terminated.":"Kampanye telah berakhir.",
+  "Failed to show Brand Bidding keywords. Please try again.":"Gagal untuk menampilkan kata kunci Brand Bidding. Silahkan coba lagi.",
+  "Currently no protected keywords added for the campaign.":"Saat ini tidak ada kata kunci dilindungi yang ditambahkan pada campaign",
 
   "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri",
 

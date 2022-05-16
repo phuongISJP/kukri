@@ -895,6 +895,10 @@
   "Validation Term":"Validation Term",
   "Required Action":"Required Action",
   "Reject Condition":"Reject Condition",
+  "Protected Brand Bidding Keywords":"PROTECTED BRAND BIDDING KEYWORDS",
+  "Currently campaign is terminated.":"Currently campaign is terminated.",
+  "Failed to show Brand Bidding keywords. Please try again.":"Failed to show Brand Bidding keywords. Please try again.",
+  "Currently no protected keywords added for the campaign.":"Currently no protected keywords added for the campaign.",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
 

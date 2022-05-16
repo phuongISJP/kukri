@@ -90,25 +90,10 @@ export class CustomCreativeLinksComponent {
 
     ngOnInit() {
         this.isLoading = true;
-        console.log(this.newCustomCreative);
-        console.log(this.newCustomCreative.selectedOriginalCreative);
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
 
-/*        if ( !this.isCustomCreativeAvailable ) {
-            this.selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
-            if ( !this.selectedOriginalCreative ) {
-                this.selectedOriginalCreative = new ItemGroup( "", undefined );
-            }
-            if ( this.newCustomCreative.isQuickLink ) {
-                this.creativeService.listOriginalCreatives( this.siteId, this.campaignId ).subscribe(( originalCreatives: OriginalCreativeDetails[] ) => {
-                    this.originalCreatives = originalCreatives.map( originalCreative => new ItemGroup( originalCreative.name, originalCreative.landingUrl ) );
-                });
-        }
-        }
-*/      
-   
         if (!this.isCustomCreativeAvailable) {
             this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
                 this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));

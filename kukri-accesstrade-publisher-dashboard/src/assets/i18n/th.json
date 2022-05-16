@@ -894,6 +894,10 @@
   "Validation Term":"เงื่อนไขการอนุมัติ",
   "Required Action":"สิ่งที่จำเป็น",
   "Reject Condition":"เหตุผลที่ไม่ผ่านการอนุมัติ",
+  "Protected Brand Bidding Keywords":"ป้องกันการโปรโมทด้วย Brand Bidding",
+  "Currently campaign is terminated.":"ขณะนี้แคมเปญถูกยกเลิก",
+  "Failed to show Brand Bidding keywords. Please try again.":"ไม่สามารถแสดง Brand Bidding Keyword ได้ กรุณาลองอีกครั้ง",
+  "Currently no protected keywords added for the campaign.":"ขณะนี้ไม่มีการเพิ่มคำหลักที่ได้รับการป้องกันสำหรับแคมเปญ",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
 

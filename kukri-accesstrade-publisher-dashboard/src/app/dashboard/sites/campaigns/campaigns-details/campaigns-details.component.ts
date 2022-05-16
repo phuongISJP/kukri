@@ -123,9 +123,7 @@ export class CampaignsDetailsComponent {
         this.popupConfiguration.actionCancellationButtonName = 'No';
         this.popupConfiguration.actionConfirmationButtonName = 'Yes';
         this.popupConfiguration.isActionConfirmationButtonLeft = true;
-        this.popupConfiguration.messageWithInnerHtml = `I have read and accepted all ${this.breakLine}`
-            + `promoting conditions of the selected ${this.breakLine}`
-            + `campaigns. ${this.breakLine}`
+        this.popupConfiguration.message = "I have read and accepted all promoting conditions of the selected campaigns";
         this.isVisibleConfirmPopup = true;
     }
 

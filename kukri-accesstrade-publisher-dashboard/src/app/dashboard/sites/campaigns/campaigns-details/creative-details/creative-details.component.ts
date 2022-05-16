@@ -30,6 +30,7 @@ export class CreativeDetailsComponent {
         if ( this.showCreative ) {
             this.campaignId = this.showCreative.campaignId;
             this.campaignStatus = this.showCreative.campaignStatus;
+            this.creativeLinks.creativeType = this.showCreative.creativeType;
             if ( this.showCreative.creativeType == creativeType.image ) {
                   this.isImageCreative = true;
                   this.creativeGroup = this.showCreative.creative;
@@ -50,7 +51,6 @@ export class CreativeDetailsComponent {
                 this.creativeLinks.title = textCreative.text;
                 this.creativeLinks.textLink = textCreative.textLink;
             }
-            this.creativeLinks.creativeType = this.showCreative.creativeType;
             this.isLoading = false;
         } else {
             this.isFailed = true;

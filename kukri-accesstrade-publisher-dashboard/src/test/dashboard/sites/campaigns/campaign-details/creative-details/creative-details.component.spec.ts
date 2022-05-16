@@ -43,52 +43,6 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creative ).toBe( undefined );
     } );
 
-/*    it('Method ngOnInit SHOULD set correct data WHEN campaignId and creativeType are existing and campaignStatus is none', () => {
-        // given
-        mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'creativeType': creativeType } );
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.creativeGroup ).toBe( undefined );
-        expect( underTest.creative ).toBe( undefined );
-    } );
-
-    it('Method ngOnInit SHOULD set correct data WHEN creativeType is none', () => {
-        // given
-        mockActivatedRoute.params = Observable.of( { 'campaignId': campaignId, 'campaignStatus': campaignStatus } );
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.creativeGroup ).toBe( undefined );
-        expect( underTest.creative ).toBe( undefined );
-    } );*/
-
-/*    it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is image', () => {
-        // given
-        var creativeGroup: BannerGroup = new BannerGroup();
-        const creative1: Banner = new Banner();
-        const creative2: Banner = new Banner();
-        creativeGroup.creatives = [ creative1, creative2 ];
-        underTest.showCreative = createShowCreative( campaignId, campaignStatus, creativeType, creativeGroup );
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.creativeGroup ).toEqual( creativeGroup );
-        expect( underTest.creative ).toEqual( creative1 );
-    } );
-*/
     it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is image', () => {
         // given
         underTest.creativeLinks = new CreativeLinks();
@@ -114,6 +68,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.isImageCreative ).toBeTruthy();
         expect( underTest.creativeLinks.title ).toEqual( creativeName );
         expect( underTest.creativeLinks.imageLink ).toEqual( creativeUrl );
+        expect( underTest.creativeLinks.creativeType ).toEqual( creativeType );
     } );
 
     it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is quickLink', () => {
@@ -133,6 +88,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.isFailed ).toBeFalsy();
         expect( underTest.createCreativeLinks ).toHaveBeenCalledWith(quickLink);
         expect( underTest.creativeLinks.title ).toEqual( 'Quick Link' );
+        expect( underTest.creativeLinks.creativeType ).toEqual( quickLinkType );
     } );
 
     it('Method ngOnInit SHOULD set correct data WHEN campaignId and campaignStatus are existing and creativeType is text', () => {
@@ -142,8 +98,8 @@ describe( 'CreativeDetailsComponent Test', () => {
         textLink.text = creativeName;
         textLink.textLink = creativeUrl;
         spyOn( underTest, 'createCreativeLinks' );
-        const imageType = 2;
-        underTest.showCreative = createShowCreative( campaignId, campaignStatus, imageType, textLink );
+        const textType = 2;
+        underTest.showCreative = createShowCreative( campaignId, campaignStatus, textType, textLink );
 
         // when
         underTest.ngOnInit();
@@ -154,6 +110,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.createCreativeLinks ).toHaveBeenCalledWith(textLink);
         expect( underTest.creativeLinks.title ).toEqual( creativeName );
         expect( underTest.creativeLinks.textLink ).toEqual( creativeUrl );
+        expect( underTest.creativeLinks.creativeType ).toEqual( textType );
     } );
 
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {

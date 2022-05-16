@@ -894,6 +894,10 @@
   "Validation Term":"Xác nhận điều khoản",
   "Required Action":"Hành động cần thiết",
   "Reject Condition":"Điều kiện từ chối",
+  "Protected Brand Bidding Keywords":"Từ khóa đặt giá thầu thương hiệu được bảo vệ",
+  "Currently campaign is terminated.":"Hiện tại chiến dịch đã kết thúc.",
+  "Failed to show Brand Bidding keywords. Please try again.":"Không thể hiển thị từ khóa đặt giá thầu thương hiệu. Vui lòng thử lại.",
+  "Currently no protected keywords added for the campaign.":"Hiện tại không có từ khóa bảo vệ nào được thêm vào cho chiến dịch.",
 
   "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục",
 
