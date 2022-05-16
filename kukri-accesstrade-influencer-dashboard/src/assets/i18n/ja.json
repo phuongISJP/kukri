@@ -14,5 +14,5 @@
 	"Zip Code": "郵便番号",
 	"Address": "住所（その他）",
 	"Reward drop down": "Reward",
-	"Length should be less than 64 chars": "64文字以下でご入力ください",
+	"Length should be 64 chars or less": "64文字以下でご入力ください",
 }
