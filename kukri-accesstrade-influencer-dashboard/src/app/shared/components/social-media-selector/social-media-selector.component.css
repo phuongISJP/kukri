@@ -33,9 +33,15 @@
 }
 
 .inner {
-  overflow-y: auto;
+  overflow-y: auto !important;
+  max-height: 75vh !important;
 }
 
 .box-shadow {
   box-shadow: 0px 8px 10px rgba(0, 0, 0, 0.15);
+}
+
+.non-scroll {
+  overflow: hidden !important;
+  max-height: none !important;
 }
