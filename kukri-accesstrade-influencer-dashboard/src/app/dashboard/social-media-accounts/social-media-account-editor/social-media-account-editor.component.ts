@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs-compat/observable/forkJoin';
-import { CategoryService, Item, ItemGroup, PublisherAccountService, SiteService } from 'src/app/shared';
+import { CategoryService, defaultSiteName, Item, ItemGroup, PublisherAccountService, SiteService } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 import { Location } from '@angular/common';
 
@@ -50,6 +50,10 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
         this.site.id = this.currentSiteId;
         this.socialMediaAccountName = this.site.name;
         this.socialMediaAccountUrl = this.site.url;
+        if(this.site.name === defaultSiteName && this.isOnboardingQuestion){
+          this.socialMediaAccountName = '';
+          this.socialMediaAccountUrl = '';
+        }
         this.totalFollowers = this.site.totalFollowerLevel;
         this.initTotalFollowerLevels();
         this.selectedPromotionCategories = this.site.categories.map(category => new Item(category.name, category.value, true));

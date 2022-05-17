@@ -5,3 +5,5 @@ export const totalFollowerLevels = [
     new TotalFollowerLevel('LEVEL2','1000 ~ 9999'),
     new TotalFollowerLevel('LEVEL3','More than 10,000')
 ] 
+
+export const defaultSiteName = 'Influencer\'s best selection'
