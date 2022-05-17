@@ -7,7 +7,7 @@
      </div>
      </ng-template>
    </mat-tab>
-   <div *ngIf="isAffiliatedCampaign && campaignStatus!=='Terminated'">
+   <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING'">
     <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
       <mat-tab label="{{'Affiliate links' | translate}}">
       <ng-template matTabContent>
@@ -26,7 +26,7 @@
         </ng-template>
       </mat-tab>
     </div>
-    <div *ngIf="isAffiliatedCampaign">
+    <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING'">
       <mat-tab label="{{customCreativeTabName | translate}}">
         <ng-template matTabContent>
           <div class="col-md-12 col-xs-12 pd0">
@@ -35,7 +35,7 @@
        </ng-template>
       </mat-tab>
     </div>
-    <div *ngIf="isAffiliatedCampaign && isProductFeedAvailable">
+    <div *ngIf="isAffiliatedCampaign && isProductFeedAvailable && campaign.campaignStatus==='RUNNING'">
       <mat-tab label="{{'Product Feed' | translate}}">
         <ng-template matTabContent>
           <div>
