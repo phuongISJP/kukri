@@ -1,12 +1,11 @@
 import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs/Subscription';
 import { ReferralService, PublisherAccountService, CountryService, SiteService, CampaignService, CampaignTabService } from '../../../shared/services';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../../../environments/environment';
 import { referralInvitationURLByCountryCode, EMPTY, campaignStatus } from "../../../shared/constants";
 import { Item, Campaign } from "../../../shared/models";
-import { CampaignTabsComponent } from '../../sites/campaigns/campaign-tabs/campaign-tabs.component';
 @Component( {
     templateUrl: 'invitation-url.component.html',
 } )
@@ -38,23 +37,25 @@ export class InvitationUrlComponent {
         private campaignTabService: CampaignTabService,
         private siteService: SiteService,
         private componentFactoryResolver: ComponentFactoryResolver,
-        private route: ActivatedRoute
+        private route: ActivatedRoute,
+        private router: Router,
     ) {
     }
 
     initSubScription() {
-        if ( !this.subscriptionSelectedCampaign ) {
-            this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
-                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string } ) => {
-                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated );
-                } );
-        }
 
         if ( !this.subscriptionClosedTabs ) {
             this.subscriptionClosedTabs = this.campaignTabService.closedTabs.subscribe(
                 closed => {
                     this.closeCampaignTabs();
                 } );
+        }
+
+        if ( !this.subscriptionSelectedCampaign ) {
+            this.subscriptionSelectedCampaign = this.campaignTabService.selectedCampaign.subscribe(
+                ( selectedCampaign: { id: number, name: string, tab: string, isAffiliated: boolean, landingUrl: string, imageUrl: string, anchorText: string }) => {
+                    this.showCampaignTabs( selectedCampaign.id, selectedCampaign.name, selectedCampaign.tab, selectedCampaign.isAffiliated );
+                });
         }
     }
 
@@ -176,12 +177,8 @@ export class InvitationUrlComponent {
     }
 
     showCampaignTabs( id: number, name: string, tab: string, isAffiliated: boolean ) {
-        let componentFactory: ComponentFactory<any> = this.componentFactoryResolver.resolveComponentFactory( CampaignTabsComponent );
-        let componentRef = this.viewContainerRef.createComponent( componentFactory );
-        ( componentRef.instance ).campaignId = id;
-        ( componentRef.instance ).campaignName = name;
-        ( componentRef.instance ).selectedCampaignTab = tab;
-        ( componentRef.instance ).isAffiliatedCampaign = isAffiliated;
+        const selectedTab = isAffiliated ? 'affiliated' : 'available';
+        this.router.navigate( ['/dashboard/sites/campaigns/details/', id, selectedTab] );
     }
 
     closeCampaignTabs() {

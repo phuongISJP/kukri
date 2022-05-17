@@ -1,6 +1,3 @@
-import { ListCustomCreativesComponent } from 'src/app/dashboard/sites/campaigns/campaign-tabs/list-custom-creatives/list-custom-creatives.component';
 export * from './campaign-base';
-export * from './campaign-tabs';
-export * from './campaign-tabs/list-custom-creatives';
 export * from './campaigns-listing';
 export * from './campaigns-details';
