@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Router } from '@angular/router';
-import { CategoryService, ItemGroup, PublisherAccountService, Site, SiteService } from 'src/app/shared';
+import { CategoryService, ItemGroup, PublisherAccountService, Site, SiteService, SocialMediaAccountProgresses } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 import { Location } from '@angular/common';
 
@@ -11,8 +11,8 @@ import { Location } from '@angular/common';
 
 })
 export class AddAccountComponent extends CommonComponent {
-  @Input() submitButton = 'Add';
-  page = 'add';
+  @Input() submitButton = SocialMediaAccountProgresses.ADD_ACCOUNT_SUBMIT_BUTTON_NAME;
+  page = SocialMediaAccountProgresses.ADD_ACCOUNT_PAGE_NAME;
 
   constructor(protected siteService: SiteService,
     protected router: Router,
@@ -20,7 +20,7 @@ export class AddAccountComponent extends CommonComponent {
     protected location: Location,
     protected publisherAccountService: PublisherAccountService) {
     super(siteService, router, location, publisherAccountService);
-    this.titlePage = 'Add Account';
+    this.titlePage = SocialMediaAccountProgresses.ADD_ACCOUNT_TITLE;
   }
 
   ngOnInit() {
