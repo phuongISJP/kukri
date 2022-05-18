@@ -13,12 +13,11 @@ import {
     RewardSummaryReport,
     EngagementSummaryReport,
     SummaryReportConditions,
-    Brand,
-    Site
+    Brand
 } from '../../shared/models';
 import { Router } from '@angular/router';
 import {
-    localStorageName, OnboardingQuestionProgresses, siteStatus
+    localStorageName
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { initialize as initializeScript } from './home-initial-script'

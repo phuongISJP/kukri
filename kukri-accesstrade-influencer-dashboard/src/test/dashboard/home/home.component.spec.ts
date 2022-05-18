@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import {
     PublisherAccountService,
     CountryService,
@@ -11,13 +11,9 @@ import {
     MomentService,
     AcademyPost,
     SiteService,
-    CampaignService,
-    Brand,
-    Site,
-    socialMediaType,
-    OnboardingQuestionProgresses
+    CampaignService
 } from '../../../app';
-import { ActivatedRoute, Router, Params } from '@angular/router';
+import { Router } from '@angular/router';
 
 export class MockRouter {
     navigate(): void { };
@@ -224,13 +220,4 @@ describe('HomeComponent', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['dashboard', 'e-commerce', 'brand-details'], Object({ queryParams: Object({ brand: 'AXA%28Cancer%2dInsurance%2dOnline%26%5B%5D%3D%2B%2d%2e%2a%5E%25%24pattern%23%40%21%29' }) }));
     });
 
-    function createSite(id: number, name: string, url: string, socialMediaType: string): Site {
-        let site: Site = new Site();
-        site.id = id;
-        site.name = name;
-        site.url = url;
-        site.status = 'APPROVED';
-        site.socialMediaType = socialMediaType;
-        return site;
-    }
 });
