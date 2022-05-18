@@ -64,7 +64,7 @@ describe('AddMoreAccountComponent', () => {
             // given
             let site = new Site();
             site.name = "Test A B C"
-            const expected = "TABC"
+            const expected = "TAB"
     
             // when
             const actual = underTest.getOtherName(site);
