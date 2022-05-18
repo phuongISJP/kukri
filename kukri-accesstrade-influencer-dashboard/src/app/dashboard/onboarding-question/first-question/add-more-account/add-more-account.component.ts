@@ -24,7 +24,7 @@ export class AddMoreAccountComponent extends BaseComponent implements OnInit {
   }
 
   getOtherName(site: Site): string {
-    return site.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase();
+    return site.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase().slice(0, 3);
   }
 
   findSites() {

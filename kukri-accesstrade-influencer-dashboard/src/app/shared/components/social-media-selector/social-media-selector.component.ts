@@ -63,7 +63,7 @@ export class SocialMediaSelectorComponent implements OnInit {
 
     getOtherName(): string {
         if ( this.selectedSite ) {
-            return this.selectedSite.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase();
+            return this.selectedSite.name.split(' ').map(i => i.trim().charAt(0)).join('').toString().toUpperCase().slice(0, 3);
         }
         return '';
     }
