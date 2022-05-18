@@ -14,9 +14,10 @@ import { SiteService } from '../shared/services/site/site.service';
 })
 
 export class DashboardComponent extends BaseComponent implements OnInit {
-    constructor(private router: Router,
-        private siteService: SiteService,
-        private publisherAccountService: PublisherAccountService) {
+    isCurrentSiteLoaded: boolean = false;
+    constructor(private siteService: SiteService,
+        private publisherAccountService: PublisherAccountService,
+        private router: Router,) {
         super();
     }
 
@@ -32,6 +33,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         ] ).subscribe(
             ( [sites, onboardingQuestionProgress] ) => {
                 const approvedSite: Site = sites.find( site => site.status == siteStatus.approved );
+                this.isCurrentSiteLoaded = true;
                 switch ( onboardingQuestionProgress ) {
                     case OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT: {
                         if ( approvedSite ) {

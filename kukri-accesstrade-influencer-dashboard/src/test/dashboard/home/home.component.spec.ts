@@ -107,18 +107,17 @@ describe('HomeComponent', () => {
 
     it('Method ngOnInit SHOULD set correct data WHEN API call is successful', () => {
         // given
-        spyOn(underTest, 'checkOnboardingQuestionProgress').and.stub();
+        spyOn(underTest, 'handleHomeComponent').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect(underTest.checkOnboardingQuestionProgress).toHaveBeenCalled();
+        expect(underTest.handleHomeComponent).toHaveBeenCalled();
     });
 
     it('Method handleHomeComponent SHOULD set correct data WHEN API call is successful', () => {
         // given
-        let site: Site = createSite(1, "test1", "url1", socialMediaType.facebook);
         const countryCode = 'ID';
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedAcademyData = initAcademyData(expectedAes256Secret);
@@ -128,10 +127,9 @@ describe('HomeComponent', () => {
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
         spyOn(underTest, 'getCategoryCampaigns').and.stub();
-        spyOn(underTest, 'setCurrentSite').and.stub();
 
         // when
-        underTest.handleHomeComponent(site);
+        underTest.handleHomeComponent();
 
         // then
         expect(underTest.academyData).toEqual(expectedAcademyData);
@@ -140,7 +138,6 @@ describe('HomeComponent', () => {
         expect(underTest.initConditions).toHaveBeenCalled();
         expect(underTest.countryCode).toEqual(countryCode);
         expect(underTest.getCategoryCampaigns).toHaveBeenCalled();
-        expect(underTest.setCurrentSite).toHaveBeenCalledWith(site);
     });
 
     it('Method openSearch SHOULD navigate to search page WHEN called', () => {
@@ -225,109 +222,6 @@ describe('HomeComponent', () => {
 
         // then
         expect(mockRouter.navigate).toHaveBeenCalledWith(['dashboard', 'e-commerce', 'brand-details'], Object({ queryParams: Object({ brand: 'AXA%28Cancer%2dInsurance%2dOnline%26%5B%5D%3D%2B%2d%2e%2a%5E%25%24pattern%23%40%21%29' }) }));
-    });
-
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to edit page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size greater than or equal to 1', () => {
-        // given
-        let site1: Site = createSite(1, "test1", "url1", socialMediaType.facebook);
-        let site2: Site = createSite(2, "test2", "url2", socialMediaType.facebook);
-        const sites = [site2, site1];
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT));
-
-        // when
-        underTest.checkOnboardingQuestionProgress();
-
-        // then
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/first-question/edit-account', 2]);
-    });
-
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to first question add account page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size is 0', () => {
-        // given
-        const sites = [];
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT));
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-
-        // when
-        underTest.checkOnboardingQuestionProgress();
-
-        // then
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/first-question/add-account']);
-    });
-
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to second question page WHEN API onboardingQuestionProgress is AFFILIATE_MARKETING_EXPERIENCE', () => {
-        // given
-        const sites = [];
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE));
-
-        // when
-        underTest.checkOnboardingQuestionProgress();
-
-        // then
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/second-question']);
-    });
-
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to third question page WHEN API onboardingQuestionProgress is CONTACT_INFO', () => {
-        // given
-        const sites = [];
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.CONTACT_INFO));
-
-        // when
-        underTest.checkOnboardingQuestionProgress();
-
-        // then
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/onboarding-question/third-question']);
-    });
-
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to dashboard page WHEN API onboardingQuestionProgress is FINISH', () => {
-        // given
-        const sites = [];
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(underTest, 'handleHomeComponent').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.FINISH));
-
-        // when
-        underTest.checkOnboardingQuestionProgress();
-
-        // then
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(underTest.handleHomeComponent).toHaveBeenCalled();
-    });
-
-    it('Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
-        //given 
-        const site: Site = new Site();
-        site.id = 1;
-        site.name = 'site 1';
-        site.status = 'APPROVED';
-        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
-
-        // when
-        underTest.setCurrentSite(site);
-
-        // then
-        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledTimes(1);
     });
 
     function createSite(id: number, name: string, url: string, socialMediaType: string): Site {

@@ -117,10 +117,6 @@ export class HomeComponent extends BaseComponent implements OnInit {
         return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
     }
 
-    setCurrentSite(approvedSite: Site) {
-        this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null);
-    }
-
     handleHomeComponent(){
         this.publisherAccountService.generateSingleSignOnKey().subscribe(( res: string ) => {
             const aes256Secret = res;
