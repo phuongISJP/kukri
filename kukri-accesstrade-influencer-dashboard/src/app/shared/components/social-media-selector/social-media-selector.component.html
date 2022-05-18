@@ -29,10 +29,10 @@
                 <div class="inner-content" *ngFor="let siteArray of sites | keyvalue: sortNull ; last as isLast">
                     <span class="dropdown-title">{{siteArray.key | titlecase}}</span>
                     <div *ngFor="let site of siteArray.value">
-                        <a class="dropdown-item active" *ngIf="(selectedSite.name === site.name) else loading"
+                        <a class="dropdown-item active ellipsis" *ngIf="(selectedSite.name === site.name) else loading"
                             (click)="switchSite(site)">{{site.name}}</a>
                         <ng-template #loading>
-                            <a class="dropdown-item" (click)="switchSite(site)">{{site.name}}</a>
+                            <a class="dropdown-item ellipsis" (click)="switchSite(site)">{{site.name}}</a>
                         </ng-template>
                     </div>
                     <hr class="w-90" *ngIf="!isLast">
