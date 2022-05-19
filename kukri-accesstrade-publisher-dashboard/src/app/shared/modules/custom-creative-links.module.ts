@@ -12,6 +12,7 @@ import { SingleSelectorModule } from './single-selector.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { CustomCreativeLinksComponent } from "../components";
 import { BaseModule } from '../modules';
+import { CustomFormsModule } from 'ng2-validation';
 
 @NgModule( {
     imports: [
@@ -28,7 +29,8 @@ import { BaseModule } from '../modules';
         MatTabsModule,
         PopupModule,
         ReactiveFormsModule,
-        SingleSelectorModule
+        SingleSelectorModule,
+        CustomFormsModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],

@@ -1,9 +1,8 @@
 import { Component, ComponentFactoryResolver, ViewChild, ViewContainerRef, ComponentFactory } from '@angular/core';
 import { Subscription } from 'rxjs/Subscription';
-import { siteStatus, campaignTab } from "../../../shared/constants";
-import { Site, CustomCreative, Item } from "../../../shared/models";
 import { SiteService, CampaignTabService } from '../../../shared/services';
 import { Router } from '@angular/router';
+import { Item } from "../../../shared/models";
 
 @Component( {
     templateUrl: 'campaigns.component.html'

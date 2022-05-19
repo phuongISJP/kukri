@@ -294,7 +294,7 @@
                 <h4>{{"There are no new campaigns available at the moment." | translate}}</h4>
               </div>
               <div *ngFor="let latestCampaign of latestCampaigns" class="list-group-item">
-                <a routerLink="/dashboard/sites/campaigns/available/{{latestCampaign.id}}/{{latestCampaign.name}}">
+                <a routerLink="/dashboard/sites/campaigns/details/{{latestCampaign.id}}/available">
                   <div class="row">
                     <div class="col-md-3 col-lg-2 text-center">
                       <span class="image-logo">

@@ -81,6 +81,11 @@
     margin: 8px;
 }
 
+.text-no-wrap{
+    white-space : nowrap;
+    overflow: hidden;
+}
+
 code {
     -webkit-user-select: all;
     user-select: all;
@@ -92,5 +97,12 @@ code:focus {
 
 @keyframes select {to { -webkit-user-select:text;
     user-select: text;
+}
+}
+
+@media screen and (max-width: 768px) {
+    .text-no-wrap-xs{
+    white-space : nowrap;
+    overflow: hidden;
 }
 }

@@ -232,6 +232,12 @@
         width: 102px;
     }
     
-.terminated-campaign {
+    .terminated-campaign {
         padding: 16px 0px 16px 0px;
-    }}
+    }
+
+    .padding-top-xs{
+        padding-top: 0;
+    }
+
+}

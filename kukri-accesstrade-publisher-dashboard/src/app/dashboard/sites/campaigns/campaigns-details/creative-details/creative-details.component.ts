@@ -68,7 +68,6 @@ export class CreativeDetailsComponent {
     }
 
     changeCreative( index: number ) {
-        
         this.creative = this.creativeGroup.creatives[index];
         this.createCreativeLinks( this.creative );
     }

@@ -18,7 +18,7 @@ export class CustomLinksTabComponent implements OnInit {
 
     @Input() campaignId: number;
     @Input() isCustomCreativeAvailable: boolean= false;
-    @Input()  newCustomCreative: CustomCreative = new CustomCreative();
+    @Input() newCustomCreative: CustomCreative = new CustomCreative();
 
     constructor(  ) { }
 

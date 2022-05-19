@@ -87,7 +87,7 @@
               </div>
               <div class="col-md-6 col-xs-6">
                 <input type="text" placeholder="value" class="form-control" [name]="'value' + i" [(ngModel)]="subIds[i].value" (ngModelChange)="validateCustomSubIds()">
-                <span *ngIf="subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span>
+                <span *ngIf="subIds[i].name && !subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}!</span>
                 <span *ngIf="validatorMaxLengthOfSubId(subIds[i].value)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
                 <span *ngIf="validatorCharacterOfSubId(subIds[i].value)" class="text-danger medium">{{characterErrorMessage | translate}}</span>
               </div>

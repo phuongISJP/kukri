@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { Campaign, Item, ItemGroup, Reward, BrandBidding } from '../../../../../../shared/models';
-import { affiliationStatus, rewardType, campaignTargetDeviceTypes } from '../../../../../../shared/constants';
-import { CampaignService, SiteService, LocalStorageService, CategoryService, PublisherAccountService } from '../../../../../../shared/services';
+import { campaignTargetDeviceTypes } from '../../../../../../shared/constants';
+import { CampaignService, LocalStorageService, PublisherAccountService } from '../../../../../../shared/services';
 import { campaignStatus, statusType, localStorageName } from "../../../../../../shared/constants";
 import { env } from '../../../../../../../environments/environment';
 
@@ -41,9 +41,7 @@ export class DetailsTabComponent {
 
     constructor(
         private campaignService: CampaignService,
-        private siteService: SiteService,
         private localStorageService: LocalStorageService,
-        private categoryService: CategoryService,
         private publisherAccountService: PublisherAccountService ) { }
 
     ngOnInit() {

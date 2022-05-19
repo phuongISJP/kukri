@@ -3,7 +3,7 @@ import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
 import { Item, ItemGroup, Reward } from 'src/app';
 import { Campaign, QuickLink, PopupConfiguration, ShowCreative } from '../../../../shared/models';
-import { affiliationStatus, campaignTabName, rewardType } from '../../../../shared/constants';
+import { affiliationStatus } from '../../../../shared/constants';
 import { CampaignService, SiteService, CreativeService } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
@@ -152,8 +152,8 @@ export class CampaignsDetailsComponent {
     }
 
     findSimilarCategoryCampaigns( categories: ItemGroup[] ) {
-        this.isLoading = true;
         if ( categories && categories.length > 0 ) {
+            this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value;
             this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', this.similarCategoryValue, '', '' )

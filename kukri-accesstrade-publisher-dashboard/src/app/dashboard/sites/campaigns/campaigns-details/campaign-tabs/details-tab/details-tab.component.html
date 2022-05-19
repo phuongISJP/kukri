@@ -17,7 +17,7 @@
         <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
         <div  class="pd4">
         <div *ngFor="let category of campaign.categories">
-          <li class="font-bold">{{category.name}}</li>
+          <li>{{category.name}}</li>
           <div *ngIf="subCategories.length > 0" class="sub-categories">{{subCategories | itemNames}}</div>
         </div>
      </div>

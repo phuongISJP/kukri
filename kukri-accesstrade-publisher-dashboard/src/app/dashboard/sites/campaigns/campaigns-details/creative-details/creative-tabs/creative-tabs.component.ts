@@ -34,7 +34,4 @@ export class CreativeTabsComponent {
         }
         this.newCustomCreative.isQuickLink = this.isQuickLink;
     }
-
-    changeTab(): void {
-    }
 }

@@ -43,10 +43,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     campaignTabs: Item[];
 
-    readonly maxCampaignBoxWidth = 320;
-    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
-    campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
-
     siteId: number;
 
     searchedKeyword: string = '';

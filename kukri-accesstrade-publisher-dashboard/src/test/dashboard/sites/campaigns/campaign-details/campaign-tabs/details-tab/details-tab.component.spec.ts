@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
-import { Campaign, ProductFeed, QuickLink, TextLink, Item, ItemGroup, BrandBidding } from 'src/app/shared/models';
-import { CampaignService, SiteService, LocalStorageService, CategoryService, PublisherAccountService } from 'src/app/shared/services';
+import { Campaign, Item, ItemGroup, BrandBidding } from 'src/app/shared/models';
+import { CampaignService, LocalStorageService, PublisherAccountService } from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
 
 class MockCampaignService {
@@ -33,40 +33,30 @@ class MockPublisherAccountService {
 describe( 'DetailsTabComponent Test', () => {
     let underTest: DetailsTabComponent;
     const mockCampaignService = new MockCampaignService();
-    const mockSiteService = new MockSiteService();
     const mockLocalStorageService = new MockLocalStorageService();
-    const mockCategoryService = new MockCategoryService();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const campaignId: number = 111;
-    const siteId: number = 2222;
     const approved: string = 'APPROVED';
     const rejected: string = 'REJECTED';
-    const defaultValue = ' - ';
     const campaign: Campaign = new Campaign( campaignId, '' );
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: SiteService, useValue: mockSiteService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: CategoryService, useValue: mockCategoryService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService }
             ]
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, LocalStorageService, CategoryService, PublisherAccountService],
+    beforeEach( inject( [CampaignService, LocalStorageService, PublisherAccountService],
         ( campaignService: CampaignService,
-            siteService: SiteService,
             localStorageService: LocalStorageService,
-            categoryService: CategoryService,
             publisherAccountService: PublisherAccountService ) => {
             underTest = new DetailsTabComponent(
                 campaignService,
-                siteService,
                 localStorageService,
-                categoryService,
                 publisherAccountService );
         }
     )
@@ -120,7 +110,7 @@ describe( 'DetailsTabComponent Test', () => {
     it( 'Method setCategories SHOULD should set correct values WHEN campaign has 1 main category', () => {
         // given
         underTest.campaign = campaign;
-        const items: Item[] = [new Item( 'intemName', 'itemValue' )];
+        const items: Item[] = [new Item( 'itemName', 'itemValue' )];
         underTest.campaign.categories = [new ItemGroup( 'name', 'vale', items, true )];
 
         // when

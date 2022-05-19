@@ -10,7 +10,6 @@ import {
 } from '../../models';
 import {
     CampaignService,
-    SiteService,
     CampaignTabService,
     LocalStorageService,
     PublisherAccountService,
@@ -60,7 +59,6 @@ export class CampaignsSearchComponent {
 
     constructor(
         private campaignService: CampaignService,
-        private siteService: SiteService,
         private googleChartsService: GoogleChartsService,
         protected campaignTabService: CampaignTabService,
         protected localStorageService: LocalStorageService,

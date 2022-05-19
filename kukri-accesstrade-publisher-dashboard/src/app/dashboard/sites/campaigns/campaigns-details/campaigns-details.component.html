@@ -2,7 +2,7 @@
   <div class="hidden-xs">
     <app-campaigns-search [tab]="originTab"></app-campaigns-search>
   </div>
-  <div class="visible-xs">
+  <div *ngIf="!isCreativeVisible" class="visible-xs">
     <div class="back-to-block display-flex">
       <div class="left-arrow-icon">
         <i href="javascript:;"
@@ -86,7 +86,7 @@
       <app-campaign-tabs [campaign]="campaign" [selectedTab]="selectedTab" (showCreativeDetails)="showDetails($event)"></app-campaign-tabs>
   </div>
   </div>
-  <div *ngIf="isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
+  <div *ngIf="isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10 padding-top-xs">
          <app-creative-details [showCreative]="creative" (hideCreativeDetails)="hideCreativeDetails($event)"></app-creative-details>
    </div>
   <div class="col-md-4 col-xs-12 pd0">

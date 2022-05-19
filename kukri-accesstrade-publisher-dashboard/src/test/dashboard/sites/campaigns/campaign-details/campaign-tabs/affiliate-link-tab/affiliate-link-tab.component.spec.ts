@@ -70,7 +70,6 @@ describe( 'AffiliateLinkTabComponent Test', () => {
     it('Method ngOnInit SHOULD set correct data WHEN api call is success', () => {
      // given
         underTest.campaign = new Campaign( campaignId, '' );
-        const error: Error = new Error();
         const quickLink: QuickLink = new QuickLink();
         const textLinks: TextLink[] = [new TextLink()];
         spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( Observable.of( quickLink ) );
