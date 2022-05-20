@@ -65,16 +65,6 @@
               <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
             </div>
           </div>
-          <div *ngIf="campaign.campaignStatus==='TERMINATED'">
-          <div class="terminated-campaign">
-            <div class="date-details">
-              <div>
-                <div class="text-font-bold">{{"Terminated On" | translate}}:</div>
-                <div>{{campaign.endDate| customDate: datePipeDateFormat}}</div>
-              </div>
-            </div>
-            </div>
-          </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float">
             <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
           </div>
