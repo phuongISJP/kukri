@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService } from 'src/app';
+import { CampaignService, SiteService, CreativeService } from 'src/app';
 import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item } from 'src/app';
 import { PausedCampaignsComponent } from '../../../../../../app';
 
@@ -21,6 +21,9 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
+class MockCreativeService {
+}
+
 describe('PausedCampaignsComponent', () => {
     let underTest: PausedCampaignsComponent;
 
@@ -28,6 +31,7 @@ describe('PausedCampaignsComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
+    const mockCreativeService = new MockCreativeService();
 
     const campaignId = 15;
     const campaignName = "Test campaign";
@@ -40,6 +44,7 @@ describe('PausedCampaignsComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: CreativeService, useValue: mockCreativeService },
             ]
         });
     });
@@ -48,12 +53,14 @@ describe('PausedCampaignsComponent', () => {
         ( campaignService: CampaignService,
             siteService: SiteService,
             activatedRoute: ActivatedRoute,
-            router: Router ) => {
+            router: Router,
+            creativeService : CreativeService) => {
                 underTest = new PausedCampaignsComponent(
                     campaignService,
                     siteService,
                     activatedRoute,
-                    router );
+                    router,
+                    creativeService);
                 }
     ) );
 
