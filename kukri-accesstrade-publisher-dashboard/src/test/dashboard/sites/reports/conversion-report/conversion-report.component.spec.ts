@@ -441,8 +441,9 @@ describe( 'Test ConversionReportComponent: ', () => {
 
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
-        expect( underTest.selectedCampaigns ).toEqual( [underTest.campaignsForSelector[0]] );
-        expect( underTest.conditions.selectedCampaigns ).toEqual( [underTest.campaignsForSelector[0]] );
+        expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
+        expect( underTest.conditions.selectedCampaignId ).toBe( campaignId );
+        expect( underTest.conditions.selectedCampaignName ).toBe( campaignName );
     });
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
@@ -806,7 +807,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.emailToResend = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -824,7 +825,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.emailToResend = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -842,7 +843,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         underTest.emailToResend = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();

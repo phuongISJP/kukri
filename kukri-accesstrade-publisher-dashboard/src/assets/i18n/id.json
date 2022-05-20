@@ -54,7 +54,7 @@
   "refereeStatus": "Status",
 
  "___RESEND ACTIVATION LINK___": "resend-activation-link.component.html",
- "Resend Activation Link": "Mengirim ulang link aktivasi",
+ "Resend Activation Link": "Kirim Ulang Link Aktivasi",
   "We have sent the activation link to your email address.": "Kami telah mengirimkan link aktivasi ke email anda.",
   "Failed to sent the activation link to your email address.": "Link aktivasi tidak dapat dikirim ke email Anda.",
 

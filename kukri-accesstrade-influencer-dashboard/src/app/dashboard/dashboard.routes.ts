@@ -4,12 +4,13 @@ import { DashboardComponent } from './dashboard.component';
 import { ToBeDoneComponent } from './to-be-done.component';
 import { HomeRoutes } from './home/home.routes';
 import { ProductRoutes } from './product/product.routes';
-import { BankAccountRoutes } from './bank-account/bank-account.routes';
 import { ReportsRoutes } from './reports/reports.routes';
 import { SearchRoutes } from './search/search.routes';
 import { PageNotFoundRoutes } from './page-not-found/page-not-found.routes';
 import { CreativeSearchRoutes } from './creative/creative-search/creative-search.routes';
 import { BrandRoutes } from './brand/brand.routes';
+import { AccountRoutes } from './account/account.routes';
+import { OnboardingQuestionRoutes } from './onboarding-question/onboarding-question.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -18,12 +19,13 @@ export const DashboardRoutes: Route[] = [
         children: [
             ...HomeRoutes,
             ...ProductRoutes,
-            ...BankAccountRoutes,
             ...ReportsRoutes,
             ...SearchRoutes,
             ...PageNotFoundRoutes,
             ...CreativeSearchRoutes,
             ...BrandRoutes,
+            ...AccountRoutes,
+            ...OnboardingQuestionRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent

@@ -382,6 +382,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.stub();
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.stub();
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
         spyOn( underTest, "isMonthlyConditions" ).and.returnValue( false );
 
         // when
@@ -418,6 +419,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
         spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
 
         // when
@@ -454,6 +456,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockMomentService, "getStartDateOfPreviousMonth" ).and.returnValue( compareFromDate );
         spyOn( mockMomentService, "getEndDateOfPreviousMonth" ).and.returnValue( compareToDate );
         spyOn( underTest, "showReport" ).and.stub();
+        spyOn( underTest, "setDateKeyToLocalStorage" ).and.stub();
         spyOn( underTest, "isMonthlyConditions" ).and.returnValue( true );
 
         // when
@@ -809,6 +812,7 @@ describe( "Test TopComponent: ", () => {
         spyOn( mockCountryService, "getZoneId" ).and.returnValue( Observable.of( zoneId ) );
         spyOn( mockReportService, "getSummaryReport" ).and.returnValue( Observable.of( summaryReports ) );
         spyOn( underTest, "checkAccount" ).and.returnValue( Observable.of( undefined ) );
+        spyOn( underTest, "setEmail" ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -827,6 +831,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
         expect( underTest.hasCarouselStyle ).toBeFalsy();
+        expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
     it( "Method ngOnInit SHOULD set all data WHEN no occurred problem and style is popup once and viewed before", fakeAsync(() => {
@@ -1697,7 +1702,7 @@ describe( "Test TopComponent: ", () => {
         underTest.email = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 200;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.of( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.of( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1715,7 +1720,7 @@ describe( "Test TopComponent: ", () => {
         underTest.email = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 404;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();
@@ -1733,7 +1738,7 @@ describe( "Test TopComponent: ", () => {
         underTest.email = email;
         const responseMock: Response = new Response( new ResponseOptions() );
         responseMock.status = 500;
-        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).and.returnValue( Observable.throw( responseMock ) );
+        spyOn( mockAuthService, 'resendActivationLinkByEmail' ).withArgs( email ).and.returnValue( Observable.throw( responseMock ) );
 
         // when
         underTest.resendActivationLinkEmail();

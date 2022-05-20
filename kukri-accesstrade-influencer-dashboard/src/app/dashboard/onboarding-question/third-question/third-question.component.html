@@ -1,0 +1,32 @@
+
+<div [ngClass]="messageClass">
+    {{message}}
+</div>
+<div class="third-question container-fluid h-100 bg-medium-light">
+    <div class="card">
+        <div class="card-content">
+            <form [formGroup]="thirdQuestionForm" (submit)="update()">
+                <div class="row mx-0">
+                    <div class="col-6">
+                        <input autofocus type="text" class="form-control border-radius-20 height-input-text" name="firstName" formControlName="firstName" placeholder="{{'First name' | translate}}"
+                            [ngClass]="{'has-error': (thirdQuestionForm.controls.firstName.errors?.required && (thirdQuestionForm.controls.firstName.dirty || thirdQuestionForm.controls.firstName.touched))}">
+                        <p *ngIf="thirdQuestionForm.controls.firstName.errors?.required && (thirdQuestionForm.controls.firstName.dirty || thirdQuestionForm.controls.firstName.touched)" class="required-text text-left">{{"Required" | translate}}</p>
+                    </div>
+                    <div class="col-6 ">
+                        <input type="text" class="form-control border-radius-20 height-input-text" name="lastName" formControlName="lastName" placeholder="{{'Last name' | translate}}"
+                            [ngClass]="{'has-error': (thirdQuestionForm.controls.lastName.errors?.required && (thirdQuestionForm.controls.lastName.dirty || thirdQuestionForm.controls.lastName.touched))}">
+                        <p *ngIf="thirdQuestionForm.controls.lastName.errors?.required && (thirdQuestionForm.controls.lastName.dirty || thirdQuestionForm.controls.lastName.touched)" class="required-text text-left">{{"Required" | translate}}</p>
+                    </div>
+                </div>
+                <div class="mx-3 my-2">
+                    <input type="text" class="form-control border-radius-20 height-input-text" name="phoneNumber" formControlName="phoneNumber" placeholder="{{'Phone number' | translate}}"
+                        [ngClass]="{'has-error': (thirdQuestionForm.controls.phoneNumber.errors?.required && (thirdQuestionForm.controls.phoneNumber.dirty || thirdQuestionForm.controls.phoneNumber.touched))}">
+                    <p *ngIf="thirdQuestionForm.controls.phoneNumber.errors?.required && (thirdQuestionForm.controls.phoneNumber.dirty || thirdQuestionForm.controls.phoneNumber.touched)" class="required-text text-left">{{"Required" | translate}}</p>
+                </div>
+                <div class="max-mob-size buttonCont fixed-bottom m-auto p-3">
+                    <button [disabled]="!thirdQuestionForm.valid" type="submit" class="btn btn-block btn-primary rounded-circle">{{"Finish" | translate }}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

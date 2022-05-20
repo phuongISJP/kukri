@@ -1,13 +1,14 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { BaseComponent } from '../../../shared/components';
-import { ConversionReportConditions, RewardReport, Payment } from '../../../shared/models';
-import { CountryService, ReportService, MomentService } from '../../../shared/services';
-import { PAYMENT_DATE_FORMAT, apiParamSeparator } from '../../../shared/constants';
+import { ConversionReportConditions, RewardReport, Payment, Site } from '../../../shared/models';
+import { CountryService, ReportService, MomentService, SiteService } from '../../../shared/services';
+import { PAYMENT_DATE_FORMAT, apiParamSeparator, socialMediaType } from '../../../shared/constants';
 
 @Component( {
     selector: 'app-latest-report',
     templateUrl: './latest-report.component.html',
     styleUrls: ['./latest-report.component.css', '../reports.component.css'],
+    encapsulation: ViewEncapsulation.None
 })
 
 export class LatestReportComponent extends BaseComponent implements OnInit {
@@ -19,13 +20,16 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     payments: Payment[] = [];
     countryCode: string;
     zoneId: string;
+    siteId: string = '0';
 
     public constructor(
         private countryService: CountryService,
         private reportService: ReportService,
-        private momentService: MomentService
+        private momentService: MomentService,
+        private siteService: SiteService
     ) {
         super();
+        this.siteId = this.siteService.getCurrentSiteId();
     }
 
     ngOnInit() {
@@ -35,7 +39,7 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
     }
 
     loadReportData( zoneId: string ) {
-        const conditions = new ConversionReportConditions( null, null, this.numberOfLatestTransactionReward, 0 );
+        const conditions = new ConversionReportConditions( null, null, this.siteId, this.numberOfLatestTransactionReward, 0 );
         this.reportService.getConversionGroupedByTransactionReport( conditions, zoneId ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = rewardReports;
@@ -72,5 +76,11 @@ export class LatestReportComponent extends BaseComponent implements OnInit {
 
     moveToDetailPage( rewardReport: RewardReport ) {
         window.location.href = this.getRewardDetailUrl( rewardReport );
+    }
+
+    onSocialMediaChanged(site : Site) {
+        this.siteId = site.id.toString();
+        this.showLoader();
+        this.loadReportData( this.zoneId );
     }
 }

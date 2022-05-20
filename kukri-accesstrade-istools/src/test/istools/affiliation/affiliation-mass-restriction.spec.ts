@@ -161,5 +161,4 @@ describe( 'AffiliationMassRestrictionComponent Test', () => {
         expect( underTest.errorMessage ).toEqual( 'Failed to restrict affiliation.' );
         expect( underTest.errorAlertSwitch ).toBeTruthy();
     });
-
 });

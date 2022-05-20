@@ -9,7 +9,7 @@ import {
     ShorterUrlService,
     SiteService
 } from '../../shared/services';
-import { ProductDetails, Campaign } from '../../shared/models';
+import { ProductDetails, Campaign, Site } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
 
 @Component( {
@@ -45,24 +45,28 @@ export class ProductComponent extends BaseComponent implements OnInit {
         this.route.params.subscribe( params => {
             this.productId = params.productId;
             this.showLoader();
-            this.productService.findProductDetails( this.siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
-                    this.productDetails = response;
-                    this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
-                    if ( this.productDetails.isAffiliated ) {
-                        this.setShortedUrl();
-                    } else {
-                        this.applyCampaign( url => this.setShortedUrl() )
-                    }
-                    this.campaignService.getCampaignDetails( Number(this.siteId), this.productDetails.campaignId ).subscribe(
-                        (campaignDetails) => {
-                            this.isEcommerceCampaign = this.isECommerce(campaignDetails);
-                        }
-                    );
-                },
-                error => {
-                    this.hideLoader();
-                    this.navigatePageNotFound();
-                } );
+            this.findProducts( this.siteId );
+        } );
+    }
+
+    findProducts( siteId: string ) {
+        this.productService.findProductDetails( siteId, this.productId ).subscribe( ( response: ProductDetails ) => {
+            this.productDetails = response;
+            this.productDetails.landingUrl = decodeURIComponent( this.productDetails.landingUrl );
+            if ( this.productDetails.isAffiliated ) {
+                this.setShortedUrl();
+            } else {
+                this.applyCampaign( url => this.setShortedUrl() )
+            }
+            this.campaignService.getCampaignDetails( Number( this.siteId ), this.productDetails.campaignId ).subscribe(
+                ( campaignDetails ) => {
+                    this.isEcommerceCampaign = this.isECommerce( campaignDetails );
+                }
+            );
+        },
+        error => {
+            this.hideLoader();
+            this.navigatePageNotFound();
         } );
     }
 
@@ -121,7 +125,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
 
     copyLink( $isCopied: boolean ) {
         if ( $isCopied ) {
-            this.showSuccessMessage( 'Link copied successful!' )
+            this.showSuccessMessage( 'Link copied successful!' );
         }
     }
 
@@ -162,11 +166,19 @@ export class ProductComponent extends BaseComponent implements OnInit {
         } );
     }
 
-     back() {
-         this.location.back();
-     }
+    back() {
+        this.location.back();
+    }
 
-     isECommerce(campaignDetails: Campaign) {
+    isECommerce(campaignDetails: Campaign) {
         return campaignDetails.categories.filter((category) => category.name == 'E-COMMERCE').length != 0;
-     }
+    }
+
+    onSocialMediaChanged(site : Site) {
+        this.siteId = site.id.toString();
+        this.findProducts(site.id.toString());
+        if (this.canShowSuccessMessage) {
+            this.closeSuccessMessage();
+        }
+    }
 }
