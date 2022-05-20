@@ -40,23 +40,73 @@ import {
     SiteService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
+import { ConversionSummary } from 'src/app/shared/models/reports/conversion-report/conversion-summary.model';
+import { MatDialog } from '@angular/material';
+import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
 const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
 @Component({
-    templateUrl: 'conversion-report.component.html'
+    templateUrl: 'conversion-report.component.html',
+    styleUrls: ['./conversion-report.component.css']
 })
 
 export class ConversionReportComponent extends DateBasedReportComponent implements OnInit {
     conversionReports: ConversionReport[];
+    conversionReportsTemp: ConversionSummary[] = this.createConversions();
+    createConversions(): ConversionSummary[] {
+        let result: ConversionSummary[] = [];
+        for (var i = 0; i < 250; i++) {
+            let conversionSummary = new ConversionSummary();
+            conversionSummary.completed = false;
+            conversionSummary.campaignName = "Campaign" + i;
+            conversionSummary.transactionCount = 3;
+            conversionSummary.customerType = "customerType1";
+            conversionSummary.clickTimeCount = 3;
+            conversionSummary.conversionTimeCount = 3;
+            conversionSummary.validatedTimeCount = 2;
+            conversionSummary.reward = 590.07;
+
+            let conversionReport1 = new ConversionReport();
+            conversionReport1.verificationId = "VerificationId" + i;
+            conversionReport1.customerType = "customerType1";
+            conversionReport1.clickTime = new Date();
+            conversionReport1.conversionTime = new Date();
+            conversionReport1.reward = 196.69;
+            conversionReport1.status = "PENDING";
+
+            let conversionReport2 = new ConversionReport();
+            conversionReport2.verificationId = "VerificationId" + i;
+            conversionReport2.customerType = "customerType1";
+            conversionReport2.clickTime = new Date();
+            conversionReport2.conversionTime = new Date();
+            conversionReport2.confirmationTime = new Date();
+            conversionReport2.reward = 196.69;
+            conversionReport2.status = "APPROVED";
+
+            let conversionReport3 = new ConversionReport();
+            conversionReport3.verificationId = "VerificationId" + i;
+            conversionReport3.customerType = "customerType1";
+            conversionReport3.clickTime = new Date();
+            conversionReport3.conversionTime = new Date();
+            conversionReport3.confirmationTime = new Date();
+            conversionReport3.reward = 196.69;
+            conversionReport3.status = "REJECTED";
+
+            let conversionReports: ConversionReport[] = [conversionReport1, conversionReport2, conversionReport3];
+            conversionSummary.conversionReports = conversionReports;
+            result.push(conversionSummary);
+        }
+        return result;
+    }
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     selectedConversionIndex: string = "";
     currentPageSize: number = 10;
     currentPage: number = 1;
-    currentPageData:ConversionReport[];
+    currentPageData:ConversionSummary[];
     totalConversionsCount: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
@@ -74,6 +124,42 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
+    showFrom: number = 1;
+    showTo: number = 10;
+    isDefaultResult: boolean = true;
+    allItemsCount: number = this.conversionReportsTemp.length;
+    readonly dateTypes: ItemGroup[] = [
+        new ItemGroup( 'Conversion Date' ),
+        new ItemGroup( 'Confirmation Date' ),
+        new ItemGroup( 'Paid Date' )
+    ];
+    selectedDateType: Item = this.dateTypes[0];
+
+    readonly campaignNames: ItemGroup[] = [
+        new ItemGroup( 'Campaign A', 1 ),
+        new ItemGroup( 'Campaign B', 2 ),
+        new ItemGroup( 'Campaign C', 3 )
+    ];
+    selectedCampaigns: ItemGroup[] = [];
+
+    readonly statuses: ItemGroup[] = [
+        new ItemGroup( 'All Status' ),
+        new ItemGroup( 'APPROVED' ),
+        new ItemGroup( 'PENDING' ),
+        new ItemGroup( 'REJECTED' )
+    ];
+    selectedStatus: Item = this.statuses[0];
+
+    readonly pageSizes: ItemGroup[] = [
+        new ItemGroup( '10', 10 ),
+        new ItemGroup( '20', 20 ),
+        new ItemGroup( '30', 30 ),
+        new ItemGroup( '50', 50 ),
+        new ItemGroup( '100', 100 )
+    ];
+    selectedPageSize: ItemGroup = this.pageSizes[0];
+    allComplete: boolean = false;
+
     constructor(
             creativeService: CreativeService,
             siteService: SiteService,
@@ -89,7 +175,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             protected publisherAccountService: PublisherAccountService,
             private authService: AuthService,
             private route: ActivatedRoute,
-            private router: Router
+            private router: Router,
+            private dialog: MatDialog
             ) {
         super( creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService );
     }
@@ -160,13 +247,15 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     showReport() {
         this.isLoading = true;
         this.isFailed = false;
+        this.isDefaultResult = false;
 
         this.reportService.getConversionReport( this.siteService.getCurrentSiteId(), this.conditions, this.zoneId ).subscribe(
             ( conversionReportDetails: ConversionReportDetails ) => {
                 localStorage.setItem( localStorageName.conversionReport, JSON.stringify( this.conditions ) );
                 this.conversionReports = conversionReportDetails.conversionReportItems;
                 this.totalReward = conversionReportDetails.totalReward;
-                this.totalConversionsCount = conversionReportDetails.totalConversionsCount;
+                // this.totalConversionsCount = conversionReportDetails.totalConversionsCount;
+                this.totalConversionsCount = this.conversionReportsTemp.length;
                 this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
                 this.setPage( 1 );
                 this.isLoading = false;
@@ -178,12 +267,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         );
     }
 
-    toggleConversion( targetConversionIndex: string ) {
-        if (this.selectedConversionIndex != targetConversionIndex) {
-            this.selectedConversionIndex = targetConversionIndex;
-        } else {
-            this.selectedConversionIndex = '';
+    toggleConversion( conversionSummary: ConversionSummary ) {
+        if( conversionSummary.expanded == false) {
+            this.conversionReportsTemp.forEach( conversion => conversion.expanded = false );
         }
+        conversionSummary.expanded = !conversionSummary.expanded;
     }
 
     exportConversionReportDataToCSV() {
@@ -322,7 +410,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     setCurrentPageData() {
         let endPoint: number = this.currentPage * this.currentPageSize;
         this.currentPageData = null;
-        this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
+        // this.currentPageData = this.conversionReports.slice( endPoint - this.currentPageSize, endPoint );
+        this.currentPageData = this.conversionReportsTemp.slice( endPoint - this.currentPageSize, endPoint );
     }
 
     setCurrency() {
@@ -335,6 +424,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     public pageChanged( event: any ): void {
         this.setPage( event.currentPage );
+        let pageSize = this.selectedPageSize.value as number;
+        this.showFrom = (this.currentPage - 1) * pageSize + 1;
+        this.showTo = this.showFrom + pageSize - 1; 
     };
 
     getInvoiceNumberAndPaymentDate() {
@@ -428,5 +520,51 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
               this.emailToResend.email = email;
           }
         );
+    }
+
+    onCampaignNameChanged( selectedCampaigns: ItemGroup[] ) {
+        this.selectedCampaigns = selectedCampaigns;
+    }
+
+    onDateTypeChanged( selectedDateType: Item ) {
+        this.selectedDateType = selectedDateType;
+    }
+
+    onStatusChanged( selectedStatus: Item ) {
+        this.selectedStatus = selectedStatus;
+    }
+
+    onPageSizeChanged( selectedPageSize: ItemGroup ) {
+        this.selectedPageSize = selectedPageSize;
+        let pageSize = this.selectedPageSize.value as number;
+        this.setTablePageSize( pageSize );
+        this.showFrom = (this.currentPage - 1) * pageSize + 1;
+        this.showTo = this.showFrom + pageSize - 1;
+    }
+
+    someComplete() {
+        if (this.conversionReportsTemp == null) {
+            return false;
+        }
+
+        return (
+            this.conversionReportsTemp.filter((t) => t.completed).length > 0 && !this.allComplete
+        );
+    }
+
+    setAll(completed: boolean) {
+        this.allComplete = completed;
+        if (this.conversionReportsTemp == null) { 
+            return; 
+        }
+        this.conversionReportsTemp.forEach((t) => t.completed = completed);
+    }
+
+    updateAllComplete() {
+        this.allComplete = this.conversionReportsTemp != null && this.conversionReportsTemp.every((t) => t.completed);
+    }
+
+    showConversionDetails() {
+        this.dialog.open(ConversionDetailsComponent);
     }
 }
