@@ -1,7 +1,7 @@
 import { Component, Input } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs-compat/observable/forkJoin';
-import { CategoryService, Item, ItemGroup, PublisherAccountService, SiteService } from 'src/app/shared';
+import { CategoryService, Item, ItemGroup, PublisherAccountService, SiteService, SocialMediaAccountProgresses } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 import { Location } from '@angular/common';
 
@@ -11,8 +11,8 @@ import { Location } from '@angular/common';
   styleUrls: ['../social-media-accounts.component.css']
 })
 export class SocialMediaAccountEditorComponent extends CommonComponent {
-  @Input() submitButton = 'Update';
-  page = 'edit';
+  @Input() submitButton = SocialMediaAccountProgresses.EDIT_ACCOUNT_SUBMIT_BUTTON_NAME;
+  page = SocialMediaAccountProgresses.EDIT_ACCOUNT_PAGE_NAME;
   currentSiteId: number;
   isLoading: boolean = false;
 
@@ -24,7 +24,7 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
     protected location: Location,
     protected publisherAccountService: PublisherAccountService) {
     super(siteService, router, location, publisherAccountService);
-    this.titlePage = 'Edit Account';
+    this.titlePage = SocialMediaAccountProgresses.EDIT_ACCOUNT_TITLE;
   }
 
   ngOnInit() {
@@ -50,6 +50,10 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
         this.site.id = this.currentSiteId;
         this.socialMediaAccountName = this.site.name;
         this.socialMediaAccountUrl = this.site.url;
+        if(this.isOnboardingQuestion){
+          this.socialMediaAccountName = '';
+          this.socialMediaAccountUrl = '';
+        }
         this.totalFollowers = this.site.totalFollowerLevel;
         this.initTotalFollowerLevels();
         this.selectedPromotionCategories = this.site.categories.map(category => new Item(category.name, category.value, true));
