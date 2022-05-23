@@ -156,8 +156,6 @@ export class BaseCampaignsListingComponent {
             data => {
                 this.quickLink = data[0];
                 this.textLinks = data[1];
-                console.log(this.quickLink);
-                console.log( this.textLinks);
                 this.campaignId = campaignId;
                 this.campaignName = campaignName;
                 this.isVisibleAffiliationLinkUrls = true;
