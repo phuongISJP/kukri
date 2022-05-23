@@ -81,6 +81,11 @@
     margin: 8px;
 }
 
+.mat-step-label.mat-step-label {
+  text-overflow: inherit;
+  white-space: normal;
+}
+
 .text-no-wrap{
     white-space : nowrap;
     overflow: hidden;

@@ -28,7 +28,7 @@
         <input type="text" class="form-control" name="anchorText" [(ngModel)]="newCustomCreative.anchorText">
       </div>
       <div [hidden]="!showSubIds">
-        <mat-tab-group class="mat-tab-group-sub-id" animationDuration="0ms" [(selectedIndex)]="subIdTabSelected">
+        <mat-tab-group class="mat-tab-group-sub-id" animationDuration="0ms" [(selectedIndex)]="subIdTabSelected" (selectedTabChange)="changeTab()">
           <mat-tab class="mat-tab-sub-id">
             <ng-template mat-tab-label>
               {{umtsTabLabel}}
