@@ -12,3 +12,4 @@ export * from './custom-error-handler.service';
 export * from './country.service';
 export * from './file.service';
 export * from './cache.service';
+export * from './category.service';

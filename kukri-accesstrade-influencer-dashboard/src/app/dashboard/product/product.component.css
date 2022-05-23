@@ -189,3 +189,7 @@ table tr td {
 .product-success-message .fa-times {
     float: right;
 }
+
+::ng-deep .inner{
+  margin-top: 4px;
+}
