@@ -93,3 +93,5 @@ export module campaignStatus {
     export const terminated: string = 'TERMINATED';
     export const running: string = 'RUNNING';
 };
+
+export const campaignPlaceHolder = "Campaigns";
