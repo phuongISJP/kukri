@@ -35,7 +35,7 @@
                                     <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                 </div>
                                 <div class="text-left p0-xs category-name">{{campaign.categories | itemNames}}</div>
-                                <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
+                                <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 70}}</div> </a></div>
                                 <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                                 <div class="row">
                                     <div class="text-left field-name">{{"Reward" | translate}}:</div>
