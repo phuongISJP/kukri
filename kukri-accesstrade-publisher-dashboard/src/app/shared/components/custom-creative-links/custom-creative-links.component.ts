@@ -415,4 +415,11 @@ export class CustomCreativeLinksComponent {
             this.localizePaginationMessage();
         });
     }
+    
+    changeTab(){
+        this.validateUtmSubIds();
+        this.validateTargetSubIds();
+        this.validateOptSubIds();
+        this.validateCustomSubIds();
+    }
 }
