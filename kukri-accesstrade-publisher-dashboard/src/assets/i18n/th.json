@@ -898,6 +898,9 @@
   "Currently campaign is terminated.":"ขณะนี้แคมเปญถูกยกเลิก",
   "Failed to show Brand Bidding keywords. Please try again.":"ไม่สามารถแสดง Brand Bidding Keyword ได้ กรุณาลองอีกครั้ง",
   "Currently no protected keywords added for the campaign.":"ขณะนี้ไม่มีการเพิ่มคำหลักที่ได้รับการป้องกันสำหรับแคมเปญ",
+  "Want to get more links and codes? Please go to ":"ต้องการรับลิงก์และรหัสเพิ่มเติมหรือไม่? โปรดไปที่แท็บ ",
+  " tab on detail page." :" ในหน้ารายละเอียด",
+  "Affiliate Links": "Affiliate Links",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
 
