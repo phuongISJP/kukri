@@ -12,7 +12,6 @@
     font-weight: 400;
     font-size: 14px;
     display: flex;
-    align-items: center;
     letter-spacing: 0.5px;
 }
 
@@ -57,6 +56,9 @@
     cursor: pointer;
 }
 
+.modal-title{
+    text-align: left;
+}
 code {
     -webkit-user-select: all;
     user-select: all;
@@ -74,13 +76,29 @@ code:focus {
     min-height: 100vh;
 }
 
+.modal-body {
+    overflow: auto;
+    height: 90%;
+}
+
 @keyframes select {to { -webkit-user-select:text;
     user-select: text;
 }
 }
 @media screen and (max-width: 768px) {
     .modal-body {
-        overflow-y: scroll;
         height: 50%;
     }
+
+    .copy-link>code {
+       height: 24px;
+   }
+
+   .text-no-wrap{
+       white-space : normal;
+   }
+   
+   .pd0 {
+       padding: 0;
+   }
 }
