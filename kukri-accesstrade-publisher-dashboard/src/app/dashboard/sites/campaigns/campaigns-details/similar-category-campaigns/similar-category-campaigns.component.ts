@@ -29,7 +29,7 @@ export class SimilarCategoryCampaignsComponent implements OnInit {
         if(this.similarCategory && this.similarCategoryCampaigns && this.similarCategoryCampaigns.length > 0){
             this.isLoading = true;
             this.isShowsimilarCategoryCampaigns = true;
-            if ( this.similarCategoryCampaigns.length > 5 ) {
+            if ( this.similarCategoryCampaigns.length >= 5 ) {
                 this.isShowSeeAll = true;
             }
             this.isLoading = false;

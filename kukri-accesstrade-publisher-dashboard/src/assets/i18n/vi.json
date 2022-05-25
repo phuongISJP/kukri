@@ -901,6 +901,7 @@
   "Want to get more links and codes? Please go to ":"Muốn lấy thêm liên kết và mã?Vui lòng vào ",
   " tab on detail page." :" trong trang chi tiết.",
   "Affiliate Links": "Liên kết Affiliate",
+  "more_in_category": "Nhiều hơn trong {{category_name}}",
 
   "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục",
 

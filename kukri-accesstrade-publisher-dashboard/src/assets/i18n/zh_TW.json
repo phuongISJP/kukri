@@ -897,6 +897,7 @@
   "Want to get more links and codes? Please go to ":"想獲取更多推廣碼？請查看詳細資料頁面內的”",
   " tab on detail page." :"”頁籤",
   "Affiliate Links": "推廣網址",
+  "more_in_category": "更多{{category_name}}",
 
   "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
 
