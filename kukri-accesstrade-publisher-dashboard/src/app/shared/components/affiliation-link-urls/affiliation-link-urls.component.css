@@ -6,7 +6,7 @@
     border-radius: 2px;
 }
 
-.copy-link>code {
+.copy-link > code {
     font-family: inherit;
     font-style: normal;
     font-weight: 400;
@@ -23,12 +23,12 @@
     align-self: stretch;
 }
 
-.text-no-wrap{
+.text-no-wrap {
     white-space : nowrap;
     overflow: hidden;
 }
 
-.link-header{
+.link-header {
     text-align: left;
     font-weight: bold;
     font-size: 14px;
@@ -52,13 +52,14 @@
     cursor: pointer;
 }
 
-.cusrsor-pointer{
+.cusrsor-pointer {
     cursor: pointer;
 }
 
-.modal-title{
+.modal-title {
     text-align: left;
 }
+
 code {
     -webkit-user-select: all;
     user-select: all;
@@ -85,6 +86,7 @@ code:focus {
     user-select: text;
 }
 }
+
 @media screen and (max-width: 768px) {
     .modal-body {
         height: 50%;
@@ -94,7 +96,7 @@ code:focus {
        height: 24px;
    }
 
-   .text-no-wrap{
+   .text-no-wrap {
        white-space : normal;
    }
    

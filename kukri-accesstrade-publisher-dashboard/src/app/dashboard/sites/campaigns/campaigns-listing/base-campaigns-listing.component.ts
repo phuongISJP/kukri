@@ -164,7 +164,7 @@ export class BaseCampaignsListingComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             }
-            );
+        );
     }
 
     closeAffiliationLikUrls(){

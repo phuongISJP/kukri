@@ -7,10 +7,10 @@ import { AlertModule } from './alert.module';
 
 @NgModule( {
     imports: [
+        AlertModule,
+        ClipModule,
         CommonModule,
         TranslateModule.forRoot(),
-        ClipModule,
-        AlertModule
     ],
     declarations: [AcceptedUrlFormatComponent],
     exports: [AcceptedUrlFormatComponent],

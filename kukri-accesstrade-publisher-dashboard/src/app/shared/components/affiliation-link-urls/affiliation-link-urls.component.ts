@@ -1,8 +1,7 @@
-
 import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { TextLink, QuickLink } from '../../models';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { TextLink, QuickLink } from '../../models';
 
 @Component( {
     selector: "at-affiliation-link-urls",
