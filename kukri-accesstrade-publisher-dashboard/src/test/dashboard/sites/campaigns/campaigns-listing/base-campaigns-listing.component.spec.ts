@@ -276,6 +276,7 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.campaignName ).toBe( campaignName );
         expect( underTest.quickLink ).toBe( quickLink );
         expect( underTest.textLinks ).toBe( textLinks );
+        expect( underTest.isLoading ).toBeFalsy();
     });
 
     it( 'Method getAffiliationLinks SHOULD not set data WHEN api call is not successful', () => {
@@ -296,5 +297,6 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.campaignName ).toBeUndefined()
         expect( underTest.quickLink ).toBeUndefined();
         expect( underTest.textLinks ).toBeUndefined();
+        expect( underTest.isLoading ).toBeFalsy();
     });
 });
