@@ -899,6 +899,7 @@
   "Currently campaign is terminated.":"Currently campaign is terminated.",
   "Failed to show Brand Bidding keywords. Please try again.":"Failed to show Brand Bidding keywords. Please try again.",
   "Currently no protected keywords added for the campaign.":"Currently no protected keywords added for the campaign.",
+  "more_in_category": "More in {{category_name}}",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
 

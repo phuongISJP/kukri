@@ -20,7 +20,7 @@ export class CampaignsDetailsComponent {
     noImagePath = 'assets/images/no-image.png';
     selectedTab: number = 0;
     affiliationStatuses: any = affiliationStatus;
-    datePipeDateFormat: string = 'MMM DD';
+    datePipeDateFormat: string = 'MMM DD, YYYY';
 
     campaign: Campaign;
     quickLink: QuickLink;
@@ -155,7 +155,7 @@ export class CampaignsDetailsComponent {
         if ( categories && categories.length > 0 ) {
             this.isLoading = true;
             this.similarCategory = categories[0].name;
-            this.similarCategoryValue = categories[0].value;
+            this.similarCategoryValue = categories[0].value.toString();
             this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', this.similarCategoryValue, '', '' )
                 .subscribe( campaigns => {
                     this.campaigns = campaigns.content;

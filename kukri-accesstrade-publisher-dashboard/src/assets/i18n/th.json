@@ -898,6 +898,7 @@
   "Currently campaign is terminated.":"ขณะนี้แคมเปญถูกยกเลิก",
   "Failed to show Brand Bidding keywords. Please try again.":"ไม่สามารถแสดง Brand Bidding Keyword ได้ กรุณาลองอีกครั้ง",
   "Currently no protected keywords added for the campaign.":"ขณะนี้ไม่มีการเพิ่มคำหลักที่ได้รับการป้องกันสำหรับแคมเปญ",
+  "more_in_category": "เพิ่มเติม ใน  {{category_name}}",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
 
