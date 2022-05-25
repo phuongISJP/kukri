@@ -298,5 +298,6 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.quickLink ).toBeUndefined();
         expect( underTest.textLinks ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeTruthy();
     });
 });
