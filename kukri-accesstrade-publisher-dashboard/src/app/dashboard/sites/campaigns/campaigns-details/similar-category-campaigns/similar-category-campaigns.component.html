@@ -1,6 +1,6 @@
 <div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="display-flex">
   <div class="more-in-label text-font-normal">
-    <p>More in {{similarCategory}}</p>
+    <p>{{"more_in_category" | translate:{category_name : similarCategory} }}</p>
   </div>
   <div *ngIf="isShowSeeAll" class="text-font-normal see-all-label">
     <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/listing/available']" [queryParams]="{categories: similarCategoryValue}" queryParamsHandling="merge" target="_blank">

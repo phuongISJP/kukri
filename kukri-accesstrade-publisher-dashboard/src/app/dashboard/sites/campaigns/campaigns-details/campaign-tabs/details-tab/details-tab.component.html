@@ -140,8 +140,7 @@
           <div *ngIf="!isShowBrandBiddingDetection" class="traffic-restriction-options">
           <button type="button"
             class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-            title="{{brandBiddingDetection.value}}"></button>
-          <a href="javascript:;" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
+            title="{{brandBiddingDetection.value}}"></button><div class="pl6">{{brandBiddingDetection.name | translate}}</div>
           </div>
         </div>
       </div>

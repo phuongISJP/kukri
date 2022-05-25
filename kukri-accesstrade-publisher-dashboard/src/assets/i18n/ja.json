@@ -897,6 +897,7 @@
   "Currently campaign is terminated.":"キャンペーンが終了しました。",
   "Failed to show Brand Bidding keywords. Please try again.":"リスティング広告禁止キーワードの参照に失敗しました。再度試してください。",
   "Currently no protected keywords added for the campaign.":"本キャンペーンではリスティング広告の禁止キーワードがありません。",
+  "more_in_category": "{{category_name}}はもっとある",
 
   "PaginationMessage {}": "全{{totalCreativeCount}}件中{{creativeStartIndex}}件から{{creativeEndIndex}}件までを表示",
 
