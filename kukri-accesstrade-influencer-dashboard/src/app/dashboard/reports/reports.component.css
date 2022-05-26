@@ -37,7 +37,7 @@ thead, th {
   background-color: var(--color-light-grey);
 }
 
-.card-body {
+.card-body-report {
   padding: 0 !important;
 }
 
@@ -84,8 +84,8 @@ thead, th {
 }
 
 .title-styles {
-  margin-top: 1rem !important;
-  margin-left: 1rem !important;
+  margin-top: 15px !important;
+  margin-left: 15px !important;
 }
 
 .see-more-link {

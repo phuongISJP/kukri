@@ -1,0 +1,22 @@
+.custom-search-cont {
+    margin-top: 0.5rem;
+    margin-right: 0.5rem;
+}
+
+.btn-nav {
+    width: 90% !important;
+    display: initial !important;
+}
+
+.header {
+    margin-bottom: 1rem;
+}
+
+.last-report .inner {
+    margin-top: 1.5rem;
+}
+
+.last-report .dropdown-menu {
+    padding-left: 15px;
+    padding-right: 15px;
+}

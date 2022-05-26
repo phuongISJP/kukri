@@ -47,15 +47,6 @@ class MockJwtService {
     }
 }
 
-class MockSiteService {
-    listSites(): Observable<Site[]> {
-        return null;
-    }
-    setCurrentSiteId(): void {
-        return;
-    }
-}
-
 class MockActivatedRoute {
     queryParams = {
     }
@@ -90,7 +81,6 @@ describe( 'SignInComponent Test', () => {
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockAccessTradeAuthService: MockAccessTradeAuthService = new MockAccessTradeAuthService();
     const mockJwtService: MockJwtService = new MockJwtService();
-    const mockSiteService = new MockSiteService();
     const mockCryptoService = new MockCryptoService();
     const mockCountryService = new MockCountryService();
     const mockLocalizationService = new MockLocalizationService();
@@ -119,7 +109,6 @@ describe( 'SignInComponent Test', () => {
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: CountryService, useValue: mockCountryService },
@@ -128,10 +117,10 @@ describe( 'SignInComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, SiteService, ActivatedRoute, CryptoService, CountryService, LocalizationService],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, siteService: SiteService, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, siteService, route, cryptoService, countryService, dialog, localizationService );
+            jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
@@ -160,8 +149,8 @@ describe( 'SignInComponent Test', () => {
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve( socialUser ) );
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
-        spyOn( underTest, 'setCurrentSite' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'completeSignInAction' ).and.stub();
 
         // when
         underTest.signIn();
@@ -174,8 +163,8 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
-        expect( underTest.setCurrentSite ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
+        expect( underTest.completeSignInAction ).toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
@@ -352,64 +341,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     } );
 
-    it( 'Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
-        //given 
-        const site1: Site = new Site();
-        site1.id = 1;
-        site1.name = 'site 1';
-        site1.status = 'REVIEWING';
-        const site2: Site = new Site();
-        site2.id = 2;
-        site2.name = 'site 2';
-        site2.status = 'APPROVED';
-        const sites: Site[] = [site1, site2];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
-        spyOn( underTest, 'completeSignInAction' ).and.stub();
-
-        // when
-        underTest.setCurrentSite( underTest.completeSignInAction );
-
-        // then
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
-        expect( underTest.completeSignInAction ).toHaveBeenCalled();
-    } );
-
-    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN listSite do not have approved site', () => {
-        //given 
-        const site1: Site = new Site();
-        site1.id = 1;
-        site1.name = 'site 1';
-        site1.status = 'REVIEWING';
-        const sites: Site[] = [site1];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
-        spyOn( underTest, 'completeSignInAction' ).and.stub();
-
-        // when
-        underTest.setCurrentSite( underTest.completeSignInAction );
-
-        // then
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
-        expect( underTest.completeSignInAction ).toHaveBeenCalled();
-    } );
-
-    it( 'Method setCurrentSite SHOULD set CurrentSiteId is null in localStorage WHEN get listSites successfully and sites is empty', () => {
-        // given
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
-        spyOn( underTest, 'completeSignInAction' ).and.stub();
-
-        // when
-        underTest.setCurrentSite( underTest.completeSignInAction );
-
-        // then
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( null );
-        expect( underTest.completeSignInAction ).toHaveBeenCalled();
-    } );
+    
 
     it( 'Method saveCountryCode SHOULD work correctly  WHEN called', () => {
         // given
