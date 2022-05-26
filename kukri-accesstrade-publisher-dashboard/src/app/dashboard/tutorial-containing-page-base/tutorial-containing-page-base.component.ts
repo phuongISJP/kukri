@@ -5,7 +5,7 @@ import {LocalStorageService} from '../../shared/services';
 
 declare let $: any;
 
-export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
+export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
     switchTutorial = true;
     tutorialStep = tutorialStep;
 
@@ -30,7 +30,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
         } else {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
         }
-        this.startCampaignTutorial();
+        this.activateTutorial();
     }
     
     startGetAffiliateLinkTutorial(): void {
@@ -39,7 +39,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
         } else {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
         }
-        this.startCampaignTutorial();
+        this.activateTutorial();
     }
 
     isSmartPhone(): boolean {
@@ -47,7 +47,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
     }
 
     endApplyCampaignTutorial(): void {
-        this.endCampaignTutorial();
+        //this.endCampaignTutorial();
     }
 
     isSubMenuExtended( event ) {

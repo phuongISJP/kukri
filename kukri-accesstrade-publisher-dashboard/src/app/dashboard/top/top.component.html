@@ -1,7 +1,7 @@
 
-<div *ngIf="!isNotifications">
+<div>
   <div class="page page-dashboard ng-scope">
-    <form *ngIf="isShowPublisherOnboardingTaskPanel" role="form" class="form-horizontal ng-pristine ng-valid">
+    <form role="form" class="form-horizontal ng-pristine ng-valid">
       <div class="row">
         <div class="col-md-12">
           <div class="panel-heading pb0" style="display: contents;">
@@ -91,7 +91,7 @@
                   </div>
                   <div class="col-xs-9 pt10">
                     <span *ngIf="!onboardingTaskProgress.isQuickQuestionsAnswered || !onboardingTaskProgress.isCampaignAppliedOrAffiliated">{{"Get an affiliate link" | translate}}</span>
-                    <span *ngIf="onboardingTaskProgress.isQuickQuestionsAnswered && onboardingTaskProgress.isCampaignAppliedOrAffiliated" style="text-decoration: underline;"><a href="javascript:;" (click)="showGetAffiliateLinkTutorial();">{{"Get an affiliate link" | translate}}</a></span>
+                    <span style="text-decoration: underline;"><a href="javascript:;" (click)="showGetAffiliateLinkTutorial();">{{"Get an affiliate link" | translate}}</a></span>
                   </div>
                   <div class="col-xs-2 padding-left-zero padding-right-zero align-right">
                      <div class="btn-group">

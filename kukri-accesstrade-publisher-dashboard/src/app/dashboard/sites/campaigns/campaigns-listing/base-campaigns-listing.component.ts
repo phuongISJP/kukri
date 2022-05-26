@@ -1,22 +1,19 @@
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
-import { Item } from 'src/app';
 import {
     affiliationStatus,
     campaignDateFormat,
     campaignTabName
 } from '../../../../shared/constants';
-import {
-    Campaign,
-    CampaignGroup,
-    PopupConfiguration
-} from '../../../../shared/models';
+import { Campaign, CampaignGroup, PopupConfiguration } from '../../../../shared/models';
 import {
     CampaignService,
+    LocalStorageService,
     SiteService
 } from '../../../../shared/services';
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
-export class BaseCampaignsListingComponent {
+export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean;
     isFailed: boolean;
@@ -46,11 +43,13 @@ export class BaseCampaignsListingComponent {
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
-    constructor(
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected route: ActivatedRoute,
-            protected router: Router ) { }
+    constructor( protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected route: ActivatedRoute,
+                 protected router: Router,
+                 protected localStorageService: LocalStorageService ) {
+        super( localStorageService );
+    }
 
     ngOnInit() { 
         this.siteId = this.siteService.getCurrentSiteId();
@@ -136,5 +135,9 @@ export class BaseCampaignsListingComponent {
                 this.isVisibleConfirmPopup = false;
             }
         );
+    }
+
+    isForTutorial( groupName: string, first: boolean ) {
+        return false;
     }
 }

@@ -51,6 +51,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     searchedCountries: string = '';
 
     selectedTabCount:number | string = '0';
+    campaignTabName = campaignTabName;
 
     tab: string;
 

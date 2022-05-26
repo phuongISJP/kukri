@@ -1,18 +1,29 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
-import { Item, ItemGroup, Reward } from 'src/app';
-import { Campaign, QuickLink, PopupConfiguration, ShowCreative } from '../../../../shared/models';
+import { ItemGroup } from 'src/app';
+import {
+    Campaign,
+    PopupConfiguration,
+    QuickLink,
+    ShowCreative
+} from '../../../../shared/models';
 import { affiliationStatus } from '../../../../shared/constants';
-import { CampaignService, SiteService, CreativeService } from '../../../../shared/services';
+import {
+    CampaignService,
+    CreativeService,
+    LocalStorageService,
+    SiteService
+} from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component({
   selector: 'app-campaigns-details',
   templateUrl: './campaigns-details.component.html',
   styleUrls: ['./campaigns-details.component.css']
 })
-export class CampaignsDetailsComponent {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -36,7 +47,6 @@ export class CampaignsDetailsComponent {
     alertCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
-    readonly breakLine: string = "<br/>"
 
     similarCategory: string;
     similarCategoryValue;
@@ -46,9 +56,15 @@ export class CampaignsDetailsComponent {
     creative: ShowCreative;
     isCreativeVisible: boolean;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
-        protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
-        protected router: Router ) { }
+    constructor( protected route: ActivatedRoute,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected creativeService: CreativeService,
+                 protected ngNavigatorShareService: NgNavigatorShareService,
+                 protected router: Router,
+                 protected localStorageService: LocalStorageService ) {
+        super( localStorageService );
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -121,19 +137,20 @@ export class CampaignsDetailsComponent {
     setPopupConfiguration() {
         this.popupConfiguration.title = "Confirmation";
         this.popupConfiguration.actionCancellationButtonName = 'No';
-        this.popupConfiguration.actionConfirmationButtonName = 'Yes';
-        this.popupConfiguration.isActionConfirmationButtonLeft = true;
-        this.popupConfiguration.message = "I have read and accepted all promoting conditions of the selected campaigns";
+        this.popupConfiguration.actionConfirmationButtonName = 'Yes, I accept';
+        this.popupConfiguration.isActionConfirmationButtonLeft = false;
+        this.popupConfiguration.message = "Do you accept all terms and conditions for the promotion of selected campaigns?";
         this.isVisibleConfirmPopup = true;
     }
 
     confirmPopup( isConfirmedApplication: boolean ) {
-        if ( isConfirmedApplication ) {
+        this.isVisibleConfirmPopup = false;
+        /*if ( isConfirmedApplication ) {
             this.applyCampaigns();
         } else {
             this.applyingCampaignIds = [];
             this.isVisibleConfirmPopup = false;
-        }
+        }*/
     }
 
     applyCampaigns() {

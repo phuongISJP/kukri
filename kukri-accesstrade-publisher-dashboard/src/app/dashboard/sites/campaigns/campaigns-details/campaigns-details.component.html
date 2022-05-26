@@ -37,7 +37,16 @@
               <textarea class="affiliate-link-area">{{quickLinkUrl}}</textarea>
             </div>
             <div class="pd6">
-              <i class="ion ion-ios-copy copy-icon link-copy-icon" clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
+              <i class="ion ion-ios-copy copy-icon link-copy-icon"
+                 [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
+                 (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd])"
+                 clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
+              <tutorial-tooltip
+                      [switchStatus]="switchTutorial"
+                      [step]="tutorialStep[tutorialStep.tapCopy]"
+                      [message]="'Click Copy button.'"
+                      [direction]="'bottom'">
+              </tutorial-tooltip>
             </div>
             <div class="pd6">
               <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
@@ -66,7 +75,25 @@
             </div>
           </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float">
-            <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
+            <tutorial-tooltip
+                    *ngIf="!isSmartPhone()"
+                    [switchStatus]="switchTutorial"
+                    [step]="tutorialStep[tutorialStep.tapApply]"
+                    [message]="'Confirm campaign details and Click the button to apply'"
+                    [direction]="'left floated-direction'">
+            </tutorial-tooltip>
+            <div class="apply-button-tutorial-wrapper" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapApply])">
+              <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id); goToStep(tutorialStep[tutorialStep.tapYes])"
+                      >{{"Apply Now" | translate}}</button>
+            </div>
+
+            <tutorial-tooltip
+                    *ngIf="isSmartPhone()"
+                    [switchStatus]="switchTutorial"
+                    [step]="tutorialStep[tutorialStep.tapApply]"
+                    [message]="'Confirm campaign details and Click the button to apply'"
+                    [direction]="'bottom'">
+            </tutorial-tooltip>
           </div>
         </div>
       </div>
@@ -88,3 +115,5 @@
 <loader [isLoaderVisible]="isLoading"></loader>
 <alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
+<tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapApply]"></tutorial-overlay>
+<tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCopy]"></tutorial-overlay>

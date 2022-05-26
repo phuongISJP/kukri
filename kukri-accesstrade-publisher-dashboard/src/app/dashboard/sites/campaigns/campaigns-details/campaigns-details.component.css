@@ -59,8 +59,7 @@
 
 .button-float {
     float: right;
-    padding-right: 16px;
-    padding-bottom: 16px;
+    position: relative;
 }
 
 .campaign-tabs {
@@ -70,9 +69,9 @@
 }
 
 .flex-container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
 }
 
 .campaign-details {
@@ -111,12 +110,12 @@
     margin-top: 8px;
     height: 36px;
     width: 100%;
-    overflow : hidden;
+    overflow: hidden;
 }
 
 .affiliate-link-area {
     border: none;
-     width: 100%;
+    width: 100%;
     height: 20px;
     resize: none;
     overflow: hidden;
@@ -141,7 +140,7 @@
 }
 
 .pd6 {
-   padding: 6px;
+    padding: 6px;
 }
 
 .back-to-block {
@@ -186,11 +185,11 @@
     font-size: 14px;
 }
 
-.terminated-campaign{
- padding-top: 32px;   
+.terminated-campaign {
+    padding-top: 32px;
 }
 
-.campaign-details-block{
+.campaign-details-block {
     width: 100%;
 }
 
@@ -199,52 +198,67 @@
     cursor: pointer;
 }
 
+.apply-button-tutorial-wrapper {
+    display: inline-block;
+    padding: 10px;
+    background: white;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-header {
         margin: 0px;
         width: 100%;
         height: 184px;
     }
+
     .campaign-details {
         display: block;
         padding: 0px;
     }
+
     .campaign-logo {
         margin: 8px;
     }
+
     .vertical-line {
         height: 184px;
     }
+
     .campaign-name {
         height: 76px;
     }
+
     .preview-link {
         font-size: 12px;
     }
+
     .button-float {
-        padding-top: 16px;
         float: inherit;
     }
+
     .flex-container {
         display: block;
         width: 100%;
     }
+
     .similar-category-campaign-list {
         padding: 20px 0px 0px 16px;
         display: block;
     }
+
     .affiliate-link-block {
         width: 118px;
     }
+
     .affiliate-link-area {
         width: 102px;
     }
-    
+
     .terminated-campaign {
         padding: 16px 0px 16px 0px;
     }
 
-    .padding-top-xs{
+    .padding-top-xs {
         padding-top: 0;
     }
 

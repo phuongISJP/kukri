@@ -1,8 +1,14 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService } from 'src/app';
-import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item } from 'src/app';
+import { Observable } from 'rxjs';
+import {
+    Campaign,
+    CampaignService,
+    campaignTabDescription,
+    campaignTabName,
+    Item,
+    SiteService
+} from 'src/app';
 import { AffiliatedCampaignsComponent } from '../../../../../../app';
 
 class MockCampaignService {

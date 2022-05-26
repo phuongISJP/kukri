@@ -20,6 +20,9 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
     @Input( 'isVisible' )
     set setVisible( isVisible: boolean ) {
         this.isVisible = isVisible;
+        if(this.isVisible) {
+            console.log(this.getCurrentStep());
+        }
         this.doSwitchTutorial();
     };
 

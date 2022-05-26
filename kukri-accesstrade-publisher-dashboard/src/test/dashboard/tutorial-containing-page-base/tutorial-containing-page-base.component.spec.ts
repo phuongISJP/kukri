@@ -54,14 +54,14 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         // given
         const step: string = 'tapMenuIcon';
         spyOn( underTest, 'isSmartPhone' ).and.returnValue( true );
-        spyOn( underTest, 'startCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'activateTutorial' ).and.stub();
         spyOn( underTest, 'setCurrentStep' ).and.stub();
 
         // when
         underTest.startApplyCampaignTutorial();
 
         // then
-        expect( underTest.startCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.activateTutorial ).toHaveBeenCalled();
         expect( underTest.isSmartPhone ).toHaveBeenCalled();
         expect( underTest.setCurrentStep ).toHaveBeenCalledWith( step );
     } );
@@ -70,14 +70,14 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         // given
         const step: string = 'tapCampaigns';
         spyOn( underTest, 'isSmartPhone' ).and.returnValue( false );
-        spyOn( underTest, 'startCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'activateTutorial' ).and.stub();
         spyOn( underTest, 'setCurrentStep' ).and.stub();
 
         // when
         underTest.startApplyCampaignTutorial();
 
         // then
-        expect( underTest.startCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.activateTutorial ).toHaveBeenCalled();
         expect( underTest.isSmartPhone ).toHaveBeenCalled();
         expect( underTest.setCurrentStep ).toHaveBeenCalledWith( step );
     } );

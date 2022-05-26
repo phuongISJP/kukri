@@ -217,8 +217,17 @@
     opacity: 1;
     z-index: 9999 !important;
 }
+
+.tutorial-tooltip .tooltip-inner {
+    max-width: 300px;
+}
+
 .tooltip.top {
-    top: -55px;
+    bottom: 105%;
+}
+
+.tooltip.floated-direction.left {
+    left: -310px;
 }
 
 @-webkit-keyframes spin {

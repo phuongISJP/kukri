@@ -31,7 +31,6 @@
       </li>
     </ul>
     <language-switch></language-switch>
-  <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]" [isGlobalCover]="false"></tutorial-overlay>
   <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]" [isGlobalCover]="false" ></tutorial-overlay>
   <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]" [isGlobalCover]="false" ></tutorial-overlay>
   </header>
@@ -57,11 +56,20 @@
             </a>
           </li>
           <li>
-            <a routerLink="/dashboard/sites/campaigns/listing/recommended">
+            <tutorial-tooltip [switchStatus]="switchTutorial"
+                              [step]="tutorialStep[tutorialStep.tapCampaigns]"
+                              [message]="'Click CAMPAIGNS'"
+                              [direction]="'top'">
+            </tutorial-tooltip>
+            <a routerLink="/dashboard/sites/campaigns/listing/recommended"
+               [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCampaigns])"
+               (click)="nextStepTutorial({})" >
               <i class="ion ion-speakerphone"></i>
               <span class="text">{{"Campaigns" | translate}}</span>
+
             </a>
           </li>
+          <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]"></tutorial-overlay>
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
               <i class="fa fa-link creatives-icon-link"></i>

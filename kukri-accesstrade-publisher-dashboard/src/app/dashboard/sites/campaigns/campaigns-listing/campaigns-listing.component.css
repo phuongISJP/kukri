@@ -15,7 +15,7 @@ ul::-webkit-scrollbar,
 }
 
 .campaign-tab li {
-    display: inline !important;
+    display: inline-block;
     margin: 0;
     font-weight: bold;
     cursor: pointer;
@@ -52,8 +52,13 @@ ul li a:hover {
     float: left;
 }
 
-.campaign-card{
+.campaign-card {
     padding: 5px;
+    position: relative;
+}
+
+.campaign-card .layout-upper-relative {
+    background-color: white;
 }
 
 .campaign-block {
@@ -68,7 +73,7 @@ ul li a:hover {
     box-shadow: 0px 0px 4px #4CAF50;
 }
 
-.campaign-block div{
+.campaign-block div {
     margin-bottom: 4px;
 }
 
@@ -80,9 +85,9 @@ ul li a:hover {
 }
 
 .campaign-logo {
-    -webkit-box-align:center;
-    -webkit-box-pack:center;
-    display:-webkit-box;
+    -webkit-box-align: center;
+    -webkit-box-pack: center;
+    display: -webkit-box;
     border-bottom: 1px solid rgba(224, 224, 224, 0.5);
 }
 
@@ -90,7 +95,7 @@ ul li a:hover {
     margin-top: 8px;
     text-overflow: ellipsis;
     line-height: 20px;
-    color:#777777;
+    color: #777777;
     font-size: 12px;
     display: inline-block;
     height: 20px;
@@ -104,33 +109,38 @@ ul li a:hover {
     height: 90px;
 }
 
-.row .reward-value{
+.row .reward-value {
     list-style-type: none;
     color: #4CAF50;
     font-weight: 700;
     font-size: 14px;
     height: 20px;
 }
-.row .field-name{
+
+.row .field-name {
     font-size: 12px;
     color: #555555;
     height: 20px;
 }
 
-.campaign-tab{
+.campaign-tab {
     border-bottom: 1px solid rgba(224, 224, 224, 0.5);
 }
 
-.affiliated-link{
+.campaign-tab a.layout-upper-relative {
+    background: white;
+}
+
+.affiliated-link {
     border-top: 1px solid rgba(224, 224, 224, 0.5);
 }
 
-.row .text-left{
+.row .text-left {
     float: left;
     padding-left: 10px;
 }
 
-.row .text-right{
+.row .text-right {
     float: right;
     padding-right: 10px;
 }
@@ -140,11 +150,11 @@ ul li a:hover {
 }
 
 .padding-top-13px {
-  padding-top: 13px;
+    padding-top: 13px;
 }
 
 .h-27px {
-    height:27px;
+    height: 27px;
 }
 
 .mh-100px {

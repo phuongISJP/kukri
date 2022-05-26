@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
+    LocalStorageService,
     SiteService
 } from '../../../../../shared/services';
 import {
@@ -10,9 +11,7 @@ import {
     campaignTabDescription,
     campaignTabName
 } from '../../../../../shared/constants';
-import {
-    CampaignGroup
-} from '../../../../../shared/models';
+import { CampaignGroup } from '../../../../../shared/models';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
@@ -22,12 +21,12 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 } )
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
 
-    constructor(
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected route: ActivatedRoute,
-            protected router: Router ) {
-        super( campaignService, siteService, route, router );
+    constructor( protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected route: ActivatedRoute,
+                 protected router: Router,
+                 protected localStorageService: LocalStorageService ) {
+        super( campaignService, siteService, route, router,localStorageService );
     }
 
     loadCampaigns() {
@@ -56,5 +55,13 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                 this.isLoading = false;
             }
        );
+    }
+
+    ngDoCheck() {
+        this.doSwitchTutorial()
+    }
+
+    isForTutorial( groupName: string, first: boolean ) {
+        return groupName == campaignGroupName.featureCampaign && first;
     }
 }

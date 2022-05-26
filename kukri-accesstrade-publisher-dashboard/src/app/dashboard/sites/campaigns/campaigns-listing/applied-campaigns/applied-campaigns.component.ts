@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
+    LocalStorageService,
     SiteService
 } from '../../../../../shared/services';
 import {
@@ -18,12 +18,12 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 } )
 export class AppliedCampaignsComponent extends BaseCampaignsListingComponent {
 
-    constructor(
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected route: ActivatedRoute,
-            protected router: Router ) {
-        super( campaignService, siteService, route, router );
+    constructor( protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected route: ActivatedRoute,
+                 protected router: Router,
+                 protected localStorageService: LocalStorageService ) {
+        super( campaignService, siteService, route, router,localStorageService );
     }
 
     loadCampaigns() {

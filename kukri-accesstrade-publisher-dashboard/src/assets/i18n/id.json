@@ -900,6 +900,8 @@
   "more_in_category": "Lainnya di {{category_name}}",
 
   "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri",
+  "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Apakah anda setuju dengan semua syarat dan ketentuan untuk promosi campaign berikut ini?",
+  "Yes, I accept": "Iya, saya setuju",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Ukuran"

@@ -36,12 +36,12 @@ describe( "Test TutorialBaseComponent: ", () => {
             underTest = new TutorialBaseComponent(localStorageService);
         } ) );
 
-    it( 'Method startCampaignTutorial SHOULD set isTutorialActivated value true WHEN called', () => {
+    it( 'Method activateTutorial SHOULD set isTutorialActivated value true WHEN called', () => {
         // given
         spyOn( mockLocalStorageService, 'setBooleanItem' ).and.stub();
 
         // when
-        underTest.startCampaignTutorial();
+        underTest.activateTutorial();
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( isTutorialActivated, true );
@@ -73,7 +73,7 @@ describe( "Test TutorialBaseComponent: ", () => {
 
     it( 'Method isTutorialAvailable SHOULD give correct result WHEN called', () => {
         // given
-        const step: string = 'tapEnd';
+        const step: string = 'tapApplyCampaignEnd';
         const expected: boolean = true;
         spyOn( underTest, 'getCurrentStep' ).and.returnValue( step );
         spyOn( underTest, 'isTutorialActivated' ).and.returnValue( expected );
@@ -87,7 +87,7 @@ describe( "Test TutorialBaseComponent: ", () => {
 
     it( 'Method getCurrentStep SHOULD return correct step WHEN called', () => {
         // given
-        const expected: string = 'tapEnd';
+        const expected: string = 'tapApplyCampaignEnd';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( expected );
 
         // when
