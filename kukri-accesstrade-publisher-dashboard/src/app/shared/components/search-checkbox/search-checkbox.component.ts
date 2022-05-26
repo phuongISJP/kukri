@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter } from "@angular/core";
 import { ItemGroup, Item } from "../../models"
+import { LocalizationService } from '../../services/common/localization.service';
 
 @Component({
     selector: "search-checkbox",
@@ -9,7 +10,6 @@ import { ItemGroup, Item } from "../../models"
 
 export class SearchCheckboxComponent {
     originalItemGroups: ItemGroup[];
-    @Input() selectedItemGroup: Item[];
     @Input() elementId: string = '';
     @Input() placeHolder: string = '';
     @Input() selectorName: string = '';
@@ -17,11 +17,22 @@ export class SearchCheckboxComponent {
     searchedItemGroups: ItemGroup[];
     isHiddenSearchBox: boolean = true;
     keyword: string = '';
+    selectedItemGroup: Item[];
+
+    constructor(
+        private localizationService: LocalizationService
+    ) { }
 
     @Input()
     set itemGroups( itemGroups: ItemGroup[] ) {
         this.originalItemGroups = itemGroups;
         this.searchedItemGroups = itemGroups;
+    }
+
+    @Input( 'selectedItemGroup' )
+    set setSelectedItemGroup(selectedItemGroup: Item[]) {
+        this.selectedItemGroup = selectedItemGroup;
+        this.updatePlaceHolder();
     }
 
     search(event: Event) {
@@ -97,12 +108,19 @@ export class SearchCheckboxComponent {
     }
 
     private updatePlaceHolder(): void {
-        if (this.selectedItemGroup.length == 0) {
-            this.placeHolder = 'All ' + this.selectorName;
-        } else if (this.selectedItemGroup.length == 1) {
+        if ( this.selectedItemGroup.length == 0 ) {
+            this.placeHolder = this.localizationService.localize( 'All ' + this.selectorName );
+        } else if ( this.selectedItemGroup.length == 1 ) {
             this.placeHolder = this.selectedItemGroup[0].name;
+            if ( !this.placeHolder ) {
+                this.originalItemGroups.forEach( itemGroup => {
+                    if ( itemGroup.value == this.selectedItemGroup[0].value ) {
+                        this.placeHolder = itemGroup.name;
+                    }
+                } )
+            }
         } else {
-            this.placeHolder = 'Multiple ' + this.selectorName;
+            this.placeHolder = this.localizationService.localize( 'Multiple ' + this.selectorName );
         }
     }
 
