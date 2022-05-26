@@ -78,8 +78,9 @@ code:focus {
 }
 
 .modal-body {
-    height: 500px;
+    display: block;
     overflow: auto;
+    max-height: 500px;
 }
 
 @keyframes select {to { -webkit-user-select:text;
