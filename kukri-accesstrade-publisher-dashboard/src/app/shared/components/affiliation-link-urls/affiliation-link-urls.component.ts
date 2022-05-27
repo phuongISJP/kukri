@@ -20,6 +20,8 @@ export class AffiliationLinkUrlsComponent {
     @Input( 'isVisibleAffiliationLinkUrls' )
     set setIsVisibleAffiliationLinkUrls( isVisibleAffiliationLinkUrls: boolean ) {
         this.isVisibleAffiliationLinkUrls = isVisibleAffiliationLinkUrls;
+        this.alertCopiedSuccessSwitch= undefined;
+        this.alertCopiedFailedSwitch= undefined;
     };
 
     @Output() closeAffiliationLikUrls = new EventEmitter<boolean>();

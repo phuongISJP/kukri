@@ -88,6 +88,11 @@ code:focus {
 }
 }
 
+.align-text{
+     text-align: left;
+     padding : 20px;
+}
+
 @media screen and (max-width: 768px) {
     .modal-body {
         height: 50%;

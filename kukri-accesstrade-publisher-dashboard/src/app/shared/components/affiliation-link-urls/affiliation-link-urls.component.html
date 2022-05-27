@@ -15,10 +15,10 @@
           <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
             messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
           <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
-            messages="{{'link is copied.' | translate}}"></alert>
+            messages="{{'Link copied' | translate}}"></alert>
         </div>
         <div class="modal-body">
-          <div *ngIf="quickLink" class="row form-group">
+          <div *ngIf="quickLink" class="row mb10">
             <div class="col-md-12 col-xs-12 link-header">
                 {{"Affiliate Link" | translate}}
             </div>
@@ -33,7 +33,7 @@
               <i class="ion ion-android-share-alt copy-icon link-copy-icon " (click)="share(quickLink.affiliateLink)"></i>
             </div>
           </div>
-          <div *ngFor="let textLink of textLinks" class="row form-group">
+          <div *ngFor="let textLink of textLinks" class="row mb10">
              <div class="col-md-12 col-xs-12 link-header">
                 {{textLink.text}}
             </div>
@@ -48,12 +48,12 @@
               <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(textLink.affiliateLink)"></i>
             </div>
           </div>
-          <div>
-            <p>{{"Want to get more links and codes? Please go to " | translate}}
+        </div>
+        <div>
+            <p class="align-text">{{"Want to get more links and codes? Please go to " | translate}}
                 <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaignId, 'affiliated', 1]" target="_blank">{{"Affiliate Links" | translate}} </a>
                 {{" tab on detail page." | translate}}
             </p>
-          </div>
         </div>
       </div>
     </div>
