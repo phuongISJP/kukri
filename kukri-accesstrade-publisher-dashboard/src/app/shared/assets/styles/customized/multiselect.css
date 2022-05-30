@@ -159,5 +159,5 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  width: auto;
+  max-width: 100%;
 }
