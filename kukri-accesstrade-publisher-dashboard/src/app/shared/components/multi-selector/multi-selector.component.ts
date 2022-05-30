@@ -13,8 +13,7 @@ export class MultiSelectorComponent {
     @Input() hasChildren: boolean;
     @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
     @Input() placeHolder: string = '';
-    maxItemNameLength: number = 20;
-
+    
     select(selectedItem: Item): void {
         for (let i:number = 0; i < this.selectedItemGroup.length; i++) {
             if (selectedItem.value == this.selectedItemGroup[i].value) {

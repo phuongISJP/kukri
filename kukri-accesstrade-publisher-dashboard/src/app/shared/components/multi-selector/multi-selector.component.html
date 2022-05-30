@@ -3,10 +3,10 @@
   <div>
     <span class="ui-select-match">
       <span *ngFor="let selectedItem of selectedItemGroup">
-        <span style="margin-right: 3px;" class="ellipsis ui-select-match-item btn btn-default btn-xs" tabindex="-1" type="button" role="button">
+        <span style="margin-right: 3px;" class="ellipsis ui-select-match-item btn btn-default btn-xs w160-px" tabindex="-1" type="button" role="button">
           <span class="close ui-select-match-close" role="button" tabindex="0" (click)="remove(selectedItem)">&nbsp;x</span>
           <span>
-            <span>{{selectedItem.name ? selectedItem.name.substr(0, maxItemNameLength) + '...' : ''}}</span>
+            <span>{{selectedItem.name}}</span>
           </span>
         </span>
       </span>
