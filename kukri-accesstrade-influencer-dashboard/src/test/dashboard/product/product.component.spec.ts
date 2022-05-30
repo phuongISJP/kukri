@@ -10,7 +10,9 @@ import {
     RewardDetails,
     ShorterUrlService,
     Site,
-    SiteService
+    SiteService,
+    Campaign,
+    selfConversion
 } from '../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { FileService } from "../../../app/shared/services/common/file.service";
@@ -105,74 +107,19 @@ describe( 'ProductComponent', () => {
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', fakeAsync(() => {
         // given
-        const expectedProductDetails = initProductDetails();
-        const reward = new RewardDetails();
-        reward.rank = 5;
-        reward.price = 250;
-        reward.rate = 0.01;
-        reward.customerType = 'new';
-        expectedProductDetails.rewards = [reward];
-        expectedProductDetails.isAffiliated = true;
-
         const siteId = 2;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( underTest, 'applyCampaign' ).and.stub();
-        spyOn( underTest, 'isECommerce' ).and.stub();
-
-        const expectedShortedUrl = "shortedUrl";
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
-
-        const campaign = { 'campaign' : 'campaign' };
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( campaign ) );
+        spyOn( underTest, 'findProducts' ).and.stub();
 
         // when
         underTest.ngOnInit();
         tick(50);
 
         // then
-        expect( underTest.productDetails ).toEqual( expectedProductDetails );
-        expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.shortedUrl ).toBe( expectedShortedUrl );
-        expect( underTest.applyCampaign ).not.toHaveBeenCalled();
-        expect( underTest.isECommerce ).toHaveBeenCalledWith( campaign );
+        expect( underTest.showLoader ).toHaveBeenCalled();
+        expect( underTest.findProducts ).toHaveBeenCalled();
     }));
-
-    it( 'Method ngOnInit SHOULD set correct product details and call applyCampaign WHEN API call is successful', () => {
-        // given
-        const expectedProductDetails = initProductDetails();
-        const reward = new RewardDetails();
-        reward.rank = 5;
-        reward.price = 250;
-        reward.rate = 0.01;
-        reward.customerType = 'new';
-        expectedProductDetails.rewards = [reward];
-        expectedProductDetails.isAffiliated = false;
-
-        const siteId = 2;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
-        spyOn( underTest, 'applyCampaign' ).and.callThrough();
-
-        const expectedShortedUrl = "shortedUrl";
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.productDetails ).toEqual( expectedProductDetails );
-        expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.applyCampaign ).toHaveBeenCalled();
-        expect(underTest.shortedUrl).toBe(expectedShortedUrl);
-    });
 
     it( 'Method close SHOULD close the window WHEN called', () => {
         // given
@@ -369,6 +316,81 @@ describe( 'ProductComponent', () => {
         expect( underTest.closeSuccessMessage ).toHaveBeenCalled();
     });
 
+    it( 'Method findProducts SHOULD set correct product values and can buy to earn WHEN product is affiliated and self conversion is allowed', () => {
+        // given
+        const expectedProductDetails = initProductDetails();
+        expectedProductDetails.isAffiliated = true;
+        const expectedCampaign = initCampaignDetails();
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
+        spyOn( underTest, 'isECommerce' ).and.stub();
+        spyOn( underTest, 'setShortedUrl' ).and.stub();
+        spyOn( underTest, 'applyCampaign' ).and.stub();
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
+        
+        // when
+        underTest.findProducts('10');
+
+        // then
+        expect( underTest.productDetails ).toEqual( expectedProductDetails );
+        expect( underTest.setShortedUrl ).toHaveBeenCalled();
+        expect( underTest.applyCampaign ).not.toHaveBeenCalled();
+        expect( underTest.canBuy ).toBeTruthy();
+        expect( underTest.isECommerce ).toHaveBeenCalledWith( expectedCampaign );
+    });
+
+    it( 'Method findProducts SHOULD set correct product values and call applyCampaign and can not buy to earn WHEN product is not affiliated and self conversion is not allowed', () => {
+        // given
+        const expectedProductDetails = initProductDetails();
+        const expectedCampaign = initCampaignDetails();
+        expectedCampaign.selfConversion = selfConversion.NG;
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
+        spyOn( underTest, 'isECommerce' ).and.stub();
+        spyOn( underTest, 'applyCampaign' ).and.stub();
+        spyOn( underTest, 'setShortedUrl' ).and.stub();
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
+        
+        // when
+        underTest.findProducts('10');
+
+        // then
+        expect( underTest.productDetails ).toEqual( expectedProductDetails );
+        expect( underTest.applyCampaign ).toHaveBeenCalled();
+        expect( underTest.canBuy ).toBeFalsy();
+        expect( underTest.isECommerce ).not.toHaveBeenCalledWith( expectedCampaign );
+    });
+
+    it( 'Method findProducts SHOULD call navigatePageNotFound WHEN exception occurred', () => {
+        // given
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue(  Observable.throw( new Error( 'error' ) ) );
+        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( underTest, 'navigatePageNotFound' ).and.stub();
+        
+        // when
+        underTest.findProducts('10');
+
+        // then
+        expect( mockProductService.findProductDetails ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.navigatePageNotFound ).toHaveBeenCalled();
+    });
+
+    it( 'Method setShortedUrl SHOULD set correct data WHEN called', () => {
+        // given
+        underTest.productDetails = initProductDetails();
+        const expectedShortedUrl = "shortedUrl";
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        
+        // when
+        underTest.setShortedUrl();
+
+        // then
+        expect( mockShorterUrlService.findShorterUrl ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.shortedUrl ).toBe( expectedShortedUrl );
+    });
+
     function initProductDetails(): ProductDetails {
         const expectedProductDetails = new ProductDetails();
         expectedProductDetails.id = 'product SKU';
@@ -391,5 +413,10 @@ describe( 'ProductComponent', () => {
         expectedProductDetails.isAffiliated = false;
         expectedProductDetails.brandName = 'Lazada';
         return expectedProductDetails;
+    }
+    function initCampaignDetails(): Campaign {
+        const expectedCampaignDetails = new Campaign(10, 'Lazada CPS');
+        expectedCampaignDetails.selfConversion = selfConversion.ALLOWED;
+        return expectedCampaignDetails;
     }
 });
