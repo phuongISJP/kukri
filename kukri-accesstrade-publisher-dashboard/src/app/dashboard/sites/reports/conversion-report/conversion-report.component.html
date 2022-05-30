@@ -35,11 +35,11 @@
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
                         <multi-selector name="campaignName" [selectedItemGroup]="selectedCampaigns.slice()" [itemGroups]="campaignsForSelector" [maxItemNumber]="campaignsForSelector.length" (onItemChanged)="onCampaignNameChanged($event)" [placeHolder]="campaignPlaceHolder | translate"></multi-selector>
                     </div>
-                    <div *ngIf="!isSelectedPaidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                    <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <single-selector name="status" [selectedItem]="selectedStatus" [itemGroups]="statuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
                     </div>
-                    <div *ngIf="isSelectedPaidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                        <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="invoiceNumber" placeholder="{{'Invoice Number' | translate}}">
+                    <div *ngIf="conditions.selectedPeriodBase == periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <input type="text" class="form-control" name="invoiceNumber" [(ngModel)]="conditions.invoiceNumber" placeholder="{{'Invoice Number' | translate}}">
                     </div>
                 </div>
             </div>

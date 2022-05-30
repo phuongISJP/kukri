@@ -879,6 +879,19 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
 
+    it( 'Method onDateTypeChanged SHOULD set correct datas WHEN it called', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        let expectedSelectedDateType: Item = new ItemGroup( periodBase.conversionDate )
+
+        // when
+        underTest.onDateTypeChanged(expectedSelectedDateType);
+
+        // then
+        expect( underTest.selectedDateType ).toBe( expectedSelectedDateType );
+        expect( underTest.conditions.selectedPeriodBase ).toBe( periodBase.conversionDate );
+    } );
+
     function createConversion( reward: number ): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();
         conversion.reward = reward;

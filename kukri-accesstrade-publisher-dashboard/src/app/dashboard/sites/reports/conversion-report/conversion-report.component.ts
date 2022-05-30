@@ -129,13 +129,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     showTo: number = 10;
     isDefaultResult: boolean = true;
     allItemsCount: number = this.conversionReportsTemp.length;
-    isSelectedPaidDate: boolean = false;
-    invoiceNumber: string = "";
     campaignPlaceHolder = campaignPlaceHolder;
     readonly dateTypes: ItemGroup[] = [
-        new ItemGroup( 'Conversion Date' ),
-        new ItemGroup( 'Confirmation Date' ),
-        new ItemGroup( 'Paid Date' )
+        new ItemGroup( periodBase.conversionDate ),
+        new ItemGroup( periodBase.confirmationDate ),
+        new ItemGroup( periodBase.paidDate )
     ];
     selectedDateType: Item = this.dateTypes[0];
 
@@ -527,12 +525,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     onDateTypeChanged( selectedDateType: Item ) {
-        if (selectedDateType === this.dateTypes[2]) {
-            this.isSelectedPaidDate = true;
-        } else {
-            this.isSelectedPaidDate = false;
-        }
         this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
     }
 
     onStatusChanged( selectedStatus: Item ) {
