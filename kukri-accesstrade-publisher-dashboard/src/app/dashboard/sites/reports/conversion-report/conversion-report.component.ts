@@ -10,6 +10,7 @@ import {
 } from '../../../../shared/models';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
+    campaignPlaceHolder,
     conversionStatus,
     defaultPeriodForDailyReport,
     exportConversionHeaderKeys,
@@ -128,18 +129,15 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     showTo: number = 10;
     isDefaultResult: boolean = true;
     allItemsCount: number = this.conversionReportsTemp.length;
+    campaignPlaceHolder = campaignPlaceHolder;
     readonly dateTypes: ItemGroup[] = [
-        new ItemGroup( 'Conversion Date' ),
-        new ItemGroup( 'Confirmation Date' ),
-        new ItemGroup( 'Paid Date' )
+        new ItemGroup( periodBase.conversionDate ),
+        new ItemGroup( periodBase.confirmationDate ),
+        new ItemGroup( periodBase.paidDate )
     ];
     selectedDateType: Item = this.dateTypes[0];
 
-    readonly campaignNames: ItemGroup[] = [
-        new ItemGroup( 'Campaign A', 1 ),
-        new ItemGroup( 'Campaign B', 2 ),
-        new ItemGroup( 'Campaign C', 3 )
-    ];
+    campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
 
     readonly statuses: ItemGroup[] = [
@@ -528,6 +526,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     onDateTypeChanged( selectedDateType: Item ) {
         this.selectedDateType = selectedDateType;
+        this.conditions.selectedPeriodBase = selectedDateType.name;
     }
 
     onStatusChanged( selectedStatus: Item ) {
