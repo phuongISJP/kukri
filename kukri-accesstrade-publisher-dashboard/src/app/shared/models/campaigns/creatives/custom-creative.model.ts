@@ -18,7 +18,7 @@ export class CustomCreative {
     isQuickLink: boolean;
     isDisplayCreativeLinks: boolean;
 
-    constructor(landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
+    constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
         selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLink: boolean = false, isDisplayCreativeLinks: boolean = false) {
         this.landingUrl = landingUrl;
         this.imageUrl = imageUrl;

@@ -1,5 +1,5 @@
 import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
-import { Campaign } from '../../../../../../shared/models';
+import { Campaign, CustomCreative, ItemGroup } from '../../../../../../shared/models';
 
 @Component( {
     selector: 'app-custom-creatives-tab',
@@ -9,8 +9,9 @@ import { Campaign } from '../../../../../../shared/models';
 export class CustomCreativesTabComponent implements OnInit {
 
     @Input() campaign: Campaign;
-    @Input() campaignStatus: String;
     @Input() campaignTabAvailable: boolean;
+    @Input() isQuickLink: boolean = false;
+    newCustomCreative: CustomCreative = new CustomCreative();
 
     campaignId: number;
     isCustomCreativeAvailable: boolean;
@@ -20,5 +21,6 @@ export class CustomCreativesTabComponent implements OnInit {
     ngOnInit() {
         this.campaignId = this.campaign.id;
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
+        this.newCustomCreative.selectedOriginalCreative =  new ItemGroup( "", undefined );
     }
 }

@@ -43,12 +43,12 @@
       </div>
       <div class="horizontal-line"></div>
       <div class="keyword-content">
-        <div class="keyword-header">PROTECTED BRAND BIDDING KEYWORDS</div>
+        <div class="keyword-header">{{"Protected Brand Bidding Keywords" | translate}}</div>
         <div class="keywords">{{ brandBiddingKeywords }}</div>
       </div>
       </div>
        <div *ngIf="!isLoading && isFailed">
-           {{ errorMessage }}
+           {{ errorMessage | translate}}
        </div>
     </div>
   </div>

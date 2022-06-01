@@ -1,30 +1,29 @@
-<div class="display-flex">
+<div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="display-flex">
   <div class="more-in-label text-font-normal">
-    <p>More in Travel & Leisure</p>
+    <p>{{"more_in_category" | translate:{category_name : similarCategory} }}</p>
   </div>
-  <div class="text-font-normal see-all-label">
-    <a href="javascript:;"
-      [routerLink]="['/dashboard/sites/campaigns/listing', 'Available']">
+  <div *ngIf="isShowSeeAll" class="text-font-normal see-all-label">
+    <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/listing/available']" [queryParams]="{categories: similarCategoryValue}" queryParamsHandling="merge" target="_blank">
       {{"See all" | translate}}</a>
   </div>
-  <div class="right-arrow-icon">
+  <div *ngIf="isShowSeeAll" class="right-arrow-icon">
     <i class="fa fa-arrow-right"></i>
   </div>
 </div>
-<div class="col-md-12 col-xs-12 pd0">
+<div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="col-md-12 col-xs-12 pd0">
 <div class="similar-category-campaigns">
-  <div class="col-md-12 col-xs-12 pd0" *ngFor="let campaign of similarCategoryCampaigs">
+  <div class="col-md-12 col-xs-12 pd0" *ngFor="let campaign of similarCategoryCampaigns">
     <div class="campaign-header">
       <div class="campaign-logo">
         <div class="visible-xs">
           <a href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']">
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']">
             <img src="{{campaign.imageUrl || noImagePath}}">
           </a>
         </div>
         <div class="hidden-xs">
           <a href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
             target="_blank"> <img
             src="{{campaign.imageUrl || noImagePath}}">
           </a>
@@ -35,23 +34,24 @@
       <div class="text-font-normal campaign-name">
         <div class="visible-xs">
           <a class="campaign-name-color" href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"><div>{{campaign.name
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"><div>{{campaign.name
               | truncatePipe : 90}}</div> </a>
         </div>
         <div class="hidden-xs">
           <a class="campaign-name-color" href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'Available']"
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
             target="_blank"><div>{{campaign.name |
               truncatePipe : 90}}</div> </a>
         </div>
       </div>
 
         <div class="text-font-normal reward-details-label">
-          <div class="reward-label">Reward</div>
-          <div class="text-font-normal reward-value">10%</div>
+          <div class="reward-label">{{"Reward" | translate}}</div>
+          <div class="text-font-normal reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
         </div>
       </div>
     </div>
   </div>
 </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

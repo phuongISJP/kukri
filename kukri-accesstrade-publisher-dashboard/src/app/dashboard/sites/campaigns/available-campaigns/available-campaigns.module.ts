@@ -14,6 +14,8 @@ import { CampaignTabsComponent } from '../campaigns-details/campaign-tabs/campai
 import { CampaignTabsModule } from '../campaigns-details/campaign-tabs/campaign-tabs.module';
 import { SimilarCategoryCampaignsComponent } from '../campaigns-details/similar-category-campaigns/similar-category-campaigns.component';
 import { SimilarCategoryCampaignsModule} from '../campaigns-details/similar-category-campaigns/similar-category-campaigns.module';
+import { CreativeDetailsComponent } from '../campaigns-details/creative-details/creative-details.component';
+import { CreativeDetailsModule} from '../campaigns-details/creative-details/creative-details.module';
 
 @NgModule( {
     declarations: [ AvailableCampaignsComponent ],
@@ -27,10 +29,11 @@ import { SimilarCategoryCampaignsModule} from '../campaigns-details/similar-cate
         MatExpansionModule,
         PipesModule,
         SearchCheckboxModule,
-        SimilarCategoryCampaignsModule
+        SimilarCategoryCampaignsModule,
+        CreativeDetailsModule
     ],
     exports: [ AvailableCampaignsComponent ],
-    entryComponents: [ CampaignTabsComponent, SimilarCategoryCampaignsComponent ]
+    entryComponents: [ CampaignTabsComponent, SimilarCategoryCampaignsComponent, CreativeDetailsComponent ]
 })
 
 export class AvailableCampaignsModule { }

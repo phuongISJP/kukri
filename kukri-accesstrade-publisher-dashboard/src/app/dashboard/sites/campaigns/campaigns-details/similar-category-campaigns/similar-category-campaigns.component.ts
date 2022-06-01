@@ -1,7 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Campaign } from '../../../../../shared/models';
-import { Item } from 'src/app';
+import { Item, ItemGroup } from 'src/app';
 import { Router } from '@angular/router'
+import {
+    CampaignService,
+    SiteService
+} from '../../../../../shared/services';
 
 @Component( {
     selector: 'app-similar-category-campaigns',
@@ -10,25 +14,25 @@ import { Router } from '@angular/router'
 })
 export class SimilarCategoryCampaignsComponent implements OnInit {
 
-    similarCategoryCampaigs: Campaign[];
-    noImagePath = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/d34ab169b70c9dcd35e62896010cd9ff/logo_20211013075302.png';
-    constructor( private router: Router ) { }
+    @Input() similarCategory : string;
+    @Input() similarCategoryCampaigns: Campaign[];
+    @Input() similarCategoryValue : number;
+
+    isLoading: boolean = false;
+
+    isShowsimilarCategoryCampaigns: boolean;
+    isShowSeeAll : boolean;
+    noImagePath = 'assets/images/no-image.png';
+    constructor( private router: Router, private campaignService: CampaignService, private siteService: SiteService ) { }
 
     ngOnInit() {
-        this.similarCategoryCampaigs = this.createTestCampaignsBy( 5 )
-    }
-
-    createTestCampaignsBy( total: number ): Campaign[] {
-        var testDataCampaigns = [];
-        for ( var i = 0; i < total; i++ ) {
-            let testCampaign: Campaign = new Campaign( Math.random(), 'GSC Asset: Asakan Place Srinakrin BTS Grammy Award' );
-            testCampaign.imageUrl = 'https://s3-ap-southeast-1.amazonaws.com/images.accesstrade.co.id/443cb001c138b2561a0d90720d6ce111/logo_20190906083528.png';
-            testDataCampaigns.push( testCampaign )
+        if(this.similarCategory && this.similarCategoryCampaigns && this.similarCategoryCampaigns.length > 0){
+            this.isLoading = true;
+            this.isShowsimilarCategoryCampaigns = true;
+            if ( this.similarCategoryCampaigns.length >= 5 ) {
+                this.isShowSeeAll = true;
+            }
+            this.isLoading = false;
         }
-        return testDataCampaigns;
-    }
-
-    redirectToAvailableCampaings() {
-        this.router.navigate( ['dashboard/sites/campaigns/listing', 'Available'] );
     }
 }

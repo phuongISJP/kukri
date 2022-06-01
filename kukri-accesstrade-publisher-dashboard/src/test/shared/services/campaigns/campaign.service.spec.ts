@@ -87,7 +87,7 @@ describe( 'CampaignService Test', () => {
         const siteId = 1;
         const testCampaign: Campaign = new Campaign( 1, 'test' );
         testCampaign.imageUrl = 'imageUrl';
-        testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+        testCampaign.categories = [new ItemGroup( 'Travel & Leisure', 1 )];
         testCampaign.affiliatedDate = new Date( '2018-01-01' );
         testCampaign.appliedDate = new Date( '2018-02-09' );
         testCampaign.rejectedDate = new Date( '2018-06-06' );
@@ -111,7 +111,7 @@ describe( 'CampaignService Test', () => {
         const siteId = 1;
         const testCampaign: Campaign = new Campaign( 1, 'test' );
         testCampaign.imageUrl = 'imageUrl';
-        testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+        testCampaign.categories = [new ItemGroup( 'Travel & Leisure', 1 )];
         testCampaign.affiliatedDate = new Date( '2018-01-01' );
         testCampaign.appliedDate = new Date( '2018-02-09' );
         testCampaign.rejectedDate = new Date( '2018-06-06' );
@@ -136,7 +136,7 @@ describe( 'CampaignService Test', () => {
         const expected: Campaign[] = [ createCampaign() ];
         const testCampaign: Campaign = new Campaign( 1, 'test' );
         testCampaign.imageUrl = 'imageUrl';
-        testCampaign.categories = [new Item( 'Travel & Leisure', 1 )];
+        testCampaign.categories = [new ItemGroup( 'Travel & Leisure', 1 )];
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
@@ -350,7 +350,7 @@ describe( 'CampaignService Test', () => {
     function createCampaign(): Campaign {
         const campaign: Campaign = new Campaign( 1, 'test campaign name' );
         campaign.imageUrl = 'campaign image url';
-        campaign.categories = [ new Item( 'Travel & Leisure', 1 ) ];
+        campaign.categories = [ new ItemGroup( 'Travel & Leisure', 1 ) ];
         return campaign;
     }
 });

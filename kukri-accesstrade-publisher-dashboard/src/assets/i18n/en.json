@@ -859,6 +859,8 @@
   "All Categories":"All Categories",
   "All Countries":"All Countries",
   "Multiple Categories":"Multiple Categories",
+  "Multiple Types": "Multiple Types",
+  "Multiple Countries": "Multiple Countries",
   "Paused":"Paused",
   "Terminated":"Terminated",
   "Featured Campaigns of the Week":"Featured Campaigns of the Week",
@@ -897,6 +899,11 @@
   "Validation Term":"Validation Term",
   "Required Action":"Required Action",
   "Reject Condition":"Reject Condition",
+  "Protected Brand Bidding Keywords":"PROTECTED BRAND BIDDING KEYWORDS",
+  "Currently campaign is terminated.":"Currently campaign is terminated.",
+  "Failed to show Brand Bidding keywords. Please try again.":"Failed to show Brand Bidding keywords. Please try again.",
+  "Currently no protected keywords added for the campaign.":"Currently no protected keywords added for the campaign.",
+  "more_in_category": "More in {{category_name}}",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
 

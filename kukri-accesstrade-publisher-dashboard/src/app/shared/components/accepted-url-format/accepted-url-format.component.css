@@ -24,6 +24,11 @@
     align-self: stretch;
 }
 
+.text-no-wrap{
+    white-space : nowrap;
+    overflow: hidden;
+}
+
 code {
     -webkit-user-select: all;
     user-select: all;

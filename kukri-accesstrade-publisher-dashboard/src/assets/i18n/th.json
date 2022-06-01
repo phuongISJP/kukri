@@ -855,7 +855,9 @@
   "__CAMPAIGNS_LIST__": "campaigns-listing.component.html",
   "All Categories":"ทุกหมวดหมู่",
   "All Countries":"ทุกประเทศ",
-  "Multiple Categrories":"หลายหมวดหมู่",
+  "Multiple Categories":"หลายหมวดหมู่",
+  "Multiple Types": "หลายประเภท",
+  "Multiple Countries": "หลายประเทศ",
   "Paused":"หยุดชั่วคราว",
   "Terminated":"สิ้นสุดแล้ว",
   "Featured Campaigns of the Week":"แคมเปญเด่นประจำสัปดาห์",
@@ -894,6 +896,11 @@
   "Validation Term":"เงื่อนไขการอนุมัติ",
   "Required Action":"สิ่งที่จำเป็น",
   "Reject Condition":"เหตุผลที่ไม่ผ่านการอนุมัติ",
+  "Protected Brand Bidding Keywords":"ป้องกันการโปรโมทด้วย Brand Bidding",
+  "Currently campaign is terminated.":"ขณะนี้แคมเปญถูกยกเลิก",
+  "Failed to show Brand Bidding keywords. Please try again.":"ไม่สามารถแสดง Brand Bidding Keyword ได้ กรุณาลองอีกครั้ง",
+  "Currently no protected keywords added for the campaign.":"ขณะนี้ไม่มีการเพิ่มคำหลักที่ได้รับการป้องกันสำหรับแคมเปญ",
+  "more_in_category": "เพิ่มเติม ใน  {{category_name}}",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
 

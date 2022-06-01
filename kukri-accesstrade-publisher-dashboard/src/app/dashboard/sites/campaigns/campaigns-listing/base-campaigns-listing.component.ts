@@ -42,6 +42,10 @@ export class BaseCampaignsListingComponent {
 
     datePipeDateFormat: string = campaignDateFormat;
 
+    readonly maxCampaignBoxWidth = 320;
+    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
+    campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
+
     constructor(
             protected campaignService: CampaignService,
             protected siteService: SiteService,
@@ -98,9 +102,7 @@ export class BaseCampaignsListingComponent {
         this.popupConfiguration.actionCancellationButtonName = 'No';
         this.popupConfiguration.actionConfirmationButtonName = 'Yes';
         this.popupConfiguration.isActionConfirmationButtonLeft = true;
-        this.popupConfiguration.messageWithInnerHtml = `I have read and accepted all ${this.breakLine}`
-            + `promoting conditions of the selected ${this.breakLine}`
-            + `campaigns. ${this.breakLine}`
+        this.popupConfiguration.message = "I have read and accepted all promoting conditions of the selected campaigns";
         this.isVisibleConfirmPopup = true;
     }
 

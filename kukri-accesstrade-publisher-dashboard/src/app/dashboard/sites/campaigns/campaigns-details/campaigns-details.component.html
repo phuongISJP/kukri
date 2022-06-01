@@ -1,8 +1,8 @@
 <div *ngIf="!isLoading && !isFailed">
   <div class="hidden-xs">
-    <app-campaigns-search></app-campaigns-search>
+    <app-campaigns-search [tab]="originTab"></app-campaigns-search>
   </div>
-  <div class="visible-xs">
+  <div *ngIf="!isCreativeVisible" class="visible-xs">
     <div class="back-to-block display-flex">
       <div class="left-arrow-icon">
         <i href="javascript:;"
@@ -17,7 +17,7 @@
 </div>
 
 <div *ngIf="!isLoading && !isFailed" class="col-md-12 campaign-details">
-  <div class="col-md-8 col-xs-12 pd0 pt10">
+  <div *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
     <div class="campaign-header">
       <div class="campaign-logo">
         <a href="javascript:void(0)">
@@ -25,36 +25,36 @@
         </a>
       </div>
       <div class="vertical-line"></div>
-      <div>
+      <div class="campaign-details-block">
       <div class="campaign-name">
-        <div>{{ campaign.name }}</div>
+        <div>{{ campaign.name  | truncatePipe : 180}}</div>
       </div>
       <div class="campaign-basic-details">
-        <div *ngIf="campaign.affiliationStatus == affiliationStatuses.approved">
-          <div class="mt6 ft14">{{"Quick link" | translate}}</div>
+        <div *ngIf="campaign.campaignStatus==='RUNNING' && campaign.affiliationStatus == affiliationStatuses.approved && isQuickLinkAvailable">
+          <div class="mt6 ft14">{{"Quick Link" | translate}}</div>
           <div class="display-flex">
             <div class="affiliate-link-block">
               <textarea class="affiliate-link-area">{{quickLinkUrl}}</textarea>
             </div>
             <div class="pd6">
-              <i class="ion ion-ios-copy copy-icon link-copy-icon" clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink()"></i>
+              <i class="ion ion-ios-copy copy-icon link-copy-icon" clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
             </div>
             <div class="pd6">
               <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
             </div>
           </div>
         </div>
-        <div *ngIf="(campaign.affiliationStatus == affiliationStatuses.unaffiliated) || (campaign.affiliationStatus == affiliationStatuses.applying) || (campaign.affiliationStatus == affiliationStatuses.rejected)">
-          <div *ngIf="originTab!=='Terminated'" class="preview-link">
+        <div *ngIf="campaign.affiliationStatus !== affiliationStatuses.approved || campaign.campaignStatus!=='RUNNING'">
+          <div *ngIf="campaign.campaignStatus!=='TERMINATED'" class="preview-link">
             <a href="{{ campaign.url}}" target="_blank">{{"Preview site" | translate}} <i class="fa fa-external-link"></i></a>
           </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.applying && originTab!=='Terminated'">
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.applying && campaign.campaignStatus!=='TERMINATED'">
             <div class="date-details">
               <div class="text-font-bold">{{"Applied On" | translate}}:</div>
               <div>{{campaign.appliedDate| customDate: datePipeDateFormat}}</div>
             </div>
           </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.rejected && originTab!=='Terminated'">
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.rejected && campaign.campaignStatus!=='TERMINATED'">
             <div class="date-details">
               <div>
                 <div class="text-font-bold">{{"Rejected On" | translate}}:</div>
@@ -62,34 +62,29 @@
               </div>
             </div>
             <div class="button-float">
-              <button class="btn btn-success apply-now" type="button">{{"Apply Again" | translate}}</button>
+              <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
             </div>
           </div>
-          <div *ngIf="originTab==='Terminated'">
-          <div class="terminated-campaign">
-            <div class="date-details">
-              <div>
-                <div class="text-font-bold">{{"Terminated On" | translate}}:</div>
-                <div>{{campaign.endDate| customDate: datePipeDateFormat}}</div>
-              </div>
-            </div>
-            </div>
-          </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && originTab!=='Terminated'" class="button-float">
-            <button class="btn btn-success apply-now" type="button">{{"Apply Now" | translate}}</button>
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float">
+            <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
           </div>
         </div>
       </div>
       </div>
     </div>
     <div class="campaign-tabs">
-      <app-campaign-tabs [campaign]="campaign" [campaignStatus]="originTab"></app-campaign-tabs>
-    </div>
+      <app-campaign-tabs [campaign]="campaign" [selectedTab]="selectedTab" (showCreativeDetails)="showDetails($event)"></app-campaign-tabs>
   </div>
+  </div>
+  <div *ngIf="isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10 padding-top-xs">
+         <app-creative-details [showCreative]="creative" (hideCreativeDetails)="hideCreativeDetails($event)"></app-creative-details>
+   </div>
   <div class="col-md-4 col-xs-12 pd0">
-    <div class="similar-category-campaign-list">
-      <app-similar-category-campaigns></app-similar-category-campaigns>
+    <div *ngIf="!isLoading && !isFailed" class="similar-category-campaign-list">
+      <app-similar-category-campaigns [similarCategory]="similarCategory" [similarCategoryValue]="similarCategoryValue" [similarCategoryCampaigns]="similarCategoryCampaigns"></app-similar-category-campaigns>
     </div>
   </div>
 </div>
-
+<loader [isLoaderVisible]="isLoading"></loader>
+<alert [alertClassName]="'alert-success'" class="voucher-alert" [alertSwitch]="alertCopiedLink" messages="{{'Link copied' | translate }}"></alert>
+<at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>

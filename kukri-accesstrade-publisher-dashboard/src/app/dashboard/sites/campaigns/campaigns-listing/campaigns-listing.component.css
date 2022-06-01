@@ -102,6 +102,7 @@ ul li a:hover {
     font-weight: 500;
     color: #464646;
     height: 90px;
+    overflow: hidden;
 }
 
 .row .reward-value{
@@ -110,6 +111,7 @@ ul li a:hover {
     font-weight: 700;
     font-size: 14px;
     height: 20px;
+    overflow: hidden;
 }
 .row .field-name{
     font-size: 12px;
