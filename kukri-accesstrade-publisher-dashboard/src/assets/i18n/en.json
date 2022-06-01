@@ -903,6 +903,9 @@
   "Currently campaign is terminated.":"Currently campaign is terminated.",
   "Failed to show Brand Bidding keywords. Please try again.":"Failed to show Brand Bidding keywords. Please try again.",
   "Currently no protected keywords added for the campaign.":"Currently no protected keywords added for the campaign.",
+  "Want to get more links and codes? Please go to ":"Want to get more links and codes? Please go to ",
+  " tab on detail page." :" tab on detail page.",
+  "Affiliate Links": "Affiliate Links",
   "more_in_category": "More in {{category_name}}",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",

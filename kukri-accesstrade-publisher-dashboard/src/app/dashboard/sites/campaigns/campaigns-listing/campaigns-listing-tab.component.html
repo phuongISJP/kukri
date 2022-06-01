@@ -53,7 +53,7 @@
                                     </div>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved" class="text-center affiliated-link padding-top-13px">
-                                    <a href="javascript:;">{{"Get Affiliate Link" | translate}}</a>
+                                    <a href="javascript:;" (click)="getAffiliationLinks(campaign.id, campaign.name)">{{"Get Affiliate Link" | translate}}</a>
                                 </div>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                         <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
                     </div>
                     <div *ngIf="selectedTabName == 'Affiliated'" class="text-center affiliated-link padding-top-10px">
-                        <a href="javascript:;">{{"Get Affiliate Link" | translate}}</a>
+                        <a href="javascript:;" (click)="getAffiliationLinks(campaign.id, campaign.name)">{{"Get Affiliate Link" | translate}}</a>
                     </div>
                     <div *ngIf="selectedTabName == 'Rejected'">
                         <div class="row">
@@ -113,3 +113,4 @@
 </div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>

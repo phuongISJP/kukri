@@ -9,12 +9,16 @@ import {
 import {
     Campaign,
     CampaignGroup,
-    PopupConfiguration
+    PopupConfiguration,
+    TextLink,
+    QuickLink
 } from '../../../../shared/models';
 import {
     CampaignService,
-    SiteService
+    SiteService,
+    CreativeService
 } from '../../../../shared/services';
+import { forkJoin } from 'rxjs'
 
 export class BaseCampaignsListingComponent {
 
@@ -46,11 +50,18 @@ export class BaseCampaignsListingComponent {
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
 
+    isVisibleAffiliationLinkUrls : boolean;
+    campaignId: number;
+    campaignName : string;
+    quickLink: QuickLink;
+    textLinks: TextLink[];
+
     constructor(
             protected campaignService: CampaignService,
             protected siteService: SiteService,
             protected route: ActivatedRoute,
-            protected router: Router ) { }
+            protected router: Router,
+            protected creativeService : CreativeService) { }
 
     ngOnInit() { 
         this.siteId = this.siteService.getCurrentSiteId();
@@ -136,5 +147,27 @@ export class BaseCampaignsListingComponent {
                 this.isVisibleConfirmPopup = false;
             }
         );
+    }
+
+    getAffiliationLinks( campaignId: number, campaignName :string ) {
+        this.isLoading = true;
+        forkJoin( [this.creativeService.getQuickLink( this.siteId, campaignId ),
+        this.creativeService.listTextLinks( this.siteId, campaignId )] ).subscribe(
+            data => {
+                this.quickLink = data[0];
+                this.textLinks = data[1];
+                this.campaignId = campaignId;
+                this.campaignName = campaignName;
+                this.isVisibleAffiliationLinkUrls = true;
+                this.isLoading = false;
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    closeAffiliationLikUrls(){
+        this.isVisibleAffiliationLinkUrls = false;
     }
 }

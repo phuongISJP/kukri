@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService } from 'src/app';
-import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item } from 'src/app';
+import { CampaignService, SiteService, CreativeService } from 'src/app';
+import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item, QuickLink, TextLink } from 'src/app';
 import { BaseCampaignsListingComponent } from '../../../../../app';
 
 class MockCampaignService {
@@ -22,6 +22,16 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
+class MockCreativeService {
+    getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
+        return null;
+    }
+
+    listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
+        return null;
+    }
+}
+
 describe('BaseCampaignsListingComponent', () => {
     let underTest: BaseCampaignsListingComponent;
 
@@ -29,6 +39,7 @@ describe('BaseCampaignsListingComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     let mockRouter = new MockRouter();
+    const mockCreativeService = new MockCreativeService();
 
     const currentSiteId: number = 2;
     const searchedKeyword = "keyword";
@@ -47,20 +58,23 @@ describe('BaseCampaignsListingComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: CreativeService, useValue: mockCreativeService },
             ]
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService],
         ( campaignService: CampaignService,
             siteService: SiteService,
             activatedRoute: ActivatedRoute,
-            router: Router ) => {
+            router: Router,
+            creativeService : CreativeService) => {
                 underTest = new BaseCampaignsListingComponent(
                     campaignService,
                     siteService,
                     activatedRoute,
-                    router );
+                    router,
+                    creativeService);
                 }
     ) );
 
@@ -241,5 +255,49 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.countSelectedCampaign ).toBe( 1 );
         expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampaignIds );
         expect( underTest.ngOnInit ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method getAffiliationLinks SHOULD set correct data WHEN api call is successful', () => {
+        // given
+        const affiliateLink = "affiliateLink";
+        const quickLink: QuickLink = new QuickLink( affiliateLink );
+        const textLink: TextLink = new TextLink();
+        textLink.affiliateLink = affiliateLink;
+        const textLinks: TextLink[] = [textLink];
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( of( quickLink ) );
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+
+        // when
+        underTest.getAffiliationLinks( campaignId, campaignName );
+
+        // then
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeTruthy();
+        expect( underTest.campaignId ).toBe( campaignId );
+        expect( underTest.campaignName ).toBe( campaignName );
+        expect( underTest.quickLink ).toBe( quickLink );
+        expect( underTest.textLinks ).toBe( textLinks );
+        expect( underTest.isLoading ).toBeFalsy();
+    });
+
+    it( 'Method getAffiliationLinks SHOULD not set data WHEN api call is not successful', () => {
+        // given
+        const affiliateLink = "affiliateLink";
+        const textLink: TextLink = new TextLink();
+        textLink.affiliateLink = affiliateLink;
+        const textLinks: TextLink[] = [textLink];
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( "" ) );
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+
+        // when
+        underTest.getAffiliationLinks( campaignId, campaignName );
+
+        // then
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
+        expect( underTest.campaignId ).toBeUndefined()
+        expect( underTest.campaignName ).toBeUndefined()
+        expect( underTest.quickLink ).toBeUndefined();
+        expect( underTest.textLinks ).toBeUndefined();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeTruthy();
     });
 });

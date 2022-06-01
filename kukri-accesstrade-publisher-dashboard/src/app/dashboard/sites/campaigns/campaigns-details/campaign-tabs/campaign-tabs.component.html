@@ -9,7 +9,7 @@
    </mat-tab>
    <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING'">
     <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
-      <mat-tab label="{{'Affiliate links' | translate}}">
+      <mat-tab label="{{'Affiliate Links' | translate}}">
       <ng-template matTabContent>
           <div>
             <app-affiliate-link-tab [campaign]="campaign" [isCustomCreativeAvailable]="isCustomCreativeAvailable" (showCreativeDetails)="showDetails($event)"></app-affiliate-link-tab>

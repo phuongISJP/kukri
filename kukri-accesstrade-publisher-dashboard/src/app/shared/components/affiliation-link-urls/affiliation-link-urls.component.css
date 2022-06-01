@@ -1,0 +1,112 @@
+.copy-link {
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+    color: #3F51B5;
+    padding: 8px;
+    border-radius: 2px;
+}
+
+.copy-link > code {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    letter-spacing: 0.5px;
+}
+
+.vertical-line {
+    left: 184px;
+    top: 140px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+}
+
+.text-no-wrap {
+    white-space : nowrap;
+    overflow: hidden;
+}
+
+.link-header {
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.pd6 {
+   padding: 6px;
+}
+
+.link-copy-icon {
+    width: 24px;
+    height: 24px;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 26px;
+    align-items: center;
+    text-align: center;
+    color: #555555;
+    margin: 6px;
+    cursor: pointer;
+}
+
+.cusrsor-pointer {
+    cursor: pointer;
+}
+
+.modal-title {
+    text-align: left;
+}
+
+code {
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+code:focus {
+    animation: select 100ms step-end forwards;
+}
+
+.center-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+}
+
+.modal-body {
+    display: block;
+    overflow: auto;
+    max-height: 500px;
+}
+
+@keyframes select {to { -webkit-user-select:text;
+    user-select: text;
+}
+}
+
+.align-text{
+     text-align: left;
+     padding : 20px;
+}
+
+@media screen and (max-width: 768px) {
+    .modal-body {
+        height: 50%;
+    }
+
+    .copy-link>code {
+       height: 24px;
+   }
+
+   .text-no-wrap {
+       white-space : normal;
+   }
+   
+   .pd0 {
+       padding: 0;
+   }
+}
