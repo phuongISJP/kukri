@@ -16,7 +16,9 @@ export class TutorialBaseComponent {
     }
 
     setCurrentStep( step: string ): void {
-        this.localStorageService.setItem( tutorialStepName, step );
+        if ( this.isTutorialActivated() ) {
+            this.localStorageService.setItem( tutorialStepName, step );
+        }
     }
 
     isTutorialAvailable( step: string ): boolean {

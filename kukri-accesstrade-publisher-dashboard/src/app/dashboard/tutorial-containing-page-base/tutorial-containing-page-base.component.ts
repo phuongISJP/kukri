@@ -15,9 +15,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
 
     goToStep( step: string, event: {} = {} ): void {
         this.doSwitchTutorial();
-        if ( !this.isSubMenuExtended( event ) ) {
-            this.setCurrentStep( step );
-        }
+        this.setCurrentStep( step );
     }
 
     doSwitchTutorial(): void {
@@ -47,10 +45,8 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
     }
 
     endApplyCampaignTutorial(): void {
-        //this.endCampaignTutorial();
-    }
-
-    isSubMenuExtended( event ) {
-        return $( event.target ).closest( '.dropdown' ).hasClass( 'open' );
+        if ( this.getCurrentStep() != this.tutorialStep[this.tutorialStep.tapCopy] && this.getCurrentStep() != this.tutorialStep[this.tutorialStep.tapApply] ) {
+            this.endCampaignTutorial();
+        }
     }
 }

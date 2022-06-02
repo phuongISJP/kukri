@@ -1,8 +1,15 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService } from 'src/app';
-import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item } from 'src/app';
+import { Observable } from 'rxjs';
+import {
+    Campaign,
+    CampaignService,
+    campaignTabDescription,
+    campaignTabName,
+    Item,
+    SiteService,
+    LocalStorageService
+} from 'src/app';
 import { RejectedCampaignsComponent } from '../../../../../../app';
 
 class MockCampaignService {
@@ -21,6 +28,9 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
+export class MockLocalStorageService {
+}
+
 describe('RejectedCampaignsComponent', () => {
     let underTest: RejectedCampaignsComponent;
 
@@ -28,6 +38,7 @@ describe('RejectedCampaignsComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     const campaignId = 15;
     const campaignName = "Test campaign";
@@ -40,6 +51,7 @@ describe('RejectedCampaignsComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
@@ -48,12 +60,12 @@ describe('RejectedCampaignsComponent', () => {
         ( campaignService: CampaignService,
             siteService: SiteService,
             activatedRoute: ActivatedRoute,
-            router: Router ) => {
+            router: Router, localStorageService: LocalStorageService ) => {
                 underTest = new RejectedCampaignsComponent(
                     campaignService,
                     siteService,
                     activatedRoute,
-                    router );
+                    router, localStorageService );
                 }
     ) );
 

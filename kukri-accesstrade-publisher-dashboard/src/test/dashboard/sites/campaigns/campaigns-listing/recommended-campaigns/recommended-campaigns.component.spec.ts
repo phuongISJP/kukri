@@ -1,8 +1,16 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService } from 'src/app';
-import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName } from 'src/app';
+import { Observable } from 'rxjs';
+import {
+    Campaign,
+    CampaignGroup,
+    campaignGroupName,
+    CampaignService,
+    campaignTabDescription,
+    campaignTabName,
+    SiteService,
+    LocalStorageService
+} from 'src/app';
 import { RecommendedCampaignsComponent } from '../../../../../../app';
 
 class MockCampaignService {
@@ -28,6 +36,9 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
+export class MockLocalStorageService {
+}
+
 describe('RecommendedCampaignsComponent', () => {
     let underTest: RecommendedCampaignsComponent;
 
@@ -35,6 +46,7 @@ describe('RecommendedCampaignsComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     const campaignId = 15;
     const campaignName = "Test campaign";
@@ -47,6 +59,7 @@ describe('RecommendedCampaignsComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
@@ -55,12 +68,12 @@ describe('RecommendedCampaignsComponent', () => {
         ( campaignService: CampaignService,
             siteService: SiteService,
             activatedRoute: ActivatedRoute,
-            router: Router ) => {
+            router: Router, localStorageService: LocalStorageService ) => {
                 underTest = new RecommendedCampaignsComponent(
                     campaignService,
                     siteService,
                     activatedRoute,
-                    router );
+                    router, localStorageService );
                 }
     ) );
 

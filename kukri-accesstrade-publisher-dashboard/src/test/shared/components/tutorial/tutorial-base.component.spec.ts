@@ -59,16 +59,30 @@ describe( "Test TutorialBaseComponent: ", () => {
         expect( mockLocalStorageService.removeItem ).toHaveBeenCalledWith(tutorialStepName);
     } );
 
-    it( 'Method setCurrentStep SHOULD set correct step in local storage WHEN called', () => {
+    it( 'Method setCurrentStep SHOULD set correct step in local storage WHEN isTutorialActivated is activated', () => {
         // given
         const step: string = 'tapYes';
         spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( 1 );
 
         // when
-        underTest.setCurrentStep(step);
+        underTest.setCurrentStep( step );
 
         // then
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( tutorialStepName, step );
+    } );
+
+    it( 'Method setCurrentStep SHOULD not call set step in local storage WHEN isTutorialActivated is not activated', () => {
+        // given
+        const step: string = 'tapYes';
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( 0 );
+
+        // when
+        underTest.setCurrentStep( step );
+
+        // then
+        expect( mockLocalStorageService.setItem ).not.toHaveBeenCalled();
     } );
 
     it( 'Method isTutorialAvailable SHOULD give correct result WHEN called', () => {

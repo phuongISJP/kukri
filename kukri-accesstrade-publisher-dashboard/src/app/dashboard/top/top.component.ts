@@ -76,7 +76,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   allSitesHaveBeenRejected: boolean = true;
   isShowPopupAllow: boolean = false;
   isShowEmailVerificationPopup: boolean = false;
-  isShowPublisherOnboardingTaskPanel: boolean = true;
+  isShowPublisherOnboardingTaskPanel: boolean = false;
   isShowPublisherOnboardingPopup: boolean = false;
   currencyCode: string;
   conditions: SummaryReportConditions = new SummaryReportConditions("", "", "", "");

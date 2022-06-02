@@ -9,7 +9,7 @@ import {
     Item,
     SiteService
 } from 'src/app';
-import { AffiliatedCampaignsComponent } from '../../../../../../app';
+import { AffiliatedCampaignsComponent, LocalStorageService } from '../../../../../../app';
 
 class MockCampaignService {
     listAffiliatedCampaigns( siteId: number, keyword: string, selectedCategories: Item[],
@@ -27,6 +27,9 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
+export class MockLocalStorageService {
+}
+
 describe('AffiliatedCampaignsComponent', () => {
     let underTest: AffiliatedCampaignsComponent;
 
@@ -34,6 +37,7 @@ describe('AffiliatedCampaignsComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     const campaignId = 15;
     const campaignName = "Test campaign";
@@ -46,6 +50,7 @@ describe('AffiliatedCampaignsComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
@@ -54,12 +59,13 @@ describe('AffiliatedCampaignsComponent', () => {
         ( campaignService: CampaignService,
             siteService: SiteService,
             activatedRoute: ActivatedRoute,
-            router: Router ) => {
+            router: Router, localStorageService: LocalStorageService ) => {
                 underTest = new AffiliatedCampaignsComponent(
                     campaignService,
                     siteService,
                     activatedRoute,
-                    router );
+                    router,
+                    localStorageService );
                 }
     ) );
 
@@ -89,7 +95,7 @@ describe('AffiliatedCampaignsComponent', () => {
         underTest.loadCampaigns();
 
         // then
-        expect( underTest.hasMultipleCampaignGroup ).toBeFalsy()
+        expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.affiliated );
         expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.affiliated );
         expect( underTest.isLoading ).toBeFalsy();

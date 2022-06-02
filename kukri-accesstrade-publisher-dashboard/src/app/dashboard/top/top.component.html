@@ -71,7 +71,7 @@
                   </div>
                   <div class="col-xs-9 pt10">
                     <span *ngIf="!onboardingTaskProgress.isQuickQuestionsAnswered && !onboardingTaskProgress.isCampaignAppliedOrAffiliated">{{"Apply a campaign" | translate}}</span>
-                    <span *ngIf="onboardingTaskProgress.isQuickQuestionsAnswered && !onboardingTaskProgress.isCampaignAppliedOrAffiliated" style="text-decoration: underline;"><a href="javascript:;" (click)="showApplyCampaignTutorial();">{{"Apply a campaign" | translate}}</a></span>
+                    <span style="text-decoration: underline;"><a href="javascript:;" (click)="showApplyCampaignTutorial();">{{"Apply a campaign" | translate}}</a></span>
                     <span *ngIf="onboardingTaskProgress.isCampaignAppliedOrAffiliated" style="text-decoration: line-through;">{{"Apply a campaign" | translate}}</span>
                   </div>
                   <div class="col-xs-2 padding-left-zero padding-right-zero align-right">

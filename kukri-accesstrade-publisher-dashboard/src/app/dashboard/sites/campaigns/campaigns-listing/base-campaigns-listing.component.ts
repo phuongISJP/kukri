@@ -140,4 +140,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     isForTutorial( groupName: string, first: boolean ) {
         return false;
     }
+
+    navigateTo( target ) {
+        this.router.navigate( target );
+    }
 }

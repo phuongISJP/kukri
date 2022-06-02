@@ -59,10 +59,11 @@
                     <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
                     <h4 class="modal-title text-center">{{popupConfiguration.title | translate }}</h4>
                 </div>
+                <hr>
                 <div class="modal-body">
                     <div class="row form-group">
                         <div class="col-sm-12 text-left">
-                            <div *ngFor="let item of popupConfiguration.messgaes">
+                            <div *ngFor="let item of popupConfiguration.messages">
                               <p class="text-center">{{item | translate}}</p>
                             </div>
                             <div *ngIf="popupConfiguration.messageWithInnerHtml" [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>

@@ -46,6 +46,10 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
+    tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
+    tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
+    isVisibleTutorialCopiedAffiliationDone: boolean = false;
+    isVisibleTutorialAppliedCampaignDone: boolean = false;
     isVisibleConfirmPopup: boolean = false;
 
     similarCategory: string;
@@ -145,12 +149,13 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     confirmPopup( isConfirmedApplication: boolean ) {
         this.isVisibleConfirmPopup = false;
-        /*if ( isConfirmedApplication ) {
+        if ( isConfirmedApplication ) {
             this.applyCampaigns();
+            this.showApplyCampaignDonePopUp();
         } else {
             this.applyingCampaignIds = [];
             this.isVisibleConfirmPopup = false;
-        }*/
+        }
     }
 
     applyCampaigns() {
@@ -200,5 +205,34 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     hideCreativeDetails( selectedTabIndex: number ) {
         this.selectedTab = selectedTabIndex;
         this.isCreativeVisible = false;
+    }
+
+    showFinishedAffiliationPopUp() {
+        if ( this.isTutorialActivated() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapGetAffiliationLinkEnd] ) {
+            this.tutorialAffiliatedDonePopupConfiguration.title = "Confirmation";
+            this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
+            this.tutorialAffiliatedDonePopupConfiguration.messages = [];
+            this.tutorialAffiliatedDonePopupConfiguration.messages[0] = "You got the affiliate link to promote the campaign on your website.";
+            this.tutorialAffiliatedDonePopupConfiguration.messages[1] = "Please add it to your site and lead site visitors to click and purchase on merchant site.";
+            this.isVisibleTutorialCopiedAffiliationDone = true;
+        }
+    }
+
+    closeFinishedAffiliationPopUp() {
+        this.isVisibleTutorialCopiedAffiliationDone = false;
+    }
+
+    showApplyCampaignDonePopUp() {
+        if ( this.isTutorialActivated() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapYes] ) {
+            this.tutorialApplyCampaignDonePopupConfiguration.title = "Congratulations!";
+            this.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
+            this.tutorialApplyCampaignDonePopupConfiguration.messages = [];
+            this.tutorialApplyCampaignDonePopupConfiguration.messages[0] = "You have been affiliated with your first campaign";
+            this.isVisibleTutorialAppliedCampaignDone = true;
+        }
+    }
+
+    closeApplyCampaignDonePopUp() {
+        this.isVisibleTutorialAppliedCampaignDone = false;
     }
 }
