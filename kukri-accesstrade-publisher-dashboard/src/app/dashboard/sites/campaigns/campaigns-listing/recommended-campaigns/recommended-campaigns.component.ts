@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
+    CreativeService,
     LocalStorageService,
     SiteService
 } from '../../../../../shared/services';
@@ -25,8 +26,9 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
+                 protected creativeService : CreativeService,
                  protected localStorageService: LocalStorageService ) {
-        super( campaignService, siteService, route, router,localStorageService );
+        super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
 
     loadCampaigns() {

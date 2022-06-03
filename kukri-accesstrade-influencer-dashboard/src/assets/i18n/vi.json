@@ -78,6 +78,7 @@
 	"Required": "Bắt buộc",
 	"Cancel": "Hủy",
 	"Update": "Cập nhật",
+	"Length should be 64 chars or less": "Độ dài nên ít hơn 64 ký tự",
 
 	"__REWARD DETAIL__": "reward-detail.component.html",
 	"Reward Detail": "Chi tiết Phần thưởng",

@@ -13,4 +13,6 @@ export * from './response';
 export * from './popup';
 export * from './error';
 export * from './additional-sub-id'
-export * from './tutorial'
+export * from './tutorial';
+export * from './additional-sub-id';
+export * from './faq';

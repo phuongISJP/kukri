@@ -1,8 +1,16 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
-import { Campaign, CampaignService, SiteService } from 'src/app';
-import { BaseCampaignsListingComponent, LocalStorageService } from '../../../../../app';
+import {
+    BaseCampaignsListingComponent,
+    Campaign,
+    CampaignService,
+    CreativeService,
+    LocalStorageService,
+    QuickLink,
+    SiteService,
+    TextLink
+} from 'src/app';
 
 class MockCampaignService {
     applyCampaignsAndGetResponseStatus( siteId: number, campaignIds: number[] ): Observable<number> {
@@ -24,6 +32,16 @@ export class MockActivatedRoute {
 export class MockLocalStorageService {
 }
 
+export class MockCreativeService {
+    getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
+        return null;
+    }
+
+    listTextLinks( siteId: number, campaignId: number ): Observable<TextLink[]> {
+        return null;
+    }
+}
+
 describe('BaseCampaignsListingComponent', () => {
     let underTest: BaseCampaignsListingComponent;
 
@@ -32,6 +50,7 @@ describe('BaseCampaignsListingComponent', () => {
     const mockActivatedRoute = new MockActivatedRoute();
     let mockRouter = new MockRouter();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockCreativeService = new MockCreativeService();
 
     const currentSiteId: number = 2;
     const searchedKeyword = "keyword";
@@ -50,22 +69,24 @@ describe('BaseCampaignsListingComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
         ( campaignService: CampaignService,
-            siteService: SiteService,
-            activatedRoute: ActivatedRoute,
-            router: Router, localStorageService: LocalStorageService ) => {
-                underTest = new BaseCampaignsListingComponent(
-                    campaignService,
-                    siteService,
-                    activatedRoute,
-                    router, localStorageService );
-                }
+          siteService: SiteService,
+          activatedRoute: ActivatedRoute,
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+            underTest = new BaseCampaignsListingComponent(
+                campaignService,
+                siteService,
+                activatedRoute,
+                router,
+                creativeService, localStorageService );
+        }
     ) );
 
     it( 'Method ngOnInit SHOULD call correct methods and set values WHEN called', () => {
@@ -245,5 +266,49 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.countSelectedCampaign ).toBe( 1 );
         expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampaignIds );
         expect( underTest.ngOnInit ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method getAffiliationLinks SHOULD set correct data WHEN api call is successful', () => {
+        // given
+        const affiliateLink = "affiliateLink";
+        const quickLink: QuickLink = new QuickLink( affiliateLink );
+        const textLink: TextLink = new TextLink();
+        textLink.affiliateLink = affiliateLink;
+        const textLinks: TextLink[] = [textLink];
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( of( quickLink ) );
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+
+        // when
+        underTest.getAffiliationLinks( campaignId, campaignName );
+
+        // then
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeTruthy();
+        expect( underTest.campaignId ).toBe( campaignId );
+        expect( underTest.campaignName ).toBe( campaignName );
+        expect( underTest.quickLink ).toBe( quickLink );
+        expect( underTest.textLinks ).toBe( textLinks );
+        expect( underTest.isLoading ).toBeFalsy();
+    });
+
+    it( 'Method getAffiliationLinks SHOULD not set data WHEN api call is not successful', () => {
+        // given
+        const affiliateLink = "affiliateLink";
+        const textLink: TextLink = new TextLink();
+        textLink.affiliateLink = affiliateLink;
+        const textLinks: TextLink[] = [textLink];
+        spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( "" ) );
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+
+        // when
+        underTest.getAffiliationLinks( campaignId, campaignName );
+
+        // then
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
+        expect( underTest.campaignId ).toBeUndefined()
+        expect( underTest.campaignName ).toBeUndefined()
+        expect( underTest.quickLink ).toBeUndefined();
+        expect( underTest.textLinks ).toBeUndefined();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeTruthy();
     });
 });

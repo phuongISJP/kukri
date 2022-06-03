@@ -2,13 +2,11 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignService,
+    CreativeService,
     LocalStorageService,
     SiteService
 } from '../../../../../shared/services';
-import {
-    campaignTabDescription,
-    campaignTabName
-} from '../../../../../shared/constants';
+import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
@@ -22,8 +20,9 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
+                 protected creativeService : CreativeService,
                  protected localStorageService: LocalStorageService ) {
-        super( campaignService, siteService, route, router,localStorageService );
+        super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
 
     loadCampaigns() {

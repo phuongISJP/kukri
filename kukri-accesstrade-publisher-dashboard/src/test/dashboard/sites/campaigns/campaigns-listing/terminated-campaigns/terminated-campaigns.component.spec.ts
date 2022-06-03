@@ -6,9 +6,10 @@ import {
     CampaignService,
     campaignTabDescription,
     campaignTabName,
+    CreativeService,
     Item,
-    SiteService,
-    LocalStorageService
+    LocalStorageService,
+    SiteService
 } from 'src/app';
 import { TerminatedCampaignsComponent } from '../../../../../../app';
 
@@ -31,6 +32,9 @@ export class MockActivatedRoute {
 export class MockLocalStorageService {
 }
 
+class MockCreativeService {
+}
+
 describe('TerminatedCampaignsComponent', () => {
     let underTest: TerminatedCampaignsComponent;
 
@@ -39,6 +43,7 @@ describe('TerminatedCampaignsComponent', () => {
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockCreativeService = new MockCreativeService();
 
     const campaignId = 15;
     const campaignName = "Test campaign";
@@ -51,22 +56,24 @@ describe('TerminatedCampaignsComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
+                { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
         ( campaignService: CampaignService,
-            siteService: SiteService,
-            activatedRoute: ActivatedRoute,
-            router: Router, localStorageService: LocalStorageService ) => {
-                underTest = new TerminatedCampaignsComponent(
-                    campaignService,
-                    siteService,
-                    activatedRoute,
-                    router, localStorageService );
-                }
+          siteService: SiteService,
+          activatedRoute: ActivatedRoute,
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+            underTest = new TerminatedCampaignsComponent(
+                campaignService,
+                siteService,
+                activatedRoute,
+                router,
+                creativeService, localStorageService );
+        }
     ) );
 
     it( 'Method loadCampaigns SHOULD call correct methods and set values WHEN API call is successful', () => {

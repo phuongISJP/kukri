@@ -36,7 +36,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     campaignCategories: ItemGroup[] = [];
     campaignTypes: ItemGroup[] = [];
     countries: ItemGroup[] = [];
-    selectedTabName = '';
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
@@ -96,9 +95,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 this.isFailed = true;
             } );
 
-        const currentTab = this.getCurrentTab();
-        this.selectedTabName = currentTab[0].toUpperCase() + currentTab.substr(1).toLowerCase();
-
         this.route.queryParams.subscribe( params => {
             this.isLoading = true;
             this.searchedKeyword = params['keyword'];
@@ -116,7 +112,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
                     this.createCampaignTabItems();
-                    this.setCurrentTabCount();
+                    this.setCurrentTabCount( this.selectedTabName);
                     this.updateTab();
                     this.isLoading = false;
                 },
@@ -131,15 +127,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         return this.router.url.split( /[//]+/ ).pop().split( /[/?]+/ ).shift();
     }
 
-    setCurrentTabCount() {
-        var selectedTab = this.campaignTabs.find( campaignTab => campaignTab.name == this.selectedTabName );
+    setCurrentTabCount( selectedTabName: string ) {
+        var selectedTab = this.campaignTabs.find( campaignTab => campaignTab.name == selectedTabName );
         this.selectedTabCount = selectedTab.value;
     }
 
     changeTab( tabName: string ) {
-        this.selectedTabName = tabName;
-        this.setCurrentTabCount();
-        this.navigateCampaignTab( [`/dashboard/sites/campaigns/listing/${this.selectedTabName.toLowerCase()}`] );
+        this.setCurrentTabCount( tabName );
+        this.navigateCampaignTab( [`/dashboard/sites/campaigns/listing/${tabName.toLowerCase()}`] );
     }
 
     createCampaignTabItems() {
@@ -202,5 +197,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     needReCentralAffiliatedTab() {
         return this.isTutorialActivated() && this.isSmartPhone() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapAffiliated]
+    }
+
+    get selectedTabName() {
+        const currentTab = this.getCurrentTab();
+        return currentTab[0].toUpperCase() + currentTab.substr(1).toLowerCase();
     }
 }

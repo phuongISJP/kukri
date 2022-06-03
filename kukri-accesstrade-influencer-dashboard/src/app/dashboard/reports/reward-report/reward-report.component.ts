@@ -1,10 +1,11 @@
 import { slideInOutAnimation } from '../../../shared/animations';
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../../../shared/components';
 import {
     RewardReport,
-    ConversionReportConditions
+    ConversionReportConditions,
+    Site
 } from '../../../shared/models';
 import {
     MomentService,
@@ -13,6 +14,7 @@ import {
     ReportService
 } from '../../../shared/services';
 import { MINIMUM_VALID_YEAR_AND_MONTH, apiParamSeparator, localStorageName } from '../../../shared/constants';
+import { Location } from '@angular/common';
 
 
 @Component( {
@@ -20,7 +22,8 @@ import { MINIMUM_VALID_YEAR_AND_MONTH, apiParamSeparator, localStorageName } fro
     templateUrl: './reward-report.component.html',
     styleUrls: ['../reports.component.css', './reward-report.component.css'],
     animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', }
+    host: { '[@slideInOutAnimation]': '', },
+    encapsulation: ViewEncapsulation.None
 })
 
 export class RewardReportComponent extends BaseComponent implements OnInit {
@@ -33,20 +36,23 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     countryCode: string;
     currentTime: string;
     pageTime: string;
+    siteId: string;
 
     rewardReports: RewardReport[] = [];
 
     public constructor(
-        private router: Router,
+        private route: ActivatedRoute,
         private countryService: CountryService,
         private localStorageService: LocalStorageService,
         private momentService: MomentService,
-        private reportService: ReportService ) {
+        private reportService: ReportService,
+        private location: Location ) {
         super();
     }
 
     ngOnInit() {
         this.countryCode = this.countryService.getCountryCode();
+        this.siteId = this.getSiteIdParameter();
         this.loadReportData();
     }
 
@@ -72,13 +78,17 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     }
 
     loadRewardData() {
-        const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), this.limit, this.rewardReports.length );
+        const conditions = new ConversionReportConditions( this.currentTime, this.getNextTime(), this.siteId ? this.siteId : '0', this.limit, this.rewardReports.length );
         this.reportService.getConversionGroupedByTransactionReport( conditions, this.zoneId ).subscribe(
             ( rewardReports: RewardReport[] ) => {
                 this.rewardReports = this.rewardReports.concat( rewardReports );
                 this.hideLoader();
             }
         );
+    }
+
+    getSiteIdParameter(): string {
+        return this.route.snapshot.queryParamMap.get('siteId');
     }
 
     onScrollDown() {
@@ -124,5 +134,15 @@ export class RewardReportComponent extends BaseComponent implements OnInit {
     moveToDetailPage( rewardReport: RewardReport ) {
         this.localStorageService.setItem( localStorageName.pageTime, this.currentTime );
         window.location.href = this.getRewardDetailUrl( rewardReport );
+    }
+
+    onSocialMediaChanged(site : Site) {
+        this.siteId = site.id.toString();
+        this.showLoader();
+        this.initializeData();
+    }
+
+    back() {
+        this.location.back();
     }
 }

@@ -238,7 +238,6 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/recommended'] );
-      expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
   });
 
   it( 'Method search SHOULD set searched fields and call navigateCampaignTab method WHEN called', () => {

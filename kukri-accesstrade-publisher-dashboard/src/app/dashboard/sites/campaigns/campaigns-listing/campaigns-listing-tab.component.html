@@ -68,8 +68,10 @@
                                 <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 70}}</div> </a></div>
                                 <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                                 <div class="row">
-                                    <div class="text-left field-name">{{"Reward" | translate}}:</div>
-                                    <div class="text-right reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
+                                    <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
+                                    <div class="col-xs-12 visible-xs text-left reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
+                                    <div class="hidden-xs text-left field-name">{{"Reward" | translate}}:</div>
+                                    <div class="hidden-xs text-right reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.unaffiliated">
                                     <button class="btn btn-success my2 w100" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Now" | translate}}</button>
@@ -81,7 +83,7 @@
                                     </div>
                                 </div>
                                 <div *ngIf="campaign.affiliationStatus == affiliationStatus.approved" class="text-center affiliated-link padding-top-13px">
-                                    <a href="javascript:;">{{"Get Affiliate Link" | translate}}</a>
+                                    <a href="javascript:;" (click)="getAffiliationLinks(campaign.id, campaign.name)">{{"Get Affiliate Link" | translate}}</a>
                                 </div>
                             </div>
                         </div>
@@ -124,8 +126,10 @@
                     <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                     <div class="row">
                         <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
-                            <div class="text-left field-name">{{"Reward" | translate}}:</div>
-                            <div class="text-right reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
+                            <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
+                            <div class="col-xs-12 visible-xs text-left reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
+                            <div class="hidden-xs text-left field-name">{{"Reward" | translate}}:</div>
+                            <div class="hidden-xs text-right reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
                         </div>
                     </div>
                     <div *ngIf="selectedTabName == 'Available'">
@@ -136,7 +140,7 @@
                         <div class="text-right field-name">{{campaign.appliedDate | customDate: datePipeDateFormat}}</div>
                     </div>
                     <div *ngIf="selectedTabName == 'Affiliated'" class="text-center affiliated-link padding-top-10px">
-                        <a href="javascript:;">{{"Get Affiliate Link" | translate}}</a>
+                        <a href="javascript:;" (click)="getAffiliationLinks(campaign.id, campaign.name)">{{"Get Affiliate Link" | translate}}</a>
                     </div>
                     <div *ngIf="selectedTabName == 'Rejected'">
                         <div class="row">
@@ -152,3 +156,4 @@
 </div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>

@@ -9,3 +9,4 @@ export * from './creative';
 export * from './filter';
 export * from './sort';
 export * from './cache';
+export * from './social-media-account';

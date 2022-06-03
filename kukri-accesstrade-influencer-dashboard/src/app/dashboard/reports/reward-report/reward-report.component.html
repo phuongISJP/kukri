@@ -1,6 +1,17 @@
 <!-- header start -->
-<header>
-   <page-title [title]="'Rewards'"></page-title>
+<header class="max-mob-size m-auto h-100 reward-report">
+  <div class="header w-100 align-items-center d-flex mt-3">
+    <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
+        {{"Rewards" | translate}}
+    </h5>
+    <a
+      class="text-dark position-absolute fa fa-long-arrow-left font-weight-bold back-btn"
+      (click)="back()"> </a>
+    <div class="w-100">
+      <social-media-selector class="social-media-selector-reward" [haveAllSelector]=true [defaultSiteId]="siteId" (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
+    </div>
+  </div>
+  <hr />
   <div class="report-container report-head-line">
     <div class="text-left w-25">
         <a [class.d-none]="!hasPreviousTime"
@@ -34,11 +45,11 @@
     </thead>
   </table>
 </header>
-<div class="report-side-form detail-report-pd" infinite-scroll (scrolled)="onScrollDown()"
+<div class="report-side-form detail-report-pd reward-report" infinite-scroll (scrolled)="onScrollDown()"
   [scrollWindow]="false">
   <div class="col-md-12 xl-100 background-white">
     <div class="card o-hidden widget-cards">
-      <div class="card-body">
+      <div class="card-body card-body-reward">
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center">
             <tbody>

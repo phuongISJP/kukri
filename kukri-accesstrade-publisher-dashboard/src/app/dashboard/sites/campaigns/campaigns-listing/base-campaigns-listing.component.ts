@@ -5,12 +5,20 @@ import {
     campaignDateFormat,
     campaignTabName
 } from '../../../../shared/constants';
-import { Campaign, CampaignGroup, PopupConfiguration } from '../../../../shared/models';
+import {
+    Campaign,
+    CampaignGroup,
+    PopupConfiguration,
+    QuickLink,
+    TextLink
+} from '../../../../shared/models';
 import {
     CampaignService,
+    CreativeService,
     LocalStorageService,
     SiteService
 } from '../../../../shared/services';
+import { forkJoin } from 'rxjs';
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
@@ -42,11 +50,17 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     readonly maxCampaignBoxWidth = 320;
     readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
+    isVisibleAffiliationLinkUrls : boolean;
+    campaignId: number;
+    campaignName : string;
+    quickLink: QuickLink;
+    textLinks: TextLink[];
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
+                 protected creativeService : CreativeService,
                  protected localStorageService: LocalStorageService ) {
         super( localStorageService );
     }
@@ -143,5 +157,27 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     navigateTo( target ) {
         this.router.navigate( target );
+    }
+
+    getAffiliationLinks( campaignId: number, campaignName :string ) {
+        this.isLoading = true;
+        forkJoin( [this.creativeService.getQuickLink( this.siteId, campaignId ),
+        this.creativeService.listTextLinks( this.siteId, campaignId )] ).subscribe(
+            data => {
+                this.quickLink = data[0];
+                this.textLinks = data[1];
+                this.campaignId = campaignId;
+                this.campaignName = campaignName;
+                this.isVisibleAffiliationLinkUrls = true;
+                this.isLoading = false;
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    closeAffiliationLikUrls(){
+        this.isVisibleAffiliationLinkUrls = false;
     }
 }

@@ -29,7 +29,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     isFailed: boolean = false;
 
     noImagePath = 'assets/images/no-image.png';
-    selectedTab: number = 0;
+    selectedTab: number;
     affiliationStatuses: any = affiliationStatus;
     datePipeDateFormat: string = 'MMM DD, YYYY';
 
@@ -76,6 +76,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             this.campaignId = params['id'];
             let originListTab = params['originListTab'];
             this.originTab = originListTab ? originListTab : 'Recommended';
+            let selectedTabIndex = params['tabIndex'];
+            this.selectedTab = selectedTabIndex ? selectedTabIndex : 0;
             if ( this.campaignId ) {
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe(( campaign: Campaign ) => {
