@@ -35,11 +35,16 @@
                                 </ng-template>
                                 <div *ngIf="isForTutorial(campaignsGroup.name, first)" class="mt3 campaign-logo"
                                      [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapLogo])">
-                                    <tutorial-tooltip
-                                            *ngIf="isForTutorial(campaignsGroup.name, first)"
+                                    <tutorial-tooltip *ngIf="!isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
                                             [switchStatus]="switchTutorial"
                                             [step]="tutorialStep[tutorialStep.tapLogo]"
                                             [message]="'Click the logo of a campaign'"
+                                            [direction]="'top'">
+                                    </tutorial-tooltip>
+                                    <tutorial-tooltip *ngIf="isSmartPhone() && isForTutorial(campaignsGroup.name, first)"
+                                            [switchStatus]="switchTutorial"
+                                            [step]="tutorialStep[tutorialStep.tapLogo]"
+                                            [message]="'Tap the logo of a campaign'"
                                             [direction]="'top'">
                                     </tutorial-tooltip>
                                     <div class="visible-xs"
@@ -52,7 +57,8 @@
                                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
                                            target="_blank">
                                             <img src="{{campaign.imageUrl || noImagePath}}">
-                                        </a></div>
+                                        </a>
+                                    </div>
                                 </div>
                                 <div *ngIf="!isForTutorial(campaignsGroup.name, first)" class="mt3 campaign-logo">
                                     <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
@@ -98,11 +104,16 @@
                     </div>
                     <div *ngIf="isForTutorial(null, first)" class="campaign-logo"
                          [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapAffiliatedCampaignLogo])">
-                        <tutorial-tooltip
-                                *ngIf="isForTutorial(null, first)"
+                        <tutorial-tooltip *ngIf="!isSmartPhone() && isForTutorial(null, first)"
                                 [switchStatus]="switchTutorial"
                                 [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"
                                 [message]="'Click the logo of the affiliated campaign.'"
+                                [direction]="'top'">
+                        </tutorial-tooltip>
+                        <tutorial-tooltip *ngIf="isSmartPhone() && isForTutorial(null, first)"
+                                [switchStatus]="switchTutorial"
+                                [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"
+                                [message]="'Tap the logo of the affiliated campaign.'"
                                 [direction]="'top'">
                         </tutorial-tooltip>
                         <div class="visible-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy]); navigateTo(['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()])" > <img src="{{campaign.imageUrl || noImagePath}}"> </div>

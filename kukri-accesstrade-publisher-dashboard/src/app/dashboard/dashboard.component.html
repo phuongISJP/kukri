@@ -56,9 +56,14 @@
             </a>
           </li>
           <li>
-            <tutorial-tooltip [switchStatus]="switchTutorial"
+            <tutorial-tooltip *ngIf="!isSmartPhone()" [switchStatus]="switchTutorial"
                               [step]="tutorialStep[tutorialStep.tapCampaigns]"
                               [message]="'Click CAMPAIGNS'"
+                              [direction]="'top'">
+            </tutorial-tooltip>
+            <tutorial-tooltip *ngIf="isSmartPhone()" [switchStatus]="switchTutorial"
+                              [step]="tutorialStep[tutorialStep.tapCampaigns]"
+                              [message]="'Tap CAMPAIGNS'"
                               [direction]="'top'">
             </tutorial-tooltip>
             <a routerLink="/dashboard/sites/campaigns/listing/recommended"

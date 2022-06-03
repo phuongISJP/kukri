@@ -164,3 +164,13 @@ ul li a:hover {
 .campaign-name-color {
     color: #464646;
 }
+
+@media screen and (max-width: 767px) {
+    .slide-affiliated-tab-to-center-mobile {
+        position: relative;
+        left: -350px;
+        width: 1500px;
+        overflow-x: visible;
+        overflow-y: visible;
+    }
+}

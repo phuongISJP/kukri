@@ -43,9 +43,9 @@
         </div>
     </div>
 </div>
-<div class="col-md-12 mt10">
+<div class="col-md-12 mt10" >
     <div class="panel">
-        <ul class="campaign-tab">
+        <ul class="campaign-tab" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()">
 
             <li *ngFor="let tab of campaignTabs" >
                 <a href="javascript:void(0)"
@@ -54,10 +54,16 @@
                    [ngClass]="{'active': tab.name === selectedTabName}"
                    (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapLogo])">{{ tab.name | translate | uppercase}}
                     <span class="campaign-number">&nbsp;({{tab.value}})</span></a>
-                <tutorial-tooltip *ngIf="tab.name == campaignTabName.recommended"
+                <tutorial-tooltip *ngIf="!isSmartPhone() && tab.name == campaignTabName.recommended"
                                   [switchStatus]="switchTutorial"
                                   [step]="tutorialStep[tutorialStep.tapRecommended]"
                                   [message]="'Click Recommended'"
+                                  [direction]="'top'">
+                </tutorial-tooltip>
+                <tutorial-tooltip *ngIf="isSmartPhone() && tab.name == campaignTabName.recommended"
+                                  [switchStatus]="switchTutorial"
+                                  [step]="tutorialStep[tutorialStep.tapRecommended]"
+                                  [message]="'Tap Recommended'"
                                   [direction]="'top'">
                 </tutorial-tooltip>
 
@@ -67,10 +73,16 @@
                    [ngClass]="{'active': tab.name === selectedTabName}"
                    (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapAffiliatedCampaignLogo])">{{ tab.name | translate | uppercase}}
                     <span class="campaign-number">&nbsp;({{tab.value}})</span></a>
-                <tutorial-tooltip *ngIf="tab.name == campaignTabName.affiliated"
+                <tutorial-tooltip *ngIf="!isSmartPhone() && tab.name == campaignTabName.affiliated"
                                   [switchStatus]="switchTutorial"
                                   [step]="tutorialStep[tutorialStep.tapAffiliated]"
                                   [message]="'Click Affiliated'"
+                                  [direction]="'top'">
+                </tutorial-tooltip>
+                <tutorial-tooltip *ngIf="isSmartPhone() && tab.name == campaignTabName.affiliated"
+                                  [switchStatus]="switchTutorial"
+                                  [step]="tutorialStep[tutorialStep.tapAffiliated]"
+                                  [message]="'Tap Affiliated'"
                                   [direction]="'top'">
                 </tutorial-tooltip>
                 <a href="javascript:void(0)" *ngIf="tab.name != campaignTabName.recommended && tab.name != campaignTabName.affiliated" [ngClass]="{'active': tab.name === selectedTabName}" (click)="changeTab(tab.name)">{{ tab.name | translate | uppercase}}<span class="campaign-number">&nbsp;({{tab.value}})</span></a>

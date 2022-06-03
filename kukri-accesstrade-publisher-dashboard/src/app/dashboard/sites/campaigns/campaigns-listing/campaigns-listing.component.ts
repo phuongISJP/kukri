@@ -197,6 +197,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.changeTab( campaignTabName.available );
                 }
             }
-        });
+        } );
+    }
+
+    needReCentralAffiliatedTab() {
+        return this.isTutorialActivated() && this.isSmartPhone() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapAffiliated]
     }
 }

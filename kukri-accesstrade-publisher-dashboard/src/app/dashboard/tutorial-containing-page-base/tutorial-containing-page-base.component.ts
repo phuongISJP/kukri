@@ -23,21 +23,21 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
     }
 
     startApplyCampaignTutorial(): void {
+        this.activateTutorial();
         if ( this.isSmartPhone() ) {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
         } else {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
         }
-        this.activateTutorial();
     }
     
     startGetAffiliateLinkTutorial(): void {
+        this.activateTutorial();
         if ( this.isSmartPhone() ) {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
         } else {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
         }
-        this.activateTutorial();
     }
 
     isSmartPhone(): boolean {

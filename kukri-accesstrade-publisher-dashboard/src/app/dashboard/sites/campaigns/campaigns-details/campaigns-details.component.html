@@ -41,10 +41,16 @@
                  [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
                  (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
                  clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
-              <tutorial-tooltip
+              <tutorial-tooltip *ngIf="!isSmartPhone()"
                       [switchStatus]="switchTutorial"
                       [step]="tutorialStep[tutorialStep.tapCopy]"
                       [message]="'Click Copy button.'"
+                      [direction]="'bottom'">
+              </tutorial-tooltip>
+              <tutorial-tooltip *ngIf="isSmartPhone()"
+                      [switchStatus]="switchTutorial"
+                      [step]="tutorialStep[tutorialStep.tapCopy]"
+                      [message]="'Tap Copy button.'"
                       [direction]="'bottom'">
               </tutorial-tooltip>
             </div>
@@ -75,8 +81,7 @@
             </div>
           </div>
           <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float">
-            <tutorial-tooltip
-                    *ngIf="!isSmartPhone()"
+            <tutorial-tooltip *ngIf="!isSmartPhone()"
                     [switchStatus]="switchTutorial"
                     [step]="tutorialStep[tutorialStep.tapApply]"
                     [message]="'Confirm campaign details and Click the button to apply'"
@@ -87,9 +92,7 @@
                       >{{"Apply Now" | translate}}</button>
             </div>
 
-            <tutorial-tooltip
-                    [switchStatus]="switchTutorial"
-                    *ngIf="isSmartPhone()"
+            <tutorial-tooltip [switchStatus]="switchTutorial" *ngIf="isSmartPhone()"
                     [step]="tutorialStep[tutorialStep.tapApply]"
                     [message]="'Confirm campaign details and Click the button to apply'"
                     [direction]="'bottom'">
