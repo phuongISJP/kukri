@@ -8,11 +8,12 @@ import {
     QuickLink,
     ShowCreative
 } from '../../../../shared/models';
-import { affiliationStatus } from '../../../../shared/constants';
+import { affiliationStatus, onboardingStatus } from '../../../../shared/constants';
 import {
     CampaignService,
     CreativeService,
     LocalStorageService,
+    PublisherAccountService,
     SiteService
 } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
@@ -21,7 +22,7 @@ import { TutorialContainingPageBaseComponent } from "../../../tutorial-containin
 @Component({
   selector: 'app-campaigns-details',
   templateUrl: './campaigns-details.component.html',
-  styleUrls: ['./campaigns-details.component.css']
+  styleUrls: ['./campaigns-details.component.css'],
 })
 export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent {
 
@@ -66,7 +67,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected creativeService: CreativeService,
                  protected ngNavigatorShareService: NgNavigatorShareService,
                  protected router: Router,
-                 protected localStorageService: LocalStorageService ) {
+                 protected localStorageService: LocalStorageService,
+                 protected publisherAccountService : PublisherAccountService) {
         super( localStorageService );
     }
 
@@ -222,6 +224,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     closeFinishedAffiliationPopUp() {
         this.isVisibleTutorialCopiedAffiliationDone = false;
+        this.handleGetAnAffiliateLinkPopupResult();
     }
 
     showApplyCampaignDonePopUp() {
@@ -236,5 +239,13 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     closeApplyCampaignDonePopUp() {
         this.isVisibleTutorialAppliedCampaignDone = false;
+    }
+
+    handleGetAnAffiliateLinkPopupResult( ): void {
+        this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(()=>{
+            this.isLoading = false;
+            this.endApplyCampaignTutorial();
+            this.router.navigate( ['/dashboard'] );
+        });
     }
 }

@@ -10,6 +10,7 @@ import { LocalStorageService } from "../../services/";
 @Component( {
     selector: "at-popup",
     templateUrl: "popup.component.html",
+    styleUrls: ['popup.component.css']
 } )
 
 export class PopupComponent extends TutorialContainingPageBaseComponent {

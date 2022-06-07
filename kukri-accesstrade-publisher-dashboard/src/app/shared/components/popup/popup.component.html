@@ -53,7 +53,7 @@
 <div *ngIf="isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
-        <div class="modal-content center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
+        <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
             <div class="modal-style">
                 <div class="modal-header clearfix">
                     <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>

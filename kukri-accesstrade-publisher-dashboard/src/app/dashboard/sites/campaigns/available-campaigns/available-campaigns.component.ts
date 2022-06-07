@@ -5,7 +5,8 @@ import {
     CampaignService,
     CreativeService,
     LocalStorageService,
-    SiteService
+    SiteService,
+    PublisherAccountService
 } from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
@@ -20,8 +21,8 @@ export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
 
     constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
                  protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
-                 protected router: Router, protected localStorageService: LocalStorageService ) {
-        super( route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService );
+                 protected router: Router, protected localStorageService: LocalStorageService, protected publisherAccountService: PublisherAccountService ) {
+        super( route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService, publisherAccountService );
     }
 
     ngOnInit() {
