@@ -170,12 +170,18 @@ ul li a:hover {
 @media screen and (max-width: 767px) {
     .slide-affiliated-tab-to-center-mobile {
         position: relative;
-        left: -35%;
+        right: 35%;
         overflow: visible;
         width: 100%;
     }
-}
 
-.over-hidden-x {
-    overflow-x: hidden;
+    .over-hidden-x-wrapper-tutorial {
+        overflow-x: hidden;
+        margin-left: 10px;
+    }
+
+    .over-hidden-x-wrapper-tutorial > div {
+        padding-left: 0;
+        margin-left: 0;
+    }
 }

@@ -239,6 +239,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     closeApplyCampaignDonePopUp() {
         this.isVisibleTutorialAppliedCampaignDone = false;
+        this.router.navigate( ['/dashboard'] );
     }
 
     handleGetAnAffiliateLinkPopupResult( ): void {
