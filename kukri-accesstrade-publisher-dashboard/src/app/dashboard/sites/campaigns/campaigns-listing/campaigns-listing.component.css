@@ -171,7 +171,11 @@ ul li a:hover {
     .slide-affiliated-tab-to-center-mobile {
         position: relative;
         left: -35%;
-        width: 1500px;
         overflow: visible;
+        width: 100%;
     }
+}
+
+.over-hidden-x {
+    overflow-x: hidden;
 }

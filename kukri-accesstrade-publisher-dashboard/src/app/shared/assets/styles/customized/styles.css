@@ -735,10 +735,6 @@ p .pr5 {
   padding-top: 8px;
 }
 
-.pt20 {
-  padding-top: 20px;
-}
-
 .vertical-center {
   position: absolute !important;
   transform: translateY(-50%);
