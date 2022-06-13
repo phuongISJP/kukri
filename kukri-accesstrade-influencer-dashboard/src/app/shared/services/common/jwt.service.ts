@@ -10,6 +10,7 @@ import {
 import { StringService } from './string.service';
 import { MomentService } from './moment.service';
 import { env } from '../../../../environments/environment';
+import * as uuid from 'uuid';
 
 @Injectable()
 export class JwtService {
@@ -52,7 +53,8 @@ export class JwtService {
                     let headerList: HttpHeaders = new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
                         'Content-Type': apiRequestHeader.contentType,
-                        'X-ACCESSTRADE-USER-TYPE': 'publisher'
+                        'X-ACCESSTRADE-USER-TYPE': 'publisher',
+                        'X-Correlation-ID': uuid.v4()
                     });
                     return { headers: headerList, observe: 'response' };
                 })
@@ -71,7 +73,8 @@ export class JwtService {
                 .then(( token: string ) => {
                     return new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
-                        'X-ACCESSTRADE-USER-TYPE': 'publisher'
+                        'X-ACCESSTRADE-USER-TYPE': 'publisher',
+                        'X-Correlation-ID': uuid.v4()
                     });
                 })
         );

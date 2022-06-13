@@ -67,6 +67,7 @@ describe( 'ApiService Test', () => {
         const path = '/path';
         const countryCode = 'ID';
         spyOn( http, 'get' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'generateRequestOptions' ).and.returnValue( {} );
         spyOn( underTest, 'handleError' ).and.returnValue( of( 'error' ) );
         spyOn( underTest, 'getDomainExtension').and.returnValue('');
 
@@ -74,7 +75,7 @@ describe( 'ApiService Test', () => {
         underTest.getData( path, countryCode ).subscribe( value => { }, error => { });
 
         // then
-        expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path' );
+        expect( http.get ).toHaveBeenCalledWith( 'http://localhost:8338/path', {} );
         expect( underTest.handleError ).toHaveBeenCalled();
     }) );
 
