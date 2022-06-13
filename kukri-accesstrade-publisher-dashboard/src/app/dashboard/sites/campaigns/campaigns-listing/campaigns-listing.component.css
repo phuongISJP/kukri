@@ -178,10 +178,13 @@ ul li a:hover {
     .over-hidden-x-wrapper-tutorial {
         overflow-x: hidden;
         margin-left: 10px;
+        margin-right: 10px;
     }
 
     .over-hidden-x-wrapper-tutorial > div {
         padding-left: 0;
+        padding-right: 0;
         margin-left: 0;
+        margin-right: 0;
     }
 }
