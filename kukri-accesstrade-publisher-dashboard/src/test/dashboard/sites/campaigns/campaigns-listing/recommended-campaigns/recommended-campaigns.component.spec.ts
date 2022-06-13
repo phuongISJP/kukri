@@ -1,9 +1,18 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService, CreativeService } from 'src/app';
-import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName } from 'src/app';
-import { RecommendedCampaignsComponent } from '../../../../../../app';
+import { Observable } from 'rxjs';
+import {
+    Campaign,
+    CampaignGroup,
+    campaignGroupName,
+    CampaignService,
+    campaignTabDescription,
+    campaignTabName,
+    CreativeService,
+    LocalStorageService,
+    RecommendedCampaignsComponent,
+    SiteService
+} from 'src/app';
 
 class MockCampaignService {
     listFeaturedCampaigns( siteId: number ): Observable<Campaign[]> {
@@ -28,7 +37,10 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
-class MockCreativeService {
+export class MockLocalStorageService {
+}
+
+export class MockCreativeService {
 }
 
 describe('RecommendedCampaignsComponent', () => {
@@ -38,37 +50,38 @@ describe('RecommendedCampaignsComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     const mockRouter = new MockRouter();
+    const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
 
     const campaignId = 15;
     const campaignName = "Test campaign";
     const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
 
-    beforeEach(() => {
-        TestBed.configureTestingModule({
-            providers: [
-                { provide: CampaignService, useValue: mockCampaignService },
-                { provide: SiteService, useValue: mockSiteService },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
-                { provide: Router, useValue: mockRouter },
-                { provide: CreativeService, useValue: mockCreativeService },
-            ]
+        beforeEach(() => {
+            TestBed.configureTestingModule({
+                providers: [
+                    { provide: CampaignService, useValue: mockCampaignService },
+                    { provide: SiteService, useValue: mockSiteService },
+                    { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                    { provide: Router, useValue: mockRouter },
+                    { provide: CreativeService, useValue: mockCreativeService },
+                    { provide: LocalStorageService, useValue: mockLocalStorageService },
+                ]
+            });
         });
-    });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
         ( campaignService: CampaignService,
-            siteService: SiteService,
-            activatedRoute: ActivatedRoute,
-            router: Router,
-            creativeService : CreativeService) => {
-                underTest = new RecommendedCampaignsComponent(
-                    campaignService,
-                    siteService,
-                    activatedRoute,
-                    router,
-                    creativeService);
-                }
+          siteService: SiteService,
+          activatedRoute: ActivatedRoute,
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+            underTest = new RecommendedCampaignsComponent(
+                campaignService,
+                siteService,
+                activatedRoute,
+                router,
+                creativeService, localStorageService );
+        }
     ) );
 
     it( 'Method loadCampaigns SHOULD call correct methods and set values WHEN API call is successful', () => {

@@ -1,11 +1,11 @@
 <div *ngIf="!isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
-    <div class="modal-dialog modal-sm">
+    <div class="modal-dialog modal-lg">
         <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
             <div class="modal-style">
                 <div class="modal-header clearfix">
                     <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
-                    <h4 class="modal-title">{{popupConfiguration.title | translate }}</h4>
+                    <h4 class="modal-title text-center">{{popupConfiguration.title | translate }}</h4>
                 </div>
                 <div class="modal-body">
                     <div class="row form-group">
@@ -17,25 +17,28 @@
                     <div class="row form-group">
                         <div *ngIf="popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 text-right {{popupConfiguration.actionConfirmationButtonClass}}">
                           <div class="d-inline-block col-xs-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
-                             <button class="btn btn-success col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                             <button class="btn btn-success col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                              </button>
                              <div class="clearfix"></div>
                              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                              <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Tap yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                           </div>
                           <div class="d-inline-block col-xs-6" *ngIf="popupConfiguration.actionCancellationButtonName">
-                              <button class="btn btn-danger col-xs-offset-2 col-xs-8" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
+                              <button class="btn btn-danger col-xs-offset-2 col-xs-8" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
                               </button>
                           </div>
                         </div>
                         <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="text-center {{popupConfiguration.actionConfirmationButtonClass}}">
                             <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionCancellationButtonName">
-                                <button class="btn btn-danger col-xs-offset-2 col-xs-8" (click)="confirmDialog(false)">{{popupConfiguration.actionCancellationButtonName | translate }}
+                                <button class="btn btn-danger col-xs-offset-2 col-xs-8" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
                                 </button>
                             </div>
                             <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionConfirmationButtonName">
-                                <button class="btn btn-success col-xs-offset-2 col-xs-8" (click)="confirmDialog(true)">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                                <button class="btn btn-success col-xs-offset-2 col-xs-8" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                                 </button>
+                                <div class="clearfix"></div>
+                                <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
+                                <tutorial-tooltip class="visible-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Tap yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
                             </div>
                         </div>
                     </div>
@@ -50,7 +53,7 @@
 <div *ngIf="isPopupOk" tabindex="-1" role="dialog" class="modal"
      [class.center-block]="isVisible">
     <div class="modal-dialog modal-sm">
-        <div class="modal-content center-block" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
+        <div class="modal-content" [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapYes])">
             <div class="modal-style">
                 <div class="modal-header clearfix">
                     <div class="right" *ngIf="!popupConfiguration.actionConfirmationButtonName && !popupConfiguration.actionConfirmationButtonName"><i class="fa fa-close label-clickable" (click)="confirmDialog(true)"></i></div>
@@ -59,7 +62,7 @@
                 <div class="modal-body">
                     <div class="row form-group">
                         <div class="col-sm-12 text-left">
-                            <div *ngFor="let item of popupConfiguration.messgaes">
+                            <div *ngFor="let item of popupConfiguration.messages">
                               <p class="text-center">{{item | translate}}</p>
                             </div>
                             <div *ngIf="popupConfiguration.messageWithInnerHtml" [innerHTML]="popupConfiguration.messageWithInnerHtml"></div>
@@ -68,7 +71,7 @@
                     <div class="row form-group">
                         <div *ngIf="popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 col-xs-12 text-center {{popupConfiguration.actionConfirmationButtonClass}}">
                           <div class="d-inline-block col-sm-12 col-xs-12">
-                             <button class="btn btn-success col-sm-offset-2 col-sm-8 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                             <button class="btn btn-success col-sm-offset-2 col-sm-8 col-xs-offset-2 col-xs-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                              </button>
                           </div>
                         </div>

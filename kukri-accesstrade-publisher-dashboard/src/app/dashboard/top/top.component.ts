@@ -41,7 +41,6 @@ import {
 import {
     NotificationComponent
 } from '../../shared/components';
-import * as moment from "moment";
 import { TutorialContainingPageBaseComponent } from "../tutorial-containing-page-base/tutorial-containing-page-base.component";
 import { MatDialog } from '@angular/material/dialog';
 import { map, switchMap } from 'rxjs/operators';
@@ -304,25 +303,25 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     )
 }
 
-checkAccountActivated(): Observable<any>{
-   return this.publisherAccountService.isAccountActivated().pipe(
-        map(res => {
-            this.isShowEmailVerificationPopup = !res;
-            if (this.isShowEmailVerificationPopup) {
-                this.setEmailVerificationPopupConfiguration();
-            }
-        })
-    )
-}
+  checkAccountActivated(): Observable<any> {
+      return this.publisherAccountService.isAccountActivated().pipe(
+          map( res => {
+              this.isShowEmailVerificationPopup = !res;
+              if ( this.isShowEmailVerificationPopup ) {
+                  this.setEmailVerificationPopupConfiguration();
+              }
+          } )
+      )
+  }
 
-checkOnboardingTaskProgress(): Observable<any>{
-    return this.publisherAccountService.getOnboardingTaskProgress().pipe(
-        map(res => {
-            this.onboardingTaskProgress = res;
-            this.setOnboardingProgress();
-            this.checkOnboardingStatus();
-        }));
-}
+  checkOnboardingTaskProgress(): Observable<any> {
+      return this.publisherAccountService.getOnboardingTaskProgress().pipe(
+          map( res => {
+              this.onboardingTaskProgress = res;
+              this.setOnboardingProgress();
+              this.checkOnboardingStatus();
+          } ) );
+  }
 
   setOnboardingProgress() {
       this.onboardingProgress = progressForEachTask;
@@ -407,16 +406,14 @@ checkOnboardingTaskProgress(): Observable<any>{
       }
   }
 
-  showApplyCampaignTutorial(){
+  showApplyCampaignTutorial() {
       if ( this.isShowApplyCampaignTooltip ) {
-          $('.keep-open li.dropdown.open').removeClass('open');
           this.startApplyCampaignTutorial();
       }
   }
 
   showGetAffiliateLinkTutorial() {
       if ( this.isShowGetAffiliateLinkTooltip) {
-          $( '.keep-open li.dropdown.open' ).removeClass( 'open' );
           this.localStorageService.setBooleanItem('isGetAffiliateLinkTutorial', true);
           this.startGetAffiliateLinkTutorial();
       }

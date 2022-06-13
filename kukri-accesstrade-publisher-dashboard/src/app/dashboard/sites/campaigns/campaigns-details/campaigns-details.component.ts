@@ -1,18 +1,30 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
-import { Item, ItemGroup, Reward } from 'src/app';
-import { Campaign, QuickLink, PopupConfiguration, ShowCreative } from '../../../../shared/models';
-import { affiliationStatus } from '../../../../shared/constants';
-import { CampaignService, SiteService, CreativeService } from '../../../../shared/services';
+import { ItemGroup } from 'src/app';
+import {
+    Campaign,
+    PopupConfiguration,
+    QuickLink,
+    ShowCreative
+} from '../../../../shared/models';
+import { affiliationStatus, onboardingStatus } from '../../../../shared/constants';
+import {
+    CampaignService,
+    CreativeService,
+    LocalStorageService,
+    PublisherAccountService,
+    SiteService
+} from '../../../../shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 @Component({
   selector: 'app-campaigns-details',
   templateUrl: './campaigns-details.component.html',
-  styleUrls: ['./campaigns-details.component.css']
+  styleUrls: ['./campaigns-details.component.css'],
 })
-export class CampaignsDetailsComponent {
+export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent {
 
     isLoading: boolean = false;
     isFailed: boolean = false;
@@ -35,8 +47,11 @@ export class CampaignsDetailsComponent {
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
     popupConfiguration = new PopupConfiguration();
+    tutorialApplyCampaignDonePopupConfiguration = new PopupConfiguration();
+    tutorialAffiliatedDonePopupConfiguration = new PopupConfiguration();
+    isVisibleTutorialCopiedAffiliationDone: boolean = false;
+    isVisibleTutorialAppliedCampaignDone: boolean = false;
     isVisibleConfirmPopup: boolean = false;
-    readonly breakLine: string = "<br/>"
 
     similarCategory: string;
     similarCategoryValue;
@@ -46,9 +61,16 @@ export class CampaignsDetailsComponent {
     creative: ShowCreative;
     isCreativeVisible: boolean;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
-        protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
-        protected router: Router ) { }
+    constructor( protected route: ActivatedRoute,
+                 protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected creativeService: CreativeService,
+                 protected ngNavigatorShareService: NgNavigatorShareService,
+                 protected router: Router,
+                 protected localStorageService: LocalStorageService,
+                 protected publisherAccountService : PublisherAccountService) {
+        super( localStorageService );
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -123,15 +145,17 @@ export class CampaignsDetailsComponent {
     setPopupConfiguration() {
         this.popupConfiguration.title = "Confirmation";
         this.popupConfiguration.actionCancellationButtonName = 'No';
-        this.popupConfiguration.actionConfirmationButtonName = 'Yes';
-        this.popupConfiguration.isActionConfirmationButtonLeft = true;
-        this.popupConfiguration.message = "I have read and accepted all promoting conditions of the selected campaigns";
+        this.popupConfiguration.actionConfirmationButtonName = 'Yes, I accept';
+        this.popupConfiguration.isActionConfirmationButtonLeft = false;
+        this.popupConfiguration.message = "Do you accept all terms and conditions for the promotion of selected campaigns?";
         this.isVisibleConfirmPopup = true;
     }
 
     confirmPopup( isConfirmedApplication: boolean ) {
+        this.isVisibleConfirmPopup = false;
         if ( isConfirmedApplication ) {
             this.applyCampaigns();
+            this.showApplyCampaignDonePopUp();
         } else {
             this.applyingCampaignIds = [];
             this.isVisibleConfirmPopup = false;
@@ -185,5 +209,44 @@ export class CampaignsDetailsComponent {
     hideCreativeDetails( selectedTabIndex: number ) {
         this.selectedTab = selectedTabIndex;
         this.isCreativeVisible = false;
+    }
+
+    showFinishedAffiliationPopUp() {
+        if ( this.isTutorialActivated() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapGetAffiliationLinkEnd] ) {
+            this.tutorialAffiliatedDonePopupConfiguration.title = "Confirmation";
+            this.tutorialAffiliatedDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
+            this.tutorialAffiliatedDonePopupConfiguration.messages = [];
+            this.tutorialAffiliatedDonePopupConfiguration.messages[0] = "You got the affiliate link to promote the campaign on your website.";
+            this.tutorialAffiliatedDonePopupConfiguration.messages[1] = "Please add it to your site and lead site visitors to click and purchase on merchant site.";
+            this.isVisibleTutorialCopiedAffiliationDone = true;
+        }
+    }
+
+    closeFinishedAffiliationPopUp() {
+        this.isVisibleTutorialCopiedAffiliationDone = false;
+        this.handleGetAnAffiliateLinkPopupResult();
+    }
+
+    showApplyCampaignDonePopUp() {
+        if ( this.isTutorialActivated() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapYes] ) {
+            this.tutorialApplyCampaignDonePopupConfiguration.title = "Congratulations!";
+            this.tutorialApplyCampaignDonePopupConfiguration.actionConfirmationButtonName = 'Yes';
+            this.tutorialApplyCampaignDonePopupConfiguration.messages = [];
+            this.tutorialApplyCampaignDonePopupConfiguration.messages[0] = "You have been affiliated with your first campaign";
+            this.isVisibleTutorialAppliedCampaignDone = true;
+        }
+    }
+
+    closeApplyCampaignDonePopUp() {
+        this.isVisibleTutorialAppliedCampaignDone = false;
+        this.router.navigate( ['/dashboard'] );
+    }
+
+    handleGetAnAffiliateLinkPopupResult( ): void {
+        this.publisherAccountService.updateOnboardingStatus( onboardingStatus.taskCompleted ).subscribe(()=>{
+            this.isLoading = false;
+            this.endApplyCampaignTutorial();
+            this.router.navigate( ['/dashboard'] );
+        });
     }
 }

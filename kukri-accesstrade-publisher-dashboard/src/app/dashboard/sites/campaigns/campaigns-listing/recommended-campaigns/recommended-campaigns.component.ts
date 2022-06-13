@@ -1,19 +1,18 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
-    SiteService,
-    CreativeService
+    CreativeService,
+    LocalStorageService,
+    SiteService
 } from '../../../../../shared/services';
 import {
     campaignGroupName,
     campaignTabDescription,
     campaignTabName
 } from '../../../../../shared/constants';
-import {
-    CampaignGroup
-} from '../../../../../shared/models';
+import { CampaignGroup } from '../../../../../shared/models';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
@@ -23,13 +22,13 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 } )
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
 
-    constructor(
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected route: ActivatedRoute,
-            protected router: Router,
-            protected creativeService : CreativeService) {
-        super( campaignService, siteService, route, router, creativeService );
+    constructor( protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected route: ActivatedRoute,
+                 protected router: Router,
+                 protected creativeService : CreativeService,
+                 protected localStorageService: LocalStorageService ) {
+        super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
 
     loadCampaigns() {
@@ -58,5 +57,13 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                 this.isLoading = false;
             }
        );
+    }
+
+    ngDoCheck() {
+        this.doSwitchTutorial()
+    }
+
+    isForTutorial( groupName: string, first: boolean ) {
+        return groupName == campaignGroupName.featureCampaign && first;
     }
 }

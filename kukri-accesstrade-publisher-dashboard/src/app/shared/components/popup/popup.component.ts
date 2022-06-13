@@ -10,6 +10,7 @@ import { LocalStorageService } from "../../services/";
 @Component( {
     selector: "at-popup",
     templateUrl: "popup.component.html",
+    styleUrls: ['popup.component.css']
 } )
 
 export class PopupComponent extends TutorialContainingPageBaseComponent {
@@ -31,6 +32,7 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
 
     confirmDialog( isConfirmed: boolean ) {
         this.confirmPopup.emit( isConfirmed );
+        this.endCampaignTutorial();
         this.doSwitchTutorial();
     }
 }

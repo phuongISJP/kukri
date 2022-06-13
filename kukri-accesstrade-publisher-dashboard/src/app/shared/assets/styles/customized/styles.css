@@ -217,8 +217,17 @@
     opacity: 1;
     z-index: 9999 !important;
 }
+
+.tutorial-tooltip .tooltip-inner {
+    max-width: 300px;
+}
+
 .tooltip.top {
-    top: -55px;
+    bottom: 105%;
+}
+
+.tooltip.floated-direction.left {
+    left: -310px;
 }
 
 @-webkit-keyframes spin {
@@ -631,7 +640,11 @@ pre.pre-wrapped {
 }
 
 .pt5 {
-  padding-top: 5px;
+    padding-top: 5px;
+}
+
+.pt10 {
+  padding-top: 10px;
 }
 
 .pb0 {
@@ -720,10 +733,6 @@ p .pr5 {
 
 .pt8 {
   padding-top: 8px;
-}
-
-.pt10 {
-  padding-top: 10px;
 }
 
 .vertical-center {
@@ -935,4 +944,8 @@ p .pr5 {
   top: 80px;
   left: 50%;
   transform: translate(-50%, -50%);
+}
+
+.white-background {
+    background: white;
 }

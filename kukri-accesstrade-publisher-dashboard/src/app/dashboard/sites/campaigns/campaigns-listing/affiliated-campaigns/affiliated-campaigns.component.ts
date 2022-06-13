@@ -1,15 +1,12 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
-    SiteService,
-    CreativeService
+    CreativeService,
+    LocalStorageService,
+    SiteService
 } from '../../../../../shared/services';
-import {
-    campaignTabDescription,
-    campaignTabName
-} from '../../../../../shared/constants';
+import { campaignTabDescription, campaignTabName } from '../../../../../shared/constants';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
@@ -19,13 +16,13 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 } )
 export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent {
 
-    constructor(
-            protected campaignService: CampaignService,
-            protected siteService: SiteService,
-            protected route: ActivatedRoute,
-            protected router: Router,
-            protected creativeService : CreativeService) {
-        super( campaignService, siteService, route, router, creativeService );
+    constructor( protected campaignService: CampaignService,
+                 protected siteService: SiteService,
+                 protected route: ActivatedRoute,
+                 protected router: Router,
+                 protected creativeService : CreativeService,
+                 protected localStorageService: LocalStorageService ) {
+        super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
 
     loadCampaigns() {
@@ -47,4 +44,8 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
             } );
     }
 
+
+    isForTutorial( groupName: string, first: boolean ): boolean {
+        return !groupName && first;
+    }
 }

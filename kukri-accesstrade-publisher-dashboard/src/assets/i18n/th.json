@@ -781,24 +781,24 @@
   "Tap CAMPAIGNS": "กด  \"แคมเปญ\"",
   "Tap Recommended": "กด \"แคมเปญแนะนำ\"",
   "Tap the logo of a campaign": "กดที่โลโก้ของแคมเปญ",
-  "Tap Affiliated Campaign.":"กด \"แคมเปญที่ได้รับการอนุมัติ\".",
+  "Tap Affiliated":"กด \"แคมเปญที่ได้รับการอนุมัติ\"",
   "Tap the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
   "Tap Quick Link icon.": "กดไอคอน 'ลิ้งค์ด่วน'",
   "Tap Get Code button.":"กดไอคอน \"คัดลอกลิงก์\"",
   "Tap Copy button.": "กดไอคอน 'คัดลอก'",
   "Confirm campaign details and tap the button to apply": "ยืนยันรายละเอียดแคมเปญและกดปุ่มเพื่อสมัคร",
-  "Tap yes if you have read and accepted all promotion conditions": "คลิก \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
+  "Tap yes if you have read and accepted all promotion conditions": "คลิก \"ยอมรับ\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
 
   "Click CAMPAIGNS": "คลิกที่ \"แคมเปญ\"",
   "Click Recommended": "คลิกที่ \"แคมเปญแนะนำ\"",
   "Click the logo of a campaign": "คลิกที่โลโก้ของแคมเปญ",
-  "Click Affiliated Campaign.":"คลิก 'แคมเปญแนะนำ'.",
+  "Click Affiliated":"คลิก 'แคมเปญแนะนำ'",
   "Click the logo of the affiliated campaign.":"กดที่โลโก้ของแคมเปญ",
   "Click Quick Link icon.": "คลิกที่ไอคอน 'ลิ้งค์ด่วน'",
   "Click Get Code button.":"คลิกที่ไอคอน\"คัดลอกลิงก์\"",
   "Click Copy button.": "คลิกที่ไอคอน 'คัดลอก'",
   "Confirm campaign details and Click the button to apply": "ยืนยันรายละเอียดแคมเปญและคลิกปุ่มเพื่อสมัคร",
-  "Click yes if you have read and accepted all promotion conditions": "กด \"ใช่\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
+  "Click yes if you have read and accepted all promotion conditions": "กด \"ยอมรับ\" หากคุณได้อ่านและยอมรับทุกเงื่อนไขของโปรโมชั่นเรียบร้อยแล้ว",
 
   "You have been affiliated with your first campaign": "คุณได้ทำแอฟฟิลิเอทกับแคมเปญแรกของคุณเรียบร้อยแล้ว",
 
@@ -906,6 +906,8 @@
   "more_in_category": "เพิ่มเติม ใน  {{category_name}}",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
+  "Do you accept all terms and conditions for the promotion of selected campaigns?" : "คุณยอมรับข้อกำหนดและเงื่อนไขทั้งหมดของโปรโมชั่นในแคมเปญที่เลือกหรือไม่?",
+  "Yes, I accept": "ยอมรับ",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "ขนาด"

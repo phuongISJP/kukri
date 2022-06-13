@@ -1,9 +1,16 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService, CreativeService } from 'src/app';
-import { Campaign, CampaignGroup, campaignTabDescription, campaignTabName, campaignGroupName, Item, QuickLink, TextLink } from 'src/app';
-import { BaseCampaignsListingComponent } from '../../../../../app';
+import {
+    BaseCampaignsListingComponent,
+    Campaign,
+    CampaignService,
+    CreativeService,
+    LocalStorageService,
+    QuickLink,
+    SiteService,
+    TextLink
+} from 'src/app';
 
 class MockCampaignService {
     applyCampaignsAndGetResponseStatus( siteId: number, campaignIds: number[] ): Observable<number> {
@@ -22,7 +29,10 @@ class MockRouter {
 export class MockActivatedRoute {
 }
 
-class MockCreativeService {
+export class MockLocalStorageService {
+}
+
+export class MockCreativeService {
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
         return null;
     }
@@ -39,6 +49,7 @@ describe('BaseCampaignsListingComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockActivatedRoute = new MockActivatedRoute();
     let mockRouter = new MockRouter();
+    const mockLocalStorageService = new MockLocalStorageService();
     const mockCreativeService = new MockCreativeService();
 
     const currentSiteId: number = 2;
@@ -59,23 +70,23 @@ describe('BaseCampaignsListingComponent', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
                 { provide: CreativeService, useValue: mockCreativeService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
         ( campaignService: CampaignService,
-            siteService: SiteService,
-            activatedRoute: ActivatedRoute,
-            router: Router,
-            creativeService : CreativeService) => {
-                underTest = new BaseCampaignsListingComponent(
-                    campaignService,
-                    siteService,
-                    activatedRoute,
-                    router,
-                    creativeService);
-                }
+          siteService: SiteService,
+          activatedRoute: ActivatedRoute,
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+            underTest = new BaseCampaignsListingComponent(
+                campaignService,
+                siteService,
+                activatedRoute,
+                router,
+                creativeService, localStorageService );
+        }
     ) );
 
     it( 'Method ngOnInit SHOULD call correct methods and set values WHEN called', () => {

@@ -3,20 +3,19 @@ import { Item, ItemGroup } from 'src/app';
 import {
     apiParamValueSeparator,
     campaignTabName,
-    campaignTypes
+    campaignTypes,
+    localStorageName
 } from '../../../../shared/constants';
-import {
-    CampaignCount
-} from '../../../../shared/models';
+import { CampaignCount } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
     CampaignService,
-    SiteService,
     CampaignTabService,
+    CategoryService,
+    GoogleChartsService,
     LocalStorageService,
     PublisherAccountService,
-    GoogleChartsService,
-    CategoryService
+    SiteService
 } from '../../../../shared/services';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ItemValuesPipe } from '../../../../shared/pipes';
@@ -50,6 +49,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     searchedCountries: string = '';
 
     selectedTabCount:number | string = '0';
+    campaignTabName = campaignTabName;
 
     tab: string;
 
@@ -191,11 +191,23 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.changeTab( campaignTabName.available );
                 }
             }
-        });
+        } );
+    }
+
+    needReCentralAffiliatedTab() {
+        return this.isTutorialActivated() && this.isSmartPhone() && this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapAffiliated]
     }
 
     get selectedTabName() {
         const currentTab = this.getCurrentTab();
         return currentTab[0].toUpperCase() + currentTab.substr(1).toLowerCase();
+    }
+
+    getRightClassBaseOnLocale() {
+        if ( this.needReCentralAffiliatedTab() ) {
+            const locale = this.localStorageService.getStringItem( localStorageName.locale );
+            return `right-${locale}`;
+        }
+        return '';
     }
 }

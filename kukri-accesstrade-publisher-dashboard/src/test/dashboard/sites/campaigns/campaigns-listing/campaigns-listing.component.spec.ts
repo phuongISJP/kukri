@@ -1,18 +1,22 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
-import { Observable, of, throwError } from 'rxjs';
-import { CampaignService, SiteService, CampaignTabService, PublisherAccountService, GoogleChartsService, CategoryService } from 'src/app';
-import { CampaignsListingComponent } from 'src/app/dashboard/sites/campaigns/campaigns-listing/campaigns-listing.component';
-import { LocalStorageService } from 'src/app/shared/services/common/local-storage.service';
-import { Campaign, Item, ItemGroup, campaignTabName } from 'src/app';
-import { ActivatedRoute, Router, Params } from '@angular/router';
+import { inject, TestBed } from '@angular/core/testing';
+import { Observable } from 'rxjs';
+import {
+    CampaignService,
+    CampaignsListingComponent,
+    campaignTabName,
+    CampaignTabService,
+    CategoryService,
+    GoogleChartsService,
+    Item,
+    ItemGroup,
+    LocalStorageService,
+    PublisherAccountService,
+    SiteService
+} from 'src/app';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ItemValuesPipe } from '../../../../../app/shared/pipes';
-import {
-    CampaignCount
-} from '../../../../../app/shared/models';
-import {
-    campaignTypes
-} from '../../../../../app/shared/constants';
+import { CampaignCount } from '../../../../../app/shared/models';
+import { campaignTypes } from '../../../../../app/shared/constants';
 
 class MockCampaignService {
     findCustomerCountries(): Observable<ItemGroup[]> {

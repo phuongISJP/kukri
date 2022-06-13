@@ -36,12 +36,12 @@ describe( "Test TutorialBaseComponent: ", () => {
             underTest = new TutorialBaseComponent(localStorageService);
         } ) );
 
-    it( 'Method startCampaignTutorial SHOULD set isTutorialActivated value true WHEN called', () => {
+    it( 'Method activateTutorial SHOULD set isTutorialActivated value true WHEN called', () => {
         // given
         spyOn( mockLocalStorageService, 'setBooleanItem' ).and.stub();
 
         // when
-        underTest.startCampaignTutorial();
+        underTest.activateTutorial();
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( isTutorialActivated, true );
@@ -59,21 +59,35 @@ describe( "Test TutorialBaseComponent: ", () => {
         expect( mockLocalStorageService.removeItem ).toHaveBeenCalledWith(tutorialStepName);
     } );
 
-    it( 'Method setCurrentStep SHOULD set correct step in local storage WHEN called', () => {
+    it( 'Method setCurrentStep SHOULD set correct step in local storage WHEN isTutorialActivated is activated', () => {
         // given
         const step: string = 'tapYes';
         spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( 1 );
 
         // when
-        underTest.setCurrentStep(step);
+        underTest.setCurrentStep( step );
 
         // then
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( tutorialStepName, step );
     } );
 
+    it( 'Method setCurrentStep SHOULD not call set step in local storage WHEN isTutorialActivated is not activated', () => {
+        // given
+        const step: string = 'tapYes';
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        spyOn( underTest, 'isTutorialActivated' ).and.returnValue( 0 );
+
+        // when
+        underTest.setCurrentStep( step );
+
+        // then
+        expect( mockLocalStorageService.setItem ).not.toHaveBeenCalled();
+    } );
+
     it( 'Method isTutorialAvailable SHOULD give correct result WHEN called', () => {
         // given
-        const step: string = 'tapEnd';
+        const step: string = 'tapApplyCampaignEnd';
         const expected: boolean = true;
         spyOn( underTest, 'getCurrentStep' ).and.returnValue( step );
         spyOn( underTest, 'isTutorialActivated' ).and.returnValue( expected );
@@ -87,7 +101,7 @@ describe( "Test TutorialBaseComponent: ", () => {
 
     it( 'Method getCurrentStep SHOULD return correct step WHEN called', () => {
         // given
-        const expected: string = 'tapEnd';
+        const expected: string = 'tapApplyCampaignEnd';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( expected );
 
         // when
