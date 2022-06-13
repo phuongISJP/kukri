@@ -15,6 +15,8 @@ import {
     CountryService
 } from '../../shared/services';
 import { CampaignClosureComponent } from './campaign-closure.component';
+import { ValidatingActionComponent } from './validating-action/validating-action.component';
+import { ValidatingActionModule } from './validating-action/validating-action.module';
 @NgModule( {
     imports: [
         BaseModule,
@@ -23,9 +25,13 @@ import { CampaignClosureComponent } from './campaign-closure.component';
         MultilineNumberValidatorModule,
         MultiSelectorModule,
         SingleAutocompleteModule,
-        PipesModule],
+        PipesModule,
+        ValidatingActionModule],
     providers: [CountryService, CampaignService, CampaignClosureService],
     declarations: [CampaignClosureComponent],
+    entryComponents: [
+        ValidatingActionComponent
+    ],
     exports: [CampaignClosureComponent]
 } )
 export class CampaignClosureModule { }

@@ -1,6 +1,9 @@
 export class CampaignClosure {
     public id: number;
     public closedMonth: string;
+    public closedFrom: string;
+    public closedTo: string;
+    public note: string;
     public closedAt: string;
     public campaignId: number;
     public campaignName: string;
@@ -20,6 +23,6 @@ export class CampaignClosure {
         this.atCommission = 0;
         this.publisherReward = 0;
         this.conversions = 0;
-        this.transactionItems = 0;
+        this.transactionItems = 0
     }
 }

@@ -16,3 +16,13 @@
 .btn-search {
     margin-left: 10px;
 }
+
+.fa-custom {
+    text-align: center;
+}
+
+.button-custom {
+    font-size: 20px !important;
+    border: none;
+    cursor: pointer;
+}
