@@ -45,7 +45,7 @@
     </div>
     <div class="col-md-12 mt10" >
         <div class="panel">
-            <ul class="campaign-tab" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()">
+            <ul class="campaign-tab" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}">
 
                 <li *ngFor="let tab of campaignTabs" >
                     <a href="javascript:void(0)"

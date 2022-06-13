@@ -170,9 +170,29 @@ ul li a:hover {
 @media screen and (max-width: 767px) {
     .slide-affiliated-tab-to-center-mobile {
         position: relative;
-        right: 35%;
         overflow: visible;
+        right: 35%;
         width: 100%;
+    }
+
+    .slide-affiliated-tab-to-center-mobile.right-zh_TW {
+        right: 35%;
+    }
+
+    .slide-affiliated-tab-to-center-mobile.right-ja {
+        right: 40%;
+    }
+
+    .slide-affiliated-tab-to-center-mobile.right-th {
+        right: 50%;
+    }
+
+    .slide-affiliated-tab-to-center-mobile.right-vi {
+        right: 50%;
+    }
+
+    .slide-affiliated-tab-to-center-mobile.right-en {
+        right: 50%;
     }
 
     .over-hidden-x-wrapper-tutorial {
