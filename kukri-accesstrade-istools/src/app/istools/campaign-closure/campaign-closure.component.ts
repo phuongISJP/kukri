@@ -478,12 +478,12 @@ export class CampaignClosureComponent implements OnInit {
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
     }
 
-    showPopupValidatingAction(campaignClosure: CampaignClosure) {
+    showPopupValidatingAction( campaignClosure: CampaignClosure ) {
         this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerCampaignClosureOptions(
             campaignClosure.closedFrom,
             this.momentService.slashDateEndWithYearFormat
         );
-        const dialogRef = this.dialog.open(ValidatingActionComponent);
+        const dialogRef = this.dialog.open( ValidatingActionComponent );
         dialogRef.componentInstance.campaignClosure = campaignClosure;
         dialogRef.componentInstance.dateRangePicker = this.dateRangePicker;
     }

@@ -23,6 +23,6 @@ export class CampaignClosure {
         this.atCommission = 0;
         this.publisherReward = 0;
         this.conversions = 0;
-        this.transactionItems = 0
+        this.transactionItems = 0;
     }
 }

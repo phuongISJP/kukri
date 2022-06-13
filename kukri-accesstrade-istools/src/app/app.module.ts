@@ -20,10 +20,14 @@ import { MatDialogModule } from '@angular/material';
     AppComponent,
   ],
   imports: [
+    BrowserAnimationsModule,
     BrowserModule,
     FormsModule,
     HttpClientModule,
+    IstoolsModule,
+    MatDialogModule,
     RouterModule.forRoot(routes, { useHash: true }),
+    SignInModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,
@@ -31,10 +35,6 @@ import { MatDialogModule } from '@angular/material';
             deps: [HttpClient]
         }
     }),
-    IstoolsModule,
-    SignInModule,
-    BrowserAnimationsModule,
-    MatDialogModule
   ],
   providers: [{
       provide: APP_BASE_HREF,

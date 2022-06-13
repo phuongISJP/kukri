@@ -12,5 +12,4 @@ import { CampaignClosure } from 'src/app/shared/models/campaign-closure/campaign
 export class ValidatingActionComponent {
   dateRangePicker: any;
   campaignClosure: CampaignClosure;
-
 }
