@@ -77,8 +77,10 @@ export class ApiService {
     * @returns {Observable<any>}
     */
     getBinaryFileData( path: string, fileName: string, fileType: string ): Observable<any> {
+        console.log(path, fileName,fileType );
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( ( requestOptions: any ) => {
+                console.log("requestOptions", requestOptions);
                 requestOptions.responseType = 'blob';
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( ( response: HttpResponse<any> ) => {

@@ -1,11 +1,12 @@
 import { conversionStatus, periodBase } from '../../../constants/reports';
+import { ItemGroup } from '../../common';
 
 export class ConversionReportConditions {
     public fromDate: string;
     public toDate: string;
     public selectedPeriodBase: string;
     public selectedConversionStatus: string;
-    public selectedCampaignId: number;
+    public selectedCampaignIds: string;
     public selectedCampaignName: string;
     public invoiceNumber: string;
 
