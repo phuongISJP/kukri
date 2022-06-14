@@ -35,7 +35,8 @@ import {
     exportConversionHeaderKeys,
     periodBase,
     refereeType,
-    excelFileMIMEType
+    excelFileMIMEType,
+    csvFileMIMEType
 } from '../../constants';
 import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
 import { SubIdReport } from '../../models/reports/sub-report/sub-id-report.model';
@@ -198,15 +199,14 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/detail?${parameters.join(apiParamSeparator)}`);
     }
 
-    getConversionProducts(verificationId: string, status: string, confirmationtime : Date, zoneId: string): Observable<ConversionProduct[]> {
+    getConversionProducts(verificationId: string, status: string, confirmationtime: Date, zoneId: string): Observable<ConversionProduct[]> {
         let parameters: string[] = [
             `transactionId=${verificationId}`,
             `status=${status}`
-           ];
-        if( confirmationtime ){
-           let date = this.createDate2ParameterForDays(new Date(confirmationtime));
-        //    let date = this.encodeURIComponent(new Date(confirmationtime).toDateString());
-            parameters.push( `confirmationTime=${date}`);
+        ];
+        if (confirmationtime) {
+            const date = this.createDateParameterForDays(confirmationtime, zoneId);
+            parameters.push(`confirmationTime=${date}`);
         }
 
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/product-detail?${parameters.join(apiParamSeparator)}`);
@@ -218,7 +218,11 @@ export class ReportService {
         conditionsForDownload.periodBase = conditions.selectedPeriodBase;
         conditionsForDownload.locale = locale;
         if (conditions.selectedConversionStatus != conversionStatus.all) {
-            conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
+            if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
+                conditionsForDownload.isPendingForMerchantPayment = true;
+            } else {
+                conditionsForDownload.conversionStatuses.push(conditions.selectedConversionStatus);
+            }
         }
         if (conditions.selectedCampaignIds && Number(conditions.selectedCampaignIds) > 0) {
             conditionsForDownload.campaignIds.push(Number(conditions.selectedCampaignIds));
@@ -229,7 +233,7 @@ export class ReportService {
         return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }
 
-    exportConversionReportData(siteId: number, conditions: ConversionReportConditions, campaignIds: string, zoneId: string, locale: string): Observable<any> {
+    exportConversionReportData(siteId: number, conditions: ConversionReportConditions, campaignIds: string, zoneId: string, locale: string, fileName: string): Observable<any> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
@@ -250,8 +254,7 @@ export class ReportService {
         if (conditions.invoiceNumber) {
             parameters.push(`invoiceNumber=${conditions.invoiceNumber}`);
         }
-        let param = parameters.join(apiParamSeparator);
-        return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`,'abc.xls', excelFileMIMEType);
+        return this.apiService.getBinaryFileData(`/v1/publishers/me/reports/conversion/download-report?${parameters.join(apiParamSeparator)}`, fileName, csvFileMIMEType);
     }
 
     getCreativeReport(siteId: number, conditions: CreativeReportConditions, zoneId: string): Observable<CreativeReport[]> {
@@ -551,21 +554,9 @@ export class ReportService {
      * @param {number} numberOfDays - number of days need to be added.
      * @return encoded date with timezone
      */
-    createDateParameterForDays(date: string, zoneId: string, numberOfDays: number = 0) {
+    createDateParameterForDays(date: string | any, zoneId: string, numberOfDays: number = 0) {
         const dateTime = this.momentService.addDaysWithTimezone(date, zoneId, numberOfDays);
         return this.encodeURIComponent(dateTime.format());
-    }
-
-    /**
-     * Returns date parameter for day.
-     * @param {string} date - the raw date.
-     * @param {string} zoneId of publisher's country.
-     * @param {number} numberOfDays - number of days need to be added.
-     * @return encoded date with timezone
-     */
-    createDate2ParameterForDays(date: any) {
-        const dateTime = this.momentService.formatDateTime(date);
-        return this.encodeURIComponent(dateTime);
     }
 
     /**

@@ -1,4 +1,3 @@
-import { ItemGroup } from "../..";
 
 export module conversionStatus {
     export const all: string = 'ALL';
@@ -56,4 +55,3 @@ export module periodExportLocalizationNames{
     export const periodFrom: string = "periodFrom";
     export const periodTo: string = "periodTo";
 }
-

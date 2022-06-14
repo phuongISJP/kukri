@@ -1,3 +1,5 @@
+import { ItemGroup } from "../../models";
+
 export module conversionStatusIconClass {
     export const approved: string = 'badge-success';
     export const pending: string = 'badge-warning';
@@ -192,3 +194,13 @@ export module conversionLocalizationMessages {
     export const informationPopupTitle: string = "InformationPopupTitle";
     export const informationPopupMessage: string = "InformationPopupMessage";
 }
+
+export const csvFileMIMEType: string = "text/csv";
+
+export const pageSizes: ItemGroup[] = [
+    new ItemGroup('10', 10),
+    new ItemGroup('20', 20),
+    new ItemGroup('30', 30),
+    new ItemGroup('50', 50),
+    new ItemGroup('100', 100)
+];

@@ -56,6 +56,7 @@ describe( 'ReportService Test', () => {
     const refereeRegistrationFromDate = 'refereeRegistrationFromDate';
     const refereeRegistrationToDate = 'refereeRegistrationToDate';
     const excelFileMIMEType :string = 'application/vnd.ms-excel';
+    const csvFileMIMEType :string = 'text/csv';
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -216,17 +217,17 @@ describe( 'ReportService Test', () => {
         const status = conversionStatus.approved;
         const confirmationTime = new Date('2021-09-27 00:00:00');
         const expected: ConversionProduct[] = createConversionProducts();
-
+        spyOn( underTest, 'createDateParameterForDays' ).and.returnValue( '2021-09-27' );
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
         // when
-        const actual = underTest.getConversionProducts( transactionId, status, confirmationTime);
+        const actual = underTest.getConversionProducts( transactionId, status, confirmationTime, zoneId );
 
         // then
         actual.subscribe( value => {
             expect( value ).toBe( expected );
         });
-        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/product-detail?transactionId=dddfhhghhy&status=APPROVED&confirmationTime=Mon Sep 27 2021 00:00:00 GMT+0700 (Indochina Time)' );
+        expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/publishers/me/reports/conversion/product-detail?transactionId=dddfhhghhy&status=APPROVED&confirmationTime=2021-09-27' );
     });
 
     it( 'Method requestConversionReportForAsyncExport SHOULD not add invoice to request data WHEN period base is not paid date', () => {
@@ -372,12 +373,12 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( Observable.of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
-            excelFileName, excelFileMIMEType);
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
     });
 
     it( 'Method exportConversionReportData SHOULD add invoice to request data WHEN period base is paid date', () => {
@@ -400,12 +401,12 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
-            excelFileName, excelFileMIMEType);
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
     });
 
     it( 'Method exportConversionReportData SHOULD not add campaign id to request data WHEN no selected campaign ids', () => {
@@ -427,12 +428,12 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, null, zoneId, locale );
+        underTest.exportConversionReportData( siteId, conditions, null, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
-            excelFileName, excelFileMIMEType);
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=null&locale=en&conversionStatuses=APPROVED&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
     });
 
     it( 'Method exportConversionReportData SHOULD not add conversion status to request data WHEN selected conversion status is all', () => {
@@ -455,12 +456,12 @@ describe( 'ReportService Test', () => {
         spyOn( mockApiService, 'getBinaryFileData' ).and.returnValue( of() );
 
         // when
-        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale );
+        underTest.exportConversionReportData( siteId, conditions, campaignIds, zoneId, locale, excelFileName );
 
         // then
         expect( mockApiService.getBinaryFileData ).toHaveBeenCalledWith(
-            '/v1/publishers/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=CONVERSION_DATE&campaignIds=1&invoiceNumber=InvoiceNo',
-            excelFileName, excelFileMIMEType);
+            '/v1/publishers/me/reports/conversion/download-report?siteId=123&fromDate=2020-01-19&toDate=2020-01-19&periodBase=PAID_DATE&campaignIds=1&locale=en&invoiceNumber=InvoiceNo',
+            excelFileName, csvFileMIMEType);
     });
 
     it( 'Method createDateForDays SHOULD return correct value WHEN called', () => {

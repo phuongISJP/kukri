@@ -11,23 +11,20 @@ import {
     ItemGroup,
     PopupConfiguration
 } from '../../../../shared/models';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute} from '@angular/router';
 import {
     campaignPlaceHolder,
     conversionStatus,
     defaultPeriodForDailyReport,
     exportConversionHeaderKeys,
     exportFileLocalizationNames,
-    fixedExportConversionPostbacHeaderLabels,
-    fixedExportConversionPostbackHeaders,
-    fixedExportHeaderLabels,
-    fixedExportHeaders,
     localStorageName,
     periodBase,
     periodExportLocalizationNames,
     ResponseStatusCodes,
     supportPage,
-    apiParamValueSeparator
+    apiParamValueSeparator,
+    pageSizes
 } from '../../../../shared/constants';
 import {
     AuthService,
@@ -47,11 +44,9 @@ import {
 import { DateBasedReportComponent } from '../date-based-report.component';
 import { MatDialog } from '@angular/material';
 import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
-import { forkJoin } from 'rxjs';
 import { ItemValuesPipe } from 'src/app/shared';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
-const localizationEmailVerificationResendActivationPageParameterName: string = "resendActivationPage";
 const localizationEmailVerificationSupportPageParameterName: string = "supportPage";
 
 @Component({
@@ -65,8 +60,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     periodBase = periodBase;
     conversionSummary: ConversionSummary;
     selectedConversionIndex: string = "";
-    currentPageSize: number = 2;
-    currentPage: number = 1;
+    currentPageSize: number = this.tablePageSizes[0];
+    currentPage: number;
     currentPageData: CampaignSummary[];
     totalConversionsCount: number = 0;
     firstText: string = 'First';
@@ -100,14 +95,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
     selectedStatus: Item =  new Item(this.conversionStatus.all);
-
-    readonly pageSizes: ItemGroup[] = [
-        new ItemGroup('2', 2),
-        new ItemGroup('5', 5),
-        new ItemGroup('10', 10),
-        new ItemGroup('50', 50),
-        new ItemGroup('100', 100)
-    ];
+    pageSizes = pageSizes;
     selectedPageSize: ItemGroup = this.pageSizes[0];
     allComplete: boolean = false;
 
@@ -205,8 +193,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     toggleConversion(campaignConversionSummary: CampaignSummary) {
-        this.isLoading = true;
         if (campaignConversionSummary.expanded == false) {
+            this.isLoading = true;
             this.conversionCampaignSummaries.forEach(conversion => conversion.expanded = false);
         }
         campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
@@ -217,21 +205,21 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     exportConversionReportDataToCSV() {
+        this.isLoading = true;
         let conversionCampaignIdsSelected = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
-        const data = this.reportService.exportConversionReportData(this.siteService.getCurrentSiteId(), this.conditions, conversionCampaignIdsSelected.join(apiParamValueSeparator), this.zoneId, localStorage.getItem(localStorageName.locale))
-        // const dataWithFlattenedParameters: Object[] = this.flattenParametersOf(this.conversionCampaignSummaries);
-        // const flattenData: { [index: number]: Object } = this.reportService.flattenPropertyOfReport(dataWithFlattenedParameters, exportConversionHeaderKeys[exportConversionHeaderKeys.products]);
-        // const [exportHeaders, exportHeaderLabels] = this.addAllParametersNameToHeader(this.conversionCampaignSummaries);
-        // const dataForExport: { [index: number]: Object } = this.addHeadersToExportData(flattenData, exportHeaders, exportHeaderLabels);
-
-        // const localizationParameters: { [key: string]: string } = {};
-        // localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        // localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-
-        // this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
-        //     fileName => {
-        //         this.fileService.downloadCSVFile(dataForExport, fileName);
-        //     });
+        const localizationParameters: { [key: string]: string } = {};
+        localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
+        localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
+        this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
+            fileName => {
+                this.reportService.exportConversionReportData(this.siteService.getCurrentSiteId(), this.conditions, conversionCampaignIdsSelected.join(apiParamValueSeparator), this.zoneId, localStorage.getItem(localStorageName.locale), fileName).subscribe(
+                    success => {
+                        this.isLoading = false;
+                    },
+                    error => {
+                        this.isLoading = false;
+                    })
+            });
     }
 
     flattenParametersOf(conversionReportWithFlattenedParameters: CampaignSummary[]): Object[] {
@@ -271,26 +259,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         const localizedExportHeaderLabels = exportHeaderLabels.map(label => this.localizationService.localize(label));
         return [].concat([localizedExportHeaderLabels]).concat(exportData);
     }
-
-    // addAllParametersNameToHeader(campaignSummaries: CampaignSummary[]): any[] {
-    //     let exportHeaders;
-    //     let exportHeaderLabels;
-    //     if (this.isPostbackEnabled) {
-    //         exportHeaders = Object.assign({}, fixedExportConversionPostbackHeaders);
-    //         exportHeaderLabels = [].concat(fixedExportConversionPostbacHeaderLabels);
-    //     } else {
-    //         exportHeaders = Object.assign({}, fixedExportHeaders);
-    //         exportHeaderLabels = [].concat(fixedExportHeaderLabels);
-    //     }
-    //     campaignSummaries.forEach(r => r.parameters.forEach(p => {
-    //         const parameterName = p.name;
-    //         if (!exportHeaders[parameterName]) {
-    //             exportHeaderLabels.push(parameterName);
-    //             exportHeaders[parameterName] = parameterName;
-    //         }
-    //     }));
-    //     return [exportHeaders, exportHeaderLabels];
-    // }
 
     changePendingStatusToAll() {
         if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
