@@ -26,7 +26,10 @@
                         class="form-control"
                         [options]="dateRangePicker.options"
                         [ngModel]="dateRangePicker.range"/></td>
-                    <td align="right"><textarea></textarea></td>
+                    <td align="left"><textarea maxlength="256" [(ngModel)]="note"></textarea><br>
+                        <label class="text-left xsmall" *ngIf="note?.length !== 256">No more than 256 characters.</label>
+                        <label class="text-danger text-left xsmall" *ngIf="note?.length === 256">Max length 256 characters only!</label>
+                    </td>
                 </tr>
             </tbody>
         </table>

@@ -1,9 +1,5 @@
-import { Component, Inject, OnInit } from '@angular/core';
-import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
-import { DateRangePickerService } from 'src/app/shared';
-
+import { Component } from '@angular/core';
 import { CampaignClosure } from 'src/app/shared/models/campaign-closure/campaign-closure.model';
-
 
 @Component({
   templateUrl: 'validating-action.component.html',
@@ -11,5 +7,6 @@ import { CampaignClosure } from 'src/app/shared/models/campaign-closure/campaign
 })
 export class ValidatingActionComponent {
   dateRangePicker: any;
+  note: string;
   campaignClosure: CampaignClosure;
 }

@@ -124,7 +124,7 @@ export class DateRangePickerService {
      * @param {string} dateFormat locale date format, default is 'YYYY-MM-DD'.
      * @return {any} Date picker settings
      */
-     generateDateSinglePickerCampaignClosureOptions(
+    generateDateSinglePickerCampaignClosureOptions(
         date: string,
         dateFormat: string = this.momentService.defaultDateFormat
     ): any {
