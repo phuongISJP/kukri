@@ -233,14 +233,15 @@ export class ReportService {
         return this.apiService.putDataAndExtractResult(`/v1/publishers/me/reports/conversion/async-export`, conditionsForDownload);
     }
 
-    exportConversionReportData(siteId: number, conditions: ConversionReportConditions, campaignIds: string, zoneId: string, locale: string, fileName: string): Observable<any> {
+    exportConversionReportData(siteId: number, conditions: ConversionReportConditions, campaignIds: string, customerTypes: string, zoneId: string, locale: string, fileName: string): Observable<any> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
             `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId, 1),
             `periodBase=${conditions.selectedPeriodBase}`,
             `campaignIds=${campaignIds}`,
-            `locale=${locale}`
+            `locale=${locale}`,
+            `customerTypes=${customerTypes}`
         ];
 
         if (conditions.selectedConversionStatus != conversionStatus.all) {

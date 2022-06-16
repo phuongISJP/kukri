@@ -32,22 +32,13 @@
                         <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
                     </td>
                     <td class="text-right">
-                        <ng-container *ngIf="conversionProduct.quantity">
-                            {{conversionProduct.quantity}}
-                        </ng-container>
-                        <ng-container *ngIf="!conversionProduct.quantity">-</ng-container>
+                        {{conversionProduct.quantity}}
                     </td>
                     <td class="text-right">
-                        <ng-container *ngIf="conversionProduct.unitPrice">
-                            {{conversionProduct.unitPrice}}
-                        </ng-container>
-                        <ng-container *ngIf="!conversionProduct.unitPrice">-</ng-container>
+                        {{conversionProduct.unitPrice}}
                     </td>
                     <td class="text-right">
-                        <ng-container *ngIf="conversionProduct.reward">
-                            {{conversionProduct.reward | thousandsSeparator}}
-                        </ng-container>
-                        <ng-container *ngIf="!conversionProduct.reward">-</ng-container>
+                        {{conversionProduct.reward | thousandsSeparator}}
                     </td>
                 </tr>
             </ng-container>

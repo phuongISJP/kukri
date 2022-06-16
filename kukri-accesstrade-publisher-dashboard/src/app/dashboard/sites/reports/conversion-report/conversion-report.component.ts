@@ -85,6 +85,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isDefaultResult: boolean = true;
     allItemsCount: number;
     campaignPlaceHolder = campaignPlaceHolder;
+    isChecked: boolean = false;
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup(periodBase.conversionDate),
         new ItemGroup(periodBase.confirmationDate),
@@ -189,6 +190,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isLoading = true;
         this.isFailed = false;
         this.isDefaultResult = false;
+        this.allComplete = false;
+        this.isChecked = false;
         this.setPage(1);
     }
 
@@ -207,12 +210,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     exportConversionReportDataToCSV() {
         this.isLoading = true;
         let conversionCampaignIdsSelected = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
+        let customerTypes = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType);
         const localizationParameters: { [key: string]: string } = {};
         localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
         this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
             fileName => {
-                this.reportService.exportConversionReportData(this.siteService.getCurrentSiteId(), this.conditions, conversionCampaignIdsSelected.join(apiParamValueSeparator), this.zoneId, localStorage.getItem(localStorageName.locale), fileName).subscribe(
+                this.reportService.exportConversionReportData(this.siteService.getCurrentSiteId(), this.conditions, conversionCampaignIdsSelected.join(apiParamValueSeparator), customerTypes.join(apiParamValueSeparator), this.zoneId, localStorage.getItem(localStorageName.locale), fileName).subscribe(
                     success => {
                         this.isLoading = false;
                     },
@@ -222,43 +226,43 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             });
     }
 
-    flattenParametersOf(conversionReportWithFlattenedParameters: CampaignSummary[]): Object[] {
-        return conversionReportWithFlattenedParameters.map(conversionReportItem => {
-            const flattenedConversionReportItem: Object = Object();
-            Object.keys(conversionReportItem).forEach(key => {
-                const conversionReportItemAttribute = conversionReportItem[key];
-                if (conversionReportItemAttribute instanceof Object) {
-                    Object.keys(conversionReportItemAttribute).forEach(attributeKey => {
-                        const attributeValue = conversionReportItemAttribute[attributeKey];
-                        if (attributeValue.name) {
-                            flattenedConversionReportItem[attributeValue.name] = attributeValue.value ? attributeValue.value : '-empty-parameter-';
-                        } else {
-                            flattenedConversionReportItem[key] = conversionReportItemAttribute;
-                        }
-                    });
-                } else {
-                    flattenedConversionReportItem[key] = conversionReportItemAttribute;
-                }
-            });
-            return flattenedConversionReportItem;
-        });
-    }
+    // flattenParametersOf(conversionReportWithFlattenedParameters: CampaignSummary[]): Object[] {
+    //     return conversionReportWithFlattenedParameters.map(conversionReportItem => {
+    //         const flattenedConversionReportItem: Object = Object();
+    //         Object.keys(conversionReportItem).forEach(key => {
+    //             const conversionReportItemAttribute = conversionReportItem[key];
+    //             if (conversionReportItemAttribute instanceof Object) {
+    //                 Object.keys(conversionReportItemAttribute).forEach(attributeKey => {
+    //                     const attributeValue = conversionReportItemAttribute[attributeKey];
+    //                     if (attributeValue.name) {
+    //                         flattenedConversionReportItem[attributeValue.name] = attributeValue.value ? attributeValue.value : '-empty-parameter-';
+    //                     } else {
+    //                         flattenedConversionReportItem[key] = conversionReportItemAttribute;
+    //                     }
+    //                 });
+    //             } else {
+    //                 flattenedConversionReportItem[key] = conversionReportItemAttribute;
+    //             }
+    //         });
+    //         return flattenedConversionReportItem;
+    //     });
+    // }
 
-    addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeaders: { [key: string]: string }, exportHeaderLabels: string[]): Object[] {
-        const exportData = Object.keys(flattenedData).map(index => {
-            const item = flattenedData[index];
-            return exportHeaderLabels.map(label => {
-                const key = exportHeaders[label];
-                let value = item[key];
-                if (!value && key === exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]) {
-                    value = item[exportConversionHeaderKeys[exportConversionHeaderKeys.transactionAmount]];
-                }
-                return value != null ? value : ' -- ';
-            })
-        });
-        const localizedExportHeaderLabels = exportHeaderLabels.map(label => this.localizationService.localize(label));
-        return [].concat([localizedExportHeaderLabels]).concat(exportData);
-    }
+    // addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeaders: { [key: string]: string }, exportHeaderLabels: string[]): Object[] {
+    //     const exportData = Object.keys(flattenedData).map(index => {
+    //         const item = flattenedData[index];
+    //         return exportHeaderLabels.map(label => {
+    //             const key = exportHeaders[label];
+    //             let value = item[key];
+    //             if (!value && key === exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]) {
+    //                 value = item[exportConversionHeaderKeys[exportConversionHeaderKeys.transactionAmount]];
+    //             }
+    //             return value != null ? value : ' -- ';
+    //         })
+    //     });
+    //     const localizedExportHeaderLabels = exportHeaderLabels.map(label => this.localizationService.localize(label));
+    //     return [].concat([localizedExportHeaderLabels]).concat(exportData);
+    // }
 
     changePendingStatusToAll() {
         if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
@@ -481,6 +485,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     setAll(completed: boolean) {
         this.allComplete = completed;
+        this.isChecked = completed;
         if (this.conversionCampaignSummaries == null) {
             return;
         }
@@ -489,6 +494,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     updateAllComplete() {
         this.allComplete = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.every((t) => t.completed);
+        this.isChecked = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.some(summary => summary.completed); 
     }
 
     showConversionDetails(campaignName: string, conversionReport: ConversionReport) {

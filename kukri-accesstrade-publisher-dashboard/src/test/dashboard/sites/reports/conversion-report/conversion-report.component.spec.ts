@@ -18,6 +18,7 @@ import {
     SiteService
 } from "../../../../../app/shared/services";
 import {
+    ConversionProduct,
     ConversionReport,
     ConversionReportConditions,
     ConversionReportDetails
@@ -72,6 +73,9 @@ class MockReportService {
     }
 
     getConversionSummary() {
+    }
+
+    getConversionProducts() {
     }
 
     requestConversionReportForAsyncExport() {
