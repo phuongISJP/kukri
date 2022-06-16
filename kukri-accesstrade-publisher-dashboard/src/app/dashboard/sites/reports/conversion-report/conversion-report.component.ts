@@ -95,7 +95,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
-    selectedStatus: Item =  new Item(this.conversionStatus.all);
     pageSizes = pageSizes;
     selectedPageSize: ItemGroup = this.pageSizes[0];
     allComplete: boolean = false;
@@ -119,6 +118,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         private itemValuesPipe: ItemValuesPipe
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService);
+        this.selectedConversionStatus = new Item(this.conversionStatus.approved);
     }
 
     ngOnInit() {
@@ -272,6 +272,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     changeConversionStatusSelector() {
+        this.conditions.invoiceNumber ='';
         if (this.conditions.selectedPeriodBase == periodBase.conversionDate) {
             this.changeConversionStatusSelectorForConversionDate();
         } else if (this.conditions.selectedPeriodBase == periodBase.confirmationDate) {
@@ -410,7 +411,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                         if (this.campaignsForSelector[i].value === referralCampaignId) {
                             this.selectedCampaign = this.campaignsForSelector[i];
                             this.conditions.selectedCampaignIds = this.itemValuesPipe.transform( this.selectedCampaigns, apiParamValueSeparator);
-                            this.conditions.selectedCampaignName = this.selectedCampaign.name;
+                            this.conditions.selectedCampaignNames = this.selectedCampaigns.map( campaign => campaign.name);
                         }
                     }
                 }
@@ -453,15 +454,17 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     onCampaignNameChanged(selectedCampaigns: ItemGroup[]) {
         this.selectedCampaigns = selectedCampaigns;
         this.conditions.selectedCampaignIds = this.itemValuesPipe.transform(this.selectedCampaigns, apiParamValueSeparator);
+        this.conditions.selectedCampaignNames = selectedCampaigns.map(campaign => campaign.name);
     }
 
     onDateTypeChanged(selectedDateType: Item) {
         this.selectedDateType = selectedDateType;
         this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.changeConversionStatusSelector();
     }
 
     onStatusChanged(selectedStatus: Item) {
-        this.selectedStatus = selectedStatus;
+        this.selectedConversionStatus = selectedStatus;
         this.conditions.selectedConversionStatus = selectedStatus.name;
     }
 
