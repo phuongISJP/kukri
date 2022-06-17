@@ -64,7 +64,9 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
-        return this.http.get<any>( this.getBaseApiUrl() + path, this.generateRequestOptions() ).pipe(
+        return this.http.get<any>( this.getBaseApiUrl() + path, { headers : new HttpHeaders({
+            'X-Correlation-ID': uuid.v4()
+        }) } ).pipe(
             map( response => response ),
             catchError( response => this.handleError( response ) )
         );
@@ -333,13 +335,11 @@ export class ApiService {
         };
     }
 
-    private generateRequestOptions( contentType?: string ): any {
+    private generateRequestOptions( contentType: string ): any {
         let headerList: HttpHeaders = new HttpHeaders({
-            'X-Correlation-ID': uuid.v4()
+            'X-Correlation-ID': uuid.v4(),
+            'Content-Type': contentType
         });
-        if (contentType) {
-            headerList.append('Content-Type', contentType);
-        }
         return { headers: headerList, observe: 'response' };
     }
 

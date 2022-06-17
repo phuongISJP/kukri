@@ -67,12 +67,12 @@ export class ApiService {
     }
 
     /**
-     * Visible for testing.
+     * Made public for testing.
      */
     generateRequestOptions(): any {
-        let headerList: HttpHeaders = new HttpHeaders({
+        return { headers : new HttpHeaders({
             'X-Correlation-ID': uuid.v4()
-        });
-        return { headers: headerList, observe: 'response' };
+        }) };
     }
+
 }
