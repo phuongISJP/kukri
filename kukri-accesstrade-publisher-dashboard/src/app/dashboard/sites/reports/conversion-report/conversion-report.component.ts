@@ -16,7 +16,6 @@ import {
     campaignPlaceHolder,
     conversionStatus,
     defaultPeriodForDailyReport,
-    exportConversionHeaderKeys,
     exportFileLocalizationNames,
     localStorageName,
     periodBase,
@@ -80,8 +79,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-    showFrom: number = 1;
-    showTo: number = 2;
+    showFrom: number = 0;
+    showTo: number = 0;
     isDefaultResult: boolean = true;
     allItemsCount: number;
     campaignPlaceHolder = campaignPlaceHolder;
@@ -226,44 +225,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             });
     }
 
-    // flattenParametersOf(conversionReportWithFlattenedParameters: CampaignSummary[]): Object[] {
-    //     return conversionReportWithFlattenedParameters.map(conversionReportItem => {
-    //         const flattenedConversionReportItem: Object = Object();
-    //         Object.keys(conversionReportItem).forEach(key => {
-    //             const conversionReportItemAttribute = conversionReportItem[key];
-    //             if (conversionReportItemAttribute instanceof Object) {
-    //                 Object.keys(conversionReportItemAttribute).forEach(attributeKey => {
-    //                     const attributeValue = conversionReportItemAttribute[attributeKey];
-    //                     if (attributeValue.name) {
-    //                         flattenedConversionReportItem[attributeValue.name] = attributeValue.value ? attributeValue.value : '-empty-parameter-';
-    //                     } else {
-    //                         flattenedConversionReportItem[key] = conversionReportItemAttribute;
-    //                     }
-    //                 });
-    //             } else {
-    //                 flattenedConversionReportItem[key] = conversionReportItemAttribute;
-    //             }
-    //         });
-    //         return flattenedConversionReportItem;
-    //     });
-    // }
-
-    // addHeadersToExportData(flattenedData: { [index: number]: Object }, exportHeaders: { [key: string]: string }, exportHeaderLabels: string[]): Object[] {
-    //     const exportData = Object.keys(flattenedData).map(index => {
-    //         const item = flattenedData[index];
-    //         return exportHeaderLabels.map(label => {
-    //             const key = exportHeaders[label];
-    //             let value = item[key];
-    //             if (!value && key === exportConversionHeaderKeys[exportConversionHeaderKeys.totalPrice]) {
-    //                 value = item[exportConversionHeaderKeys[exportConversionHeaderKeys.transactionAmount]];
-    //             }
-    //             return value != null ? value : ' -- ';
-    //         })
-    //     });
-    //     const localizedExportHeaderLabels = exportHeaderLabels.map(label => this.localizationService.localize(label));
-    //     return [].concat([localizedExportHeaderLabels]).concat(exportData);
-    // }
-
     changePendingStatusToAll() {
         if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
             this.conditions.selectedConversionStatus = conversionStatus.all;
@@ -355,7 +316,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.setPage(event.currentPage);
         let pageSize = this.selectedPageSize.value as number;
         this.showFrom = (this.currentPage - 1) * pageSize + 1;
-        this.showTo = this.showFrom + pageSize - 1;
+        this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
+        this.allComplete = false;
+        this.isChecked = false;
     };
 
     getInvoiceNumberAndPaymentDate() {
@@ -473,7 +436,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         let pageSize = this.selectedPageSize.value as number;
         this.setTablePageSize(pageSize);
         this.showFrom = (this.currentPage - 1) * pageSize + 1;
-        this.showTo = this.showFrom + pageSize - 1;
+        this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount: (this.showFrom + pageSize - 1);
+        this.allComplete = false;
+        this.isChecked = false;
     }
 
     someComplete() {

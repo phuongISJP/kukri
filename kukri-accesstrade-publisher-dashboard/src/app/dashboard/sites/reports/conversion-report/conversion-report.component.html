@@ -99,12 +99,12 @@
                             </mat-checkbox>
                         </td>
                         <td class="text-left">{{campaignSummary.campaignName}}</td>
-                        <td class="text-left">{{campaignSummary.transactionCount}}</td>
+                        <td class="text-left">{{campaignSummary.verificationIdCount}}</td>
                         <td class="text-left">{{campaignSummary.customerType}}</td>
                         <td class="text-left">{{campaignSummary.clickTimeCount}}</td>
                         <td class="text-left">{{campaignSummary.conversionTimeCount}}</td>
-                        <td class="text-left">{{campaignSummary.validatedTimeCount}}</td>
-                        <td class="text-right">{{campaignSummary.reward | thousandsSeparator}}</td>
+                        <td class="text-left">{{campaignSummary.confirmationTimeCount}}</td>
+                        <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
                         <td class="text-left"></td>
                         </tr>
                         <ng-container *ngFor="let conversionReport of campaignSummary.conversionReports; let conversionReportIndex = index">

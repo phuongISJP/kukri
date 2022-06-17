@@ -511,6 +511,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );
         const campaignId = 12;
+        const campaignNames = ['test'];
         const campaignName = 'test';
         const campaignIds = "12";
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( campaignId ) );
@@ -525,7 +526,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
         expect( underTest.conditions.selectedCampaignIds ).toBe( campaignIds );
-        expect( underTest.conditions.selectedCampaignName ).toBe( campaignName );
+        expect( underTest.conditions.selectedCampaignNames ).toEqual( campaignNames );
     });
 
     it( 'Method setSelectedReferralCampaign SHOULD set correct value WHEN referral campaign id is not found in affiliated campaigns', () => {
