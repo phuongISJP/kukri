@@ -17,6 +17,7 @@ import {
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { campaignClosureStatus, lastMonth, statusToChanges } from 'src/app/shared/constants/campaign-closure';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { MatDialog } from '@angular/material';
 
 class MockMomentService {
     getMonthToday(): string {
@@ -44,6 +45,11 @@ class MockCampaignService {
     }
 };
 
+class MockDialog {
+    open(): void {
+        return;
+    }
+}
 class MockCampaignClosureService {
     getPagingCampaignClosures(pagePath: string): Observable<any> {
         return null;
@@ -121,8 +127,9 @@ describe( 'CampaignClosureComponent Test', () => {
             campaignClosureService: CampaignClosureService,
             itemValuesPipe: ItemValuesPipe,
             staffAccountService: StaffAccountService,
-            localizationService: LocalizationService ) => {
-            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService );
+            localizationService: LocalizationService,
+            dialog: MatDialog ) => {
+            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService, dialog );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {

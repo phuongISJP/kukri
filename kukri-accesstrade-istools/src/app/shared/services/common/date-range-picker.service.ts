@@ -119,6 +119,32 @@ export class DateRangePickerService {
     }
 
     /**
+     * Generate the single date picker campaign closure options.
+     * @param {string} date in format 'YYYY-MM-DD'.
+     * @param {string} dateFormat locale date format, default is 'YYYY-MM-DD'.
+     * @return {any} Date picker settings
+     */
+    generateDateSinglePickerCampaignClosureOptions(
+        date: string,
+        dateFormat: string = this.momentService.defaultDateFormat
+    ): any {
+        const currentDate = this.momentService.getMomentDate( date );
+        return {
+            options: {
+                singleDatePicker: true,
+                startDate: currentDate,
+                endDate: currentDate,
+                minDate: currentDate,
+                maxDate: this.momentService.getEndDateOfMonthByGivenDateFormat(date, dateFormat),
+                locale: {
+                    format: dateFormat
+                }
+            },
+            date: this.momentService.formatDate(currentDate, dateFormat)
+        };
+    }
+
+    /**
      * Generate the month range picker campaign closure options.
      * @param {string} Start date in format 'YYYY-MM-DD'.
      * @param {string} End date in format 'YYYY-MM-DD'.
