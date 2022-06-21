@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import {
-    HttpClient,
+    HttpClient, HttpHeaders,
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { domainExtensionByCountryCode } from '../../constants';
 import { env } from '../../../../environments/environment';
+import * as uuid from 'uuid';
 
 @Injectable()
 export class ApiService {
@@ -23,7 +24,7 @@ export class ApiService {
      */
     getData( path: string, countryCode: string ): Observable<any> {
         const apiUrl: string = this.getBaseApiUrl() + this.getDomainExtension( countryCode ) + path;
-        return this.http.get<any>( apiUrl ).pipe(
+        return this.http.get<any>( apiUrl, this.generateRequestOptions() ).pipe(
             map( response => response ),
             catchError( response => this.handleError( response ) )
         );
@@ -64,4 +65,14 @@ export class ApiService {
     isDomainExtensionRequired(): boolean {
         return env.isDomainExtensionRequired;
     }
+
+    /**
+     * Made public for testing.
+     */
+    generateRequestOptions(): any {
+        return { headers : new HttpHeaders({
+            'X-Correlation-ID': uuid.v4()
+        }) };
+    }
+
 }

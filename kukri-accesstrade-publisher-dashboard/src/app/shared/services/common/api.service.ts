@@ -12,6 +12,7 @@ import { env } from '../../../../environments/environment';
 import { JwtService } from "./jwt.service";
 import { FileService } from "./file.service";
 import { ErrorLogService } from "../logs/error-log.service";
+import * as uuid from 'uuid';
 
 @Injectable()
 export class ApiService {
@@ -63,7 +64,9 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
-        return this.http.get<any>( this.getBaseApiUrl() + path ).pipe(
+        return this.http.get<any>( this.getBaseApiUrl() + path, { headers : new HttpHeaders({
+            'X-Correlation-ID': uuid.v4()
+        }) } ).pipe(
             map( response => response ),
             catchError( response => this.handleError( response ) )
         );
@@ -334,6 +337,7 @@ export class ApiService {
 
     private generateRequestOptions( contentType: string ): any {
         let headerList: HttpHeaders = new HttpHeaders({
+            'X-Correlation-ID': uuid.v4(),
             'Content-Type': contentType
         });
         return { headers: headerList, observe: 'response' };
