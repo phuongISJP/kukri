@@ -40,7 +40,6 @@ import { env } from "../../../../environments/environment";
 } )
 
 export class MassApprovalComponent extends BaseUpdateComponent {
-    readonly previousDateAvailable: number = 0;
     readonly nextDateAvailable: number = -90;
     conversionStatus = conversionStatus;
     updateIdType = updateIdType;
@@ -182,14 +181,13 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateFailPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.updateFailPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
         this.updateFailPopupConfiguration.isActionConfirmationButtonLeft = false;
-        this.updateFailPopupConfiguration.message = conversionUpdateMessages.updateFailMessage;
         const message: { [key: string]: string } = {};
         message[conversionUpdateFailParamNames.errorCode] = error.status;
         message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
         this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateFailMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowUpdateFailPopup = true;
-                this.updateFailPopupConfiguration.message = localizedString;
+                this.updateFailPopupConfiguration.messageWithInnerHtml = localizedString;
             }
         );
     }
@@ -209,10 +207,11 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     }
 
     setDateRangePicker() {
-        this.customDate = this.momentService.getDateToday();
+        const now = this.momentService.getMoment();
+        this.customDate = this.momentService.formatDate( now );
         this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
             this.customDate,
-            this.previousDateAvailable,
+            now.date() - 1,
             this.nextDateAvailable,
             this.momentService.longDateFormat
         );

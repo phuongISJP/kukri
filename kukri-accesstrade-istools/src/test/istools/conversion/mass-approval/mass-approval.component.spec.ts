@@ -22,6 +22,7 @@ import {
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/mass-approval.component';
+import * as moment from 'moment';
 
 class MockCampaignService {
 };
@@ -42,7 +43,12 @@ class MockLocalizationService {
 };
 
 class MockMomentService {
+    readonly longDateFormat: string = 'MMM DD, YYYY';
     getDateToday() {
+    }
+    getMoment() {
+    }
+    formatDate() {
     }
 };
 
@@ -368,19 +374,21 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateFailPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowUpdateFailPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
-        expect( underTest.updateFailPopupConfiguration.message ).toBe( localizedString );
+        expect( underTest.updateFailPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     } );
 
     it( 'Method setDateRangePicker SHOULD call generateDateSinglePickerOptions WHEN called', () => {
         // given
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue('2020-07-13')
+        const date = '2020-07-13';
+        spyOn( mockMomentService, 'getMoment' ).and.returnValue(moment(date));
+        spyOn( mockMomentService, 'formatDate' ).and.returnValue(date);
         spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
 
         // when
         underTest.setDateRangePicker();
 
         // then
-        expect( underTest.customDate ).toBe('2020-07-13');
-        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalled();
+        expect( underTest.customDate ).toBe(date);
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalledWith(date, 12, -90, 'MMM DD, YYYY');
     });
 } );
