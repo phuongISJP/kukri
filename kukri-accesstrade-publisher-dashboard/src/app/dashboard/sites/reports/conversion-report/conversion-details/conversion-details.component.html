@@ -1,6 +1,6 @@
 <div>
     <div class="row">
-        <span style="font-weight: bold; font-size: 18px;">[WEB] OfficeMate</span><span> - W021065522716</span>
+        <span style="font-weight: bold; font-size: 18px;">{{campaignName}}</span><span> - {{transactionId}}</span>
         <button type="button" class="close"  mat-dialog-close>
             <span aria-hidden="true">&times;</span><span class="sr-only">Close</span>
         </button>
@@ -17,27 +17,31 @@
             </tr>
         </thead>
         <tbody>
-            <tr> 
-                <td class="text-left">OfficeFurniture</td>
-                <td class="text-left">OFMA010762</td>
-                <td class="text-right">1</td>
-                <td class="text-right">169</td>
-                <td class="text-right">11.8</td>
-            </tr>
-            <tr> 
-                <td class="text-left">OfficeFurniture</td>
-                <td class="text-left">OFMA893406</td>
-                <td class="text-right">1</td>
-                <td class="text-right">299</td>
-                <td class="text-right">27.93</td>
-            </tr>
-            <tr> 
-                <td class="text-left">Printer</td>
-                <td class="text-left">OFM4007589</td>
-                <td class="text-right">1</td>
-                <td class="text-right">119</td>
-                <td class="text-right">6.44</td>
-            </tr>
+            <ng-container *ngFor="let conversionProduct of conversionProducts">
+                <tr>
+                    <td class="text-left">
+                        <ng-container *ngIf="conversionProduct.categoryId">
+                            {{conversionProduct.categoryId}}
+                        </ng-container>
+                        <ng-container *ngIf="!conversionProduct.categoryId">-</ng-container>
+                    </td>
+                    <td class="text-left">
+                        <ng-container *ngIf="conversionProduct.productId">
+                            {{conversionProduct.productId}}
+                        </ng-container>
+                        <ng-container *ngIf="!conversionProduct.productId">-</ng-container>
+                    </td>
+                    <td class="text-right">
+                        {{conversionProduct.quantity}}
+                    </td>
+                    <td class="text-right">
+                        {{conversionProduct.unitPrice | thousandsSeparator}}
+                    </td>
+                    <td class="text-right">
+                        {{conversionProduct.reward | thousandsSeparator}}
+                    </td>
+                </tr>
+            </ng-container>
         </tbody>
     </table>
 </div> 
