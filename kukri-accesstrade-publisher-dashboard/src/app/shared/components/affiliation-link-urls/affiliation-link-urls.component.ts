@@ -27,7 +27,7 @@ export class AffiliationLinkUrlsComponent {
     @Output() closeAffiliationLikUrls = new EventEmitter<boolean>();
 
     isLoading: boolean = false;
-    isFailed: boolean = false
+    isFailed: boolean = false;
     copiedLink: string;
     alertCopiedFailedSwitch: boolean;
     alertCopiedSuccessSwitch: boolean;
