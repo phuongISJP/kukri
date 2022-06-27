@@ -1,5 +1,5 @@
 .copy-link {
-    border: 1px solid #E0E0E0;
+    border: 1px solid #E0E0E1;
     background-color: #FFFFFF;
     color: #3F51B5;
     padding: 8px;
@@ -94,19 +94,16 @@ code:focus {
 }
 
 @media screen and (max-width: 768px) {
-    .modal-body {
-        height: 50%;
+
+    .copy-link > code {
+        height: 24px;
     }
 
-    .copy-link>code {
-       height: 24px;
-   }
+    .text-no-wrap {
+        white-space: normal;
+    }
 
-   .text-no-wrap {
-       white-space : normal;
-   }
-   
-   .pd0 {
-       padding: 0;
-   }
+    .pd0 {
+        padding: 0;
+    }
 }
