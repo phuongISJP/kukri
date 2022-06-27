@@ -33,7 +33,6 @@ export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
             if ( campaignId && keyword ) {
                 super.ngOnInit();
             }
-            this.isLoading = false;
         });
     }
 } 

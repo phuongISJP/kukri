@@ -232,10 +232,6 @@
         font-size: 12px;
     }
 
-    .button-float {
-        float: inherit;
-    }
-
     .flex-container {
         display: block;
         width: 100%;
@@ -262,4 +258,7 @@
         padding-top: 0;
     }
 
+    .float_left{
+        float: left;
+    }
 }
