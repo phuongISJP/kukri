@@ -1,8 +1,8 @@
 .custom-creative-links {
-    padding: 16px;
+    padding: 5px 16px;
     border: 1px solid #4AAB4E;
     border-radius: 2px;
-    margin: 0px 10px;
+    margin: 0 10px;
 }
 
 .mat-vertical-stepper-content {
@@ -21,14 +21,18 @@
     color: #464646;
 }
 
+.mat-step:last-child .mat-vertical-content-container {
+    display: none;
+}
+
 .link-name-normal {
     font-weight: 400;
-    margin: 8px 0px;
+    margin: 8px 0;
 }
 
 .link-name-medium {
     font-weight: 500;
-    margin: 8px 0px;
+    margin: 8px 0;
 }
 
 .ion-android-close {
@@ -36,6 +40,7 @@
     font-size: 18px;
     color: #464646;
     margin-top: 10.5px;
+    cursor: pointer;
 }
 
 .copy-icon {
@@ -44,7 +49,8 @@
 }
 
 .link-copy-icon {
-    padding: 6px;
+    display: inline-block;
+    padding: 8px;
 }
 
 .copy-link {
@@ -55,7 +61,7 @@
     border-radius: 2px;
 }
 
-.copy-link>code {
+.copy-link > code {
     font-family: inherit;
     font-style: normal;
     font-weight: 400;
@@ -82,12 +88,12 @@
 }
 
 .mat-step-label.mat-step-label {
-  text-overflow: inherit;
-  white-space: normal;
+    text-overflow: inherit;
+    white-space: normal;
 }
 
-.text-no-wrap{
-    white-space : nowrap;
+.text-no-wrap {
+    white-space: nowrap;
     overflow: hidden;
 }
 
@@ -100,14 +106,16 @@ code:focus {
     animation: select 100ms step-end forwards;
 }
 
-@keyframes select {to { -webkit-user-select:text;
-    user-select: text;
-}
+@keyframes select {
+    to {
+        -webkit-user-select: text;
+        user-select: text;
+    }
 }
 
 @media screen and (max-width: 768px) {
-    .text-no-wrap-xs{
-    white-space : nowrap;
-    overflow: hidden;
-}
+    .text-no-wrap-xs {
+        white-space: nowrap;
+        overflow: hidden;
+    }
 }

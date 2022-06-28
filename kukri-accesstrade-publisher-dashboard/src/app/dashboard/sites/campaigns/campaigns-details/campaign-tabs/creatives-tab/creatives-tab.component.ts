@@ -17,6 +17,7 @@ export class CreativesTabComponent implements OnInit {
 
     isLoading: boolean = false;
     isFailed: boolean = false;
+    noImagePath = 'assets/images/no-image.png';
     creativeGroups: BannerGroup[];
     selectedCreatives: Banner[];
     creativeGroupSizesForPc: string[] = [];

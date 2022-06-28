@@ -1,6 +1,5 @@
 <div class="custom-creative-links" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
   <div *ngIf="isNew">
-    <br>
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
       <a (click)="isDisplayCreativeLinks = !isDisplayCreativeLinks;" class="col-md-1 col-xs-1 ion ion-android-close"></a>
@@ -25,14 +24,14 @@
   <div *ngIf="customCreative.affiliateLink" class="row form-group">
     <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium">{{"Affiliate Link" | translate}}</label>
     <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium">{{"Quick Link" | translate}}</label>
-    <div class="col-md-10 col-xs-10">
+    <div class="col-xs-10">
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.affiliateLink}}</code></pre>
     </div>
-    <div class="col-md-1 col-xs-1 link-copy-icon">
+    <div class="link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"
         (onClip)="onCopy($event, customCreative.affiliateLink);"></i>
     </div>
-    <div class="col-md-1 col-xs-1 link-copy-icon">
+    <div class="link-copy-icon">
       <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)"></i>
     </div>
   </div>
@@ -50,7 +49,7 @@
   <div *ngIf="customCreative.imageLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium">{{"Banner Link Code" | translate}}</label>
     <div class="col-md-11 col-xs-11">
-      <pre class="text-left copy-link"><code class="text-no-wrap-xs" tabindex="0">{{customCreative.imageLink}}</code></pre>
+      <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.imageLink}}</code></pre>
     </div>
     <div class="col-md-1 col-xs-1 link-copy-icon">
       <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.imageLink"
@@ -98,7 +97,6 @@
         <ng-template matStepLabel>{{"Start your promotion on Google Ads" | translate}}</ng-template>
       </mat-step>
     </mat-vertical-stepper>
-    <br>
   </div>
   <div class="col-md-12 col-xs-12">
     <p>{{"For more information, please visit" | translate}}&nbsp;<a href="https://support.google.com/google-ads/answer/7650215" target="_blank">Google Ads Help</a></p>

@@ -42,7 +42,7 @@ describe( 'AffiliateLinksTabComponent Test', () => {
         creative.finalUrl = finalUrl;
 
         // when
-        underTest.createCustomCreative( creative )
+        underTest.createCustomCreative( creative );
 
         // then
         expect( underTest.creativeLinks ).not.toBeNull();

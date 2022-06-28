@@ -1,7 +1,7 @@
 <div *ngIf="!isLoading" class="creatives">
   <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
     <div class="creative-group-image mb16">
-      <img src="{{selectedCreatives[i].imageUrl}}">
+      <img src="{{selectedCreatives[i].imageUrl || noImagePath}}">
     </div>
     <div class="creative-group-contents mb16 txt-div-wrapper">
       <div>

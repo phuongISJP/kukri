@@ -1,6 +1,5 @@
 import { Component, Input, ViewEncapsulation } from '@angular/core';
 import {
-    Banner,
     CreativeLinks,
     CustomCreative,
     ItemGroup
@@ -15,13 +14,10 @@ import { creativeType } from '../../../../../../shared/constants';
 } )
 export class CreativeTabsComponent {
 
-    @Input() creative: Banner;
-
     creativeLinks: CreativeLinks;
-    @Input( 'creativeLinks' )
+    @Input( 'creative' )
     set setCreativeLinks( creativeLinks: CreativeLinks ) {
         this.creativeLinks = creativeLinks;
-        console.log(this.creativeLinks);
         this.ngOnInit()
     }
 
@@ -32,9 +28,6 @@ export class CreativeTabsComponent {
     newCustomCreative: CustomCreative = new CustomCreative();
 
     isLoading: boolean = false;
-
-    constructor() {
-    }
 
     ngOnInit() {
         if ( this.isCustomCreativeAvailable ) {
