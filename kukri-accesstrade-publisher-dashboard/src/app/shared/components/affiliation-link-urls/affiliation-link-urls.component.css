@@ -15,12 +15,8 @@
     letter-spacing: 0.5px;
 }
 
-.vertical-line {
-    left: 184px;
-    top: 140px;
-    border: 1px solid #F7F7F7;
-    flex: none;
-    align-self: stretch;
+.underline {
+    border-bottom: 1px solid #E4E4E4;
 }
 
 .text-no-wrap {
