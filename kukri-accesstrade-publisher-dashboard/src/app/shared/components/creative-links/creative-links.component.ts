@@ -29,6 +29,9 @@ export class CreativeLinksComponent {
     ngOnInit() {
     }
 
+    ngOnChanges() {
+    }
+
     onCopy( isCopied: boolean, copiedLink: string ) {
         if ( isCopied ) {
             this.copiedLink = copiedLink;

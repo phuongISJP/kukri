@@ -53,7 +53,7 @@
                        [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapRecommended])"
                        [ngClass]="{'active': tab.name === selectedTabName}"
                        (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapLogo])">{{ tab.name | translate | uppercase}}
-                        <span class="campaign-number">&nbsp;({{tab.value}})</span></a>
+                        </a>
                     <tutorial-tooltip *ngIf="!isSmartPhone() && tab.name == campaignTabName.recommended"
                                       [switchStatus]="switchTutorial"
                                       [step]="tutorialStep[tutorialStep.tapRecommended]"

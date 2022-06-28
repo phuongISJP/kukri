@@ -253,7 +253,6 @@ export class CustomCreativeLinksComponent {
         this.creativeService.generateCustomCreative( this.siteId, this.campaignId, this.newCustomCreative )
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
-                this.isDisplayCreatedCreative = true;
                 if ( response.isStatusOk ) {
                     this.customCreatives.push( this.createdCustomCreative );
                     this.totalCreativeCount = this.customCreatives.length;
@@ -262,6 +261,7 @@ export class CustomCreativeLinksComponent {
                 }
                 this.showSubIds = false;
                 this.localizePaginationMessage();
+                this.isDisplayCreatedCreative = true;
                 this.isLoading = false;
             } );
     }
