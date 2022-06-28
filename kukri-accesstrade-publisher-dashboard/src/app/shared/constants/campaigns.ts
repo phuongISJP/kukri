@@ -151,3 +151,5 @@ export const campaignTargetDeviceTypes: Item[] = [
     new Item( 'Android Tablet', 'REJECTED' ),
     new Item( 'iPad', 'REJECTED' )
 ];
+
+export const isSiteChange = 'isSiteChange';

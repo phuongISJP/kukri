@@ -8,7 +8,7 @@ import {
     QuickLink,
     ShowCreative
 } from '../../../../shared/models';
-import { affiliationStatus, onboardingStatus } from '../../../../shared/constants';
+import { affiliationStatus, onboardingStatus, isSiteChange } from '../../../../shared/constants';
 import { CampaignSearchCondition } from '../../../../shared/models';
 import {
     CampaignService,
@@ -84,8 +84,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             let selectedTabIndex = params['tabIndex'];
             this.selectedTab = selectedTabIndex ? selectedTabIndex : 0;
             if ( this.campaignId ) {
-                if ( this.localStorageService.getStringItem( 'isSiteChange' ) ) {
-                    this.localStorageService.removeItem( 'isSiteChange' );
+                if ( this.localStorageService.getStringItem( isSiteChange ) ) {
+                    this.localStorageService.removeItem( isSiteChange );
                     this.router.navigate( [`/dashboard/sites/campaigns/details`, this.campaignId, this.originTab] );
                 }
                 this.setQueryParameters();

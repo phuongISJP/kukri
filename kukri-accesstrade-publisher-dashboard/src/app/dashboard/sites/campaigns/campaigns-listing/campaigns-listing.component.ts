@@ -4,7 +4,8 @@ import {
     apiParamValueSeparator,
     campaignTabName,
     campaignTypes,
-    localStorageName
+    localStorageName,
+    isSiteChange
 } from '../../../../shared/constants';
 import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
@@ -66,8 +67,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     }
 
     ngOnInit() {
-        if ( this.localStorageService.getStringItem( 'isSiteChange' ) ) {
-            this.localStorageService.removeItem( 'isSiteChange' );
+        if ( this.localStorageService.getStringItem( isSiteChange ) ) {
+            this.localStorageService.removeItem( isSiteChange );
             const tab = this.getCurrentTab();
             this.router.navigate( [`/dashboard/sites/campaigns/listing/${tab.toLowerCase()}`] );
         }

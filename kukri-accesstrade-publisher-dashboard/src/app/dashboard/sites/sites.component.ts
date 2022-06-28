@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { siteStatus } from "../../shared/constants";
+import { siteStatus, isSiteChange } from "../../shared/constants";
 import { Site } from "../../shared/models";
 import { SiteService, LocalStorageService } from '../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
@@ -55,7 +55,7 @@ export class SitesComponent {
             }
         }
         if ( this.router.url.includes( '/dashboard/sites/campaigns' ) ) {
-            this.localStorageService.setItem( 'isSiteChange', true );
+            this.localStorageService.setItem( isSiteChange, true );
         }
         this.isLoading = true;
         location.reload();
