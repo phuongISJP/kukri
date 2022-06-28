@@ -1,11 +1,8 @@
+import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
 import {
-    Component,
-    Input,
-    OnChanges,
-    OnInit,
-    ViewEncapsulation
-} from '@angular/core';
-import { CreativeLinks, CustomCreative } from '../../../../../../../shared/models';
+    Banner,
+    CustomCreative
+} from '../../../../../../../shared/models';
 
 @Component({
     selector: 'app-creative-affiliate-links-tab',
@@ -13,8 +10,15 @@ import { CreativeLinks, CustomCreative } from '../../../../../../../shared/model
     styleUrls: [ './affiliate-links-tab.component.css' ],
     encapsulation: ViewEncapsulation.None
 })
-export class AffiliateLinksTabComponent implements OnInit, OnChanges {
-    @Input() creative: CreativeLinks;
+export class AffiliateLinksTabComponent implements OnInit {
+    creative: Banner = null;
+
+    @Input( 'creative' )
+    set setCreative( creative: Banner ) {
+        this.creative = creative;
+        console.log("affiliate-links-tab.component", this.creative);
+        this.createCustomCreative(this.creative);
+    }
 
     creativeBoxWidth: number;
     creativeLinks: CustomCreative;
@@ -22,14 +26,10 @@ export class AffiliateLinksTabComponent implements OnInit, OnChanges {
     constructor() { }
 
     ngOnInit() {
-        this.createCustomCreative( this.creative );
+        //this.createCustomCreative( this.creative );
     }
 
-    ngOnChanges() {
-        this.createCustomCreative( this.creative )
-    }
-
-    createCustomCreative( creative: CreativeLinks ) {
+    createCustomCreative( creative: Banner ) {
         this.creativeLinks = new CustomCreative();
         this.creativeLinks.affiliateLink = creative.affiliateLink;
         this.creativeLinks.imageLink = creative.imageLink;

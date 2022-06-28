@@ -58,7 +58,7 @@ export class CreativeDetailsComponent {
         }
     }
 
-    createCreativeLinks( creative ) {
+    createCreativeLinks( creative : Banner ) {
         this.creativeLinks = new CreativeLinks();
         this.creativeLinks.affiliateLink = creative.affiliateLink;
         this.creativeLinks.isGoogleAdsUrlsVisible = creative.isGoogleAdsUrlsVisible;
