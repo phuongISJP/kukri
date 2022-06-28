@@ -904,6 +904,7 @@
   " tab on detail page." :" trong trang chi tiết.",
   "Affiliate Links": "Liên kết Affiliate",
   "more_in_category": "Nhiều hơn trong {{category_name}}",
+  "Your Custom List":"Danh sách tuỳ chỉnh",
 
   "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Bạn có chấp nhận tất cả các điều khoản và điều kiện để quảng cáo các chiến dịch đã chọn?",

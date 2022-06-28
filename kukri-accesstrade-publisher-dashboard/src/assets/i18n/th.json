@@ -904,6 +904,7 @@
   " tab on detail page." :" ในหน้ารายละเอียด",
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "เพิ่มเติม ใน  {{category_name}}",
+  "Your Custom List":"รายชื่อหัวข้อที่กำหนด",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "คุณยอมรับข้อกำหนดและเงื่อนไขทั้งหมดของโปรโมชั่นในแคมเปญที่เลือกหรือไม่?",

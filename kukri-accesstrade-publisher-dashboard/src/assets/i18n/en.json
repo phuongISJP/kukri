@@ -907,6 +907,7 @@
   " tab on detail page." :" tab on detail page.",
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "More in {{category_name}}",
+  "Your Custom List":"Your Custom List",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Do you accept all terms and conditions for the promotion of selected campaigns?",
