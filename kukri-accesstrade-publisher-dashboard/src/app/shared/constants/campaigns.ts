@@ -12,7 +12,6 @@ export module rewardType {
 /**
  *  Campaign types
  */
-/*export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS']*/
 export const campaignTypes: ItemGroup[] =[
     new ItemGroup('CPC', 'CPC'),
     new ItemGroup('CPL', 'CPL'),

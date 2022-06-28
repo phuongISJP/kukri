@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
 import { siteStatus } from "../../shared/constants";
 import { Site } from "../../shared/models";
-import { SiteService } from '../../shared/services';
+import { SiteService, LocalStorageService } from '../../shared/services';
 import { TranslateService } from '@ngx-translate/core';
+import { Router } from '@angular/router';
 
 @Component( {
     templateUrl: 'sites.component.html'
@@ -14,7 +15,7 @@ export class SitesComponent {
     isLoading: boolean = false;
     isFailed: boolean;
 
-    constructor( private siteService: SiteService, private translate: TranslateService ) { }
+    constructor( private siteService: SiteService, private translate: TranslateService, private localStorageService: LocalStorageService, private router: Router ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -53,7 +54,9 @@ export class SitesComponent {
                 break;
             }
         }
-        
+        if ( this.router.url.includes( '/dashboard/sites/campaigns' ) ) {
+            this.localStorageService.setItem( 'isSiteChange', true );
+        }
         this.isLoading = true;
         location.reload();
     }

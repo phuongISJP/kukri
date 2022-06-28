@@ -6,7 +6,8 @@ import {
     campaignTypes
 } from '../../constants';
 import {
-    CampaignCount
+    CampaignCount,
+    CampaignSearchCondition
 } from '../../models';
 import {
     CampaignService,
@@ -27,6 +28,7 @@ import { ItemValuesPipe } from '../../pipes';
 export class CampaignsSearchComponent {
 
     @Input() tab: string;
+    @Input() campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
 
     keyword: string;
     isLoading: boolean;
@@ -71,37 +73,60 @@ export class CampaignsSearchComponent {
 
     ngOnInit() {
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+        campaignTypes.forEach( campaignType => {
+            campaignType.checked = false;
+            this.campaignTypes.push( campaignType );
+        });
+        this.searchedKeyword = this.campaignSearchCondition.keyword;
+        this.searchedCampaignCategories = this.campaignSearchCondition.campaignCategories;
+        this.searchedCampaignTypes = this.campaignSearchCondition.campaignTypes;
+        this.searchedCountries = this.campaignSearchCondition.countries;
 
+        this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
+        this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
+        this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
+        this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
+        this.updateValues();
+    }
+
+    updateValues() {
         this.categoryService.getCategories()
             .subscribe( categories => {
                 this.campaignCategories = categories;
+                this.campaignCategories.forEach( campaignCategory => {
+                    this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
+                        if ( campaignCategory.value == selectedCampaignCategories.value ) {
+                            campaignCategory.checked = true;
+                        }
+                    })
+                });
             });
 
-        this.campaignTypes = campaignTypes;
+        this.campaignTypes.forEach( campaignType => {
+            this.selectedCampaignTypes.forEach( selectedCampaignType => {
+                if ( campaignType.value == selectedCampaignType.value ) {
+                    campaignType.checked = true;
+                }
+            })
+        });
 
         this.campaignService.findCustomerCountries()
             .subscribe(( customerCountries: ItemGroup[] ) => {
                 this.countries = customerCountries;
+                this.countries.forEach( country => {
+                    this.selectedCountries.forEach( selectedCountry => {
+                        if ( country.value == selectedCountry.value ) {
+                            country.checked = true;
+                        }
+                    })
+                });
+                this.isLoading = false;
             },
             error => {
+                this.isLoading = false;
                 this.isFailed = true;
             });
-
-        this.route.queryParams.subscribe( params => {
-            this.isLoading = true;
-            this.searchedKeyword = params['keyword'];
-            this.searchedCampaignCategories = params['categories'];
-            this.searchedCampaignTypes = params['campaignTypes'];
-            this.searchedCountries = params['customerCountries'];
-
-            this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
-            this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
-            this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
-            this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
-        });
-
     }
-
 
     onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
         this.selectedCampaignCategories = selectedCampaignCategories;
