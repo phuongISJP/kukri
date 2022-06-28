@@ -32,9 +32,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
 
-    campaignCategories: ItemGroup[] = [];
-    campaignTypes: ItemGroup[] = [];
-    countries: ItemGroup[] = [];
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];

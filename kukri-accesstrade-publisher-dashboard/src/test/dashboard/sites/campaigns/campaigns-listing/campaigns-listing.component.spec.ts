@@ -33,6 +33,11 @@ class MockPublisherAccountService {
 }
 
 class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return null;
+    };
+    removeItem( key: string ): void {
+    }
 }
 
 class MockSiteService {
@@ -58,7 +63,6 @@ class MockRouter {
 
 export class MockActivatedRoute {
     queryParams = { };
-    params: Observable<Params> = null;
 }
 
 class MockItemValuesPipe {
@@ -78,7 +82,7 @@ describe('CampaignsListingComponent', () => {
   const mockGoogleChartsService = new MockGoogleChartsService();
   const mockCategoryService = new MockCategoryService();
   const mockRouter = new MockRouter();
-  const mockActivatedRoute = new MockActivatedRoute();
+  const mockActivatedRoute = new MockActivatedRoute()
   const mockItemValuesPipe = new ItemValuesPipe();
 
   const searchedKeyword = "keyword";
@@ -142,30 +146,21 @@ describe('CampaignsListingComponent', () => {
           'customerCountries': searchedCustomerCountries
       }] );
 
-      underTest.searchedKeyword = searchedKeyword;
-      underTest.searchedCampaignCategories = searchedCategories;
-      underTest.searchedCampaignTypes = searchedCampaignTypes;
-      underTest.searchedCountries = searchedCustomerCountries;
-  
+      spyOn( mockLocalStorageService, "getStringItem" ).and.returnValue( Observable.of( null ) );
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-      spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
-      spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( campaignCategories ) );
-      spyOn( mockCampaignService, 'findCustomerCountries' ).and.returnValue( Observable.of( customerCountries ) );
-      spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended );
+      spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended.toLowerCase() );
+      spyOn( underTest, 'selectedTabName' ).and.returnValue( campaignTabName.recommended );
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.of( campaignCount ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
-      spyOn( underTest, 'updateTab' ).and.stub();
 
       // when
       underTest.ngOnInit();
 
       // then
+      expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-      expect( underTest.campaignCategories ).toBe( campaignCategories );
-      expect( underTest.campaignTypes ).toBe( campaignTypes );
-      expect( underTest.countries ).toBe( customerCountries );
       expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
       expect( underTest.keyword ).toEqual( searchedKeyword );
       expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
@@ -211,9 +206,6 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-      expect( underTest.campaignCategories ).toBe( campaignCategories );
-      expect( underTest.campaignTypes ).toBe( campaignTypes );
-      expect( underTest.countries ).toBe( customerCountries );
       expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
       expect( underTest.keyword ).toEqual( searchedKeyword );
       expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
