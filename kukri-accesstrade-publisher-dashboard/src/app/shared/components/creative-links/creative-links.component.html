@@ -21,10 +21,10 @@
     <label class="col-md-12 col-xs-12 link-name-medium">{{"creativeName" | translate}}</label>
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
-  <div *ngIf="customCreative.affiliateLink" class="row form-group">
+  <div *ngIf="customCreative.affiliateLink" class="form-group clearfix">
     <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium">{{"Affiliate Link" | translate}}</label>
     <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium">{{"Quick Link" | translate}}</label>
-    <div class="col-xs-10">
+    <div class="col-xs-8 col-sm-10">
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.affiliateLink}}</code></pre>
     </div>
     <div class="link-copy-icon">
