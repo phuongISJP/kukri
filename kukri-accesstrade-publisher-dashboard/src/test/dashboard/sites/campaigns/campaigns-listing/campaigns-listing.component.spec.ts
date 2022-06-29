@@ -146,7 +146,6 @@ describe('CampaignsListingComponent', () => {
           'customerCountries': searchedCustomerCountries
       }] );
 
-      spyOn( mockLocalStorageService, "getStringItem" ).and.returnValue( Observable.of( null ) );
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( underTest, 'setCurrency' ).and.stub();
       spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended.toLowerCase() );
@@ -159,7 +158,6 @@ describe('CampaignsListingComponent', () => {
       underTest.ngOnInit();
 
       // then
-      expect( mockLocalStorageService.getStringItem ).toHaveBeenCalled();
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
       expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
       expect( underTest.keyword ).toEqual( searchedKeyword );

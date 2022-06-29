@@ -72,6 +72,10 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected localStorageService: LocalStorageService,
                  protected publisherAccountService : PublisherAccountService) {
         super( localStorageService );
+        if ( this.localStorageService.getStringItem( isSiteChange ) ) {
+            this.localStorageService.removeItem( isSiteChange );
+            this.router.navigate( [this.router.url.split( '?' )[0]] );
+        }
     }
 
     ngOnInit() {
@@ -84,10 +88,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             let selectedTabIndex = params['tabIndex'];
             this.selectedTab = selectedTabIndex ? selectedTabIndex : 0;
             if ( this.campaignId ) {
-                if ( this.localStorageService.getStringItem( isSiteChange ) ) {
-                    this.localStorageService.removeItem( isSiteChange );
-                    this.router.navigate( [`/dashboard/sites/campaigns/details`, this.campaignId, this.originTab] );
-                }
                 this.setQueryParameters();
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe(( campaign: Campaign ) => {

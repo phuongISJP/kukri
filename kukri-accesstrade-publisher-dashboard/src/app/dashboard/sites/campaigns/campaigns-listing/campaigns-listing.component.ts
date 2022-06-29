@@ -64,14 +64,14 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         private route: ActivatedRoute,
         private itemValuesPipe: ItemValuesPipe ) {
         super( campaignTabService, localStorageService, publisherAccountService );
-    }
-
-    ngOnInit() {
         if ( this.localStorageService.getStringItem( isSiteChange ) ) {
             this.localStorageService.removeItem( isSiteChange );
             const tab = this.getCurrentTab();
             this.router.navigate( [`/dashboard/sites/campaigns/listing/${tab.toLowerCase()}`] );
         }
+    }
+
+    ngOnInit() {
         this.siteId = this.siteService.getCurrentSiteId();
         this.setCurrency();
 
