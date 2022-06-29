@@ -157,6 +157,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
       spyOn( underTest, 'updateTab' ).and.stub();
+      spyOn( underTest, 'search' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -173,6 +174,7 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
       expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
       expect( underTest.campaignCount ).toBe( campaignCount );
+      expect( underTest.search ).toHaveBeenCalled();
 
       expect( underTest.isLoading ).toBeFalsy();
       expect( underTest.isFailed ).toBeFalsy();
@@ -205,6 +207,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
+      spyOn( underTest, 'search' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -222,6 +225,7 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
       expect( underTest.createCampaignTabItems ).not.toHaveBeenCalled();
       expect( underTest.setCurrentTabCount ).not.toHaveBeenCalled();
+      expect( underTest.search ).toHaveBeenCalled();
 
       expect( underTest.isLoading ).toBeFalsy();
       expect( underTest.isFailed ).toBeTruthy();

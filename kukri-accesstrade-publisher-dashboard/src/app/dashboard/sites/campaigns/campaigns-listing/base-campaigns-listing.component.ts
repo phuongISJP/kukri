@@ -39,6 +39,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
     readonly breakLine: string = "<br/>";
+    readonly noImagePath = 'assets/images/no-image.png';
 
     keyword: string;
     selectedCampaignCategories: string;
