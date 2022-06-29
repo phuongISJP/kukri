@@ -40,13 +40,13 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
 
     it( 'Method doSwitchTutorial SHOULD change switchTutorial value WHEN called', () => {
         // given
-        underTest.switchTutorial = false;
+        underTest.switchTutorial = 0;
 
         // when
         underTest.doSwitchTutorial();
 
         // then
-        expect( underTest.switchTutorial ).toBe( true );
+        expect( underTest.switchTutorial ).toBe( 1 );
     } );
 
     it( 'Method startApplyCampaignTutorial SHOULD set tapMenuIcon step WHEN screen is smartphone', () => {
