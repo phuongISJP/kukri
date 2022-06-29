@@ -1,4 +1,3 @@
-
 import { ErrorHandler, Injectable, Injector, isDevMode } from '@angular/core';
 import { Observable } from 'rxjs';
 import { finalize } from 'rxjs/operators';
@@ -37,15 +36,14 @@ export class CustomErrorHandler implements ErrorHandler {
         this.errorLogsService = this.injector.get( ErrorLogService );
 
         let errorMessage: string = this.errorLogsService.generateErrorMessage( error.stack );
-        console.log(errorMessage);
         let logApiResource: Observable<number> = this.errorLogsService.sendErrorLog( errorMessage ).pipe(
             finalize(
                 () => {
                     let isAppRunning: boolean = this.localStorageService.getBooleanItem( localStorageName.isAppRunning );
                     if ( isAppRunning ) {
                         this.localStorageService.setBooleanItem( localStorageName.isAppRunning, false );
-                        //alert( this.localizationService.localize( appReloadingMessage ) );
-                        //this.reloadApp();
+                        alert( this.localizationService.localize( appReloadingMessage ) );
+                        this.reloadApp();
                     }
                 }
             )
