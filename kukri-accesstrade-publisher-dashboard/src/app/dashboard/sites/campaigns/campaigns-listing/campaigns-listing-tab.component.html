@@ -16,7 +16,7 @@
         <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">
             <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
             <div>
-                <div>
+                <div class="horizontal-scroll">
                     <div *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
                         <div class="col-md-2 col-xs-6 campaign-card" [style.width]="campaignBoxWidthForMobile">
                             <div class="campaign-block bg-white">
@@ -64,7 +64,7 @@
                                     <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                     <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                 </div>
-                                <div class="text-left p0-xs category-name">{{campaign.categories | itemNames}}</div>
+                                <div class="text-left p0-xs category-name campaign-category-name">{{campaign.categories | itemNames}}</div>
                                 <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 70}}</div> </a></div>
                                 <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                                 <div class="row">
