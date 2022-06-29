@@ -526,7 +526,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "การสมัครแอฟฟิลิเอทกับแคมเปญที่ท่านเลือกล้มเหลว",
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "ข้อเสนอแนะ",
+  "Recommended": "ข้อเสนอแนะ",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",

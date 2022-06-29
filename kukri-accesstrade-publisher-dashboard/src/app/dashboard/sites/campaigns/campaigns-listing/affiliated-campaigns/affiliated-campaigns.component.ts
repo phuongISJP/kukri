@@ -44,6 +44,9 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
             } );
     }
 
+    ngDoCheck() {
+        this.doSwitchTutorial()
+    }
 
     isForTutorial( groupName: string, first: boolean ): boolean {
         return !groupName && first;
