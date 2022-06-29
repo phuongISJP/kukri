@@ -125,7 +125,7 @@
                         <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                         <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
-                    <div class="text-left category-name">{{campaign.categories | itemNames}}</div>
+                    <div class="text-left category-name ellipsis">{{campaign.categories | itemNames}}</div>
                     <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                     <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                     <div class="row">
