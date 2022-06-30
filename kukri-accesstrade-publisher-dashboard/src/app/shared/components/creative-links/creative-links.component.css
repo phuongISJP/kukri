@@ -51,6 +51,12 @@
 .link-copy-icon {
     display: inline-block;
     padding: 8px;
+    float: right;
+}
+
+.link-copy-wrapper {
+    display: inline-block;
+    width: calc(100% - 80px);
 }
 
 .copy-link {
