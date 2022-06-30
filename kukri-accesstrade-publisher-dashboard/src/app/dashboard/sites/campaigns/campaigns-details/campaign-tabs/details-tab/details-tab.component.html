@@ -87,11 +87,7 @@
   <div class="pd20 full-width">
     <div>
       <div class="reward-details-label text-font-bold">{{"Rewards" | translate}}</div>
-      <div>
-        <pre
-          class="reward-list pre-wrapped text-font-normal roboto-font"
-          [class.expand]="showFullRewards"
-          [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
+      <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" >
       </div>
       <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0 && campaign.isRewardsByCategoriesVisible">
       <br>

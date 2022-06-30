@@ -30,7 +30,7 @@ export class CustomCreativeLinksComponent {
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
-    @Input()  newCustomCreative: CustomCreative = new CustomCreative();
+    @Input() newCustomCreative: CustomCreative = new CustomCreative();
 
     isLoading: boolean = false;
     siteId: number;

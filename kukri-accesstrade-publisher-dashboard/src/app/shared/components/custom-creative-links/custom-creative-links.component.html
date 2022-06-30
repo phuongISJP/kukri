@@ -1,5 +1,5 @@
 <div class="campaign-custom-creatives" [class.expand]="showFullDescription">
-  <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
+  <form *ngIf="newCustomCreative" role="form" class="col-xs-12 form-horizontal ng-pristine ng-valid">
     <div class="col-md-12 col-xs-12 form-group">
       <div [hidden]="!isCustomCreativeAvailable">
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i class="text-danger"> * </i></label>
