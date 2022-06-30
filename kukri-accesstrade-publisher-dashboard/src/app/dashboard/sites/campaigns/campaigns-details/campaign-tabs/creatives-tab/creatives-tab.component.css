@@ -19,6 +19,18 @@
     height: 100px;
 }
 
+.creative-no-image {
+    background: #F7F7F7;
+}
+
+.creative-no-image > i.ion-image {
+    font-size: 40px;
+    color: #ababab;
+    display: inline-block;
+    width: 100px;
+    text-align: center;
+}
+
 .creative-group-contents {
     width: 100%;
     margin-left: 8px;
