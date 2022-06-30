@@ -427,6 +427,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.publisherAccountService.getEmail().subscribe(
           ( email: string ) => {
               this.emailToResend.email = email;
+          },
+          error => {
           }
         );
     }

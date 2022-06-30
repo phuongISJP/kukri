@@ -1,9 +1,23 @@
 import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../environments/environment';
-import { localStorageName, siteStatus, onboardingStatus, campaignStatus } from "../shared/constants";
+import {
+    campaignStatus,
+    localStorageName,
+    onboardingStatus,
+    siteStatus
+} from "../shared/constants";
 import { Site } from "../shared/models";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService, CountryService } from '../shared/services';
+import {
+    AuthService,
+    CampaignService,
+    CountryService,
+    ErrorLogService,
+    LocalStorageService,
+    PublisherAccountService,
+    ReferralService,
+    SiteService
+} from '../shared/services';
 import { CustomNavigationExpansion } from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import { Router } from '@angular/router';
 import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
@@ -109,15 +123,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     ngDoCheck() {
-        if ( this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapMenuIcon]
-            || this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapLogo]
-            || this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapAffiliatedCampaignLogo] ) {
+        if ( this.isTutorialActivated() ) {
             this.doSwitchTutorial();
         }
-        else if ( !this.isSmartPhone() &&
-            this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapCampaigns] ) {
-            this.doSwitchTutorial();
-       }
     }
 
     nextStepTutorial(event: {} = {}) {

@@ -470,6 +470,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       this.publisherAccountService.getEmail().subscribe(
         ( email: string ) => {
             this.email.email = email;
+        },
+        error => {
         }
       );
   }

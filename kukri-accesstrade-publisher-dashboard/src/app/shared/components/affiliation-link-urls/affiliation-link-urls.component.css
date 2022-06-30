@@ -15,12 +15,8 @@
     letter-spacing: 0.5px;
 }
 
-.vertical-line {
-    left: 184px;
-    top: 140px;
-    border: 1px solid #F7F7F7;
-    flex: none;
-    align-self: stretch;
+.underline {
+    border-bottom: 1px solid #E4E4E4;
 }
 
 .text-no-wrap {
@@ -94,19 +90,16 @@ code:focus {
 }
 
 @media screen and (max-width: 768px) {
-    .modal-body {
-        height: 50%;
+
+    .copy-link > code {
+        height: 24px;
     }
 
-    .copy-link>code {
-       height: 24px;
-   }
+    .text-no-wrap {
+        white-space: normal;
+    }
 
-   .text-no-wrap {
-       white-space : normal;
-   }
-   
-   .pd0 {
-       padding: 0;
-   }
+    .pd0 {
+        padding: 0;
+    }
 }

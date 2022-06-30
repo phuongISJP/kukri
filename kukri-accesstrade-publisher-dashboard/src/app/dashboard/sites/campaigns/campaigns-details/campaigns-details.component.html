@@ -76,11 +76,11 @@
                 <div>{{campaign.rejectedDate| customDate: datePipeDateFormat}}</div>
               </div>
             </div>
-            <div class="button-float">
+            <div class="button-float apply-button-tutorial-wrapper">
               <button class="btn btn-success apply-now" type="button" (click)="confirmApplication(campaign.id)">{{"Apply Again" | translate}}</button>
             </div>
           </div>
-          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float">
+          <div *ngIf="campaign.affiliationStatus == affiliationStatuses.unaffiliated && campaign.campaignStatus!=='TERMINATED'" class="button-float float_left">
             <tutorial-tooltip *ngIf="!isSmartPhone()"
                     [switchStatus]="switchTutorial"
                     [step]="tutorialStep[tutorialStep.tapApply]"
