@@ -28,11 +28,11 @@
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.affiliateLink}}</code></pre>
     </div>
     <div class="link-copy-icon">
-      <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"
-        (onClip)="onCopy($event, customCreative.affiliateLink);"></i>
+      <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)"></i>
     </div>
     <div class="link-copy-icon">
-      <i class="ion ion-android-share-alt copy-icon" (click)="share(customCreative.affiliateLink)"></i>
+      <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="customCreative.affiliateLink"
+         (onClip)="onCopy($event, customCreative.affiliateLink);"></i>
     </div>
   </div>
 
