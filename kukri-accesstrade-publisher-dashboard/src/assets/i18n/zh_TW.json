@@ -900,6 +900,8 @@
   " tab on detail page." :"”頁籤",
   "Affiliate Links": "推廣網址",
   "more_in_category": "更多{{category_name}}",
+  "Brand Bidding": "包含商標名的關鍵字廣告競價",
+  "Incentive Traffic": "返利網站",
 
   "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "您已詳細閱讀並同意所選品牌活動的推廣規範與限制了嗎？",

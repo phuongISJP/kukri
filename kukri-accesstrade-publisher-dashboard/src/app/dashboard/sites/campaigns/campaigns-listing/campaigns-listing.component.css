@@ -97,7 +97,7 @@ ul li a:hover {
     line-height: 20px;
     color: #777777;
     font-size: 12px;
-    display: inline-block;
+    display: block;
     height: 20px;
 }
 
@@ -207,4 +207,14 @@ ul li a:hover {
         margin-left: 0;
         margin-right: 0;
     }
+
+    .horizontal-scroll{
+        display: flex;
+        overflow-y: scroll;
+    }
+
+    .campaign-category-name {
+        white-space: nowrap;
+        overflow: hidden;
+}
 }
