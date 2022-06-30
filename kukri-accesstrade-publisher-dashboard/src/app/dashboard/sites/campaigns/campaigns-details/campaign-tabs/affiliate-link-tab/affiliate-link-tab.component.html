@@ -13,6 +13,7 @@
         </div>
     </div>
     <div *ngFor="let textLink of textLinks">
+        <hr>
         <div class="creative-panel">
             <div class="row">
                 <label class="col-md-11 col-xs-11 d-inline-block">{{textLink.text}}</label>
@@ -23,7 +24,6 @@
                 </div>
             </div>
         </div>
-        <hr>
     </div>
 </div>
 <router-outlet></router-outlet>
