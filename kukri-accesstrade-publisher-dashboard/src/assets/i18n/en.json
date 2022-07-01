@@ -908,6 +908,8 @@
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "More in {{category_name}}",
   "Your Custom List":"YOUR CUSTOM LIST",
+  "Brand Bidding": "Brand Bidding",
+  "Incentive Traffic": "Incentive Traffic",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Do you accept all terms and conditions for the promotion of selected campaigns?",

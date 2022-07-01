@@ -48,7 +48,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     datePipeDateFormat: string = campaignDateFormat;
 
     readonly maxCampaignBoxWidth = 320;
-    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
+    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
     isVisibleAffiliationLinkUrls : boolean;
     campaignId: number;
@@ -114,7 +114,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.popupConfiguration.title = "Confirmation";
         this.popupConfiguration.actionCancellationButtonName = 'No';
         this.popupConfiguration.actionConfirmationButtonName = 'Yes';
-        this.popupConfiguration.isActionConfirmationButtonLeft = true;
+        this.popupConfiguration.isActionConfirmationButtonLeft = false;
         this.popupConfiguration.message = "I have read and accepted all promoting conditions of the selected campaigns";
         this.isVisibleConfirmPopup = true;
     }

@@ -1,7 +1,8 @@
 <div *ngIf="!isLoading" class="creatives">
   <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
-    <div class="creative-group-image mb16">
-      <img src="{{selectedCreatives[i].imageUrl}}">
+    <div class="creative-group-image mb16" [class.creative-no-image]="!selectedCreatives[i].imageUrl  ">
+      <i *ngIf="!selectedCreatives[i].imageUrl" class="ion-image"></i>
+      <img *ngIf="selectedCreatives[i].imageUrl" src="{{selectedCreatives[i].imageUrl}}">
     </div>
     <div class="creative-group-contents mb16 txt-div-wrapper">
       <div>
@@ -15,8 +16,7 @@
           <label>{{"Sizes" | translate}}</label>
         </div>
         <div class="creative-group-sizes txt-div-wrapper">
-          <label class="hidden-xs ellipsis">{{creativeGroupSizesForPc[i]}}</label>
-          <label class="visible-xs">{{creativeGroupSizesForMobile[i]}}...</label>
+          <label class="ellipsis">{{creativeGroupSizes[i]}}</label>
         </div>
       </div>
     </div>

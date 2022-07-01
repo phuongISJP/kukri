@@ -19,6 +19,7 @@ export class CreativeDetailsComponent {
     creative: Banner;
     creativeLinks: CreativeLinks;
     isQuickLink: boolean = false;
+    selectedCreativeIndex: number = 0;
 
     @Input() showCreative: ShowCreative;
     @Output() hideCreativeDetails = new EventEmitter();
@@ -33,7 +34,7 @@ export class CreativeDetailsComponent {
             if ( this.showCreative.creativeType == creativeType.image ) {
                   this.isImageCreative = true;
                   this.creativeGroup = this.showCreative.creative;
-                  this.creative = this.creativeGroup.creatives[0];
+                  this.creative = this.creativeGroup.creatives[this.selectedCreativeIndex];
                   this.createCreativeLinks( this.creative );
                   this.creativeLinks.title = this.creativeGroup.name;
                   this.creativeLinks.imageLink = this.creative.imageLink;
@@ -58,7 +59,7 @@ export class CreativeDetailsComponent {
         }
     }
 
-    createCreativeLinks( creative ) {
+    createCreativeLinks( creative : Banner ) {
         this.creativeLinks = new CreativeLinks();
         this.creativeLinks.affiliateLink = creative.affiliateLink;
         this.creativeLinks.isGoogleAdsUrlsVisible = creative.isGoogleAdsUrlsVisible;
@@ -68,8 +69,8 @@ export class CreativeDetailsComponent {
     }
 
     changeCreative( index: number ) {
-        this.creative = this.creativeGroup.creatives[index];
-        this.createCreativeLinks( this.creative );
+        this.selectedCreativeIndex = index;
+        this.ngOnInit();
     }
 
     hideDetails( selectedTabIndex: number ) {

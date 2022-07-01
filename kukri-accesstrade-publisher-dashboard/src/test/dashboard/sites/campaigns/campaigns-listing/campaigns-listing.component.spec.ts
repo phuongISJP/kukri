@@ -93,7 +93,7 @@ describe('CampaignsListingComponent', () => {
   const currentSiteId: number = 2;
   const campaignCategories: ItemGroup[] = [new ItemGroup( 'AUTOMOTIVE', 26 )];
   const customerCountries: ItemGroup[] = [new ItemGroup( 'Indonesia', 'IDN' )];
-  const campaignCount: CampaignCount = new CampaignCount( 1, 2, 3, 4, 5, 6, 7, 8, 9 );
+  const campaignCount: CampaignCount = new CampaignCount( 4, 5, 6, 7, 8, 9 );
 
   beforeEach(() => {
     TestBed.configureTestingModule({

@@ -187,7 +187,7 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.popupConfiguration.title ).toBe( 'Confirmation' );
         expect( underTest.popupConfiguration.actionCancellationButtonName ).toBe( 'No' );
         expect( underTest.popupConfiguration.actionConfirmationButtonName ).toBe( 'Yes' );
-        expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeTruthy();
+        expect( underTest.popupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.popupConfiguration.message ).toBe(
             'I have read and accepted all promoting conditions of the selected campaigns' );
         expect( underTest.isVisibleConfirmPopup ).toBeTruthy();

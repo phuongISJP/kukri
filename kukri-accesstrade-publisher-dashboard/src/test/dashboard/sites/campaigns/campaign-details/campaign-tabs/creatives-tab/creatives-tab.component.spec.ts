@@ -1,9 +1,8 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
 import { CreativesTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/creatives-tab';
 import { Banner, BannerGroup, Campaign } from 'src/app/shared/models';
 import { CreativeService, SiteService } from 'src/app/shared/services';
-import { Assert } from 'src/test/assert';
 
 class MockCreativeService {
     listBanners( siteId: number, campaignId: number ): Observable<BannerGroup[]> {
@@ -23,8 +22,6 @@ describe( 'CreativesTabComponent Test', () => {
     const mockSiteService = new MockSiteService();
     const campaignId: number = 111;
     const siteId: number = 2222;
-    const creativeImageSizeMaxLengthForMobileDisplay: number = 1;
-    const creativeImageSizeMaxLengthForPcDisplay: number = 5;
 
     beforeEach( () => {
         TestBed.configureTestingModule({
@@ -89,52 +86,13 @@ describe( 'CreativesTabComponent Test', () => {
         const creativeGroups: BannerGroup[] = [ creativeGroup ];
 
         const creativeSizes: string = '111 x 222 · 333 x 444';
-        spyOn( underTest, 'getCreativeSize' ).and.returnValue( creativeSizes );
 
         // when
         underTest.getCreativeGroupSizes( creativeGroups );
 
         // then
-        expect( underTest.creativeGroupSizesForPc.length ).toBe( 1 );
-        expect( underTest.creativeGroupSizesForPc[0] ).toBe( creativeSizes );
-        expect( underTest.creativeGroupSizesForMobile.length ).toBe( 1 );
-        expect( underTest.creativeGroupSizesForMobile[0] ).toBe( creativeSizes );
-    } );
-
-    it('Method getCreativeSize SHOULD set correct data WHEN given creativeSizes length is greater than given maxIndex', () => {
-        // given
-        const creativeSizes: string[] = [ 'a', 'b', 'c' ];
-        const maxIndex: number = 2;
-
-        // when
-        const actual: string = underTest.getCreativeSize( creativeSizes, maxIndex );
-    
-        // then
-        expect( actual ).toBe( 'a · b' );
-    } );
-
-    it('Method getCreativeSize SHOULD set correct data WHEN given creativeSizes length is given maxIndex', () => {
-        // given
-        const creativeSizes: string[] = [ 'a', 'b', 'c' ];
-        const maxIndex: number = 3;
-
-        // when
-        const actual: string = underTest.getCreativeSize( creativeSizes, maxIndex );
-    
-        // then
-        expect( actual ).toBe( 'a · b · c' );
-    } );
-
-    it('Method getCreativeSize SHOULD set correct data WHEN given creativeSizes length is less than given maxIndex', () => {
-        // given
-        const creativeSizes: string[] = [ 'a', 'b' ];
-        const maxIndex: number = 3;
-
-        // when
-        const actual: string = underTest.getCreativeSize( creativeSizes, maxIndex );
-    
-        // then
-        expect( actual ).toBe( 'a · b' );
+        expect( underTest.creativeGroupSizes.length ).toBe( 1 );
+        expect( underTest.creativeGroupSizes[0] ).toBe( creativeSizes );
     } );
 
     function createCreative( width: number, height:number ): Banner {

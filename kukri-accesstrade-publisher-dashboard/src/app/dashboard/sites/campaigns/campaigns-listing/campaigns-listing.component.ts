@@ -48,6 +48,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     selectedTabCount:number | string = '0';
     campaignTabName = campaignTabName;
+    readonly defaultCampaignCount:number = 0;
 
     tab: string;
     campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
@@ -119,7 +120,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     createCampaignTabItems() {
         this.campaignTabs = [
-            new Item( campaignTabName.recommended, this.campaignCount.featuredCampaignCount + this.campaignCount.fastestGrowingCampaignCount + this.campaignCount.topCampaignCount ),
+            new Item( campaignTabName.recommended, this.defaultCampaignCount ),
             new Item( campaignTabName.available, this.campaignCount.unaffiliatedCampaignCount ),
             new Item( campaignTabName.applied, this.campaignCount.appliedCampaignCount ),
             new Item( campaignTabName.affiliated, this.campaignCount.affiliatedCampaignCount ),

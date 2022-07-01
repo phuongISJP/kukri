@@ -904,6 +904,8 @@
   "Affiliate Links": "アフィリエイトリンク ",
   "more_in_category": "{{category_name}}はもっとある",
   "Your Custom List":"カスタムクリエイティブリスト",
+  "Brand Bidding": "商標キーワードでのリスティング広告出稿",
+  "Incentive Traffic": "ポイントサイト",
 
   "PaginationMessage {}": "全{{totalCreativeCount}}件中{{creativeStartIndex}}件から{{creativeEndIndex}}件までを表示",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "選択したキャンペーンの全ての広告掲載条件を読み、それらに同意しますか？",
