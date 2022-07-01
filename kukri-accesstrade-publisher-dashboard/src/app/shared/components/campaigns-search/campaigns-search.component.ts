@@ -12,10 +12,10 @@ import {
 import {
     CampaignService,
     CampaignTabService,
-    LocalStorageService,
-    PublisherAccountService,
+    CategoryService,
     GoogleChartsService,
-    CategoryService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../services';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ItemValuesPipe } from '../../pipes';

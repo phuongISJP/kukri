@@ -229,23 +229,4 @@ describe('CampaignsListingComponent', () => {
       // then
       expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/recommended'] );
   });
-
-  it( 'Method search SHOULD set searched fields and call navigateCampaignTab method WHEN called', () => {
-      // given
-      underTest.keyword = searchedKeyword;
-      underTest.selectedCampaignCategories = [new Item( 'AUTOMOTIVE', '0' ), new Item( 'E-COMMERCE', '1' )];
-      underTest.selectedCampaignTypes = [new Item( 'CPA', 'CPA' ), new Item( 'CPL', 'CPL' )];
-      underTest.selectedCountries = [new Item( 'Indonesia', 'IDN' ), new Item( 'Japan', 'JPN' )];
-      spyOn( underTest, 'navigateCampaignTab' ).and.stub();
-
-      // when
-      underTest.search();
-
-      // then
-      expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( [] );
-      expect( underTest.searchedKeyword ).toBe( searchedKeyword );
-      expect( underTest.searchedCampaignCategories ).toBe( searchedCategories );
-      expect( underTest.searchedCampaignTypes ).toBe( searchedCampaignTypes );
-      expect( underTest.searchedCountries ).toBe( searchedCustomerCountries );
-  });
 });

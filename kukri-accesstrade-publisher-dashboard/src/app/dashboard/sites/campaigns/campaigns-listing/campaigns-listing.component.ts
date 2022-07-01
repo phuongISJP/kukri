@@ -130,26 +130,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         ]
     }
 
-    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
-        this.selectedCampaignCategories = selectedCampaignCategories;
-    }
-
-    onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {
-        this.selectedCampaignTypes = selectedCampaignTypes;
-    }
-
-    onCountryChanged( selectedCountries: ItemGroup[] ) {
-        this.selectedCountries = selectedCountries;
-    }
-
-    search() {
-        this.searchedKeyword = this.keyword;
-        this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-        this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
-        this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
-        this.navigateCampaignTab( [] );
-    }
-
     navigateCampaignTab( path: string[] ) {
         this.router.navigate( path, {
             queryParams: {
