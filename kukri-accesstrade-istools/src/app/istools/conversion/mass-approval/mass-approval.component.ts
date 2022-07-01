@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import * as moment from 'moment';
 import {
     CampaignService,
@@ -26,6 +26,7 @@ import {
     conversionConfirmationTimeType
 } from '../../../shared/constants';
 import {
+    ClosureTargetMonth,
     ConversionMassApprovalConditions,
     PopupConfiguration
 } from '../../../shared/models';
@@ -40,6 +41,7 @@ import { env } from "../../../../environments/environment";
 } )
 
 export class MassApprovalComponent extends BaseUpdateComponent {
+    @ViewChild('.daterangepicker', {static: false}) input: ElementRef;
     readonly nextDateAvailable: number = -90;
     conversionStatus = conversionStatus;
     updateIdType = updateIdType;
@@ -207,14 +209,21 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     }
 
     setDateRangePicker() {
-        const now = this.momentService.getMoment();
-        this.customDate = this.momentService.formatDate( now );
-        this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
-            this.customDate,
-            now.date() - 1,
-            this.nextDateAvailable,
-            this.momentService.longDateFormat
-        );
+        this.monthlyClosureService.getClosedMonths().subscribe(
+            ( closedMonth: ClosureTargetMonth[] ) => {
+                const targetDate = closedMonth.filter(data => data.countryCode == this.selectedCountryCode)[0].targetMonth + "-01";
+                const targetDateMoment = this.momentService.getMomentDate(targetDate);
+                const currentDate = this.momentService.getMoment();
+                this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
+                    targetDate,
+                    currentDate.diff(targetDateMoment, 'days'),
+                    this.nextDateAvailable,
+                    this.momentService.longDateFormat
+                );
+            },
+            error => {
+                this.isFailed = true;
+            });
     }
 
     onConfirmationTypeChanged() {
@@ -229,5 +238,10 @@ export class MassApprovalComponent extends BaseUpdateComponent {
                 this.conditions.selectedConfirmationDate = this.customDate;
             break;
         }
+    }
+
+    onCountryChanged(): void {
+        super.onCountryChanged();
+        this.setDateRangePicker();
     }
 }
