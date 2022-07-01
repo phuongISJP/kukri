@@ -88,10 +88,12 @@ export class DetailsTabComponent {
     setBrandBiddingDetection() {
         this.isLoading = true;
         if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
-            this.campaignService.getBrandBiddingKeywordsBy( this.campaign.id )
-                .subscribe(( brandBidding: BrandBidding ) => {
-                    this.isShowBrandBiddingDetection = true;
-                    this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
+            this.campaignService.isBrandBiddingKeywordsAllowedBy( this.campaign.id )
+                .subscribe(( isBrandBiddingKeywordsAllowed: boolean ) => {
+                    if(isBrandBiddingKeywordsAllowed){
+                        this.isShowBrandBiddingDetection = true;
+                        this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
+                    }
                     this.isLoading = false;
                 }, error => {
                     this.isLoading = false;
