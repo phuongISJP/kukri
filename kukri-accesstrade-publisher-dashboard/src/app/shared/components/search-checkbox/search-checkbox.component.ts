@@ -130,7 +130,7 @@ export class SearchCheckboxComponent {
         } else {
             this.placeHolder = this.localizationService.localize( 'Multiple ' + this.selectorName );
             this.searchedItemGroups.forEach( itemGroup => {
-                this.selectedItemGroup.forEach(selectedItem => {
+                this.selectedItemGroup.forEach( selectedItem => {
                     if ( itemGroup.value == selectedItem.value ) {
                         itemGroup.checked = true;
                     } else if ( itemGroup.items ) {
