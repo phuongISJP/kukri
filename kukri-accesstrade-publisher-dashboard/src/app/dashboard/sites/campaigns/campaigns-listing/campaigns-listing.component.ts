@@ -120,6 +120,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.isLoading = false;
                     this.isFailed = true;
                 });
+            this.search();
         });
     }
 

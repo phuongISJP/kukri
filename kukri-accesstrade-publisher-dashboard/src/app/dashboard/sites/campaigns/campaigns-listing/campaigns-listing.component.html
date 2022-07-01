@@ -22,8 +22,14 @@
                                     </div>
                                 </div>
                                 <div class="col-md-3">
-                                    <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
-                                                     [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
+                                    <search-checkbox name="campaignCategories"
+                                                     [selectedItemGroup]="selectedCampaignCategories.slice()"
+                                                     [elementId]="'campaignCategories'"
+                                                     [selectorName]="'Categories'"
+                                                     [itemGroups]="campaignCategories"
+                                                     [placeHolder]="'All Categories'"
+                                                     (onItemChanged)="onCampaignCategoryChanged($event)">
+                                    </search-checkbox>
                                 </div>
                                 <div class="col-md-3">
                                     <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"

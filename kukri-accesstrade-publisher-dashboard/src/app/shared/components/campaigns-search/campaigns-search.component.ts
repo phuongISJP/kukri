@@ -1,20 +1,14 @@
 import { Component, Input } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import {
-    apiParamValueSeparator,
-    campaignTabName,
-    campaignTypes
-} from '../../constants';
-import {
-    CampaignCount
-} from '../../models';
+import { apiParamValueSeparator, campaignTypes } from '../../constants';
+import { CampaignCount } from '../../models';
 import {
     CampaignService,
     CampaignTabService,
-    LocalStorageService,
-    PublisherAccountService,
+    CategoryService,
     GoogleChartsService,
-    CategoryService
+    LocalStorageService,
+    PublisherAccountService
 } from '../../services';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ItemValuesPipe } from '../../pipes';

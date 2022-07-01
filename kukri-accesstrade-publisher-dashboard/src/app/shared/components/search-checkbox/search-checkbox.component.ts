@@ -30,7 +30,7 @@ export class SearchCheckboxComponent {
     }
 
     @Input( 'selectedItemGroup' )
-    set setSelectedItemGroup(selectedItemGroup: Item[]) {
+    set setSelectedItemGroup( selectedItemGroup: Item[] ) {
         this.selectedItemGroup = selectedItemGroup;
         this.updatePlaceHolder();
     }
@@ -113,14 +113,35 @@ export class SearchCheckboxComponent {
         } else if ( this.selectedItemGroup.length == 1 ) {
             this.placeHolder = this.selectedItemGroup[0].name;
             if ( !this.placeHolder ) {
-                this.originalItemGroups.forEach( itemGroup => {
+                this.searchedItemGroups.forEach( itemGroup => {
                     if ( itemGroup.value == this.selectedItemGroup[0].value ) {
                         this.placeHolder = itemGroup.name;
+                        itemGroup.checked = true;
+                    } else if ( itemGroup.items ) {
+                        itemGroup.items.forEach( item => {
+                            if ( item.value == this.selectedItemGroup[0].value ) {
+                                this.placeHolder = item.name;
+                                item.checked = true;
+                            }
+                        } )
                     }
                 } )
             }
         } else {
             this.placeHolder = this.localizationService.localize( 'Multiple ' + this.selectorName );
+            this.searchedItemGroups.forEach( itemGroup => {
+                this.selectedItemGroup.forEach( selectedItem => {
+                    if ( itemGroup.value == selectedItem.value ) {
+                        itemGroup.checked = true;
+                    } else if ( itemGroup.items ) {
+                        itemGroup.items.forEach( item => {
+                            if ( item.value == selectedItem.value ) {
+                                item.checked = true;
+                            }
+                        } )
+                    }
+                });
+            } )
         }
     }
 
