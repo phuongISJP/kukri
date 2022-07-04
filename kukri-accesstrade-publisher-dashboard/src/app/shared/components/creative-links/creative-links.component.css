@@ -96,6 +96,7 @@
 .mat-step-label.mat-step-label {
     text-overflow: inherit;
     white-space: normal;
+    font-weight: bold;
 }
 
 .text-no-wrap {
@@ -110,6 +111,10 @@ code {
 
 code:focus {
     animation: select 100ms step-end forwards;
+}
+
+.bold-text{
+    font-weight: bold;
 }
 
 @keyframes select {

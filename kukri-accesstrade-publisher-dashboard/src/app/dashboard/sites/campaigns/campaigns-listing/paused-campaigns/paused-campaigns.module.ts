@@ -23,4 +23,4 @@ import { PausedCampaignsComponent } from './paused-campaigns.component';
   exports: [PausedCampaignsComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })
-export class CampaignsListingModule { }
+export class PausedCampaignsModule { }

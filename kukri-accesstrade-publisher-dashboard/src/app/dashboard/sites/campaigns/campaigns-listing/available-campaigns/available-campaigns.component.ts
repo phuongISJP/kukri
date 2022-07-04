@@ -10,7 +10,7 @@ import { campaignTabDescription, campaignTabName } from '../../../../../shared/c
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
 
 @Component( {
-    selector: 'app-recommended-campaigns',
+    selector: 'app-available-campaigns',
     templateUrl: './../campaigns-listing-tab.component.html',
     styleUrls: ['./../campaigns-listing.component.css']
 } )
