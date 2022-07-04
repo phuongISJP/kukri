@@ -33,7 +33,6 @@ export class DetailsTabComponent {
     isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
-    //conversionWindow: string = '';
     validationTerm: string = '';
     requiredAction: string = '';
     rejectCondition: string = '';
