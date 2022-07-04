@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import * as moment from 'moment';
 import {
     CampaignService,
@@ -41,7 +41,6 @@ import { env } from "../../../../environments/environment";
 } )
 
 export class MassApprovalComponent extends BaseUpdateComponent {
-    @ViewChild('.daterangepicker', {static: false}) input: ElementRef;
     readonly nextDateAvailable: number = -90;
     conversionStatus = conversionStatus;
     updateIdType = updateIdType;
@@ -211,12 +210,14 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     setDateRangePicker() {
         this.monthlyClosureService.getClosedMonths().subscribe(
             ( closedMonth: ClosureTargetMonth[] ) => {
-                const targetDate = closedMonth.filter(data => data.countryCode == this.selectedCountryCode)[0].targetMonth + "-01";
+                const targetDate = this.getMinDate(closedMonth);
                 const targetDateMoment = this.momentService.getMomentDate(targetDate);
-                const currentDate = this.momentService.getMoment();
+                const currentDateMoment = this.momentService.getMoment();
+                const currentDate = this.momentService.formatDate( currentDateMoment );
+                this.customDate = currentDate;
                 this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
-                    targetDate,
-                    currentDate.diff(targetDateMoment, 'days'),
+                    currentDate,
+                    currentDateMoment.diff(targetDateMoment, 'days'),
                     this.nextDateAvailable,
                     this.momentService.longDateFormat
                 );
@@ -224,6 +225,18 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             error => {
                 this.isFailed = true;
             });
+    }
+
+    getMinDate(closedMonth: ClosureTargetMonth[]): string {
+        let targetDate = closedMonth[0].targetMonth;
+        if (closedMonth.length > 1) {
+            for (let i = 1; i < closedMonth.length; i++) {
+                if (targetDate.localeCompare(closedMonth[i].targetMonth) > 0) {
+                    targetDate = closedMonth[i].targetMonth;
+                }
+            }
+        }
+        return targetDate + "-01";
     }
 
     onConfirmationTypeChanged() {
@@ -238,10 +251,5 @@ export class MassApprovalComponent extends BaseUpdateComponent {
                 this.conditions.selectedConfirmationDate = this.customDate;
             break;
         }
-    }
-
-    onCountryChanged(): void {
-        super.onCountryChanged();
-        this.setDateRangePicker();
     }
 }
