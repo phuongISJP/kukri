@@ -86,7 +86,7 @@ export class BaseUpdateComponent {
             .subscribe(
                 ( responseData: any[] ) => {
                     this.countries = responseData[countriesIndex];
-                    this.selectedCountryCode = responseData[countryCodeIndex];;
+                    this.selectedCountryCode = responseData[countryCodeIndex];
                     this.closedMonths = responseData[loadClosingMonthIndex];
                     this.setLastDayOfClosedMonthBySelectedCountry();
                     this.loadCampaigns();
