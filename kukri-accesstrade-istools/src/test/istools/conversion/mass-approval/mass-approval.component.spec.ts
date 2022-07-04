@@ -53,6 +53,9 @@ class MockMomentService {
     }
     getMomentDate() {
     }
+    getStartDateOfMonth(month) {
+        return month + "-01";
+    }
 };
 
 class MockMonthlyClosureService {
@@ -389,7 +392,6 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'getMinDate' ).and.returnValue('2020-07-01');
         spyOn( mockMomentService, 'getMoment' ).and.returnValue(moment(date));
         spyOn( mockMomentService, 'getMomentDate' ).and.returnValue(moment('2020-07-01'));
-        spyOn( mockMomentService, 'formatDate' ).and.returnValue(date);
         spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
 
         // when
@@ -397,8 +399,8 @@ describe( 'MassApprovalComponent Test', () => {
         tick(50);
 
         // then
-        expect( underTest.customDate ).toBe(date);
-        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalledWith(date, 12, -90, 'MMM DD, YYYY');
+        expect( underTest.customDate ).toBe('2020-07-01');
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalledWith('2020-07-01', 12, -90, 'MMM DD, YYYY');
     }));
 
     it( 'Method getMinDate SHOULD return correct min date WHEN called', () => {

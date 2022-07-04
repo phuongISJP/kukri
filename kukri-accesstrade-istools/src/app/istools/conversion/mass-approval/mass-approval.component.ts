@@ -213,10 +213,9 @@ export class MassApprovalComponent extends BaseUpdateComponent {
                 const targetDate = this.getMinDate(closedMonth);
                 const targetDateMoment = this.momentService.getMomentDate(targetDate);
                 const currentDateMoment = this.momentService.getMoment();
-                const currentDate = this.momentService.formatDate( currentDateMoment );
-                this.customDate = currentDate;
+                this.customDate = targetDate;
                 this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
-                    currentDate,
+                    targetDate,
                     currentDateMoment.diff(targetDateMoment, 'days'),
                     this.nextDateAvailable,
                     this.momentService.longDateFormat
@@ -228,15 +227,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     }
 
     getMinDate(closedMonth: ClosureTargetMonth[]): string {
-        let targetDate = closedMonth[0].targetMonth;
-        if (closedMonth.length > 1) {
-            for (let i = 1; i < closedMonth.length; i++) {
-                if (targetDate.localeCompare(closedMonth[i].targetMonth) > 0) {
-                    targetDate = closedMonth[i].targetMonth;
-                }
-            }
-        }
-        return targetDate + "-01";
+        return this.momentService.getStartDateOfMonth(closedMonth.reduce((a, b) => a.targetMonth.localeCompare(b.targetMonth) > 0 ? b : a).targetMonth);
     }
 
     onConfirmationTypeChanged() {
