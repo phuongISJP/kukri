@@ -1,5 +1,5 @@
 <div class="campaign-custom-creatives" [class.expand]="showFullDescription">
-  <form *ngIf="newCustomCreative" role="form" class="form-horizontal ng-pristine ng-valid">
+  <form *ngIf="newCustomCreative" role="form" class="col-xs-12 form-horizontal ng-pristine ng-valid">
     <div class="col-md-12 col-xs-12 form-group">
       <div [hidden]="!isCustomCreativeAvailable">
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i class="text-danger"> * </i></label>
@@ -149,9 +149,10 @@
       </div>
     </div>
   </form>
-  <div class="col-md-12 col-xs-12 mt10 control-label" id="new-creative">
+  <div *ngIf="!isLoading" class="col-md-12 col-xs-12 mt10 control-label" id="new-creative">
     <app-creative-links [isDisplayCreativeLinks]="isDisplayCreatedCreative" [customCreative]="createdCustomCreative" [isNew]="true" [creativeBoxWidth]="creativeBoxWidth"></app-creative-links>
   </div>
+  <div *ngIf="groupedCustomCreatives.length > 0" class="custom-list-lable">{{"Your Custom List" | translate}}</div>
   <div *ngIf="!isLoading" class="mt10 control-label">
     <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">
       <div *ngIf="isCustomCreativeVisibleForPaging(index)" class="row col-md-12 col-xs-12 display-flex flex-wrap">

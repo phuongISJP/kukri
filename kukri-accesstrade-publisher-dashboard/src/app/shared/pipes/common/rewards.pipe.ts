@@ -16,7 +16,7 @@ export class RewardsPipe implements PipeTransform {
             return '';
         }
         const sortedRewards = rewards.map(( reward: Reward ) => {
-            let name = reward.name;
+            let name = reward.name ? reward.name : "empty";
             if ( reward.customerTypeName ) {
                 name = `${reward.customerTypeName} - ${reward.name}`;
             }

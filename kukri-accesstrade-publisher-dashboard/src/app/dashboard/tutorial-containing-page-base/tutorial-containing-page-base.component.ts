@@ -6,7 +6,7 @@ import {LocalStorageService} from '../../shared/services';
 declare let $: any;
 
 export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
-    switchTutorial = true;
+    switchTutorial = 0;
     tutorialStep = tutorialStep;
 
     constructor(protected localStorageService: LocalStorageService) {
@@ -19,7 +19,7 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
     }
 
     doSwitchTutorial(): void {
-        this.switchTutorial = !this.switchTutorial;
+        this.switchTutorial++;
     }
 
     startApplyCampaignTutorial(): void {

@@ -20,7 +20,7 @@ export class CreativeLinks{
         this.textLink = textLink;
         this.imageLink = imageLink;
         this.trackingTemplate = trackingTemplate;
-        this.finalUrl = finalUrl
+        this.finalUrl = finalUrl;
         this.isGoogleAdsUrlsVisible = isGoogleAdsUrlsVisible;
         this.isCjAffiliateCampaign = isCjAffiliateCampaign;
         this.landingUrl = landingUrl;

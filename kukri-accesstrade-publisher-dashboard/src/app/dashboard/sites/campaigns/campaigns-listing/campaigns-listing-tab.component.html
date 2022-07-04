@@ -1,22 +1,18 @@
-<div class="col-md-12">
+<div *ngIf="!isLoading" class="col-md-12">
     <div class="panel pd10">
         <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
-        <div class="row" *ngIf="countSelectedCampaign > 0">
-            <div class="col-md-2 pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
-            <div class="col-md-1"><button class="btn btn-success" type="button" (click)="confirmApplications()">{{"Apply All" | translate}}</button>
-        </div>
+        <div *ngIf="countSelectedCampaign > 0">
+            <div class="label-inline-block pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
+            <button class="btn btn-success" type="button" (click)="confirmApplications()">{{"Apply All" | translate}}</button>
         </div>
     </div>
 </div>
-
-<tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
-<tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"></tutorial-overlay>
-<div *ngIf="hasMultipleCampaignGroup">
+<div *ngIf="!isLoading && hasMultipleCampaignGroup">
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
         <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">
             <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
             <div>
-                <div [style.width]="campaignBoxWidthForMobile && campaignsGroup.campaigns.length * campaignBoxWidthForMobile">
+                <div class="horizontal-scroll">
                     <div *ngFor="let campaign of campaignsGroup.campaigns; let first = first">
                         <div class="col-md-2 col-xs-6 campaign-card" [style.width]="campaignBoxWidthForMobile">
                             <div class="campaign-block bg-white">
@@ -48,25 +44,26 @@
                                             [direction]="'top'">
                                     </tutorial-tooltip>
                                     <div class="visible-xs"
-                                         (click)="navigateTo(['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]); goToStep(tutorialStep[tutorialStep.tapApply])">
+                                         (click)="navigateTo(['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]); goToStep(tutorialStep[tutorialStep.tapApply])" queryParamsHandling="preserve">
                                         <img src="{{campaign.imageUrl || noImagePath}}">
                                     </div>
                                     <div class="hidden-xs"
                                          (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
                                         <a href="javascript:;"
                                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                           queryParamsHandling="preserve"
                                            target="_blank">
                                             <img src="{{campaign.imageUrl || noImagePath}}">
                                         </a>
                                     </div>
                                 </div>
                                 <div *ngIf="!isForTutorial(campaignsGroup.name, first)" class="mt3 campaign-logo">
-                                    <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                                    <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                                    <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                                    <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                 </div>
-                                <div class="text-left p0-xs category-name">{{campaign.categories | itemNames}}</div>
-                                <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 70}}</div> </a></div>
-                                <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
+                                <div class="text-left p0-xs category-name campaign-category-name">{{campaign.categories | itemNames}}</div>
+                                <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 70}}</div> </a></div>
+                                <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                                 <div class="row">
                                     <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
                                     <div class="col-xs-12 visible-xs text-left reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
@@ -93,7 +90,7 @@
         </div>
     </div>
 </div>
-<div *ngIf="!hasMultipleCampaignGroup">
+<div *ngIf="!isLoading && !hasMultipleCampaignGroup">
     <div class="col-xs-12 mt10 control-label">
         <div *ngFor="let campaign of campaigns; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
@@ -118,16 +115,16 @@
                                 [message]="'Tap the logo of the affiliated campaign.'"
                                 [direction]="'top'">
                         </tutorial-tooltip>
-                        <div class="visible-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy]); navigateTo(['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()])" > <img src="{{campaign.imageUrl || noImagePath}}"> </div>
-                        <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="visible-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy]); navigateTo(['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()])" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </div>
+                        <div class="hidden-xs" (click)="goToStep(tutorialStep[tutorialStep.tapCopy])"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
                     <div *ngIf="!isForTutorial(null, first)" class="mt3 campaign-logo">
-                        <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
-                        <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
+                        <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
                     <div class="text-left category-name ellipsis">{{campaign.categories | itemNames}}</div>
-                    <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
-                    <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
+                    <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
+                    <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                     <div class="row">
                         <div *ngIf="selectedTabName != 'Paused' && selectedTabName != 'Terminated'">
                             <div class="col-xs-12 visible-xs text-left field-name">{{"Reward" | translate}}:</div>
@@ -161,3 +158,5 @@
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading"></loader>
 <at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>
+<tutorial-overlay id="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
+<tutorial-overlay id="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"></tutorial-overlay>

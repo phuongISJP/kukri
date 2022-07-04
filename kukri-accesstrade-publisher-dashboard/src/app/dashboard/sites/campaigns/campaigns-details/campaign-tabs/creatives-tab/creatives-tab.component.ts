@@ -19,10 +19,7 @@ export class CreativesTabComponent implements OnInit {
     isFailed: boolean = false;
     creativeGroups: BannerGroup[];
     selectedCreatives: Banner[];
-    creativeGroupSizesForPc: string[] = [];
-    creativeGroupSizesForMobile: string[] = [];
-    creativeImageSizeMaxLengthForMobileDisplay: number = 1;
-    creativeImageSizeMaxLengthForPcDisplay: number = 10;
+    creativeGroupSizes: string[] = [];
     creativeTypeImage: number = creativeType.image;
 
     constructor(
@@ -54,22 +51,9 @@ export class CreativesTabComponent implements OnInit {
                 const creativeSizes: string[] =
                     creativeGroup.creatives.map( creative =>
                         creative.width + ' x ' + creative.height );
-                this.creativeGroupSizesForPc.push( this.getCreativeSize( creativeSizes, this.creativeImageSizeMaxLengthForPcDisplay ) );
-                this.creativeGroupSizesForMobile.push( this.getCreativeSize( creativeSizes, this.creativeImageSizeMaxLengthForMobileDisplay ) );
+                this.creativeGroupSizes.push( creativeSizes.join( ' · ' ) );
             }
         );
-    }
-
-    getCreativeSize( creativeSizes: string[], maxIndex: number ): string {
-        let creativeSize: string = '';
-        const sizes: string[] = creativeSizes.filter( (size, index) => index < maxIndex );
-        for ( let i = 0; i < sizes.length; i++ ) {
-            creativeSize += sizes[i];
-            if ( (i + 1) < sizes.length ) {
-                creativeSize += " · ";
-            }
-        }
-        return creativeSize;
     }
 
     showDetails( creativeType: number, creative: any ) {

@@ -11,3 +11,7 @@
     padding: 10px 20px;
     margin: 0;
 }
+
+.modal-body {
+    overflow: visible;
+}

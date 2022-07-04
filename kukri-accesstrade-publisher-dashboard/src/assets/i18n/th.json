@@ -526,7 +526,7 @@
   "Failed to apply for an affiliation with the selected campaigns.": "การสมัครแอฟฟิลิเอทกับแคมเปญที่ท่านเลือกล้มเหลว",
 
   "__RECOMMENDED CAMPAIGNS__": "recommended-campaigns.component.html",
-  "Recommended Campaigns": "ข้อเสนอแนะ",
+  "Recommended": "ข้อเสนอแนะ",
 
   "__CONVERSION REPORT__": "conversion-report.component.html",
   "Conversion Report": "รายงาน conversion",
@@ -904,6 +904,9 @@
   " tab on detail page." :" ในหน้ารายละเอียด",
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "เพิ่มเติม ใน  {{category_name}}",
+  "Your Custom List":"รายชื่อหัวข้อที่กำหนด",
+  "Brand Bidding": "Brand Bidding",
+  "Incentive Traffic": "Incentive Traffic",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "คุณยอมรับข้อกำหนดและเงื่อนไขทั้งหมดของโปรโมชั่นในแคมเปญที่เลือกหรือไม่?",
