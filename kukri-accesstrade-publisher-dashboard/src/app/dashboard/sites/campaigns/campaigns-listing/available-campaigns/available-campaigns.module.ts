@@ -23,4 +23,4 @@ import { AvailableCampaignsComponent } from './available-campaigns.component';
   exports: [AvailableCampaignsComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })
-export class CampaignsListingModule { }
+export class AvailableCampaignsModule { }

@@ -17,13 +17,14 @@
       <div class="campaign-logo">
         <div class="visible-xs">
           <a href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']">
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']" queryParamsHandling="preserve">
             <img src="{{campaign.imageUrl || noImagePath}}">
           </a>
         </div>
         <div class="hidden-xs">
           <a href="javascript:;"
             [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
+            queryParamsHandling="preserve"
             target="_blank"> <img
             src="{{campaign.imageUrl || noImagePath}}">
           </a>
@@ -34,12 +35,13 @@
       <div class="text-font-normal campaign-name">
         <div class="visible-xs">
           <a class="campaign-name-color" href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"><div>{{campaign.name
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']" queryParamsHandling="preserve"><div>{{campaign.name
               | truncatePipe : 90}}</div> </a>
         </div>
         <div class="hidden-xs">
           <a class="campaign-name-color" href="javascript:;"
             [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
+            queryParamsHandling="preserve"
             target="_blank"><div>{{campaign.name |
               truncatePipe : 90}}</div> </a>
         </div>

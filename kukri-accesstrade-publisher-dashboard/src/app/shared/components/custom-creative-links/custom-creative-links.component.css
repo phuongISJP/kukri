@@ -144,6 +144,11 @@
     padding-left: 10px;
 }
 
+.custom-list-lable{
+    display: inline-block;
+    padding-top: 10px; 
+}
+
 .caret-toggle::after {
     top : 70%;
 }

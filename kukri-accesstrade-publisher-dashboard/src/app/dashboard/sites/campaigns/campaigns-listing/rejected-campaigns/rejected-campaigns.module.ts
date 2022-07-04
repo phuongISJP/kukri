@@ -23,4 +23,4 @@ import { RejectedCampaignsComponent } from './rejected-campaigns.component';
   exports: [RejectedCampaignsComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })
-export class CampaignsListingModule { }
+export class RejectedCampaignsModule { }

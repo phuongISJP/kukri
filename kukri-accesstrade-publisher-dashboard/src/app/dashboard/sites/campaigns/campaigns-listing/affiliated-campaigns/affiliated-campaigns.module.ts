@@ -23,4 +23,4 @@ import { AffiliatedCampaignsComponent } from './affiliated-campaigns.component';
   exports: [AffiliatedCampaignsComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })
-export class CampaignsListingModule { }
+export class AffiliatedCampaignsModule { }

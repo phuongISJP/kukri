@@ -2,8 +2,9 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
 import { Campaign, Item, ItemGroup, BrandBidding } from 'src/app/shared/models';
-import { CampaignService, LocalStorageService, PublisherAccountService } from 'src/app/shared/services';
+import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
+import { TranslateService } from '@ngx-translate/core';
 
 class MockCampaignService {
     getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {
@@ -30,11 +31,22 @@ class MockPublisherAccountService {
     getCurrency(): Observable<String> { return null }
 }
 
+class MockTranslateService {
+    onLangChange: Observable<any> = null;
+}
+
+class MockLocalizationService {
+    localize() {};
+    localizeWithParameters( message: string ): string {return null};
+}
+
 describe( 'DetailsTabComponent Test', () => {
     let underTest: DetailsTabComponent;
     const mockCampaignService = new MockCampaignService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockTranslateService = new MockTranslateService();
+    const mockLocalizationService = new MockLocalizationService();
     const campaignId: number = 111;
     const approved: string = 'APPROVED';
     const rejected: string = 'REJECTED';
@@ -45,19 +57,25 @@ describe( 'DetailsTabComponent Test', () => {
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService }
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: TranslateService, useValue: mockTranslateService }
             ]
         });
     });
 
-    beforeEach( inject( [CampaignService, LocalStorageService, PublisherAccountService],
+    beforeEach( inject( [CampaignService, LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
         ( campaignService: CampaignService,
             localStorageService: LocalStorageService,
-            publisherAccountService: PublisherAccountService ) => {
+            publisherAccountService: PublisherAccountService,
+            localizationService: LocalizationService,
+            translateService: TranslateService) => {
             underTest = new DetailsTabComponent(
                 campaignService,
                 localStorageService,
-                publisherAccountService );
+                publisherAccountService,
+                localizationService,
+                translateService);
         }
     )
     );
@@ -66,6 +84,7 @@ describe( 'DetailsTabComponent Test', () => {
         // given
         underTest.campaign = campaign;
         spyOn( underTest, 'setValues' ).and.stub();
+        spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -73,6 +92,7 @@ describe( 'DetailsTabComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeTruthy();
         expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
     });
 
     it( 'Method setTrafficRestriction SHOULD should set correct values WHEN called', () => {
@@ -280,6 +300,33 @@ describe( 'DetailsTabComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isShowBrandBiddingDetection ).toBeTruthy();
         assertValues( underTest.brandBiddingDetection, 'Brand Bidding', rejected );
+    });
+
+    it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {
+        //given
+        const conversionWindow ="";
+
+        // when
+       underTest.localizeConversionWindow(conversionWindow);
+
+        // then
+        expect( underTest.localizedConversionWindow ).toBe(' - ');
+    });
+
+    it( 'Method localizeConversionWindow SHOULD call and set correct localized value WHEN conversion window is not empty', () => {
+        //given
+        const conversionWindow = "12 day(s) after affiliation link clicked.";
+        const expected = "クリック発生後12日以内";
+        spyOn( mockLocalizationService, 'localize' ).and.returnValue( '日' );
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        const actual = underTest.localizeConversionWindow( conversionWindow );
+
+        // then
+        expect( underTest.localizedConversionWindow ).toBe( "クリック発生後12日以内" );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith('day(s)');
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalled();
     });
 
     function assertValues( item: Item, name?: string, value?: number | string ) {
