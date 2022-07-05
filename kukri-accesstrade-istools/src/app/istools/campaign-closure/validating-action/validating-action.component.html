@@ -1,11 +1,14 @@
 <mat-dialog-content class="mat-typography" style="color: #464646;">
     <div>
         <span style="font-size: 18px;">{{"Create new validating periods" | translate}}</span>
-        <button type="button" class="close"  mat-dialog-close>
+        <button type="button" class="close" mat-dialog-close>
             <span class="ion-android-close"></span>
         </button>
     </div>
     <hr style="margin: 0;">
+    <div [ngClass]="messageClass">
+        {{message}}
+    </div>
     <div class="show-scrollbar">
         <table class="table table-striped mb0">
             <thead>
@@ -25,7 +28,9 @@
                     <td align="right"><input daterangepicker name="dateRangePicker"
                         class="form-control"
                         [options]="dateRangePicker.options"
-                        [ngModel]="dateRangePicker.date"/></td>
+                        [ngModel]="dateRangePicker.date"
+                        (selected)="onDateSelected($event)" />
+                    </td>
                     <td align="left"><textarea maxlength="256" [(ngModel)]="note"></textarea><br>
                         <label class="text-left xsmall" *ngIf="note?.length !== 256">No more than 256 characters.</label>
                         <label class="text-danger text-left xsmall" *ngIf="note?.length === 256">Max length 256 characters only!</label>
@@ -34,11 +39,9 @@
             </tbody>
         </table>
         <hr style="margin: 0;">
-    <div class="button-validating-action">
-        <button type="button" class="btn btn-cancel margin-left-5" mat-dialog-close>Cancel
-        </button>
-        <button type="button" class="btn btn-create margin-left-5">Create
-        </button>
-    </div>
+        <div class="button-validating-action">
+            <button type="button" class="btn btn-cancel margin-left-5" (click)="cancel()">Cancel </button>
+            <button type="button" class="btn btn-create margin-left-5" (click)="upsertValidating()">Create </button>
+        </div>
     </div>
 </mat-dialog-content>

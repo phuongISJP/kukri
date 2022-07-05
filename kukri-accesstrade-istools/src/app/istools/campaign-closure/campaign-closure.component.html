@@ -276,8 +276,11 @@
                   | thousandsSeparator}}</td>
                 <td class="text-right">{{campaignClosure.conversions}}</td>
                 <td class="text-right">{{campaignClosure.transactionItems}}</td>
-                <td class="text-left"
-                  *ngIf="selectedCampaignClosureStatus === 'VALIDATING' && campaignClosure.closedFrom "><button class="button-custom"><i class="fa fa-plus fa-custom" (click)="showPopupValidatingAction(campaignClosure)"></i></button></td>
+                <td class="text-left">
+                    <button class="button-custom" *ngIf="selectedCampaignClosureStatus === 'VALIDATING' && !campaignClosure.closedTo ">
+                      <i class="fa fa-plus fa-custom" (click)="showPopupValidatingAction(campaignClosure)"></i>
+                    </button>
+                </td>
               </tr>
               </ng-container>
             </tbody>

@@ -16,6 +16,7 @@ export class MomentService {
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';
     readonly slashDateEndWithYearFormat: string = 'DD/MM/YYYY';
+    readonly defaultDateTimeFormat: string = 'YYYY-MM-DD HH:mm:ss';
 
     /**
      * Generate a number of unix time in seconds.
@@ -252,6 +253,16 @@ export class MomentService {
      */
     getMomentDate(date: string): any {
         return moment(date);
+    }
+
+    /**
+     * Get the date of a specified day with type 'moment'.
+     * @param {string} date the given string date.
+     * @param {string} format the given format.
+     * @return {any} Date of a day with type 'moment'.
+     */
+    getMomentDateStringFormat(date: string, format: string): any {
+        return moment(date, format);
     }
 
     /**
