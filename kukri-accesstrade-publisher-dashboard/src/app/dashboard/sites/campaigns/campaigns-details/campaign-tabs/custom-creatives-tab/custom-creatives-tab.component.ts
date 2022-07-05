@@ -1,10 +1,9 @@
-import { Component, Input, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Campaign, CustomCreative, ItemGroup } from '../../../../../../shared/models';
 
 @Component( {
     selector: 'app-custom-creatives-tab',
     templateUrl: './custom-creatives-tab.component.html',
-    encapsulation: ViewEncapsulation.None
 } )
 export class CustomCreativesTabComponent implements OnInit {
 

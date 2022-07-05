@@ -1,4 +1,4 @@
-import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { TextLink, QuickLink } from '../../models';
@@ -6,8 +6,7 @@ import { TextLink, QuickLink } from '../../models';
 @Component( {
     selector: "at-affiliation-link-urls",
     templateUrl: "affiliation-link-urls.component.html",
-    styleUrls: ['./affiliation-link-urls.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./affiliation-link-urls.component.css']
 } )
 
 export class AffiliationLinkUrlsComponent {

@@ -1,28 +1,8 @@
 .custom-creative-links {
     padding: 5px 16px;
-    border: 1px solid #4AAB4E;
+    border: 0 !important;
     border-radius: 2px;
     margin: 0 10px;
-}
-
-.mat-vertical-stepper-content {
-    visibility: visible !important;
-    height: auto !important;
-    font-weight: 500;
-    color: #464646;
-}
-
-.mat-vertical-stepper-header {
-    pointer-events: none !important;
-}
-
-.mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {
-    background-color: #F7F7F7;
-    color: #464646;
-}
-
-.mat-step:last-child .mat-vertical-content-container {
-    display: none;
 }
 
 .link-name-normal {
@@ -91,12 +71,6 @@
     font-size: 14px;
     line-height: 20px;
     margin: 8px;
-}
-
-.mat-step-label.mat-step-label {
-    text-overflow: inherit;
-    white-space: normal;
-    font-weight: bold;
 }
 
 .text-no-wrap {

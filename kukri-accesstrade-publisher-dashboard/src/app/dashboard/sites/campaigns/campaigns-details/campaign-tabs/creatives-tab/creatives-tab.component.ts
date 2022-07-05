@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, ViewEncapsulation, Output, EventEmitter} from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter} from '@angular/core';
 import { Banner, BannerGroup, Campaign, ShowCreative } from '../../../../../../shared/models';
 import { CreativeService, SiteService} from '../../../../../../shared/services';
 import { creativeType } from '../../../../../../shared/constants';
@@ -6,8 +6,7 @@ import { creativeType } from '../../../../../../shared/constants';
 @Component({
     selector: 'app-creatives-tab',
     templateUrl: './creatives-tab.component.html',
-    styleUrls: ['./creatives-tab.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./creatives-tab.component.css']
 })
 export class CreativesTabComponent implements OnInit {
 

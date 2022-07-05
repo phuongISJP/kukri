@@ -1,12 +1,11 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative } from '../../models';
 
 @Component( {
     selector: 'app-creative-links',
     templateUrl: './creative-links.component.html',
-    styleUrls: ['./creative-links.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./creative-links.component.css']
 } )
 
 export class CreativeLinksComponent {

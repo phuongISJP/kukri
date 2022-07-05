@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, Inject, OnInit } from "@angular/core";
+import { Component, Inject, OnInit } from "@angular/core";
 import {
     Notification,
 } from "../../../shared/models";
@@ -14,7 +14,6 @@ import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
     selector: "notifications",
     templateUrl: 'notifications.component.html',
     styleUrls: ['./notifications.component.css'],
-    encapsulation: ViewEncapsulation.None,
     providers: [NotificationService, LocalStorageService]
 })
 

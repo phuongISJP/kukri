@@ -1,4 +1,4 @@
-import {Component, Input, ViewEncapsulation} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
     defaultAcceptedLandingUrlsPattern,
@@ -22,8 +22,7 @@ import { CreativeService, GoogleChartsService, LocalizationService, SiteService 
 @Component( {
     selector: 'app-custom-creative-links',
     templateUrl: './custom-creative-links.component.html',
-    styleUrls: ['./custom-creative-links.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./custom-creative-links.component.css']
 } )
 
 export class CustomCreativeLinksComponent {

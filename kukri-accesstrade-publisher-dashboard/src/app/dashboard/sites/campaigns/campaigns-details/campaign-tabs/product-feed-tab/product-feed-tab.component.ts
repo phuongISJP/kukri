@@ -1,8 +1,7 @@
 import {
     Component,
     Input,
-    OnInit,
-    ViewEncapsulation
+    OnInit
 } from '@angular/core';
 import { Campaign, ProductFeed } from '../../../../../../shared/models';
 import { CreativeService, SiteService } from '../../../../../../shared/services';
@@ -10,8 +9,7 @@ import { CreativeService, SiteService } from '../../../../../../shared/services'
 @Component({
     selector: 'app-product-feed-tab',
     templateUrl: './product-feed-tab.component.html',
-    styleUrls: [ './product-feed-tab.component.css' ],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: [ './product-feed-tab.component.css' ]
 })
 export class ProductFeedTabComponent implements OnInit {
     @Input() campaign: Campaign;
