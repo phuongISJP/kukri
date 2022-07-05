@@ -13,9 +13,6 @@ class MockMomentService {
     formatDate(date: string): string {
         return '';
     }
-    getMonthMonthsBefore(): string {
-        return '';
-    }
 };
 
 class MockMatDialogRef {
@@ -29,7 +26,6 @@ class MockCampaignClosureService {
         return null;
     }
 };
-
 
 describe( 'ValidatingActionComponent Test', () => {
     let underTest: ValidatingActionComponent;
