@@ -44,8 +44,8 @@
 	"No results for key at the moment.": "Pencarian untuk {{keyword}} tidak ditemukan saat ini.",
 
 	"__PRODUCT DETAIL__": "product.component.html",
-	"Buy to earn": "Beli untuk<br>menghasilkan",
-	"Share to earn": "Bagi untuk<br>menghasilkan",
+	"Buy to earn": "Beli untuk<br>Dapat Komisi",
+	"Share to earn": "Bagikan untuk<br>Dapat Komisi",
 	"Affiliate link": "Affiliate link",
 	"Share image": "Share image",
 	"Download image": "Download image",
@@ -101,7 +101,7 @@
 	"Yes, I know it": "Ya, saya sudah mengetahuinya",
 	"Yes, I am experienced in it": "Ya, saya sudah berpengalaman",
 	"Next": "Berikutnya",
-	"Do you know \"affiliate marketing\"?": "Apakah kamu tahu \"afiliasi marketing\"?",
+	"Do you know \"affiliate marketing\"?": "Apakah kamu tahu \"Affiliate Marketing\"?",
 
 	"__ONBOARDING_QUESTION_3__": "third-question.component.html",
 	"How can we contact you?": "Bagaimana kami menghubungi anda?",
