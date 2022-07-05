@@ -512,4 +512,32 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setDownloadFailPopupConfiguration ).not.toHaveBeenCalled();
     } );
+
+    it( 'Method searchBy SHOULD work correctly WHEN called', () => {
+        // given
+        const campaignId = 1;
+        underTest.selectedCountryCode = 'MY';
+        let fromDate: string = "2021-11";
+        let toDate: string = "2021-11";
+        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
+        underTest.conditions = conditions;
+        spyOn(underTest, 'setStatusToChange').and.stub();
+        spyOn(underTest, 'initCheckList').and.stub();
+        spyOn(underTest, 'loadCampaignClosureDetail').and.stub();
+        spyOn(underTest, 'requestCampaignClosureSummary').and.stub();
+
+        // when
+        underTest.searchBy(campaignId);
+
+        // then
+        expect( underTest.selectedCampaignClosureStatus ).toBe( campaignClosureStatus.validating );
+        expect( underTest.conditions.countryCode ).toBe( 'MY' );
+        expect( underTest.conditions.campaignIds ).toBe( '1' );
+        expect( underTest.isCampaignClosureSummaryLoading ).toBeTruthy();
+        expect( underTest.setStatusToChange ).toHaveBeenCalled();
+        expect( underTest.initCheckList ).toHaveBeenCalled();
+        expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
+        expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
+    } );
 } );

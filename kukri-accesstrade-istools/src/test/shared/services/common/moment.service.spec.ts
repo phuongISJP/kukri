@@ -425,4 +425,19 @@ describe('MomentService Test', () => {
     // then
     Assert.assertSame(expected, actual);
   });
+
+  it('Method getMomentDateStringFormat SHOULD return correct moment WHEN called', () => {
+    // given
+    const date = '2022-06-01 00:00:00';
+    const dateFormat = 'YYYY-MM-DD HH:mm:ss';
+    const expected = moment(date, dateFormat)
+
+    // when
+    const actual = underTest.getMomentDateStringFormat(date, dateFormat);
+    console.log(expected);
+    console.log(actual);
+    // then
+    expect(expected).toEqual(actual);
+  });
+
 });

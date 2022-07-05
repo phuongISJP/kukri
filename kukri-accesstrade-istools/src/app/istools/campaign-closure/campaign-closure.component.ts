@@ -223,6 +223,17 @@ export class CampaignClosureComponent implements OnInit {
         this.requestCampaignClosureSummary();
     }
 
+    searchBy(campaignId: number) {
+        this.setStatusToChange();
+        this.initCheckList();
+        this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
+        this.conditions.countryCode = this.selectedCountryCode;
+        this.conditions.campaignIds = campaignId.toString();
+        this.isCampaignClosureSummaryLoading = true;
+        this.loadCampaignClosureDetail();
+        this.requestCampaignClosureSummary();
+    }
+
     loadCampaignClosureDetail() : void {
         this.campaignClosureService.getDefaultCampaignClosures(this.conditions).subscribe(campaignClosure => {
             this.campaignClosures = campaignClosure.content;
@@ -486,5 +497,10 @@ export class CampaignClosureComponent implements OnInit {
         const dialogRef = this.dialog.open( ValidatingActionComponent );
         dialogRef.componentInstance.campaignClosure = campaignClosure;
         dialogRef.componentInstance.dateRangePicker = this.dateRangePicker;
+        dialogRef.afterClosed().subscribe(result => {
+            if(result && result.event == 'Create'){
+                this.searchBy(result.campaignId);
+            }
+        });
     }
 }
