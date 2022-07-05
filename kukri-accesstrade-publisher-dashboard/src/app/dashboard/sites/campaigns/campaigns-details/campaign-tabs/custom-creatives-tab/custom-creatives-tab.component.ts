@@ -3,7 +3,7 @@ import { Campaign, CustomCreative, ItemGroup } from '../../../../../../shared/mo
 
 @Component( {
     selector: 'app-custom-creatives-tab',
-    templateUrl: './custom-creatives-tab.component.html',
+    templateUrl: './custom-creatives-tab.component.html'
 } )
 export class CustomCreativesTabComponent implements OnInit {
 
