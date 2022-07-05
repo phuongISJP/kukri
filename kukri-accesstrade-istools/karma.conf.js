@@ -27,8 +27,13 @@ module.exports = function (config) {
                 '--disable-gpu'
             ]
         }
-    },singleRun: false,
-    browserNoActivityTimeout: 10000,
+    },
+    singleRun: false,
+    browserNoActivityTimeout: 180000,
+    captureTimeout: 180000,
+    browserDisconnectTolerance: 3,
+    retryLimit: 3,
+    browserDisconnectTimeout: 180000,
     restartOnFileChange: true
   });
 };
