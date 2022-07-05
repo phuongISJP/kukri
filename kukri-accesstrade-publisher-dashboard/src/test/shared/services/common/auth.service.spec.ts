@@ -1,15 +1,17 @@
 import { TestBed, inject, async, } from '@angular/core/testing';
-import { AuthService, StringService, ApiService } from '../../../../app';
+import { AuthService, StringService, ApiService, ErrorLogService } from '../../../../app';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 
 export class MockApiService { }
 export class MockHttp { }
+export class MockErrorLogService {}
 
 describe( 'AuthService Test', () => {
     let underTest: AuthService;
     let mockApiService: MockApiService;
     let stringService: StringService;
+    let mockErrorLogService: MockErrorLogService;
     let http: HttpClient;
 
     beforeEach(() => {
@@ -17,15 +19,17 @@ describe( 'AuthService Test', () => {
             providers: [AuthService,
                 { provide: HttpClient, useValue: new MockHttp() },
                 { provide: ApiService, useValue: mockApiService },
-                StringService
+                StringService,
+                { provide: ErrorLogService, useValue: new MockErrorLogService() }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, HttpClient, StringService], (
+    beforeEach( inject( [AuthService, HttpClient, StringService, ErrorLogService], (
         authService: AuthService,
         httpInjection: HttpClient,
-        stringServiceInjection: StringService
+        stringServiceInjection: StringService,
+        errorLogService: ErrorLogService
     ) => {
         http = httpInjection;
         stringService = stringServiceInjection;

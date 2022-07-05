@@ -5,8 +5,8 @@ import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 
 export class MockJwtService {
-    generateRequestOptions(): Observable<any> { return null; };
-    generateAuthorizationHeader(): Observable<any> { return null; };
+    generateRequestOptions(correlationId: string): Observable<any> { return null; };
+    generateAuthorizationHeader(correlationId: string): Observable<any> { return null; };
 }
 export class MockRouter { }
 export class MockHttp {
@@ -524,11 +524,12 @@ describe( 'ApiService Test', () => {
 
     it( 'Method handleError SHOULD throw response WHEN given error', () => {
         // given
+        const correlationId = 'correlationId';
         const error = new Error();
         error.stack = 'stack';
 
         // when
-        const actual = underTest.handleError( error );
+        const actual = underTest.handleError( error, correlationId );
 
         // then
         actual.subscribe(

@@ -30,11 +30,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = uuid.v4();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( ( requestOptions: any ) => {
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractBody ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         )
@@ -47,12 +48,13 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getPlainText( path: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( ( requestOptions: any ) => {
                 requestOptions.responseType = 'text';
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractBody ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -64,11 +66,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getDataAndExtractDataWithoutJwt( path: string ): Observable<any> {
+        const correlationId = this.getCorrelationId();
         return this.http.get<any>( this.getBaseApiUrl() + path, { headers : new HttpHeaders({
-            'X-Correlation-ID': uuid.v4()
+            'X-Correlation-ID': correlationId
         }) } ).pipe(
             map( response => response ),
-            catchError( response => this.handleError( response ) )
+            catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
@@ -80,7 +83,8 @@ export class ApiService {
     * @returns {Observable<any>}
     */
     getBinaryFileData( path: string, fileName: string, fileType: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( ( requestOptions: any ) => {
                 requestOptions.responseType = 'blob';
                 return this.http.get<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
@@ -88,7 +92,7 @@ export class ApiService {
                         this.fileService.downloadBinaryFile( response.body, fileName, fileType );
                         return null;
                     } ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         )
@@ -101,11 +105,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractData( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( ( requestOptions: any ) => {
                 return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( response => response ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -118,11 +123,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractDataWithStatus( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: HttpResponse<any> ) => this.extractDataWithStatus( response ) ),
-                    catchError( error => this.handleError(error) )
+                    catchError( error => this.handleError( error, correlationId ) )
                 );
             } )
         );
@@ -135,11 +141,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractResult( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( this.extractResult ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -152,11 +159,12 @@ export class ApiService {
      * @returns {Observable<any>}
      */
     postDataAndGetResponseStatus( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: HttpResponse<any> ) => response.status ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -169,7 +177,8 @@ export class ApiService {
      * @returns {Observable<any>}
      */
     postDataAndGetResponseStatusWithoutCatchError( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: HttpResponse<any> ) => response.status )
@@ -185,10 +194,11 @@ export class ApiService {
      * @returns {Observable<number>}
      */
     postDataAndGetResponseStatusWithoutJwt( path: string, data: any ): Observable<number> {
+        const correlationId = this.getCorrelationId();
         return this.http.post( this.getBaseApiUrl() + path, JSON.stringify( data ),
-                    this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
+                    this.generateRequestOptions( apiRequestHeader.contentType, correlationId ) ).pipe(
             map( ( response: any ) => response.status ),
-            catchError( this.handleErrorForResponse )
+            catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
@@ -199,11 +209,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     putDataAndExtractData( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( ( response: any ) => this.extractBody(response) ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -216,11 +227,12 @@ export class ApiService {
      * @return {Observable<boolean>}
      */
     putDataAndExtractResult( path: string, data: any ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.put<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
                     map( this.extractResult ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -233,11 +245,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     putFormDataAndExtractResult( path: string, formData: FormData ): Observable<any> {
-        return this.jwtService.generateAuthorizationHeader().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateAuthorizationHeader(correlationId).pipe(
             mergeMap( ( headerList: HttpHeaders ) => {
                 return this.http.put<any>( this.getBaseApiUrl() + path, formData, this.generateRequestOptionsByHeaders( headerList ) ).pipe(
                     map( this.extractResult ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -249,11 +262,12 @@ export class ApiService {
      * @return {Observable<any>}
      */
     deleteData( path: string ): Observable<any> {
-        return this.jwtService.generateRequestOptions().pipe(
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
             mergeMap( requestOptions => {
                 return this.http.delete<any>( this.getBaseApiUrl() + path, requestOptions ).pipe(
                     map( this.extractResult ),
-                    catchError( response => this.handleError( response ) )
+                    catchError( response => this.handleError( response, correlationId ) )
                 );
             } )
         );
@@ -266,10 +280,11 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractResultWithoutJwt( path: string, data: any ): Observable<any> {
+        const correlationId = this.getCorrelationId();
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
-                    this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
+                    this.generateRequestOptions( apiRequestHeader.contentType, correlationId ) ).pipe(
                 map( this.extractResult ),
-                catchError( response => this.handleError( response ) )
+                catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
@@ -280,29 +295,32 @@ export class ApiService {
      * @return {Observable<any>}
      */
     postDataAndExtractDataWithoutJwt( path: string, data: any ): Observable<any> {
+        const correlationId = this.getCorrelationId();
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
-                    this.generateRequestOptions( apiRequestHeader.contentType ) ).pipe(
+                    this.generateRequestOptions( apiRequestHeader.contentType, correlationId ) ).pipe(
                 map( this.extractBody ),
-                catchError( response => this.handleError( response ) )
+                catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
     /**
      * Made public for testing.
      */
-    handleError( response: any ) {
+    handleError( response: any, correlationId: string ) {
         if ( response instanceof Error ) {
-            this.errorLogService.handleErrorLog( response.stack );
+            this.errorLogService.handleErrorLog( response.stack, correlationId );
+            response.stack += " :: " + correlationId;
             return throwError( response );
         }
-        this.errorLogService.handleErrorLog( response.message );
-        return throwError( new Error( response.message ) );
+        this.errorLogService.handleErrorLog( response.message, correlationId );
+        return throwError( new Error( response.message + " :: " + correlationId  ) );
     }
 
     /**
      * Made public for testing.
      */
-    handleErrorForResponse( response: any ) {
+    handleErrorForResponse( response: any, correlationId: string ) {
+        response.stack += " :: " + correlationId ;
         return throwError( response );
     }
 
@@ -335,9 +353,9 @@ export class ApiService {
         };
     }
 
-    private generateRequestOptions( contentType: string ): any {
+    private generateRequestOptions( contentType: string, correlationId: string ): any {
         let headerList: HttpHeaders = new HttpHeaders({
-            'X-Correlation-ID': uuid.v4(),
+            'X-Correlation-ID': correlationId,
             'Content-Type': contentType
         });
         return { headers: headerList, observe: 'response' };
@@ -345,5 +363,9 @@ export class ApiService {
 
     private generateRequestOptionsByHeaders( headerList: HttpHeaders ): any {
         return { headers: headerList, observe: 'response' };
+    }
+
+    private getCorrelationId(): string {
+        return uuid.v4();
     }
 }

@@ -23,21 +23,23 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string, countryCode: string ): Observable<any> {
+        const correlationId = uuid.v4();
         const apiUrl: string = this.getBaseApiUrl() + this.getDomainExtension( countryCode ) + path;
-        return this.http.get<any>( apiUrl, this.generateRequestOptions() ).pipe(
+        return this.http.get<any>( apiUrl, this.generateRequestOptions(correlationId) ).pipe(
             map( response => response ),
-            catchError( response => this.handleError( response ) )
+            catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
     /**
      * Made public for testing.
      */
-    handleError( response: any ) {
+    handleError( response: any, correlationId: string ) {
         if ( response instanceof Error ) {
+            response.stack += " :: " + correlationId;
             return throwError( response );
         }
-        return throwError( new Error( response.message ) );
+        return throwError( new Error( response.message + " :: " + correlationId ) );
     }
 
     /**
@@ -69,9 +71,9 @@ export class ApiService {
     /**
      * Made public for testing.
      */
-    generateRequestOptions(): any {
+    generateRequestOptions(correlationId: string): any {
         return { headers : new HttpHeaders({
-            'X-Correlation-ID': uuid.v4()
+            'X-Correlation-ID': correlationId
         }) };
     }
 

@@ -1,3 +1,4 @@
+import { ErrorLogService } from './../logs/error-log.service';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
@@ -13,12 +14,13 @@ import {
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
+import * as uuid from 'uuid';
 
 @Injectable()
 export class AuthService {
     private initialUrl: string = "";
 
-    constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService ) { }
+    constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService, private errorLogService: ErrorLogService ) { }
 
     get getInitialUrl(): string {
         return this.initialUrl;
@@ -47,14 +49,16 @@ export class AuthService {
      * @return {Observable<any>}
      */
     authenticate( id: string, authorization: string ): Observable<any> {
+        const correlationId = uuid.v4();
         let headers: HttpHeaders = new HttpHeaders({
             'Authorization': authorization,
-            'Content-Type': apiRequestHeader.contentType
+            'Content-Type': apiRequestHeader.contentType,
+            'X-Correlation-ID': correlationId
         });
 
         return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers }).pipe(
             map( this.saveAuthInfo ),
-            catchError( response => this.handleError( response ) )
+            catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
@@ -129,15 +133,23 @@ export class AuthService {
         return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
 
+    /**
+     * Made public for testing.
+     */
+    handleError( response: any, correlationId: string ) {
+        if ( response instanceof Error ) {
+            this.errorLogService.handleErrorLog( response.stack, correlationId );
+            return throwError( response );
+        }
+        this.errorLogService.handleErrorLog( response.message, correlationId );
+        return throwError( new Error( response.message ) );
+    }
+
     private saveAuthInfo( response: any ) {
         localStorage.setItem( localStorageName.accountId, response.accountId );
         localStorage.setItem( localStorageName.userUid, response.userUid );
         localStorage.setItem( localStorageName.secretKey, response.secretKey );
 
         return '';
-    }
-
-    private handleError( response: HttpResponse<any> | any ) {
-        return throwError( response );
     }
 }
