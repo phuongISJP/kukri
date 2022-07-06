@@ -204,6 +204,15 @@
     background: white;
 }
 
+.default-cursor{
+    cursor: default;
+}
+
+.align-right{
+    display : flex;
+    margin-left: auto;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-header {
         margin: 0px;

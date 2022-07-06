@@ -57,6 +57,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     quickLink: QuickLink;
     textLinks: TextLink[];
 
+    recommendedCampaignsCount : number = 0;
+
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,

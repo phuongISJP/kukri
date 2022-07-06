@@ -911,6 +911,10 @@
   "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Apakah anda setuju dengan semua syarat dan ketentuan untuk promosi campaign berikut ini?",
   "Yes, I accept": "Iya, saya setuju",
+  "conversionWindow {}":"{{duration}} {{units}} setelah tautan afiliasi diklik",
+  "day(s)":"hari",
+  "hour(s)":"jam",
+  "minute(s)":"menit",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Ukuran"
