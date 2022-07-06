@@ -269,12 +269,12 @@ export class ApiService {
      * @param {any} data.
      * @return {Observable<any>}
      */
-    postDataAndExtractDataWithoutJwt( path: string, data: any ): Observable<any> {
-        const correlationId = this.getCorrelationId();
+    postDataAndExtractDataWithoutJwt( path: string, data: any, correlationId?: string ): Observable<any> {
+        const id = correlationId == null ? this.getCorrelationId() : correlationId;
         return this.http.post<any>( this.getBaseApiUrl() + path, JSON.stringify( data ),
-            this.generateRequestOptions( apiRequestHeader.contentType, correlationId ) ).pipe(
+            this.generateRequestOptions( apiRequestHeader.contentType, id ) ).pipe(
             map( this.extractBody ),
-            catchError( response => this.handleError( response, correlationId ) )
+            catchError( response => this.handleError( response, id ) )
             );
     }
 

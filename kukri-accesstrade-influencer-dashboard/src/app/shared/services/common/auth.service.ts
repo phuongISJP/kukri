@@ -1,9 +1,8 @@
-import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError, map, mergeMap } from 'rxjs/operators';
-import { env } from '../../../../environments/environment';
-import { apiRequestHeader, localStorageName } from '../../constants';
+import { catchError, map } from 'rxjs/operators';
+import { localStorageName } from '../../constants';
 import { InfluencerUser } from '../../models';
 import { ApiService } from './api.service';
 import { StringService } from './string.service';
@@ -14,44 +13,15 @@ export class AuthService {
     constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService ) { }
 
     /**
-     * Save user auth info.
-     * @param {string} User id.
-     * @param {string} User password.
-     * @return {Observable<any>}
-     */
-    signIn( id: string, password: string ): Observable<any> {
-        return this.stringService.hashSha256( id + ':' + this.stringService.hashMd5( password ) ).pipe(
-            mergeMap(( authorization: string ) => this.authenticate( id, authorization ) )
-        );
-    }
-
-    /**
-     * Get user auth info.
-     * @param {string} User id.
-     * @param {string} User authorization.
-     * @return {Observable<any>}
-     */
-    authenticate( id: string, authorization: string ): Observable<any> {
-        let headers: HttpHeaders = new HttpHeaders( {
-            'Authorization': authorization,
-            'Content-Type': apiRequestHeader.contentType
-        });
-
-        return this.http.get( env.apiUrls[localStorage.getItem( localStorageName.countryCode )] + `/auth/${id}`, { headers: headers }).pipe(
-            map( this.saveAuthInfo ),
-            catchError( this.handleError )
-        );
-    }
-
-    /**
      * Get influencer publisher auth information.
      * @param {influencerUser} influencer user obtained from social network
+     * @param {correlationId} ID for tracing log
      * @return {Observable<any>}
      */
-    authenticateOauth( influencerUser: InfluencerUser ): Observable<any> {
-        return this.apiService.postDataAndExtractDataWithoutJwt( '/publishers/auth/oauth', influencerUser ).pipe(
+    authenticateOauth( influencerUser: InfluencerUser, correlationId: string ): Observable<any> {
+        return this.apiService.postDataAndExtractDataWithoutJwt('/publishers/auth/oauth', influencerUser, correlationId).pipe(
             map ( this.saveAuthInfo ),
-            catchError( this.handleError )
+            catchError( error => this.handleError(error, correlationId) )
         );
     }
 
@@ -87,7 +57,8 @@ export class AuthService {
         return '';
     }
 
-    private handleError( response: HttpResponse<any> | any ) {
-        return throwError( null );
+    private handleError( response: HttpResponse<any> | any, correlationId: string ) {
+        response.stack += ` :: ${correlationId}`;
+        return throwError( response );
     }
 }

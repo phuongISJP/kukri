@@ -64,10 +64,10 @@ describe( 'Test ErrorLogService: ', () => {
         spyOn( underTest, 'handleErrorMessages' ).and.stub();
 
         // when
-        underTest.handleErrorLog( errorMessage, correlationId);
+        underTest.handleErrorLog( errorMessage, correlationId );
 
         // then
-        expect( underTest.generateErrorMessage ).toHaveBeenCalledWith( errorMessage );
+        expect( underTest.generateErrorMessage ).toHaveBeenCalledWith( errorMessage, correlationId );
         expect( underTest.handleErrorMessages ).toHaveBeenCalledWith( generatedMessage );
     });
 

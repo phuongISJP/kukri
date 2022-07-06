@@ -34,11 +34,12 @@ export class AuthService {
      * Save user auth info.
      * @param {string} User id.
      * @param {string} User password.
+     * @param {string} correlationId for tracing log
      * @return {Observable<any>}
      */
-    signIn( id: string, password: string ): Observable<any> {
+    signIn( id: string, password: string, correlationId: string ): Observable<any> {
         return this.stringService.hashSha256( id.toLowerCase() + ':' + this.stringService.hashMd5( password ) ).pipe(
-            mergeMap( ( authorization: string ) => this.authenticate(id, authorization) )
+            mergeMap( ( authorization: string ) => this.authenticate(id, authorization, correlationId) )
         );
     }
 
@@ -46,10 +47,10 @@ export class AuthService {
      * Get user auth info.
      * @param {string} User id.
      * @param {string} User authorization.
+     * @param {string} correlationId for tracing log
      * @return {Observable<any>}
      */
-    authenticate( id: string, authorization: string ): Observable<any> {
-        const correlationId = uuid.v4();
+    authenticate( id: string, authorization: string, correlationId: string ): Observable<any> {
         let headers: HttpHeaders = new HttpHeaders({
             'Authorization': authorization,
             'Content-Type': apiRequestHeader.contentType,
