@@ -122,7 +122,7 @@
                         <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                         <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                     </div>
-                    <div class="text-left category-name">{{campaign.categories | itemNames}}</div>
+                    <div class="text-left category-name ellipsis">{{campaign.categories | itemNames}}</div>
                     <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                     <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                     <div class="row">
@@ -153,6 +153,11 @@
                 </div>
             </div>
         </div>
+    </div>
+</div>
+<div *ngIf="!isLoading && hasMultipleCampaignGroup && recommendedCampaignsCount == 0" class="col-md-12 mt10">
+    <div class="panel pd10 mh-100px">
+        {{"No campaigns found at the moment." | translate}}
     </div>
 </div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>

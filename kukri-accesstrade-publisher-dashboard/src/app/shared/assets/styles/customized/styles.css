@@ -1124,3 +1124,10 @@ p .pr5 {
 .carousel-inner {
   text-align: center;
 }
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}

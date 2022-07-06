@@ -20,7 +20,7 @@
   <div *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
     <div class="campaign-header">
       <div class="campaign-logo">
-        <a href="javascript:void(0)">
+        <a class="default-cursor" href="javascript:void(0)">
           <img src="{{campaign.imageUrl || noImagePath}}">
         </a>
       </div>
@@ -36,26 +36,28 @@
             <div class="affiliate-link-block">
               <textarea class="affiliate-link-area">{{quickLinkUrl}}</textarea>
             </div>
-            <div class="pd6">
-              <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
-                 [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
-                 (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
-                 clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
-              <tutorial-tooltip *ngIf="!isSmartPhone()"
-                      [switchStatus]="switchTutorial"
-                      [step]="tutorialStep[tutorialStep.tapCopy]"
-                      [message]="'Click Copy button.'"
-                      [direction]="'bottom'">
-              </tutorial-tooltip>
-              <tutorial-tooltip *ngIf="isSmartPhone()"
-                      [switchStatus]="switchTutorial"
-                      [step]="tutorialStep[tutorialStep.tapCopy]"
-                      [message]="'Tap Copy button.'"
-                      [direction]="'bottom'">
-              </tutorial-tooltip>
-            </div>
-            <div class="pd6">
-              <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
+            <div class="align-right">
+              <div class="pd6">
+                <i class="white-background ion ion-ios-copy copy-icon link-copy-icon"
+                   [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapCopy])"
+                   (click)="goToStep(tutorialStep[tutorialStep.tapGetAffiliationLinkEnd]); showFinishedAffiliationPopUp()"
+                   clip="{{quickLinkUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
+                <tutorial-tooltip *ngIf="!isSmartPhone()"
+                        [switchStatus]="switchTutorial"
+                        [step]="tutorialStep[tutorialStep.tapCopy]"
+                        [message]="'Click Copy button.'"
+                        [direction]="'bottom'">
+                </tutorial-tooltip>
+                <tutorial-tooltip *ngIf="isSmartPhone()"
+                        [switchStatus]="switchTutorial"
+                        [step]="tutorialStep[tutorialStep.tapCopy]"
+                        [message]="'Tap Copy button.'"
+                        [direction]="'bottom'">
+                </tutorial-tooltip>
+              </div>
+              <div class="pd6">
+                <i class="ion ion-android-share-alt copy-icon link-copy-icon" (click)="share(quickLinkUrl)" title="{{'Share link' | translate}}"></i>
+              </div>
             </div>
           </div>
         </div>
