@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignService,
@@ -15,6 +15,8 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
     styleUrls: ['./../campaigns-listing.component.css']
 } )
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
+    navIsFixed: boolean = false;
+    position: number = 0;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -25,13 +27,18 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
         super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
 
+    @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
+
+    ngAfterViewInit() {
+        this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+    }
+
     loadCampaigns() {
         this.isLoading = true;
         this.hasMultipleCampaignGroup = false;
         this.selectedTabName = campaignTabName.available;
         this.campaignTabDescription = campaignTabDescription.available;
 
-        
         this.campaignService.listUnaffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns.content;
@@ -43,5 +50,16 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             } );
+    }
+
+    @HostListener("window:scroll", [])
+    onWindowScroll() {
+        if ((document.body.scrollTop > this.position)) {
+            this.navIsFixed = true;
+            document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tabs-to-top');
+        } else {
+            this.navIsFixed = false;
+            document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tabs-to-top');
+        }
     }
 }

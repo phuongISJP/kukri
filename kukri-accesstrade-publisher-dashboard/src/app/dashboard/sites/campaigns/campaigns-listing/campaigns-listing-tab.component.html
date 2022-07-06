@@ -1,5 +1,5 @@
-<div *ngIf="!isLoading" class="col-md-12">
-    <div class="panel pd10">
+<div class="col-md-12" [ngClass]="{'scroll-tab-to-top-msg': navIsFixed}"  #tabMessage>
+    <div class="panel pd10" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
             <div class="label-inline-block pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
