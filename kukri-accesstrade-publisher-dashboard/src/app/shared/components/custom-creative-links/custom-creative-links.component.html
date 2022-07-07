@@ -9,9 +9,13 @@
         <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
       </div>
       <div [hidden]="isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>
-        <single-selector class="creative-selector" name="originalCreatives" [hasChildren]="false" [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives" (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>
-        <p *ngIf="!selectedOriginalCreative"></p>
+        <div class="col-md-12 col-xs-12 custom-creative-label">
+            <label class="custom-creative-label">{{"Original Creative" | translate}}<i class="text-danger"> * </i></label>
+        </div>
+        <div class="col-md-12 col-xs-12 pd0">
+            <single-selector class="creative-selector" name="originalCreatives" [hasChildren]="false" [selectedItem]="selectedOriginalCreative" [itemGroups]="originalCreatives" (onItemChanged)="onOriginalCreativeChanged($event)"></single-selector>
+            <p *ngIf="!selectedOriginalCreative"></p>
+        </div>
       </div>
       
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"creativeName" | translate}}<i class="text-danger"> * </i></label>

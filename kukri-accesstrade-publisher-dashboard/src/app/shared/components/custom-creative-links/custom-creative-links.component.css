@@ -17,10 +17,6 @@
     padding-top: 20px;
 }
 
-.creative-selector .dropdown-select-button {
-    min-height: 30px;
-}
-
 .btn-overflow {
     display: block;
     overflow: hidden;
@@ -109,4 +105,8 @@
 
 .caret-toggle::after {
     top : 70%;
+}
+
+.pd0{
+    padding: 0;
 }

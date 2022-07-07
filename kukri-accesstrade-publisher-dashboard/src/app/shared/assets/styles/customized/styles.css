@@ -1131,3 +1131,7 @@ p .pr5 {
   white-space: nowrap;
   width: 100%;
 }
+
+.creative-selector .dropdown-select-button {
+    min-height: 30px;
+}
