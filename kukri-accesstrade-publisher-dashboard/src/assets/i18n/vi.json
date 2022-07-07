@@ -863,7 +863,7 @@
   "Featured Campaigns of the Week":"Chiến dịch nổi bật của tuần",
   "Fastest Growing Campaigns":"Chiến dịch tăng nhanh nhất",
   "Top Campaigns":"Top chiến dịch",
-  "Select and apply the campaigns you are interested in":"Chọn và đăng ký các chiến dịchbạn quan tâm",
+  "Select and apply the campaigns you are interested in":"Chọn và đăng ký các chiến dịch bạn quan tâm",
   "show_selected_campaign_count":"Bạn đã chọn ({{count_selected_campaign}}) chiến dịch",
   "Apply All":"Đăng ký tất cả",
   "The campaigns which are waiting for approval":"Chiến dịch đang chờ duyệt",
@@ -904,11 +904,18 @@
   " tab on detail page." :" trong trang chi tiết.",
   "Affiliate Links": "Liên kết Affiliate",
   "more_in_category": "Nhiều hơn trong {{category_name}}",
+  "Your Custom List":"Danh sách tuỳ chỉnh",
+  "Brand Bidding": "Đặt giá thầu thương hiệu",
+  "Incentive Traffic": "Lưu lượng truy cập khuyến khích",
 
   "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Bạn có chấp nhận tất cả các điều khoản và điều kiện để quảng cáo các chiến dịch đã chọn?",
   "Yes, I accept": "Vâng, tôi đồng ý",
   "No more campaign to load!" : "Không còn camaign để show thêm nữa!",
+  "conversionWindow {}":"{{duration}} {{units}} sau khi liên kết affiliate",
+  "day(s)":"ngày",
+  "hour(s)":"giờ",
+  "minute(s)":"phút",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Kích cỡ"

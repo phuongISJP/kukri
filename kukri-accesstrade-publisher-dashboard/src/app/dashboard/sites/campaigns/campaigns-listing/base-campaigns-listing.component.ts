@@ -41,6 +41,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     applyingCampaignIds: number[] = [];
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
+    readonly breakLine: string = "<br/>";
+    readonly noImagePath = 'assets/images/no-image.png';
 
     keyword: string;
     selectedCampaignCategories: string;
@@ -50,7 +52,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     datePipeDateFormat: string = campaignDateFormat;
 
     readonly maxCampaignBoxWidth = 320;
-    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.4;
+    readonly preferredCampaignBoxWidthForMobile = window.innerWidth * 0.43;
     campaignBoxWidthForMobile = this.preferredCampaignBoxWidthForMobile < this.maxCampaignBoxWidth ? this.preferredCampaignBoxWidthForMobile : undefined;
     isVisibleAffiliationLinkUrls : boolean;
     campaignId: number;
@@ -64,6 +66,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     theTotalCampaignCount: number = 0;
     campaignType: string = "";
 
+
+    recommendedCampaignsCount : number = 0;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -139,7 +143,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.popupConfiguration.title = "Confirmation";
         this.popupConfiguration.actionCancellationButtonName = 'No';
         this.popupConfiguration.actionConfirmationButtonName = 'Yes';
-        this.popupConfiguration.isActionConfirmationButtonLeft = true;
+        this.popupConfiguration.isActionConfirmationButtonLeft = false;
         this.popupConfiguration.message = "I have read and accepted all promoting conditions of the selected campaigns";
         this.isVisibleConfirmPopup = true;
     }

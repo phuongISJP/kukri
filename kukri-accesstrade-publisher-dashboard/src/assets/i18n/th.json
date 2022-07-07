@@ -904,11 +904,18 @@
   " tab on detail page." :" ในหน้ารายละเอียด",
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "เพิ่มเติม ใน  {{category_name}}",
+  "Your Custom List":"รายชื่อหัวข้อที่กำหนด",
+  "Brand Bidding": "Brand Bidding",
+  "Incentive Traffic": "Incentive Traffic",
 
   "PaginationMessage {}": "แสดง  {{creativeStartIndex}} ถึง {{creativeEndIndex}} จากทั้งหมด {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "คุณยอมรับข้อกำหนดและเงื่อนไขทั้งหมดของโปรโมชั่นในแคมเปญที่เลือกหรือไม่?",
   "Yes, I accept": "ยอมรับ",
   "No more campaign to load!" : "ไม่พบข้อมูลแคมเปญเพิ่มเติม",
+  "conversionWindow {}":"{{duration}}{{units}} หลังจาก affiliate link ถูกคลิก",
+  "day(s)":"วัน",
+  "hour(s)":"ชั่วโมง",
+  "minute(s)":"นาที",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "ขนาด"

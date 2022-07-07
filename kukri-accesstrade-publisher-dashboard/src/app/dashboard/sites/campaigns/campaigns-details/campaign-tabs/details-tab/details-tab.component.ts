@@ -1,9 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { Campaign, Item, ItemGroup, Reward, BrandBidding } from '../../../../../../shared/models';
 import { campaignTargetDeviceTypes } from '../../../../../../shared/constants';
-import { CampaignService, LocalStorageService, PublisherAccountService } from '../../../../../../shared/services';
+import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from '../../../../../../shared/services';
 import { campaignStatus, statusType, localStorageName } from "../../../../../../shared/constants";
 import { env } from '../../../../../../../environments/environment';
+import { TranslateService } from '@ngx-translate/core';
 
 @Component( {
     selector: 'app-details-tab',
@@ -32,27 +33,31 @@ export class DetailsTabComponent {
     isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
-    conversionWindow: string = '';
     validationTerm: string = '';
     requiredAction: string = '';
     rejectCondition: string = '';
     isTerminatedCampaign: boolean = false;
     campaignStatus = campaignStatus;
+    conversionWindow : string = "conversionWindow {}";
+    localizedConversionWindow : string = "";
 
     constructor(
         private campaignService: CampaignService,
         private localStorageService: LocalStorageService,
-        private publisherAccountService: PublisherAccountService ) { }
+        private publisherAccountService: PublisherAccountService,
+        private localizationService: LocalizationService,
+        private translate: TranslateService) { }
 
     ngOnInit() {
         this.isLoading = true;
         this.setValues();
+        this.updateOnLanguageChange();
     }
 
     setValues() {
+        this.localizeConversionWindow(this.campaign.conversionWindow);
         this.setTrafficRestriction();
         this.campaign.displayDescription = this.getDisplayLanguageValue( this.campaign.description, this.campaign.englishDescription );
-        this.conversionWindow = !this.campaign.conversionWindow || this.campaign.conversionWindow.length === 0 ? this.defaultValue : this.campaign.conversionWindow;
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
         this.rejectCondition = this.getDisplayLanguageValue( this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish );
@@ -121,5 +126,27 @@ export class DetailsTabComponent {
                 this.currencyCode = currency;
             }
         );
+    }
+
+    localizeConversionWindow( conversionWindow: string ) {
+        if ( !conversionWindow || conversionWindow.length === 0 ) {
+            this.localizedConversionWindow = this.defaultValue;
+        }
+        else {
+            let splitedConversionWindow = conversionWindow.split(" ");
+            const localizationParameters: { [key: string]: string } = {};
+            localizationParameters["duration"] = splitedConversionWindow[0];
+            localizationParameters["units"] =  this.localizationService.localize( splitedConversionWindow[1] );
+            this.localizationService.localizeWithParameters( this.conversionWindow, localizationParameters ).subscribe(
+                localizedMessage => {
+                    this.localizedConversionWindow = localizedMessage;
+                });
+        }
+    }
+    
+    updateOnLanguageChange() {
+        this.translate.onLangChange.subscribe(() => {
+            this.localizeConversionWindow(this.campaign.conversionWindow);
+        });
     }
 }
