@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import {
     CampaignService,
@@ -15,9 +15,6 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
     styleUrls: ['./../campaigns-listing.component.css']
 } )
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
-    // navIsFixed: boolean = false;
-    // position: number = 0;
-    // lastScrollTop = 0;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -26,12 +23,6 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
                  protected localStorageService: LocalStorageService ) {
         super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
-
-    // @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
-
-    // ngAfterViewInit() {
-    //     this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
-    // }
 
     loadCampaigns() {
         this.isLoading = true;
@@ -51,16 +42,4 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
                 this.isLoading = false;
             } );
     }
-
-    // @HostListener("window:scroll", [])
-    // onWindowScroll() {
-    //     if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
-    //         this.navIsFixed = true;
-    //         document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tabs-to-top');
-    //     } else {
-    //         this.navIsFixed = false;
-    //         document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tabs-to-top');
-    //     }
-    //     this.lastScrollTop = document.body.scrollTop;
-    // }
 }

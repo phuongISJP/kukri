@@ -180,4 +180,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         }
         this.lastScrollTop = document.body.scrollTop;
     }
+
+    activeCampaignSearch(isExpanded: boolean) {
+        this.isSearchingConditionExpanded = isExpanded;
+        setTimeout(() => {
+            this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+        }, 100)
+    }
 }
