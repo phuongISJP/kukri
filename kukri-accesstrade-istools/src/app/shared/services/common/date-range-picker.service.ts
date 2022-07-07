@@ -136,7 +136,7 @@ export class DateRangePickerService {
                 startDate: currentDate,
                 endDate: currentDate,
                 minDate: currentDate,
-                maxDate: currentDate.month() == today.month() ? this.momentService.getDateToday(dateFormat) : this.momentService.getEndDateOfMonthByGivenDateFormat(date, dateFormat),
+                maxDate: currentDate.month() == today.month() ? this.momentService.getDateDaysBefore(1, dateFormat) : this.momentService.getEndDateOfMonthByGivenDateFormat(date, dateFormat),
                 locale: {
                     format: dateFormat
                 }
