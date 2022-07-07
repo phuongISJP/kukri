@@ -224,7 +224,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     isScrolledToBottom( currentScrollPosition: number, pageHeight: number ) {
-        return this.isScrollingDown( currentScrollPosition ) && currentScrollPosition + 10 >= pageHeight;
+        return this.isScrollingDown( currentScrollPosition ) && (currentScrollPosition * 1.2 ) >= pageHeight;
     }
 
     isScrollingDown( currentScrollPosition: number ) {
