@@ -129,13 +129,14 @@ export class DateRangePickerService {
         dateFormat: string = this.momentService.defaultDateFormat
     ): any {
         const currentDate = this.momentService.getMomentDate( date );
+        const today = this.momentService.getMoment();
         return {
             options: {
                 singleDatePicker: true,
                 startDate: currentDate,
                 endDate: currentDate,
                 minDate: currentDate,
-                maxDate: this.momentService.getEndDateOfMonthByGivenDateFormat(date, dateFormat),
+                maxDate: currentDate.month() == today.month() ? this.momentService.getDateToday(dateFormat) : this.momentService.getEndDateOfMonthByGivenDateFormat(date, dateFormat),
                 locale: {
                     format: dateFormat
                 }

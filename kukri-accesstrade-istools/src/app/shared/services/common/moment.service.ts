@@ -70,8 +70,8 @@ export class MomentService {
      * Get the date of today in default format.
      * @return {any} Date of today in default format.
      */
-    getDateToday(): string {
-        return this.formatDate(this.getMoment());
+    getDateToday(dateFormat: string = this.defaultDateFormat): string {
+        return this.formatDate(this.getMoment(), dateFormat);
     }
 
     /**
