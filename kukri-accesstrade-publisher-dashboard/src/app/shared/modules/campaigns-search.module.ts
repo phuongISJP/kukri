@@ -4,13 +4,15 @@ import { TranslateModule } from "@ngx-translate/core";;
 import { CampaignsSearchComponent } from "../components/campaigns-search/campaigns-search.component";
 import { SearchCheckboxModule } from './search-checkbox.module';
 import { FormsModule } from '@angular/forms';
+import { LoaderModule } from './loader.module';
 
 @NgModule( {
     imports: [
         CommonModule,
         TranslateModule.forRoot(),
         SearchCheckboxModule,
-        FormsModule
+        FormsModule,
+        LoaderModule
     ],
     declarations: [ CampaignsSearchComponent ],
     exports: [ CampaignsSearchComponent ]

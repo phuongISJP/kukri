@@ -8,7 +8,8 @@ import {
     QuickLink,
     ShowCreative
 } from '../../../../shared/models';
-import { affiliationStatus, onboardingStatus } from '../../../../shared/constants';
+import { affiliationStatus, onboardingStatus, isSiteChange } from '../../../../shared/constants';
+import { CampaignSearchCondition } from '../../../../shared/models';
 import {
     CampaignService,
     CreativeService,
@@ -60,6 +61,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     creative: ShowCreative;
     isCreativeVisible: boolean;
+    campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
 
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
@@ -70,10 +72,15 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                  protected localStorageService: LocalStorageService,
                  protected publisherAccountService : PublisherAccountService) {
         super( localStorageService );
+        if ( this.localStorageService.getStringItem( isSiteChange ) ) {
+            this.localStorageService.removeItem( isSiteChange );
+            this.router.navigate( [this.router.url.split( '?' )[0]] );
+        }
     }
 
     ngOnInit() {
         this.isLoading = true;
+   
         this.route.params.subscribe( params => {
             this.campaignId = params['id'];
             let originListTab = params['originListTab'];
@@ -81,6 +88,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             let selectedTabIndex = params['tabIndex'];
             this.selectedTab = selectedTabIndex ? selectedTabIndex : 0;
             if ( this.campaignId ) {
+                this.setQueryParameters();
                 this.campaignService.getCampaignDetails( this.siteService.getCurrentSiteId(), this.campaignId )
                     .subscribe(( campaign: Campaign ) => {
                         this.campaign = campaign;
@@ -247,6 +255,12 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             this.isLoading = false;
             this.endApplyCampaignTutorial();
             this.router.navigate( ['/dashboard'] );
+        });
+    }
+    
+    setQueryParameters(){
+        this.route.queryParams.subscribe( params => {
+            this.campaignSearchCondition = new CampaignSearchCondition( params['keyword'], params['categories'], params['campaignTypes'], params['customerCountries'] );
         });
     }
 }

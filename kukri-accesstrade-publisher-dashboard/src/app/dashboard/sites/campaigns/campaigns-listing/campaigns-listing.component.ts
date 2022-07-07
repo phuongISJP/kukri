@@ -4,9 +4,10 @@ import {
     apiParamValueSeparator,
     campaignTabName,
     campaignTypes,
-    localStorageName
+    localStorageName,
+    isSiteChange
 } from '../../../../shared/constants';
-import { CampaignCount } from '../../../../shared/models';
+import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
     CampaignService,
@@ -32,9 +33,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
 
-    campaignCategories: ItemGroup[] = [];
-    campaignTypes: ItemGroup[] = [];
-    countries: ItemGroup[] = [];
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
@@ -53,6 +51,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     readonly defaultCampaignCount:number = 0;
 
     tab: string;
+    campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
 
     constructor(
         private campaignService: CampaignService,
@@ -66,34 +65,16 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         private route: ActivatedRoute,
         private itemValuesPipe: ItemValuesPipe ) {
         super( campaignTabService, localStorageService, publisherAccountService );
+        if ( this.localStorageService.getStringItem( isSiteChange ) ) {
+            this.localStorageService.removeItem( isSiteChange );
+            const tab = this.getCurrentTab();
+            this.router.navigate( [`/dashboard/sites/campaigns/listing/${tab.toLowerCase()}`] );
+        }
     }
 
     ngOnInit() {
         this.siteId = this.siteService.getCurrentSiteId();
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         this.setCurrency();
-
-        this.categoryService.getCategories()
-            .subscribe( categories => {
-                this.campaignCategories = categories;
-                this.campaignCategories.forEach( campaignCategory => {
-                    this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
-                        if ( campaignCategory.value == selectedCampaignCategories.value ) {
-                            campaignCategory.checked = true;
-                        }
-                    })
-                });
-            } );
-
-        this.campaignTypes = campaignTypes;
-
-        this.campaignService.findCustomerCountries()
-            .subscribe( ( customerCountries: ItemGroup[] ) => {
-                this.countries = customerCountries;
-            },
-            error => {
-                this.isFailed = true;
-            } );
 
         this.route.queryParams.subscribe( params => {
             this.isLoading = true;
@@ -101,6 +82,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.searchedCampaignCategories = params['categories'];
             this.searchedCampaignTypes = params['campaignTypes'];
             this.searchedCountries = params['customerCountries'];
+            this.campaignSearchCondition = new CampaignSearchCondition( this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries );
 
             this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
             this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
@@ -113,14 +95,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.campaignCount = campaignCount;
                     this.createCampaignTabItems();
                     this.setCurrentTabCount( this.selectedTabName);
-                    this.updateTab();
                     this.isLoading = false;
                 },
                 error => {
                     this.isLoading = false;
                     this.isFailed = true;
                 });
-            this.search();
         });
     }
 
@@ -150,26 +130,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         ]
     }
 
-    onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
-        this.selectedCampaignCategories = selectedCampaignCategories;
-    }
-
-    onCampaignTypeChanged( selectedCampaignTypes: ItemGroup[] ) {
-        this.selectedCampaignTypes = selectedCampaignTypes;
-    }
-
-    onCountryChanged( selectedCountries: ItemGroup[] ) {
-        this.selectedCountries = selectedCountries;
-    }
-
-    search() {
-        this.searchedKeyword = this.keyword;
-        this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
-        this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
-        this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
-        this.navigateCampaignTab( [] );
-    }
-
     navigateCampaignTab( path: string[] ) {
         this.router.navigate( path, {
             queryParams: {
@@ -183,17 +143,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     transform( searchedItem: string ) {
         return searchedItem.split( apiParamValueSeparator ).map( element => new Item( '', element ) );
-    }
-
-    updateTab() {
-        this.route.params.subscribe( params => {
-            this.tab = params['tab'];
-            if ( this.tab ) {
-                if ( this.tab === campaignTabName.available ) {
-                    this.changeTab( campaignTabName.available );
-                }
-            }
-        } );
     }
 
     needReCentralAffiliatedTab() {

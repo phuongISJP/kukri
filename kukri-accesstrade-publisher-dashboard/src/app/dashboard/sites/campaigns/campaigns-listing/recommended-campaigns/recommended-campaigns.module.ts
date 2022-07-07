@@ -23,4 +23,4 @@ import { RecommendedCampaignsComponent } from './recommended-campaigns.component
   exports: [RecommendedCampaignsComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })
-export class CampaignsListingModule { }
+export class RecommendedCampaignsModule { }

@@ -907,12 +907,17 @@
   " tab on detail page." :" tab on detail page.",
   "Affiliate Links": "Affiliate Links",
   "more_in_category": "More in {{category_name}}",
+  "Your Custom List":"YOUR CUSTOM LIST",
   "Brand Bidding": "Brand Bidding",
   "Incentive Traffic": "Incentive Traffic",
 
   "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Do you accept all terms and conditions for the promotion of selected campaigns?",
   "Yes, I accept": "Yes, I accept",
+  "conversionWindow {}":"{{duration}} {{units}} after the affiliate link is clicked.",
+  "day(s)":"day(s)",
+  "hour(s)":"hour(s)",
+  "minute(s)":"minute(s)",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Sizes"

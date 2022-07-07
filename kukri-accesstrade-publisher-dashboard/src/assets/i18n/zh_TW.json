@@ -900,12 +900,17 @@
   " tab on detail page." :"”頁籤",
   "Affiliate Links": "推廣網址",
   "more_in_category": "更多{{category_name}}",
+  "Your Custom List":"您的訂製素材一覽表",
   "Brand Bidding": "包含商標名的關鍵字廣告競價",
   "Incentive Traffic": "返利網站",
 
   "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "您已詳細閱讀並同意所選品牌活動的推廣規範與限制了嗎？",
   "Yes, I accept": "是，我同意",
+  "conversionWindow {}":"點擊發生後{{duration}}{{units}}內",
+  "day(s)":"天",
+  "hour(s)":"小時",
+  "minute(s)":"分鐘",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "尺寸"

@@ -33,6 +33,11 @@ class MockPublisherAccountService {
 }
 
 class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return null;
+    };
+    removeItem( key: string ): void {
+    }
 }
 
 class MockSiteService {
@@ -58,7 +63,6 @@ class MockRouter {
 
 export class MockActivatedRoute {
     queryParams = { };
-    params: Observable<Params> = null;
 }
 
 class MockItemValuesPipe {
@@ -78,7 +82,7 @@ describe('CampaignsListingComponent', () => {
   const mockGoogleChartsService = new MockGoogleChartsService();
   const mockCategoryService = new MockCategoryService();
   const mockRouter = new MockRouter();
-  const mockActivatedRoute = new MockActivatedRoute();
+  const mockActivatedRoute = new MockActivatedRoute()
   const mockItemValuesPipe = new ItemValuesPipe();
 
   const searchedKeyword = "keyword";
@@ -142,31 +146,19 @@ describe('CampaignsListingComponent', () => {
           'customerCountries': searchedCustomerCountries
       }] );
 
-      underTest.searchedKeyword = searchedKeyword;
-      underTest.searchedCampaignCategories = searchedCategories;
-      underTest.searchedCampaignTypes = searchedCampaignTypes;
-      underTest.searchedCountries = searchedCustomerCountries;
-  
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-      spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
-      spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( campaignCategories ) );
-      spyOn( mockCampaignService, 'findCustomerCountries' ).and.returnValue( Observable.of( customerCountries ) );
-      spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended );
+      spyOn( underTest, 'getCurrentTab' ).and.returnValue( campaignTabName.recommended.toLowerCase() );
+      spyOn( underTest, 'selectedTabName' ).and.returnValue( campaignTabName.recommended );
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.of( campaignCount ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
-      spyOn( underTest, 'updateTab' ).and.stub();
-      spyOn( underTest, 'search' ).and.stub();
 
       // when
       underTest.ngOnInit();
 
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-      expect( underTest.campaignCategories ).toBe( campaignCategories );
-      expect( underTest.campaignTypes ).toBe( campaignTypes );
-      expect( underTest.countries ).toBe( customerCountries );
       expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
       expect( underTest.keyword ).toEqual( searchedKeyword );
       expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
@@ -174,7 +166,6 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
       expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
       expect( underTest.campaignCount ).toBe( campaignCount );
-      expect( underTest.search ).toHaveBeenCalled();
 
       expect( underTest.isLoading ).toBeFalsy();
       expect( underTest.isFailed ).toBeFalsy();
@@ -207,16 +198,12 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
-      spyOn( underTest, 'search' ).and.stub();
 
       // when
       underTest.ngOnInit();
 
       // then
       expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-      expect( underTest.campaignCategories ).toBe( campaignCategories );
-      expect( underTest.campaignTypes ).toBe( campaignTypes );
-      expect( underTest.countries ).toBe( customerCountries );
       expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
       expect( underTest.keyword ).toEqual( searchedKeyword );
       expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
@@ -225,7 +212,6 @@ describe('CampaignsListingComponent', () => {
       expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
       expect( underTest.createCampaignTabItems ).not.toHaveBeenCalled();
       expect( underTest.setCurrentTabCount ).not.toHaveBeenCalled();
-      expect( underTest.search ).toHaveBeenCalled();
 
       expect( underTest.isLoading ).toBeFalsy();
       expect( underTest.isFailed ).toBeTruthy();
@@ -242,24 +228,5 @@ describe('CampaignsListingComponent', () => {
 
       // then
       expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/recommended'] );
-  });
-
-  it( 'Method search SHOULD set searched fields and call navigateCampaignTab method WHEN called', () => {
-      // given
-      underTest.keyword = searchedKeyword;
-      underTest.selectedCampaignCategories = [new Item( 'AUTOMOTIVE', '0' ), new Item( 'E-COMMERCE', '1' )];
-      underTest.selectedCampaignTypes = [new Item( 'CPA', 'CPA' ), new Item( 'CPL', 'CPL' )];
-      underTest.selectedCountries = [new Item( 'Indonesia', 'IDN' ), new Item( 'Japan', 'JPN' )];
-      spyOn( underTest, 'navigateCampaignTab' ).and.stub();
-
-      // when
-      underTest.search();
-
-      // then
-      expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( [] );
-      expect( underTest.searchedKeyword ).toBe( searchedKeyword );
-      expect( underTest.searchedCampaignCategories ).toBe( searchedCategories );
-      expect( underTest.searchedCampaignTypes ).toBe( searchedCampaignTypes );
-      expect( underTest.searchedCountries ).toBe( searchedCustomerCountries );
   });
 });

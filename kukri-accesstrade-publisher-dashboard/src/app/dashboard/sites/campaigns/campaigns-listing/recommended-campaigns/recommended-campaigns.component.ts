@@ -49,6 +49,7 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
                     new CampaignGroup( campaignGroupName.TopCampaign, data[2] )
                 ];
 
+                this.recommendedCampaignsCount = data[0].length + data[1].length + data[2].length;
                 this.isFailed = false;
                 this.isLoading = false;
             },

@@ -23,4 +23,4 @@ import { TerminatedCampaignsComponent } from './terminated-campaigns.component';
   exports: [TerminatedCampaignsComponent],
   providers: [CampaignService, NgNavigatorShareService]
 })
-export class CampaignsListingModule { }
+export class TerminatedCampaignsModule { }

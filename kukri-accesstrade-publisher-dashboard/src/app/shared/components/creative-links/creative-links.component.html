@@ -22,8 +22,8 @@
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
   <div *ngIf="customCreative.affiliateLink" class="form-group clearfix">
-    <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium">{{"Affiliate Link" | translate}}</label>
-    <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium">{{"Quick Link" | translate}}</label>
+    <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Affiliate Link" | translate}}</label>
+    <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Quick Link" | translate}}</label>
     <div class="link-copy-wrapper">
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.affiliateLink}}</code></pre>
     </div>
@@ -47,7 +47,7 @@
     </div>
   </div>
   <div *ngIf="customCreative.imageLink" class="row form-group">
-    <label class="col-md-12 col-xs-12 link-name-medium">{{"Banner Link Code" | translate}}</label>
+    <label class="col-md-12 col-xs-12 link-name-medium ">{{"Banner Link Code" | translate}}</label>
     <div class="col-md-11 col-xs-11">
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.imageLink}}</code></pre>
     </div>
@@ -67,7 +67,7 @@
     <mat-vertical-stepper [linear]="false" #stepper>
       <div *ngIf="customCreative.trackingTemplate">
         <mat-step [completed]="true">
-          <ng-template matStepLabel>{{"Copy Tracking Template and add to Google Ads setting" | translate}}</ng-template>
+          <ng-template matStepLabel >{{"Copy Tracking Template and add to Google Ads setting" | translate}}</ng-template>
           <label class="col-md-12 col-xs-12 link-name-normal">{{"Tracking Template" | translate}}</label>
             <div class="col-md-11 col-xs-11">
               <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.trackingTemplate}}</code></pre>

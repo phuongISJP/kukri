@@ -12,7 +12,6 @@ export module rewardType {
 /**
  *  Campaign types
  */
-/*export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS']*/
 export const campaignTypes: ItemGroup[] =[
     new ItemGroup('CPC', 'CPC'),
     new ItemGroup('CPL', 'CPL'),
@@ -152,3 +151,5 @@ export const campaignTargetDeviceTypes: Item[] = [
     new Item( 'Android Tablet', 'REJECTED' ),
     new Item( 'iPad', 'REJECTED' )
 ];
+
+export const isSiteChange = 'isSiteChange';

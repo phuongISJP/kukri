@@ -57,6 +57,8 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     quickLink: QuickLink;
     textLinks: TextLink[];
 
+    recommendedCampaignsCount : number = 0;
+
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -66,7 +68,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         super( localStorageService );
     }
 
-    ngOnInit() { 
+    ngOnInit() {  
         this.siteId = this.siteService.getCurrentSiteId();
         this.route.queryParams.subscribe( params => {
             this.keyword = params['keyword'];
