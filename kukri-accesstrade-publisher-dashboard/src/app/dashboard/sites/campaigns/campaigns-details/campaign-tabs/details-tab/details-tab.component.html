@@ -86,22 +86,29 @@
   <div class="pd20 full-width">
     <div>
       <div class="reward-details-label text-font-bold">{{"Rewards" | translate}}</div>
-      <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0" >
+      <div *ngIf="campaign.defaultRewards && campaign.defaultRewards.length > 0" >
+        <pre
+          class="reward-list pre-wrapped text-font-normal roboto-font"
+          [class.expand]="showFullRewards"
+          [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
       </div>
       <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0 && campaign.isRewardsByCategoriesVisible">
       <br>
       <div class="reward-details-label text-font-bold">{{"Rewards by Categories" | translate}}</div>
-      <div>
-        <div [class.expand]="showFullRewards">
-          <pre
-          class="reward-list pre-wrapped text-font-normal roboto-font no-bullets sub-rewards"
-          [class.expand]="showFullRewards"
-          [innerHtml]="campaign.categoryRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
+        <div class="all-category-reawrd" [class.expand]="showFullRewards">
+          <div *ngFor="let categoryReward of campaign.categoryRewards">
+            <div>
+              <li style="list-style-type: disc">{{getMaxCategoryReward(categoryReward.maxReward, campaign.currency, currencyCode, ('Customer Type' | translate))}}</li>
+            </div>
+            <div>
+              <pre class="reward-list pre-wrapped text-font-normal roboto-font no-bullets category-reward"
+                [innerHtml]="categoryReward.allCategoryRewards | categoryRewards: campaign.currency: currencyCode"></pre>
+            </div>
+          </div>
         </div>
       </div>
-      </div>
       <div class="show-more-left text-font-normal">
-      <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 4 && campaign.isRewardsByCategoriesVisible" ><a href="javascript:;"
+      <div *ngIf="campaign.categoryRewards && allCategoryRewardsCount > 4 && campaign.isRewardsByCategoriesVisible" ><a href="javascript:;"
           (click)="showFullRewards = !showFullRewards">
           <div *ngIf="showFullRewards">{{"Show less" | translate}}</div>
           <div *ngIf="!showFullRewards">{{"Show More" | translate}}</div>
