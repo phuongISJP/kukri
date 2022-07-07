@@ -1,5 +1,7 @@
 import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
+import { ViewportScroller } from "@angular/common";
+import { HostListener } from "@angular/core";
 import {
     affiliationStatus,
     campaignDateFormat,
@@ -7,6 +9,7 @@ import {
 } from '../../../../shared/constants';
 import {
     Campaign,
+    CampaignCount,
     CampaignGroup,
     PopupConfiguration,
     QuickLink,
@@ -38,7 +41,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     applyingCampaignIds: number[] = [];
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
-    readonly breakLine: string = "<br/>";
 
     keyword: string;
     selectedCampaignCategories: string;
@@ -55,17 +57,25 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     campaignName : string;
     quickLink: QuickLink;
     textLinks: TextLink[];
+    isFetchingMoreCampaigns: boolean = false;
+    theLastScrollPosition: number = 0;
+    startIndex: number = 0;
+    readonly theNumberOfCampaignIsLoadedEveryTime = 18;
+    theTotalCampaignCount: number = 0;
+    campaignType: string = "";
+
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
                  protected creativeService : CreativeService,
-                 protected localStorageService: LocalStorageService ) {
+                 protected localStorageService: LocalStorageService,
+                 protected viewportScroller: ViewportScroller ) {
         super( localStorageService );
     }
 
-    ngOnInit() { 
+    ngOnInit() {
         this.siteId = this.siteService.getCurrentSiteId();
         this.route.queryParams.subscribe( params => {
             this.keyword = params['keyword'];
@@ -74,9 +84,24 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.selectedCountries = params['customerCountries'];
             this.selectedCampaigns = {};
             this.countSelectedCampaign = 0;
+            this.startIndex = 0;
+            this.campaigns = [];
             this.loadCampaigns();
+            this.countCampaignSummary();
         });
     };
+
+    countCampaignSummary() {
+
+        this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+            .subscribe(
+                ( campaignCount: CampaignCount ) => {
+                    this.theTotalCampaignCount = campaignCount[this.campaignType];
+                },
+                error => {
+                    this.isFailed = true;
+                } );
+    }
 
     loadCampaigns() { }
 
@@ -88,7 +113,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     displayCheckbox( affiliationStatus: string ) {
-        return affiliationStatus == this.affiliationStatus.unaffiliated 
+        return affiliationStatus == this.affiliationStatus.unaffiliated
                 || affiliationStatus == this.affiliationStatus.rejected
                 || this.selectedTabName == campaignTabName.available
                 || this.selectedTabName == campaignTabName.rejected
@@ -98,7 +123,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.applyingCampaignIds =
             Object.keys( this.selectedCampaigns ).filter( key => this.selectedCampaigns[key] )
                 .map( campaignId =>
-                    Number( campaignId ) 
+                    Number( campaignId )
                 );
         this.setPopupConfiguration();
     }
@@ -177,7 +202,32 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         );
     }
 
-    closeAffiliationLikUrls(){
+    closeAffiliationLikUrls() {
         this.isVisibleAffiliationLinkUrls = false;
+    }
+
+    @HostListener( 'window:scroll', [] )
+    onScroll() {
+        let currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
+        let pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
+
+        if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight ) && !this.isFetchingMoreCampaigns ) {
+            this.isFetchingMoreCampaigns = true;
+            this.loadCampaigns();
+        }
+
+        this.theLastScrollPosition = currentScrollPosition;
+    }
+
+    isScrolledToBottom( currentScrollPosition: number, pageHeight: number ) {
+        return this.isScrollingDown( currentScrollPosition ) && currentScrollPosition + 10 >= pageHeight;
+    }
+
+    isScrollingDown( currentScrollPosition: number ) {
+        return this.theLastScrollPosition < currentScrollPosition;
+    }
+
+    isCampaignStillAvailable() {
+        return this.startIndex < this.theTotalCampaignCount;
     }
 }

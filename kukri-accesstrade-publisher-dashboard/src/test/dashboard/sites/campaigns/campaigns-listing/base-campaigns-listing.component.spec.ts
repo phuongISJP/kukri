@@ -1,5 +1,6 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ViewportScroller } from "@angular/common";
 import { Observable, of, throwError } from 'rxjs';
 import {
     BaseCampaignsListingComponent,
@@ -60,7 +61,6 @@ describe('BaseCampaignsListingComponent', () => {
 
     const campaignId = 15;
     const campaignName = "Test campaign";
-    const expectedCampaigns: Campaign[] = [ new Campaign( campaignId, campaignName ) ];
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -75,17 +75,18 @@ describe('BaseCampaignsListingComponent', () => {
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
-          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
+          viewportScroller: ViewportScroller ) => {
             underTest = new BaseCampaignsListingComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService );
+                creativeService, localStorageService, viewportScroller );
         }
     ) );
 
@@ -101,11 +102,14 @@ describe('BaseCampaignsListingComponent', () => {
 
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
         spyOn( underTest, 'loadCampaigns' ).and.stub();
+        spyOn( underTest, 'countCampaignSummary' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect( underTest.startIndex ).toBe( 0 );
+        expect( underTest.campaigns.length ).toBe( 0 );
         expect( underTest.siteId ).toBe( currentSiteId );
         expect( underTest.keyword ).toBe( searchedKeyword );
         expect( underTest.selectedCampaignCategories ).toBe( searchedCategories );
@@ -114,6 +118,7 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.selectedCampaigns ).toEqual( {} );
         expect( underTest.countSelectedCampaign ).toBe( 0 );
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
+        expect( underTest.countCampaignSummary ).toHaveBeenCalled();
     });
 
     it( 'Method countSelectedCheckBox SHOULD set correct values WHEN displayCheckbox is true', () => {
@@ -304,8 +309,8 @@ describe('BaseCampaignsListingComponent', () => {
 
         // then
         expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
-        expect( underTest.campaignId ).toBeUndefined()
-        expect( underTest.campaignName ).toBeUndefined()
+        expect( underTest.campaignId ).toBeUndefined();
+        expect( underTest.campaignName ).toBeUndefined();
         expect( underTest.quickLink ).toBeUndefined();
         expect( underTest.textLinks ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();

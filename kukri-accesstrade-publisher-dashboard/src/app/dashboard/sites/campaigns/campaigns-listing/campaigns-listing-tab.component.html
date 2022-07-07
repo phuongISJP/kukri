@@ -156,8 +156,15 @@
         </div>
     </div>
 </div>
+<div class="row">
+    <div class="col-xs-12">
+        <loader [isLoaderVisible]="isLoading" [relativePosition]="isFetchingMoreCampaigns" ></loader>
+    </div>
+</div>
+<div *ngIf="!isCampaignStillAvailable() && startIndex > theNumberOfCampaignIsLoadedEveryTime" class="pd15">
+    {{"No more campaign to load!" | translate}}
+</div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
-<loader [isLoaderVisible]="isLoading"></loader>
 <at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"></tutorial-overlay>

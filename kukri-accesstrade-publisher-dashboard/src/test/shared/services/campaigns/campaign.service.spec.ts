@@ -1,9 +1,9 @@
-import { TestBed, inject } from '@angular/core/testing';
-import { ItemGroup, Checkbox, Item, Campaign, BrandBidding } from '../../../../app/shared/models';
+import { inject, TestBed } from '@angular/core/testing';
+import { BrandBidding, Campaign, Item, ItemGroup } from '../../../../app/shared/models';
 import { CheckboxNamesPipe, ItemValuesPipe } from '../../../../app/shared/pipes';
 import { ApiService, CampaignService } from '../../../../app/shared/services';
 import { Assert } from '../../../assert';
-import { of, Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -306,12 +306,14 @@ describe( 'CampaignService Test', () => {
         const siteId = 1;
 
         const expected: Campaign[] = [new Campaign( 1, 'test' )];
-        const url: string = '/v1/publishers/me/sites/1/campaigns/unaffiliated?limit=1000&page=1';
+        const startIndex = 0;
+        const size = 18;
+        const url: string = '/v1/publishers/me/sites/1/campaigns/unaffiliated?page=1&limit=18';
         spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
-        spyOn( underTest, 'createListCampaignParameter' ).and.returnValue( '' );
+        spyOn( underTest, 'createListCampaignParameter' ).and.callThrough();
 
         // when
-        const actual = underTest.listUnaffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries );
+        const actual = underTest.listUnaffiliatedCampaigns( siteId, keyword, selectedCampaignCategories, selectedCampaignTypes, selectedCountries, startIndex, size );
 
         // then
         expect( mockApiService.getData ).toHaveBeenCalledWith( url );

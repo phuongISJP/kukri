@@ -904,6 +904,7 @@
   "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "您已詳細閱讀並同意所選品牌活動的推廣規範與限制了嗎？",
   "Yes, I accept": "是，我同意",
+  "No more campaign to load!" : "沒有更多的廣告推廣啦！",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "尺寸"

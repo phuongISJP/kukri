@@ -1,4 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
+import { ViewportScroller } from "@angular/common";
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import {
@@ -62,30 +63,30 @@ describe('AvailableCampaignsComponent', () => {
             });
         });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
-          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
+          viewportScroller: ViewportScroller ) => {
             underTest = new AvailableCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService );
+                creativeService, localStorageService, viewportScroller );
         }
     ) );
 
     it( 'Method loadCampaigns SHOULD call correct methods and set values WHEN API call is successful', () => {
         // given
-        let campaigns:any = {};
-        campaigns.content = expectedCampaigns;
-        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+        spyOn( mockCampaignService, 'listUnaffiliatedCampaigns' ).and.returnValue( Observable.of( expectedCampaigns ) );
 
         // when
         underTest.loadCampaigns();
 
         // then
+        expect( underTest.campaigns.length).toBe(1);
         expect( underTest.campaigns ).toEqual( expectedCampaigns );
         expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.available );
@@ -104,6 +105,8 @@ describe('AvailableCampaignsComponent', () => {
         underTest.loadCampaigns();
 
         // then
+        expect( underTest.startIndex).toBe(0);
+        expect( underTest.campaigns.length).toBe(0);
         expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.available );
         expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.available );

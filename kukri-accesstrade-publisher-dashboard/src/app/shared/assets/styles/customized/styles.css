@@ -166,6 +166,13 @@
     background-color: rgba(0, 0, 0, 0.3);
     z-index: 9999;
 }
+
+.loader.relative {
+    position: relative;
+    height: 50px;
+    background: transparent;
+}
+
 .loader .message {
     text-align: center;
     display: inline-block;
