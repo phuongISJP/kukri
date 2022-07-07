@@ -1,13 +1,13 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
-import { Campaign, Item, ItemGroup, BrandBidding } from 'src/app/shared/models';
+import { Campaign, Item, ItemGroup } from 'src/app/shared/models';
 import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
 import { TranslateService } from '@ngx-translate/core';
 
 class MockCampaignService {
-    getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {
+    isBrandBiddingKeywordsAllowedBy( campaignId: number ): Observable<boolean> {
         return null;
     }
 }
@@ -273,33 +273,46 @@ describe( 'DetailsTabComponent Test', () => {
         //given
         underTest.campaign = campaign;
         underTest.campaign.campaignStatus = 'TERMINATED';
-        const brandBidding: BrandBidding = new BrandBidding( ['keyword'] );
-        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.of( brandBidding ) );
+        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.stub();
 
         // when
         underTest.setBrandBiddingDetection();
 
         // then
-        expect( mockCampaignService.getBrandBiddingKeywordsBy ).not.toHaveBeenCalled();
+        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).not.toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isShowBrandBiddingDetection ).toBeFalsy();
     });
 
-    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated', () => {
+    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated and is brand bidding keywords allowed', () => {
         //given
         underTest.campaign = campaign;
         underTest.campaign.campaignStatus = 'RUNNING';
-        const brandBidding: BrandBidding = new BrandBidding( ['keyword'] );
-        spyOn( mockCampaignService, 'getBrandBiddingKeywordsBy' ).and.returnValue( Observable.of( brandBidding ) );
+        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.setBrandBiddingDetection();
 
         // then
-        expect( mockCampaignService.getBrandBiddingKeywordsBy ).toHaveBeenCalled();
+        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).toHaveBeenCalled();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isShowBrandBiddingDetection ).toBeTruthy();
         assertValues( underTest.brandBiddingDetection, 'Brand Bidding', rejected );
+    });
+
+    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated and is not brand bidding keywords allowed', () => {
+        //given
+        underTest.campaign = campaign;
+        underTest.campaign.campaignStatus = 'RUNNING';
+        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.returnValue( Observable.of( false ) );
+
+        // when
+        underTest.setBrandBiddingDetection();
+
+        // then
+        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isShowBrandBiddingDetection ).toBeFalsy();
     });
 
     it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {
