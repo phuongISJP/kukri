@@ -15,9 +15,9 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
     styleUrls: ['./../campaigns-listing.component.css']
 } )
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
-    navIsFixed: boolean = false;
-    position: number = 0;
-
+    // navIsFixed: boolean = false;
+    // position: number = 0;
+    // lastScrollTop = 0;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -27,11 +27,11 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
         super( campaignService, siteService, route, router,creativeService,localStorageService );
     }
 
-    @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
+    // @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
 
-    ngAfterViewInit() {
-        this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
-    }
+    // ngAfterViewInit() {
+    //     this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+    // }
 
     loadCampaigns() {
         this.isLoading = true;
@@ -52,14 +52,15 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
             } );
     }
 
-    @HostListener("window:scroll", [])
-    onWindowScroll() {
-        if ((document.body.scrollTop > this.position)) {
-            this.navIsFixed = true;
-            document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tabs-to-top');
-        } else {
-            this.navIsFixed = false;
-            document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tabs-to-top');
-        }
-    }
+    // @HostListener("window:scroll", [])
+    // onWindowScroll() {
+    //     if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
+    //         this.navIsFixed = true;
+    //         document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tabs-to-top');
+    //     } else {
+    //         this.navIsFixed = false;
+    //         document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tabs-to-top');
+    //     }
+    //     this.lastScrollTop = document.body.scrollTop;
+    // }
 }

@@ -1,4 +1,4 @@
-<div class="col-md-12" [ngClass]="{'scroll-tab-to-top-msg': navIsFixed}"  #tabMessage>
+<div class="col-md-12  panel-campaign-tab">
     <div class="panel pd10" *ngIf="!isLoading">
         <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">

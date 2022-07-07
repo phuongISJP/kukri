@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import {
     apiParamValueSeparator,
@@ -19,6 +19,7 @@ import {
 } from '../../services';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ItemValuesPipe } from '../../pipes';
+import { EventEmitter } from 'protractor';
 
 @Component({
   selector: 'app-campaigns-search',
@@ -29,6 +30,7 @@ export class CampaignsSearchComponent {
 
     @Input() tab: string;
     @Input() campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
+    @Output() isExpanded = new EventEmitter<boolean>();
 
     keyword: string;
     isLoading: boolean;
@@ -161,5 +163,10 @@ export class CampaignsSearchComponent {
 
     transform( searchedItem: string ) {
         return searchedItem.split( apiParamValueSeparator ).map( element => new Item( '', element ) );
+    }
+
+    showHideSearchCondition(){
+        this.isSearchingConditionExpanded = ! this.isSearchingConditionExpanded;
+        this.isExpanded.emit(this.isSearchingConditionExpanded);
     }
 }

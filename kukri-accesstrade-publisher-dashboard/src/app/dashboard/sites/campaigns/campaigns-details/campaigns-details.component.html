@@ -1,6 +1,6 @@
 <div *ngIf="!isLoading && !isFailed">
   <div class="hidden-xs">
-    <app-campaigns-search [tab]="originTab" [campaignSearchCondition]="campaignSearchCondition"></app-campaigns-search>
+    <app-campaigns-search [tab]="originTab" [campaignSearchCondition]="campaignSearchCondition" (isExpaned)="activeCampaignSearch($event)"></app-campaigns-search>
   </div>
   <div *ngIf="!isCreativeVisible && originTab" class="visible-xs">
     <div class="back-to-block display-flex">
