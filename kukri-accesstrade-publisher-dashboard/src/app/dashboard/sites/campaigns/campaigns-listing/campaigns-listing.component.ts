@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import {
     apiParamValueSeparator,
@@ -52,6 +52,9 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     tab: string;
     campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
+    navIsFixed: boolean = false;
+    position: number = 0;
+    lastScrollTop = 0;
 
     constructor(
         private campaignService: CampaignService,
@@ -160,5 +163,28 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             return `right-${locale}`;
         }
         return '';
+    }
+    @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
+    ngAfterViewInit() {
+        this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+    }
+
+    @HostListener("window:scroll", [])
+    onWindowScroll() {
+        if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
+            this.navIsFixed = true;
+            document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tab-to-top-msg');
+        } else {
+            this.navIsFixed = false;
+            document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tab-to-top-msg');
+        }
+        this.lastScrollTop = document.body.scrollTop;
+    }
+
+    activeCampaignSearch(isExpanded: boolean) {
+        this.isSearchingConditionExpanded = isExpanded;
+        setTimeout(() => {
+            this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+        }, 100)
     }
 }

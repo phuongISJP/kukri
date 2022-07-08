@@ -15,7 +15,6 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
     styleUrls: ['./../campaigns-listing.component.css']
 } )
 export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
-
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -31,7 +30,6 @@ export class AvailableCampaignsComponent extends BaseCampaignsListingComponent {
         this.selectedTabName = campaignTabName.available;
         this.campaignTabDescription = campaignTabDescription.available;
 
-        
         this.campaignService.listUnaffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe( campaigns => {
                 this.campaigns = campaigns.content;
