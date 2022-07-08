@@ -81,11 +81,12 @@ describe( 'ApiService Test', () => {
 
     it( 'Method handleError SHOULD throw response WHEN given error', () => {
         // given
+        const correlationId = 'correlationId';
         const error = new Error();
         error.stack = 'stack';
 
         // when
-        const actual = underTest.handleError( error );
+        const actual = underTest.handleError( error, correlationId );
 
         // then
         actual.subscribe(

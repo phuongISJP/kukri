@@ -10,7 +10,6 @@ import {
 import { StringService } from './string.service';
 import { MomentService } from './moment.service';
 import { env } from '../../../../environments/environment';
-import * as uuid from 'uuid';
 
 @Injectable()
 export class JwtService {
@@ -42,10 +41,11 @@ export class JwtService {
 
     /**
      * Generate request options with auth info by a secret key.
-     * @param {string} A secret key string.
+     * @param {string} correlationId
+     *          ID for tracking log
      * @return {Observable<any>} Request options.
      */
-    generateRequestOptions(): Observable<any> {
+    generateRequestOptions(correlationId: string): Observable<any> {
         return from(
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
@@ -54,7 +54,7 @@ export class JwtService {
                         'Authorization': 'Bearer ' + token,
                         'Content-Type': apiRequestHeader.contentType,
                         'X-ACCESSTRADE-USER-TYPE': 'publisher',
-                        'X-Correlation-ID': uuid.v4()
+                        'X-Correlation-ID': correlationId
                     });
                     return { headers: headerList, observe: 'response' };
                 })
@@ -63,10 +63,11 @@ export class JwtService {
 
     /**
      * Generate request options with auth info by a secret key without content type
-     * @param {string} A secret key string.
+     * @param {string} correlationId
+     *          ID for tracking log
      * @return {Observable<any>} Request options.
      */
-    generateAuthorizationHeader(): Observable<any> {
+    generateAuthorizationHeader(correlationId: string): Observable<any> {
         return from(
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
@@ -74,7 +75,7 @@ export class JwtService {
                     return new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
                         'X-ACCESSTRADE-USER-TYPE': 'publisher',
-                        'X-Correlation-ID': uuid.v4()
+                        'X-Correlation-ID': correlationId
                     });
                 })
         );
