@@ -1,6 +1,6 @@
 <div class="col-md-12  panel-campaign-tab">
-    <div class="panel pd10" *ngIf="!isLoading">
-        <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
+    <div class="panel pd10" *ngIf="!isLoading" style="height: 60px">
+        <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
             <div class="label-inline-block pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
             <button class="btn btn-success" type="button" (click)="confirmApplications()">{{"Apply All" | translate}}</button>
