@@ -233,3 +233,7 @@ ul li a:hover {
     border-bottom: 1px solid #EEEEEE;
     height: 60px;
 }
+
+.h60px {
+    height: 60px;
+}
