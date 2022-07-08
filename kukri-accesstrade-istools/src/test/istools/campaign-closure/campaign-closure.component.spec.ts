@@ -18,12 +18,19 @@ import { CampaignClosureService } from 'src/app/shared/services/campaign-closure
 import { campaignClosureStatus, lastMonth, statusToChanges } from 'src/app/shared/constants/campaign-closure';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { MatDialog } from '@angular/material';
+import * as moment from 'moment';
 
 class MockMomentService {
     getMonthToday(): string {
         return '';
     }
     getMonthMonthsBefore(): string {
+        return '';
+    }
+    getMomentDate(): moment.Moment {
+        return null;
+    }
+    getDateToday(): string {
         return '';
     }
 };

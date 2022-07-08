@@ -35,6 +35,7 @@ import { CampaignClosureService } from 'src/app/shared/services/campaign-closure
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { ValidatingActionComponent } from './validating-action/validating-action.component';
 import { MatDialog } from '@angular/material';
+import * as moment from 'moment';
 
 @Component({
     selector: 'app-campaign-closure',
@@ -502,5 +503,11 @@ export class CampaignClosureComponent implements OnInit {
                 this.searchBy(result.campaignId);
             }
         });
+    }
+
+    private isSameOrAfter( closedFrom: string ): boolean {
+        const today = this.momentService.getMomentDate(this.momentService.getDateToday());
+        const from = this.momentService.getMomentDate( closedFrom.split(" ")[0] );
+        return from.isSameOrAfter(today);
     }
 }
