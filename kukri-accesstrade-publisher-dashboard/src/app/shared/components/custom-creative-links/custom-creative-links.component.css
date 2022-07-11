@@ -98,15 +98,15 @@
     padding-left: 10px;
 }
 
-.custom-list-lable{
+.custom-list-label {
     display: inline-block;
-    padding-top: 10px; 
+    padding-top: 10px;
 }
 
 .caret-toggle::after {
-    top : 70%;
+    top: 70%;
 }
 
-.pd0{
+.pd0 {
     padding: 0;
 }
