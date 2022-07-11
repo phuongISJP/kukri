@@ -7,7 +7,7 @@
         </div>
     </div>
 </div>
-<div *ngIf="!isLoading && hasMultipleCampaignGroup">
+<div *ngIf="hasMultipleCampaignGroup">
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
         <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">
             <h4 class="mb5">{{campaignsGroup.name | translate}}</h4>
@@ -90,7 +90,7 @@
         </div>
     </div>
 </div>
-<div *ngIf="!isLoading && !hasMultipleCampaignGroup">
+<div *ngIf="!hasMultipleCampaignGroup">
     <div class="col-xs-12 mt10 control-label">
         <div *ngFor="let campaign of campaigns; let first = first">
             <div class="col-md-2 col-xs-6 campaign-card">
@@ -155,13 +155,20 @@
         </div>
     </div>
 </div>
+<div class="row">
+    <div class="col-xs-12">
+        <loader [isLoaderVisible]="isLoading" [relativePosition]="isFetchingMoreCampaigns" ></loader>
+    </div>
+</div>
+<div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
+    {{"No more campaign to load!" | translate}}
+</div>
 <div *ngIf="!isLoading && hasMultipleCampaignGroup && recommendedCampaignsCount == 0" class="col-md-12 mt10">
     <div class="panel pd10 mh-100px">
         {{"No campaigns found at the moment." | translate}}
     </div>
 </div>
 <at-popup [popupConfiguration]="popupConfiguration" (confirmPopup)="confirmPopup($event)" [isVisible]="isVisibleConfirmPopup"></at-popup>
-<loader [isLoaderVisible]="isLoading"></loader>
 <at-affiliation-link-urls [quickLink]="quickLink" [textLinks]="textLinks" [campaignId]="campaignId" [campaignName]="campaignName" [isVisibleAffiliationLinkUrls]="isVisibleAffiliationLinkUrls" (closeAffiliationLikUrls)="closeAffiliationLikUrls()"></at-affiliation-link-urls>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapLogo]"></tutorial-overlay>
 <tutorial-overlay id="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliatedCampaignLogo]"></tutorial-overlay>

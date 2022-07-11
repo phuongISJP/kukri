@@ -1,4 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
+import { ViewportScroller } from "@angular/common";
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import {
@@ -62,17 +63,18 @@ describe('TerminatedCampaignsComponent', () => {
         });
     });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
-          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
+          viewportScroller: ViewportScroller ) => {
             underTest = new TerminatedCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService );
+                creativeService, localStorageService, viewportScroller );
         }
     ) );
 
@@ -84,6 +86,7 @@ describe('TerminatedCampaignsComponent', () => {
         underTest.loadCampaigns();
 
         // then
+        expect( underTest.startIndex).toBe(1);
         expect( underTest.campaigns ).toEqual( expectedCampaigns );
         expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.terminated );
@@ -102,6 +105,7 @@ describe('TerminatedCampaignsComponent', () => {
         underTest.loadCampaigns();
 
         // then
+        expect( underTest.startIndex).toBe(0);
         expect( underTest.hasMultipleCampaignGroup ).toBeFalsy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.terminated );
         expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.terminated );

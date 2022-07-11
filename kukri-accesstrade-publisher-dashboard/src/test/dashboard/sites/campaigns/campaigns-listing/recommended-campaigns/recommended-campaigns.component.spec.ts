@@ -1,4 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
+import { ViewportScroller } from "@angular/common";
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable } from 'rxjs';
 import {
@@ -70,17 +71,18 @@ describe('RecommendedCampaignsComponent', () => {
             });
         });
 
-    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService],
+    beforeEach( inject( [CampaignService, SiteService, ActivatedRoute, Router, CreativeService, LocalStorageService, ViewportScroller],
         ( campaignService: CampaignService,
           siteService: SiteService,
           activatedRoute: ActivatedRoute,
-          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService ) => {
+          router: Router, creativeService: CreativeService, localStorageService: LocalStorageService,
+          viewportScroller: ViewportScroller ) => {
             underTest = new RecommendedCampaignsComponent(
                 campaignService,
                 siteService,
                 activatedRoute,
                 router,
-                creativeService, localStorageService );
+                creativeService, localStorageService, viewportScroller );
         }
     ) );
 
@@ -94,6 +96,7 @@ describe('RecommendedCampaignsComponent', () => {
         underTest.loadCampaigns();
 
         // then
+        expect( underTest.campaigns.length).toBe(0);
         expect( underTest.recommendedCampaigns ).toEqual( [
             new CampaignGroup( campaignGroupName.featureCampaign, expectedCampaigns ),
             new CampaignGroup( campaignGroupName.fastestCampaign, expectedCampaigns ),
@@ -118,6 +121,7 @@ describe('RecommendedCampaignsComponent', () => {
         underTest.loadCampaigns();
 
         // then
+        expect( underTest.startIndex).toBe(0);
         expect( underTest.hasMultipleCampaignGroup ).toBeTruthy();
         expect( underTest.selectedTabName ).toBe( campaignTabName.recommended );
         expect( underTest.campaignTabDescription ).toBe( campaignTabDescription.available );

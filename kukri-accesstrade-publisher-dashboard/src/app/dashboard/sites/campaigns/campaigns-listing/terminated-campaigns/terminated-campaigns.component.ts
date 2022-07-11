@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ViewportScroller } from "@angular/common";
 import {
     CampaignService,
     CreativeService,
@@ -16,13 +17,20 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 } )
 export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent {
 
+    campaignType: string = "terminatedCampaignCount";
+
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
                  protected creativeService : CreativeService,
-                 protected localStorageService: LocalStorageService ) {
-        super( campaignService, siteService, route, router,creativeService,localStorageService );
+                 protected localStorageService: LocalStorageService,
+                 protected viewportScroller: ViewportScroller ) {
+        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );
+    }
+
+    ngOnInit() {
+        super.ngOnInit();
     }
 
     loadCampaigns() {
@@ -32,16 +40,19 @@ export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent 
         this.campaignTabDescription = campaignTabDescription.terminated;
 
         
-        this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+        this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
-                this.campaigns = campaigns;
+                this.campaigns = this.campaigns.concat( campaigns );
 
                 this.isFailed = false;
                 this.isLoading = false;
+                this.isFetchingMoreCampaigns = false;
+                this.startIndex += campaigns.length;
             },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
+                this.isFetchingMoreCampaigns = false;
             } );
     }
 

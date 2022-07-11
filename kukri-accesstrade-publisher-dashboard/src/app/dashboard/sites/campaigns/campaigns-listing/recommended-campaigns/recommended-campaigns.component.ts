@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { ViewportScroller } from "@angular/common";
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     CampaignService,
@@ -22,13 +23,16 @@ import { BaseCampaignsListingComponent } from "../base-campaigns-listing.compone
 } )
 export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent {
 
+    campaignType: string = "unaffiliatedCampaignCount";
+
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
                  protected router: Router,
                  protected creativeService : CreativeService,
-                 protected localStorageService: LocalStorageService ) {
-        super( campaignService, siteService, route, router,creativeService,localStorageService );
+                 protected localStorageService: LocalStorageService,
+                 protected viewportScroller: ViewportScroller ) {
+        super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );
     }
 
     loadCampaigns() {
@@ -66,5 +70,9 @@ export class RecommendedCampaignsComponent extends BaseCampaignsListingComponent
 
     isForTutorial( groupName: string, first: boolean ) {
         return groupName == campaignGroupName.featureCampaign && first;
+    }
+
+    isCampaignStillAvailable() {
+        return false;
     }
 }
