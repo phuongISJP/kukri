@@ -910,7 +910,7 @@
   "PaginationMessage {}": "全{{totalCreativeCount}}件中{{creativeStartIndex}}件から{{creativeEndIndex}}件までを表示",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "選択したキャンペーンの全ての広告掲載条件を読み、それらに同意しますか？",
   "Yes, I accept": "はい、同意します",
-  "No more campaign to load!" : "以上はすべてのキャンペーンでした！",
+  "No more campaign to load!" : "これ以上のキャンペーンはありません。",
   "conversionWindow {}":"クリック発生後{{duration}}{{units}}以内",
   "day(s)":"日",
   "hour(s)":"時間",

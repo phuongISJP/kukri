@@ -40,7 +40,7 @@ export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent 
         this.campaignTabDescription = campaignTabDescription.terminated;
 
         
-        this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.theNumberOfCampaignIsLoadedEveryTime )
+        this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
 

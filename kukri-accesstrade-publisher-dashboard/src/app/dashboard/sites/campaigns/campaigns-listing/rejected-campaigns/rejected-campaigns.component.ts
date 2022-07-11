@@ -36,7 +36,7 @@ export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
         this.campaignTabDescription = campaignTabDescription.rejected;
 
         
-        this.campaignService.listRejectedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.theNumberOfCampaignIsLoadedEveryTime )
+        this.campaignService.listRejectedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
 

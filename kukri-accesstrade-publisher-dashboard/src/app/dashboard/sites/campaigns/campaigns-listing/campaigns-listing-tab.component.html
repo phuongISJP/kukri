@@ -160,7 +160,7 @@
         <loader [isLoaderVisible]="isLoading" [relativePosition]="isFetchingMoreCampaigns" ></loader>
     </div>
 </div>
-<div *ngIf="!isCampaignStillAvailable() && startIndex > theNumberOfCampaignIsLoadedEveryTime" class="pd15">
+<div *ngIf="!isCampaignStillAvailable() && startIndex > loadMoreCampaignCount" class="pd15">
     {{"No more campaign to load!" | translate}}
 </div>
 <div *ngIf="!isLoading && hasMultipleCampaignGroup && recommendedCampaignsCount == 0" class="col-md-12 mt10">

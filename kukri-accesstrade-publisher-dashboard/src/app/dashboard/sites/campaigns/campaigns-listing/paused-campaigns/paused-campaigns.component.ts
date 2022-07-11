@@ -35,7 +35,7 @@ export class PausedCampaignsComponent extends BaseCampaignsListingComponent {
         this.selectedTabName = campaignTabName.paused;
         this.campaignTabDescription = campaignTabDescription.paused;
 
-        this.campaignService.listPausedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.theNumberOfCampaignIsLoadedEveryTime )
+        this.campaignService.listPausedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
 

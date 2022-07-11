@@ -35,7 +35,7 @@ export class AffiliatedCampaignsComponent extends BaseCampaignsListingComponent 
         this.selectedTabName = campaignTabName.affiliated;
         this.campaignTabDescription = campaignTabDescription.affiliated;
 
-        this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.theNumberOfCampaignIsLoadedEveryTime )
+        this.campaignService.listAffiliatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
 

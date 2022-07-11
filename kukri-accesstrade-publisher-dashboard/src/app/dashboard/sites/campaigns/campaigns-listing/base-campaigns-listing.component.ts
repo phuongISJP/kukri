@@ -41,7 +41,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     applyingCampaignIds: number[] = [];
     popupConfiguration = new PopupConfiguration();
     isVisibleConfirmPopup: boolean = false;
-    readonly breakLine: string = "<br/>";
     readonly noImagePath = 'assets/images/no-image.png';
 
     keyword: string;
@@ -60,12 +59,11 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     quickLink: QuickLink;
     textLinks: TextLink[];
     isFetchingMoreCampaigns: boolean = false;
-    theLastScrollPosition: number = 0;
+    lastScrollPosition: number = 0;
     startIndex: number = 0;
-    readonly theNumberOfCampaignIsLoadedEveryTime = 18;
-    theTotalCampaignCount: number = 0;
+    readonly loadMoreCampaignCount = 18;
+    totalCampaignCount: number = 0;
     campaignType: string = "";
-
 
     recommendedCampaignsCount : number = 0;
 
@@ -99,7 +97,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
-                    this.theTotalCampaignCount = campaignCount[this.campaignType];
+                    this.totalCampaignCount = campaignCount[this.campaignType];
                 },
                 error => {
                     this.isFailed = true;
@@ -219,7 +217,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.loadCampaigns();
         }
 
-        this.theLastScrollPosition = currentScrollPosition;
+        this.lastScrollPosition = currentScrollPosition;
     }
 
     isScrolledToBottom( currentScrollPosition: number, pageHeight: number ) {
@@ -227,10 +225,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     isScrollingDown( currentScrollPosition: number ) {
-        return this.theLastScrollPosition < currentScrollPosition;
+        return this.lastScrollPosition < currentScrollPosition;
     }
 
     isCampaignStillAvailable() {
-        return this.startIndex < this.theTotalCampaignCount;
+        return this.startIndex < this.totalCampaignCount;
     }
 }
