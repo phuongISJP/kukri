@@ -233,6 +233,17 @@ u {
      color: #777777;
 }
 
+.category-reward {
+    overflow: hidden;
+    padding-left: 20px;
+     color: #777777;
+}
+
+.all-category-reawrd {
+    overflow: hidden;
+    height: 80px;
+}
+
 .expand {
   overflow: visible;
   height: auto;

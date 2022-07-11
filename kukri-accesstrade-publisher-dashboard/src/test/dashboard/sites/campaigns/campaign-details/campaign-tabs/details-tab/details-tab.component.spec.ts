@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable } from 'rxjs/Observable';
 import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
-import { Campaign, Item, ItemGroup } from 'src/app/shared/models';
+import { Campaign, CategoryReward, Item, ItemGroup, Reward } from 'src/app/shared/models';
 import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
 import { Assert } from 'src/test/assert';
 import { TranslateService } from '@ngx-translate/core';
@@ -327,7 +327,7 @@ describe( 'DetailsTabComponent Test', () => {
     });
 
     it( 'Method localizeConversionWindow SHOULD call and set correct localized value WHEN conversion window is not empty', () => {
-        //given
+        // given
         const conversionWindow = "12 day(s) after affiliation link clicked.";
         const expected = "クリック発生後12日以内";
         spyOn( mockLocalizationService, 'localize' ).and.returnValue( '日' );
@@ -340,6 +340,50 @@ describe( 'DetailsTabComponent Test', () => {
         expect( underTest.localizedConversionWindow ).toBe( "クリック発生後12日以内" );
         expect( mockLocalizationService.localize ).toHaveBeenCalledWith('day(s)');
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalled();
+    });
+
+    it( 'Method countCategoryRewards SHOULD set correct category rewards count WHEN called', () => {
+        // given
+        const reward1: Reward = new Reward( 'c1', 'reward1', 11, 111, 'type', 'customerType1', 'customerTypeName1', true );
+        const reward2: Reward = new Reward( 'c2', 'reward2', 12, 112, 'type', 'customerType2', 'customerTypeName2', true );
+        const allCategoryRewards1: Reward[] = [ reward1, reward2 ];
+        const categoryReward1: CategoryReward = new CategoryReward( null, allCategoryRewards1 );
+
+        const reward3: Reward = new Reward( 'c3', 'reward1', 13, 113, 'type', 'customerType3', 'customerTypeName3', true );
+        const allCategoryRewards2: Reward[] = [ reward3 ];
+        const categoryReward2: CategoryReward = new CategoryReward( null, allCategoryRewards2 );
+
+        const categoryRewards: CategoryReward[] = [ categoryReward1, categoryReward2 ];
+        underTest.campaign = campaign;
+        underTest.campaign.categoryRewards = categoryRewards;
+
+        // when
+        underTest.countCategoryRewards();
+
+        // then
+        expect( underTest.allCategoryRewardsCount ).toBe( 5 );
+    });
+
+    it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is empty and isAllSameRewardAmount is true and rewardType is not cpaSales and rewardByPublisherCurrency is not null', () => {
+        // given
+        const reward: Reward = new Reward( 'c1', 'reward1', 11, 111, 'CPA_FIXED', '', '', true );
+
+        // when
+        const actual = underTest.getMaxCategoryReward ( reward, 'IDR', 'SGD', 'Customer Type' );
+
+        // then
+        expect( actual ).toBe( 'Customer Type: Default - Sales (111 SGD)' );
+    });
+
+    it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
+        // given
+        const reward: Reward = new Reward( 'c2', 'reward2', 2.2, 222, 'CPA_SALES', 'new', 'new', false );
+
+        // when
+        const actual = underTest.getMaxCategoryReward ( reward, 'IDR', 'SGD', 'Customer Type1' );
+
+        // then
+        expect( actual ).toBe( 'Customer Type1: new - Sales (~2.2%)' );
     });
 
     function assertValues( item: Item, name?: string, value?: number | string ) {
