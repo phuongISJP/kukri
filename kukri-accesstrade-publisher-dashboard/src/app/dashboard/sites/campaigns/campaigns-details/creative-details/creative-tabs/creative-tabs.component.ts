@@ -1,4 +1,4 @@
-import { Component, Input, ViewEncapsulation } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import {
     CreativeLinks,
     CustomCreative,
@@ -9,8 +9,7 @@ import { creativeType } from '../../../../../../shared/constants';
 @Component( {
     selector: 'app-creative-tabs',
     templateUrl: './creative-tabs.component.html',
-    styleUrls: ['./creative-tabs.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./creative-tabs.component.css']
 } )
 export class CreativeTabsComponent {
 
