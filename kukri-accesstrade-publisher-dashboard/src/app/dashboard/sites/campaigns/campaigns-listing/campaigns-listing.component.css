@@ -218,3 +218,22 @@ ul li a:hover {
         overflow: hidden;
 }
 }
+
+.scroll-tabs-to-top {
+    top:55px;
+    width: 100%;
+    position: fixed;
+    z-index: 1;
+}
+.scroll-tab-to-top-msg {
+    top:101px;
+    width: 100%;
+    position: fixed;
+    z-index: 1;
+    border-bottom: 1px solid #EEEEEE;
+    height: 60px;
+}
+
+.h60px {
+    height: 60px;
+}

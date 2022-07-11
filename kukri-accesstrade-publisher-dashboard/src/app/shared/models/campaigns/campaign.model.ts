@@ -1,6 +1,7 @@
 import { Item } from '../common/item.model';
 import { ItemGroup } from '../common/item-group.model';
 import { Reward } from './reward.model';
+import { CategoryReward } from './category-reward.model';
 import { HighestRewardSummaries } from './highest-reward-summaries.model';
 
 export class Campaign {
@@ -13,7 +14,7 @@ export class Campaign {
     startDate: Date;
     endDate: Date;
     defaultRewards: Reward[];
-    categoryRewards: Reward[];
+    categoryRewards: CategoryReward[];
     pointBack: boolean;
     selfConversion: string;
     budgets: Reward[];

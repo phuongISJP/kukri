@@ -36,11 +36,3 @@ label {
 hr {
     border-bottom: 1px solid #E4E4E4;
 }
-
-.mat-tab-body-wrapper {
-    display: contents !important;
-}
-
-.mat-tab-body {
-    display: contents !important;
-}

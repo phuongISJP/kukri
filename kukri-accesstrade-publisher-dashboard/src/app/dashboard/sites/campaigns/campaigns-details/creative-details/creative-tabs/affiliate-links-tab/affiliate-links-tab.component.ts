@@ -2,16 +2,14 @@ import {
     Component,
     Input,
     OnChanges,
-    OnInit,
-    ViewEncapsulation
+    OnInit
 } from '@angular/core';
 import { CreativeLinks, CustomCreative } from '../../../../../../../shared/models';
 
 @Component({
     selector: 'app-creative-affiliate-links-tab',
     templateUrl: './affiliate-links-tab.component.html',
-    styleUrls: [ './affiliate-links-tab.component.css' ],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: [ './affiliate-links-tab.component.css' ]
 })
 export class AffiliateLinksTabComponent implements OnInit, OnChanges {
     @Input() creative: CreativeLinks;

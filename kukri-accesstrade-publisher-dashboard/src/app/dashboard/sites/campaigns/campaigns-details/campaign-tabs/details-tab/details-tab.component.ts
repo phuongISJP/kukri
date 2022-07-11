@@ -1,10 +1,28 @@
 import { Component, Input } from '@angular/core';
-import { Campaign, Item, ItemGroup, Reward, BrandBidding } from '../../../../../../shared/models';
-import { campaignTargetDeviceTypes } from '../../../../../../shared/constants';
-import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from '../../../../../../shared/services';
-import { campaignStatus, statusType, localStorageName } from "../../../../../../shared/constants";
+import {
+    campaignStatus,
+    campaignTargetDeviceTypes,
+    localStorageName,
+    rewardType,
+    statusType 
+} from '../../../../../../shared/constants';
+import {
+    BrandBidding,
+    Campaign,
+    Item,
+    ItemGroup,
+    Reward 
+} from '../../../../../../shared/models';
+import {
+    CampaignService,
+    LocalizationService,
+    LocalStorageService,
+    PublisherAccountService
+} from '../../../../../../shared/services';
+import { ThousandsSeparatorPipe } from '../../../../../../shared/pipes/common/thousands-separator.pipe';
 import { env } from '../../../../../../../environments/environment';
 import { TranslateService } from '@ngx-translate/core';
+import * as moment from 'moment';
 
 @Component( {
     selector: 'app-details-tab',
@@ -40,6 +58,7 @@ export class DetailsTabComponent {
     campaignStatus = campaignStatus;
     conversionWindow : string = "conversionWindow {}";
     localizedConversionWindow : string = "";
+    allCategoryRewardsCount: number;
 
     constructor(
         private campaignService: CampaignService,
@@ -66,6 +85,7 @@ export class DetailsTabComponent {
         this.setTargetDevices();
         this.setCategories();
         this.setBrandBiddingDetection();
+        this.countCategoryRewards();
     }
 
     setTrafficRestriction() {
@@ -93,10 +113,12 @@ export class DetailsTabComponent {
     setBrandBiddingDetection() {
         this.isLoading = true;
         if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
-            this.campaignService.getBrandBiddingKeywordsBy( this.campaign.id )
-                .subscribe(( brandBidding: BrandBidding ) => {
-                    this.isShowBrandBiddingDetection = true;
-                    this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
+            this.campaignService.isBrandBiddingKeywordsAllowedBy( this.campaign.id )
+                .subscribe(( isBrandBiddingKeywordsAllowed: boolean ) => {
+                    if(isBrandBiddingKeywordsAllowed){
+                        this.isShowBrandBiddingDetection = true;
+                        this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
+                    }
                     this.isLoading = false;
                 }, error => {
                     this.isLoading = false;
@@ -143,10 +165,41 @@ export class DetailsTabComponent {
                 });
         }
     }
-    
+
     updateOnLanguageChange() {
         this.translate.onLangChange.subscribe(() => {
             this.localizeConversionWindow(this.campaign.conversionWindow);
         });
+    }
+
+    countCategoryRewards() {
+        this.allCategoryRewardsCount = 0;
+        this.campaign.categoryRewards.forEach(item =>
+                this.allCategoryRewardsCount += item.allCategoryRewards.length + 1 
+        );
+    }
+
+    getMaxCategoryReward( reward: Reward, merchantCountryCurrencyCode: string,
+            publisherCurrencyCode: string, customerTypeLabel: string ): string {
+        const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
+        const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
+        let name = `${customerTypeLabel}: Default`;
+        if ( reward.customerTypeName ) {
+            name = `${customerTypeLabel}: ${reward.customerTypeName}`;
+        }
+        name = `${name} - Sales `;
+        let below = '~';
+        if ( reward.isAllSameRewardAmount ) {
+            below = '';
+        }
+        if ( reward.type == rewardType.cpaSales ) {
+            return `${name}(${below}${rewardAmount}%)`;
+        }
+        if ( reward.rewardByPublisherCurrency != null ) {
+            const now = moment().format( 'MMM YYYY' );
+            const rewardByPublisherCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCurrency );
+            return `${name}(${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`
+        }
+        return `${name}(${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
     }
 }

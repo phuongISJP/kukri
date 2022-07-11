@@ -1,6 +1,6 @@
-<div *ngIf="!isLoading" class="col-md-12">
-    <div class="panel pd10">
-        <div *ngIf="countSelectedCampaign == '0'">{{campaignTabDescription| translate}}</div>
+<div class="col-md-12  panel-campaign-tab">
+    <div class="panel pd10 h60px" *ngIf="!isLoading">
+        <div *ngIf="countSelectedCampaign == '0'" class="pd5">{{campaignTabDescription| translate}}</div>
         <div *ngIf="countSelectedCampaign > 0">
             <div class="label-inline-block pd5">{{"show_selected_campaign_count" | translate:{count_selected_campaign : countSelectedCampaign} }}</div>
             <button class="btn btn-success" type="button" (click)="confirmApplications()">{{"Apply All" | translate}}</button>
@@ -61,7 +61,7 @@
                                     <div class="visible-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                     <div class="hidden-xs"><a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"> <img src="{{campaign.imageUrl || noImagePath}}"> </a></div>
                                 </div>
-                                <div class="text-left p0-xs category-name campaign-category-name">{{campaign.categories | itemNames}}</div>
+                                <div class="text-left p0-xs category-name campaign-category-name ellipsis">{{campaign.categories | itemNames}}</div>
                                 <div class="visible-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 70}}</div> </a></div>
                                 <div class="hidden-xs"><a class="campaign-name-color" href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]" queryParamsHandling="preserve" target="_blank"><div class="text-left p0-xs campaign-name">{{campaign.name | truncatePipe : 90}}</div> </a></div>
                                 <div class="row">

@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { Campaign, ShowCreative } from '../../../../../shared/models';
 import { affiliationStatus, campaignTab, customCreativeTabName } from '../../../../../shared/constants';
 import { CreativeService, SiteService } from 'src/app/shared';
@@ -6,8 +6,7 @@ import { CreativeService, SiteService } from 'src/app/shared';
 @Component( {
     selector: 'app-campaign-tabs',
     templateUrl: './campaign-tabs.component.html',
-    styleUrls: ['./campaign-tabs.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./campaign-tabs.component.css']
 })
 export class CampaignTabsComponent {
 

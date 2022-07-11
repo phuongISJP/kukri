@@ -1,5 +1,5 @@
 
-import {Component, EventEmitter, Input, Output, ViewEncapsulation} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { LocalStorageService } from "../../services/";
 import { AcceptedUrl } from '../../models';
@@ -7,8 +7,7 @@ import { AcceptedUrl } from '../../models';
 @Component( {
     selector: "at-accepted-url-format",
     templateUrl: "accepted-url-format.component.html",
-    styleUrls: ['./accepted-url-format.component.css'],
-    encapsulation: ViewEncapsulation.None
+    styleUrls: ['./accepted-url-format.component.css']
 } )
 
 export class AcceptedUrlFormatComponent {

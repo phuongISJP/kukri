@@ -957,9 +957,191 @@ p .pr5 {
     background: white;
 }
 
+.mat-tab-body {
+    display: contents !important;
+}
+
+.mat-tab-body-wrapper {
+    display: contents !important;
+}
+
+.mat-tab-list .mat-tab-header .mat-tab-label-container .mat-tab-labels {
+    flex-direction: row;
+    align-items: flex-start;
+    padding: 8px 0px 0px;
+    position: static;
+    height: 50px;
+    background: #FFFFFF;
+    flex: none;
+    order: 1;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.mat-tab-labels > .mat-tab-label {
+    min-width: 82px;
+    height: 50px;
+    padding: 16px 14px 14px 16px
+}
+
+.mat-tab-label-content {
+    position: static;
+    width: fit-content;
+    min-width: 50px;
+    height: 20px;
+    left: 16px;
+    top: 8px;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #555555;
+    flex: none;
+    order: 1;
+    align-self: flex-start;
+    flex-grow: 0;
+    margin: 0px 4px
+}
+
+.mat-tab-group.mat-primary .mat-ink-bar, .mat-tab-nav-bar.mat-primary .mat-ink-bar {
+    height: 3px;
+    background: #E91E63;
+}
+
+.mat-tab-label-container {
+    width: 765px;
+}
+
+.mat-tab-header-pagination-controls-enabled .mat-tab-header-pagination {
+    display: none !important;
+}
+
+.mat-tab-header {
+    overflow-x: scroll !important;
+}
+
+.mat-tab-label-container {
+    overflow: visible !important;
+}
+
+.mat-tab-header::-webkit-scrollbar {
+    display: none;
+}
+
+@media screen and (max-width: 768px) {
+    .mat-tab-label-container {
+        width: 582px;
+    }
+
+    .mat-tab-list .mat-tab-header .mat-tab-label-container .mat-tab-labels {
+        width: 582px;
+    }
+
+    .mat-tab-labels > .mat-tab-label {
+        min-width: 50px;
+    }
+
+    .mat-tab-label-content {
+        min-width: 30px;
+    }
+
+    .mat-tab-header {
+        display: block !important;
+    }
+
+}
+
+.mat-vertical-stepper-content {
+    visibility: visible !important;
+    height: auto !important;
+    font-weight: 500;
+    color: #464646;
+}
+
+.mat-vertical-stepper-header {
+    pointer-events: none !important;
+}
+
+.mat-vertical-stepper-header.mat-step-header .mat-step-icon-content {
+    background-color: #F7F7F7;
+    color: #464646;
+}
+
+.mat-step:last-child .mat-vertical-content-container {
+    display: none;
+}
+
+.mat-step-label.mat-step-label {
+    text-overflow: inherit;
+    white-space: normal;
+    font-weight: bold;
+}
+
+.mat-tab-group-sub-id .mat-tab-label-content {
+    border: 1px solid #E0E0E0;
+    border-radius: 32px;
+    padding: 5px;
+    color: #464646;
+    font-weight: 400;
+    text-transform: inherit;
+}
+
+.mat-tab-group-sub-id .mat-tab-label-active .mat-tab-label-content {
+    background: #E6E6E6;
+}
+
+.mat-tab-group-sub-id .mat-tab-label {
+    opacity: 1;
+}
+
+.mat-tab-group-sub-id .mat-ink-bar {
+    visibility: hidden !important;
+    border-bottom: hidden;
+}
+
+.mat-tab-group-sub-id .mat-tab-header {
+    border-bottom: 0px !important;
+}
+
+.mat-tab-label-content > i {
+    margin-left: 5px;
+}
+
+.mat-step-icon-state-number.mat-step-icon, .mat-step-icon-content > span {
+    background-color: #F7F7F7;
+}
+
+.cdk-overlay-container {
+    background: rgba(0, 0, 0, 0.8) !important;
+    z-index: 9999 !important;
+}
+
+.cdk-overlay-dark-backdrop {
+    opacity: 0.8 !important;
+}
+
+.mat-dialog-container {
+    padding: 0;
+}
+
+#notificationModal {
+    margin: unset;
+    background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.carousel-inner {
+    text-align: center;
+}
+
 .ellipsis {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.creative-selector .dropdown-select-button {
+    min-height: 30px;
 }
