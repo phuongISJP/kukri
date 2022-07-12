@@ -62,6 +62,8 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     creative: ShowCreative;
     isCreativeVisible: boolean;
     campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
+    readonly defaultStartIndex: number = 0;
+    readonly defaultCampaignCount = 18;
 
     constructor( protected route: ActivatedRoute,
                  protected campaignService: CampaignService,
@@ -190,9 +192,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value.toString();
-            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', this.similarCategoryValue, '', '' )
+            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', this.similarCategoryValue, '', '', this.defaultStartIndex, this.defaultCampaignCount )
                 .subscribe( campaigns => {
-                    this.campaigns = campaigns.content;
+                    this.campaigns = this.campaigns.concat( campaigns );
                     this.campaigns = this.campaigns.filter( campiagn => campiagn.id != this.campaign.id );
                     this.createSimilarCategoryCampaignsBy( this.campaigns );
                     this.isFailed = false;
