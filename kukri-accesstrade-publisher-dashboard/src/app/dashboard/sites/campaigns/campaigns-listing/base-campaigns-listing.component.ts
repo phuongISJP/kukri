@@ -79,6 +79,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     ngOnInit() {
         this.siteId = this.siteService.getCurrentSiteId();
+        this.applyingCampaignIds = [];
         this.route.queryParams.subscribe( params => {
             this.keyword = params['keyword'];
             this.selectedCampaignCategories = params['categories'];
