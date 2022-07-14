@@ -10,9 +10,9 @@
     <i class="fa fa-arrow-right"></i>
   </div>
 </div>
-<div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="col-md-12 col-xs-12 pd0">
+<div *ngIf="!isLoading && isShowsimilarCategoryCampaigns" class="col-md-12 col-xs-12 p0">
 <div class="similar-category-campaigns">
-  <div class="col-md-12 col-xs-12 pd0" *ngFor="let campaign of similarCategoryCampaigns">
+  <div class="col-md-12 col-xs-12 p0" *ngFor="let campaign of similarCategoryCampaigns">
     <div class="campaign-header">
       <div class="campaign-logo">
         <div class="visible-xs">
@@ -31,25 +31,27 @@
         </div>
       </div>
       <div class="vertical-line"></div>
-      <div>
+      <div class="w100">
       <div class="text-font-normal campaign-name">
         <div class="visible-xs">
           <a class="campaign-name-color" href="javascript:;"
-            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']" queryParamsHandling="preserve"><div>{{campaign.name
-              | truncatePipe : 90}}</div> </a>
+            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']" queryParamsHandling="preserve"><div>{{campaign.name}}</div> </a>
         </div>
         <div class="hidden-xs">
           <a class="campaign-name-color" href="javascript:;"
             [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, 'available']"
             queryParamsHandling="preserve"
-            target="_blank"><div>{{campaign.name |
-              truncatePipe : 90}}</div> </a>
+            target="_blank"><div>{{campaign.name}}</div> </a>
         </div>
       </div>
 
         <div class="text-font-normal reward-details-label">
-          <div class="reward-label">{{"Reward" | translate}}</div>
-          <div class="text-font-normal reward-value">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode | truncatePipe : 12}}</div>
+          <div class="col-xs-12 visible-xs text-left reward-label">{{"Reward" | translate}}:</div>
+          <div class="col-xs-12 visible-xs text-font-normal reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+          <div class="hidden-xs reward-info">
+              <div class="text-left reward-label">{{"Reward" | translate}}:</div>
+              <div class="text-right text-font-normal reward-value ellipsis">{{campaign.highestRewardSummaries | highestRewardSummaries : campaign.currency : currencyCode }}</div>
+          </div>
         </div>
       </div>
     </div>

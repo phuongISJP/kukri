@@ -1139,9 +1139,15 @@ p .pr5 {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 100%;
 }
 
 .creative-selector .dropdown-select-button {
     min-height: 30px;
+}
+
+.ellipsis--2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }

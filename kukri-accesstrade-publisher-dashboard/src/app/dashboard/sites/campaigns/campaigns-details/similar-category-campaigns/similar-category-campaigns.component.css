@@ -105,8 +105,7 @@
 .reward-details-label {
     height: 20px;
     font-size: 12px;
-    margin: 16px 0px 16px 16px;
-    display: flex;
+    margin: 16px;
 }
 
 .reward-value {
@@ -129,7 +128,7 @@
 @media screen and (max-width: 768px) {
     .campaign-header {
         width: 156px;
-        height: 216px;
+        height: 226px;
         display: block;
         margin-left: 10px;
     }
@@ -144,6 +143,7 @@
     .reward-details-label {
         width: 104px;
         margin-top: 8px;
+        margin-left: 0px;
     }
     .reward-label {
         width: 104px;
@@ -153,4 +153,11 @@
         flex-direction: row;
         overflow: scroll;
     }
+}
+
+.similar-category-campaigns .reward-info{
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    flex-flow: row nowrap;
 }
