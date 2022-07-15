@@ -1021,6 +1021,7 @@ p .pr5 {
 
 .mat-tab-header {
     overflow-x: scroll !important;
+    scrollbar-width: none;
 }
 
 .mat-tab-label-container {
