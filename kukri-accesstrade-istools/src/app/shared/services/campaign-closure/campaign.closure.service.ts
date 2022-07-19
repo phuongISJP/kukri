@@ -7,7 +7,8 @@ import { HttpResponse } from '@angular/common/http';
 import { Observable } from "rxjs";
 
 import {
-    CampaignClosureConditions
+    CampaignClosureConditions,
+    UpsertValidatingCampaignClosure
 } from '../../models';
 import { campaignClosurePath, campaignClosureFindSummaryPath, campaignClosureRequestSummaryPath, pendingForMerchantPaymentConfigurationsPath } from "../../constants/campaign-closure";
 import { ApiService, MomentService } from "../common";
@@ -114,6 +115,15 @@ export class CampaignClosureService {
             'status': conditions.selectedCampaignClosureStatus
         };
         return this.apiService.putDataAndExtractResult( '/v1/staff/campaign-closure/async-export', request );
+    }
+
+    /**
+     * upsert validating campaign closure.
+     * @param {UpsertValidatingCampaignClosure} upsertData
+     * @returns {Observable<any>}
+     */
+    upsertValidating (upsertData: UpsertValidatingCampaignClosure): Observable<any> {
+        return this.apiService.putDataAndExtractResult( '/v1/staff/campaign-closure/upsert-validating', upsertData );
     }
 
     /**

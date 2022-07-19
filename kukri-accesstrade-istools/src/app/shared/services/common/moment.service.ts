@@ -15,6 +15,8 @@ export class MomentService {
     readonly longMonthFormat: string = 'MMM YYYY';
     readonly defaultMonthFormat: string = 'YYYY-MM';
     readonly dateRangeSeparator: string = ' ~ ';
+    readonly slashDateEndWithYearFormat: string = 'DD/MM/YYYY';
+    readonly defaultDateTimeFormat: string = 'YYYY-MM-DD HH:mm:ss';
 
     /**
      * Generate a number of unix time in seconds.
@@ -151,6 +153,15 @@ export class MomentService {
     }
 
     /**
+     * Get the end date of month which is the month of given date and dateFormat.
+     * @param {string} Date of a day in default format.
+     * @return {string} Date of a day in default format.
+     */
+    getEndDateOfMonthByGivenDateFormat(date: string, dateFormat: string = this.defaultDateFormat): string {
+        return this.formatDate(this.getMomentDate(date).endOf('month'), dateFormat);
+    }
+
+    /**
      * Get the start date of latest months with type 'moment'.
      * @param {string} Number of the latest months.
      * @return {any} Date of a day with type 'moment'.
@@ -242,6 +253,16 @@ export class MomentService {
      */
     getMomentDate(date: string): any {
         return moment(date);
+    }
+
+    /**
+     * Get the date of a specified day with type 'moment'.
+     * @param {string} date the given string date.
+     * @param {string} format the given format.
+     * @return {any} Date of a day with type 'moment'.
+     */
+    getMomentDateStringFormat(date: string, format: string): any {
+        return moment(date, format);
     }
 
     /**
