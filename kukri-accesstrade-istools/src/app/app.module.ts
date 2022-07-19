@@ -11,18 +11,23 @@ import { APP_BASE_HREF } from '@angular/common';
 import { TranslateService, TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { ScrollService, LocalizationService, LocalStorageService } from './shared/services';
-
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
+import { MatDialogModule } from '@angular/material';
 
 @NgModule({
   declarations: [
     AppComponent,
   ],
   imports: [
+    BrowserAnimationsModule,
     BrowserModule,
     FormsModule,
     HttpClientModule,
+    IstoolsModule,
+    MatDialogModule,
     RouterModule.forRoot(routes, { useHash: true }),
+    SignInModule,
     TranslateModule.forRoot({
         loader: {
             provide: TranslateLoader,
@@ -30,8 +35,6 @@ import { AppComponent } from './app.component';
             deps: [HttpClient]
         }
     }),
-    IstoolsModule,
-    SignInModule
   ],
   providers: [{
       provide: APP_BASE_HREF,

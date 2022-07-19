@@ -1,0 +1,16 @@
+.button-validating-action {
+    float: right;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.btn-cancel {
+    color: black;
+    background-color: #ffffff;
+}
+
+.btn-create {
+    color: #ffffff;
+    background-color: rgb(215, 37, 37);
+    border-color: rgb(215, 37, 37);
+}
