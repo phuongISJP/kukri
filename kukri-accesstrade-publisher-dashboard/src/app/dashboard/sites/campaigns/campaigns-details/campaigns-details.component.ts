@@ -23,7 +23,7 @@ import { TutorialContainingPageBaseComponent } from "../../../tutorial-containin
 @Component({
   selector: 'app-campaigns-details',
   templateUrl: './campaigns-details.component.html',
-  styleUrls: ['./campaigns-details.component.css'],
+  styleUrls: ['./campaigns-details.component.scss'],
 })
 export class CampaignsDetailsComponent extends TutorialContainingPageBaseComponent {
 

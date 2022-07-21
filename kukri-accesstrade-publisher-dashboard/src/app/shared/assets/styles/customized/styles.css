@@ -1139,7 +1139,6 @@ p .pr5 {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    width: 100%;
 }
 
 .creative-selector .dropdown-select-button {

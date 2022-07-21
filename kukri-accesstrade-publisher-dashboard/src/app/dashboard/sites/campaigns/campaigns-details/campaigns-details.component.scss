@@ -41,16 +41,26 @@
 }
 
 .campaign-name {
-    height: 38px;
     font-weight: normal;
     font-size: 16px;
-    line-height: 19px;
     letter-spacing: 0.5px;
     color: #464646;
     flex: none;
     align-self: stretch;
     margin: 16px 16px 0px 16px;
+}
+
+.campaign-name-ellipsis{
+    --font-size:16px;
+    --line-height: 1.2;
+    --lines-to-show: 2;
+    line-height: var(--line-height);
+    height: calc(var(--font-size) * var(--line-height) * var(--lines-to-show));
     overflow: hidden;
+    -webkit-line-clamp: var(--lines-to-show);
+    -webkit-box-orient: vertical;
+    text-overflow: ellipsis;
+    display: -webkit-box;
 }
 
 .campaign-basic-details {
@@ -233,10 +243,6 @@
         height: 184px;
     }
 
-    .campaign-name {
-        height: 76px;
-    }
-
     .preview-link {
         font-size: 12px;
     }
@@ -270,4 +276,17 @@
     .float_left{
         float: left;
     }
+
+    .campaign-name{
+        height: 45%;
+    }
+    
+    .campaign-name-ellipsis{
+        --lines-to-show: 3;
+        --font-size:16px;
+        --line-height: 1.2;
+        height: calc(var(--font-size) * var(--line-height) * var(--lines-to-show));
+        -webkit-line-clamp: var(--lines-to-show);
+    }
 }
+

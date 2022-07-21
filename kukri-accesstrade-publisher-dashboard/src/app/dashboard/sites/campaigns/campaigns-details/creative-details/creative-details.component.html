@@ -16,11 +16,8 @@
           <img #creativeElement src="{{creative.imageUrl}}">
         </div>
         <div class="creative-contents creative-contents-xs">
-          <div class="creative-group-description hidden-xs">
-            <label>{{creativeGroup.description | truncatePipe : 450}}</label>
-          </div>
-          <div class="creative-group-description visible-xs">
-            <label class="visible-xs">{{creativeGroup.description | truncatePipe : 200}}</label>
+          <div class="creative-group-description">
+            <label>{{creativeGroup.description}}</label>
           </div>
           <div class="creative-sizes-block">
             <div class="creative-sizes-title">
