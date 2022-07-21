@@ -223,8 +223,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 const accountType: string = publisherAccount.accountType;
                 this.isInfluencerPublisher = ( accountTypes.INFLUENCER == accountTypes[ accountType ] );
                 if ( this.isInfluencerPublisher ) {
-                    const encryptSocialNetworkAccountId = this.getEncryptSocialNetworkAccountId( publisherAccount.socialNetworkAccountId );
-                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl( encryptSocialNetworkAccountId );
+                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl( publisherAccount.socialNetworkAccountId );
                 }
             },
             error => {
@@ -234,17 +233,17 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         );
     }
 
-    generateInfluencerLinkUrl( encryptSocialNetworkAccountId: string ): string {
-        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?id=${encryptSocialNetworkAccountId}&country=${this.publisherCountryCode.toUpperCase()}`;
+    generateInfluencerLinkUrl( socialNetworkAccountId: string ): string {
+        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?token=${this.getEncryptSocialNetworkAccountToken(socialNetworkAccountId)}`;
     }
 
     getInfluencerDashboardUrl(): string {
         return env.influencerDashboardUrl;
     }
 
-    getEncryptSocialNetworkAccountId( socialNetworkAccountId: string ): string {
+    getEncryptSocialNetworkAccountToken( socialNetworkAccountId: string ): string {
         return encodeURIComponent(this.cryptoService.encryptAES256(
-                socialNetworkAccountId,
+                `${socialNetworkAccountId}:${this.publisherCountryCode.toUpperCase()}`,
                 this.aes256SingleSignOnKey,
                 this.aes256SingleSignOnIV));
     }

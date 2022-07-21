@@ -53,8 +53,9 @@ describe( 'SingleSignOnComponent Test', () => {
     const aes256SingleSignOnKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     const aes256SingleSignOnIv = 'iv29V5ziYK3FlV1b';
 
-    const id: string = 'jXuiX9p2Tlv0Xe%2FHUj23BUXP26pV5j0Oqh42SCQsp3X';
-    const socialNetworkId: string = 'socialNetworkId';
+    const token: string = 'bKcxJJ5oDIhgsITU%2BwDW8q1wy9nJt%2BlJKzTFGkuuorw%3D';
+    const decryptToken: string = "1234567890:SG";
+    const socialNetworkId: string = '1234567890';
     const countryCode: string = 'SG';
     const influencerUser: InfluencerUser = new InfluencerUser();
 
@@ -66,8 +67,7 @@ describe( 'SingleSignOnComponent Test', () => {
         mockActivatedRoute = {
             snapshot: {
                 queryParams: {
-                    id: 'jXuiX9p2Tlv0Xe%2FHUj23BUXP26pV5j0Oqh42SCQsp3X',
-                    country: 'SG'
+                    token: 'bKcxJJ5oDIhgsITU%2BwDW8q1wy9nJt%2BlJKzTFGkuuorw%3D',
                 }
             }
         };
@@ -105,7 +105,7 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN authenticate is success', () => {
         // given
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( socialNetworkId );
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( decryptToken );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
@@ -117,7 +117,7 @@ describe( 'SingleSignOnComponent Test', () => {
 
         // then
         expect( underTest.countryCode ).toBe( countryCode );
-        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( id, aes256SingleSignOnKey, aes256SingleSignOnIv );
+        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
         expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
@@ -128,7 +128,7 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN an error occurred', () => {
         // given
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( socialNetworkId );
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( decryptToken );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error ) );
@@ -139,7 +139,7 @@ describe( 'SingleSignOnComponent Test', () => {
         underTest.ngOnInit();
 
         expect( underTest.countryCode ).toBe( countryCode );
-        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( id, aes256SingleSignOnKey, aes256SingleSignOnIv );
+        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
         expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/user-redirection' ] );

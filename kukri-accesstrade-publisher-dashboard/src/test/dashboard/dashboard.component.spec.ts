@@ -412,7 +412,6 @@ describe( 'Test DashboardComponent: ', () => {
         const influencerDashboardUrl:string = 'influencerDashboardUrl'
         underTest.isLoading = true;
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
-        spyOn( underTest, 'getEncryptSocialNetworkAccountId' ).and.returnValue( encryptSocialNetworkAccountId );
         spyOn( underTest, 'generateInfluencerLinkUrl' ).and.returnValue( influencerDashboardUrl );
 
         // when
@@ -431,7 +430,6 @@ describe( 'Test DashboardComponent: ', () => {
         const influencerDashboardUrl:string = 'influencerDashboardUrl'
         underTest.isLoading = true;
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
-        spyOn( underTest, 'getEncryptSocialNetworkAccountId' ).and.stub();
         spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
 
         // when
@@ -441,7 +439,6 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isInfluencerPublisher ).toBeFalsy();
         expect( underTest.influencerDashboardUrl ).toBe( '' );
-        expect( underTest.getEncryptSocialNetworkAccountId ).not.toHaveBeenCalled();
         expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
     } );
 
@@ -450,7 +447,6 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.isLoading = true;
         underTest.isFailed = false;
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.throw( new Error ) );
-        spyOn( underTest, 'getEncryptSocialNetworkAccountId' ).and.stub();
         spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
 
         // when
@@ -459,21 +455,23 @@ describe( 'Test DashboardComponent: ', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.getEncryptSocialNetworkAccountId ).not.toHaveBeenCalled();
+        expect( underTest.influencerDashboardUrl ).toBe( '' );
         expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
     } );
 
     it( 'Method generateInfluencerLinkUrl SHOULD set correct influencer dashboard Url WHEN called', () => {
         // given
-        const encryptSocialNetworkAccountId:string = '1234567890';
+        const socialNetworkAccountId:string = '1234567890';
         underTest.publisherCountryCode = 'sg';
         spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( 'https://localhost:4200' );
+        spyOn( underTest, 'getEncryptSocialNetworkAccountToken' ).and.returnValue( 'encryptSocialNetworkAccountToken' );
 
         // when
-        const actual = underTest.generateInfluencerLinkUrl( encryptSocialNetworkAccountId );
+        const actual = underTest.generateInfluencerLinkUrl( socialNetworkAccountId );
 
         // then
-        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?id=1234567890&country=SG' );
+        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptSocialNetworkAccountToken' );
+        expect( underTest.getEncryptSocialNetworkAccountToken ).toHaveBeenCalledWith( socialNetworkAccountId );
     } );
 
     function createPublisherAccount( accountType:string ): any {

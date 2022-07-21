@@ -31,11 +31,11 @@ export class SingleSignOnComponent {
     }
 
     ngOnInit() {
-        const encryptSocialNetworkId = this.activatedRoute.snapshot.queryParams[ 'id' ];
-        const socialNetworkId = this.cryptoService.decryptAES256( encryptSocialNetworkId, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv );
-        this.countryCode = this.activatedRoute.snapshot.queryParams[ 'country' ];
+        const token = this.activatedRoute.snapshot.queryParams[ 'token' ];
+        const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
+        this.countryCode = splitToken[1];
         this.saveCountryCode();
-        this.accessTradeAuthService.authenticateOauth( this.createUser( socialNetworkId ) )
+        this.accessTradeAuthService.authenticateOauth( this.createUser( splitToken[0] ) )
             .subscribe(
                 success => {
                     this.jwtService.loadAuthInfo();
