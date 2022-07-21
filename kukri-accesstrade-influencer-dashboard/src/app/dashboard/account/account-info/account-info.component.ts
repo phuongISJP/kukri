@@ -1,9 +1,10 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { BankAccount, Account, Site } from '../../../shared/models';
-import { BankAccountService, CountryService, PublisherAccountService } from '../../../shared/services';
-import { BaseComponent } from '../../../shared/components';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from 'src/environments/environment';
+import { BaseComponent } from '../../../shared/components';
+import { localStorageName } from '../../../shared/constants';
+import { BankAccount, Account, Site } from '../../../shared/models';
+import { BankAccountService, CountryService, PublisherAccountService } from '../../../shared/services';
 
 @Component( {
     templateUrl: 'account-info.component.html',
@@ -17,6 +18,8 @@ export class AccountInfoComponent extends BaseComponent {
     superPointPageLink: string = '';
     coursesLink: string = '';
     inpageLink: string = '';
+    isSingleSignOn: boolean = false;
+
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
                  private countryService: CountryService) { 
@@ -35,6 +38,7 @@ export class AccountInfoComponent extends BaseComponent {
                 this.bankAccount = bankAccount;
                 this.isBankAccountFullFilled = this.isFullFilled( this.bankAccount );
                 this.hideLoader();
+                this.isSingleSignOn = localStorage.getItem( localStorageName.isSingleSignOn ) != '';
             },
             error => {
                 this.hideLoader();
