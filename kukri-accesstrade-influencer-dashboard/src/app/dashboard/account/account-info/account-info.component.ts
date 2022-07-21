@@ -4,7 +4,12 @@ import { env } from 'src/environments/environment';
 import { BaseComponent } from '../../../shared/components';
 import { localStorageName } from '../../../shared/constants';
 import { BankAccount, Account, Site } from '../../../shared/models';
-import { BankAccountService, CountryService, PublisherAccountService } from '../../../shared/services';
+import {
+    BankAccountService,
+    CountryService,
+    LocalStorageService,
+    PublisherAccountService
+} from '../../../shared/services';
 
 @Component( {
     templateUrl: 'account-info.component.html',
@@ -22,7 +27,8 @@ export class AccountInfoComponent extends BaseComponent {
 
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
-                 private countryService: CountryService) { 
+                 private countryService: CountryService,
+                 private localStorageService: LocalStorageService) { 
         super();
     }
 
@@ -38,7 +44,7 @@ export class AccountInfoComponent extends BaseComponent {
                 this.bankAccount = bankAccount;
                 this.isBankAccountFullFilled = this.isFullFilled( this.bankAccount );
                 this.hideLoader();
-                this.isSingleSignOn = localStorage.getItem( localStorageName.isSingleSignOn ) != '';
+                this.isSingleSignOn = this.localStorageService.getStringItem( localStorageName.isSingleSignOn ) != '';
             },
             error => {
                 this.hideLoader();

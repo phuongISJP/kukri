@@ -3,7 +3,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component';
 import { localStorageName, socialNetworkType,} from '../../shared/constants';
 import { InfluencerUser } from '../../shared/models';
-import { AuthService as AccessTradeAuthService, CryptoService, JwtService } from '../../shared/services';
+import {
+    AuthService as AccessTradeAuthService,
+    CryptoService,
+    JwtService,
+    LocalStorageService
+} from '../../shared/services';
 
 @Component( {
     templateUrl: './single-sign-on.component.html'
@@ -12,7 +17,7 @@ import { AuthService as AccessTradeAuthService, CryptoService, JwtService } from
 export class SingleSignOnComponent {
 
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
-    private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
+    private aes256SingleSignOnIv: string = 'iv29V5ziYK3FlV1b';
 
     countryCode: string = '';
 
@@ -21,12 +26,13 @@ export class SingleSignOnComponent {
         private router: Router,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
-        private cryptoService: CryptoService) {
+        private cryptoService: CryptoService,
+        private localStorageService: LocalStorageService ) {
     }
 
     ngOnInit() {
         const encryptSocialNetworkId = this.activatedRoute.snapshot.queryParams[ 'id' ];
-        const socialNetworkId = this.cryptoService.decryptAES256(encryptSocialNetworkId, this.aes256SingleSignOnKey, this.aes256SingleSignOnIV);
+        const socialNetworkId = this.cryptoService.decryptAES256( encryptSocialNetworkId, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv );
         this.countryCode = this.activatedRoute.snapshot.queryParams[ 'country' ];
         this.saveCountryCode();
         this.accessTradeAuthService.authenticateOauth( this.createUser( socialNetworkId ) )
@@ -43,20 +49,20 @@ export class SingleSignOnComponent {
         );
     }
 
-    createUser( id: string ): InfluencerUser {
+    createUser( socialNetworkId: string ): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
         influencerUser.countryCode = this.countryCode;
-        influencerUser.socialNetworkId = id;
+        influencerUser.socialNetworkId = socialNetworkId;
         influencerUser.socialNetworkType = socialNetworkType.google;
         return influencerUser;
     }
 
     saveCountryCode() {
-        localStorage.setItem( localStorageName.countryCode, this.countryCode );
+        this.localStorageService.setItem( localStorageName.countryCode, this.countryCode );
         this.jwtService.setTimestampApiPath( this.countryCode );
     }
 
     saveSingleSignOn() {
-        localStorage.setItem( localStorageName.isSingleSignOn, 'isSingleSignOn' );
+        this.localStorageService.setItem( localStorageName.isSingleSignOn, 'isSingleSignOn' );
     }
 }
