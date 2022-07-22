@@ -29,6 +29,7 @@
 .theme-zero .main-container .nav-wrap .site-nav .nav-list > li a {
   padding-top: 12px;
   padding-bottom: 11px;
+  background: transparent;
 }
 .theme-zero .main-container .nav-wrap .site-nav .nav-list > li > a > .text {
   margin-top: 4px;
@@ -1020,6 +1021,7 @@ p .pr5 {
 
 .mat-tab-header {
     overflow-x: scroll !important;
+    scrollbar-width: none;
 }
 
 .mat-tab-label-container {

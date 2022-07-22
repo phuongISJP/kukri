@@ -1,4 +1,4 @@
-<div class="custom-creative-links" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
+<div class="custom-creative-links" [class.custom-creative-border]="isNew || !isAffiliateLink" [hidden]="!isDisplayCreativeLinks" [style.width]="creativeBoxWidth">
   <div *ngIf="isNew">
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>

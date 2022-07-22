@@ -64,7 +64,9 @@ export class AffiliationLinkUrlsComponent {
                 files: []
             } ).then( () => {
                 return;
-            } );
+            } ).catch(( error ) => {
+                console.log( 'Error occurs while sharing in: ' + error );
+            });
         }
     }
 }

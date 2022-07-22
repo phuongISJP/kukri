@@ -21,7 +21,7 @@ export class CreativeLinksComponent {
     @Input() customCreative: CustomCreative;
     @Input() isDisplayCreativeLinks: boolean;
     @Input() isNew: boolean = false;
-    @Input() isAffiliateLink: boolean = true;
+    @Input() isAffiliateLink: boolean = false;
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
 
@@ -74,7 +74,9 @@ export class CreativeLinksComponent {
                 files: []
             } ).then( () => {
                 return;
-            } );
+            } ).catch(( error ) => {
+                console.log( 'Error occurs while sharing in: ' + error );
+            });
         }
     }
 }

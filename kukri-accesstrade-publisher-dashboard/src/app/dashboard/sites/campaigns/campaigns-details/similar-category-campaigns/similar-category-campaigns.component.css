@@ -1,3 +1,11 @@
+.pd0 {
+    padding: 0px;
+}
+
+.pt10 {
+    padding-top: 10px;
+}
+
 .text-font-normal {
     font-weight: normal;
     font-size: 18px;
@@ -36,7 +44,9 @@
     margin-left: 4px;
 }
 
-.campaign-header {
+.similar-campaign-campaign-header {
+    display: flex;
+    flex-direction: row;
     align-items: flex-start;
     padding: 0px;
     height: 108px;
@@ -119,11 +129,10 @@
 }
 
 @media screen and (max-width: 768px) {
-    .campaign-header {
+    .similar-campaign-campaign-header {
         width: 156px;
         height: 240px;
         display: block;
-        margin-left: 10px;
     }
     .vertical-line {
         width: 156px;
