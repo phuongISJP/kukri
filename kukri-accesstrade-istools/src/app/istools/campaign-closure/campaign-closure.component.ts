@@ -33,15 +33,17 @@ import { forkJoin } from "rxjs";
 import { ItemValuesPipe } from 'src/app/shared/pipes/common/item-values.pipe';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { ValidatingActionComponent } from './validating-action/validating-action.component';
+import { MatDialog } from '@angular/material';
+import * as moment from 'moment';
 
-@Component( {
+@Component({
     selector: 'app-campaign-closure',
     templateUrl: './campaign-closure.component.html',
     styleUrls: ['./campaign-closure.component.css']
-} )
+})
 
 export class CampaignClosureComponent implements OnInit {
-
     isLoading: boolean;
     isCampaignClosureSummaryLoading: boolean = false;
     countries: Country[] = [];
@@ -51,6 +53,7 @@ export class CampaignClosureComponent implements OnInit {
     hasCampaignChildren: boolean = hasCampaignChildren;
     selectedCampaignNames: Item[] = [];
     monthRangePicker: any;
+    dateRangePicker: any;
     campaignClosureStatus = campaignClosureStatus;
     selectedCampaignClosureStatus = campaignClosureStatus.validating;
     hasSearchCampaignButton: boolean = hasSearchCampaignButton;
@@ -97,7 +100,8 @@ export class CampaignClosureComponent implements OnInit {
         private campaignClosureService: CampaignClosureService,
         protected itemValuesPipe: ItemValuesPipe,
         protected staffAccountService: StaffAccountService,
-        protected localizationService: LocalizationService ) { }
+        protected localizationService: LocalizationService,
+        private dialog: MatDialog) { }
 
     ngOnInit(): void {
         this.initCountryCode();
@@ -215,6 +219,17 @@ export class CampaignClosureComponent implements OnInit {
         this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+        this.isCampaignClosureSummaryLoading = true;
+        this.loadCampaignClosureDetail();
+        this.requestCampaignClosureSummary();
+    }
+
+    searchBy(campaignId: number) {
+        this.setStatusToChange();
+        this.initCheckList();
+        this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
+        this.conditions.countryCode = this.selectedCountryCode;
+        this.conditions.campaignIds = campaignId.toString();
         this.isCampaignClosureSummaryLoading = true;
         this.loadCampaignClosureDetail();
         this.requestCampaignClosureSummary();
@@ -473,5 +488,26 @@ export class CampaignClosureComponent implements OnInit {
     prepareDownloadConditions() {
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+    }
+
+    showPopupValidatingAction( campaignClosure: CampaignClosure ) {
+        this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerCampaignClosureOptions(
+            campaignClosure.closedFrom,
+            this.momentService.slashDateEndWithYearFormat
+        );
+        const dialogRef = this.dialog.open( ValidatingActionComponent );
+        dialogRef.componentInstance.campaignClosure = campaignClosure;
+        dialogRef.componentInstance.dateRangePicker = this.dateRangePicker;
+        dialogRef.afterClosed().subscribe(result => {
+            if(result && result.event == 'Create'){
+                this.searchBy(result.campaignId);
+            }
+        });
+    }
+
+    private isSameOrAfter( closedFrom: string ): boolean {
+        const today = this.momentService.getMomentDate(this.momentService.getDateToday());
+        const from = this.momentService.getMomentDate( closedFrom.split(" ")[0] );
+        return from.isSameOrAfter(today);
     }
 }

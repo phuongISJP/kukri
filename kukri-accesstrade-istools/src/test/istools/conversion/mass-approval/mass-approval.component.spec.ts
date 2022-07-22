@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs'
 import { env } from "../../../../environments/environment";
 import {
@@ -18,10 +18,12 @@ import {
     MomentService,
     PermissionService,
     StaffAccountService,
-    DateRangePickerService
+    DateRangePickerService,
+    ClosureTargetMonth
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/mass-approval.component';
+import * as moment from 'moment';
 
 class MockCampaignService {
 };
@@ -42,11 +44,22 @@ class MockLocalizationService {
 };
 
 class MockMomentService {
+    readonly longDateFormat: string = 'MMM DD, YYYY';
     getDateToday() {
+    }
+    getMoment() {
+    }
+    formatDate() {
+    }
+    getMomentDate() {
+    }
+    getStartDateOfMonth(month) {
+        return month + "-01";
     }
 };
 
 class MockMonthlyClosureService {
+    getClosedMonths() {}
 };
 
 class MockPermissionService {
@@ -368,19 +381,37 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateFailPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowUpdateFailPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateFailMessage', message );
-        expect( underTest.updateFailPopupConfiguration.message ).toBe( localizedString );
+        expect( underTest.updateFailPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     } );
 
-    it( 'Method setDateRangePicker SHOULD call generateDateSinglePickerOptions WHEN called', () => {
+    it( 'Method setDateRangePicker SHOULD call generateDateSinglePickerOptions WHEN called', fakeAsync(() => {
         // given
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue('2020-07-13')
+        const date = '2020-07-13';
+        const closedMonth = [new ClosureTargetMonth('ID', '2020-07')];
+        spyOn( mockMonthlyClosureService, 'getClosedMonths' ).and.returnValue(of(closedMonth));
+        spyOn( underTest, 'getMinDate' ).and.returnValue('2020-07-01');
+        spyOn( mockMomentService, 'getMoment' ).and.returnValue(moment(date));
+        spyOn( mockMomentService, 'getMomentDate' ).and.returnValue(moment('2020-07-01'));
         spyOn( mockDateRangePickerService, 'generateDateSinglePickerOptions' ).and.stub();
 
         // when
         underTest.setDateRangePicker();
+        tick(50);
 
         // then
-        expect( underTest.customDate ).toBe('2020-07-13');
-        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalled();
-    });
+        expect( underTest.customDate ).toBe('2020-07-01');
+        expect( mockDateRangePickerService.generateDateSinglePickerOptions ).toHaveBeenCalledWith('2020-07-01', 12, -90, 'MMM DD, YYYY');
+    }));
+
+    it( 'Method getMinDate SHOULD return correct min date WHEN called', () => {
+        // given
+        const closedMonth = [new ClosureTargetMonth('ID', '2020-07'), new ClosureTargetMonth('TH', '2020-03'),
+                new ClosureTargetMonth('VN', '2019-12'), new ClosureTargetMonth('SG', '2020-03')];
+
+        // when
+        const actual = underTest.getMinDate(closedMonth);
+
+        // then
+        expect( actual ).toBe( '2019-12-01' );
+    } );
 } );
