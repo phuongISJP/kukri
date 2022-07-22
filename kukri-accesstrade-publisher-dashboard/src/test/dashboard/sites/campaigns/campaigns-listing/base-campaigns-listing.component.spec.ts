@@ -227,16 +227,15 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
     });
 
-    it( 'Method applyCampaigns SHOULD set correct data and call ngOnInit method WHEN applying campaigns is success', () => {
+    it( 'Method applyCampaigns SHOULD set correct data WHEN applying campaigns is success', () => {
         // given
         const siteId = 9999;
-        const applyingCampginIds: number[] = [222];
-        const selectedCampaigns = { "2222": true };
+        const applyingCampaignIds: number[] = [222];
         underTest.siteId = siteId;
-        underTest.applyingCampaignIds = applyingCampginIds;
-        underTest.selectedCampaigns = selectedCampaigns;
+        underTest.applyingCampaignIds = applyingCampaignIds;
         underTest.countSelectedCampaign = 1;
         spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( of( 200 ) );
+        spyOn( mockRouter, 'navigate' ).and.stub();
         spyOn( underTest, 'ngOnInit' ).and.stub();
 
         // when
@@ -244,11 +243,10 @@ describe('BaseCampaignsListingComponent', () => {
 
         // then
         expect( underTest.isVisibleConfirmPopup ).toBeFalsy();
-        expect( underTest.selectedCampaigns ).toEqual( {});
-        expect( underTest.countSelectedCampaign ).toBe( 0 );
-        expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampginIds );
-        expect( underTest.ngOnInit ).toHaveBeenCalled();
-    });
+        expect( mockCampaignService.applyCampaignsAndGetResponseStatus ).toHaveBeenCalledWith( siteId, applyingCampaignIds );
+        expect( underTest.ngOnInit ).not.toHaveBeenCalled();
+        expect( mockRouter.navigate ).toHaveBeenCalled();
+    } );
 
     it( 'Method applyCampaigns SHOULD not set correct data and not call ngOnInit method WHEN occurred error', () => {
         // given

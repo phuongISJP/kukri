@@ -13,7 +13,7 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 @Component( {
     selector: 'app-campaigns-details',
     templateUrl: '../campaigns-details/campaigns-details.component.html',
-    styleUrls: [ '../campaigns-details/campaigns-details.component.css']
+    styleUrls: [ '../campaigns-details/campaigns-details.component.scss']
 })
 
 export class AvailableCampaignsComponent extends CampaignsDetailsComponent {

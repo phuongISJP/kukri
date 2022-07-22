@@ -28,6 +28,7 @@
 
 .display-flex {
     display: flex;
+    margin-bottom: 10px;
 }
 
 .right-arrow-icon {
@@ -66,7 +67,7 @@
     top: 0px;
     flex: none;
     flex-grow: 0;
-    margin: 16px;
+    padding: 16px;
 }
 
 .campaign-logo img {
@@ -78,13 +79,7 @@
 
 .vertical-line {
     height: 108px;
-    left: 152px;
-    top: 108px;
-    border: 1px solid #F7F7F7;
-    flex: none;
-    align-self: stretch;
-    flex-grow: 0;
-    margin: 0px 0px;
+    border-right: 1px solid #F7F7F7;
 }
 
 
@@ -104,7 +99,7 @@
     flex: none;
     align-self: stretch;
     flex-grow: 0;
-    margin: 16px 16px;
+    margin: 16px 16px 16px 0px;
     word-break: break-all;
     overflow: hidden;
     
@@ -113,8 +108,7 @@
 .reward-details-label {
     height: 20px;
     font-size: 12px;
-    margin: 16px 0px 16px 16px;
-    display: flex;
+    margin: 16px;
 }
 
 .reward-value {
@@ -137,27 +131,46 @@
 @media screen and (max-width: 768px) {
     .similar-campaign-campaign-header {
         width: 156px;
-        height: 216px;
+        height: 240px;
         display: block;
     }
     .vertical-line {
-        height: 0px;
         width: 156px;
+        border-right: none;
+        border-bottom: 1px solid #F7F7F7;;
     }
     .campaign-name {
         width: 136px;
         height: 60px;
     }
     .reward-details-label {
-        width: 104px;
         margin-top: 8px;
+        margin-left: 0px;
     }
     .reward-label {
         width: 104px;
         height: 20px;
+        white-space: nowrap;
     }
     .similar-category-campaigns {
         flex-direction: row;
         overflow: scroll;
     }
+
+    .campaign-logo{
+        margin: 0px;
+    }
+}
+
+.similar-category-campaigns .reward-info{
+    display: flex;
+    gap: 5px;
+    flex-wrap: nowrap;
+}
+
+.similar-category-campaigns .reward-info .reward-label{
+    white-space: nowrap;
+}
+.similar-category-campaigns .reward-info .reward-value{
+    max-width: 210px;
 }

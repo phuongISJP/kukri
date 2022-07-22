@@ -159,9 +159,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
             ( responseStatus: number ) => {
                 this.isVisibleConfirmPopup = false;
-                this.ngOnInit();
-                this.selectedCampaigns = {};
-                this.countSelectedCampaign = 0;
                 this.router.navigate( [], {
                     queryParams: {
                         keyword: this.keyword,
@@ -180,10 +177,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     isForTutorial( groupName: string, first: boolean ) {
         return false;
-    }
-
-    navigateTo( target ) {
-        this.router.navigate( target );
     }
 
     getAffiliationLinks( campaignId: number, campaignName :string ) {

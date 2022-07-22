@@ -29,17 +29,12 @@ export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent 
         super( campaignService, siteService, route, router, creativeService, localStorageService, viewportScroller );
     }
 
-    ngOnInit() {
-        super.ngOnInit();
-    }
-
     loadCampaigns() {
         this.isLoading = true;
         this.hasMultipleCampaignGroup = false;
         this.selectedTabName = campaignTabName.terminated;
         this.campaignTabDescription = campaignTabDescription.terminated;
 
-        
         this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
