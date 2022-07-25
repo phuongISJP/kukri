@@ -170,7 +170,7 @@ describe('Test DashboardComponent: ', () => {
         expect( underTest.setCurrentSite ).toHaveBeenCalledWith( site );
     });
 
-    it('Method checkOnboardingQuestionProgress SHOULD navigate to dashboard page WHEN some characters is registered in local strage', () => {
+    it('Method checkOnboardingQuestionProgress SHOULD navigate to dashboard page WHEN user is single sign on', () => {
         // given
         const site: Site = createSite( 1, "test1", "url1", socialMediaType.facebook );
         const sites = [ site ];

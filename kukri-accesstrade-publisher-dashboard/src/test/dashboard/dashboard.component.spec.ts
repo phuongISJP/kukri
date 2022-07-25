@@ -408,7 +408,6 @@ describe( 'Test DashboardComponent: ', () => {
     it( 'Method setInfluencerPublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount( 'INFLUENCER' );
-        const encryptSocialNetworkAccountId:string = 'encryptSocialNetworkAccountId';
         const influencerDashboardUrl:string = 'influencerDashboardUrl'
         underTest.isLoading = true;
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
@@ -423,11 +422,9 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.influencerDashboardUrl ).toBe( influencerDashboardUrl );
     } );
 
-    it( 'Method setInfluencerPublisher SHOULD set correct empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
+    it( 'Method setInfluencerPublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
         // given
         const publisherAccount: any = createPublisherAccount( 'INDIVIDUAL' );
-        const encryptSocialNetworkAccountId:string = 'encryptSocialNetworkAccountId';
-        const influencerDashboardUrl:string = 'influencerDashboardUrl'
         underTest.isLoading = true;
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
         spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
@@ -459,7 +456,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method generateInfluencerLinkUrl SHOULD set correct influencer dashboard Url WHEN called', () => {
+    it( 'Method generateInfluencerLinkUrl SHOULD return correct influencer link Url WHEN called', () => {
         // given
         const socialNetworkAccountId:string = '1234567890';
         underTest.publisherCountryCode = 'sg';
