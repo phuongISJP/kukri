@@ -63,6 +63,6 @@ export class SingleSignOnComponent {
     }
 
     saveSingleSignOn() {
-        this.localStorageService.setItem( localStorageName.isSingleSignOn, 'isSingleSignOn' );
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, true );
     }
 }

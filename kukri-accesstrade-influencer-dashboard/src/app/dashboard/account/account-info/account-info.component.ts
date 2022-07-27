@@ -44,7 +44,7 @@ export class AccountInfoComponent extends BaseComponent {
                 this.bankAccount = bankAccount;
                 this.isBankAccountFullFilled = this.isFullFilled( this.bankAccount );
                 this.hideLoader();
-                this.isSingleSignOn = this.localStorageService.getStringItem( localStorageName.isSingleSignOn ) != '';
+                this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
             },
             error => {
                 this.hideLoader();

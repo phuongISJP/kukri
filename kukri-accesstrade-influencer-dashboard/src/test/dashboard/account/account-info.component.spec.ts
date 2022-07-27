@@ -35,8 +35,8 @@ class MockCountryService {
 }
 
 class MockLocalStorageService {
-    getStringItem( key: string ): string {
-        return null;
+    getBooleanItem( key: string ): boolean {
+        return true;
     }
 }
 
@@ -90,7 +90,7 @@ describe('AccountInfoComponent', () => {
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'isSingleSignOn' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( true );
 
         // when
         underTest.ngOnInit();

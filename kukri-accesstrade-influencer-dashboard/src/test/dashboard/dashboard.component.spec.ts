@@ -2,7 +2,7 @@ import { inject, TestBed } from "@angular/core/testing";
 import { Router } from '@angular/router';
 import { Observable } from "rxjs/Observable";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
-import { OnboardingQuestionProgresses, socialMediaType } from "../../app/shared/constants";
+import { localStorageName, OnboardingQuestionProgresses, socialMediaType } from "../../app/shared/constants";
 import { Site } from "../../app/shared/models";
 import { LocalStorageService, PublisherAccountService, SiteService } from "../../app/shared/services";
 
@@ -22,9 +22,10 @@ class MockPublisherAccountService {
 }
 
 class MockLocalStorageService {
-    getStringItem( key: string ): string {
-        return null;
+    getBooleanItem( key: string ): boolean {
+        return true;
     }
+    setBooleanItem( key: string, value: boolean ): void { }
 }
 
 describe('Test DashboardComponent: ', () => {
@@ -75,7 +76,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockSiteService, 'listSites' ).and.returnValue(Observable.of(sites));
         spyOn( mockPublisherAccountService, 'getOnboardingQuestionProgress' ).and.returnValue( Observable.of( OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT ) );
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( '' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( false );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
@@ -95,7 +96,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn( mockPublisherAccountService, 'getOnboardingQuestionProgress' ).and.returnValue( Observable.of( OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( '' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( false );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
@@ -115,7 +116,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockPublisherAccountService, 'getOnboardingQuestionProgress' ).and.returnValue( Observable.of( OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE ) );
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( '' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( false );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
@@ -135,7 +136,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockPublisherAccountService, 'getOnboardingQuestionProgress' ).and.returnValue( Observable.of( OnboardingQuestionProgresses.CONTACT_INFO ) );
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( '' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( false );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
@@ -156,7 +157,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockPublisherAccountService, 'getOnboardingQuestionProgress' ).and.returnValue( Observable.of( OnboardingQuestionProgresses.FINISH ) );
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( '' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( false );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
 
@@ -178,7 +179,7 @@ describe('Test DashboardComponent: ', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockPublisherAccountService, 'getOnboardingQuestionProgress' ).and.returnValue( Observable.of( OnboardingQuestionProgresses.CONTACT_INFO ) );
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'isSingleSignOn' );
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( true );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
 
@@ -205,6 +206,17 @@ describe('Test DashboardComponent: ', () => {
 
         // then
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+    } );
+
+    it( 'Method saveSingleSignOn SHOULD call correct method WHEN called', () => {
+        // given
+        spyOn( mockLocalStorageService, 'setBooleanItem' ).and.stub();
+
+        // when
+        underTest.saveSingleSignOn();
+
+        // then
+        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, false );
     } );
 
     function createSite(id: number, name: string, url: string, socialMediaType: string): Site {

@@ -38,6 +38,7 @@ class MockCryptoService {
 
 export class MockLocalStorageService {
     setItem( key: string, value: any ): void { };
+    setBooleanItem( key: string, value: boolean ): void { }
 }
 
 describe( 'SingleSignOnComponent Test', () => {
@@ -176,12 +177,12 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method saveSingleSignOn SHOULD call correct method WHEN called', () => {
         // given
-        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        spyOn( mockLocalStorageService, 'setBooleanItem' ).and.stub();
 
         // when
         underTest.saveSingleSignOn();
 
         // then
-        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, 'isSingleSignOn' );
+        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, true );
     } );
 } );

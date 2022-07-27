@@ -33,7 +33,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
             ( [ sites, onboardingQuestionProgress ] ) => {
                 const approvedSite: Site = sites.find( site => site.status == siteStatus.approved );
                 this.isCurrentSiteLoaded = true;
-                if ( this.localStorageService.getStringItem( localStorageName.isSingleSignOn ) != '' ) {
+                if ( this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn ) ) {
                     onboardingQuestionProgress = OnboardingQuestionProgresses.FINISH;
                 } else {
                     this.saveSingleSignOn();
@@ -69,6 +69,6 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     }
 
     saveSingleSignOn() {
-        localStorage.setItem( localStorageName.isSingleSignOn, '' );
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }
