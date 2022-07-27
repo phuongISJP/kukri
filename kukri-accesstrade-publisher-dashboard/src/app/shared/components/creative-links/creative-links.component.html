@@ -22,8 +22,8 @@
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
   <div *ngIf="customCreative.affiliateLink" class="form-group clearfix">
-    <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Affiliate Link" | translate}}</label>
-    <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Quick Link" | translate}}</label>
+    <label *ngIf="isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text pl0">{{"Affiliate Link" | translate}}</label>
+    <label *ngIf="!isAffiliateLink" class="col-md-12 col-xs-12 link-name-medium bold-text pl0">{{"Quick Link" | translate}}</label>
     <div class="link-copy-wrapper">
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.affiliateLink}}</code></pre>
     </div>
@@ -37,7 +37,7 @@
   </div>
 
   <div *ngIf="customCreative.textLink" class="row form-group">
-    <label class="col-md-12 col-xs-12 link-name-medium">{{"Text Link Code" | translate}}</label>
+    <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Text Link Code" | translate}}</label>
     <div class="col-md-11 col-xs-11">
       <pre class="text-left copy-link"><code class="text-no-wrap-xs" tabindex="0">{{customCreative.textLink}}</code></pre>
     </div>
@@ -47,7 +47,7 @@
     </div>
   </div>
   <div *ngIf="customCreative.imageLink" class="row form-group">
-    <label class="col-md-12 col-xs-12 link-name-medium ">{{"Banner Link Code" | translate}}</label>
+    <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Banner Link Code" | translate}}</label>
     <div class="col-md-11 col-xs-11">
       <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{customCreative.imageLink}}</code></pre>
     </div>
