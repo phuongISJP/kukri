@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import { CampaignClosureConditions, MomentService } from 'src/app';
+import { CampaignClosureConditions, MomentService , UpsertValidatingCampaignClosure} from 'src/app';
 import { ApiService } from 'src/app/shared/services/common/api.service';
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import * as moment from 'moment';
@@ -265,5 +265,20 @@ describe('CampaignClosureService Test', () => {
   
         // then
         expect( actual ).toEqual( expectedParameters );
+    });
+
+    it('Method upsertValidating SHOULD return correct data WHEN called', () => {
+        // Given
+        const upsert = new UpsertValidatingCampaignClosure(100, 'note1', '2022-07-04');
+        const expected = 200;
+        spyOn( mockApiService, 'putDataAndExtractResult' ).withArgs('/v1/staff/campaign-closure/upsert-validating', upsert ).and.returnValue( of(200) );
+
+        // when
+        const actual = underTest.upsertValidating(upsert);
+
+        // then
+        actual.subscribe(value => {
+            expect(value).toBe(expected);
+        });
     });
 });
