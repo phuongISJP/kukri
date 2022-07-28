@@ -25,7 +25,7 @@
     "@angular/platform-browser-dynamic": "8.2.14",
     "@angular/router": "8.2.14",
     "@fortawesome/angular-fontawesome": "^0.6.0",
-    "@fortawesome/fontawesome-svg-core": "^1.2.36",
+    "@fortawesome/fontawesome-svg-core": "^1.2.27",
     "@ng-bootstrap/ng-bootstrap": "4.2.2",
     "@ngx-share/button": "^7.1.4",
     "@ngx-share/buttons": "^7.1.4",
