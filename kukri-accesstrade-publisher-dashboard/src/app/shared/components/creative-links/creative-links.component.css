@@ -94,10 +94,6 @@ code:focus {
     font-weight: bold;
 }
 
-.pl0 {
-    padding-left: 0;
-}
-
 @keyframes select {
     to {
         -webkit-user-select: text;
