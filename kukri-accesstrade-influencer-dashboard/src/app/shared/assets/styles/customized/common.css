@@ -293,3 +293,13 @@ a.btn {
     max-width: 720px;
     margin: auto;
 }
+
+.inpages{
+    background: #7B67EC;
+    border-radius: 20px;
+  }
+
+.inpages .btn-inpages{
+font-size: 14px;
+color: #FFFFFF;
+}
