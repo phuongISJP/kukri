@@ -1,9 +1,19 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { AuthService, ErrorLogService, SiteService, PublisherAccountService, LocalStorageService, ReferralService, CampaignService, CountryService} from "../../app/shared/services";
-import { DashboardComponent } from "../../app/dashboard/dashboard.component";
-import { Site } from "../../app/shared/models/account-settings/site.model";
-import { Observable } from "rxjs/Observable";
 import { Router } from '@angular/router';
+import { Observable } from "rxjs/Observable";
+import { DashboardComponent } from "../../app/dashboard/dashboard.component";
+import { IndividualAccount, Site } from "../../app/shared/models";
+import {
+    AuthService,
+    CampaignService,
+    CountryService,
+    CryptoService,
+    ErrorLogService,
+    LocalStorageService,
+    PublisherAccountService,
+    ReferralService,
+    SiteService
+} from "../../app/shared/services";
 
 class MockAuthService {
 }
@@ -39,6 +49,10 @@ class MockPublisherAccountService {
     getIsSmartLinkTagIsEnabled(): Observable<boolean> {
         return null;
     }
+
+    getAccount(): Observable<any> {
+        return null;
+    }
 }
 
 class MockReferralService {
@@ -56,6 +70,9 @@ class MockCampaignService {
 class MockCountryService {
     isSuperPointEnabled() {}
     getPublisherCountryCode() {}
+}
+
+class mockCryptoService{
 }
 
 describe( 'Test DashboardComponent: ', () => {
@@ -84,14 +101,48 @@ describe( 'Test DashboardComponent: ', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: ReferralService, useValue: mockReferralService },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: CryptoService, useValue: mockCryptoService }
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, AuthService, ErrorLogService, PublisherAccountService, Router, LocalStorageService, ReferralService, CampaignService, CountryService],
-        ( siteService: SiteService, authService: AuthService, errorLogService: ErrorLogService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, referralService: ReferralService, campaignService: CampaignService, countryService: CountryService ) => {
-            underTest = new DashboardComponent( siteService, authService, errorLogService, publisherAccountService, router, localStorageService, referralService, campaignService, countryService );
+    beforeEach( 
+        inject( [
+            SiteService,
+            AuthService,
+            ErrorLogService,
+            PublisherAccountService,
+            Router,
+            LocalStorageService,
+            ReferralService,
+            CampaignService,
+            CountryService,
+            CryptoService
+        ],
+        (
+            siteService: SiteService,
+            authService: AuthService,
+            errorLogService: ErrorLogService,
+            publisherAccountService: PublisherAccountService,
+            router: Router,
+            localStorageService: LocalStorageService,
+            referralService: ReferralService,
+            campaignService: CampaignService,
+            countryService: CountryService,
+            cryptoService: CryptoService
+        ) => {
+            underTest = new DashboardComponent(
+                siteService,
+                authService,
+                errorLogService,
+                publisherAccountService,
+                router,
+                localStorageService,
+                referralService,
+                campaignService,
+                countryService,
+                cryptoService );
         }) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
@@ -106,6 +157,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setReferralMenu' ).and.stub();
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
+        spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -122,6 +174,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
+        expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -136,6 +189,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setReferralMenu' ).and.stub();
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
+        spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -150,6 +204,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setReferralMenu ).toHaveBeenCalled();
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
+        expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -349,4 +404,77 @@ describe( 'Test DashboardComponent: ', () => {
         // then
         expect( underTest.isSmartLinkTagMenuEnabled ).toBeTruthy();
     } );
+
+    it( 'Method setInfluencerPublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
+        // given
+        const publisherAccount: any = createPublisherAccount( 'INFLUENCER' );
+        const influencerDashboardUrl:string = 'influencerDashboardUrl'
+        underTest.isLoading = true;
+        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
+        spyOn( underTest, 'generateInfluencerLinkUrl' ).and.returnValue( influencerDashboardUrl );
+
+        // when
+        underTest.setInfluencerPublisher();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isInfluencerPublisher ).toBeTruthy();
+        expect( underTest.influencerDashboardUrl ).toBe( influencerDashboardUrl );
+    } );
+
+    it( 'Method setInfluencerPublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
+        // given
+        const publisherAccount: any = createPublisherAccount( 'INDIVIDUAL' );
+        underTest.isLoading = true;
+        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
+        spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
+
+        // when
+        underTest.setInfluencerPublisher();
+
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isInfluencerPublisher ).toBeFalsy();
+        expect( underTest.influencerDashboardUrl ).toBe( '' );
+        expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method setInfluencerPublisher SHOULD set correct values WHEN an error occurred', () => {
+        // given
+        underTest.isLoading = true;
+        underTest.isFailed = false;
+        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
+
+        // when
+        underTest.setInfluencerPublisher();
+        
+        // then
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeTruthy();
+        expect( underTest.influencerDashboardUrl ).toBe( '' );
+        expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method generateInfluencerLinkUrl SHOULD return correct influencer link Url WHEN called', () => {
+        // given
+        const socialNetworkAccountId:string = '1234567890';
+        underTest.publisherCountryCode = 'sg';
+        spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( 'https://localhost:4200' );
+        spyOn( underTest, 'getEncryptSocialNetworkAccountToken' ).and.returnValue( 'encryptSocialNetworkAccountToken' );
+
+        // when
+        const actual = underTest.generateInfluencerLinkUrl( socialNetworkAccountId );
+
+        // then
+        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptSocialNetworkAccountToken' );
+        expect( underTest.getEncryptSocialNetworkAccountToken ).toHaveBeenCalledWith( socialNetworkAccountId );
+    } );
+
+    function createPublisherAccount( accountType:string ): any {
+        const individual = new IndividualAccount();
+        individual.accountType = accountType;
+        individual.socialNetworkAccountId = 'socialNetworkAccountId';
+        return individual;
+    }
 } );

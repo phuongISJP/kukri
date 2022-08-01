@@ -8,16 +8,18 @@ import { AuthServiceConfig, SocialLoginModule, } from 'angularx-social-login';
 import { RouterModule } from '@angular/router';
 import { provideConfig } from '../shared/constants/';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
-import {MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS} from '@angular/material/dialog';
+import { MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
+import { SingleSignOnModule } from './single-sign-on/single-sign-on.module';
 
 @NgModule( {
     imports: [
         BaseModule,
         CarouselModule,
+        MatDialogModule,
         NgbModule,
         RouterModule,
-        SocialLoginModule,
-        MatDialogModule
+        SingleSignOnModule,
+        SocialLoginModule
     ],
     providers: [
         {

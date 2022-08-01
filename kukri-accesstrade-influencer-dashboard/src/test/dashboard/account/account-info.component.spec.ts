@@ -1,15 +1,19 @@
+import { Location } from '@angular/common';
 import { TestBed, inject } from '@angular/core/testing';
+import { Router } from '@angular/router';
 import { Observable, of } from 'rxjs';
 import {
-    AccountInfoComponent,
-    BankAccountService,
-    PublisherAccountService,
-    BankAccount,
     Account,
-    CountryService
+    AccountInfoComponent,
+    BankAccount,
+    localStorageName
 } from '../../../app';
-import { Router } from '@angular/router';
-import { Location } from '@angular/common';
+import {
+    BankAccountService,
+    CountryService,
+    LocalStorageService,
+    PublisherAccountService
+} from '../../../app/shared/services';
 
 export class MockLocation {
     back(): void { }
@@ -30,25 +34,51 @@ class MockCountryService {
     getPublisherCountryCode() {}
 }
 
+class MockLocalStorageService {
+    getBooleanItem( key: string ): boolean {
+        return true;
+    }
+}
+
 describe('AccountInfoComponent', () => {
     let underTest: AccountInfoComponent;
+
     const mockLocation: MockLocation = new MockLocation();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockBankAccountService = new MockBankAccountService();
     const mockCountryService: MockCountryService = new MockCountryService();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
-                { provide: CountryService, useValue: mockCountryService }
+                { provide: CountryService, useValue: mockCountryService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
            ]
          });
     });
  
-    beforeEach( inject( [BankAccountService, PublisherAccountService, CountryService],
-            (bankAccountService: BankAccountService, publisherAccountService: PublisherAccountService, countryService: CountryService) => {
-        underTest = new AccountInfoComponent(bankAccountService, publisherAccountService, countryService);
+    beforeEach(
+        inject(
+            [
+                BankAccountService,
+                PublisherAccountService,
+                CountryService,
+                LocalStorageService
+            ],
+            (
+                bankAccountService: BankAccountService,
+                publisherAccountService: PublisherAccountService,
+                countryService: CountryService,
+                localStorageService: LocalStorageService
+            ) => {
+        underTest = new AccountInfoComponent(
+                bankAccountService, 
+                publisherAccountService, 
+                countryService, 
+                localStorageService);
     } ) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -60,6 +90,7 @@ describe('AccountInfoComponent', () => {
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( true );
 
         // when
         underTest.ngOnInit();
@@ -67,6 +98,7 @@ describe('AccountInfoComponent', () => {
         // then
         expect( underTest.account ).toEqual( expectedAccount );
         expect( underTest.bankAccount ).toEqual( expectedBankAccount );
+        expect( underTest.isSingleSignOn ).toBeTruthy();
         expect ( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
     });

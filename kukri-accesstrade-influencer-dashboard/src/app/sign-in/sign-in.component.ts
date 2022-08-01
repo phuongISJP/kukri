@@ -81,6 +81,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                     success => {
                         this.photoUrl = socialUser.photoUrl;
                         this.jwtService.loadAuthInfo();
+                        this.saveSingleSignOn();
                         this.completeSignInAction ();
                     },
                     error => {
@@ -113,6 +114,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         } );
         this.accessTradeAuthService.signOut();
+        this.saveSingleSignOn();
     }
 
     createUser(): InfluencerUser {
@@ -238,5 +240,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     setLanguageByCountryCode( countryCode: string ) {
         this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
+    }
+
+    saveSingleSignOn() {
+        localStorage.setItem( localStorageName.isSingleSignOn, '' );
     }
 }

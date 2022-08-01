@@ -2,11 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { BaseComponent } from '../shared/components';
-import { OnboardingQuestionProgresses } from '../shared/constants/onboarding-question-progress';
-import { siteStatus } from '../shared/constants/site';
-import { Site } from '../shared/models/account-settings/site.model';
-import { PublisherAccountService } from '../shared/services/account-settings/publisher-account.service';
-import { SiteService } from '../shared/services/site/site.service';
+import { localStorageName, OnboardingQuestionProgresses, siteStatus } from '../shared/constants';
+import { Site } from '../shared/models';
+import { LocalStorageService, PublisherAccountService, SiteService } from '../shared/services';
 
 @Component({
     selector: 'app-dashboard',
@@ -17,7 +15,8 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     isCurrentSiteLoaded: boolean = false;
     constructor(private siteService: SiteService,
         private publisherAccountService: PublisherAccountService,
-        private router: Router,) {
+        private router: Router,
+        private localStorageService: LocalStorageService ) {
         super();
     }
 
@@ -31,9 +30,14 @@ export class DashboardComponent extends BaseComponent implements OnInit {
             this.siteService.listSites(),
             this.publisherAccountService.getOnboardingQuestionProgress()
         ] ).subscribe(
-            ( [sites, onboardingQuestionProgress] ) => {
+            ( [ sites, onboardingQuestionProgress ] ) => {
                 const approvedSite: Site = sites.find( site => site.status == siteStatus.approved );
                 this.isCurrentSiteLoaded = true;
+                if ( this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn ) ) {
+                    onboardingQuestionProgress = OnboardingQuestionProgresses.FINISH;
+                } else {
+                    this.saveSingleSignOn();
+                }
                 switch ( onboardingQuestionProgress ) {
                     case OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT: {
                         if ( approvedSite ) {
@@ -52,7 +56,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
                         break;
                     }
                     default: {
-                        this.setCurrentSite(approvedSite);
+                        this.setCurrentSite( approvedSite );
                         break;
                     }
                 }
@@ -62,5 +66,9 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 
     setCurrentSite(approvedSite: Site) {
         this.siteService.setCurrentSiteId(approvedSite ? approvedSite.id : null);
+    }
+
+    saveSingleSignOn() {
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }
