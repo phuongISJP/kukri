@@ -294,12 +294,16 @@ a.btn {
     margin: auto;
 }
 
-.inpages{
+.inpages {
     background: #7B67EC;
     border-radius: 20px;
-  }
+}
 
 .inpages .btn-inpages {
     font-size: 14px;
+    color: #FFFFFF;
+}
+
+.inpages .btn-inpages:hover {
     color: #FFFFFF;
 }
