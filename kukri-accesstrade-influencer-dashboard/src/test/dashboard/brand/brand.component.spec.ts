@@ -297,7 +297,7 @@ describe('BrandComponent', () => {
         expect(underTest.getInPageLink).toHaveBeenCalled();
     });
 
-    it( 'Method redirectTo should set cache data and navigate correct uri WHEN called', () => {
+    it( 'Method redirectTo SHOULD set cache data and navigate correct uri WHEN called', () => {
         // given
         const id = 'id';
         const scrollY = 150;
@@ -318,11 +318,12 @@ describe('BrandComponent', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/details/', id]);
     });
 
-    it( 'Method getInPageLink should set inPage link WHEN called', () => {
+    it( 'Method getInPageLink SHOULD set inPage link WHEN called', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
         const expectedInPageLink = initInPageLink(expectedAes256Secret);
+
         // when
         underTest.getInPageLink();
 

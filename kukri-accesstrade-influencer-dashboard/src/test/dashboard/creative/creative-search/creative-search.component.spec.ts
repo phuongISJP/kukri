@@ -80,7 +80,7 @@ describe( 'CreativeSearchComponent', () => {
         expect( mockRouter.navigate ).toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit should set correct data WHEN API call is successful', () => {
+    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
         // given
         spyOn(underTest, 'getInPageLink').and.stub();
 
@@ -91,11 +91,12 @@ describe( 'CreativeSearchComponent', () => {
         expect(underTest.getInPageLink).toHaveBeenCalled();
     });
 
-    it( 'Method getInPageLink should set inPage link WHEN called', () => {
+    it( 'Method getInPageLink SHOULD set inPage link WHEN called', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
         const expectedInPageLink = initInPageLink(expectedAes256Secret);
+
         // when
         underTest.getInPageLink();
 

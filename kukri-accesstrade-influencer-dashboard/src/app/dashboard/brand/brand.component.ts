@@ -29,7 +29,6 @@ export class BrandComponent extends BaseComponent implements OnInit {
   searchedKeyword: string;
   campaignCategoryType: string;
   inpageLink: string;
-  hasInpageLink: boolean = false;
 
   constructor(
     private location: Location,
