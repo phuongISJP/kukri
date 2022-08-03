@@ -27,7 +27,7 @@ export class CreativeSearchComponent {
     this.initCategoryTypes();
   }
 
-  ngOnInit(){
+  ngOnInit() {
       this.getInPageLink();
   }
 
