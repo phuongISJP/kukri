@@ -2,7 +2,7 @@ import { CATEGORY_NAME_MAP } from './../../shared/constants/category';
 import { Component, OnInit } from '@angular/core';
 import { initialize as initializeScript } from './brand-initial-script';
 import { ActivatedRoute, Router } from '@angular/router';
-import { SiteService} from 'src/app/shared/services';
+import { PublisherAccountService, SiteService} from 'src/app/shared/services';
 import { BaseComponent } from 'src/app/shared/components';
 import { CreativeDetails } from 'src/app/shared/models/creative';
 import { CreativeService, CacheService, CampaignService } from 'src/app/shared/services';
@@ -10,6 +10,7 @@ import { Brand, BrandCacheData, ScrollCacheData } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { cacheName } from '../../shared/constants'
+import { env } from 'src/environments/environment';
 
 const maxNumberOfCreativesPerBrand = 100;
 
@@ -27,6 +28,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   siteId: string = '';
   searchedKeyword: string;
   campaignCategoryType: string;
+  inpageLink: string;
 
   constructor(
     private location: Location,
@@ -35,7 +37,8 @@ export class BrandComponent extends BaseComponent implements OnInit {
     private siteService: SiteService,
     private creativeService: CreativeService,
     private campaignService: CampaignService,
-    private cacheService: CacheService) {
+    private cacheService: CacheService,
+    private publisherAccountService: PublisherAccountService) {
     super();
   }
 
@@ -47,6 +50,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
       this.searchedKeyword = queryParams.keyword;
       this.getData();
     });
+    this.getInPageLink();
   }
 
   getData() {
@@ -144,5 +148,12 @@ export class BrandComponent extends BaseComponent implements OnInit {
 
   getScrollY() {
     return window.scrollY;
+  }
+
+  getInPageLink() {
+    this.publisherAccountService.generateSingleSignOnKey().subscribe((res: string) => {
+      const aes256Secret = res;
+      this.inpageLink = env.inpageLink + `${aes256Secret}`;
+    });
   }
 }

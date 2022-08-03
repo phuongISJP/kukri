@@ -13,7 +13,8 @@ import {
     RewardSummaryReport,
     EngagementSummaryReport,
     SummaryReportConditions,
-    Brand
+    Brand,
+    Country
 } from '../../shared/models';
 import { Router } from '@angular/router';
 import {
@@ -21,6 +22,7 @@ import {
 } from '../../shared/constants'
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { initialize as initializeScript } from './home-initial-script'
+import { env } from 'src/environments/environment';
 
 @Component( {
     templateUrl: 'home.component.html',
@@ -48,6 +50,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     financialBrands: Brand[] = [];
     othersBrands: Brand[] = [];
     keyword: string = "";
+    inpageLink: string = "";
 
     constructor( private router: Router, private publisherAccountService: PublisherAccountService,
         private reportService: ReportService,
@@ -117,13 +120,14 @@ export class HomeComponent extends BaseComponent implements OnInit {
     }
 
     handleHomeComponent(){
+        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
         this.publisherAccountService.generateSingleSignOnKey().subscribe(( res: string ) => {
             const aes256Secret = res;
             this.academySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=influencer-marketing-19`;
             this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
+            this.inpageLink = env.inpageLink + `${aes256Secret}`;
         });
         this.initConditions();
-        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
         this.getSummaryReport();
         this.getCategoryCampaigns();
     }
