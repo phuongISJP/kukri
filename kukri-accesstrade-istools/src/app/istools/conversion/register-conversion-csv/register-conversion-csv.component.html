@@ -1,12 +1,12 @@
 <div class="col-md-12">
     <div class="panel background mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">{{"Register Conversion with Click ID" | translate}}</h4>
+            <h4 class="mb5 left">{{"Register Conversion CSV" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div class="row">
+                <!-- <div class="row">
                     <div class="form-group" *ngIf="isCountrySelectionEnabled">
                         <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
                         <div class="col-sm-11 control-label">
@@ -26,8 +26,8 @@
                             <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)" [required]="!conditions.selectedCampaignName" [showId] ="true"> </single-autocomplete>
                         </div>
                     </div>
-                </div>
-                <div class="row">
+                </div> -->
+                <!-- <div class="row">
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Confirmation Date" | translate}}</label>
                         <div class="col-md-3 control-label">
@@ -43,22 +43,22 @@
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="row">
+                </div> -->
+                <div class="row d-inline-flex">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">Conversion CSV File</label>
-                        <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
+                        <label class="col-md-2 col-sm-2 control-label">Conversion CSV File</label>
+                        <div class="col-md-4 col-sm-6 ng-valid ng-dirty ng-valid-parse">
                             <input type="file" id="fileUpload" (change)="onFileChange($event)" accept=".csv" />
                         </div>
-                        <div class="col-md-1 control-label">
-                            <a href="assets/docs/RegisterConversionWithClickIDSample.csv">CSV file example</a>
+                        <div class="col-md-2 col-sm-6 control-label">
+                            <a href="assets/docs/RegisterConversionSample.csv">CSV file example</a>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <div class="col-md-4 control-label">
-                            <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 || !conditions.selectedCampaignName || conversionCount == 0">Register</button>
+                        <div class="col-md-8 col-sm-12 control-label">
+                            <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 ">Register</button>
                         </div>
                     </div>
                 </div>
@@ -70,4 +70,4 @@
 <at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></at-popup>
 <at-popup [popupConfiguration]="registerSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowRegisterSuccessPopup"></at-popup>
 <at-popup [popupConfiguration]="registerFailPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowRegisterFailPopup"></at-popup>
-<loader [isLoaderVisible]="isLoading || isCampaignLoading"></loader>
+<!-- <loader [isLoaderVisible]="isLoading || isCampaignLoading"></loader> -->

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import * as moment from 'moment';
+
 import {
   CampaignService,
   CountryService,
@@ -22,11 +23,12 @@ import {
   defaultPopupActionsButtonName,
 } from '../../../shared/constants';
 import {
-  RegisterConversionWithClickIdConditions,
   PopupConfiguration
 } from '../../../shared/models';
 import { BaseUpdateComponent } from '../base-update.component';
 import { env } from "../../../../environments/environment";
+import { RegisterConversionCsvConditions } from 'src/app/shared/models/conversion/register-conversion-csv-conditions.model';
+
 
 @Component( {
   templateUrl: './register-conversion-csv.component.html'
@@ -41,7 +43,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   files: File[] = [];
   conversionCount: number = 0;
 
-  conditions = new RegisterConversionWithClickIdConditions();
+  conditions = new RegisterConversionCsvConditions();
   emailCheckPopupConfiguration = new PopupConfiguration();
   registerConfirmPopupConfiguration = new PopupConfiguration();
   registerFailPopupConfiguration = new PopupConfiguration();
@@ -73,7 +75,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   confirmRegisterProcess( isConfirmed: boolean ) {
     if ( isConfirmed ) {
       this.isShowRegisterConfirmPopup = false;
-      this.conversionService.registerConversionsWithClickId( this.conditions ).subscribe(
+      this.conversionService.registerConversionsCsv( this.conditions ).subscribe(
           success => {
             this.setRegisterSuccessPopupConfiguration()
           },
@@ -103,7 +105,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   }
 
   register(): void {
-    this.conditions.selectedCountryCode = this.selectedCountryCode;
+    // this.conditions.selectedCountryCode = this.selectedCountryCode;
     this.conditions.uploadedFile = this.files[0];
     this.staffAccountService.getEmail().subscribe(
         ( email: string ) => {

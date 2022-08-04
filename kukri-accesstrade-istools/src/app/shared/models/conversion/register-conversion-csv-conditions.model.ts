@@ -1,7 +1,4 @@
-export class RegisterConversionWithClickIdConditions {
-    // public selectedCampaignId: number;
-    // public selectedCampaignName: string;
+export class RegisterConversionCsvConditions {
     public selectedConfirmationDate: string;
-    // public selectedCountryCode: string;
     public uploadedFile: File;
 }
