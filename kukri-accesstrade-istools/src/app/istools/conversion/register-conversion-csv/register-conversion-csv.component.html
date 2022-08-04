@@ -1,0 +1,73 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Register Conversion with Click ID" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row">
+                    <div class="form-group" *ngIf="isCountrySelectionEnabled">
+                        <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
+                        <div class="col-sm-11 control-label">
+                            <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" *ngFor="let country of countries">
+                                    <input type="radio" name="selectedCountry" value="{{country.code}}" [(ngModel)]="selectedCountryCode" (change)="onCountryChanged()">
+                                    <span>{{country.name | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group" >
+                        <label class="col-md-1 control-label">{{"Campaign" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <single-autocomplete name="campaign" [hasChildren]="hasCampaignChildren" [selectedItem]="selectedCampaign" [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)" [required]="!conditions.selectedCampaignName" [showId] ="true"> </single-autocomplete>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Confirmation Date" | translate}}</label>
+                        <div class="col-md-3 control-label">
+                            <div class="ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{today}}" [(ngModel)]="conditions.selectedConfirmationDate">
+                                    <span>{{"Today" | translate}}</span>
+                                </label>
+                                <label class="ui-radio-inline" *ngIf="hasPermissionOfActionApproveCsv">
+                                    <input type="radio" name="selectedConfirmationDate" value="{{lastDayOfClosedTargetMonth}}" [(ngModel)]="conditions.selectedConfirmationDate">
+                                    <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }} (for approved or rejected conversions only)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <label class="col-md-1 control-label">Conversion CSV File</label>
+                        <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
+                            <input type="file" id="fileUpload" (change)="onFileChange($event)" accept=".csv" />
+                        </div>
+                        <div class="col-md-1 control-label">
+                            <a href="assets/docs/RegisterConversionWithClickIDSample.csv">CSV file example</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group">
+                        <div class="col-md-4 control-label">
+                            <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 || !conditions.selectedCampaignName || conversionCount == 0">Register</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<at-popup [popupConfiguration]="registerConfirmPopupConfiguration" (confirmPopup)="confirmRegisterProcess($event)" [isVisible]="isShowRegisterConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></at-popup>
+<at-popup [popupConfiguration]="registerSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowRegisterSuccessPopup"></at-popup>
+<at-popup [popupConfiguration]="registerFailPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowRegisterFailPopup"></at-popup>
+<loader [isLoaderVisible]="isLoading || isCampaignLoading"></loader>
