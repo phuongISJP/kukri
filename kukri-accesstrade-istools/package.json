@@ -6,7 +6,7 @@
     "start VN dev": "ng serve -c dev.vn --port 2400",
     "start ID dev": "ng serve -c dev.id --port 2500",
     "start TH dev": "ng serve -c dev.th --port 2600",
-    "start VN staging": "ng serve -c staging.vn --port 2700 --ssl",
+    "start VN staging": "ng serve -c staging.vn --port 2700",
     "start ID staging": "ng serve -c staging.id --port 2800",
     "start TH staging": "ng serve -c staging.th --port 2900",
     "build.staging.vn": "ng build -c staging.vn",
