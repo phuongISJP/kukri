@@ -11,7 +11,7 @@ import {
     BrandCacheData
 } from '../../../app';
 import { Observable } from 'rxjs';
-import { SiteService } from '../../../app/shared/services';
+import { PublisherAccountService, SiteService } from '../../../app/shared/services';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
 export class MockLocation {
     back(): void { }
@@ -45,6 +45,10 @@ class MockCacheService {
     has(key: string): boolean { return false };
 }
 
+class MockPublisherAccountService {
+    generateSingleSignOnKey(): Observable<string> { return null };
+};
+
 describe('BrandComponent', () => {
     let underTest: BrandComponent;
     const mockLocation: MockLocation = new MockLocation();
@@ -54,6 +58,7 @@ describe('BrandComponent', () => {
     const mockCreativeService: MockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
     const mockCacheService = new MockCacheService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -74,16 +79,17 @@ describe('BrandComponent', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
-                { provide: CacheService, useValue: mockCacheService}
+                { provide: CacheService, useValue: mockCacheService},
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService}
             ]
         });
     });
 
-    beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService, CacheService],
+    beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService, CacheService, PublisherAccountService],
         (location: Location, router: Router, route: ActivatedRoute, siteService: SiteService,
-            creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService) => {
+            creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService, publisherAccountService: PublisherAccountService) => {
             underTest = new BrandComponent(location, router, route, siteService,
-                creativeService, campaignService, cacheService);
+                creativeService, campaignService, cacheService, publisherAccountService);
         }));
 
     it('Method getBrandData SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is e-commerce', () => {
@@ -279,6 +285,7 @@ describe('BrandComponent', () => {
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(underTest, 'setCurrentCategoryNameFromPathParams').and.stub();
         spyOn(underTest, 'getData').and.stub();
+        spyOn(underTest, 'getInPageLink').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -287,9 +294,10 @@ describe('BrandComponent', () => {
         expect(underTest.siteId).toBe(siteId);
         expect(underTest.currentBrandName).toEqual('NaiinBooks');
         expect(underTest.searchedKeyword).toEqual('test');
+        expect(underTest.getInPageLink).toHaveBeenCalled();
     });
 
-    it( 'Method redirectTo should set cache data and navigate correct uri WHEN called', () => {
+    it( 'Method redirectTo SHOULD set cache data and navigate correct uri WHEN called', () => {
         // given
         const id = 'id';
         const scrollY = 150;
@@ -309,4 +317,21 @@ describe('BrandComponent', () => {
         expect(mockCacheService.set).toHaveBeenCalledWith('brand', scrollCacheData);
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/details/', id]);
     });
+
+    it( 'Method getInPageLink SHOULD set inPage link WHEN called', () => {
+        // given
+        const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
+        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
+        const expectedInPageLink = initInPageLink(expectedAes256Secret);
+
+        // when
+        underTest.getInPageLink();
+
+        // then
+        expect(underTest.inpageLink).toEqual(expectedInPageLink);
+    });
+
+    function initInPageLink(aes256Secret: string) {
+        return `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+    }
 });

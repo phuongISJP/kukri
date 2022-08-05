@@ -15,7 +15,7 @@ export module env {
     export const findCountryCodeByLocale = () => countryCode;
     export const availableLanguagesByCountry = { TH: availableLanguages };
     export const siteKey: string = '6LcSac0UAAAAAIN-M3kfftNbBnzvojo2XaMr-SE8';
-    export const isToolsMenuEnabled: boolean = false;
+    export const isToolsMenuEnabled: boolean = true;
     export const isProductionGlobalDashboard: boolean = false;
     export const superPointPageLink = "https://superpoint-staging.accesstrade.global/autologin.php?secret=";
     export const googleTagManagerId = 'TH-STAGING-GTM-DUMMY';

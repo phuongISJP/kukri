@@ -1,54 +1,60 @@
 .bank-account-side-form {
-    .dropdown .dropdown-menu {
-        display: none;
-    }
-    .dropdown-menu.show {
-        display: block;
-    }
-} 
+  .dropdown .dropdown-menu {
+    display: none;
+  }
+  .dropdown-menu.show {
+    display: block;
+  }
+}
 
 .fa-facebook-square {
-    color: #4267B2;
+  color: #4267B2;
 }
 
 .fa-youtube {
-    color: red;
+  color: red;
 }
 
 .fa-line {
-    color: #00B900;
+  color: #00B900;
 }
 
 .fa-instagram-square {
-    color: #262626;
+  color: #262626;
 }
 
 .fa-twitter-square {
-    color: #1DA1F2;
+  color: #1DA1F2;
 }
 
 .fa-tiktok {
-    color: #010101;
+  color: #010101;
 }
 
 .fa-pinterest-square {
-    color: #C8232C;
+  color: #C8232C;
 }
 
 .fa-twitch {
-    color: #6441A5;
+  color: #6441A5;
 }
 
 .fa-linkedin-square {
-    color: #0E76A8;
+  color: #0E76A8;
 }
 
-.h1,.h2,.h3,.h4,.h5,.h6, h1,h2,h3,h4,h5,h6{
-    font-family:'Lato-regular';
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+  font-family: 'Lato-regular';
 }
-button, input{
-    font-family:'Lato-regular';
+
+button, input {
+  font-family: 'Lato-regular';
 }
-.h-4{
-    height: 4rem;
+
+.h-4 {
+  height: 4rem;
+}
+
+.gap-8 {
+  gap: 8px;
 }

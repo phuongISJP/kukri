@@ -6,7 +6,7 @@ import { Router, ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
     countryCodes,
-    documentUrl,
+    termOfUseDomain,
     localStorageName,
     socialNetworkType,
     aes256IV,
@@ -140,11 +140,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     get termsOfServiceUrl(): string {
-        return `${documentUrl}tos/ACCESSTRADE_${this.selectedCountry.code}_TOS_FOR_PUBLISHER.pdf`;
+        return `${termOfUseDomain}tos/ACCESSTRADE_${this.selectedCountry.code}_TOS_FOR_PUBLISHER.pdf`;
     }
 
     get privacyPolicyUrl(): string {
-        return `${documentUrl}pp/ACCESSTRADE_${this.selectedCountry.code}_PRIVACY_POLICY.pdf`;
+        return `${termOfUseDomain}pp/ACCESSTRADE_${this.selectedCountry.code}_PRIVACY_POLICY.pdf`;
     }
 
     getUtmParameters(): Map<string, string> {

@@ -1,3 +1,4 @@
+import { Renderer2 } from "@angular/core";
 import { inject, TestBed } from "@angular/core/testing";
 import { Router } from '@angular/router';
 import { Observable } from "rxjs/Observable";
@@ -8,6 +9,8 @@ import { LocalStorageService, PublisherAccountService, SiteService } from "../..
 
 class MockRouter {
     navigate(): void { };
+};
+class MockRenderer2 {
 };
 
 class MockSiteService {
@@ -33,6 +36,7 @@ describe('Test DashboardComponent: ', () => {
 
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockRouter = new MockRouter();
+    let mockRenderer2 = new MockRenderer2();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     
@@ -46,25 +50,28 @@ describe('Test DashboardComponent: ', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Router, useValue: mockRouter },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: Renderer2, useValue: mockRenderer2 }
             ]
         });
     });
 
-    beforeEach( inject( [ SiteService, PublisherAccountService, Router, LocalStorageService ],
-        ( siteService: SiteService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService ) => {
-            underTest = new DashboardComponent( siteService, publisherAccountService, router, localStorageService );
+    beforeEach( inject( [ SiteService, PublisherAccountService, Router, LocalStorageService, Renderer2 ],
+        ( siteService: SiteService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, renderer2: Renderer2 ) => {
+            underTest = new DashboardComponent( siteService, publisherAccountService, router, localStorageService, renderer2 );
         }));
 
     it('Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
         spyOn( underTest, 'checkOnboardingQuestionProgress' ).and.stub();
+        spyOn( underTest, 'insertChatWidget' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect( underTest.checkOnboardingQuestionProgress ).toHaveBeenCalled();
+        expect( underTest.insertChatWidget ).toHaveBeenCalled();
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to edit page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size greater than or equal to 1', () => {
