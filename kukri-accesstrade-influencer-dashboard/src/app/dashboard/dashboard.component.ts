@@ -1,8 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { BaseComponent } from '../shared/components';
-import { localStorageName, OnboardingQuestionProgresses, siteStatus } from '../shared/constants';
+import { chatWidgetScriptId, countryCodes, localStorageName, OnboardingQuestionProgresses, siteStatus } from '../shared/constants';
 import { Site } from '../shared/models';
 import { LocalStorageService, PublisherAccountService, SiteService } from '../shared/services';
 
@@ -16,12 +16,14 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     constructor(private siteService: SiteService,
         private publisherAccountService: PublisherAccountService,
         private router: Router,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private renderer2: Renderer2 ) {
         super();
     }
 
     ngOnInit() {
-        this.checkOnboardingQuestionProgress()
+        this.checkOnboardingQuestionProgress();
+        this.insertChatWidget();
     }
 
     checkOnboardingQuestionProgress() {
@@ -70,5 +72,20 @@ export class DashboardComponent extends BaseComponent implements OnInit {
 
     saveSingleSignOn() {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
+    }
+
+    insertChatWidget(){
+        const countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
+        if(countryCode == countryCodes.indonesia){
+            const s = document.createElement( 'script' );
+            const scriptId = chatWidgetScriptId;
+            s.src = 'https://cdn.bitrix24.com/b11459819/crm/site_button/loader_1_zpar7r.js' +'?'+(Date.now()/60000|0);
+            s.async = true;
+            s.id = scriptId;
+            const oldScript = document.getElementById( scriptId );
+            if ( !oldScript ) {
+                this.renderer2.appendChild(document.body, s);
+            }
+        }
     }
 }
