@@ -1,0 +1,62 @@
+<div class="max-mob-size m-auto height-100">
+    <div class="referral-campaign-wrapper">
+        <div class="col-md-12">
+            <div class="card o-hidden widget-cards mt-3">
+                <div class="header w-100 align-items-center d-flex">
+                    <i class="fas fa-times pointer" (click)="back()"> </i>
+                    <h5 class="text-dark font-size-18 font-weight-700 title-styles">
+                         {{"Referral" | translate}}
+                    </h5>
+                    <div class="w-100">
+                        <social-media-selector class="last-report" [haveAllSelector]=false (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
+                    </div>
+                </div>
+                <div *ngIf="campaignDetails" class="card-body">
+                    <div class="success-message" *ngIf="canShowSuccessMessage" (click)="closeSuccessMessage()" >
+                        <i class="fas fa-check"></i>
+                        {{successMessage | translate}}
+                    </div>
+                    <div class="campaign-banner-title">
+                        <div class="campaign-logo-wrapper">
+                            <img class="campaign-logo" src="{{campaignDetails.imageUrl}}">
+                        </div>
+                        <span class="campaign-name">{{campaignDetails.name}}</span>
+                    </div>
+                    <div class="campaign-content">
+                        {{campaignDetails.description}}
+                    </div>
+                    <div class="campaign-reward">
+                        <div class="form-group display-only">
+                            <label class="col-md-2 control-label">{{"Type" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <p class="text-left">{{campaignDetails.type}}</p>
+                            </div>
+                            <label class="col-md-2 control-label">{{"Rewards" | translate}}</label>
+                            <div class="col-md-3 control-label">
+                                <p class="text-left" [innerHtml]="campaignDetails.defaultRewards | rewards: campaignDetails.currency:currencyCode:('Customer Type' | translate)"></p>
+                            </div>
+                        </div>
+                        <div *ngIf="campaignDetails.categoryRewards && campaignDetails.categoryRewards.length > 0 && campaignDetails.isRewardsByCategoriesVisible" class="form-group display-only">
+                            <label class="col-md-2 control-label">{{"Rewards (by categories)" | translate}}</label>
+                            <div class="col-md-6 control-label">
+                                <pre class="text-left" [innerHtml]="campaignDetails.categoryRewards | rewards: campaignDetails.currency:currencyCode:('Customer Type' | translate)"></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12">
+            <input type="text" class="form-control border-radius-20 height-input-text"
+                   value="{{influencerInvitationLinkUrl}}" />
+            <div class="card o-hidden widget-cards mt-3">
+                <button clip="{{influencerInvitationLinkUrl}}"
+                        class="btn btn-block btn-primary rounded-circle"
+                        (onClip)="onCopyInfluencerLink($event)">
+                    copy
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -34,4 +34,8 @@ export class PublisherAccountService {
     updateQuestionProcess(data): Observable<boolean> {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/onboarding-question-progress', data);
     }
+
+    getHashedPublisherId(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/hashed-publisher-id' );
+    }
 }

@@ -52,24 +52,14 @@ export class AccountInfoComponent extends BaseComponent {
             error => {
                 this.hideLoader();
             } );
-        this.referralService.findReferralCampaignId().subscribe(
-            referralCampaignId => {
-                this.referralService.isEnabledInfluencerReferral( referralCampaignId ).subscribe(
-                    response => {
-                        console.log( response );
-                        this.isReferralAvailable = response;
-                    },
-                    error => {
-                        console.log( error )
-                    }
-                );
-                console.log( referralCampaignId );
-
+        this.referralService.isReferralAvailable().subscribe(
+            response => {
+                this.isReferralAvailable = response;
             },
             error => {
                 console.log( error )
             }
-        )
+        );
     }
 
     isFullFilled( bankAccount: BankAccount ) {

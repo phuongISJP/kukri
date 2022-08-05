@@ -4,7 +4,6 @@ import { SocialMediaAccountsModule } from "../social-media-accounts/social-media
 import { AccountInfoModule } from "./account-info/account-info.module";
 import { AccountProfileModule } from "./account-profile/account-profile.module";
 import { AccountComponent } from "./account.component";
-import { AccountEditComponent } from './account-edit/account-edit.component';
 import { AccountEditModule } from "./account-edit/account-edit.module";
 
 @NgModule( {

@@ -1,0 +1,58 @@
+.referral-campaign-wrapper {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.fas.fa-times {
+    padding-right: 15px;
+    font-size: 23px;
+    padding-bottom: 8px;
+}
+
+.header {
+    padding: 10px;
+    border-bottom: 1px solid #efefef;
+}
+
+.card-body {
+    position: relative;
+}
+
+.campaign-banner-title {
+    margin-bottom: 15px;
+}
+
+.campaign-banner-title .campaign-logo-wrapper {
+    border-radius: 50%;
+    border: 1px solid #ced4da;
+    margin-right: 10px;
+    padding: 12px 5px;
+    display: inline-block;
+    width: 62px;
+    height: 60px;
+}
+
+.campaign-banner-title .campaign-logo {
+    width: 100%;
+}
+
+.campaign-name {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.success-message {
+    position: absolute;
+    cursor: pointer;
+    top: 30px;
+    left: 10px;
+    right: 10px;
+    border-radius: 5px;
+    background: #cec;
+    padding: 8px 10px 4px 10px;
+    z-index: 99;
+    color: #363;
+    font-size: 18px;
+}

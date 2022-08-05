@@ -88,6 +88,7 @@ export const slider =
         transition( 'SocialMediaAccountDetails => SocialMediaAccountInfo', toTheLeft ),
         transition( 'account => *', toTheRight ),
         transition( '* => account', toTheLeft ),
+        transition( '* => referralCampaignState', toTheRight ),
         transition( 'editProfile => *', toDown ),
         transition( '* => editProfile', toUp ),
         transition( '* => AddSocialMediaAccount, * => EditSocialMediaAccount, * => EditBankAccount', toUp ),

@@ -15,7 +15,7 @@
               <span class="text-soft-gray text-nowrap font-size-14">{{account.email}}</span>
             </div>
             <div class="text-center">
-              <a *ngIf="isReferralAvailable" class="profile-button rounded-circle mt-15" [routerLink]="['/dashboard/account/profile']">
+              <a *ngIf="isReferralAvailable" class="profile-button rounded-circle mt-15" [routerLink]="['/dashboard/campaign/referral-campaign']">
                 <i class="fa-solid fas fa-user-friends ml-2 orange-theme-color"></i> {{"Referral" | translate}}
               </a>
               <a class="profile-button rounded-circle mt-15" [routerLink]="superPointPageLink">

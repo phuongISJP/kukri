@@ -7,4 +7,5 @@ export module env {
     export const metaTagDescriptions = {};
     export const superPointPageLink = '';
     export const inpageLink = "https://inpage.es/autologin.php?secret=";
+    export const influencerDashboardUrl = "";
 }

@@ -14,7 +14,7 @@ export class ReferralService {
         return this.apiService.getData( '/v1/publishers/me/referral/referral-setting/campaign-id' );
     }
 
-    isEnabledInfluencerReferral ( campaignId: number ): Observable<boolean> {
-        return this.apiService.getData( `/v1/publishers/me/referral/referral-setting/is-enabled-influencer?campaignId=${campaignId}` );
+    isReferralAvailable ( ): Observable<boolean> {
+        return this.apiService.getData( `/v1/publishers/me/referral/referral-setting/is-referral-available` );
     }
 }

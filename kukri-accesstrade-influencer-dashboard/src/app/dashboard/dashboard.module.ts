@@ -13,6 +13,7 @@ import { SearchModule } from './search/search.module';
 import { BrandModule } from './brand/brand.module';
 import { AccountModule } from './account/account.module';
 import { OnboardingQuestionModule } from './onboarding-question/onboarding-question.module';
+import { CampaignModule } from "./campaign/campaign.module";
 
 @NgModule( {
     imports: [
@@ -26,7 +27,8 @@ import { OnboardingQuestionModule } from './onboarding-question/onboarding-quest
         CreativeSearchModule,
         BrandModule,
         AccountModule,
-        OnboardingQuestionModule
+        OnboardingQuestionModule,
+        CampaignModule
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]
