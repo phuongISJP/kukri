@@ -183,4 +183,25 @@ describe('DateRangePickerService Test', () => {
       expect( actualOptions.alwaysShowCalendars ).toBe( false );
       expect( actual.range ).toBe( 'Jan 2018 ~ Jan 2018' );
   } );
+
+  it('Method generateDateSinglePickerCampaignClosureOptions SHOULD return correct options WHEN called', () => {
+    // given
+    const date = '2018-03-01';
+    const expectedDate = '01/03/2018';
+    const dateFormat = 'DD/MM/YYYY';
+
+    // when
+    const actual = underTest.generateDateSinglePickerCampaignClosureOptions(date, dateFormat);
+
+    // then
+    expect(actual).not.toBeNull();
+    const actualOptions = actual.options;
+    expect(actualOptions.singleDatePicker).toBe(true);
+    expect(actualOptions.startDate.format()).toBe(moment('2018-03-01').format());
+    expect(actualOptions.endDate.format()).toBe(moment('2018-03-01').format());
+    expect(actualOptions.minDate.format()).toBe(moment('2018-03-01').format());
+    expect(actualOptions.maxDate).toBe('31/03/2018');
+    expect(actualOptions.locale.format).toBe(dateFormat);
+    expect(actual.date).toBe(expectedDate);
+  });
 });

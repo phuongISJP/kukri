@@ -412,4 +412,32 @@ describe('MomentService Test', () => {
     expect(actual).not.toBeNull();
     expect(actual.format()).toBe(expectedDate.format());
   });
+
+  it('Method getEndDateOfMonthByGivenDateFormat SHOULD return correct moment WHEN called', () => {
+    // given
+    const date = '2018-08-03';
+    const expected = '31/08/2018';
+    const dateFormat = 'DD/MM/YYYY';
+
+    // when
+    const actual = underTest.getEndDateOfMonthByGivenDateFormat(date, dateFormat);
+
+    // then
+    Assert.assertSame(expected, actual);
+  });
+
+  it('Method getMomentDateStringFormat SHOULD return correct moment WHEN called', () => {
+    // given
+    const date = '2022-06-01 00:00:00';
+    const dateFormat = 'YYYY-MM-DD HH:mm:ss';
+    const expected = moment(date, dateFormat)
+
+    // when
+    const actual = underTest.getMomentDateStringFormat(date, dateFormat);
+    console.log(expected);
+    console.log(actual);
+    // then
+    expect(expected).toEqual(actual);
+  });
+
 });

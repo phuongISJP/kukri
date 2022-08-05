@@ -17,12 +17,20 @@ import {
 import { CampaignClosureService } from 'src/app/shared/services/campaign-closure/campaign.closure.service';
 import { campaignClosureStatus, lastMonth, statusToChanges } from 'src/app/shared/constants/campaign-closure';
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
+import { MatDialog } from '@angular/material';
+import * as moment from 'moment';
 
 class MockMomentService {
     getMonthToday(): string {
         return '';
     }
     getMonthMonthsBefore(): string {
+        return '';
+    }
+    getMomentDate(): moment.Moment {
+        return null;
+    }
+    getDateToday(): string {
         return '';
     }
 };
@@ -44,6 +52,11 @@ class MockCampaignService {
     }
 };
 
+class MockDialog {
+    open(): void {
+        return;
+    }
+}
 class MockCampaignClosureService {
     getPagingCampaignClosures(pagePath: string): Observable<any> {
         return null;
@@ -121,8 +134,9 @@ describe( 'CampaignClosureComponent Test', () => {
             campaignClosureService: CampaignClosureService,
             itemValuesPipe: ItemValuesPipe,
             staffAccountService: StaffAccountService,
-            localizationService: LocalizationService ) => {
-            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService );
+            localizationService: LocalizationService,
+            dialog: MatDialog ) => {
+            underTest = new CampaignClosureComponent( countryService, momentService, dateRangePickerService, campaignService, campaignClosureService, itemValuesPipe, staffAccountService, localizationService, dialog );
         } ) );
 
     it( 'Method ngOnInit SHOULD call methods correctly WHEN called', () => {
@@ -504,5 +518,33 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( mockCampaignClosureService.asyncExport ).not.toHaveBeenCalled();
         expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setDownloadFailPopupConfiguration ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method searchBy SHOULD work correctly WHEN called', () => {
+        // given
+        const campaignId = 1;
+        underTest.selectedCountryCode = 'MY';
+        let fromDate: string = "2021-11";
+        let toDate: string = "2021-11";
+        let conditions = new CampaignClosureConditions(fromDate, toDate);
+        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
+        underTest.conditions = conditions;
+        spyOn(underTest, 'setStatusToChange').and.stub();
+        spyOn(underTest, 'initCheckList').and.stub();
+        spyOn(underTest, 'loadCampaignClosureDetail').and.stub();
+        spyOn(underTest, 'requestCampaignClosureSummary').and.stub();
+
+        // when
+        underTest.searchBy(campaignId);
+
+        // then
+        expect( underTest.selectedCampaignClosureStatus ).toBe( campaignClosureStatus.validating );
+        expect( underTest.conditions.countryCode ).toBe( 'MY' );
+        expect( underTest.conditions.campaignIds ).toBe( '1' );
+        expect( underTest.isCampaignClosureSummaryLoading ).toBeTruthy();
+        expect( underTest.setStatusToChange ).toHaveBeenCalled();
+        expect( underTest.initCheckList ).toHaveBeenCalled();
+        expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
+        expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
     } );
 } );
