@@ -49,8 +49,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   registerFailPopupConfiguration = new PopupConfiguration();
   registerSuccessPopupConfiguration = new PopupConfiguration();
 
-  constructor( 
-              protected campaignService: CampaignService,
+  constructor( protected campaignService: CampaignService,
                protected countryService: CountryService,
                protected momentService: MomentService,
                protected monthlyClosureService: MonthlyClosureService,
