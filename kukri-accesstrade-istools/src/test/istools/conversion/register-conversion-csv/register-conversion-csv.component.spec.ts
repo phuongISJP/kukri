@@ -4,7 +4,6 @@ import { env } from "../../../../environments/environment";
 import {
     CampaignService,
     CountryService,
-    RegisterConversionWithClickIdConditions,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
@@ -18,13 +17,15 @@ import {
     StaffAccountService
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
-import { RegisterWithClickIdComponent } from 'src/app/istools/conversion/register-with-click-id/register-with-click-id.component';
+
+import { RegisterConversionCsvConditions } from 'src/app/shared/models/conversion/register-conversion-csv-conditions.model';
+import { RegisterConversionCsvComponent } from 'src/app/istools/conversion/register-conversion-csv/register-conversion-csv.component';
 
 class MockCampaignService {
 };
 
 class MockConversionService {
-    registerConversionsCsv( conditions: RegisterConversionWithClickIdConditions ): Observable<boolean> {
+    registerConversionsCsv( conditions: RegisterConversionCsvConditions ): Observable<boolean> {
         return null;
     }
 };
@@ -55,8 +56,8 @@ class MockStaffAccountService {
     }
 };
 
-describe( 'RegisterWithClickIdComponent Test', () => {
-    let underTest: RegisterWithClickIdComponent;
+describe( 'RegisterConversionCsvComponent Test', () => {
+    let underTest: RegisterConversionCsvComponent;
     const mockCampaignService = new MockCampaignService();
     const mockCountryService = new MockCountryService();
     const mockMomentService = new MockMomentService();
@@ -99,7 +100,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
             staffAccountService: StaffAccountService,
             conversionService: ConversionService,
             localizationService: LocalizationService ) => {
-            underTest = new RegisterWithClickIdComponent( campaignService, countryService, momentService,
+            underTest = new RegisterConversionCsvComponent( campaignService, countryService, momentService,
                 monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService );
         }) );
 
@@ -206,7 +207,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.email ).toBe( email );
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.setRegisterConfirmPopupConfiguration ).toHaveBeenCalled();
-        expect( underTest.conditions.selectedCountryCode ).toBe( countryCode );
+
         expect( underTest.conditions.uploadedFile ).toBe( file );
     });
 
@@ -225,7 +226,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.email ).toBe( '' );
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.setEmailCheckPopupConfiguration ).toHaveBeenCalled();
-        expect( underTest.conditions.selectedCountryCode ).toBe( countryCode );
+
         expect( underTest.conditions.uploadedFile ).toBe( file );
     });
 
@@ -245,30 +246,30 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
         expect( underTest.setRegisterConfirmPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setEmailCheckPopupConfiguration ).not.toHaveBeenCalled();
-        expect( underTest.conditions.selectedCountryCode ).toBe( countryCode );
+
         expect( underTest.conditions.uploadedFile ).toBe( file );
     });
 
     it( 'Method setTodayAsDefault SHOULD set selectedConfirmationDate correctly WHEN called', () => {
         // given
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( '2019-02-17' );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( '2022-08-01' );
 
         // when
         underTest.setTodayAsDefault();
 
         // then
-        expect( underTest.conditions.selectedConfirmationDate ).toBe( '2019-02-17' );
+        expect( underTest.conditions.selectedConfirmationDate ).toBe( '2022-08-01' );
     });
 
     it( 'Method setRegisterConfirmPopupConfiguration SHOULD set correct registerConfirmPopupConfiguration WHEN called', () => {
         // given
-        underTest.conditions.selectedConfirmationDate = '2019-02-17';
+        underTest.conditions.selectedConfirmationDate = '2022-08-01';
         underTest.email = 'staff@email.com';
         underTest.conversionCount = 5;
-        spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2019' );
+        spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Aug 1st, 2022' );
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
         const message: { [key: string]: number | string } = {
-            ['confirmationDate']: 'Feb 17th, 2019',
+            ['confirmationDate']: 'Aug 1st, 2022',
             ['email']: 'staff@email.com',
             ['conversionCount']: 5,
         };
@@ -330,7 +331,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
             ['errorCode']: 400,
             ['errorMessage']: 'error message'
         };
-        spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2019' );
+        spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Aug 1st, 2022' );
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
 
         // when
