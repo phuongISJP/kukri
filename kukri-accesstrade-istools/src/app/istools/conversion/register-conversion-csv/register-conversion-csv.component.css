@@ -1,0 +1,9 @@
+.file-upload-group #fileUpload {
+  padding-top: 7px;
+}
+.file-upload-group,
+.btn-register {
+  margin-left: 0;
+}
+@media screen and (max-width: 768px) {
+}

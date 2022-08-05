@@ -7,7 +7,7 @@
             <hr>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                
-                <div class="row d-inline-flex">
+                <div class="row file-upload-group">
                     <div class="form-group">
                         <label class="col-md-2 col-sm-2 control-label">Conversion CSV File</label>
                         <div class="col-md-4 col-sm-6 ng-valid ng-dirty ng-valid-parse">
@@ -18,7 +18,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="row">
+                <div class="row btn-register">
                     <div class="form-group">
                         <div class="col-md-8 col-sm-12 control-label">
                             <button class="btn btn-success" type="button" (click)="register()" [disabled]="files.length < 1 ">Register</button>

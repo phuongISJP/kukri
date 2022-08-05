@@ -31,7 +31,8 @@ import { RegisterConversionCsvConditions } from 'src/app/shared/models/conversio
 
 
 @Component( {
-  templateUrl: './register-conversion-csv.component.html'
+  templateUrl: './register-conversion-csv.component.html',
+  styleUrls: ['./register-conversion-csv.component.css']
 })
 
 export class RegisterConversionCsvComponent extends BaseUpdateComponent {
