@@ -15,13 +15,14 @@ export class RewardsPipe implements PipeTransform {
             return '';
         }
         const sortedRewards = rewards.map(( reward: Reward ) => {
-            let name = reward.name;
+            let name = reward.name ? reward.name : "empty";
             if ( reward.customerTypeName ) {
                 name = `${reward.customerTypeName} - ${reward.name}`;
             }
             return new Reward( reward.id, name, reward.reward,
                 reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName, reward.isAllSameRewardAmount );
         }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
+
         return sortedRewards.map(( reward: Reward ) => {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );

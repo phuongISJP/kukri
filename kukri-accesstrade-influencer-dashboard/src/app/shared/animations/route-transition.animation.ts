@@ -86,6 +86,8 @@ export const slider =
     trigger( 'routeTransitionAnimations', [
         transition( 'SocialMediaAccountInfo => SocialMediaAccountDetails', toTheRight ),
         transition( 'SocialMediaAccountDetails => SocialMediaAccountInfo', toTheLeft ),
+        transition( 'account => referralCampaignState', toUp ),
+        transition( 'referralCampaignState => account', toDown ),
         transition( 'account => *', toTheRight ),
         transition( '* => account', toTheLeft ),
         transition( '* => referralCampaignState', toTheRight ),

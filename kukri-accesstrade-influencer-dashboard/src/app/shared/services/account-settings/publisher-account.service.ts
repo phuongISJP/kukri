@@ -15,6 +15,10 @@ export class PublisherAccountService {
     getAccount(): Observable<Account> {
         return this.apiService.getData('/v1/publishers/me/account');
     }
+
+    getCurrency(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/currency' );
+    }
     
     generateSingleSignOnKey(): Observable<string> {
         const accountId = localStorage.getItem( localStorageName.accountId );

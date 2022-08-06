@@ -1,20 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { BaseComponent } from "../../../shared/components/base.component";
 import { Site } from "../../../shared/models/account-settings/site.model";
-import { CampaignService, ReferralService, SiteService } from "../../../shared/services";
+import {
+    CampaignService,
+    CountryService,
+    PublisherAccountService,
+    ReferralService,
+    SiteService
+} from "../../../shared/services";
 import { Location } from "@angular/common";
-import { slider } from "../../../shared/animations/route-transition.animation";
 import { Campaign } from "../../../shared/models";
 import { env } from "../../../../environments/environment";
-import { PublisherAccountService } from "../../../shared/services/account-settings/publisher-account.service";
 import { forkJoin } from "rxjs/index";
-import { CountryService } from "../../../shared/services/common/country.service";
 
 @Component( {
     selector: 'app-referral-campaign',
     templateUrl: './referral-campaign.component.html',
-    styleUrls: ['./referral-campaign.component.css'],
-    animations: [slider]
+    styleUrls: ['./referral-campaign.component.css']
 } )
 export class ReferralCampaignComponent extends BaseComponent implements OnInit {
 
@@ -24,15 +26,19 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
     isAffiliated: boolean = false;
     campaignDetails: Campaign;
     influencerInvitationLinkUrl: string = "";
-    successMessage : string = "";
-    canShowSuccessMessage : boolean = false;
+    successMessage: string = "";
+    canShowSuccessMessage: boolean = false;
+    currencyCode: string = "";
+    showMessageDuration: number = 5 * 1000;
+    contentHeight: number = 200;
 
     constructor( private siteService: SiteService,
                  private publisherAccountService: PublisherAccountService,
                  private countryService: CountryService,
                  private campaignService: CampaignService,
                  private referralService: ReferralService,
-                 private location: Location ) {
+                 private location: Location,
+                 private ref: ChangeDetectorRef) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
     }
@@ -61,16 +67,14 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
             .subscribe(
                 isAffiliated => {
                     this.isAffiliated = Boolean( isAffiliated );
-                    console.log( isAffiliated );
                     if ( !this.isAffiliated ) {
                         this.campaignService.applyCampaigns( this.siteId, [this.referralCampaignId] )
-                            .subscribe(
-                                response => {
+                            .subscribe( () => {
                                     this.isAffiliated = true;
                                     this.getCampaignDetails();
                                 },
                                 error => {
-                                    console.log( "error when applying affiliation", error );
+                                    console.log( "Error when applying affiliation", error );
                                     this.hideLoader();
                                 }
                             );
@@ -79,7 +83,7 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
                     }
                 },
                 error => {
-                    console.log( "error when getting isAffiliation", error );
+                    console.log( "Error when getting isAffiliation", error );
                     this.hideLoader();
                 }
             );
@@ -92,23 +96,21 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
                     campaignDetails => {
                         this.campaignDetails = campaignDetails;
                         this.hideLoader();
-                        console.log( this.campaignDetails );
                     },
-                    error => {
+                    () => {
                         this.hideLoader();
                     } )
         } else {
             this.hideLoader();
-            console.log( this.campaignDetails );
         }
         this.setReferralLink();
+        this.setCurrency();
     }
 
     setReferralLink() {
         forkJoin( [this.countryService.getPublisherCountryCode(), this.publisherAccountService.getHashedPublisherId()] )
             .subscribe( data => {
                 this.influencerInvitationLinkUrl = this.generateInfluencerInvitationLinkUrl( data[0].toLowerCase(), encodeURIComponent( data[1] ) );
-            }, error => {
             } );
     }
 
@@ -124,17 +126,16 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
         return "country=" + countryCode.toLowerCase() + "&" + "referral_id=" + encodedHashedPublisherId;
     }
 
-    onCopyInfluencerLink(isCopied: boolean) {
-        this.onCopy(isCopied);
+    onCopyInfluencerLink( isCopied: boolean ) {
+        this.onCopy( isCopied );
     }
 
     onCopy( isCopied: boolean ) {
         if ( isCopied ) {
-            this.referralService.upsertReferral().subscribe( () => {
-                this.copyLink(isCopied);
-            }, error => {
-            } );
-        } else {
+            this.referralService.upsertReferral()
+                .subscribe( () => {
+                    this.copyLink( isCopied );
+                } );
         }
     }
 
@@ -147,10 +148,34 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
     showSuccessMessage( message ) {
         this.successMessage = message;
         this.canShowSuccessMessage = true;
+        this.setTimeOutForShowMessage();
+    }
+
+    setTimeOutForShowMessage() {
+        setTimeout( () => {
+            this.canShowSuccessMessage = false;
+        }, this.showMessageDuration );
     }
 
     closeSuccessMessage() {
         this.canShowSuccessMessage = false;
+    }
+
+    setCurrency(): void {
+        this.publisherAccountService.getCurrency()
+            .subscribe( ( currency: string ) => {
+                    this.currencyCode = currency;
+                }
+            );
+    }
+
+    shouldEnableShowMoreLess() {
+        let element = document.getElementById( "campaignContentId" );
+        return element.offsetHeight > (this.contentHeight - 1);
+    };
+
+    ngAfterViewChecked() {
+        this.ref.detectChanges();
     }
 
     back() {
