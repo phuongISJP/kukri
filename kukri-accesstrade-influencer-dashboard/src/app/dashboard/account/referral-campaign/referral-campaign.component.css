@@ -3,6 +3,7 @@
     font-weight: 400;
     font-size: 16px;
     line-height: 24px;
+    position: relative;
 }
 
 .fas.fa-times {
@@ -15,9 +16,9 @@
     border-bottom: 1px solid #efefef;
     position: fixed;
     top: 0;
-    left: 0;
     background: #fff;
     display: block;
+    width: 640px;
     z-index: 1;
 }
 
@@ -88,6 +89,7 @@
 
 .show-more-less {
     color: #ef6507;
+    cursor: pointer;
     position: absolute;
     bottom: 0;
     background: #fff;
