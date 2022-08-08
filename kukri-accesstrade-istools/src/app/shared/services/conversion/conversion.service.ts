@@ -18,7 +18,7 @@ export class ConversionService {
         return this.apiService.postFormDataAndExtractResult( '/v1/staff/conversion/with-click-id', formData );
     }
     registerConversionsCsv( conditions: RegisterConversionCsvConditions ): Observable<boolean> {
-        let formData = new FormData();
+        const formData = new FormData();
         formData.append( 'confirmationDate', conditions.selectedConfirmationDate );
         formData.append( 'file', conditions.uploadedFile );
         return this.apiService.postFormDataAndExtractResult( '/v1/staff/conversion/csv', formData );

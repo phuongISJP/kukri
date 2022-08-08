@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs'
+import { Observable, of, throwError } from 'rxjs';
 import { env } from "../../../../environments/environment";
 import {
     CampaignService,
@@ -16,7 +16,7 @@ import {
     PermissionService,
     StaffAccountService
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
+import { Response, ResponseOptions } from '@angular/http';
 
 import { RegisterConversionCsvConditions } from 'src/app/shared/models/conversion/register-conversion-csv-conditions.model';
 import { RegisterConversionCsvComponent } from 'src/app/istools/conversion/register-conversion-csv/register-conversion-csv.component';

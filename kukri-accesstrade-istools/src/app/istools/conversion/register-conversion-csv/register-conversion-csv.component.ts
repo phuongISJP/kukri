@@ -26,7 +26,7 @@ import {
   PopupConfiguration
 } from '../../../shared/models';
 import { BaseUpdateComponent } from '../base-update.component';
-import { env } from "../../../../environments/environment";
+import { env } from '../../../../environments/environment';
 import { RegisterConversionCsvConditions } from 'src/app/shared/models/conversion/register-conversion-csv-conditions.model';
 
 
@@ -106,7 +106,6 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   }
 
   register(): void {
-    // this.conditions.selectedCountryCode = this.selectedCountryCode;
     this.conditions.uploadedFile = this.files[0];
     this.staffAccountService.getEmail().subscribe(
         ( email: string ) => {
@@ -190,7 +189,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     this.conversionCount = 0;
     this.files = event.target.files;
     if ( this.files.length > 0 ) {
-      let fileReader: FileReader = new FileReader();
+      const fileReader: FileReader = new FileReader();
       fileReader.onloadend = ( e ) => {
         const csvContents = fileReader.result.toString().split( '\n' );
         for ( let i = 1; i < csvContents.length; i++ ) {
