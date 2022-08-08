@@ -1,4 +1,5 @@
 .referral-campaign-wrapper {
+    font-family: 'Roboto Roboto-regular';
     font-style: normal;
     font-weight: 400;
     font-size: 16px;
@@ -18,7 +19,8 @@
     top: 0;
     background: #fff;
     display: block;
-    width: 640px;
+    width: 100%;
+    max-width: 640px;
     z-index: 1;
 }
 

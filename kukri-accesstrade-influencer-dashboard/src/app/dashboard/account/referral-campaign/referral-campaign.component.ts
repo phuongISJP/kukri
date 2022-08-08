@@ -38,7 +38,7 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
                  private campaignService: CampaignService,
                  private referralService: ReferralService,
                  private location: Location,
-                 private ref: ChangeDetectorRef) {
+                 private changeDetectorRef: ChangeDetectorRef) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
     }
@@ -58,6 +58,9 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
             campaignId => {
                 this.referralCampaignId = campaignId;
                 this.generateAffiliation();
+            },
+            error => {
+                this.hideLoader();
             }
         )
     }
@@ -67,23 +70,21 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
             .subscribe(
                 isAffiliated => {
                     this.isAffiliated = Boolean( isAffiliated );
-                    if ( !this.isAffiliated ) {
+                    if ( this.isAffiliated ) {
+                        this.getCampaignDetails();
+                    } else {
                         this.campaignService.applyCampaigns( this.siteId, [this.referralCampaignId] )
                             .subscribe( () => {
                                     this.isAffiliated = true;
                                     this.getCampaignDetails();
                                 },
                                 error => {
-                                    console.log( "Error when applying affiliation", error );
                                     this.hideLoader();
                                 }
                             );
-                    } else {
-                        this.getCampaignDetails();
                     }
                 },
                 error => {
-                    console.log( "Error when getting isAffiliation", error );
                     this.hideLoader();
                 }
             );
@@ -126,8 +127,12 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
         return "country=" + countryCode.toLowerCase() + "&" + "referral_id=" + encodedHashedPublisherId;
     }
 
-    onCopyInfluencerLink( isCopied: boolean ) {
-        this.onCopy( isCopied );
+    setCurrency(): void {
+        this.publisherAccountService.getCurrency()
+            .subscribe( ( currency: string ) => {
+                    this.currencyCode = currency;
+                }
+            );
     }
 
     onCopy( isCopied: boolean ) {
@@ -137,6 +142,10 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
                     this.copyLink( isCopied );
                 } );
         }
+    }
+
+    onCopyInfluencerLink( isCopied: boolean ) {
+        this.onCopy( isCopied );
     }
 
     copyLink( $isCopied: boolean ) {
@@ -161,21 +170,13 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
         this.canShowSuccessMessage = false;
     }
 
-    setCurrency(): void {
-        this.publisherAccountService.getCurrency()
-            .subscribe( ( currency: string ) => {
-                    this.currencyCode = currency;
-                }
-            );
-    }
-
     shouldEnableShowMoreLess() {
         let element = document.getElementById( "campaignContentId" );
-        return element.offsetHeight > (this.contentHeight - 1);
+        return element.offsetHeight >= this.contentHeight;
     };
 
     ngAfterViewChecked() {
-        this.ref.detectChanges();
+        this.changeDetectorRef.detectChanges();
     }
 
     back() {

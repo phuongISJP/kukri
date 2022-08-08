@@ -1,18 +1,12 @@
-import { Location } from '@angular/common';
-import { TestBed, inject } from '@angular/core/testing';
-import { Router } from '@angular/router';
+import { inject, TestBed } from '@angular/core/testing';
 import { Observable, of } from 'rxjs';
-import {
-    Account,
-    AccountInfoComponent,
-    BankAccount,
-    localStorageName
-} from '../../../app';
+import { Account, AccountInfoComponent, BankAccount } from '../../../app';
 import {
     BankAccountService,
     CountryService,
     LocalStorageService,
-    PublisherAccountService
+    PublisherAccountService,
+    ReferralService
 } from '../../../app/shared/services';
 
 export class MockLocation {
@@ -40,6 +34,12 @@ class MockLocalStorageService {
     }
 }
 
+class MockReferralService {
+    isReferralAvailable( ): Observable<boolean> {
+        return of(false);
+    }
+}
+
 describe('AccountInfoComponent', () => {
     let underTest: AccountInfoComponent;
 
@@ -48,6 +48,7 @@ describe('AccountInfoComponent', () => {
     const mockBankAccountService = new MockBankAccountService();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
+    const mockReferralService: MockReferralService = new MockReferralService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -55,7 +56,8 @@ describe('AccountInfoComponent', () => {
                 { provide: BankAccountService, useValue: mockBankAccountService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: ReferralService, useValue: mockReferralService }
            ]
          });
     });
@@ -66,19 +68,22 @@ describe('AccountInfoComponent', () => {
                 BankAccountService,
                 PublisherAccountService,
                 CountryService,
-                LocalStorageService
+                LocalStorageService,
+                ReferralService
             ],
             (
                 bankAccountService: BankAccountService,
                 publisherAccountService: PublisherAccountService,
                 countryService: CountryService,
-                localStorageService: LocalStorageService
+                localStorageService: LocalStorageService,
+                referralService: ReferralService
             ) => {
         underTest = new AccountInfoComponent(
                 bankAccountService, 
                 publisherAccountService, 
                 countryService, 
-                localStorageService);
+                localStorageService,
+                referralService);
     } ) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
@@ -91,6 +96,7 @@ describe('AccountInfoComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( true );
+        spyOn( mockReferralService, 'isReferralAvailable' ).and.returnValue( of( true ) );
 
         // when
         underTest.ngOnInit();
@@ -101,13 +107,15 @@ describe('AccountInfoComponent', () => {
         expect( underTest.isSingleSignOn ).toBeTruthy();
         expect ( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
+        expect( underTest.isReferralAvailable ).toBeTruthy();
+
     });
 
     it( 'Method generateSuperLoginLinks SHOULD set correct data WHEN API call is successful', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
-        const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
+        const expectedInpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
         const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&country=sg`;
         spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( 'SG' ) );
@@ -118,7 +126,7 @@ describe('AccountInfoComponent', () => {
 
         // then
         expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
-        expect( underTest.inpageLink ).toEqual( expectedinpageLink );
+        expect( underTest.inpageLink ).toEqual( expectedInpageLink );
         expect( underTest.superPointPageLink ).toEqual( expectedSuperPointPageLink );
     });
 
