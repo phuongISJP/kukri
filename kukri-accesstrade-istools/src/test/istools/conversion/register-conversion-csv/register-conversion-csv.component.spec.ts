@@ -159,6 +159,8 @@ describe( 'RegisterConversionCsvComponent Test', () => {
         expect( mockConversionService.registerConversionsCsv ).toHaveBeenCalledWith( underTest.conditions );
         expect( underTest.setRegisterSuccessPopupConfiguration ).toHaveBeenCalled();
         expect( underTest.setRegisterFailPopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.isShowRegisterConfirmPopup).toBeFalsy()
+
     });
 
     it( 'Method confirmRegisterProcess SHOULD call setRegisterFailPopupConfiguration method WHEN variation is true and error occurs', () => {
@@ -189,8 +191,9 @@ describe( 'RegisterConversionCsvComponent Test', () => {
         expect( mockConversionService.registerConversionsCsv ).not.toHaveBeenCalled();
         expect( underTest.setRegisterSuccessPopupConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setRegisterFailPopupConfiguration ).not.toHaveBeenCalled();
+        expect( underTest.isShowRegisterConfirmPopup ).toBeFalsy()
     });
-
+    
     it( 'Method register SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {
         // given
         const email = 'staff@email.com';
