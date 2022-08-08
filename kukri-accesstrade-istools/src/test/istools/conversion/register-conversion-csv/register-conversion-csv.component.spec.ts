@@ -67,7 +67,6 @@ describe( 'RegisterConversionCsvComponent Test', () => {
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
     const localizedString = 'localizedString';
-    const countryCode = 'MY';
     const createMockFile = ( fileName: string = 'fileName' ): File => {
         const blob = new Blob( [''], { type: 'text/html' });
         blob['lastModifiedDate'] = '';
@@ -104,47 +103,9 @@ describe( 'RegisterConversionCsvComponent Test', () => {
                 monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService );
         }) );
 
-    it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is true', () => {
-        // given
-        underTest.isCountrySelectionEnabled = true;
-        spyOn( underTest, 'init' ).and.stub();
-        spyOn( underTest, 'setTodayAsDefault' ).and.stub();
-        spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
-        spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+   
 
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.init ).toHaveBeenCalled();
-        expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
-        expect( underTest.setLastDayOfClosedMonth ).not.toHaveBeenCalled();
-        expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method ngOnInit SHOULD call methods correctly WHEN isCountrySelectionEnabled is false', () => {
-        // given
-        env.countryCode = 'ID';
-        underTest.isCountrySelectionEnabled = false;
-        spyOn( underTest, 'init' ).and.stub();
-        spyOn( underTest, 'setTodayAsDefault' ).and.stub();
-        spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
-        spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.init ).not.toHaveBeenCalled();
-        expect( underTest.selectedCountryCode ).toBe( 'ID' );
-        expect( underTest.setLastDayOfClosedMonth ).toHaveBeenCalled();
-        expect( underTest.loadCampaigns ).toHaveBeenCalled();
-        expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
-    });
+    
 
     it( 'Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN variation is true and success register', () => {
         // given
@@ -197,7 +158,6 @@ describe( 'RegisterConversionCsvComponent Test', () => {
     it( 'Method register SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {
         // given
         const email = 'staff@email.com';
-        underTest.selectedCountryCode = countryCode;
         const file = createMockFile();
         underTest.files = [file];
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
@@ -216,7 +176,6 @@ describe( 'RegisterConversionCsvComponent Test', () => {
 
     it( 'Method register SHOULD call setEmailCheckPopupConfiguration method WHEN email does not exists', () => {
         // given
-        underTest.selectedCountryCode = countryCode;
         const file = createMockFile();
         underTest.files = [file];
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( null ) );
@@ -235,7 +194,6 @@ describe( 'RegisterConversionCsvComponent Test', () => {
 
     it( 'Method register SHOULD not call any methods WHEN error occurs', () => {
         // given
-        underTest.selectedCountryCode = countryCode;
         const file = createMockFile();
         underTest.files = [file];
         spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( new Error() ) );

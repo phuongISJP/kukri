@@ -62,15 +62,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   }
 
   ngOnInit(): void {
-    if ( this.isCountrySelectionEnabled ) {
-      this.init();
-    } else {
-      this.setLastDayOfClosedMonth();
-      this.loadCampaigns();
-      this.selectedCountryCode = env.countryCode;
-    }
     this.setTodayAsDefault();
-    this.hasMassActionApproveCsvShowPermisson();
   }
 
   confirmRegisterProcess( isConfirmed: boolean ) {
