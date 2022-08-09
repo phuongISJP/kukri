@@ -16,6 +16,7 @@ import {
     ConversionService,
     PaymentMassUpdateService
 } from '../../shared/services';
+import { UpdateTotalPriceComponent } from './update-total-price/update-total-price.component';
 
 @NgModule({
     providers: [ApiService,
@@ -29,7 +30,7 @@ import {
         ConversionService,
         PaymentMassUpdateService],
     imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule],
-    declarations: [ConversionComponent],
+    declarations: [ConversionComponent, UpdateTotalPriceComponent],
     exports: [ConversionComponent]
 })
 
