@@ -157,7 +157,7 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
     showSuccessMessage( message ) {
         this.successMessage = message;
         this.canShowSuccessMessage = true;
-        //this.setTimeOutForShowMessage();
+        this.setTimeOutForShowMessage();
     }
 
     setTimeOutForShowMessage() {
