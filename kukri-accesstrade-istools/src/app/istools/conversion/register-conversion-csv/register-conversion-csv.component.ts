@@ -70,7 +70,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
       this.isShowRegisterConfirmPopup = false;
       this.conversionService.registerConversionsCsv( this.conditions ).subscribe(
           success => {
-            this.setRegisterSuccessPopupConfiguration()
+            this.setRegisterSuccessPopupConfiguration();
           },
           error => {
             this.isFailed = true;
@@ -131,7 +131,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     this.localizationService.localizeWithParameters( conversionLocalizationMessages.registerConfirmMessage, message ).subscribe(
         ( localizedString: string ) => {
           this.isShowRegisterConfirmPopup = true;
-          this.registerConfirmPopupConfiguration.message = localizedString;
+          this.registerConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
         }
     );
   }
@@ -146,7 +146,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateEmailMessage, message ).subscribe(
         ( localizedString: string ) => {
           this.isShowEmailCheckPopup = true;
-          this.emailCheckPopupConfiguration.message = localizedString;
+          this.emailCheckPopupConfiguration.messageWithInnerHtml = localizedString;
         }
     );
   }
@@ -156,14 +156,14 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     this.registerFailPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
     this.registerFailPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
     this.registerFailPopupConfiguration.isActionConfirmationButtonLeft = false;
-    this.registerFailPopupConfiguration.message = conversionUpdateMessages.updateFailMessage;
+    this.registerFailPopupConfiguration.messageWithInnerHtml = conversionUpdateMessages.updateFailMessage;
     const message: { [key: string]: string } = {};
     message[conversionUpdateFailParamNames.errorCode] = error.status;
     message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
     this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateFailMessage, message ).subscribe(
         ( localizedString: string ) => {
           this.isShowRegisterFailPopup = true;
-          this.registerFailPopupConfiguration.message = localizedString;
+          this.registerFailPopupConfiguration.messageWithInnerHtml = localizedString;
         }
     );
   }
@@ -173,7 +173,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     this.registerSuccessPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
     this.registerSuccessPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
     this.registerSuccessPopupConfiguration.isActionConfirmationButtonLeft = false;
-    this.registerSuccessPopupConfiguration.message = conversionUpdateMessages.registerSuccessMessage;
+    this.registerSuccessPopupConfiguration.messageWithInnerHtml = conversionUpdateMessages.registerSuccessMessage;
     this.isShowRegisterSuccessPopup = true;
   }
 
