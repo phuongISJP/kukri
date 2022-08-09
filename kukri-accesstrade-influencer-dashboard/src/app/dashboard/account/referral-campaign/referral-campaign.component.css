@@ -61,14 +61,14 @@
     position: fixed;
     cursor: pointer;
     top: 80px;
-    left: 10px;
-    right: 10px;
     border-radius: 5px;
     background: #cec;
     padding: 8px 10px 4px 10px;
     z-index: 99;
     color: #363;
     font-size: 18px;
+    width: calc(100% - 70px);
+    max-width: 600px;
 }
 
 .campaign-content {
