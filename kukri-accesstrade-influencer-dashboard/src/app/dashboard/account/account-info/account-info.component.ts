@@ -55,9 +55,6 @@ export class AccountInfoComponent extends BaseComponent {
         this.referralService.isReferralAvailable().subscribe(
             response => {
                 this.isReferralAvailable = response;
-            },
-            error => {
-                console.log( error )
             }
         );
     }

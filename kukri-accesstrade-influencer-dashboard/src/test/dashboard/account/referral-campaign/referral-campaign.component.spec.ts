@@ -1,18 +1,18 @@
 import { ChangeDetectorRef } from "@angular/core";
 import { Location } from "@angular/common";
+import { Observable } from "rxjs/Rx";
+import { of } from "rxjs/index";
 import { inject, TestBed } from '@angular/core/testing';
 import {
+    Campaign,
     CampaignService,
     CountryService,
     PublisherAccountService,
     ReferralService,
+    Site,
     SiteService
-} from "../../../../app/shared";
-import { ReferralCampaignComponent } from "../../../../app/dashboard/account/referral-campaign/referral-campaign.component";
-import { Site } from "../../../../app/shared/models/account-settings/site.model";
-import { Observable } from "rxjs/Rx";
-import { of } from "rxjs/index";
-import { Campaign } from "src/app/shared/models";
+} from "src/app/shared";
+import { ReferralCampaignComponent } from "src/app/dashboard/account/referral-campaign/referral-campaign.component";
 
 class MockSiteService {
 
