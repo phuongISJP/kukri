@@ -211,26 +211,14 @@ describe( 'RegisterConversionCsvComponent Test', () => {
         expect( underTest.conditions.uploadedFile ).toBe( file );
     });
 
-    it( 'Method setTodayAsDefault SHOULD set selectedConfirmationDate correctly WHEN called', () => {
-        // given
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( '2022-08-01' );
-
-        // when
-        underTest.setTodayAsDefault();
-
-        // then
-        expect( underTest.conditions.selectedConfirmationDate ).toBe( '2022-08-01' );
-    });
-
+    
     it( 'Method setRegisterConfirmPopupConfiguration SHOULD set correct registerConfirmPopupConfiguration WHEN called', () => {
         // given
-        underTest.conditions.selectedConfirmationDate = '2022-08-01';
         underTest.email = 'staff@email.com';
         underTest.conversionCount = 5;
         spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Aug 1st, 2022' );
         spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
         const message: { [key: string]: number | string } = {
-            ['confirmationDate']: 'Aug 1st, 2022',
             ['email']: 'staff@email.com',
             ['conversionCount']: 5,
         };
@@ -245,7 +233,7 @@ describe( 'RegisterConversionCsvComponent Test', () => {
         expect( underTest.registerConfirmPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
         expect( underTest.registerConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowRegisterConfirmPopup ).toBeTruthy();
-        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'registerConfirmMessage', message );
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'registerConfirmMessageCsv', message );
         expect( underTest.registerConfirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     });
 

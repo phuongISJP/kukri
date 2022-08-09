@@ -62,7 +62,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
   }
 
   ngOnInit(): void {
-    this.setTodayAsDefault();
+    
   }
 
   confirmRegisterProcess( isConfirmed: boolean ) {
@@ -113,11 +113,7 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
         });
   }
 
-  setTodayAsDefault(): void {
-    this.today = this.momentService.getDateToday();
-    this.conditions.selectedConfirmationDate = this.today;
-  }
-
+  
   setRegisterConfirmPopupConfiguration() {
     this.registerConfirmPopupConfiguration.title = conversionPopupTitleOptions.updateTitle;
     this.registerConfirmPopupConfiguration.actionConfirmationButtonName = conversionPopupActionsButtonName.confirmation;
@@ -125,10 +121,9 @@ export class RegisterConversionCsvComponent extends BaseUpdateComponent {
     this.registerConfirmPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
     this.registerConfirmPopupConfiguration.isActionConfirmationButtonLeft = false;
     const message: { [key: string]: number | string } = {};
-    message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat( this.conditions.selectedConfirmationDate );
     message[conversionUpdateConfirmParamNames.email] = this.email;
     message[conversionUpdateConfirmParamNames.conversionCount] = this.conversionCount;
-    this.localizationService.localizeWithParameters( conversionLocalizationMessages.registerConfirmMessage, message ).subscribe(
+    this.localizationService.localizeWithParameters( conversionLocalizationMessages.registerConfirmMessageCsv, message ).subscribe(
         ( localizedString: string ) => {
           this.isShowRegisterConfirmPopup = true;
           this.registerConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
