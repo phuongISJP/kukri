@@ -5,9 +5,7 @@
                 <div class="card o-hidden widget-cards mt-3">
                     <div class="header align-items-center d-flex">
                         <i class="fas fa-times pointer" (click)="back()"> </i>
-                        <span class="text-dark font-size-18 font-weight-700 title-styles">
-                        {{"Referral" | translate}}
-                    </span>
+                        <span class="text-dark font-size-18 font-weight-700 title-styles"> {{"Referral" | translate}} </span>
                         <div class="media-selector">
                             <social-media-selector
                                     [haveAllSelector]=false
@@ -27,9 +25,10 @@
                             </div>
                             <span class="campaign-name">{{campaignDetails.name}}</span>
                         </div>
-                        <div class="campaign-content" [class.expand]="showMoreLess" id="campaignContentId" >
-                            {{campaignDetails.description}}
-                            <div *ngIf="shouldEnableShowMoreLess()" class="show-more-less text-font-normal">
+                        <div class="campaign-content"  id="campaignContentId" >
+                            <span *ngIf="!showCaseContent || showMoreLess">{{campaignDetails.description}}</span>
+                            <span *ngIf="showCaseContent && !showMoreLess">{{showCaseContent}}...</span>
+                            <div *ngIf="showCaseContent" class="show-more-less text-font-normal">
                                 <div (click)="showMoreLess =! showMoreLess">
                                     <div *ngIf="showMoreLess">{{"Show less" | translate}} </div>
                                     <div *ngIf="!showMoreLess">{{"Show more" | translate}} </div>

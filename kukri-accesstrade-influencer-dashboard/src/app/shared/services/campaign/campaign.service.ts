@@ -37,21 +37,6 @@ export class CampaignService {
         return this.apiService.getData( `/v1/campaigns/${campaignId}?siteId=${siteId}` );
     }
 
-    /**
-     * Apply campaigns and get response status code;
-     * @param {number} siteId
-     * @param {number[]} campaignIds
-     * @returns {Observable<number>}
-     */
-    applyCampaignsAndGetResponseStatus(siteId: number, campaignIds: number[] ): Observable<number> {
-        return this.apiService.postDataAndGetResponseStatus( `/v1/campaigns/affiliate`,
-            {
-                "siteId": siteId,
-                "campaignIds": campaignIds
-            }
-        );
-    }
-
     isAffiliated( campaignId: number, siteId: number ): Observable<boolean> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/sites/${siteId}/is-affiliated` );
     }

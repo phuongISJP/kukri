@@ -1,4 +1,3 @@
-import { ChangeDetectorRef } from "@angular/core";
 import { Location } from "@angular/common";
 import { Observable } from "rxjs/Rx";
 import { of } from "rxjs/index";
@@ -24,11 +23,11 @@ class MockSiteService {
 class MockPublisherAccountService {
 
     getHashedPublisherId(): Observable<string> {
-        return of("");
+        return of( "" );
     }
 
     getCurrency(): Observable<string> {
-        return of("");
+        return of( "" );
     }
 }
 
@@ -69,10 +68,6 @@ class MockLocation {
 
 }
 
-class MockChangeDetectorRef {
-
-}
-
 describe( 'ReferralCampaignComponent', () => {
     let underTest: ReferralCampaignComponent;
     const threwError = Observable.throwError( "error occurred" );
@@ -82,7 +77,6 @@ describe( 'ReferralCampaignComponent', () => {
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockReferralService: MockReferralService = new MockReferralService();
     const mockLocation: MockLocation = new MockLocation();
-    const mockChangeDetectorRef: MockChangeDetectorRef = new MockChangeDetectorRef();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -95,8 +89,7 @@ describe( 'ReferralCampaignComponent', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: ReferralService, useValue: mockReferralService },
-                { provide: Location, useValue: mockLocation },
-                { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef }
+                { provide: Location, useValue: mockLocation }
             ]
         } );
     } );
@@ -109,23 +102,20 @@ describe( 'ReferralCampaignComponent', () => {
                 CountryService,
                 CampaignService,
                 ReferralService,
-                Location,
-                ChangeDetectorRef
+                Location
             ],
             ( siteService: SiteService,
               publisherAccountService: PublisherAccountService,
               countryService: CountryService,
               campaignService: CampaignService,
               referralService: ReferralService,
-              location: Location,
-              changeDetectorRef: ChangeDetectorRef ) => {
+              location: Location ) => {
                 underTest = new ReferralCampaignComponent( siteService,
                     publisherAccountService,
                     countryService,
                     campaignService,
                     referralService,
-                    location,
-                    changeDetectorRef );
+                    location );
             } )
     );
 
@@ -252,6 +242,7 @@ describe( 'ReferralCampaignComponent', () => {
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.stub();
         spyOn( underTest, 'setReferralLink' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( underTest, 'setShowCaseContent' ).and.stub();
 
         // when
         underTest.getCampaignDetails();
@@ -261,6 +252,7 @@ describe( 'ReferralCampaignComponent', () => {
         expect( mockCampaignService.getCampaignDetails ).not.toHaveBeenCalled();
         expect( underTest.setReferralLink ).toHaveBeenCalled();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.setShowCaseContent ).not.toHaveBeenCalled();
     } );
 
     it( "Method getCampaignDetails SHOULD call getCampaignDetails and set correct campaignDetails WHEN underTest does not have valid campaignDetails", () => {
@@ -270,6 +262,7 @@ describe( 'ReferralCampaignComponent', () => {
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValues( of( campaignDetails ) );
         spyOn( underTest, 'setReferralLink' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( underTest, 'setShowCaseContent' ).and.stub();
 
         // when
         underTest.getCampaignDetails();
@@ -279,6 +272,7 @@ describe( 'ReferralCampaignComponent', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.setReferralLink ).toHaveBeenCalled();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.setShowCaseContent ).toHaveBeenCalled();
     } );
 
     it( "Method getCampaignDetails SHOULD call getCampaignDetails and set correct campaignDetails WHEN getCampaignDetails throws an error", () => {
@@ -287,6 +281,7 @@ describe( 'ReferralCampaignComponent', () => {
         spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValues( threwError );
         spyOn( underTest, 'setReferralLink' ).and.stub();
         spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( underTest, 'setShowCaseContent' ).and.stub();
 
         // when
         underTest.getCampaignDetails();
@@ -296,6 +291,7 @@ describe( 'ReferralCampaignComponent', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.setReferralLink ).toHaveBeenCalled();
         expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.setShowCaseContent ).not.toHaveBeenCalled();
     } );
 
     it( "Method setReferralLink SHOULD set correct influencerInvitationLinkUrl WHEN called", () => {
@@ -332,7 +328,7 @@ describe( 'ReferralCampaignComponent', () => {
         // then
         expect( expected ).toEqual( actual );
         expect( underTest.appendParametersForInfluencerReferral ).toHaveBeenCalledWith( countryCode, hashedPublisherId );
-    });
+    } );
 
     it( 'Method appendParametersForInfluencerReferral SHOULD return correct data WHEN called', () => {
         // given
@@ -345,13 +341,13 @@ describe( 'ReferralCampaignComponent', () => {
 
         // then
         expect( expected ).toEqual( actual );
-    });
+    } );
 
     it( 'Method setCurrency SHOULD set correct currency WHEN called', () => {
         // given
         underTest.currencyCode = null;
         const expected = "MYR";
-        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of(expected) );
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( expected ) );
 
         // when
         underTest.setCurrency();
@@ -362,13 +358,46 @@ describe( 'ReferralCampaignComponent', () => {
 
     it( 'Method onCopy SHOULD call showCopiedAlert WHEN isCopied is true and upsert referral id successfully', () => {
         // given
-        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
         spyOn( underTest, 'copyLink' ).and.stub();
 
         //when
         underTest.onCopy( true );
 
         //then
-        expect(underTest.copyLink).toHaveBeenCalledWith(true);
+        expect( underTest.copyLink ).toHaveBeenCalledWith( true );
+    } );
+
+    it( 'Method setShowCaseContent SHOULD set correct showCaseContent WHEN campaign details description is longer than maxContentLengthNeedToShowMoreLess', () => {
+        // given
+        underTest.showCaseContent = "";
+        underTest.campaignDetails = new Campaign( 123, "name" );
+        underTest.campaignDetails.description = "123456789";
+        underTest.maxContentLengthNeedToShowMoreLess = 5;
+        let expected: string = "12345";
+        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
+        spyOn( underTest, 'copyLink' ).and.stub();
+
+        //when
+        underTest.setShowCaseContent();
+
+        //then
+        expect( underTest.showCaseContent ).toBe( expected );
+    } );
+
+    it( 'Method setShowCaseContent SHOULD set correct showCaseContent WHEN campaign details description is not longer than maxContentLengthNeedToShowMoreLess', () => {
+        // given
+        underTest.showCaseContent = "";
+        underTest.campaignDetails = new Campaign( 123, "name" );
+        underTest.campaignDetails.description = "123456789";
+        underTest.maxContentLengthNeedToShowMoreLess = 10;
+        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
+        spyOn( underTest, 'copyLink' ).and.stub();
+
+        //when
+        underTest.setShowCaseContent();
+
+        //then
+        expect( underTest.showCaseContent ).toBe( "" );
     } );
 } );

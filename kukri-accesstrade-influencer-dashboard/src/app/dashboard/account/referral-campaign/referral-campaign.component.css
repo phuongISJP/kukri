@@ -7,19 +7,27 @@
     position: relative;
 }
 
+.title-styles {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+}
+
 .fas.fa-times {
     padding-right: 15px;
-    font-size: 23px;
+    font-size: 18px;
 }
 
 .header {
-    padding: 10px 15px;
+    font-family: 'Lato-regular';
+    padding: 10px 15px 10px 0;
     border-bottom: 1px solid #efefef;
     position: fixed;
     top: 0;
     background: #fff;
     display: block;
-    width: 100%;
+    width: calc(100% - 10px);
     max-width: 640px;
     z-index: 1;
 }
@@ -36,6 +44,7 @@
 
 .campaign-banner-title {
     margin-bottom: 15px;
+    display: flex;
 }
 
 .campaign-banner-title .campaign-logo-wrapper {
@@ -46,6 +55,7 @@
     display: inline-block;
     width: 62px;
     height: 60px;
+    flex: 0 0 auto;
 }
 
 .campaign-banner-title .campaign-logo {
@@ -53,8 +63,11 @@
 }
 
 .campaign-name {
-    font-size: 18px;
-    font-weight: bold;
+    font-family: 'Lato-regular';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
 }
 
 .success-message {
@@ -73,7 +86,6 @@
 
 .campaign-content {
     padding-bottom: 20px;
-    max-height: 200px;
     position: relative;
 }
 
@@ -131,4 +143,5 @@
 
 .referral-link {
     padding-left: 35px;
+    color: #6C757D;
 }

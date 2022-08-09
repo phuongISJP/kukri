@@ -30,15 +30,15 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
     canShowSuccessMessage: boolean = false;
     currencyCode: string = "";
     showMessageDuration: number = 5 * 1000;
-    contentHeight: number = 200;
+    maxContentLengthNeedToShowMoreLess: number = 300;
+    showCaseContent: string = "";
 
     constructor( private siteService: SiteService,
                  private publisherAccountService: PublisherAccountService,
                  private countryService: CountryService,
                  private campaignService: CampaignService,
                  private referralService: ReferralService,
-                 private location: Location,
-                 private changeDetectorRef: ChangeDetectorRef) {
+                 private location: Location) {
         super();
         this.siteId = this.siteService.getCurrentSiteId();
     }
@@ -96,6 +96,7 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
                 .subscribe(
                     campaignDetails => {
                         this.campaignDetails = campaignDetails;
+                        this.setShowCaseContent();
                         this.hideLoader();
                     },
                     () => {
@@ -170,14 +171,11 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
         this.canShowSuccessMessage = false;
     }
 
-    shouldEnableShowMoreLess() {
-        let element = document.getElementById( "campaignContentId" );
-        return element.offsetHeight >= this.contentHeight;
+    setShowCaseContent() {
+        if ( this.campaignDetails.description.length > this.maxContentLengthNeedToShowMoreLess ) {
+            this.showCaseContent = this.campaignDetails.description.substring( 0, this.maxContentLengthNeedToShowMoreLess );
+        }
     };
-
-    ngAfterViewChecked() {
-        this.changeDetectorRef.detectChanges();
-    }
 
     back() {
         this.location.back();

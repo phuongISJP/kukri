@@ -56,27 +56,6 @@ describe( 'CampaignService Test', () => {
         });
     });
 
-    it( 'Method applyCampaignsAndGetResponseStatus SHOULD call method with correct parameters WHEN called', () => {
-        // given
-        const url: string = '/v1/campaigns/affiliate';
-        spyOn( mockApiService, 'postDataAndGetResponseStatus' ).and.returnValue( of( true ) );
-        const siteId: number = 123;
-        const campaignIds: number[] = [2,3];
-        const expected = {
-            "siteId": siteId,
-            "campaignIds": campaignIds
-        };
-
-        // when
-        const actual = underTest.applyCampaignsAndGetResponseStatus(siteId, campaignIds);
-
-        // then
-        expect( mockApiService.postDataAndGetResponseStatus ).toHaveBeenCalledWith( url, expected );
-        actual.subscribe( value => {
-            expect( value ).toBeTruthy();
-        } );
-    });
-
     it( 'Method isAffiliated SHOULD call method with correct parameters WHEN called', () => {
         // given
         spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
