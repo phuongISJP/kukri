@@ -1,4 +1,4 @@
-<div class="col-md-12">
+<div class="col-md-12" id="update-total-price">
     <div class="panel background mb20 table-responsive">
         <div class="panel-heading">
             <h4 class="mb5 left">CSV Update Total Price Upload</h4>
@@ -6,11 +6,16 @@
         <div class="panel-body">
             <hr>
             <div class="drag-drop-area">
-                <img src="" alt="upload icon"/> 
-                <p>Drag file here or</p>
-                <button class="browse-btn">Browse</button>
+                <img class="icon-upload" src="/assets/images/icon_upload.svg" alt="upload icon" />
+                <p>Drag and drop or <a href="http://localhost" class="browse-btn">Browse</a> file here</p>
+
             </div>
             <span class="note-of-file">*Note: CSV file should have format as <a href="">example</a></span>
+            <div class="process-bar">
+                <img class="file-icon" src="/assets/images/file.svg" />
+                <mat-progress-bar mode="determinate" value=50></mat-progress-bar>
+                <span class="percent">50%</span>
+            </div>
         </div>
     </div>
 </div>

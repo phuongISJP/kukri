@@ -1,0 +1,3 @@
+describe( 'UpdateTotalPriceComponent Test', () => {
+    
+})

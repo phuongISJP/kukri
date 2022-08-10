@@ -5,7 +5,7 @@ import { RegisterConversionWithClickIdConditions } from "../../models";
 
 @Injectable()
 export class ConversionService {
-    constructor( private apiService: ApiService ) { }
+    constructor( private apiService: ApiService) { }
 
     registerConversionsWithClickId( conditions: RegisterConversionWithClickIdConditions ): Observable<boolean> {
         let formData = new FormData();

@@ -26,7 +26,7 @@ export const ConversionRoutes: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'csv-update-total-price',
+                path: 'update-total-price',
                 component: UpdateTotalPriceComponent,
                 pathMatch: 'full'
             }

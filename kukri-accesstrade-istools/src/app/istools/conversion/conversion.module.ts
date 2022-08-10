@@ -1,21 +1,22 @@
 import { NgModule } from '@angular/core';
+import { MatProgressBarModule } from '@angular/material';
 import { RouterModule } from '@angular/router';
-import { MassApprovalModule } from './mass-approval/mass-approval.module';
-import { RegisterWithClickIdModule } from './register-with-click-id/register-with-click-id.module';
-import { ConversionComponent } from './conversion.component';
-import { PaymentMassUpdateModule } from './payment-mass-update/payment-mass-update.module';
 import {
     ApiService,
     CampaignService,
+    ConversionService,
     CountryService,
-    MassApprovalService,
     LocalizationService,
+    MassApprovalService,
     MomentService,
     MonthlyClosureService,
-    StaffAccountService,
-    ConversionService,
-    PaymentMassUpdateService
+    PaymentMassUpdateService,
+    StaffAccountService
 } from '../../shared/services';
+import { ConversionComponent } from './conversion.component';
+import { MassApprovalModule } from './mass-approval/mass-approval.module';
+import { PaymentMassUpdateModule } from './payment-mass-update/payment-mass-update.module';
+import { RegisterWithClickIdModule } from './register-with-click-id/register-with-click-id.module';
 import { UpdateTotalPriceComponent } from './update-total-price/update-total-price.component';
 
 @NgModule({
@@ -29,7 +30,7 @@ import { UpdateTotalPriceComponent } from './update-total-price/update-total-pri
         StaffAccountService,
         ConversionService,
         PaymentMassUpdateService],
-    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule],
+    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule, MatProgressBarModule],
     declarations: [ConversionComponent, UpdateTotalPriceComponent],
     exports: [ConversionComponent]
 })

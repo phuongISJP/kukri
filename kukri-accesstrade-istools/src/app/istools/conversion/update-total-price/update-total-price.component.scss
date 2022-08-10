@@ -1,0 +1,33 @@
+#update-total-price {
+    .panel-body {
+        .drag-drop-area {
+            border: 2px dashed #E2E2E2;
+            border-radius: 2px;
+            display: flex;
+            justify-content: center;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 16px;
+
+            .icon-upload {
+                max-width: 90px;
+            }
+
+            .browse-btn {}
+        }
+
+        .process-bar {
+            display: flex;
+            align-items: center;
+            gap: 1em;
+            border: 1px solid #EEEEEE;
+            border-radius: 2px;
+            padding: 16px;
+
+            .file-icon {
+                width: 45px;
+                height: auto;
+            }
+        }
+    }
+}
