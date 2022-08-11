@@ -26,7 +26,7 @@
                             </div>
                             <span class="campaign-name">{{campaignDetails.name}}</span>
                         </div>
-                        <div class="campaign-content"  id="campaignContentId" >
+                        <div class="campaign-content roboto-font"  id="campaignContentId" >
                             <span *ngIf="!showCaseContent || showMoreLess">{{campaignDetails.description}}</span>
                             <span *ngIf="showCaseContent && !showMoreLess">{{showCaseContent}}...</span>
                             <div *ngIf="showCaseContent" class="show-more-less">
@@ -49,7 +49,7 @@
                     </div>
                 </div>
             </div>
-            <div class="col-md-12 referral-footer">
+            <div class="col-md-12 referral-footer roboto-font">
                 <i class="fas fa-link"></i>
                 <input type="text" class="referral-link form-control border-radius-20 height-input-text"
                        value="{{influencerInvitationLinkUrl}}"/>
