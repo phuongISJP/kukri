@@ -9,7 +9,7 @@ describe( 'RewardsPipe', () => {
     const publisherCurrencyCode: string = 'IDR';
     const customerTypeLabel: string = 'type';
 
-    it( 'Method transform SHOULD return zero WHEN given Rewards is undefined', () => {
+    it( 'Method transform SHOULD return blank/empty WHEN given Rewards is undefined', () => {
         // given 
         const rewards: Reward[] = undefined;
         const expected = '';
@@ -45,7 +45,7 @@ describe( 'RewardsPipe', () => {
         expect( actual ).toEqual( expected );
     } );
 
-    it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is true and rewardByPublisherCurrency is not null', () => {
+    it( 'Method transform SHOULD return correct reward format WHEN rewardType is cpc and isAllSameRewardAmount is true and rewardByPublisherCurrency is not null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, 20, rewardType.cpc, 'customerType', 'customerTypeName', true )];
         const expected = '<li>type: customerTypeName - name(20 IDR)</li>';
@@ -57,7 +57,7 @@ describe( 'RewardsPipe', () => {
         expect( actual ).toEqual( expected );
     } );
 
-    it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is false and rewardByPublisherCurrency is not null', () => {
+    it( 'Method transform SHOULD return correct reward format WHEN rewardType is cpaFixed and isAllSameRewardAmount is false and rewardByPublisherCurrency is not null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, 20, rewardType.cpaFixed, 'customerType', 'customerTypeName', false )];
         const expected = '<li>type: customerTypeName - name(~20 IDR)</li>';
@@ -69,7 +69,7 @@ describe( 'RewardsPipe', () => {
         expect( actual ).toEqual( expected );
     } );
 
-    it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is true and rewardByPublisherCurrency is null', () => {
+    it( 'Method transform SHOULD return correct reward format WHEN rewardType is cpc and isAllSameRewardAmount is true and rewardByPublisherCurrency is null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, null, rewardType.cpc, 'customerType', 'customerTypeName', true )];
         const expected = '<li>type: customerTypeName - name(10 USD)</li>';
@@ -81,7 +81,7 @@ describe( 'RewardsPipe', () => {
         expect( actual ).toEqual( expected );
     } );
 
-    it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is false and rewardByPublisherCurrency is null', () => {
+    it( 'Method transform SHOULD return correct reward format WHEN rewardType is cpaFixed and isAllSameRewardAmount is false and rewardByPublisherCurrency is null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, null, rewardType.cpaFixed, 'customerType', 'customerTypeName', false )];
         const expected = '<li>type: customerTypeName - name(~10 USD)</li>';

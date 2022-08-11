@@ -123,6 +123,7 @@ describe( 'ReferralCampaignComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
     } );
+
     it( "Method ngOnInit SHOULD call initializeReferralCampaign WHEN called", () => {
         // given
         spyOn( underTest, 'initializeReferralCampaign' ).and.stub();
@@ -250,8 +251,8 @@ describe( 'ReferralCampaignComponent', () => {
         // then
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockCampaignService.getCampaignDetails ).not.toHaveBeenCalled();
-        expect( underTest.setReferralLink ).toHaveBeenCalled();
-        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.setReferralLink ).not.toHaveBeenCalled();
+        expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.setShowCaseContent ).not.toHaveBeenCalled();
     } );
 
@@ -289,8 +290,8 @@ describe( 'ReferralCampaignComponent', () => {
         // then
         expect( underTest.campaignDetails ).toBeNull();
         expect( underTest.hideLoader ).toHaveBeenCalled();
-        expect( underTest.setReferralLink ).toHaveBeenCalled();
-        expect( underTest.setCurrency ).toHaveBeenCalled();
+        expect( underTest.setReferralLink ).not.toHaveBeenCalled();
+        expect( underTest.setCurrency ).not.toHaveBeenCalled();
         expect( underTest.setShowCaseContent ).not.toHaveBeenCalled();
     } );
 
@@ -375,8 +376,6 @@ describe( 'ReferralCampaignComponent', () => {
         underTest.campaignDetails.description = "123456789";
         underTest.maxContentLengthNeedToShowMoreLess = 5;
         let expected: string = "12345";
-        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
-        spyOn( underTest, 'copyLink' ).and.stub();
 
         //when
         underTest.setShowCaseContent();
@@ -391,8 +390,6 @@ describe( 'ReferralCampaignComponent', () => {
         underTest.campaignDetails = new Campaign( 123, "name" );
         underTest.campaignDetails.description = "123456789";
         underTest.maxContentLengthNeedToShowMoreLess = 10;
-        spyOn( mockReferralService, 'upsertReferral' ).and.returnValue( of( true ) );
-        spyOn( underTest, 'copyLink' ).and.stub();
 
         //when
         underTest.setShowCaseContent();

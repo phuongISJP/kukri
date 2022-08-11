@@ -14,14 +14,14 @@
     line-height: 24px;
 }
 
-.fas.fa-times {
-    padding-right: 15px;
+.fa.fa-times {
+    padding-right: 10px;
     font-size: 18px;
 }
 
 .header {
     font-family: 'Lato-regular';
-    padding: 10px 15px 10px 0;
+    padding: 5px 15px 5px 0;
     border-bottom: 1px solid #efefef;
     position: fixed;
     top: 0;
@@ -118,8 +118,22 @@
     padding-bottom: 115px;
 }
 
+.reward-details-label {
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+    height: 20px;
+}
+
+.pd20 {
+    padding: 20px 0;
+}
+
 .pre-wrapped {
-    white-space: pre-wrap;
+    white-space: normal;
     word-break: keep-all
 }
 
@@ -144,4 +158,25 @@
 .referral-link {
     padding-left: 35px;
     color: #6C757D;
+}
+
+.roboto-font {
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.reward-list {
+    left: 10px;
+    overflow: hidden;
+    padding: 0;
+    background-color: inherit;
+    border: none;
+    margin: 0;
+}
+
+.text-font-normal {
+    font-family: Roboto,"Helvetica Neue",sans-serif;
+    font-weight: normal;
+    font-size: 14px;
+    color: #464646;
+    line-height: 20px;
 }

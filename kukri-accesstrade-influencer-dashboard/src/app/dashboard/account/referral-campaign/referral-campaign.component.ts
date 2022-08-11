@@ -97,6 +97,8 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
                     campaignDetails => {
                         this.campaignDetails = campaignDetails;
                         this.setShowCaseContent();
+                        this.setReferralLink();
+                        this.setCurrency();
                         this.hideLoader();
                     },
                     () => {
@@ -105,8 +107,6 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
         } else {
             this.hideLoader();
         }
-        this.setReferralLink();
-        this.setCurrency();
     }
 
     setReferralLink() {
