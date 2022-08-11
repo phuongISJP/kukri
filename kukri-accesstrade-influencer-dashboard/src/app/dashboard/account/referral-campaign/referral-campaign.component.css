@@ -22,7 +22,7 @@
 
 .header {
     font-family: 'Lato-regular';
-    padding: 5px 15px 5px 0;
+    padding: 7px 15px 7px 0;
     border-bottom: 1px solid #efefef;
     position: fixed;
     top: 0;
@@ -69,6 +69,7 @@
     font-weight: 700;
     font-size: 16px;
     line-height: 24px;
+    padding-top: 15px;
 }
 
 .success-message {
@@ -86,13 +87,12 @@
 }
 
 .campaign-content {
-    padding-bottom: 20px;
     position: relative;
 }
 
 .separate-part {
     border-bottom: 1px solid #ced4da;
-    padding-top: 20px;
+    padding-top: 10px;
     background: #fff;
     position: relative;
 }
@@ -105,10 +105,10 @@
 .show-more-less {
     color: #ef6507;
     cursor: pointer;
-    position: absolute;
     bottom: 0;
     background: #fff;
     width: 100%;
+    margin-top: 10px;
 }
 
 .campaign-reward {
@@ -177,7 +177,6 @@
 .text-font-normal {
     font-family: Roboto,"Helvetica Neue",sans-serif;
     font-weight: normal;
-    font-size: 14px;
-    color: #464646;
+    font-size: 16px;
     line-height: 20px;
 }
