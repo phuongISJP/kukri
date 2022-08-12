@@ -17,7 +17,7 @@ import { ConversionComponent } from './conversion.component';
 import { MassApprovalModule } from './mass-approval/mass-approval.module';
 import { PaymentMassUpdateModule } from './payment-mass-update/payment-mass-update.module';
 import { RegisterWithClickIdModule } from './register-with-click-id/register-with-click-id.module';
-import { UpdateTotalPriceComponent } from './update-total-price/update-total-price.component';
+import { UpdateTotalPriceModule } from './update-total-price/update-total-price.module';
 
 @NgModule({
     providers: [ApiService,
@@ -30,8 +30,8 @@ import { UpdateTotalPriceComponent } from './update-total-price/update-total-pri
         StaffAccountService,
         ConversionService,
         PaymentMassUpdateService],
-    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule, MatProgressBarModule],
-    declarations: [ConversionComponent, UpdateTotalPriceComponent],
+    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule, UpdateTotalPriceModule,  MatProgressBarModule],
+    declarations: [ConversionComponent],
     exports: [ConversionComponent]
 })
 

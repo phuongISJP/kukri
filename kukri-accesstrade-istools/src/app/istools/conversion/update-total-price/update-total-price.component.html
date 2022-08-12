@@ -5,17 +5,35 @@
         </div>
         <div class="panel-body">
             <hr>
-            <div class="drag-drop-area">
-                <img class="icon-upload" src="/assets/images/icon_upload.svg" alt="upload icon" />
-                <p>Drag and drop or <a href="http://localhost" class="browse-btn">Browse</a> file here</p>
-
-            </div>
-            <span class="note-of-file">*Note: CSV file should have format as <a href="">example</a></span>
-            <div class="process-bar">
-                <img class="file-icon" src="/assets/images/file.svg" />
-                <mat-progress-bar mode="determinate" value=50></mat-progress-bar>
-                <span class="percent">50%</span>
-            </div>
+            <form>
+                <div (fileDropped)="getFileInfo($event, 'drop')" appDragDropFileUpload class="drag-drop-area">
+                    <img *ngIf="!uploading" class="icon-upload" src="/assets/images/icon_upload.svg" alt="upload icon" />
+                    <img *ngIf="uploading" class="icon-upload" src="/assets/images/icon_uploading.svg" alt="upload icon" />
+                    <p *ngIf="!uploading">Drag and drop file here or</p>
+                    <p *ngIf="uploading">Uploading...</p>
+                    <button type="button" (click)="fileInput.click()" class="browse-btn">Browse</button>
+                    <input #fileInput (change)="getFileInfo($event,  'change')"
+                           accept=".csv"
+                           id="csvFile"
+                           name="csvFile"
+                           style="display:none;" type="file"/>
+                </div>
+                *Note: CSV file should have format as <a class="dl-link" href="assets/docs/UpdateTotalPriceSample.csv">example</a>
+                <div *ngIf="file" class="progress-box">
+                    <img class="close-icon" (click)="clearFile()" src="assets/images/close.svg"/>
+                    <img class="file-icon" src="/assets/images/file.svg" alt=""/>
+                    <div class="progress-info">
+                        <div class="file-name">{{fileName}}</div>
+                        <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
+                        <div class="file-size col-12">{{formatBytes(fileSize)}}</div>
+                    </div>
+                    <span *ngIf="progress < 100 && progress > -1" class="percent">Uploading...{{progress}}%</span>
+                    <span *ngIf="progress == 100" class="upload-done">Done!</span>
+                </div>
+                <div class="button-upload">
+                    <button type="button" class="btn btn-primary upload-csv" [disabled]="!file" (click)="upload()">Upload CSV</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
