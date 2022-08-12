@@ -5,5 +5,7 @@ export module env {
     export const loginGoogleClientId: string = '';
     export const googleTagManagerId = '';
     export const metaTagDescriptions = {};
-    export const superPointPageLink = ''
+    export const superPointPageLink = '';
+    export const inpageLink = "https://inpage.es/autologin.php?secret=";
+    export const influencerDashboardUrl = "";
 }

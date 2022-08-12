@@ -190,5 +190,10 @@
 	"Edit Account": "แก้ไขบัญชี",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
-	"Profile": "ประวัติ"
+	"Profile": "ประวัติ",
+
+	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
+	"Copy Invitation URL": "คัดลอกลิงก์เชิญเพื่อน",
+	"Show more" : "Show more",
+	"Show less" : "Show less"
 }

@@ -12,7 +12,7 @@ export module rewardType {
 /**
  *  Campaign types
  */
-export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS']
+export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS'];
 
 /**
  *  Affiliation statues

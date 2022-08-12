@@ -66,6 +66,7 @@ describe('AccountProfileComponent', () => {
         // given
         spyOn( mockAuthService, 'signOut' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
+        spyOn( underTest, 'reloadPage' ).and.stub();
 
         // when
         underTest.signOut();
@@ -73,6 +74,7 @@ describe('AccountProfileComponent', () => {
         // then
         expect( mockAuthService.signOut ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.reloadPage ).toHaveBeenCalled();
     });
 
     it( 'Method back SHOULD call correct methods WHEN called', () => {

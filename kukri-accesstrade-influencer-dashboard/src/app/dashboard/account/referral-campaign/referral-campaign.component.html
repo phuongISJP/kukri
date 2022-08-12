@@ -1,0 +1,64 @@
+<div class="width-100 height-100">
+    <div class="max-mob-size m-auto height-100">
+        <div class="referral-campaign-wrapper">
+            <div class="col-md-12">
+                <div class="card o-hidden widget-cards mt-3">
+                    <div class="header align-items-center d-flex">
+                        <i class="fa fa-times pointer" (click)="back()"> </i>
+                        <span class="text-dark font-size-18 font-weight-700 referral-title-styles"> {{"Referral" | translate}} </span>
+                        <div class="media-selector">
+                            <social-media-selector
+                                    [haveAllSelector]=false
+                                    [shouldShowOverlay]=false
+                                    (onItemChanged)="onSocialMediaChanged($event)">
+                            </social-media-selector>
+                        </div>
+                    </div>
+                    <div *ngIf="campaignDetails" class="card-body">
+                        <div class="success-message" *ngIf="canShowSuccessMessage"
+                             (click)="closeSuccessMessage()">
+                            <i class="fas fa-check"></i>
+                            {{successMessage | translate}}
+                        </div>
+                        <div class="campaign-banner-title">
+                            <div class="campaign-logo-wrapper">
+                                <img class="campaign-logo" src="{{campaignDetails.imageUrl}}">
+                            </div>
+                            <span class="campaign-name">{{campaignDetails.name}}</span>
+                        </div>
+                        <div class="campaign-content roboto-font"  id="campaignContentId" >
+                            <span *ngIf="!showCaseContent || showMoreLess">{{campaignDetails.description}}</span>
+                            <span *ngIf="showCaseContent && !showMoreLess">{{showCaseContent}}...</span>
+                            <div *ngIf="showCaseContent" class="show-more-less">
+                                <div (click)="showMoreLess =! showMoreLess">
+                                    <div *ngIf="showMoreLess">{{"Show less" | translate}} </div>
+                                    <div *ngIf="!showMoreLess">{{"Show more" | translate}} </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="separate-part"></div>
+                        <div class="campaign-reward">
+                            <div class="details-label text-font-normal">{{"REWARD" | translate}} </div>
+                            <div class="pd20">
+                                <div *ngIf="campaignDetails.defaultRewards && campaignDetails.defaultRewards.length > 0">
+                                <pre class="reward-list pre-wrapped text-font-normal roboto-font"
+                                     [innerHtml]="campaignDetails.defaultRewards | rewards: campaignDetails.currency:currencyCode:('Customer Type' | translate)"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 referral-footer roboto-font">
+                <i class="fas fa-link"></i>
+                <input type="text" class="referral-link form-control border-radius-20 height-input-text"
+                       value="{{influencerInvitationLinkUrl}}"/>
+                <div class="card o-hidden widget-cards mt-3">
+                    <button clip="{{influencerInvitationLinkUrl}}"
+                            class="btn btn-block btn-primary rounded-circle"
+                            (onClip)="onCopyInfluencerLink($event)"> {{"Copy Invitation URL" | translate}} </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

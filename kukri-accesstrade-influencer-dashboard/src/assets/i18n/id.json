@@ -138,5 +138,9 @@
 	"Edit Account": "Ubah Akun",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
-	"Profile": "Profil"
+	"Profile": "Profil",
+	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
+	"Copy Invitation URL": "Salin URL Undangan",
+	"Show more" : "Lihat selengkapnya",
+	"Show less" : "Lihat lebih sedikit"
 }

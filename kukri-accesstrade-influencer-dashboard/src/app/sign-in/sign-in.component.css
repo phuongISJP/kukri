@@ -68,6 +68,11 @@
     color: #ff8084;
 }
 
+.backend-template .bg-primary {
+    background-color: #ef6507!important;
+    color: #fff;
+}
+
 .authentication-box .container .bg-primary{
   padding: 10px !important;
 }

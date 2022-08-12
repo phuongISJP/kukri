@@ -19,7 +19,7 @@
     <div class="input-group-prepend dropdown dropdown-masked px-3">
         <span class="btnToggle relative limit-text-1 white-space-normal font-14" data-toggle="dropdown" id="cat-dropdown" role="button"
             aria-haspopup="true" aria-expanded="false">{{selectedSite?.name}}</span>
-        <div class="overlay"></div>
+        <div *ngIf="shouldShowOverlay" class="overlay"></div>
         <div class="dropdown-menu rounded-0 pt-0 full-index-1" aria-labelledby="cat-dropdown">
             <div class="inner scrollbar scrollbar-sunny-morning thin box-shadow">
                 <div class="inner-content" *ngIf="haveAllSelector">

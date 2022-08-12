@@ -139,5 +139,10 @@
 	"Edit Account": "Edit Account",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
-	"Profile": "Profile"
+	"Profile": "Profile",
+	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
+	"Copy Invitation URL": "Copy Invitation URL",
+	"Show more" : "Show more",
+	"Show less" : "Show less"
+
 }
