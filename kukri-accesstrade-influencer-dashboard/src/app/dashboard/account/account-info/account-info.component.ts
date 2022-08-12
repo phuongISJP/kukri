@@ -10,6 +10,7 @@ import {
     LocalStorageService,
     PublisherAccountService
 } from '../../../shared/services';
+import { ReferralService } from "../../../shared/services/referral/referral.service";
 
 @Component( {
     templateUrl: 'account-info.component.html',
@@ -24,11 +25,13 @@ export class AccountInfoComponent extends BaseComponent {
     coursesLink: string = '';
     inpageLink: string = '';
     isSingleSignOn: boolean = false;
+    isReferralAvailable: boolean = false;
 
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
                  private countryService: CountryService,
-                 private localStorageService: LocalStorageService) { 
+                 private localStorageService: LocalStorageService,
+                 private referralService: ReferralService) {
         super();
     }
 
@@ -48,7 +51,12 @@ export class AccountInfoComponent extends BaseComponent {
             },
             error => {
                 this.hideLoader();
-            });
+            } );
+        this.referralService.isReferralAvailable().subscribe(
+            response => {
+                this.isReferralAvailable = response;
+            }
+        );
     }
 
     isFullFilled( bankAccount: BankAccount ) {

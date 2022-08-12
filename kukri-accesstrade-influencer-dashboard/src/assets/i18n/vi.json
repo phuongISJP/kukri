@@ -90,5 +90,10 @@
 	"Unit Price": "Đơn giá",
 	"Quantity": "Số lượng",
 	"Product ID": "Mã sản phẩm",
-	"Product List": "Danh sách sản phẩm"
+	"Product List": "Danh sách sản phẩm",
+
+	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
+	"Copy Invitation URL": "Sao chép invitation link",
+	"Show more" : "Xem thêm",
+	"Show less" : "Thu gọn"
 }
