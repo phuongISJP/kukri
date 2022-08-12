@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {
     HttpClient,
     HttpResponse,
-    HttpHeaders
+    HttpHeaders,
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
@@ -12,12 +12,12 @@ import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
+import {ToastrService} from 'ngx-toastr';
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) {
-    }
+    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService, private toastr: ToastrService ) {}
 
     /**
      * Send request by GET method and parse response to json.
@@ -182,13 +182,36 @@ export class ApiService {
     putDataAndExtractData( path: string, data: any ): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
             mergeMap( requestOptions => {
-                return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
+                return this.http.put( this.getBaseApiUrl() + path,  JSON.stringify( data ) , requestOptions ).pipe(
                     map( response => response ),
                     catchError( this.handleError )
                 );
             } )
         );
     }
+    putDataDragDrop(path: string, formData: FormData): Observable<any> {
+        let options = {
+            reportProgress: true,
+            observe: 'events'
+        }
+        return this.jwtService.generateOptionsDragDrop(options).pipe(
+            mergeMap(requestOptions => {
+                return this.http.put(this.getBaseApiUrl() + path,
+                    formData,
+                    requestOptions).pipe(
+                    map(response => response),
+                    catchError(this.handleError)
+                );
+            })
+        );
+    }
+    showError(msg : string){
+        this.toastr.error(msg, "", {
+            timeOut: 1000,
+            positionClass: "toast-top-center",
+        });
+    }
+    
 
     /**
      * Send request by PUT method and check response status.
