@@ -14,6 +14,7 @@ import {
     CampaignService
 } from '../../../app';
 import { Router } from '@angular/router';
+import { env } from 'src/environments/environment';
 
 export class MockRouter {
     navigate(): void { };
@@ -116,6 +117,7 @@ describe('HomeComponent', () => {
         // given
         const countryCode = 'ID';
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
+        const expectedInPageLink = initInPageLink(expectedAes256Secret);
         const expectedAcademyData = initAcademyData(expectedAes256Secret);
         const expectedAcademmySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=influencer-marketing-19`;
         spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
@@ -134,6 +136,7 @@ describe('HomeComponent', () => {
         expect(underTest.initConditions).toHaveBeenCalled();
         expect(underTest.countryCode).toEqual(countryCode);
         expect(underTest.getCategoryCampaigns).toHaveBeenCalled();
+        expect(underTest.inpageLink).toEqual(expectedInPageLink);
     });
 
     it('Method openSearch SHOULD navigate to search page WHEN called', () => {
@@ -220,4 +223,7 @@ describe('HomeComponent', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['dashboard', 'e-commerce', 'brand-details'], Object({ queryParams: Object({ brand: 'AXA%28Cancer%2dInsurance%2dOnline%26%5B%5D%3D%2B%2d%2e%2a%5E%25%24pattern%23%40%21%29' }) }));
     });
 
+    function initInPageLink(aes256Secret: string) {
+        return `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+    }
 });

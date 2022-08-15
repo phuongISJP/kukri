@@ -120,6 +120,10 @@ export class JwtService {
         );
     }
 
+    setTimestampApiPath( countryCode: string ) {
+        this.timestampApiPath = env.apiUrls[countryCode] + "/timestamp";
+    }
+
     private encodeSignatureString( userUid: string, cryptokey: CryptoKey, timestamp: string ): Promise<string> {
         let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
         let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
@@ -161,9 +165,5 @@ export class JwtService {
     private isCachedTimestampValid() {
         let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
         return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
-    }
-    
-    setTimestampApiPath( countryCode: string) {
-        this.timestampApiPath = env.apiUrls[countryCode] + "/timestamp";
     }
 }

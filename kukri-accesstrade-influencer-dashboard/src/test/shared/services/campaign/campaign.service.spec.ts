@@ -6,6 +6,10 @@ class MockApiService {
     getData( path: string ): Observable<any> {
         return of( path );
     }
+
+    postDataAndGetResponseStatus( path: string ): Observable<any> {
+        return of( path );
+    }
 }
 
 describe( 'CampaignService Test', () => {
@@ -51,4 +55,21 @@ describe( 'CampaignService Test', () => {
             expect( value.toString() ).toBe( expected );
         });
     });
-});
+
+    it( 'Method isAffiliated SHOULD call method with correct parameters WHEN called', () => {
+        // given
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
+        const campaignId: number = 3;
+        const siteId: number = 123;
+        const expected = `/v1/publishers/me/campaigns/${campaignId}/sites/${siteId}/is-affiliated`;
+
+        // when
+        const actual = underTest.isAffiliated( campaignId, siteId );
+
+        // then
+        expect( mockApiService.getData ).toHaveBeenCalledWith( expected );
+        actual.subscribe( value => {
+            expect( value ).toBeTruthy();
+        } );
+    } );
+} );

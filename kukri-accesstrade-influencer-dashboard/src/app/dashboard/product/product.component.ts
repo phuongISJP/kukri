@@ -11,6 +11,7 @@ import {
 } from '../../shared/services';
 import { ProductDetails, Campaign, Site } from '../../shared/models';
 import { BaseComponent } from '../../shared/components/base.component';
+import { selfConversion } from 'src/app/shared';
 
 @Component( {
     selector: 'app-product',
@@ -26,6 +27,7 @@ export class ProductComponent extends BaseComponent implements OnInit {
     successMessage: string = "";
     shortedUrl: string = "";
     isEcommerceCampaign: boolean = false;
+    canBuy: boolean = false;
 
     constructor( private route: ActivatedRoute,
         private location: Location,
@@ -60,7 +62,10 @@ export class ProductComponent extends BaseComponent implements OnInit {
             }
             this.campaignService.getCampaignDetails( Number( this.siteId ), this.productDetails.campaignId ).subscribe(
                 ( campaignDetails ) => {
-                    this.isEcommerceCampaign = this.isECommerce( campaignDetails );
+                    this.canBuy = campaignDetails.selfConversion !== selfConversion.NG;
+                    if(this.canBuy){
+                        this.isEcommerceCampaign = this.isECommerce( campaignDetails );
+                    }
                 }
             );
         },

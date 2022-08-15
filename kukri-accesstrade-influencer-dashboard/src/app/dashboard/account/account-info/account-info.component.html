@@ -12,23 +12,43 @@
               <h5 class="font-weight-400 font-size-16 mb-0 text-nowrap account-name">{{account.firstName}} {{account.lastName}}</h5>
             </div>
             <div class="mb-2">
-              <span class="text-soft-gray text-nowrap font-size-14"><i class="fa fa-envelope"></i> {{account.email}}</span>
-            </div>
-            <div class="mb-2">
-              <span class="text-soft-gray font-size-14"><i class="fa fa-star"></i> Super point</span>
-              <a [href]="superPointPageLink" target="_blank" class="ml-4">
-                <span class="text-orangered">{{"View" | translate}}</span>
-              </a>
+              <span class="text-soft-gray text-nowrap font-size-14">{{account.email}}</span>
             </div>
             <div class="text-center">
-              <a class="btn btn-block btn-primary rounded-circle mt-15"
-                [routerLink]="['/dashboard/account/profile']"
-              >{{"View profile" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
+              <a *ngIf="isReferralAvailable" class="profile-button rounded-circle mt-15" [routerLink]="['./referral-campaign']">
+                <i class="fa-solid fas fa-user-friends ml-2 orange-theme-color"></i> {{"Referral" | translate}}
+              </a>
+              <a class="profile-button rounded-circle mt-15" [routerLink]="superPointPageLink">
+                <i class="fas fa-star ml-2 orange-theme-color"></i> {{"Super point" | translate}}
+              </a>
             </div>
           </div>
         </div>
       </div>
-      <div class="pt-10 pb-60">
+      <div class="pt-10" *ngIf="!isSingleSignOn" >
+        <div class="card tab2-card">
+          <div class="card-body">
+            <div class="tab-content">
+              <div class="tab-pane active ng-star-inserted" >
+                <div class="tab-pane fade show active ng-star-inserted" >
+                  <a class="account-container" [routerLink]="['/dashboard/account/profile']">
+                    <div class="icon-background">
+                      <i class="fa fa-user icon-btn"></i>
+                    </div>
+                    <h5 class="font-weight-400 font-size-16 account-text">{{ 'Profile' | translate }}</h5>
+                    <ng-container>
+                      <div class="container-icon flex-grow-1">
+                      </div>
+                    </ng-container>
+                    <i class="text-dark ti-angle-right font-weight-bold font-size-24 float-right"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div *ngIf="!isSingleSignOn" class="pt-10 pb-60">
         <div class="card tab2-card">
           <div class="card-body">
             <div class="tab-content">

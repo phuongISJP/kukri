@@ -15,6 +15,10 @@ export class PublisherAccountService {
     getAccount(): Observable<Account> {
         return this.apiService.getData('/v1/publishers/me/account');
     }
+
+    getCurrency(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/currency' );
+    }
     
     generateSingleSignOnKey(): Observable<string> {
         const accountId = localStorage.getItem( localStorageName.accountId );
@@ -33,5 +37,9 @@ export class PublisherAccountService {
 
     updateQuestionProcess(data): Observable<boolean> {
         return this.apiService.putDataAndExtractResult('/v1/publishers/me/account/onboarding-question-progress', data);
+    }
+
+    getHashedPublisherId(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/hashed-publisher-id' );
     }
 }

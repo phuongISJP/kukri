@@ -10,6 +10,7 @@ import {
     UnescapePipe,
     RewardBoundaryPipe
 } from '../pipes';
+import { RewardsPipe } from "../pipes/common/rewards.pipe";
 
 @NgModule( {
     declarations: [
@@ -20,7 +21,8 @@ import {
         DateMonthYearPipe,
         MonthDayFormatPipe,
         UnescapePipe,
-        RewardBoundaryPipe
+        RewardBoundaryPipe,
+        RewardsPipe
     ],
     exports: [
         ThousandsSeparatorPipe,
@@ -30,7 +32,8 @@ import {
         DateMonthYearPipe,
         MonthDayFormatPipe,
         UnescapePipe,
-        RewardBoundaryPipe
+        RewardBoundaryPipe,
+        RewardsPipe
     ]
 })
 

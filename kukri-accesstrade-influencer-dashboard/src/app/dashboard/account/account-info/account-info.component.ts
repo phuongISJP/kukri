@@ -1,9 +1,16 @@
 import { Component, ViewEncapsulation } from '@angular/core';
-import { BankAccount, Account, Site } from '../../../shared/models';
-import { BankAccountService, CountryService, PublisherAccountService } from '../../../shared/services';
-import { BaseComponent } from '../../../shared/components';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from 'src/environments/environment';
+import { BaseComponent } from '../../../shared/components';
+import { localStorageName } from '../../../shared/constants';
+import { BankAccount, Account, Site } from '../../../shared/models';
+import {
+    BankAccountService,
+    CountryService,
+    LocalStorageService,
+    PublisherAccountService
+} from '../../../shared/services';
+import { ReferralService } from "../../../shared/services/referral/referral.service";
 
 @Component( {
     templateUrl: 'account-info.component.html',
@@ -17,9 +24,14 @@ export class AccountInfoComponent extends BaseComponent {
     superPointPageLink: string = '';
     coursesLink: string = '';
     inpageLink: string = '';
+    isSingleSignOn: boolean = false;
+    isReferralAvailable: boolean = false;
+
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
-                 private countryService: CountryService) { 
+                 private countryService: CountryService,
+                 private localStorageService: LocalStorageService,
+                 private referralService: ReferralService) {
         super();
     }
 
@@ -35,10 +47,16 @@ export class AccountInfoComponent extends BaseComponent {
                 this.bankAccount = bankAccount;
                 this.isBankAccountFullFilled = this.isFullFilled( this.bankAccount );
                 this.hideLoader();
+                this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
             },
             error => {
                 this.hideLoader();
-            });
+            } );
+        this.referralService.isReferralAvailable().subscribe(
+            response => {
+                this.isReferralAvailable = response;
+            }
+        );
     }
 
     isFullFilled( bankAccount: BankAccount ) {
