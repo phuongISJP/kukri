@@ -115,4 +115,6 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
 
   ngOnInit() { }
+
+
 }
