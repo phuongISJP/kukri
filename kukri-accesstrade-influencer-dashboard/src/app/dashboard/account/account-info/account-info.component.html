@@ -18,7 +18,7 @@
               <a *ngIf="isReferralAvailable" class="profile-button rounded-circle mt-15" [routerLink]="['./referral-campaign']">
                 <i class="fa-solid fas fa-user-friends ml-2 orange-theme-color"></i> {{"Referral" | translate}}
               </a>
-              <a class="profile-button rounded-circle mt-15" [routerLink]="superPointPageLink">
+              <a class="profile-button rounded-circle mt-15" target="_blank" href="{{superPointPageLink}}">
                 <i class="fas fa-star ml-2 orange-theme-color"></i> {{"Super point" | translate}}
               </a>
             </div>
