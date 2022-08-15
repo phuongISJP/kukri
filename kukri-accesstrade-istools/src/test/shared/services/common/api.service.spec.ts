@@ -7,6 +7,7 @@ import { Observable, of, throwError } from 'rxjs';
 export class MockJwtService {
     generateRequestOptions(): Observable<any> { return null; };
     generateAuthorizationHeader(): Observable<any> { return null; };
+    generateOptionsDragDrop(options: any): Observable<any> { return null; };
 }
 export class MockRouter { }
 export class MockHttp {
@@ -271,6 +272,7 @@ describe( 'ApiService Test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
+
     it( 'Method postDataAndGetResponseStatus SHOULD return correct data WHEN no error occurs', () => {
         // given
         const path = '/path';
@@ -356,6 +358,27 @@ describe( 'ApiService Test', () => {
         expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', JSON.stringify( data ), requestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     });
+
+    it( 'Method putDataDragDrop SHOULD return correct data WHEN error occurs', () => {
+        // given
+        const path = '/path';
+        const formData =  new FormData();
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: formData, status: 200 });
+        spyOn( mockJwtService, 'generateOptionsDragDrop' ).and.returnValue( of( requestOptions ) );
+        spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
+
+        // when
+        underTest.putDataDragDrop( path, formData ).subscribe(
+            actual => { }, error => { }
+        );
+
+        // then
+        expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', formData, requestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    });
+
 
     it( 'Method putDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
         // given

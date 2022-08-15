@@ -17,8 +17,7 @@ import {
   StaffAccountService,
 } from "../../../shared";
 import { BaseUpdateComponent } from "../base-update.component";
-import { UpdateTotalPriceConditions } from "../../../shared/models/conversion/update-total-price.model";
-import { Observable } from "rxjs";
+
 
 @Component({
   selector: "app-update-total-price",
@@ -69,17 +68,19 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
 
   getFileInfo(event: any, type: string) {
+    console.log('event----------', event);
     this.file = type === "drop" ? event[0] : event.target.files[0];
     if (this.file.type !== "text/csv") {
       this.showError("Please choose csv file format");
       this.clearFile();
     } else {
-      this.file = type === "drop" ? event[0] : event.target.files[0];
+      // this.file = type === "drop" ? event[0] : event.target.files[0];
       this.progress = -1;
       this.fileName = this.file.name;
       this.fileSize = this.file.size;
     }
   }
+  
 
   upload(): void {
     this.conditions.uploadedFile = this.file;
@@ -88,9 +89,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
         switch (event.type) {
           case HttpEventType.UploadProgress:
             this.progress = Math.round((event.loaded / event.total) * 100);
-            this.progress > 0 && this.progress < 100
-              ? (this.uploading = true)
-              : (this.uploading = false);
+            this.uploading = !!(this.progress > 0 && this.progress < 100)
             break;
           case HttpEventType.Response:
             setTimeout(() => {

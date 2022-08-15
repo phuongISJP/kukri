@@ -12,12 +12,11 @@ import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
-import {ToastrService} from 'ngx-toastr';
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService, private toastr: ToastrService ) {}
+    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) {}
 
     /**
      * Send request by GET method and parse response to json.
@@ -205,14 +204,6 @@ export class ApiService {
             })
         );
     }
-    showError(msg : string){
-        this.toastr.error(msg, "", {
-            timeOut: 1000,
-            positionClass: "toast-top-center",
-        });
-    }
-    
-
     /**
      * Send request by PUT method and check response status.
      * @param {string} path - API url path.

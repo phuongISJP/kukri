@@ -1,6 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs'
-import { env } from "../../../../environments/environment";
 import {
     CampaignService,
     CountryService,
@@ -11,45 +10,34 @@ import {
     PermissionService,
     StaffAccountService
 } from '../../../../app';
-import { Response, ResponseOptions } from "@angular/http";
 import {UpdateTotalPriceComponent} from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
 import {ToastrService} from 'ngx-toastr';
-import { UpdateTotalPriceConditions } from 'src/app/shared/models/conversion/update-total-price.model';
 
 class MockCampaignService {
-};
+}
 
 class MockConversionService {
-    updateTotalPrice( conditions: UpdateTotalPriceConditions ): Observable<boolean> {
+    updateTotalPrice( ): Observable<boolean> {
         return null;
     }
-};
+}
 
-class MockCountryService {
-};
+class MockCountryService {}
 
-class MockLocalizationService {
-    localizeWithParameters( localizationString: string, parameters = {}): Observable<string> {
-        return of( "" );
-    }
-};
+class MockLocalizationService {}
 
-class MockMomentService {
-    getDateToday() {
-    }
-};
 
-class MockMonthlyClosureService {
-};
+class MockMomentService {}
 
-class MockPermissionService {
-};
 
-class MockStaffAccountService {
-    getEmail(): Observable<string> {
-        return null;
-    }
-};
+class MockMonthlyClosureService {}
+
+class MockPermissionService {}
+
+class MockStaffAccountService {}
+
+
+
 
 describe( 'UpdateTotalPriceComponent Test', () => {
     let underTest: UpdateTotalPriceComponent;
@@ -98,51 +86,93 @@ describe( 'UpdateTotalPriceComponent Test', () => {
                 monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, toastr );
         }) );
 
-    it('Method getFileInfo should be call when drag file and return file info', () => {
+    it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV', () => {
         //Given
-        const file = createMockFile();
-        const fileInfo = {
-            fileName: file.name,
-            fileSize: file.size,
-            fileType: file.type
-        };
-        spyOn(underTest, 'getFileInfo').and.returnValue(fileInfo);
-
+        const event = [
+            {
+                name : 'fileName',
+                type : 'text/html',
+                size : 100
+            }
+        ];
+        spyOn( underTest, 'showError' ).and.stub();
+        spyOn( underTest, 'clearFile' ).and.stub();
         //When
-        underTest.getFileInfo(Event, 'drop');
+        underTest.getFileInfo(event, 'drop');
 
         //Then
-        expect(underTest.getFileInfo).toHaveBeenCalledWith(file);
-        expect(underTest.getFileInfo).toEqual(fileInfo);
-    })
-    it('Method getFileInfo should be call when change file and return file info', () => {
-        //Given
-        const file = createMockFile();
-        const fileInfo = {
-            fileName: file.name,
-            fileSize: file.size,
-            fileType: file.type
-        };
-        spyOn(underTest, 'getFileInfo').and.returnValue(fileInfo);
+        expect( underTest.showError ).toHaveBeenCalled();
+        expect( underTest.clearFile ).toHaveBeenCalled();
 
+    })
+    it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV and input type is change', () => {
+        //Given
+        const event = {
+            target : {
+                files : [
+                    {
+                        name : 'fileName',
+                        type : 'text/html',
+                        size : 100
+                    }
+                ]
+        }};
+
+
+        spyOn( underTest, 'showError' ).and.stub();
+        spyOn( underTest, 'clearFile' ).and.stub();
         //When
-        underTest.getFileInfo(Event, 'change');
+        underTest.getFileInfo(event, 'change');
 
         //Then
-        expect(underTest.getFileInfo).toHaveBeenCalledWith(file);
-        expect(underTest.getFileInfo).toEqual(fileInfo);
-    })
-    it('Method upload should be call when upload file', () => {
-        //Given
-        const file = createMockFile();
-        spyOn(underTest, 'upload');
+        expect( underTest.showError ).toHaveBeenCalled();
+        expect( underTest.clearFile ).toHaveBeenCalled();
 
+    })
+    it('Method getFileInfo should return correct data WHEN file type is CSV and input type is change',
+        () => {
+        //Given
+        const event = {
+            target : {
+                files : [
+                    {
+                        name : 'fileName',
+                        type : 'text/csv',
+                        size : 100
+                    }
+                ]
+            }};
         //When
-        underTest.upload();
+        underTest.getFileInfo(event, 'change');
+
+
+         //Then
+            expect(underTest.progress).toBe(-1);
+            expect(underTest.file.name).toBe('fileName');
+            expect(underTest.file.size).toBe(100);
+
+    })
+    it('Method getFileInfo should be return correct data WHEN file type is CSV', () => {
+        //Given
+        const event = [
+            {
+                name : 'fileName',
+                type : 'text/csv',
+                size : 100
+            }
+        ];
+        //When
+        underTest.getFileInfo(event, 'drop');
 
         //Then
-        expect(underTest.upload).toHaveBeenCalledWith(file);
+        expect(underTest.progress).toBe(-1);
+        expect(underTest.file.name).toBe('fileName');
+        expect(underTest.file.size).toBe(100);
+
     })
+
+
+
     it('Method showSuccess should be call when upload file success', () => {
         //Given
         spyOn(underTest, 'showSuccess').and.stub();
@@ -152,76 +182,48 @@ describe( 'UpdateTotalPriceComponent Test', () => {
 
         //Then
         expect(underTest.showSuccess).toHaveBeenCalled();
+
     })
     it('Method showError should be call when upload file error', () => {
         //Given
         spyOn(underTest, 'showError').and.stub();
-
-
         //When
         underTest.showError('error');
 
-
         //Then
-        expect(underTest.showError).toHaveBeenCalled();
+        expect(underTest.showError ).toHaveBeenCalled();
     })
-    it ('Method clearFile should be call when upload file', () => {
+
+    it('Method upload should be call updateTotalPrice method when upload file success', () => {
         //Given
-        spyOn(underTest, 'clearFile').and.stub();
-        spyOn(underTest, 'showError').and.stub();
+        const file = createMockFile();
+        underTest.conditions.uploadedFile = [file];
+        spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(of(true));
         spyOn(underTest, 'showSuccess').and.stub();
-        spyOn(underTest, 'upload').and.stub();
-
-        //When
-        underTest.clearFile();
-
-        //Then
-        expect(underTest.clearFile).toHaveBeenCalled();
-        expect(underTest.showError).toHaveBeenCalled();
-        expect(underTest.showSuccess).toHaveBeenCalled();
-        expect(underTest.upload).toHaveBeenCalled();
-
-    })
-    it('Method updateTotalPrice should be call when upload file success', () => {
-        //Given
-        spyOn(mockConversionService, 'updateTotalPrice').and.stub();
-        spyOn(underTest, 'showSuccess').and.stub();
-        spyOn(underTest, 'upload').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
-        spyOn(underTest, 'getFileInfo').and.returnValue({
-            fileName: 'fileName',
-            fileSize: 1,
-            fileType: 'text/csv'
-        });
 
         //When
         underTest.upload();
 
         //Then
-        expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions)
-        expect(underTest.showSuccess).toHaveBeenCalled();
-        expect(underTest.clearFile).toHaveBeenCalled();
-        expect(underTest.getFileInfo).toHaveBeenCalled();
+        expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
 
     })
-    it('Method updateTotalPrice should be call when upload file error', () => {
+    it('Method upload should be call updateTotalPrice method when upload file error', () => {
         //Given
-        spyOn(mockConversionService, 'updateTotalPrice').and.stub();
+        const file = createMockFile();
+        underTest.conditions.uploadedFile = [file];
+        spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(throwError( 'error' ));
         spyOn(underTest, 'showError').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
-        spyOn(underTest, 'getFileInfo').and.returnValue({
-            fileName: 'fileName',
-            fileSize: 1,
-            fileType: 'text/csv'
-        });
+
         //When
         underTest.upload();
 
         //Then
-        expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions)
+        expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
-        expect(underTest.getFileInfo).toHaveBeenCalled();
-
     })
+
 });
