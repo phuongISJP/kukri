@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { influencerDashboardUrl } from '../shared/constants';
 import { ActivatedRoute } from "@angular/router";
+import { StringService } from "../shared/services/common/string.service";
 
 @Component({
   selector: 'app-user-redirection',
@@ -24,7 +25,7 @@ export class UserRedirectionComponent implements OnInit {
       let queryParams = this.activatedRoute.snapshot.queryParams;
       let pairOfParams: string[] = [];
       for ( let paramName in queryParams ) {
-          let encodedParamValue = encodeURI( queryParams[paramName] );
+          let encodedParamValue = StringService.encodeURICustom( queryParams[paramName] );
           pairOfParams.push( `${paramName}=${encodedParamValue}` );
       }
       return pairOfParams.join( "&" );
