@@ -64,10 +64,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.setShouldShowCountrySelection();
             }
         );
-    }
-
-    ngAfterContentInit() {
-        if ( this.isInApp() ) {
+        if ( !this.isInApp() ) {
             this.redirectWithQueryParams( '/user-redirection' );
         }
     }

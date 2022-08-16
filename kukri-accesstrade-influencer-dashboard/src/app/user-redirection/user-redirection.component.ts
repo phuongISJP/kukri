@@ -24,7 +24,7 @@ export class UserRedirectionComponent implements OnInit {
       let queryParams = this.activatedRoute.snapshot.queryParams;
       let pairOfParams: string[] = [];
       for ( let paramName in queryParams ) {
-          let encodedParamValue = encodeURIComponent( queryParams[paramName] );
+          let encodedParamValue = encodeURI( queryParams[paramName] );
           pairOfParams.push( `${paramName}=${encodedParamValue}` );
       }
       return pairOfParams.join( "&" );
