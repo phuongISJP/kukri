@@ -67,7 +67,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     ngAfterContentInit() {
-        if ( !this.isInApp() ) {
+        if ( this.isInApp() ) {
             this.redirectWithQueryParams( '/user-redirection' );
         }
     }
