@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {
     HttpClient,
     HttpResponse,
-    HttpHeaders,
+    HttpHeaders
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
@@ -178,14 +178,15 @@ export class ApiService {
      * @param {any} data.
      * @return {Observable<any>}
      */
-    putDataAndExtractData( path: string, data: any ): Observable<any> {
+    putDataAndExtractData(path: string, data: any): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
-            mergeMap( requestOptions => {
-                return this.http.put( this.getBaseApiUrl() + path,  JSON.stringify( data ) , requestOptions ).pipe(
-                    map( response => response ),
-                    catchError( this.handleError )
-                );
-            } )
+            mergeMap(requestOptions => {
+                return this.http.put(this.getBaseApiUrl() + path,
+                    JSON.stringify(data), requestOptions).pipe(
+                        map(response => response),
+                        catchError(this.handleError)
+                    );
+            })
         );
     }
     putDataDragDrop(path: string, formData: FormData): Observable<any> {
@@ -198,9 +199,9 @@ export class ApiService {
                 return this.http.put(this.getBaseApiUrl() + path,
                     formData,
                     requestOptions).pipe(
-                    map(response => response),
-                    catchError(this.handleError)
-                );
+                        map(response => response),
+                        catchError(this.handleError)
+                    );
             })
         );
     }

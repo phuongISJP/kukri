@@ -62,7 +62,6 @@ export class JwtService {
                 .then(( token: string ) => {
                     let headerList: HttpHeaders = new HttpHeaders({
                         'Authorization': 'Bearer ' + token,
-                        'Content-Type': apiRequestHeader.contentType,
                         'X-ACCESSTRADE-USER-TYPE': 'staff'
                     });
                     return Object.assign(options, {headers: headerList})

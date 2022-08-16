@@ -10,36 +10,31 @@ import {
     PermissionService,
     StaffAccountService
 } from '../../../../app';
-import {UpdateTotalPriceComponent} from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
-import {ToastrService} from 'ngx-toastr';
+import { UpdateTotalPriceComponent } from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
+import { ToastrService } from 'ngx-toastr';
 
 class MockCampaignService {
 }
 
 class MockConversionService {
-    updateTotalPrice( ): Observable<boolean> {
+    updateTotalPrice(): Observable<boolean> {
         return null;
     }
 }
 
-class MockCountryService {}
+class MockCountryService { }
 
-class MockLocalizationService {}
+class MockLocalizationService { }
 
+class MockMomentService { }
 
-class MockMomentService {}
+class MockMonthlyClosureService { }
 
+class MockPermissionService { }
 
-class MockMonthlyClosureService {}
+class MockStaffAccountService { }
 
-class MockPermissionService {}
-
-class MockStaffAccountService {}
-
-
-
-
-describe( 'UpdateTotalPriceComponent Test', () => {
+describe('UpdateTotalPriceComponent Test', () => {
     let underTest: UpdateTotalPriceComponent;
     const mockCampaignService = new MockCampaignService();
     const mockCountryService = new MockCountryService();
@@ -50,15 +45,15 @@ describe( 'UpdateTotalPriceComponent Test', () => {
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
 
-    const createMockFile = ( fileName: string = 'fileName' ): File => {
-        const blob = new Blob( [''], { type: 'text/csv' });
+    const createMockFile = (fileName: string = 'fileName'): File => {
+        const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
         blob['name'] = fileName;
         return <File>blob;
     };
 
     beforeEach(() => {
-        TestBed.configureTestingModule( {
+        TestBed.configureTestingModule({
             providers: [
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CountryService, useValue: mockCountryService },
@@ -72,95 +67,100 @@ describe( 'UpdateTotalPriceComponent Test', () => {
         });
     });
 
-    beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
-            PermissionService, StaffAccountService, ConversionService, LocalizationService],
-        ( campaignService: CampaignService,
-          countryService: CountryService,
-          momentService: MomentService,
-          monthlyClosureService: MonthlyClosureService,
-          permissionService: PermissionService,
-          staffAccountService: StaffAccountService,
-          conversionService: ConversionService,
-          localizationService: LocalizationService, toastr : ToastrService ) => {
-            underTest = new UpdateTotalPriceComponent( campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, toastr );
-        }) );
+    beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
+        PermissionService, StaffAccountService, ConversionService, LocalizationService],
+        (campaignService: CampaignService,
+            countryService: CountryService,
+            momentService: MomentService,
+            monthlyClosureService: MonthlyClosureService,
+            permissionService: PermissionService,
+            staffAccountService: StaffAccountService,
+            conversionService: ConversionService,
+            localizationService: LocalizationService, toastr: ToastrService) => {
+            underTest = new UpdateTotalPriceComponent(campaignService, countryService, momentService,
+                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, toastr);
+        }));
 
     it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV', () => {
         //Given
         const event = [
             {
-                name : 'fileName',
-                type : 'text/html',
-                size : 100
+                name: 'fileName',
+                type: 'text/html',
+                size: 100
             }
         ];
-        spyOn( underTest, 'showError' ).and.stub();
-        spyOn( underTest, 'clearFile' ).and.stub();
+        spyOn(underTest, 'showError').and.stub();
+        spyOn(underTest, 'clearFile').and.stub();
+
         //When
         underTest.getFileInfo(event, 'drop');
 
         //Then
-        expect( underTest.showError ).toHaveBeenCalled();
-        expect( underTest.clearFile ).toHaveBeenCalled();
+        expect(underTest.showError).toHaveBeenCalled();
+        expect(underTest.clearFile).toHaveBeenCalled();
 
     })
     it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV and input type is change', () => {
         //Given
         const event = {
-            target : {
-                files : [
+            target: {
+                files: [
                     {
-                        name : 'fileName',
-                        type : 'text/html',
-                        size : 100
+                        name: 'fileName',
+                        type: 'text/html',
+                        size: 100
                     }
                 ]
-        }};
+            }
+        };
 
 
-        spyOn( underTest, 'showError' ).and.stub();
-        spyOn( underTest, 'clearFile' ).and.stub();
+        spyOn(underTest, 'showError').and.stub();
+        spyOn(underTest, 'clearFile').and.stub();
+
         //When
         underTest.getFileInfo(event, 'change');
 
         //Then
-        expect( underTest.showError ).toHaveBeenCalled();
-        expect( underTest.clearFile ).toHaveBeenCalled();
+        expect(underTest.showError).toHaveBeenCalled();
+        expect(underTest.clearFile).toHaveBeenCalled();
 
     })
     it('Method getFileInfo should return correct data WHEN file type is CSV and input type is change',
         () => {
-        //Given
-        const event = {
-            target : {
-                files : [
-                    {
-                        name : 'fileName',
-                        type : 'text/csv',
-                        size : 100
-                    }
-                ]
-            }};
-        //When
-        underTest.getFileInfo(event, 'change');
+            //Given
+            const event = {
+                target: {
+                    files: [
+                        {
+                            name: 'fileName',
+                            type: 'text/csv',
+                            size: 100
+                        }
+                    ]
+                }
+            };
 
+            //When
+            underTest.getFileInfo(event, 'change');
 
-         //Then
+            //Then
             expect(underTest.progress).toBe(-1);
             expect(underTest.file.name).toBe('fileName');
             expect(underTest.file.size).toBe(100);
 
-    })
+        })
     it('Method getFileInfo should be return correct data WHEN file type is CSV', () => {
         //Given
         const event = [
             {
-                name : 'fileName',
-                type : 'text/csv',
-                size : 100
+                name: 'fileName',
+                type: 'text/csv',
+                size: 100
             }
         ];
+
         //When
         underTest.getFileInfo(event, 'drop');
 
@@ -191,7 +191,7 @@ describe( 'UpdateTotalPriceComponent Test', () => {
         underTest.showError('error');
 
         //Then
-        expect(underTest.showError ).toHaveBeenCalled();
+        expect(underTest.showError).toHaveBeenCalled();
     })
 
     it('Method upload should be call updateTotalPrice method when upload file success', () => {
@@ -213,7 +213,7 @@ describe( 'UpdateTotalPriceComponent Test', () => {
         //Given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
-        spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(throwError( 'error' ));
+        spyOn(mockConversionService, 'updateTotalPrice').and.returnValue(throwError('error'));
         spyOn(underTest, 'showError').and.stub();
         spyOn(underTest, 'clearFile').and.stub();
 

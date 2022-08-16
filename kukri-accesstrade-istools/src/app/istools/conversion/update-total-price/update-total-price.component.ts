@@ -51,15 +51,18 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       staffAccountService
     );
   }
+
   clearFile() {
     this.file = null;
   }
+
   showError(msg: string) {
     this.toaster.error(msg, "", {
       timeOut: 3000,
       positionClass: "toast-top-center",
     });
   }
+
   showSuccess(msg: string) {
     this.toaster.success(msg, "", {
       timeOut: 3000,
@@ -68,19 +71,16 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
 
   getFileInfo(event: any, type: string) {
-    console.log('event----------', event);
     this.file = type === "drop" ? event[0] : event.target.files[0];
     if (this.file.type !== "text/csv") {
       this.showError("Please choose csv file format");
       this.clearFile();
     } else {
-      // this.file = type === "drop" ? event[0] : event.target.files[0];
       this.progress = -1;
       this.fileName = this.file.name;
       this.fileSize = this.file.size;
     }
   }
-  
 
   upload(): void {
     this.conditions.uploadedFile = this.file;
@@ -114,6 +114,5 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
 
   ngOnInit() { }
-
-
+  
 }
