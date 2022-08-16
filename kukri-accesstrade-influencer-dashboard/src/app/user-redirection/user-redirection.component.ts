@@ -4,7 +4,8 @@ import { ActivatedRoute } from "@angular/router";
 
 @Component({
   selector: 'app-user-redirection',
-  templateUrl: './user-redirection.component.html'
+  templateUrl: './user-redirection.component.html',
+  styleUrls: ['./user-redirection.component.css']
 })
 export class UserRedirectionComponent implements OnInit {
 

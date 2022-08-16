@@ -66,6 +66,23 @@ export class SignInComponent extends BaseComponent implements OnInit {
         );
     }
 
+    ngAfterContentInit() {
+        if ( this.isInApp() ) {
+            this.redirectWithQueryParams( '/user-redirection' );
+        }
+    }
+
+    isInApp(): boolean {
+        const userAgent = window.navigator.userAgent;
+        const rules = [
+            'WebView',
+            '(iPhone|iPod|iPad)(?!.*Safari\/)',
+            'Android.*(wv|\.0\.0\.0)',
+        ];
+        const regex = new RegExp(`(${rules.join('|')})`, 'ig');
+        return Boolean(userAgent.match(regex));
+    }
+
     saveCountryCode( selectedCountryCode: string ) {
         localStorage.setItem( localStorageName.countryCode, selectedCountryCode );
         this.jwtService.setTimestampApiPath( selectedCountryCode );
@@ -170,7 +187,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     completeSignInAction = () => {
         this.hideLoader();
         this.router.navigate( ['/dashboard'] );
-    }
+    };
 
     getMiddleNameFromName(): string {
         return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();

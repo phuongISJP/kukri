@@ -169,13 +169,14 @@ describe( 'SignInComponent Test', () => {
 
     it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
         // given
-        const socialUser = null;
+        underTest.socialUser = null;
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve( socialUser ) );
+        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.reject("failed") );
         spyOn( underTest, 'createUser' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
 
         // when
         underTest.signIn();
@@ -190,6 +191,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
+        expect( underTest.redirectWithQueryParams ).toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {

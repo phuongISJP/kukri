@@ -33,28 +33,6 @@ export class AppComponent {
 
     ngAfterContentInit() {
         this.localStorageService.setBooleanItem( localStorageName.isAppRunning, true );
-        if ( this.isInApp() ) {
-            this.redirectWithQueryParams( '/user-redirection' );
-        }
-    }
-
-    redirectWithQueryParams( targetPath: string ) {
-        this.router.navigate( [targetPath], {
-            relativeTo: this.activatedRoute,
-            queryParams: this.activatedRoute.snapshot.queryParams,
-            queryParamsHandling: 'merge',
-        } );
-    }
-
-    isInApp(): boolean {
-        const userAgent = window.navigator.userAgent;
-        const rules = [
-          'WebView',
-          '(iPhone|iPod|iPad)(?!.*Safari\/)',
-          'Android.*(wv|\.0\.0\.0)',
-        ];
-        const regex = new RegExp(`(${rules.join('|')})`, 'ig');
-        return Boolean(userAgent.match(regex));
     }
 
     insertScriptForGoogleTagMamager() {
