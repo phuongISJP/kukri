@@ -44,9 +44,17 @@ export class SingleSignOnComponent {
                 },
                 error => {
                     console.log( 'Error occurs while single sign on: ' + error );
-                    this.router.navigate( ['/user-redirection'] );
+                    this.redirectWithQueryParams( '/user-redirection' );
                 }
         );
+    }
+
+    redirectWithQueryParams( targetPath: string ) {
+        this.router.navigate( [targetPath], {
+            relativeTo: this.activatedRoute,
+            queryParams: this.activatedRoute.snapshot.queryParams,
+            queryParamsHandling: 'merge',
+        } );
     }
 
     createUser( socialNetworkId: string ): InfluencerUser {
