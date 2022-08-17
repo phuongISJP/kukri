@@ -673,41 +673,6 @@ a {
     display: block;
 }
 
-
-
-
-
-/*Direction */
-.direction-cont {
-    height: calc(100vh);
-}
-.direction-cont .at-logo {
-    width: 13rem;
-}
-.direction-cont .hatory {
-    width: 100%;
-    max-width: 18rem;
-}
-.direction-cont .inner {
-    top: 50%;
-    left: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    -moz-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    -o-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-}
-.direction-cont input {
-    background-color: transparent!important;
-    outline: none!important;
-    border: none!important;
-    -webkit-box-shadow: none!important;
-    -moz-box-shadow: none!important;
-    box-shadow: none!important;
-}
-
-
-
 /*404*/
 .no-page-cont {
     height: calc(100vh);

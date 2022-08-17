@@ -134,4 +134,15 @@ export class StringService {
     endsWith(str: string, suffix: string): boolean  {
         return str.indexOf(suffix, str.length - suffix.length) >= 0;
     };
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    public static encodeURICustom( str: string ) {
+        return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function ( c ) {
+            return '%' + c.charCodeAt( 0 ).toString( 16 );
+        } );
+    }
 }
