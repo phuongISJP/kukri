@@ -341,7 +341,7 @@
   "WHT":"ภาษีหัก ณ. ที่จ่าย",
   "VAT":"ภาษีมูลค่าเพิ่ม",
   "Invoice Number":"เลขที่ใบแจ้งหนี้",
-  "Available Payments to Withdraw":"การชำระเงินที่สามารถถอนได้",
+  "Reward to Be Paid":"ค่าคอมมิชชั่นที่จะได้รับ",
   "Minimum Payment Amount":"จำนวนเงินที่ชำระขั้นต่ำ",
   "PROCESS STAGES":"ขั้นตอนกระบวนการ",
   "Reward Pending for Approval":"ยอดเงินรอการอนุมัติ",

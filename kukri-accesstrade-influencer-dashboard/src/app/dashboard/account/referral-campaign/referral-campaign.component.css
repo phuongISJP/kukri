@@ -1,0 +1,182 @@
+.referral-campaign-wrapper {
+    font-family: 'Roboto Roboto-regular';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+    position: relative;
+}
+
+.header > .referral-title-styles {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    margin: 0;
+}
+
+.header > .fa.fa-times {
+    padding-right: 10px;
+    font-size: 18px;
+}
+
+.header {
+    font-family: 'Lato-regular';
+    padding: 7px 15px 7px 0;
+    border-bottom: 1px solid #efefef;
+    position: fixed;
+    top: 0;
+    background: #fff;
+    display: block;
+    width: calc(100% - 10px);
+    max-width: 640px;
+    z-index: 1;
+}
+
+.media-selector {
+    width: 95%;
+}
+
+.card-body {
+    padding-top: 63px;
+    position: relative;
+    padding-bottom: 0;
+}
+
+.campaign-banner-title {
+    margin-bottom: 15px;
+    display: flex;
+}
+
+.campaign-banner-title .campaign-logo-wrapper {
+    border-radius: 50%;
+    border: 1px solid #ced4da;
+    margin-right: 10px;
+    padding: 12px 5px;
+    display: inline-block;
+    width: 62px;
+    height: 60px;
+    flex: 0 0 auto;
+}
+
+.campaign-banner-title .campaign-logo {
+    width: 100%;
+}
+
+.campaign-name {
+    font-family: 'Lato-regular';
+    font-style: normal;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 24px;
+    padding-top: 15px;
+}
+
+.success-message {
+    position: fixed;
+    cursor: pointer;
+    top: 80px;
+    border-radius: 5px;
+    background: #cec;
+    padding: 8px 10px 4px 10px;
+    z-index: 99;
+    color: #363;
+    font-size: 18px;
+    width: calc(100% - 70px);
+    max-width: 600px;
+}
+
+.campaign-content {
+    position: relative;
+}
+
+.separate-part {
+    border-bottom: 1px solid #ced4da;
+    padding-top: 10px;
+    background: #fff;
+    position: relative;
+}
+
+.expand {
+    height: 100%;
+    max-height: none;
+}
+
+.show-more-less {
+    color: #ef6507;
+    cursor: pointer;
+    bottom: 0;
+    background: #fff;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.campaign-reward {
+    padding-top: 20px;
+    display: block;
+    background: #fff;
+    position: relative;
+    padding-bottom: 115px;
+}
+
+.reward-details-label {
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+    height: 20px;
+}
+
+.pd20 {
+    padding: 20px 0;
+}
+
+.pre-wrapped {
+    white-space: normal;
+    word-break: keep-all
+}
+
+.referral-footer {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    max-width: 640px;
+    padding: 10px;
+    border-top: 1px solid #ced4da;
+    background: #fff;
+}
+
+.fa-link {
+    position: absolute;
+    left: 22px;
+    top: 22px;
+    font-size: 14px;
+    color: #a9b4bf;
+}
+
+.referral-link {
+    padding-left: 35px;
+    color: #6C757D;
+}
+
+.roboto-font {
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.reward-list {
+    left: 10px;
+    overflow: hidden;
+    padding: 0;
+    background-color: inherit;
+    border: none;
+    margin: 0;
+}
+
+.text-font-normal {
+    font-family: Roboto,"Helvetica Neue",sans-serif;
+    font-weight: normal;
+    font-size: 16px;
+    line-height: 20px;
+}

@@ -4,8 +4,8 @@ import { SocialMediaAccountsModule } from "../social-media-accounts/social-media
 import { AccountInfoModule } from "./account-info/account-info.module";
 import { AccountProfileModule } from "./account-profile/account-profile.module";
 import { AccountComponent } from "./account.component";
-import { AccountEditComponent } from './account-edit/account-edit.component';
 import { AccountEditModule } from "./account-edit/account-edit.module";
+import { ReferralCampaignModule } from "./referral-campaign/referral-campaign.module";
 
 @NgModule( {
     imports: [
@@ -13,7 +13,8 @@ import { AccountEditModule } from "./account-edit/account-edit.module";
         AccountInfoModule,
         AccountProfileModule,
         AccountEditModule,
-        SocialMediaAccountsModule
+        SocialMediaAccountsModule,
+        ReferralCampaignModule
     ],
     declarations: [AccountComponent],
     exports: [AccountComponent]

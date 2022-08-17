@@ -5,6 +5,7 @@ import { SocialMediaAccountsRoutes } from "../social-media-accounts/social-media
 import { AccountComponent } from "./account.component";
 import { AccountProfileComponent } from './account-profile/account-profile.component';
 import { AccountEditComponent } from './account-edit/account-edit.component';
+import { ReferralCampaignRoutes } from "./referral-campaign/referral-campaign.routes";
 
 export const AccountRoutes: Routes = [
     {
@@ -29,7 +30,8 @@ export const AccountRoutes: Routes = [
                 data:{ animation: 'editProfile'}
             },
             ...SocialMediaAccountsRoutes,
-            ...BankAccountRoutes
+            ...BankAccountRoutes,
+            ...ReferralCampaignRoutes
         ]
     }
 ];

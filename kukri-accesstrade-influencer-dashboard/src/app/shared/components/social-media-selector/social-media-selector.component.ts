@@ -14,6 +14,7 @@ export class SocialMediaSelectorComponent implements OnInit {
     sites: Map<string, Site[]> = new Map();
     selectedSite: Site;
     @Input() haveAllSelector: boolean = false;
+    @Input() shouldShowOverlay: boolean = true;
     @Input() defaultSiteId: string;
     @Output() onItemChanged: EventEmitter<Site> = new EventEmitter<Site>();
 
