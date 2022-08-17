@@ -1,5 +1,7 @@
-#update-total-price {
+    #update-total-price {
+
     .panel-body {
+
         .drag-drop-area {
             border: 2px dashed #E2E2E2;
             border-radius: 2px;
@@ -51,12 +53,14 @@
             margin-top: 16px;
             transition: all 1s ease-in-out;
             animation: fadeInDown 1s ease-in-out;
+
             .close-icon {
                 right: 16px;
                 top: 16px;
                 position: absolute;
                 cursor: pointer;
             }
+
             .file-icon {
                 width: 45px;
                 height: auto;
@@ -87,9 +91,7 @@
                     color: #777777
                 }
             }
-
         }
-
 
         .button-upload {
             display: flex;
@@ -102,7 +104,6 @@
                 margin-top: 20px;
             }
         }
-
     }
 
     .dl-link {
@@ -113,5 +114,4 @@
         color: #EF6507;
         margin-top: 16px;
     }
-
 }

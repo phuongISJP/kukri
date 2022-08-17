@@ -2,6 +2,7 @@ import {
   HttpErrorResponse,
   HttpEvent,
   HttpEventType,
+  HttpResponse,
 } from "@angular/common/http";
 import { Component } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
@@ -15,6 +16,7 @@ import {
   MonthlyClosureService,
   PermissionService,
   StaffAccountService,
+  updateTotalPriceMessages,
 } from "../../../shared";
 import { BaseUpdateComponent } from "../base-update.component";
 
@@ -24,8 +26,9 @@ import { BaseUpdateComponent } from "../base-update.component";
   templateUrl: "./update-total-price.component.html",
   styleUrls: ["./update-total-price.component.scss"],
 })
+
 export class UpdateTotalPriceComponent extends BaseUpdateComponent {
-  file: File;
+  file: File
   progress: number;
   fileName: string;
   fileSize: number;
@@ -53,7 +56,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
 
   clearFile() {
-    this.file = null;
+    this.file = null
   }
 
   showError(msg: string) {
@@ -70,15 +73,17 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     });
   }
 
-  getFileInfo(event: any, type: string) {
-    this.file = type === "drop" ? event[0] : event.target.files[0];
-    if (this.file.type !== "text/csv") {
-      this.showError("Please choose csv file format");
-      this.clearFile();
-    } else {
-      this.progress = -1;
-      this.fileName = this.file.name;
-      this.fileSize = this.file.size;
+  getFileInfo(event: any) {
+    if(event) {
+      this.file = event[0]
+      if (this.file.type !== "text/csv") {
+        this.showError("Please choose csv file format");
+        this.clearFile();
+      } else {
+        this.progress = -1;
+        this.fileName = this.file.name;
+        this.fileSize = this.file.size;
+      }
     }
   }
 
@@ -95,18 +100,18 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
             setTimeout(() => {
               this.progress = 0;
               this.clearFile();
-              this.showSuccess("File uploaded successfully!");
+              this.showSuccess(updateTotalPriceMessages.updateTotalPriceSuccessMessage);
             }, 1000);
         }
       },
-      (error: HttpErrorResponse) => {
+      error => {
         this.clearFile();
         switch (error.status) {
           case 400:
-            this.showError(error.message);
+            this.showError(error.error.errorMessage);
             break;
           default:
-            this.showError("Update failed: Nothing has been updated");
+            this.showError(updateTotalPriceMessages.updateTotalPriceFailMessage);
             break;
         }
       }

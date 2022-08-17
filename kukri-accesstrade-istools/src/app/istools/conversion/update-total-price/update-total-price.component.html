@@ -6,13 +6,13 @@
         <div class="panel-body">
             <hr>
             <form>
-                <div (fileDropped)="getFileInfo($event, 'drop')" appDragDropFileUpload class="drag-drop-area">
+                <div (fileDropped)="getFileInfo($event)" appDragDropFileUpload class="drag-drop-area">
                     <img *ngIf="!uploading" class="icon-upload" src="/assets/images/icon_upload.svg" alt="upload icon" />
                     <img *ngIf="uploading" class="icon-upload" src="/assets/images/icon_uploading.svg" alt="upload icon" />
                     <p *ngIf="!uploading">Drag and drop file here or</p>
                     <p *ngIf="uploading">Uploading...</p>
                     <button type="button" (click)="fileInput.click()" class="browse-btn">Browse</button>
-                    <input #fileInput (change)="getFileInfo($event,  'change')"
+                    <input #fileInput (change)="getFileInfo($event.target.files)"
                            accept=".csv"
                            id="csvFile"
                            name="csvFile"

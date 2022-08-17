@@ -359,15 +359,14 @@ describe( 'ApiService Test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
-    it( 'Method putDataDragDrop SHOULD return correct data WHEN error occurs', () => {
+    it('Method putDataDragDrop SHOULD return correct data WHEN error occurs', () => {
         // given
         const path = '/path';
-        const formData =  new FormData();
+        const formData = new FormData();
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
-        const responseMock: HttpResponse<any> = new HttpResponse( { body: formData, status: 200 });
-        spyOn( mockJwtService, 'generateOptionsDragDrop' ).and.returnValue( of( requestOptions ) );
-        spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
-        spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
+        spyOn(mockJwtService, 'generateOptionsDragDrop').and.returnValue(of(requestOptions));
+        spyOn(http, 'put').and.returnValue(throwError(''));
+        spyOn(underTest, 'handleError').and.returnValue(of('error'));
 
         // when
         underTest.putDataDragDrop( path, formData ).subscribe(
@@ -375,8 +374,9 @@ describe( 'ApiService Test', () => {
         );
 
         // then
-        expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', formData, requestOptions );
-        expect( underTest.handleError ).toHaveBeenCalled();
+        expect(http.put).toHaveBeenCalledWith('http://localhost:8338/path', formData, requestOptions);
+        expect(underTest.handleError).toHaveBeenCalled();
+
     });
 
 

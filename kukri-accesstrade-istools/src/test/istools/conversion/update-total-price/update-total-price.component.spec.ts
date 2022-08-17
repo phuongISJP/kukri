@@ -94,63 +94,14 @@ describe('UpdateTotalPriceComponent Test', () => {
         spyOn(underTest, 'clearFile').and.stub();
 
         //When
-        underTest.getFileInfo(event, 'drop');
+        underTest.getFileInfo(event);
 
         //Then
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
 
     })
-    it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV and input type is change', () => {
-        //Given
-        const event = {
-            target: {
-                files: [
-                    {
-                        name: 'fileName',
-                        type: 'text/html',
-                        size: 100
-                    }
-                ]
-            }
-        };
-
-
-        spyOn(underTest, 'showError').and.stub();
-        spyOn(underTest, 'clearFile').and.stub();
-
-        //When
-        underTest.getFileInfo(event, 'change');
-
-        //Then
-        expect(underTest.showError).toHaveBeenCalled();
-        expect(underTest.clearFile).toHaveBeenCalled();
-
-    })
-    it('Method getFileInfo should return correct data WHEN file type is CSV and input type is change',
-        () => {
-            //Given
-            const event = {
-                target: {
-                    files: [
-                        {
-                            name: 'fileName',
-                            type: 'text/csv',
-                            size: 100
-                        }
-                    ]
-                }
-            };
-
-            //When
-            underTest.getFileInfo(event, 'change');
-
-            //Then
-            expect(underTest.progress).toBe(-1);
-            expect(underTest.file.name).toBe('fileName');
-            expect(underTest.file.size).toBe(100);
-
-        })
+    
     it('Method getFileInfo should be return correct data WHEN file type is CSV', () => {
         //Given
         const event = [
@@ -162,7 +113,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         ];
 
         //When
-        underTest.getFileInfo(event, 'drop');
+        underTest.getFileInfo(event);
 
         //Then
         expect(underTest.progress).toBe(-1);
@@ -170,9 +121,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.file.size).toBe(100);
 
     })
-
-
-
+    
     it('Method showSuccess should be call when upload file success', () => {
         //Given
         spyOn(underTest, 'showSuccess').and.stub();
