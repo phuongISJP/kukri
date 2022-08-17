@@ -58,3 +58,36 @@ button, input {
 .gap-8 {
   gap: 8px;
 }
+.last-report {
+  .dropdown.dropdown-masked>.dropdown-menu .inner {
+    margin-left: 15px;
+    margin-right: 15px;
+    margin-top: 8px;
+  }
+
+  .custom-search-cont {
+    margin: 8px 15px
+  }
+}
+
+.form-control {
+
+  &[name="query"],
+  &[name="searchResult"],
+  &[name="searchResultBrand"] {
+    border: none;
+    position: absolute;
+    left: 0px;
+    border-radius: 20px;
+    background: transparent;
+  }
+
+  padding-left: 0.75rem !important;
+}
+
+.reward-report {
+  .dropdown.dropdown-masked>.overlay {
+    background: #f6f6f9!important;
+
+  }
+}
