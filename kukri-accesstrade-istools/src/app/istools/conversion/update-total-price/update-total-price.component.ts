@@ -4,6 +4,7 @@ import {
 } from "@angular/common/http";
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
+import { HttpCancelService } from "src/app/shared/services/common/httpcancel.service";
 
 import {
   CampaignService,
@@ -38,7 +39,8 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     protected staffAccountService: StaffAccountService,
     private conversionService: ConversionService,
     protected localizationService: LocalizationService,
-    private toaster: ToastrService
+    private toaster: ToastrService,
+    private httpCancelService: HttpCancelService,
   ) {
     super(
       campaignService,
@@ -57,6 +59,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
     this.file=null
     this.uploading= false
     this.progress=-1
+    this.httpCancelService.cancelPendingRequests();
   }
   
   showError(msg: string) {
@@ -86,7 +89,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       }
     }
   }
-
+  
   upload(): void {
     this.conditions.uploadedFile = this.file;
     this.conversionService.updateTotalPrice(this.conditions).subscribe(

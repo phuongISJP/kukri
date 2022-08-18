@@ -3,6 +3,7 @@ import { ApiService, StringService, JwtService, FileService } from '../../../../
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
+import { HttpCancelService } from 'src/app/shared/services/common/httpcancel.service';
 
 export class MockJwtService {
     generateRequestOptions(): Observable<any> { return null; };
@@ -33,6 +34,7 @@ describe( 'ApiService Test', () => {
     let http: HttpClient;
     const mockRouter = new MockRouter();
     let baseUrl = 'http://localhost:8338';
+    let mockHttpCancelService: HttpCancelService
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -40,7 +42,9 @@ describe( 'ApiService Test', () => {
                 { provide: HttpClient, useValue: new MockHttp() },
                 StringService,
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: Router, useValue: mockRouter }]
+                { provide: Router, useValue: mockRouter },
+                { provide: HttpCancelService, useValue: mockHttpCancelService },
+            ]
         });
     });
 

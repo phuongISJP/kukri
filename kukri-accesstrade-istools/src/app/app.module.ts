@@ -15,6 +15,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { AppComponent } from './app.component';
 import { MatDialogModule } from '@angular/material';
 import { ToastrModule } from 'ngx-toastr';
+import { HttpCancelService } from './shared/services/common/httpcancel.service';
 
 @NgModule({
   declarations: [AppComponent],
@@ -52,6 +53,7 @@ import { ToastrModule } from 'ngx-toastr';
     TranslateService,
     LocalizationService,
     LocalStorageService,
+    HttpCancelService
   ],
   bootstrap: [AppComponent],
 })

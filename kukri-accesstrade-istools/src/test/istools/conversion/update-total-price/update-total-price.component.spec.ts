@@ -12,6 +12,7 @@ import {
 } from '../../../../app';
 import { UpdateTotalPriceComponent } from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
 import { ToastrService } from 'ngx-toastr';
+import { HttpCancelService } from 'src/app/shared/services/common/httpcancel.service';
 
 class MockCampaignService {
 }
@@ -34,6 +35,8 @@ class MockPermissionService { }
 
 class MockStaffAccountService { }
 
+class MockHttpCancelService { }
+
 describe('UpdateTotalPriceComponent Test', () => {
     let underTest: UpdateTotalPriceComponent;
     const mockCampaignService = new MockCampaignService();
@@ -44,6 +47,7 @@ describe('UpdateTotalPriceComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockHttpCancelService = new MockHttpCancelService();
 
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], { type: 'text/csv' });
@@ -63,12 +67,13 @@ describe('UpdateTotalPriceComponent Test', () => {
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
                 { provide: ConversionService, useValue: mockConversionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: HttpCancelService, useValue: mockHttpCancelService },
             ]
         });
     });
 
     beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
-        PermissionService, StaffAccountService, ConversionService, LocalizationService],
+        PermissionService, StaffAccountService, ConversionService, LocalizationService, HttpCancelService],
         (campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
@@ -76,9 +81,20 @@ describe('UpdateTotalPriceComponent Test', () => {
             permissionService: PermissionService,
             staffAccountService: StaffAccountService,
             conversionService: ConversionService,
-            localizationService: LocalizationService, toastr: ToastrService) => {
-            underTest = new UpdateTotalPriceComponent(campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, toastr);
+            localizationService: LocalizationService,
+            toastr: ToastrService,
+            httpCancelService: HttpCancelService) => {
+            underTest = new UpdateTotalPriceComponent(
+                campaignService,
+                countryService,
+                momentService,
+                monthlyClosureService,
+                permissionService,
+                staffAccountService,
+                conversionService,
+                localizationService,
+                toastr,
+                httpCancelService);
         }));
 
     it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV', () => {

@@ -6,17 +6,18 @@ import {
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
-import { mergeMap, map, catchError } from 'rxjs/operators';
+import { mergeMap, map, catchError, takeUntil } from 'rxjs/operators';
 import { apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
+import { HttpCancelService } from './httpcancel.service';
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) {}
+    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService, private httpCancelService: HttpCancelService ) {}
 
     /**
      * Send request by GET method and parse response to json.
@@ -199,6 +200,7 @@ export class ApiService {
                 return this.http.put(this.getBaseApiUrl() + path,
                     formData,
                     requestOptions).pipe(
+                        takeUntil(this.httpCancelService.onCancelPendingRequests()),
                         map(response => response),
                         catchError(this.handleError)
                     );
