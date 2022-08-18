@@ -1,10 +1,8 @@
 import {
-  HttpErrorResponse,
   HttpEvent,
   HttpEventType,
-  HttpResponse,
 } from "@angular/common/http";
-import { Component } from "@angular/core";
+import { Component, ElementRef, ViewChild } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
 
 import {
@@ -26,6 +24,8 @@ import { BaseUpdateComponent } from "../base-update.component";
   templateUrl: "./update-total-price.component.html",
   styleUrls: ["./update-total-price.component.scss"],
 })
+
+
 
 export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   file: File
@@ -54,11 +54,15 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       staffAccountService
     );
   }
-
+  @ViewChild('fileInput', {static: false})
+  myFileInput: ElementRef;
   clearFile() {
-    this.file = null
+    this.myFileInput.nativeElement.value = '';
+    this.file=null
+    this.uploading= false
+    this.progress=-1
   }
-
+  
   showError(msg: string) {
     this.toaster.error(msg, "", {
       timeOut: 3000,
