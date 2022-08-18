@@ -11,11 +11,14 @@ import { StringService } from "../shared/services/common/string.service";
 export class UserRedirectionComponent implements OnInit {
 
   signInUrl = influencerDashboardUrl + 'sign-in';
+    userAgent: string = "";
 
   constructor( private activatedRoute: ActivatedRoute ) {
   }
 
   ngOnInit() {
+      const userAgent = window.navigator.userAgent;
+      this.userAgent = userAgent;
       let queryParams = this.generateQueryParams();
       let questionMark = queryParams ? "?" : "";
       this.signInUrl = `${this.signInUrl}${questionMark}${queryParams}`;
