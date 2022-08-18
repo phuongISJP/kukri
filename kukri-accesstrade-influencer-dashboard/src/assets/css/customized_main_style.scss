@@ -71,7 +71,6 @@ button, input {
 }
 
 .form-control {
-
   &[name="query"],
   &[name="searchResult"],
   &[name="searchResultBrand"] {
@@ -81,7 +80,6 @@ button, input {
     border-radius: 20px;
     background: transparent;
   }
-
   padding-left: 0.75rem!important;
 }
 
