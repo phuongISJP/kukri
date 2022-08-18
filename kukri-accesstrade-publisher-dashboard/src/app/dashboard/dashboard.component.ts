@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from '../../environments/environment';
 import {
+    accountTypes,
     campaignStatus,
     localStorageName,
     onboardingStatus,
@@ -12,6 +13,7 @@ import {
     AuthService,
     CampaignService,
     CountryService,
+    CryptoService,
     ErrorLogService,
     LocalStorageService,
     PublisherAccountService,
@@ -29,6 +31,9 @@ import { TutorialContainingPageBaseComponent } from "./tutorial-containing-page-
 
 export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
+    private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
+    private aes256SingleSignOnIV: string = 'iv29V5ziYK3FlV1b';
+
     isLoading: boolean;
     isFailed: boolean;
     isReferralMenuEnabled: boolean = false;
@@ -42,6 +47,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     inpageLink: string = '';
     superPointPageLink: string = '';
     isSuperPointEnabled: boolean = false;
+    isInfluencerPublisher: boolean = false;
+    influencerDashboardUrl: string = '';
+    publisherCountryCode: string = '';
+
     constructor(
         private siteService: SiteService,
         private authService: AuthService,
@@ -51,7 +60,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         protected localStorageService: LocalStorageService,
         private referralService: ReferralService,
         private campaignService: CampaignService,
-        private countryService: CountryService) {
+        private countryService: CountryService,
+        private cryptoService: CryptoService) {
         super(localStorageService);
     }
 
@@ -71,6 +81,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.setReferralMenu();
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
+        this.setInfluencerPublisher();
     }
 
     setCurrentSite() {
@@ -145,10 +156,10 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         forkJoin( [ this.publisherAccountService.generateSingleSignOnKey(),
                     this.countryService.getPublisherCountryCode() ] ).subscribe( data => {
             const aes256Secret = data[0];
-            const publisherCountryCode = data[1].toLowerCase();
+            this.publisherCountryCode = data[1].toLowerCase();
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
-            this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${publisherCountryCode}`;
+            this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
         } );
     }
 
@@ -198,5 +209,38 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 this.isSmartLinkTagMenuEnabled = isSmartLinkTagEnabled;
             }
         )
+    }
+
+    setInfluencerPublisher() {
+        this.isLoading = true;
+        this.publisherAccountService.getAccount().subscribe(
+            publisherAccount => {
+                this.isLoading = false;
+                const accountType: string = publisherAccount.accountType;
+                this.isInfluencerPublisher = ( accountTypes.INFLUENCER == accountTypes[ accountType ] );
+                if ( this.isInfluencerPublisher ) {
+                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl( publisherAccount.socialNetworkAccountId );
+                }
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+    }
+
+    generateInfluencerLinkUrl( socialNetworkAccountId: string ): string {
+        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?token=${this.getEncryptSocialNetworkAccountToken(socialNetworkAccountId)}`;
+    }
+
+    getInfluencerDashboardUrl(): string {
+        return env.influencerDashboardUrl;
+    }
+
+    getEncryptSocialNetworkAccountToken( socialNetworkAccountId: string ): string {
+        return encodeURIComponent(this.cryptoService.encryptAES256(
+                `${socialNetworkAccountId}:${this.publisherCountryCode.toUpperCase()}`,
+                this.aes256SingleSignOnKey,
+                this.aes256SingleSignOnIV));
     }
 }

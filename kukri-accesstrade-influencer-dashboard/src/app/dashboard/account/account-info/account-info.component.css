@@ -64,3 +64,12 @@ td {
     font-family: 'Roboto-regular';
     font-style: normal;
 }
+
+.profile-button {
+    display: inline-block;
+    border: 1px solid #cdcdcd;
+    padding: 5px 10px;
+    margin-right: 10px;
+    color: #000;
+    min-width: 125px;
+}

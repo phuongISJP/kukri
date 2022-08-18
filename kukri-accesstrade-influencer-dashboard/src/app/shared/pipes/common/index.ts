@@ -6,3 +6,4 @@ export * from './date-month-year.pipe';
 export * from './date-month-day.pipe';
 export * from './unescape.pipe';
 export * from './reward-boundary.pipe';
+export * from './rewards.pipe';

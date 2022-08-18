@@ -46,7 +46,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
-        private route: ActivatedRoute,
+        private activatedRoute: ActivatedRoute,
         private cryptoService: CryptoService,
         private countryService: CountryService,
         private dialog: MatDialog,
@@ -64,6 +64,19 @@ export class SignInComponent extends BaseComponent implements OnInit {
                 this.setShouldShowCountrySelection();
             }
         );
+        if ( this.isInApp() ) {
+            this.redirectWithQueryParams( '/user-redirection' );
+        }
+    }
+
+    isInApp(): boolean {
+        const userAgent = window.navigator.userAgent;
+        const rules = [
+            'WebView',
+            '(iPhone|iPod|iPad)(?!.*Safari\/)'
+        ];
+        const regex = new RegExp(`(${rules.join('|')})`, 'ig');
+        return Boolean(userAgent.match(regex));
     }
 
     saveCountryCode( selectedCountryCode: string ) {
@@ -81,6 +94,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
                     success => {
                         this.photoUrl = socialUser.photoUrl;
                         this.jwtService.loadAuthInfo();
+                        this.saveSingleSignOn();
                         this.completeSignInAction ();
                     },
                     error => {
@@ -96,9 +110,17 @@ export class SignInComponent extends BaseComponent implements OnInit {
             error => {
                 console.log( 'Error occurs while logging in: ' + error );
                 this.hideLoader();
-                this.router.navigate( ['/user-redirection'] );
+                this.redirectWithQueryParams('/user-redirection');
             }
         );
+    }
+
+    redirectWithQueryParams( targetPath: string ) {
+        this.router.navigate( [targetPath], {
+            relativeTo: this.activatedRoute,
+            queryParams: this.activatedRoute.snapshot.queryParams,
+            queryParamsHandling: 'merge',
+        } );
     }
 
     signOut() {
@@ -113,6 +135,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         } );
         this.accessTradeAuthService.signOut();
+        this.saveSingleSignOn();
     }
 
     createUser(): InfluencerUser {
@@ -147,11 +170,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     getUtmParameters(): Map<string, string> {
         let parameters = new Map();
-        parameters.set(utmSource, this.route.snapshot.queryParams[ utmSource ]);
-        parameters.set(utmMedium, this.route.snapshot.queryParams[ utmMedium ]);
-        parameters.set(utmContent, this.route.snapshot.queryParams[ utmContent ]);
-        parameters.set(utmCampaign, this.route.snapshot.queryParams[ utmCampaign ]);
-        parameters.set(utmTerm, this.route.snapshot.queryParams[ utmTerm ]);
+        parameters.set(utmSource, this.activatedRoute.snapshot.queryParams[ utmSource ]);
+        parameters.set(utmMedium, this.activatedRoute.snapshot.queryParams[ utmMedium ]);
+        parameters.set(utmContent, this.activatedRoute.snapshot.queryParams[ utmContent ]);
+        parameters.set(utmCampaign, this.activatedRoute.snapshot.queryParams[ utmCampaign ]);
+        parameters.set(utmTerm, this.activatedRoute.snapshot.queryParams[ utmTerm ]);
         return parameters;
     }
 
@@ -160,7 +183,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     completeSignInAction = () => {
         this.hideLoader();
         this.router.navigate( ['/dashboard'] );
-    }
+    };
 
     getMiddleNameFromName(): string {
         return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
@@ -182,11 +205,11 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     getParameter( parameterName: string ): string {
-        return this.route.snapshot.queryParams[parameterName];
+        return this.activatedRoute.snapshot.queryParams[parameterName];
     }
 
     setCountryCodeByParameter() {
-        this.route.queryParams.subscribe( param => {
+        this.activatedRoute.queryParams.subscribe( param => {
             if ( param.country ) {
                 const countryCodeParameter = param.country.toUpperCase();
                 this.selectedCountry.code = this.countries
@@ -238,5 +261,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     setLanguageByCountryCode( countryCode: string ) {
         this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
+    }
+
+    saveSingleSignOn() {
+        localStorage.setItem( localStorageName.isSingleSignOn, '' );
     }
 }

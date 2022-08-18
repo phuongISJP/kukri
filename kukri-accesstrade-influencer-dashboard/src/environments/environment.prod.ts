@@ -24,4 +24,7 @@ export module env {
         EN : "No.1 Affiliate Marketing Platform in Japan and South East Asia"
     };
     export const superPointPageLink = "https://superpoint.accesstrade.global/autologin.php?secret=";
+    export const inpageLink = "https://inpage.es/autologin.php?secret=";
+
+    export const influencerDashboardUrl = "https://influencer.accesstrade.global";
 }
