@@ -17,15 +17,11 @@ import {
   updateTotalPriceMessages,
 } from "../../../shared";
 import { BaseUpdateComponent } from "../base-update.component";
-
-
 @Component({
   selector: "app-update-total-price",
   templateUrl: "./update-total-price.component.html",
   styleUrls: ["./update-total-price.component.scss"],
 })
-
-
 
 export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   file: File
