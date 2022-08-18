@@ -1,5 +1,5 @@
 <!-- header start -->
-<header class="max-mob-size m-auto h-100 reward-report">
+<header class="max-mob-size m-auto reward-report">
   <div class="header w-100 align-items-center d-flex mt-3">
     <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
         {{"Rewards" | translate}}
@@ -35,34 +35,31 @@
   <table class="table table-bordernone mb-0 text-center">
     <thead>
       <tr>
-        <th class="date-column text-left">{{"Date" |
-          translate}}</th>
-        <th class="text-left">{{"Transaction ID" |
-          translate}}</th>
-        <th class="reward-column text-right">{{"Reward" |
-          translate}}</th>
+        <th class="date-column text-left">{{"Date" | translate}}</th>
+        <th class="text-left">{{"Transaction ID" | translate}}</th>
+        <th class="reward-column text-right">{{"Reward" | translate}}</th>
       </tr>
     </thead>
   </table>
 </header>
-<div class="report-side-form detail-report-pd reward-report" infinite-scroll (scrolled)="onScrollDown()"
-  [scrollWindow]="false">
+<div class="max-mob-size m-auto report-side-form detail-report-pd reward-report" infinite-scroll (scrolled)="onScrollDown()"
+     [scrollWindow]="false">
   <div class="col-md-12 xl-100 background-white">
     <div class="card o-hidden widget-cards">
       <div class="card-body card-body-reward">
         <div class="user-status table-responsive latest-order-table">
           <table class="table mb-0 text-center">
             <tbody>
-              <tr *ngFor="let rewardReport of rewardReports" (click)="moveToDetailPage(rewardReport)">
-                <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
-                <td class="text-left">{{rewardReport.transactionId}}</td>
-                <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
-                    {{rewardReport.reward | price:countryCode}}<br>{{rewardReport.status | lowercase}}
-                </td>
-              </tr>
-              <tr *ngIf="rewardReports.length == 0">
-                <td class="py-1">{{'No rewards data available at the moment' | translate}}</td>
-              </tr>
+            <tr *ngFor="let rewardReport of rewardReports" (click)="moveToDetailPage(rewardReport)">
+              <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
+              <td class="text-left">{{rewardReport.transactionId}}</td>
+              <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
+                {{rewardReport.reward | price:countryCode}}<br>{{rewardReport.status | lowercase}}
+              </td>
+            </tr>
+            <tr *ngIf="rewardReports.length == 0">
+              <td class="py-1">{{'No rewards data available at the moment' | translate}}</td>
+            </tr>
             </tbody>
           </table>
         </div>
