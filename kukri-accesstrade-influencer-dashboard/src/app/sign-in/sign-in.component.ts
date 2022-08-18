@@ -71,6 +71,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     isInApp(): boolean {
         const userAgent = window.navigator.userAgent;
+        alert(userAgent);
         const rules = [
             'WebView',
             '(iPhone|iPod|iPad)(?!.*Safari\/)'
