@@ -76,7 +76,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         const rules = [
             'WebView',
             '(iPhone|iPod|iPad)(?!.*Safari\/)',
-            '(\[FB)'
+            '(\\[FB)'
         ];
         const regex = new RegExp(`(${rules.join('|')})`, 'ig');
         return Boolean(userAgent.match(regex));
