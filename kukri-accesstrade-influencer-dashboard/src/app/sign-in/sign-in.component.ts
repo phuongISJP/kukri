@@ -42,6 +42,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
+    userAgent = "";
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
@@ -71,10 +72,12 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     isInApp(): boolean {
         const userAgent = window.navigator.userAgent;
+        this.userAgent = userAgent;
         const rules = [
             'WebView',
             '(iPhone|iPod|iPad)(?!.*Safari\/)',
-            '(\\[FB)'
+            '(\\[FB)',
+            '(Line|Instagram)'
         ];
         const regex = new RegExp(`(${rules.join('|')})`, 'ig');
         return Boolean(userAgent.match(regex));
