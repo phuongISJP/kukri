@@ -182,8 +182,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
         return parameters;
     }
 
-
-
     completeSignInAction = () => {
         this.hideLoader();
         this.router.navigate( ['/dashboard'] );
