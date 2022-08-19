@@ -74,7 +74,9 @@ export class SignInComponent extends BaseComponent implements OnInit {
         const rules = [
             'WebView',
             '(iPhone|iPod|iPad)(?!.*Safari\/)',
-            '(\\[FB)'
+            '(\\[FB)',
+            '(Line|Instagram|TikTok|BytedanceWebview)',
+            '(Version\\/4.0)'
         ];
         const regex = new RegExp(`(${rules.join('|')})`, 'ig');
         return Boolean(userAgent.match(regex));
@@ -178,8 +180,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
         parameters.set(utmTerm, this.activatedRoute.snapshot.queryParams[ utmTerm ]);
         return parameters;
     }
-
-    
 
     completeSignInAction = () => {
         this.hideLoader();
