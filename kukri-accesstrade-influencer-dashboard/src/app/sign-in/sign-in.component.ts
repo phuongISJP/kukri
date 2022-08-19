@@ -72,13 +72,12 @@ export class SignInComponent extends BaseComponent implements OnInit {
 
     isInApp(): boolean {
         const userAgent = window.navigator.userAgent;
-        this.userAgent = userAgent;
         const rules = [
             'WebView',
             '(iPhone|iPod|iPad)(?!.*Safari\/)',
             '(\\[FB)',
-            '(Line|Instagram|TikTok)',
-            '(Version\\/4.0)',
+            '(Line|Instagram|TikTok|BytedanceWebview)',
+            '(Version\\/4.0)'
         ];
         const regex = new RegExp(`(${rules.join('|')})`, 'ig');
         return Boolean(userAgent.match(regex));
