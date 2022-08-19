@@ -12,7 +12,7 @@ import {
 } from '../../../../app';
 import { UpdateTotalPriceComponent } from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
 import { ToastrService } from 'ngx-toastr';
-import { HttpCancelService } from 'src/app/shared/services/common/httpcancel.service';
+import { HttpCancelService } from 'src/app/shared/services/common/http-cancel.service';
 
 class MockCampaignService {
 }

@@ -4,7 +4,7 @@ import {
 } from "@angular/common/http";
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
-import { HttpCancelService } from "src/app/shared/services/common/httpcancel.service";
+import { HttpCancelService } from "src/app/shared/services/common/http-cancel.service";
 
 import {
   CampaignService,

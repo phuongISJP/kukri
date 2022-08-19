@@ -3,7 +3,7 @@ import { ApiService, StringService, JwtService, FileService } from '../../../../
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
-import { HttpCancelService } from 'src/app/shared/services/common/httpcancel.service';
+import { HttpCancelService } from 'src/app/shared/services/common/http-cancel.service';
 
 export class MockJwtService {
     generateRequestOptions(): Observable<any> { return null; };

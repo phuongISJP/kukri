@@ -12,7 +12,7 @@ import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
-import { HttpCancelService } from './httpcancel.service';
+import { HttpCancelService } from './http-cancel.service';
 
 @Injectable()
 export class ApiService {
