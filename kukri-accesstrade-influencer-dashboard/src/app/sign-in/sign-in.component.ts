@@ -42,7 +42,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
-    userAgent = "";
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
