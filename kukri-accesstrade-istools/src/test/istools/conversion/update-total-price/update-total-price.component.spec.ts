@@ -143,7 +143,6 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.progress).toBe(-1);
         expect(underTest.file.name).toBe('fileName');
         expect(underTest.file.size).toBe(100);
-
     })
     
     it('Method showSuccess SHOULD be call WHEN upload file success', () => {
@@ -157,9 +156,11 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showSuccess).toHaveBeenCalled();
 
     })
+
     it('Method showError SHOULD be call WHEN upload file error', () => {
         //Given
         spyOn(underTest, 'showError').and.stub();
+
         //When
         underTest.showError('error');
 
@@ -180,8 +181,8 @@ describe('UpdateTotalPriceComponent Test', () => {
 
         //Then
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
-
     })
+
     it('Method upload SHOULD be call updateTotalPrice method WHEN upload file error', () => {
         //Given
         const file = createMockFile();
@@ -198,6 +199,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
     })
+
     it('Method clearFile SHOULD work well WHEN called', () => {
         //Given
         spyOn(underTest, 'cancelPendingRequests').and.stub()
