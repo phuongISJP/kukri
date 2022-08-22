@@ -100,7 +100,7 @@ describe('UpdateTotalPriceComponent Test', () => {
 
         }));
 
-    it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV', () => {
+    it('Method getFileInfo SHOULD call showError and clearFile WHEN file type is not CSV', () => {
         //Given
         const event = [
             {
@@ -121,7 +121,7 @@ describe('UpdateTotalPriceComponent Test', () => {
 
     })
     
-    it('Method getFileInfo should be return correct data WHEN file type is CSV', () => {
+    it('Method getFileInfo SHOULD be return correct data WHEN file type is CSV', () => {
         //Given
         const event = [
             {
@@ -141,7 +141,7 @@ describe('UpdateTotalPriceComponent Test', () => {
 
     })
     
-    it('Method showSuccess should be call when upload file success', () => {
+    it('Method showSuccess SHOULD be call WHEN upload file success', () => {
         //Given
         spyOn(underTest, 'showSuccess').and.stub();
 
@@ -152,7 +152,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showSuccess).toHaveBeenCalled();
 
     })
-    it('Method showError should be call when upload file error', () => {
+    it('Method showError SHOULD be call WHEN upload file error', () => {
         //Given
         spyOn(underTest, 'showError').and.stub();
         //When
@@ -162,7 +162,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showError).toHaveBeenCalled();
     })
 
-    it('Method upload should be call updateTotalPrice method when upload file success', () => {
+    it('Method upload SHOULD be call updateTotalPrice method WHEN upload file success', () => {
         //Given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
@@ -177,7 +177,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
 
     })
-    it('Method upload should be call updateTotalPrice method when upload file error', () => {
+    it('Method upload SHOULD be call updateTotalPrice method WHEN upload file error', () => {
         //Given
         const file = createMockFile();
         underTest.conditions.uploadedFile = [file];
@@ -193,7 +193,7 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
     })
-    it('Method clearFile should work well WHEN called', () => {
+    it('Method clearFile SHOULD work well WHEN called', () => {
         //Given
         spyOn(underTest, 'cancelPendingRequests').and.stub()
     
