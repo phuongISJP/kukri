@@ -57,9 +57,9 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
 
   clearFile() {
     this.myFileInput.nativeElement.value = '';
-    this.file = null
-    this.uploading = false
-    this.progress = -1
+    this.file = null;
+    this.uploading = false;
+    this.progress = -1;
     this.cancelPendingRequests()
   }
 
@@ -100,7 +100,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
         switch (event.type) {
           case HttpEventType.UploadProgress:
             this.progress = Math.round((event.loaded / event.total) * 100);
-            this.uploading = !!(this.progress > 0 && this.progress < 100)
+            this.uploading = !!(this.progress > 0 && this.progress < 100);
             break;
           case HttpEventType.Response:
             setTimeout(() => {
