@@ -1,117 +1,117 @@
     #update-total-price {
 
-    .panel-body {
+        .panel-body {
 
-        .drag-drop-area {
-            border: 2px dashed #E2E2E2;
-            border-radius: 2px;
-            display: flex;
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 16px;
-            padding: 16px;
-
-            .note-of-file {
-                font-weight: 400;
-                font-size: 14px;
-                line-height: 20px;
-                letter-spacing: 0.5px;
-                color: #464646;
-            }
-
-            .icon-upload {
-                width: 90px;
-                height: auto;
-                transition: all 1s ease-in-out;
-                animation: fadeIn 1s ease-in-out;
-            }
-
-            .browse-btn {
-                width: 126px;
-                height: 36px;
-                background: #FFFFFF;
+            .drag-drop-area {
+                border: 2px dashed #E2E2E2;
                 border-radius: 2px;
-                border: 1px solid #EEEEEE;
-                padding: 6px 12px;
-                font-weight: 400;
-                font-size: 14px;
-                line-height: 24px;
-                text-align: center;
-                letter-spacing: 0.5px;
-            }
-        }
-
-        .progress-box {
-            display: flex;
-            align-items: center;
-            position: relative;
-            gap: 1em;
-            border: 1px solid #EEEEEE;
-            border-radius: 2px;
-            padding: 16px;
-            margin-top: 16px;
-            transition: all 1s ease-in-out;
-            animation: fadeInDown 1s ease-in-out;
-
-            .close-icon {
-                right: 16px;
-                top: 16px;
-                position: absolute;
-                cursor: pointer;
-            }
-
-            .file-icon {
-                width: 45px;
-                height: auto;
-            }
-
-            .progress-info {
                 display: flex;
+                justify-content: center;
                 flex-direction: column;
-                width: 100%;
+                align-items: center;
+                margin-bottom: 16px;
+                padding: 16px;
 
-                .file-name {
-                    font-weight: 500;
+                .note-of-file {
+                    font-weight: 400;
                     font-size: 14px;
                     line-height: 20px;
-                    display: flex;
-                    align-items: center;
                     letter-spacing: 0.5px;
-                    color: #464646
+                    color: #464646;
                 }
 
-                .file-size {
+                .icon-upload {
+                    width: 90px;
+                    height: auto;
+                    transition: all 1s ease-in-out;
+                    animation: fadeIn 1s ease-in-out;
+                }
+
+                .browse-btn {
+                    width: 126px;
+                    height: 36px;
+                    background: #FFFFFF;
+                    border-radius: 2px;
+                    border: 1px solid #EEEEEE;
+                    padding: 6px 12px;
                     font-weight: 400;
-                    font-size: 12px;
-                    line-height: 14px;
-                    display: flex;
-                    align-items: center;
+                    font-size: 14px;
+                    line-height: 24px;
+                    text-align: center;
                     letter-spacing: 0.5px;
-                    color: #777777
+                }
+            }
+
+            .progress-box {
+                display: flex;
+                align-items: center;
+                position: relative;
+                gap: 1em;
+                border: 1px solid #EEEEEE;
+                border-radius: 2px;
+                padding: 16px;
+                margin-top: 16px;
+                transition: all 1s ease-in-out;
+                animation: fadeInDown 1s ease-in-out;
+
+                .close-icon {
+                    right: 16px;
+                    top: 16px;
+                    position: absolute;
+                    cursor: pointer;
+                }
+
+                .file-icon {
+                    width: 45px;
+                    height: auto;
+                }
+
+                .progress-info {
+                    display: flex;
+                    flex-direction: column;
+                    width: 100%;
+
+                    .file-name {
+                        font-weight: 500;
+                        font-size: 14px;
+                        line-height: 20px;
+                        display: flex;
+                        align-items: center;
+                        letter-spacing: 0.5px;
+                        color: #464646
+                    }
+
+                    .file-size {
+                        font-weight: 400;
+                        font-size: 12px;
+                        line-height: 14px;
+                        display: flex;
+                        align-items: center;
+                        letter-spacing: 0.5px;
+                        color: #777777
+                    }
+                }
+            }
+
+            .button-upload {
+                display: flex;
+                align-items: center;
+                justify-content: flex-end;
+
+                .upload-csv {
+                    background: #EF6507;
+                    border: none;
+                    margin-top: 20px;
                 }
             }
         }
 
-        .button-upload {
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-
-            .upload-csv {
-                background: #EF6507;
-                border: none;
-                margin-top: 20px;
-            }
+        .dl-link {
+            font-weight: 400;
+            font-size: 12px;
+            line-height: 20px;
+            letter-spacing: 0.5px;
+            color: #EF6507;
+            margin-top: 16px;
         }
     }
-
-    .dl-link {
-        font-weight: 400;
-        font-size: 12px;
-        line-height: 20px;
-        letter-spacing: 0.5px;
-        color: #EF6507;
-        margin-top: 16px;
-    }
-}

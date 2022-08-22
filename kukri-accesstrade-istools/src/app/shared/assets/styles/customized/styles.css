@@ -580,6 +580,25 @@ input.disabled-input[disabled] {
     cursor: default;
 }
 
+.global-toast-error {
+  background: #f7c1bd;
+  width: 300px;
+  text-align: center;
+  margin: 0 auto;
+  border-radius: 2px;
+  color: rgb(249, 53, 53);
+  padding: 10px 14px;
+}
+.global-toast-success {
+  background: #B9F1E4;
+  width: 300px;
+  text-align: center;
+  margin: 0 auto;
+  border-radius: 2px;
+  color: #066B54;
+  padding: 10px 14px;
+}
+
 /*================== START - Hide left menu for kukri insight. ==================*/
 #app .main-container .content-container.nav-expand {
     width: 100%;

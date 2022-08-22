@@ -1,11 +1,6 @@
-import {
-  HttpEvent,
-  HttpEventType,
-} from "@angular/common/http";
+import { HttpEvent, HttpEventType } from "@angular/common/http";
 import { Component, ElementRef, ViewChild } from "@angular/core";
 import { ToastrService } from "ngx-toastr";
-import { HttpCancelService } from "src/app/shared/services/common/http-cancel.service";
-
 import {
   CampaignService,
   ConversionService,
@@ -16,6 +11,7 @@ import {
   PermissionService,
   StaffAccountService,
   updateTotalPriceMessages,
+  HttpCancelService
 } from "../../../shared";
 import { BaseUpdateComponent } from "../base-update.component";
 @Component({
@@ -52,37 +48,39 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       staffAccountService
     );
   }
-  @ViewChild('fileInput', {static: false})
+  @ViewChild('fileInput', { static: false })
   myFileInput: ElementRef;
 
-  cancelPendingRequests () {
+  cancelPendingRequests() {
     this.httpCancelService.cancelPendingRequests();
   }
 
   clearFile() {
     this.myFileInput.nativeElement.value = '';
-    this.file=null
-    this.uploading= false
-    this.progress=-1
+    this.file = null
+    this.uploading = false
+    this.progress = -1
     this.cancelPendingRequests()
   }
-  
+
   showError(msg: string) {
-    this.toaster.error(msg, "", {
-      timeOut: 3000,
+    this.toaster.show(msg, "", {
+      timeOut: 30000,
       positionClass: "toast-top-center",
+      toastClass: 'global-toast-error',
     });
   }
 
   showSuccess(msg: string) {
-    this.toaster.success(msg, "", {
-      timeOut: 3000,
+    this.toaster.show(msg, "", {
+      timeOut: 30000,
       positionClass: "toast-top-center",
+      toastClass: 'global-toast-success',
     });
   }
 
   getFileInfo(event: any) {
-    if(event) {
+    if (event) {
       this.file = event[0]
       if (this.file.type !== "text/csv") {
         this.showError("Please choose csv file format");
@@ -94,7 +92,7 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
       }
     }
   }
-  
+
   upload(): void {
     this.conditions.uploadedFile = this.file;
     this.conversionService.updateTotalPrice(this.conditions).subscribe(
@@ -127,5 +125,5 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
 
   ngOnInit() { }
-  
+
 }

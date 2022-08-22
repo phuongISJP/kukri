@@ -8,7 +8,6 @@ export class HttpCancelService {
 
   constructor() { }
 
-  // Cancel Pending HTTP calls
   public cancelPendingRequests() {
     this.pendingHTTPRequests$.next();
   }
