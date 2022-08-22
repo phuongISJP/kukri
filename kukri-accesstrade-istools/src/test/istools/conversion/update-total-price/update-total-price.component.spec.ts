@@ -1,4 +1,4 @@
-import { TestBed, inject, ComponentFixtureNoNgZone, ComponentFixture } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs'
 import {
     CampaignService,
@@ -36,11 +36,7 @@ class MockPermissionService { }
 
 class MockStaffAccountService { }
 
-class MockHttpCancelService { 
-    cancelPendingRequests () {
-        return ''
-    }
-}
+
 class MockElementRef implements ElementRef { 
     nativeElement = { 'value' : 'test' }
 }
@@ -55,7 +51,6 @@ describe('UpdateTotalPriceComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
-    const mockHttpCancelService = new MockHttpCancelService();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
@@ -74,13 +69,12 @@ describe('UpdateTotalPriceComponent Test', () => {
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
                 { provide: ConversionService, useValue: mockConversionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: HttpCancelService, useValue: mockHttpCancelService },
             ]
         });
     });
    
     beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
-        PermissionService, StaffAccountService, ConversionService, LocalizationService, HttpCancelService],
+        PermissionService, StaffAccountService, ConversionService, LocalizationService],
         (campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
@@ -199,22 +193,19 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
     })
-    it('Method clearFile should be return correct data WHEN have been called', () => {
+    it('Method clearFile should work well WHEN called', () => {
         //Given
-        spyOn(mockHttpCancelService, 'cancelPendingRequests').and.stub()
+        spyOn(underTest, 'cancelPendingRequests').and.stub()
     
         //When
         underTest.clearFile();
 
         //Then
-        expect(underTest.clearFile).toHaveBeenCalled();
-        expect(underTest.fileName).toBe(null);
-        expect(underTest.file).toBe(null)
+        expect(underTest.file).toBeNull();
         expect(underTest.uploading).toBeFalsy();
-        expect(underTest.progress).toBe(-1)
-        expect(mockHttpCancelService.cancelPendingRequests).toHaveBeenCalled();
+        expect(underTest.progress).toBe(-1);
+        expect(underTest.cancelPendingRequests).toHaveBeenCalled();
         expect(underTest.myFileInput.nativeElement.value).toBe('')
-
     })
     
 });

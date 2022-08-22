@@ -54,12 +54,17 @@ export class UpdateTotalPriceComponent extends BaseUpdateComponent {
   }
   @ViewChild('fileInput', {static: false})
   myFileInput: ElementRef;
+
+  cancelPendingRequests () {
+    this.httpCancelService.cancelPendingRequests();
+  }
+
   clearFile() {
     this.myFileInput.nativeElement.value = '';
     this.file=null
     this.uploading= false
     this.progress=-1
-    this.httpCancelService.cancelPendingRequests();
+    this.cancelPendingRequests()
   }
   
   showError(msg: string) {
