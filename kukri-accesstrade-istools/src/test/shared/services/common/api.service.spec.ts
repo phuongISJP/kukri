@@ -30,35 +30,34 @@ describe( 'ApiService Test', () => {
     let underTest: ApiService;
     const mockJwtService = new MockJwtService();
     let stringService: StringService;
+    let httpCancelService: HttpCancelService 
     let fileService: FileService;
     let http: HttpClient;
     const mockRouter = new MockRouter();
     let baseUrl = 'http://localhost:8338';
-    let mockHttpCancelService: HttpCancelService
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
-            providers: [ApiService, FileService,
+            providers: [ApiService, FileService, StringService, HttpCancelService,
                 { provide: HttpClient, useValue: new MockHttp() },
-                StringService,
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
-                { provide: HttpCancelService, useValue: mockHttpCancelService },
             ]
         });
     });
 
-    beforeEach( inject( [ApiService, FileService, HttpClient, StringService], (
+    beforeEach( inject( [ApiService, FileService, HttpClient, StringService, HttpCancelService], (
         apiService: ApiService,
         fileServiceInjection: FileService,
         httpInjection: HttpClient,
-        stringServiceInjection: StringService
+        stringServiceInjection: StringService,
+        httpCancelServiceInjection: HttpCancelService
     ) => {
         http = httpInjection;
         stringService = stringServiceInjection;
         fileService = fileServiceInjection;
         underTest = apiService;
-
+        httpCancelService = httpCancelServiceInjection;
         spyOn( underTest, 'getBaseApiUrl' ).and.returnValue( baseUrl );
     }) );
 
@@ -370,19 +369,21 @@ describe( 'ApiService Test', () => {
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
         spyOn(mockJwtService, 'generateOptionsDragDrop').and.returnValue(of(requestOptions));
         spyOn(http, 'put').and.returnValue(throwError(''));
+        spyOn(httpCancelService, 'onCancelPendingRequests' ).and.returnValue(of(''))
         spyOn(underTest, 'handleError').and.returnValue(of('error'));
 
         // when
-        underTest.putDataDragDrop( path, formData ).subscribe(
-            actual => { }, error => { }
-        );
-
+        const actual = underTest.putDataDragDrop( path, formData )
+        
         // then
-        expect(http.put).toHaveBeenCalledWith('http://localhost:8338/path', formData, requestOptions);
-        expect(underTest.handleError).toHaveBeenCalled();
-
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( mockJwtService.generateOptionsDragDrop).toHaveBeenCalled();
+            expect( http.put ).toHaveBeenCalled();
+            expect( httpCancelService.onCancelPendingRequests).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
     });
-
 
     it( 'Method putDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
         // given

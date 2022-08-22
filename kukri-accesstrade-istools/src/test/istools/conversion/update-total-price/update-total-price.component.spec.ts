@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject, ComponentFixtureNoNgZone, ComponentFixture } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs'
 import {
     CampaignService,
@@ -13,6 +13,7 @@ import {
 import { UpdateTotalPriceComponent } from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
 import { ToastrService } from 'ngx-toastr';
 import { HttpCancelService } from 'src/app/shared/services/common/http-cancel.service';
+import { ElementRef } from '@angular/core';
 
 class MockCampaignService {
 }
@@ -35,7 +36,14 @@ class MockPermissionService { }
 
 class MockStaffAccountService { }
 
-class MockHttpCancelService { }
+class MockHttpCancelService { 
+    cancelPendingRequests () {
+        return ''
+    }
+}
+class MockElementRef implements ElementRef { 
+    nativeElement = { 'value' : 'test' }
+}
 
 describe('UpdateTotalPriceComponent Test', () => {
     let underTest: UpdateTotalPriceComponent;
@@ -48,7 +56,6 @@ describe('UpdateTotalPriceComponent Test', () => {
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
     const mockHttpCancelService = new MockHttpCancelService();
-
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
@@ -71,7 +78,7 @@ describe('UpdateTotalPriceComponent Test', () => {
             ]
         });
     });
-
+   
     beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
         PermissionService, StaffAccountService, ConversionService, LocalizationService, HttpCancelService],
         (campaignService: CampaignService,
@@ -95,6 +102,8 @@ describe('UpdateTotalPriceComponent Test', () => {
                 localizationService,
                 toastr,
                 httpCancelService);
+            underTest.myFileInput = new MockElementRef()
+
         }));
 
     it('Method getFileInfo should call showError and clearFile WHEN file type is not CSV', () => {
@@ -190,5 +199,22 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.showError).toHaveBeenCalled();
         expect(underTest.clearFile).toHaveBeenCalled();
     })
+    it('Method clearFile should be return correct data WHEN have been called', () => {
+        //Given
+        spyOn(mockHttpCancelService, 'cancelPendingRequests').and.stub()
+    
+        //When
+        underTest.clearFile();
 
+        //Then
+        expect(underTest.clearFile).toHaveBeenCalled();
+        expect(underTest.fileName).toBe(null);
+        expect(underTest.file).toBe(null)
+        expect(underTest.uploading).toBeFalsy();
+        expect(underTest.progress).toBe(-1)
+        expect(mockHttpCancelService.cancelPendingRequests).toHaveBeenCalled();
+        expect(underTest.myFileInput.nativeElement.value).toBe('')
+
+    })
+    
 });
