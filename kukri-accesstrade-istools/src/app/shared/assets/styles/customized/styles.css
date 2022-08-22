@@ -588,6 +588,7 @@ input.disabled-input[disabled] {
   border-radius: 2px;
   color: rgb(249, 53, 53);
   padding: 10px 14px;
+  margin-top: 4px
 }
 .global-toast-success {
   background: #B9F1E4;
@@ -597,6 +598,7 @@ input.disabled-input[disabled] {
   border-radius: 2px;
   color: #066B54;
   padding: 10px 14px;
+  margin-top: 4px
 }
 
 /*================== START - Hide left menu for kukri insight. ==================*/
