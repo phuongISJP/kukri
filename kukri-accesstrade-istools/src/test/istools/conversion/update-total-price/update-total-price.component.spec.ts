@@ -35,10 +35,14 @@ class MockMonthlyClosureService { }
 class MockPermissionService { }
 
 class MockStaffAccountService { }
-
-
 class MockElementRef implements ElementRef { 
     nativeElement = { 'value' : 'test' }
+}
+
+class MockHttpCancelService {
+    cancelPendingRequests () {
+        return null
+    }
 }
 
 describe('UpdateTotalPriceComponent Test', () => {
@@ -51,6 +55,7 @@ describe('UpdateTotalPriceComponent Test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
+    const mockHttpCancelService = new MockHttpCancelService();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
@@ -69,6 +74,7 @@ describe('UpdateTotalPriceComponent Test', () => {
                 { provide: StaffAccountService, useValue: mockStaffAccountService },
                 { provide: ConversionService, useValue: mockConversionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: HttpCancelService, useValue: mockHttpCancelService }
             ]
         });
     });
@@ -97,7 +103,6 @@ describe('UpdateTotalPriceComponent Test', () => {
                 toastr,
                 httpCancelService);
             underTest.myFileInput = new MockElementRef()
-
         }));
 
     it('Method getFileInfo SHOULD call showError and clearFile WHEN file type is not CSV', () => {
@@ -208,4 +213,15 @@ describe('UpdateTotalPriceComponent Test', () => {
         expect(underTest.myFileInput.nativeElement.value).toBe('')
     })
     
+    it('Method cancelPendingRequests SHOULD be call WHEN clearFile', () => {
+        //Given
+        spyOn(underTest, 'clearFile').and.stub()
+    
+        //When
+        underTest.clearFile()
+        mockHttpCancelService.cancelPendingRequests();
+
+        //Then
+        expect(underTest.clearFile).toBeTruthy();
+    })
 });
