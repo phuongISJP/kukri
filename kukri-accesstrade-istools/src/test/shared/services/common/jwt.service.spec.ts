@@ -217,14 +217,36 @@ describe( 'JwtService Test', () => {
         });
     }) );
 
-    it( 'Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
+    it('Method generateRequestOptions SHOULD return correct request options WHEN called', async(() => {
         // given
         const token = 'token';
+        spyOn(underTest, 'generateCryptoKey').and.returnValue(getCryptoKey());
+        spyOn(underTest, 'generateToken').and.returnValue(token);
+
+        // when
+        const actual = underTest.generateRequestOptions();
+
+        // then
+        expect(actual).not.toBeNull();
+        actual.subscribe(value => {
+            expect(value).not.toBeNull();
+            const headers = value.headers;
+            const headerValue = headers.get('Authorization');
+            expect(headerValue).toBe('Bearer token');
+            expect(underTest.generateCryptoKey).toHaveBeenCalled();
+            expect(underTest.generateToken).toHaveBeenCalled();
+        });
+    }));
+
+    it( 'Method generateOptionsDragDrop SHOULD return correct request options WHEN called', async(() => {
+        // given
+        const token = 'token';
+        const options = {}
         spyOn( underTest, 'generateCryptoKey' ).and.returnValue( getCryptoKey() );
         spyOn( underTest, 'generateToken' ).and.returnValue( token );
 
         // when
-        const actual = underTest.generateRequestOptions();
+        const actual = underTest.generateOptionsDragDrop(options)
 
         // then
         expect( actual ).not.toBeNull();

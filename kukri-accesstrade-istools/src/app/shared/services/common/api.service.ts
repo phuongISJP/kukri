@@ -6,18 +6,18 @@ import {
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
-import { mergeMap, map, catchError } from 'rxjs/operators';
+import { mergeMap, map, catchError, takeUntil } from 'rxjs/operators';
 import { apiRequestHeader } from '../../constants';
 import { StringService } from './string.service';
 import { JwtService } from './jwt.service';
 import { FileService } from './file.service';
 import { env } from '../../../../environments/environment';
+import { HttpCancelService } from './http-cancel.service';
 
 @Injectable()
 export class ApiService {
 
-    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService ) {
-    }
+    constructor( private http: HttpClient, private router: Router, private stringService: StringService, private jwtService: JwtService, private fileService: FileService, private httpCancelService: HttpCancelService ) {}
 
     /**
      * Send request by GET method and parse response to json.
@@ -179,17 +179,34 @@ export class ApiService {
      * @param {any} data.
      * @return {Observable<any>}
      */
-    putDataAndExtractData( path: string, data: any ): Observable<any> {
+    putDataAndExtractData(path: string, data: any): Observable<any> {
         return this.jwtService.generateRequestOptions().pipe(
-            mergeMap( requestOptions => {
-                return this.http.put( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
-                    map( response => response ),
-                    catchError( this.handleError )
-                );
-            } )
+            mergeMap(requestOptions => {
+                return this.http.put(this.getBaseApiUrl() + path,
+                    JSON.stringify(data), requestOptions).pipe(
+                        map(response => response),
+                        catchError(this.handleError)
+                    );
+            })
         );
     }
-
+    putDataDragDrop(path: string, formData: FormData): Observable<any> {
+        let options = {
+            reportProgress: true,
+            observe: 'events'
+        }
+        return this.jwtService.generateOptionsDragDrop(options).pipe(
+            mergeMap(requestOptions => {
+                return this.http.put(this.getBaseApiUrl() + path,
+                    formData,
+                    requestOptions).pipe(
+                        takeUntil(this.httpCancelService.onCancelPendingRequests()),
+                        map(response => response),
+                        catchError(this.handleError)
+                    );
+            })
+        );
+    }
     /**
      * Send request by PUT method and check response status.
      * @param {string} path - API url path.

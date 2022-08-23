@@ -34,7 +34,9 @@
               "src/app/shared/assets/styles/materia/styles.css",
               "src/app/shared/assets/styles/customized/styles.css",
               "src/app/shared/assets/styles/customized/multiselect.css",
-              "src/app/shared/assets/styles/customized/smart-phone-styles.css"
+              "src/app/shared/assets/styles/customized/smart-phone-styles.css",
+              "src/app/shared/assets/styles/animate.css",
+              "node_modules/ngx-toastr/toastr.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
