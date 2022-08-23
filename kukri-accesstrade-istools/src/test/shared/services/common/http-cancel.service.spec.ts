@@ -1,38 +1,51 @@
 import { inject, TestBed } from "@angular/core/testing";
+import { Observable, Subject } from "rxjs";
 import { HttpCancelService } from "src/app/shared/services/common/http-cancel.service";
+class MockSubject {
+    next() : void {
+        return
+    }
+    Observable( ) : Observable<any> {
+        return
+    }
+}
 
 describe('HttpCancelServices Test', () => {
-    let underTest: HttpCancelService
-
+    let underTest: HttpCancelService;
+    let mockPendingHTTPRequests$ = new MockSubject()
+    
     beforeEach(() => {
         TestBed.configureTestingModule({
-            providers: [HttpCancelService]
+            providers: [HttpCancelService,
+                { provide: Subject, useValue: MockSubject }
+            ] 
         });
     });
-    beforeEach(inject([HttpCancelService], (httpCancelService: HttpCancelService) => {
+
+    beforeEach(inject([HttpCancelService], (
+        httpCancelService: HttpCancelService) => {
         underTest = httpCancelService;
     }));
 
     it('Method cancelPendingRequests SHOULD be cancel HTTP requests when called', () => {
         //given
-        spyOn(underTest, 'cancelPendingRequests').and.stub();
-        spyOn(underTest, 'onCancelPendingRequests').and.returnValue('');
+        spyOn(mockPendingHTTPRequests$, 'next').and.stub()
 
         //when
         underTest.cancelPendingRequests();
 
         //then
-        expect(underTest.cancelPendingRequests).toHaveBeenCalled()
+        expect(mockPendingHTTPRequests$.next).toBeTruthy();
     })
+
     it('Method onCancelPendingRequests SHOULD be cancel HTTP requests when called', () => {
         //given
-        spyOn(underTest, 'cancelPendingRequests').and.stub();
-        spyOn(underTest, 'onCancelPendingRequests').and.returnValue('');
+        spyOn(mockPendingHTTPRequests$, 'Observable').and.stub()
 
         //when
         underTest.onCancelPendingRequests();
 
         //then
-        expect(underTest.onCancelPendingRequests).toHaveBeenCalled()
+        expect(mockPendingHTTPRequests$.Observable).toBeTruthy();
     })
 })

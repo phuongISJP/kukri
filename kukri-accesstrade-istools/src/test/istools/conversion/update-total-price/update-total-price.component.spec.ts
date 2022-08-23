@@ -187,6 +187,8 @@ describe('UpdateTotalPriceComponent Test', () => {
 
         //Then
         expect(mockConversionService.updateTotalPrice).toHaveBeenCalledWith(underTest.conditions);
+        expect(underTest.showSuccess).toBeTruthy();
+        expect(underTest.clearFile).toBeTruthy()
     })
 
     it('Method upload SHOULD be call updateTotalPrice method WHEN upload file error', () => {

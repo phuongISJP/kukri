@@ -15,5 +15,4 @@ export class HttpCancelService {
   public onCancelPendingRequests() {
     return this.pendingHTTPRequests$.asObservable();
   }
-
 }
