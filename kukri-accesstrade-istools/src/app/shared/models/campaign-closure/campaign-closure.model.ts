@@ -12,6 +12,8 @@ export class CampaignClosure {
     public publisherReward: number;
     public conversions: number;
     public transactionItems: number;
+    public closedBy: string;
+    public paymentGenerationStatus: string;
 
     constructor( id: number, closedMonth: string, closedAt: string, campaignId: number, campaignName: string ) {
         this.id = id;
