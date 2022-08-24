@@ -5,7 +5,7 @@
                 <img src="assets/images/logoA.png" alt="accesstrade">
             </a>
             <div class="custom-search-cont w-100 rounded-circle">
-                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                <div class="search-side w-100 align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <span class="w-100 limit-text-1 text-secondary relative">{{"Search products, brands" | translate}}</span>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
@@ -28,7 +28,7 @@
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
                             <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
-                            <div class="search-side relative align-items-center px-3 d-flex">
+                            <div class="search-side w-100 align-items-center px-3 d-flex">
                                 <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" [placeholder]="'Search products, brands' | translate" class="form-control pl-0" autofocus>
                                 <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
                                 <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>
@@ -43,7 +43,7 @@
 </div>
 
 <div class="main-content active" role="main">
-    <div class="container max-mob-size bg-medium-light px-0 pb-5">
+    <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
 
         <!--Content Start-->
         <section class="dashboard p-3 pt-6">

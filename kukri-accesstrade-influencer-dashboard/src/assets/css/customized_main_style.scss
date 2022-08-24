@@ -1,7 +1,10 @@
+@import './devices-breakpoints';
+
 .bank-account-side-form {
   .dropdown .dropdown-menu {
     display: none;
   }
+
   .dropdown-menu.show {
     display: block;
   }
@@ -43,12 +46,13 @@
   color: #0E76A8;
 }
 
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-  font-family: 'Lato-regular';
+.h1,.h2,.h3,.h4,.h5,.h6,h1,h2,h3,h4,h5,h6 {
+  font-family: 'Lato-regular', serif
 }
 
-button, input {
-  font-family: 'Lato-regular';
+button,
+input {
+  font-family: 'Lato-regular', serif;
 }
 
 .h-4 {
@@ -58,6 +62,7 @@ button, input {
 .gap-8 {
   gap: 8px;
 }
+
 .last-report {
   .dropdown.dropdown-masked>.dropdown-menu .inner {
     margin-left: 15px;
@@ -66,35 +71,67 @@ button, input {
   }
 
   .custom-search-cont {
-    margin: 8px 15px
+    margin: 8px 15px;
   }
 }
-.header.w-100.align-items-center.d-flex {
-  border-bottom: 2px solid #dee2e6;
-  padding: 15px 0
+
+.custom-search-cont {
+  position: relative;
+}
+
+.report-side-form.latest-report {
+  .header.w-100.align-items-center.d-flex {
+    border-bottom: 2px solid #dee2e6;
+    padding: 0.75em 0
+  }
+}
+.reward-report {
+  .header.w-100.align-items-center.d-flex {
+    padding: 0.75em
+  }
 }
 
 .form-control {
+
   &[name="query"],
   &[name="searchResult"],
   &[name="searchResultBrand"] {
     border: none;
     position: absolute;
-    left: 0px;
+    left: 0;
     border-radius: 20px;
     background: transparent;
   }
-  padding-left: 0.75rem!important;
+
+  padding-left: 0.75rem !important;
 }
 
 .reward-report {
   .dropdown.dropdown-masked>.overlay {
-    background: #f6f6f9!important;
+    background: #f6f6f9 !important;
   }
 }
 
 th.text-left,
 th.text-right,
 h5.text-dark {
-  font-family: 'Roboto-bold';
+  font-family: 'Roboto-bold', serif;
+}
+
+.ico.fas.fa-search.ml-auto,
+.btnToggle::after {
+  z-index: 999;
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+}
+
+.product-detail-name {
+
+  @include respond-to('xx-small') {
+    overflow: hidden;
+    max-width: 25ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 }
