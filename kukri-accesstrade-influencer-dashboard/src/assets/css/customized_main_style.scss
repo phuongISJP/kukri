@@ -135,3 +135,10 @@ h5.text-dark {
     white-space: nowrap;
   }
 }
+
+span#cat-dropdown {
+  overflow: hidden;
+  max-width: 10ch;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
