@@ -79,7 +79,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         if(countryCode == countryCodes.indonesia){
             const s = document.createElement( 'script' );
             const scriptId = chatWidgetScriptId;
-            s.src = 'https://cdn.bitrix24.com/b11459819/crm/site_button/loader_1_zpar7r.js' +'?'+(Date.now()/60000|0);
+            s.src = 'https://cdn.bitrix24.com/b11459819/crm/site_button/loader_6_1dpk8s.js' +'?'+(Date.now()/60000|0);
             s.async = true;
             s.id = scriptId;
             const oldScript = document.getElementById( scriptId );

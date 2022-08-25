@@ -135,6 +135,7 @@ describe( 'SingleSignOnComponent Test', () => {
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+        spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -143,7 +144,7 @@ describe( 'SingleSignOnComponent Test', () => {
         expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
         expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/user-redirection' ] );
+        expect( underTest.redirectWithQueryParams ).toHaveBeenCalledWith( '/user-redirection' );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     } );
