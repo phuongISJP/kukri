@@ -1,4 +1,5 @@
 $breakpoints: (
+  'from-zero' : (min-width: 1px),
   'xx-small': (min-width: 320px),
   'x-small': (min-width: 480px),
   'small': (min-width: 767px),
@@ -7,15 +8,15 @@ $breakpoints: (
 
 @mixin respond-to($breakpoint) {
 
-    @if map-has-key($breakpoints, $breakpoint) {
+  @if map-has-key($breakpoints, $breakpoint) {
 
-      @media (min-width: map-get($breakpoints, $breakpoint)) {
-        @content;
-      }
-    }
-   
-    @else {
-      @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
-          + "Available breakpoints are: #{map-keys($breakpoints)}.";
+    @media (min-width: map-get($breakpoints, $breakpoint)) {
+      @content;
     }
   }
+
+  @else {
+    @warn "Unfortunately, no value could be retrieved from `#{$breakpoint}`. "
+    +"Available breakpoints are: #{map-keys($breakpoints)}.";
+  }
+}
