@@ -6,20 +6,18 @@
         <div class="panel-body">
             <hr>
             <form *ngIf="hasPermission" role="form" class="form-horizontal ng-pristine ng-valid">
-                <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">Payment Tax CSV File</label>
-                        <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
-                            <input type="file" id="fileUpload" (change)="onFileChange($event)" accept=".csv" />
-                        </div>
-                        <div class="col-md-1 control-label">
-                            <a href="assets/docs/PaymentTaxMassUpdateSample.csv">CSV file example</a>
-                        </div>
+                <div class="form-group row align-items-center payment-tax-box">
+                    <label class="col-md-2 control-label title">Payment Tax CSV File</label>
+                    <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
+                        <input type="file" id="fileUpload" (change)="onFileChange($event)" accept=".csv" />
+                    </div>
+                    <div class="col-md-2 control-label example">
+                        <a href="assets/docs/PaymentTaxMassUpdateSample.csv">CSV file example</a>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="form-group">
-                        <div class="col-md-4 control-label">
+                    <div class="form-group payment-tax-btn-group">
+                        <div class="col-md-6 control-label reg-button">
                             <button class="btn btn-success" type="button" (click)="paymentTaxRegister()" [disabled]="files.length < 1 || conversionCount == 0">Register</button>
                         </div>
                     </div>

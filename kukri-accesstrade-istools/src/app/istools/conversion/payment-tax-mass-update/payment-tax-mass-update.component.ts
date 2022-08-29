@@ -23,6 +23,9 @@ import {
 @Component({
   selector: 'app-payment-tax-mass-update',
   templateUrl: './payment-tax-mass-update.component.html',
+  styleUrls: [
+    './payment-tax-mass-update.component.scss'
+  ]
 })
 
 export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
