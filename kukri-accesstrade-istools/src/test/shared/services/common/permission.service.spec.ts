@@ -55,4 +55,20 @@ describe( 'Permission Test', () => {
             }
         )
     } );
+
+    it( "Method hasTaxMassUpdatePermission SHOULD return the correct value WHEN called", () => {
+        // given
+        const expected = true;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( true ) );
+
+        // when
+        const actual = underTest.hasTaxMassUpdatePermission();
+
+        // then
+        actual.subscribe(
+            value => {
+                expect( value ).toBe( expected )
+            }
+        )
+    } );
 } );

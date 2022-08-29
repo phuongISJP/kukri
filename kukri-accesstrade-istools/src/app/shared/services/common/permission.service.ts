@@ -15,4 +15,7 @@ export class PermissionService {
     hasPermission( permissionName: string ): Observable<any> {
         return this.apiService.getData( `/v1/staff/permission/check/${permissionName}` );
     }
+    hasTaxMassUpdatePermission(): Observable<any> {
+        return this.apiService.getData( `/v1/staff/permission/check/payment:payment_tax_mass_update` );
+    }
 }
