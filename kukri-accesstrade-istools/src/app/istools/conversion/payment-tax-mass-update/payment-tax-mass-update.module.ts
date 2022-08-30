@@ -9,7 +9,6 @@ import { PaymentTaxMassUpdateComponent } from './payment-tax-mass-update.compone
         MultilineNumberValidatorModule,
         MultiSelectorModule,
         SingleAutocompleteModule],
-    providers: [],
     declarations: [PaymentTaxMassUpdateComponent]
 } )
 

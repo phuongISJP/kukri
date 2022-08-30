@@ -1,26 +1,30 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Observable, of, throwError } from 'rxjs'
+import { PaymentTaxMassUpdateComponent } from 'src/app/istools/conversion/payment-tax-mass-update/payment-tax-mass-update.component';
 import {
   CampaignService,
   CountryService,
   conversionPopupActionsButtonClass,
   conversionPopupActionsButtonName,
   conversionPopupTitleOptions,
+  defaultPopupActionsButtonName,
+  conversionUpdateMessages,
   LocalizationService,
   ConversionService,
   MonthlyClosureService,
   MomentService,
   PermissionService,
   StaffAccountService,
-  conversionPermissions
+  conversionPermissions,
+  paymentTaxLocalizationMessages,
 } from '../../../../app';
-import {PaymentTaxMassUpdateComponent} from '../../../../app/istools/conversion/payment-tax-mass-update/payment-tax-mass-update.component';
+
 
 class MockCampaignService {
 };
 
 class MockConversionService {
-  paymentTaxMassUpdate( ): Observable<boolean> {
+  paymentTaxMassUpdate(): Observable<boolean> {
     return null;
   }
 };
@@ -29,8 +33,8 @@ class MockCountryService {
 };
 
 class MockLocalizationService {
-  localizeWithParameters( ): Observable<string> {
-    return of( "" );
+  localizeWithParameters(): Observable<string> {
+    return of("");
   }
 };
 
@@ -44,7 +48,7 @@ class MockMonthlyClosureService {
 
 class MockPermissionService {
   hasTaxMassUpdatePermission(): Observable<any> {
-    return of( null );
+    return of(null);
   }
 };
 
@@ -54,7 +58,7 @@ class MockStaffAccountService {
   }
 };
 
-describe( 'PaymentTaxMassUpdateComponent Test', () => {
+describe('PaymentTaxMassUpdateComponent Test', () => {
   let underTest: PaymentTaxMassUpdateComponent;
   const mockCampaignService = new MockCampaignService();
   const mockCountryService = new MockCountryService();
@@ -65,15 +69,15 @@ describe( 'PaymentTaxMassUpdateComponent Test', () => {
   const mockConversionService = new MockConversionService();
   const mockLocalizationService = new MockLocalizationService();
   const localizedString = 'localizedString';
-  const createMockFile = ( fileName: string = 'fileName' ): File => {
-    const blob = new Blob( [''], { type: 'text/html' });
+  const createMockFile = (fileName: string = 'fileName'): File => {
+    const blob = new Blob([''], { type: 'text/html' });
     blob['lastModifiedDate'] = '';
     blob['name'] = fileName;
     return <File>blob;
   };
 
   beforeEach(() => {
-    TestBed.configureTestingModule( {
+    TestBed.configureTestingModule({
       providers: [
         { provide: CampaignService, useValue: mockCampaignService },
         { provide: CountryService, useValue: mockCountryService },
@@ -87,163 +91,168 @@ describe( 'PaymentTaxMassUpdateComponent Test', () => {
     });
   });
 
-  beforeEach( inject( [CampaignService, CountryService, MomentService, MonthlyClosureService,
-        PermissionService, StaffAccountService, ConversionService, LocalizationService],
-      ( campaignService: CampaignService,
-        countryService: CountryService,
-        momentService: MomentService,
-        monthlyClosureService: MonthlyClosureService,
-        permissionService: PermissionService,
-        staffAccountService: StaffAccountService,
-        conversionService: ConversionService,
-        localizationService: LocalizationService ) => {
-        underTest = new PaymentTaxMassUpdateComponent( campaignService, countryService, momentService,
-            monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService );
-      }) );
+  beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
+    PermissionService, StaffAccountService, ConversionService, LocalizationService],
+    (campaignService: CampaignService,
+      countryService: CountryService,
+      momentService: MomentService,
+      monthlyClosureService: MonthlyClosureService,
+      permissionService: PermissionService,
+      staffAccountService: StaffAccountService,
+      conversionService: ConversionService,
+      localizationService: LocalizationService) => {
+      underTest = new PaymentTaxMassUpdateComponent(campaignService, countryService, momentService,
+        monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService);
+    }));
 
 
-  it( 'Method ngOnInit SHOULD return correct data WHEN hasTaxMassUpdatePermission is true', () => {
+  it('Method ngOnInit SHOULD return correct data WHEN hasTaxMassUpdatePermission is true', () => {
     // given
-    spyOn( mockPermissionService, 'hasTaxMassUpdatePermission' ).and.returnValue( of( true ) );
+    spyOn(mockPermissionService, 'hasTaxMassUpdatePermission').and.returnValue(of(true));
 
     // when
     underTest.ngOnInit();
 
     // then
-    expect( underTest.hasPermission ).toBeTruthy();
+    expect(underTest.hasPermission).toBeTruthy();
   });
 
-  it( 'Method ngOnInit SHOULD return correct data WHEN hasTaxMassUpdatePermission is false', () => {
+  it('Method ngOnInit SHOULD return correct data WHEN hasTaxMassUpdatePermission is false', () => {
     // given
-    spyOn( mockPermissionService, 'hasTaxMassUpdatePermission' ).and.returnValue( of( false ) );
+    spyOn(mockPermissionService, 'hasTaxMassUpdatePermission').and.returnValue(of(false));
 
     // when
     underTest.ngOnInit();
 
     // then
-    expect( underTest.hasPermission ).toBeFalsy()
-    expect( underTest.errorMessage ).toBe(conversionPermissions.noPermissions);
+    expect(underTest.hasPermission).toBeFalsy()
+    expect(underTest.errorMessage).toBe(conversionPermissions.noPermissions);
   });
 
-
-  it( 'Method confirmProcess SHOULD call setSuccessPopupConfiguration method WHEN variation is true and success register', () => {
+  it('Method onFileChange SHOULD return correct data WHEN file type is CSV', () => {
     // given
-    spyOn( mockConversionService, 'paymentTaxMassUpdate' ).and.returnValue( of( 'register result' ) );
-    spyOn( underTest, 'setSuccessPopupConfiguration' ).and.stub();
-    spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
+    const file = createMockFile();
+    underTest.files = [file];
+    underTest.conversionCount = 0;
+    const mockEvt = { target: { files: [file] } };
+    const mockReader: FileReader = jasmine.createSpyObj('FileReader', ['readAsText', 'onload']);
+    spyOn(window as any, 'FileReader').and.returnValue(mockReader);
 
     // when
-    underTest.confirmProcess( true );
+    underTest.onFileChange(mockEvt);
 
     // then
-    expect( mockConversionService.paymentTaxMassUpdate ).toHaveBeenCalledWith( underTest.conditions );
-    expect( underTest.setSuccessPopupConfiguration ).toHaveBeenCalled();
-    expect( underTest.setFailPopupConfiguration ).not.toHaveBeenCalled();
+    expect((window as any).FileReader).toHaveBeenCalled();
+    expect(mockReader.readAsText).toHaveBeenCalledWith(file);
+  })
+
+  it('Method setSuccessPopupConfiguration SHOULD set correct updateSuccessPopupConfiguration WHEN called', () => {
+    // when
+    underTest.setSuccessPopupConfiguration();
+
+    // then
+    expect(underTest.successPopupConfiguration.title).toBe(conversionPopupTitleOptions.requestAcceptedTitle);
+    expect(underTest.successPopupConfiguration.actionConfirmationButtonName).toBe(defaultPopupActionsButtonName.confirmation);
+    expect(underTest.successPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
+    expect(underTest.successPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
+    expect(underTest.successPopupConfiguration.messageWithInnerHtml).toBe(conversionUpdateMessages.registerSuccessMessage);
+    expect(underTest.isShowSuccessPopup).toBeTruthy();
   });
 
-  it( 'Method confirmProcess SHOULD call setFailPopupConfiguration method WHEN variation is true and error occurs', () => {
+  it('Method confirmProcess SHOULD call setSuccessPopupConfiguration method WHEN isConfirmed is true and success register', () => {
     // given
-    spyOn( mockConversionService, 'paymentTaxMassUpdate' ).and.returnValue( throwError( new Error() ) );
-    spyOn( underTest, 'setSuccessPopupConfiguration' ).and.stub();
-    spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
+    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of(true));
+    spyOn(underTest, 'setSuccessPopupConfiguration').and.stub();
 
     // when
-    underTest.confirmProcess( true );
+    underTest.confirmProcess(true);
 
     // then
-    expect( mockConversionService.paymentTaxMassUpdate ).toHaveBeenCalledWith( underTest.conditions );
-    expect( underTest.setSuccessPopupConfiguration ).not.toHaveBeenCalled();
-    expect( underTest.setFailPopupConfiguration ).toHaveBeenCalled();
+    expect(mockConversionService.paymentTaxMassUpdate).toHaveBeenCalledWith(underTest.conditions);
+    expect(underTest.setSuccessPopupConfiguration).toHaveBeenCalled();
   });
 
-  it( 'Method confirmProcess SHOULD not call any methods WHEN variation is false', () => {
+  it('Method confirmProcess SHOULD not call any methods WHEN isConfirmed is false', () => {
     // given
-    spyOn( mockConversionService, 'paymentTaxMassUpdate' ).and.returnValue( of( 'update result' ) );
-    spyOn( underTest, 'setSuccessPopupConfiguration' ).and.stub();
-    spyOn( underTest, 'setFailPopupConfiguration' ).and.stub();
+    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of(false));
+    spyOn(underTest, 'setSuccessPopupConfiguration').and.stub();
 
     // when
-    underTest.confirmProcess( false );
+    underTest.confirmProcess(false);
 
     // then
-    expect( mockConversionService.paymentTaxMassUpdate ).not.toHaveBeenCalled();
-    expect( underTest.setSuccessPopupConfiguration ).not.toHaveBeenCalled();
-    expect( underTest.setFailPopupConfiguration ).not.toHaveBeenCalled();
+    expect(mockConversionService.paymentTaxMassUpdate).not.toHaveBeenCalled();
+    expect(underTest.setSuccessPopupConfiguration).not.toHaveBeenCalled();
   });
 
-  it( 'Method paymentTaxRegister SHOULD call setConfirmPopupConfiguration and email WHEN email exists', () => {
+  it('Method paymentTaxRegister SHOULD call setConfirmPopupConfiguration and email WHEN email exists', () => {
     // given
     const email = 'staff@email.com';
     const file = createMockFile();
     underTest.files = [file];
-    spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( email ) );
-    spyOn( underTest, 'setConfirmPopupConfiguration' ).and.stub();
+    spyOn(mockStaffAccountService, 'getEmail').and.returnValue(of(email));
+    spyOn(underTest, 'setConfirmPopupConfiguration').and.stub();
 
     // when
     underTest.paymentTaxRegister();
 
     // then
-    expect( underTest.email ).toBe( email );
-    expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
-    expect( underTest.setConfirmPopupConfiguration ).toHaveBeenCalled();
-    expect( underTest.conditions.uploadedFile ).toBe( file );
+    expect(underTest.email).toBe(email);
+    expect(mockStaffAccountService.getEmail).toHaveBeenCalled();
+    expect(underTest.setConfirmPopupConfiguration).toHaveBeenCalled();
+    expect(underTest.conditions.uploadedFile).toBe(file);
   });
 
-  it( 'Method paymentTaxRegister SHOULD call setEmailCheckPopupConfigurationBase method WHEN email does not exists', () => {
+  it('Method paymentTaxRegister SHOULD call setEmailCheckPopupConfigurationBase method WHEN email does not exists', () => {
     // given
     const file = createMockFile();
     underTest.files = [file];
-    spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( of( null ) );
-    spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
+    spyOn(mockStaffAccountService, 'getEmail').and.returnValue(of(null));
+    spyOn(underTest, 'setEmailCheckPopupConfigurationBase').and.stub();
 
     // when
     underTest.paymentTaxRegister();
 
     // then
-    expect( underTest.email ).toBe( '' );
-    expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
-    expect( underTest.setEmailCheckPopupConfigurationBase ).toHaveBeenCalled();
-    expect( underTest.conditions.uploadedFile ).toBe( file );
+    expect(underTest.email).toBe('');
+    expect(mockStaffAccountService.getEmail).toHaveBeenCalled();
+    expect(underTest.setEmailCheckPopupConfigurationBase).toHaveBeenCalled();
+    expect(underTest.conditions.uploadedFile).toBe(file);
   });
 
-  it( 'Method paymentTaxRegister SHOULD not call any methods WHEN error occurs', () => {
+  it('Method paymentTaxRegister SHOULD not call any methods WHEN error occurs', () => {
     // given
     const file = createMockFile();
     underTest.files = [file];
-    spyOn( mockStaffAccountService, 'getEmail' ).and.returnValue( throwError( new Error() ) );
-    spyOn( underTest, 'setConfirmPopupConfiguration' ).and.stub();
-    spyOn( underTest, 'setEmailCheckPopupConfigurationBase' ).and.stub();
+    spyOn(mockStaffAccountService, 'getEmail').and.returnValue(throwError(new Error()));
+    spyOn(underTest, 'setConfirmPopupConfiguration').and.stub();
+    spyOn(underTest, 'setEmailCheckPopupConfigurationBase').and.stub();
 
     // when
     underTest.paymentTaxRegister();
 
     // then
-    expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
-    expect( underTest.setConfirmPopupConfiguration ).not.toHaveBeenCalled();
-    expect( underTest.setEmailCheckPopupConfigurationBase ).not.toHaveBeenCalled();
-    expect( underTest.conditions.uploadedFile ).toBe( file );
+    expect(mockStaffAccountService.getEmail).toHaveBeenCalled();
+    expect(underTest.setConfirmPopupConfiguration).not.toHaveBeenCalled();
+    expect(underTest.setEmailCheckPopupConfigurationBase).not.toHaveBeenCalled();
+    expect(underTest.conditions.uploadedFile).toBe(file);
   });
-  it( 'Method setConfirmPopupConfiguration SHOULD set correct confirmPopupConfiguration WHEN called', () => {
+
+  it('Method setConfirmPopupConfiguration SHOULD set correct confirmPopupConfiguration WHEN called', () => {
     // given
-    underTest.email = 'staff@email.com';
-    underTest.conversionCount = 5;
-    spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
-    const message: { [key: string]: number | string } = {
-      ['email']: 'staff@email.com',
-      ['conversionCount']: 5,
-    };
+    spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of(localizedString));
 
     // when
     underTest.setConfirmPopupConfiguration();
 
     // then
-    expect( underTest.confirmPopupConfiguration.title ).toBe( conversionPopupTitleOptions.updateTitle );
-    expect( underTest.confirmPopupConfiguration.actionConfirmationButtonName ).toBe( conversionPopupActionsButtonName.confirmation );
-    expect( underTest.confirmPopupConfiguration.actionCancellationButtonName ).toBe( conversionPopupActionsButtonName.cancellation );
-    expect( underTest.confirmPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
-    expect( underTest.confirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
-    expect( underTest.isShowConfirmPopup ).toBeTruthy();
-    expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'registerConfirmMessage', message );
-    expect( underTest.confirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
+    expect(underTest.confirmPopupConfiguration.title).toBe(conversionPopupTitleOptions.updateTitle);
+    expect(underTest.confirmPopupConfiguration.actionConfirmationButtonName).toBe(conversionPopupActionsButtonName.confirmation);
+    expect(underTest.confirmPopupConfiguration.actionCancellationButtonName).toBe(conversionPopupActionsButtonName.cancellation);
+    expect(underTest.confirmPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
+    expect(underTest.confirmPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
+    expect(underTest.isShowConfirmPopup).toBeTruthy();
+    expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalled()
+    expect(underTest.confirmPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
   });
 });

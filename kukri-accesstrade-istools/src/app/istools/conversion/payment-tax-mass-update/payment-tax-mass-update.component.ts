@@ -2,11 +2,11 @@ import { Component } from '@angular/core';
 import {BaseUpdateComponent} from '../base-update.component';
 import {
   CampaignService,
-  conversionLocalizationMessages, conversionPermissions,
+  conversionPermissions,
   conversionPopupActionsButtonClass,
   conversionPopupActionsButtonName,
   conversionPopupTitleOptions,
-  ConversionService,
+  ConversionService, 
   conversionUpdateConfirmParamNames,
   conversionUpdateMessages,
   CountryService,
@@ -14,12 +14,12 @@ import {
   LocalizationService,
   MomentService,
   MonthlyClosureService,
+  paymentTaxLocalizationMessages,
   PaymentTaxMassUpdateConditions,
   PermissionService,
   PopupConfiguration,
   StaffAccountService
 } from '../../../shared';
-
 @Component({
   selector: 'app-payment-tax-mass-update',
   templateUrl: './payment-tax-mass-update.component.html',
@@ -60,6 +60,7 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
         res => {
           if(res === false) {
             this.errorMessage = conversionPermissions.noPermissions;
+            // this.hasPermission = true;
           } else {
             this.hasPermission = true;
           }
@@ -74,10 +75,6 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
     this.isShowEmailCheckPopup = false;
   }
 
-  closeFailPopup() {
-    this.isShowFailPopup = false;
-  }
-
   closeSuccessPopup() {
     this.isShowSuccessPopup = false;
   }
@@ -87,12 +84,9 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
       this.isShowConfirmPopup = false;
       this.conversionService.paymentTaxMassUpdate( this.conditions ).subscribe(
           success => {
-            this.setSuccessPopupConfiguration()
+            this.setSuccessPopupConfiguration();
           },
-          error => {
-            this.isFailed = true;
-            this.setFailPopupConfiguration( error );
-          });
+          error => {});
     } else {
       this.isShowConfirmPopup = false;
     }
@@ -131,8 +125,7 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
     this.confirmPopupConfiguration.isActionConfirmationButtonLeft = false;
     const message: { [key: string]: number | string } = {};
     message[conversionUpdateConfirmParamNames.email] = this.email;
-    message[conversionUpdateConfirmParamNames.conversionCount] = this.conversionCount;
-    this.localizationService.localizeWithParameters( conversionLocalizationMessages.registerConfirmMessage, message ).subscribe(
+    this.localizationService.localizeWithParameters( paymentTaxLocalizationMessages.paymentTaxMassConfirmMessage, message ).subscribe(
         ( localizedString: string ) => {
           this.isShowConfirmPopup = true;
           this.confirmPopupConfiguration.messageWithInnerHtml = localizedString;

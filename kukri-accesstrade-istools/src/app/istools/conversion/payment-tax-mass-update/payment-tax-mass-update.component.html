@@ -32,5 +32,4 @@
 <at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)" [isVisible]="isShowConfirmPopup"></at-popup>
 <at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></at-popup>
 <at-popup [popupConfiguration]="successPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowSuccessPopup"></at-popup>
-<at-popup [popupConfiguration]="failPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowFailPopup"></at-popup>
 <loader [isLoaderVisible]="isLoading || isCampaignLoading"></loader>
