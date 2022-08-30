@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { CryptoService, AuthService, JwtService } from '../../shared/services';
+import * as uuid from 'uuid';
 
 @Component({
     templateUrl: 'super-sign-in.component.html'
@@ -15,14 +16,15 @@ export class SuperSignInComponent {
     }
     
     ngOnInit() {
+        let correlationId = uuid.v4();
         try {
             let token = this.activatedRoute.snapshot.queryParams['token'];
             let splitToken = this.cryptoService.decryptAES256(token, this.aes256SuperSignInKey, this.aes256SuperSignInIV).split(":");
             let email = splitToken[0];
             let authorization = splitToken[1].substring(0, 64);
-           
+
             this.authService.signOut();
-            this.authService.authenticate( email, authorization ).subscribe(
+            this.authService.authenticate( email, authorization, correlationId ).subscribe(
                 success => {
                     this.jwtService.loadAuthInfo();
                     this.router.navigate( ['/dashboard'] );
@@ -32,7 +34,7 @@ export class SuperSignInComponent {
                 }
             );
         } catch (e) {
-            console.error(e);
+            console.error(`[${correlationId}] :  ${e}`);
             this.router.navigate( ['/'] );
         }
     }
