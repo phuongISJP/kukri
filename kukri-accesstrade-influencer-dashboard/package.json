@@ -17,11 +17,11 @@
     "@angular/cdk": "8.2.3",
     "@angular/common": "^9.1.13",
     "@angular/compiler": "8.2.14",
-    "@angular/core": "8.2.14",
-    "@angular/forms": "8.2.14",
+    "@angular/core": "^9.1.13",
+    "@angular/forms": "^9.1.13",
     "@angular/http": "7.2.15",
     "@angular/material": "8.2.3",
-    "@angular/platform-browser": "8.2.14",
+    "@angular/platform-browser": "^9.1.13",
     "@angular/platform-browser-dynamic": "8.2.14",
     "@angular/router": "8.2.14",
     "@fortawesome/angular-fontawesome": "^0.6.0",
@@ -80,7 +80,7 @@
     "themify-icons": "1.0.0",
     "ts-md5": "1.2.7",
     "web-animations-js": "2.3.2",
-    "zone.js": "0.9.1"
+    "zone.js": "^0.9.1"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "0.803.19",
