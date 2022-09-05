@@ -29,26 +29,8 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
-                        <label class="col-md-1 control-label">{{"Confirmation Date" | translate}}</label>
+                        <label class="col-md-1 control-label">{{"New Status" | translate}}</label>
                         <div class="col-md-4 control-label">
-                            <div class="ui-radio ui-radio-success text-left">
-                                <label class="ui-radio-inline">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.today}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
-                                    <span>{{"Today" | translate}}</span>
-                                </label>
-                                <label class="ui-radio-inline" *ngIf="hasPermissionOfActionApproveCsv">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
-                                    <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }}</span>
-                                </label>
-                                <label class="ui-radio-inline inline-flex" *ngIf="dateRangePicker">
-                                    <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
-                                    <span>{{"Custom" | translate}}</span>
-                                    <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
-                                </label>
-                            </div>
-                        </div>
-                        <label class="col-md-1 control-label">{{"Status" | translate}}</label>
-                        <div class="col-md-3 control-label">
                             <div class="ui-radio ui-radio-success text-left">
                                 <label class="ui-radio-inline">
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
@@ -58,8 +40,32 @@
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Rejected" | translate}}</span>
                                 </label>
+                                <label class="ui-radio-inline">
+                                    <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
+                                    <span>{{"Pending" | translate}}</span>
+                                </label>
                             </div>
                         </div>
+                        <ng-template [ngIf]="conditions.selectedConversionStatus != conversionStatus.pending">
+                            <label class="col-md-1 control-label">{{"Confirmation Date" | translate}}</label>
+                            <div class="col-md-4 control-label">
+                                <div class="ui-radio ui-radio-success text-left">
+                                    <label class="ui-radio-inline">
+                                        <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.today}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
+                                        <span>{{"Today" | translate}}</span>
+                                    </label>
+                                    <label class="ui-radio-inline" *ngIf="hasPermissionOfActionApproveCsv">
+                                        <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.endOfTargetMonth}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
+                                        <span>{{ lastDayOfClosedTargetMonth | date: dateMediumFormat }}</span>
+                                    </label>
+                                    <label class="ui-radio-inline inline-flex" *ngIf="dateRangePicker">
+                                        <input type="radio" name="selectedConfirmationDate" value="{{conversionConfirmationTimeType.custom}}" [(ngModel)]="conditions.selectedConversionConfirmationTimeType" (change)="onConfirmationTypeChanged()">
+                                        <span>{{"Custom" | translate}}</span>
+                                        <input daterangepicker name="dateRangePicker" class="form-control date-picker" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.date" (selected)="onDateSelected($event)" readonly="readonly"/>
+                                    </label>
+                                </div>
+                            </div>
+                        </ng-template>
                     </div>
                 </div>
                 <div class="row">
