@@ -191,5 +191,8 @@
       }
     }
   },
-  "defaultProject": "kukri-accesstrade-influencer-dashboard"
+  "defaultProject": "kukri-accesstrade-influencer-dashboard",
+  "cli": {
+    "analytics": false
+  }
 }

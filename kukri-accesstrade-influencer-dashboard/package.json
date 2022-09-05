@@ -13,17 +13,17 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "8.2.14",
+    "@angular/animations": "9.1.13",
     "@angular/cdk": "8.2.3",
     "@angular/common": "^9.1.13",
-    "@angular/compiler": "8.2.14",
+    "@angular/compiler": "9.1.13",
     "@angular/core": "^9.1.13",
     "@angular/forms": "^9.1.13",
     "@angular/http": "7.2.15",
     "@angular/material": "8.2.3",
     "@angular/platform-browser": "^9.1.13",
-    "@angular/platform-browser-dynamic": "8.2.14",
-    "@angular/router": "8.2.14",
+    "@angular/platform-browser-dynamic": "9.1.13",
+    "@angular/router": "9.1.13",
     "@fortawesome/angular-fontawesome": "^0.6.0",
     "@fortawesome/fontawesome-svg-core": "^1.2.27",
     "@ng-bootstrap/ng-bootstrap": "4.2.2",
@@ -83,10 +83,10 @@
     "zone.js": "^0.9.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "0.803.19",
-    "@angular/cli": "8.3.19",
-    "@angular/compiler-cli": "8.2.14",
-    "@angular/language-service": "8.2.14",
+    "@angular-devkit/build-angular": "0.901.15",
+    "@angular/cli": "9.1.15",
+    "@angular/compiler-cli": "9.1.13",
+    "@angular/language-service": "9.1.13",
     "@types/jasmine": "3.3.8",
     "@types/jasminewd2": "2.0.3",
     "@types/node": "12.0.12",
@@ -100,6 +100,6 @@
     "ts-node": "7.0.0",
     "tslib": "^1.10.0",
     "tslint": "5.15.0",
-    "typescript": "3.5.3"
+    "typescript": "3.8.3"
   }
 }
