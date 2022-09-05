@@ -306,22 +306,15 @@ export class ApiService {
     /**
      * Made public for testing.
      */
-    handleError( response: any, correlationId: string ) {
-        if ( response instanceof Error ) {
-            this.errorLogService.handleErrorLog( response.stack, correlationId );
+    handleError(response: any, correlationId: string) {
+        if (response instanceof Error) {
+            this.errorLogService.handleErrorLog(response.stack, correlationId);
             response.stack += " :: " + correlationId;
-            return throwError( response );
+        } else {
+            this.errorLogService.handleErrorLog(response.message, correlationId);
+            response.message += " :: " + correlationId
         }
-        this.errorLogService.handleErrorLog( response.message, correlationId );
-        return throwError( new Error( response.message + " :: " + correlationId  ) );
-    }
-
-    /**
-     * Made public for testing.
-     */
-    handleErrorForResponse( response: any, correlationId: string ) {
-        response.stack += " :: " + correlationId ;
-        return throwError( response );
+        return throwError(response);
     }
 
     /**
