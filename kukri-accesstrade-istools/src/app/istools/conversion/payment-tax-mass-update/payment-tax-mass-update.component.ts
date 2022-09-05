@@ -56,9 +56,8 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
   ngOnInit(): void {
     this.permissionService.hasTaxMassUpdatePermission( ).subscribe(
         res => {
-          if(res === false) {
+          if(!res) {
             this.errorMessage = conversionPermissions.noPermissions;
-            // this.hasPermission = true;
           } else {
             this.hasPermission = true;
           }
