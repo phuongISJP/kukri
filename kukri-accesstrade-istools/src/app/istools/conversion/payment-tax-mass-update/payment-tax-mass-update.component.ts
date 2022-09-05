@@ -34,8 +34,6 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
   isShowConfirmPopup: boolean = false;
   isShowFailPopup: boolean = false;
   isShowSuccessPopup: boolean = false;
-  files: File[] = [];
-  conversionCount: number = 0;
   hasPermission: boolean = false;
   errorMessage: string = '';
   conditions = new PaymentTaxMassUpdateConditions();
@@ -131,22 +129,5 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
           this.confirmPopupConfiguration.messageWithInnerHtml = localizedString;
         }
     );
-  }
-
-  onFileChange(event) {
-    this.conversionCount = 0;
-    this.files = event.target.files;
-    if ( this.files.length > 0 ) {
-      let fileReader: FileReader = new FileReader();
-      fileReader.onloadend = ( e ) => {
-        const csvContents = fileReader.result.toString().split( '\n' );
-        for ( let i = 1; i < csvContents.length; i++ ) {
-          if ( csvContents[i] && csvContents[i].trim().length > 0 ) {
-            this.conversionCount++;
-          }
-        }
-      };
-      fileReader.readAsText( this.files[0] );
-    }
   }
 }

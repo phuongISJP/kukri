@@ -129,23 +129,6 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
     expect(underTest.errorMessage).toBe(conversionPermissions.noPermissions);
   });
 
-  it('Method onFileChange SHOULD return correct data WHEN file type is CSV', () => {
-    // given
-    const file = createMockFile();
-    underTest.files = [file];
-    underTest.conversionCount = 0;
-    const mockEvt = { target: { files: [file] } };
-    const mockReader: FileReader = jasmine.createSpyObj('FileReader', ['readAsText', 'onload']);
-    spyOn(window as any, 'FileReader').and.returnValue(mockReader);
-
-    // when
-    underTest.onFileChange(mockEvt);
-
-    // then
-    expect((window as any).FileReader).toHaveBeenCalled();
-    expect(mockReader.readAsText).toHaveBeenCalledWith(file);
-  })
-
   it('Method setSuccessPopupConfiguration SHOULD set correct updateSuccessPopupConfiguration WHEN called', () => {
     // when
     underTest.setSuccessPopupConfiguration();
