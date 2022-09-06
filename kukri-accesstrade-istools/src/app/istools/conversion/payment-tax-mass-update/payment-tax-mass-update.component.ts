@@ -16,6 +16,7 @@ import {
   MonthlyClosureService,
   paymentTaxLocalizationMessages,
   PaymentTaxMassUpdateConditions,
+  Permissions,
   PermissionService,
   PopupConfiguration,
   StaffAccountService
@@ -55,7 +56,7 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
   }
 
   ngOnInit(): void {
-    this.permissionService.hasTaxMassUpdatePermission( ).subscribe(
+    this.permissionService.hasPermission(Permissions.paymentTaxMassUpdatePermission).subscribe(
         res => {
           if(!res) {
             this.errorMessage = conversionPermissions.noPermissions;

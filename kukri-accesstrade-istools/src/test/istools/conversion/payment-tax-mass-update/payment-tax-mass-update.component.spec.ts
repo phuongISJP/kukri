@@ -48,7 +48,7 @@ class MockMonthlyClosureService {
 };
 
 class MockPermissionService {
-  hasTaxMassUpdatePermission(): Observable<any> {
+  hasPermission(params : string): Observable<any> {
     return of(null);
   }
 };
@@ -107,9 +107,9 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
     }));
 
 
-  it('Method ngOnInit SHOULD return correct data WHEN hasTaxMassUpdatePermission is true', () => {
+  it('Method ngOnInit SHOULD return correct data WHEN hasPermission is true', () => {
     // given
-    spyOn(mockPermissionService, 'hasTaxMassUpdatePermission').and.returnValue(of(true));
+    spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(true));
 
     // when
     underTest.ngOnInit();
@@ -118,9 +118,9 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
     expect(underTest.hasPermission).toBeTruthy();
   });
 
-  it('Method ngOnInit SHOULD return correct data WHEN hasTaxMassUpdatePermission is false', () => {
+  it('Method ngOnInit SHOULD return correct data WHEN hasPermission is false', () => {
     // given
-    spyOn(mockPermissionService, 'hasTaxMassUpdatePermission').and.returnValue(of(false));
+    spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(false));
 
     // when
     underTest.ngOnInit();
