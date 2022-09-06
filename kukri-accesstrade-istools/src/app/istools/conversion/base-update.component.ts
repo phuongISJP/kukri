@@ -46,7 +46,6 @@ export class BaseUpdateComponent {
     conversionCount: number = 0;
     files: File[] = [];
 
-
     conditions: any = {};
     isLoading: boolean;
     isCampaignLoading: boolean;

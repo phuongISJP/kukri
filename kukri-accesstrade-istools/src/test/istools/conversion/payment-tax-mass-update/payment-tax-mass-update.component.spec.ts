@@ -1,4 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
+import { error } from 'console';
 import { Observable, of, throwError } from 'rxjs'
 import { PaymentTaxMassUpdateComponent } from 'src/app/istools/conversion/payment-tax-mass-update/payment-tax-mass-update.component';
 import {
@@ -144,7 +145,7 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
 
   it('Method confirmProcess SHOULD call setSuccessPopupConfiguration method WHEN isConfirmed is true and success register', () => {
     // given
-    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of(true));
+    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of('Some thing'));
     spyOn(underTest, 'setSuccessPopupConfiguration').and.stub();
 
     // when
@@ -155,9 +156,26 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
     expect(underTest.setSuccessPopupConfiguration).toHaveBeenCalled();
   });
 
+  it('Method confirmProcess SHOULD call setSuccessPopupConfiguration method WHEN isConfirmed is true and error upload file', () => {
+    // given
+    underTest.errorMessage = conversionPermissions.errorUploadTaxMass
+    underTest.isFail = true
+    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of(null));
+    spyOn(underTest, 'setSuccessPopupConfiguration').and.stub();
+
+    // when
+    underTest.confirmProcess(false);
+
+    // then
+    expect(mockConversionService.paymentTaxMassUpdate).not.toHaveBeenCalledWith(underTest.conditions);
+    expect(underTest.setSuccessPopupConfiguration).not.toHaveBeenCalled();
+    expect(underTest.errorMessage).toBe(conversionPermissions.errorUploadTaxMass)
+    expect(underTest.isFail).toBeTruthy()
+  });
+
   it('Method confirmProcess SHOULD not call any methods WHEN isConfirmed is false', () => {
     // given
-    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of(false));
+    spyOn(mockConversionService, 'paymentTaxMassUpdate').and.returnValue(of(null));
     spyOn(underTest, 'setSuccessPopupConfiguration').and.stub();
 
     // when

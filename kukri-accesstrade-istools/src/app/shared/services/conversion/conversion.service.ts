@@ -17,7 +17,7 @@ export class ConversionService {
         return this.apiService.postFormDataAndExtractResult( '/v1/staff/conversion/with-click-id', formData );
     }
 
-    paymentTaxMassUpdate( conditions: PaymentTaxMassUpdateConditions ): Observable<boolean> {
+    paymentTaxMassUpdate( conditions: PaymentTaxMassUpdateConditions ): Observable<any> {
         let formData = new FormData();
         formData.append( 'file', conditions.uploadedFile );
         return this.apiService.postFormDataAndExtractResult( '/v1/staff/payment/tax-mass/csv', formData );

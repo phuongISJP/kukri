@@ -18,12 +18,12 @@
                 <div class="row">
                     <div class="form-group payment-tax-btn-group">
                         <div class="col-md-6 control-label reg-button">
-                            <button class="btn btn-success" type="button" (click)="paymentTaxRegister()" [disabled]="files.length < 1 || conversionCount == 0">Register</button>
+                            <button class="btn btn-success" type="button" (click)="paymentTaxRegister()" [disabled]="files.length < 1 || conversionCount == 0 || files[0].type !== 'text/csv'">Update</button>
                         </div>
                     </div>
                 </div>
             </form>
-            <div *ngIf="!hasPermission">
+            <div *ngIf="!hasPermission || isFail">
                 <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
             </div>
         </div>

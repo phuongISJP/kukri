@@ -35,6 +35,7 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
   isShowFailPopup: boolean = false;
   isShowSuccessPopup: boolean = false;
   hasPermission: boolean = false;
+  isFail : boolean = false;
   errorMessage: string = '';
   conditions = new PaymentTaxMassUpdateConditions();
   emailCheckPopupConfiguration = new PopupConfiguration();
@@ -76,14 +77,20 @@ export class PaymentTaxMassUpdateComponent extends BaseUpdateComponent {
     this.isShowSuccessPopup = false;
   }
 
-  confirmProcess( isConfirmed: boolean ) {
-    if ( isConfirmed ) {
+  confirmProcess(isConfirmed: boolean) {
+    if (isConfirmed) {
       this.isShowConfirmPopup = false;
-      this.conversionService.paymentTaxMassUpdate( this.conditions ).subscribe(
-          success => {
-            this.setSuccessPopupConfiguration();
-          },
-          error => {});
+      this.conversionService.paymentTaxMassUpdate(this.conditions).subscribe(
+        success => {
+          this.setSuccessPopupConfiguration();
+        },
+        error => {
+          this.isFail = true
+          this.errorMessage = conversionPermissions.errorUploadTaxMass
+          setTimeout(function () {
+            window.location.reload();
+          }, 2000);
+        });
     } else {
       this.isShowConfirmPopup = false;
     }
