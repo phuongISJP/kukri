@@ -43,7 +43,7 @@ export class BaseUpdateComponent {
     selectedCountry: Country;
     selectedCampaign: Item = null;
     selectedCampaignNames: Item[] = [];
-    conversionCount: number = 0;
+    invoiceCount: number = 0;
     files: File[] = [];
 
     conditions: any = {};
@@ -157,7 +157,7 @@ export class BaseUpdateComponent {
     }
 
     onUploadFile(event) {
-        this.conversionCount = 0;
+        this.invoiceCount = 0;
         this.files = event.target.files;
         if (this.files.length > 0) {
             let fileReader: FileReader = new FileReader();
@@ -165,7 +165,7 @@ export class BaseUpdateComponent {
                 const csvContents = fileReader.result.toString().split('\n');
                 for (let i = 1; i < csvContents.length; i++) {
                     if (csvContents[i] && csvContents[i].trim().length > 0) {
-                        this.conversionCount++;
+                        this.invoiceCount++;
                     }
                 }
             };
