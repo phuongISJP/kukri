@@ -44,7 +44,7 @@ import { SignInModule } from './sign-in/sign-in.module';
         HttpClientModule,
         BrowserModule,
         BrowserAnimationsModule,
-        RouterModule.forRoot(routes,{ useHash:true}),
+        RouterModule.forRoot(routes,{ useHash: true, relativeLinkResolution: 'legacy' }),
         DashboardModule,
         SignInModule,
         UserRedirectionModule,

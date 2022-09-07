@@ -1,4 +1,4 @@
-import { async, inject, TestBed, } from '@angular/core/testing';
+import { inject, TestBed, waitForAsync } from '@angular/core/testing';
 import { ApiService, ErrorLogService, JwtService } from '../../../../app';
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
@@ -98,7 +98,7 @@ describe( 'ApiService Test', () => {
         });
     });
 
-    it( 'Method getData SHOULD call handle error WHEN error occurs', async(() => {
+    it( 'Method getData SHOULD call handle error WHEN error occurs', waitForAsync(() => {
         // given
         const path = '/path';
         const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
