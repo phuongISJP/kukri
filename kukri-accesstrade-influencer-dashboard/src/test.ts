@@ -1,5 +1,4 @@
 // This file is required by karma.conf.js and loads recursively all the .spec and framework files
-
 import 'zone.js/testing';
 import { getTestBed } from '@angular/core/testing';
 import {
@@ -8,18 +7,27 @@ import {
 } from '@angular/platform-browser-dynamic/testing';
 import { SpecReporter } from "jasmine-spec-reporter";
 
-declare const require: any;
+declare const require: {
+    context(
+      path: string,
+      deep?: boolean,
+      filter?: RegExp,
+    ): {
+      <T>(id: string): T;
+      keys(): string[];
+    };
+  };
 
-let specReporter = new SpecReporter( {
-    spec: {
-        displayStacktrace: true
-    },
-    summary: {
-        displayDuration: false
-    }
-} );
+// let specReporter = new SpecReporter( {
+//     spec: {
+//         displayPending: true
+//     },
+//     summary: {
+//         displayDuration: false
+//     }
+// } );
 
-jasmine.getEnv().addReporter( specReporter );
+// jasmine.getEnv().addReporter( specReporter );
 
 // First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
