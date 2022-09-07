@@ -137,13 +137,15 @@ export class AuthService {
     /**
      * Made public for testing.
      */
-    handleError( response: any, correlationId: string ) {
-        if ( response instanceof Error ) {
-            this.errorLogService.handleErrorLog( response.stack, correlationId );
-            return throwError( response );
+    handleError(response: any, correlationId: string) {
+        if (response instanceof Error) {
+            this.errorLogService.handleErrorLog(response.stack, correlationId);
+            response.stack += " :: " + correlationId;
+        } else {
+            this.errorLogService.handleErrorLog(response.message, correlationId);
+            response.message += " :: " + correlationId
         }
-        this.errorLogService.handleErrorLog( response.message, correlationId );
-        return throwError( new Error( response.message ) );
+        return throwError(response);
     }
 
     private saveAuthInfo( response: any ) {
