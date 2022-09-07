@@ -1,30 +1,30 @@
 <div *ngIf="!isLoading" class="creatives">
   <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
-    <div class="creative-group-image mb16" [class.creative-no-image]="!selectedCreatives[i].imageUrl  ">
-      <i *ngIf="!selectedCreatives[i].imageUrl" class="ion-image"></i>
-      <img *ngIf="selectedCreatives[i].imageUrl" src="{{selectedCreatives[i].imageUrl}}">
-    </div>
-    <div class="creative-group-contents mb16 txt-div-wrapper">
-      <div>
-        <label class="creative-group-title ellipsis">{{creativeGroup.name}}</label>
+    <a (click)="showDetails(creativeTypeImage, creativeGroup)" style="display:contents">
+      <div class="creative-group-image mb16" [class.creative-no-image]="!selectedCreatives[i].imageUrl  ">
+        <i *ngIf="!selectedCreatives[i].imageUrl" class="ion-image"></i>
+        <img *ngIf="selectedCreatives[i].imageUrl" src="{{selectedCreatives[i].imageUrl}}">
       </div>
-      <div>
-        <label class="creative-group-description ellipsis">{{creativeGroup.description}}</label>
-      </div>
-      <div class="mt20 txt-div-wrapper">
-        <div class="creative-group-sizes-title">
-          <label>{{"Sizes" | translate}}</label>
+      <div class="creative-group-contents mb16 txt-div-wrapper">
+        <div>
+          <label class="creative-group-title ellipsis">{{creativeGroup.name}}</label>
         </div>
-        <div class="creative-group-sizes txt-div-wrapper">
-          <label class="ellipsis">{{creativeGroupSizes[i]}}</label>
+        <div>
+          <label class="creative-group-description ellipsis">{{creativeGroup.description}}</label>
+        </div>
+        <div class="mt20 txt-div-wrapper">
+          <div class="creative-group-sizes-title">
+            <label>{{"Sizes" | translate}}</label>
+          </div>
+          <div class="creative-group-sizes txt-div-wrapper">
+            <label class="ellipsis">{{creativeGroupSizes[i]}}</label>
+          </div>
         </div>
       </div>
-    </div>
-    <div class="mb16 icon-area">
-      <a class="campaign-name-color" (click)="showDetails(creativeTypeImage, creativeGroup)">
+      <div class="mb16 icon-area campaign-name-color" >
         <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
-      </a>
-    </div>
+      </div>
+    </a>
   </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
