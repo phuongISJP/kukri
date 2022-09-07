@@ -18,7 +18,6 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "showCircularDependencies": false,
             "aot": false,
             "assets": [
               "src/favicon.ico",
@@ -183,7 +182,6 @@
       }
     }
   },
-  "defaultProject": "kukri-accesstrade-influencer-dashboard",
   "cli": {
     "analytics": false
   }
