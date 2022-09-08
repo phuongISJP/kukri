@@ -12,7 +12,7 @@
           <form class="form-horizontal">
             <div class="form-group form-group-lg">
               <div *ngIf="isAccountAuthFailed" class="alert alert-danger">{{"Email or password is not correct." | translate}}</div>
-              <div *ngIf="isSystemError" class="alert alert-danger">{{"Internal server error" | translate}} [{{systemErrorTime}}]. {{"Please contact our system administrator" | translate}}</div>
+              <div *ngIf="isSystemError" class="alert alert-danger">{{"Internal server error" | translate}} [{{systemErrorTime}}] [{{correlationId}}]. {{"Please contact our system administrator" | translate}}</div>
               <label class="control-label medium" >{{"Email" | translate}}</label>
               <input type="text" class="form-control" name="name" [(ngModel)]="account.name" required>
               <label class="control-label medium" >{{"Password" | translate}}</label>
