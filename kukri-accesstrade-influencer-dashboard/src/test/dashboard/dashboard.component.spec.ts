@@ -8,20 +8,20 @@ import { Site } from "../../app/shared/models";
 import { LocalStorageService, PublisherAccountService, SiteService } from "../../app/shared/services";
 
 class MockRouter {
-    navigate(): void { };
+    navigate(...params : any): void { };
 };
 class MockRenderer2 {
 };
 
 class MockSiteService {
-    listSites() { };
-    setCurrentSiteId(): void {
+    listSites() : any { };
+    setCurrentSiteId(...params : any): void {
         return;
     }
 };
 
 class MockPublisherAccountService {
-    getOnboardingQuestionProgress() { };
+    getOnboardingQuestionProgress() : any { };
 }
 
 class MockLocalStorageService {

@@ -18,7 +18,7 @@ export class MockLocation {
 };
 
 export class MockRouter {
-    navigate(): void { };
+    navigate(...params : any): void { };
     navigateByUrl(): void {};
 };
 

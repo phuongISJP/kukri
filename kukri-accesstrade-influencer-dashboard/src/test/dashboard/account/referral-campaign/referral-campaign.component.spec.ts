@@ -48,7 +48,7 @@ class MockCampaignService {
         return of( "" );
     }
 
-    getCampaignDetails( siteId: number, campaignId: number ): Observable<string> {
+    getCampaignDetails( siteId: number, campaignId: number ): any {
         return of( "" );
     }
 }
@@ -180,7 +180,7 @@ describe( 'ReferralCampaignComponent', () => {
 
     it( "Method generateAffiliation SHOULD call getCampaignDetails and do not call applyCampaigns method WHEN isAffiliated returns true", () => {
         // given
-        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValues( of( "true" ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValues( of( true ) );
         spyOn( mockCampaignService, 'applyCampaigns' ).and.stub();
         spyOn( underTest, 'getCampaignDetails' ).and.stub();
 
@@ -269,7 +269,7 @@ describe( 'ReferralCampaignComponent', () => {
         underTest.getCampaignDetails();
 
         // then
-        expect( underTest.campaignDetails ).toBe( campaignDetails );
+        expect( underTest.campaignDetails ).toEqual( campaignDetails );
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.setReferralLink ).toHaveBeenCalled();
         expect( underTest.setCurrency ).toHaveBeenCalled();

@@ -18,7 +18,7 @@ export class MockCountryService {
 };
 
 export class MockReportService {
-    getRewardDetail(): Observable<ConversionReport> {
+    getRewardDetail(...params : any): Observable<ConversionReport> {
         return null;
     }
 };

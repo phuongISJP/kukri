@@ -6,13 +6,13 @@ import { Observable } from 'rxjs';
 import { SocialMediaAccountDetailsComponent } from 'src/app/dashboard/social-media-accounts';
 
 class MockRouter {
-    navigate(): void { };
+    navigate(...params : any): void { };
     navigateByUrl(): void { };
 };
 
 class MockSiteService {
-    getSite() { };
-    deleteSite() { };
+    getSite() : any { };
+    deleteSite() : any { };
 };
 
 class MockActivatedRoute {
