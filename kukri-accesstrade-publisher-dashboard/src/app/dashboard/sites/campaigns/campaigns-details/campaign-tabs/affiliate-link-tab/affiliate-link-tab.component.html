@@ -1,8 +1,8 @@
 <div *ngIf="!isLoading" class="campaign-creative-links" [class.expand]="showFullDescription">
     <div class="creative-panel">
-        <div *ngIf="quickLink" class="row">
+        <div *ngIf="quickLink" class="row cursor-pointer">
             <a (click)="showDetails(creativeTypeQuickLink, quickLink, true)" style="color: #464646;">
-                <label class="col-md-11 col-xs-11 d-inline-block">{{"Quick Link" | translate}}</label>
+                <label class="col-md-11 col-xs-11 d-inline-block cursor-pointer">{{"Quick Link" | translate}}</label>
                 <div class="col-md-1 col-xs-1">
                     <i class="ion ion-chevron-right affiliation-creative-link-icon"></i>
                 </div>
@@ -15,9 +15,9 @@
     <div *ngFor="let textLink of textLinks">
         <hr>
         <div class="creative-panel">
-            <div class="row">
+            <div class="row cursor-pointer">
                 <a (click)="showDetails(creativeTypeQuickLink, quickLink, true)" style="color: #464646;">
-                    <label class="col-md-11 col-xs-11 d-inline-block">{{textLink.text}}</label>
+                    <label class="col-md-11 col-xs-11 d-inline-block cursor-pointer">{{textLink.text}}</label>
                     <div class="col-md-1 col-xs-1">
                         <i class="ion ion-chevron-right affiliation-creative-link-icon"></i>
                     </div>

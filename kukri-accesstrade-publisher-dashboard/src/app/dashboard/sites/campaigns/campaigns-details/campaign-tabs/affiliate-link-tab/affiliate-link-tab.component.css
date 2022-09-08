@@ -36,3 +36,7 @@ label {
 hr {
     border-bottom: 1px solid #E4E4E4;
 }
+
+.cursor-pointer {
+    cursor: pointer;
+}
