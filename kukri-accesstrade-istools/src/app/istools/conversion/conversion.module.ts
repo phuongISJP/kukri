@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { MassApprovalModule } from './mass-approval/mass-approval.module';
 import { RegisterWithClickIdModule } from './register-with-click-id/register-with-click-id.module';
+import {PaymentTaxMassUpdateModule} from './payment-tax-mass-update/payment-tax-mass-update.module';
 import { ConversionComponent } from './conversion.component';
 import { PaymentMassUpdateModule } from './payment-mass-update/payment-mass-update.module';
 import {
@@ -15,7 +16,7 @@ import {
     StaffAccountService,
     ConversionService,
     PaymentMassUpdateService
-} from '../../shared/services';
+} from '../../shared';
 
 @NgModule({
     providers: [ApiService,
@@ -28,7 +29,7 @@ import {
         StaffAccountService,
         ConversionService,
         PaymentMassUpdateService],
-    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule],
+    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule, PaymentTaxMassUpdateModule],
     declarations: [ConversionComponent],
     exports: [ConversionComponent]
 })
