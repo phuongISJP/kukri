@@ -1,3 +1,4 @@
+import { ErrorLogService } from './../logs/error-log.service';
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from 'rxjs';
@@ -13,12 +14,13 @@ import {
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
+import * as uuid from 'uuid';
 
 @Injectable()
 export class AuthService {
     private initialUrl: string = "";
 
-    constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService ) { }
+    constructor( private http: HttpClient, private apiService: ApiService, private stringService: StringService, private errorLogService: ErrorLogService ) { }
 
     get getInitialUrl(): string {
         return this.initialUrl;
@@ -32,11 +34,12 @@ export class AuthService {
      * Save user auth info.
      * @param {string} User id.
      * @param {string} User password.
+     * @param {string} correlationId for tracing log
      * @return {Observable<any>}
      */
-    signIn( id: string, password: string ): Observable<any> {
+    signIn( id: string, password: string, correlationId: string ): Observable<any> {
         return this.stringService.hashSha256( id.toLowerCase() + ':' + this.stringService.hashMd5( password ) ).pipe(
-            mergeMap( ( authorization: string ) => this.authenticate(id, authorization) )
+            mergeMap( ( authorization: string ) => this.authenticate(id, authorization, correlationId) )
         );
     }
 
@@ -44,17 +47,19 @@ export class AuthService {
      * Get user auth info.
      * @param {string} User id.
      * @param {string} User authorization.
+     * @param {string} correlationId for tracing log
      * @return {Observable<any>}
      */
-    authenticate( id: string, authorization: string ): Observable<any> {
+    authenticate( id: string, authorization: string, correlationId: string ): Observable<any> {
         let headers: HttpHeaders = new HttpHeaders({
             'Authorization': authorization,
-            'Content-Type': apiRequestHeader.contentType
+            'Content-Type': apiRequestHeader.contentType,
+            'X-Correlation-ID': correlationId
         });
 
         return this.http.get( env.apiUrl + `/auth/${id}`, { headers: headers }).pipe(
             map( this.saveAuthInfo ),
-            catchError( response => this.handleError( response ) )
+            catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
@@ -129,15 +134,25 @@ export class AuthService {
         return this.apiService.postDataAndExtractResultWithoutJwt('/resetpassword', recoveryCode);
     }
 
+    /**
+     * Made public for testing.
+     */
+    handleError(response: any, correlationId: string) {
+        if (response instanceof Error) {
+            this.errorLogService.handleErrorLog(response.stack, correlationId);
+            response.stack += " :: " + correlationId;
+        } else {
+            this.errorLogService.handleErrorLog(response.message, correlationId);
+            response.message += " :: " + correlationId
+        }
+        return throwError(response);
+    }
+
     private saveAuthInfo( response: any ) {
         localStorage.setItem( localStorageName.accountId, response.accountId );
         localStorage.setItem( localStorageName.userUid, response.userUid );
         localStorage.setItem( localStorageName.secretKey, response.secretKey );
 
         return '';
-    }
-
-    private handleError( response: HttpResponse<any> | any ) {
-        return throwError( response );
     }
 }

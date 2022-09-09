@@ -57,21 +57,23 @@ describe( 'Test ErrorLogService: ', () => {
 
     it( 'Method handleErrorLog SHOULD call generateErrorMessage and handleErrorMessages WHEN called', () => {
         // given
+        const correlationId = 'correlationId';
         const errorMessage: string = 'error message';
         const generatedMessage: string = 'generated error message';
         spyOn( underTest, 'generateErrorMessage' ).and.returnValue( generatedMessage );
         spyOn( underTest, 'handleErrorMessages' ).and.stub();
 
         // when
-        underTest.handleErrorLog( errorMessage );
+        underTest.handleErrorLog( errorMessage, correlationId );
 
         // then
-        expect( underTest.generateErrorMessage ).toHaveBeenCalledWith( errorMessage );
+        expect( underTest.generateErrorMessage ).toHaveBeenCalledWith( errorMessage, correlationId );
         expect( underTest.handleErrorMessages ).toHaveBeenCalledWith( generatedMessage );
     } );
 
     it( 'Method generateErrorMessage SHOULD return correct error message WHEN called', () => {
         // given
+        const correlationId = 'correlationId';
         const errorMessage: string = 'error message';
         const currentReadableTime: string = '2019-11-21 12:34:56';
         spyOn( mockMomentService, 'getDateTimeToday' ).and.returnValue( currentReadableTime );
@@ -85,13 +87,14 @@ describe( 'Test ErrorLogService: ', () => {
         const expected: string = `[KUKRI ERROR]
 error message
 Occurred DateTime: 2019-11-21 12:34:56
+Correlation ID: correlationId
 Location: http://current.locate
 Localstorage:
 	accountId: 123
 	accountName: gin123`;
 
         // when
-        const actual = underTest.generateErrorMessage( errorMessage );
+        const actual = underTest.generateErrorMessage( errorMessage, correlationId );
 
         // then
         expect( actual ).toBe( expected );
