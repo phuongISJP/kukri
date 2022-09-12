@@ -1,6 +1,6 @@
 <div *ngIf="!isLoading" class="creatives">
   <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
-    <a (click)="showDetails(creativeTypeImage, creativeGroup)" style="display:contents">
+    <a (click)="showDetails(creativeTypeImage, creativeGroup)" class="display-contents">
       <div class="creative-group-image mb16 cursor-pointer" [class.creative-no-image]="!selectedCreatives[i].imageUrl  ">
         <i *ngIf="!selectedCreatives[i].imageUrl" class="ion-image"></i>
         <img *ngIf="selectedCreatives[i].imageUrl" src="{{selectedCreatives[i].imageUrl}}">
