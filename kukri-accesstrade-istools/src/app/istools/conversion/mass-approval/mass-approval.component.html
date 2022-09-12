@@ -32,15 +32,15 @@
                         <label class="col-md-1 control-label">{{"New Status" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <div class="ui-radio ui-radio-success text-left">
-                                <label class="ui-radio-inline">
+                                <label class="ui-radio-inline" *ngIf="hasPermissionOfRejectedToPendingOrApproved">
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Approved" | translate}}</span>
                                 </label>
-                                <label class="ui-radio-inline">
+                                <label class="ui-radio-inline" *ngIf="hasPermissionOfApprovedToPendingOrRejected">
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Rejected" | translate}}</span>
                                 </label>
-                                <label class="ui-radio-inline">
+                                <label class="ui-radio-inline" *ngIf="hasPermissionOfApprovedToPendingOrRejected || hasPermissionOfRejectedToPendingOrApproved">
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Pending" | translate}}</span>
                                 </label>

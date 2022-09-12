@@ -158,7 +158,6 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat(this.conditions.selectedConfirmationDate);
         } else {
             updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessageIgnoreConfirmmationDate;
-            this.conditions.selectedConfirmationDate = null;
         }
         this.localizationService.localizeWithParameters( updateConfirmMessage, message ).subscribe(
             ( localizedString: string ) => {
