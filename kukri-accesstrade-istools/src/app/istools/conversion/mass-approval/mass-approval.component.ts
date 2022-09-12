@@ -79,7 +79,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             this.loadCampaigns();
         }
         this.setTodayAsDefault();
-        this.hasMassActionApproveCsvShowPermisson();
+        this.hasMassActionApproveCsvShowPermission();
         this.setDateRangePicker();
     }
 

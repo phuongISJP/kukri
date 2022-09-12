@@ -129,7 +129,7 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermission' ).and.stub();
         spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
@@ -138,7 +138,7 @@ describe( 'MassApprovalComponent Test', () => {
         // then
         expect( underTest.init ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
         expect( underTest.setLastDayOfClosedMonth ).not.toHaveBeenCalled();
         expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
     } );
@@ -151,7 +151,7 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermission' ).and.stub();
         spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
@@ -162,7 +162,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonth ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateSuccessPopupConfiguration method WHEN variation is true and success update', () => {

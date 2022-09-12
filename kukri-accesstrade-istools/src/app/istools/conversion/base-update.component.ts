@@ -101,7 +101,7 @@ export class BaseUpdateComponent {
             )
     }
 
-    hasMassActionApproveCsvShowPermisson() {
+    hasMassActionApproveCsvShowPermission() {
         this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe(
             hasPermission => {
                 this.hasPermissionOfActionApproveCsv = hasPermission;
