@@ -8,6 +8,10 @@
     display: grid;
 }
 
+.creative-panel-text-color {
+    color: #464646;
+}
+
 .row {
     align-items: center;
     justify-content: center;
@@ -35,4 +39,8 @@ label {
 
 hr {
     border-bottom: 1px solid #E4E4E4;
+}
+
+.cursor-pointer {
+    cursor: pointer;
 }

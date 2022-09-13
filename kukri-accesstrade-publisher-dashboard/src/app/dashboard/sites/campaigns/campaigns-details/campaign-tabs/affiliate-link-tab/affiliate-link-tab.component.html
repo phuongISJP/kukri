@@ -1,12 +1,12 @@
 <div *ngIf="!isLoading" class="campaign-creative-links" [class.expand]="showFullDescription">
     <div class="creative-panel">
-        <div *ngIf="quickLink" class="row">
-            <label class="col-md-11 col-xs-11 d-inline-block">{{"Quick Link" | translate}}</label>
-            <div class="col-md-1 col-xs-1">
-                <a (click)="showDetails(creativeTypeQuickLink, quickLink, true)">
+        <div *ngIf="quickLink" class="row cursor-pointer">
+            <a (click)="showDetails(creativeTypeQuickLink, quickLink, true)" class="creative-panel-text-color">
+                <label class="col-md-11 col-xs-11 d-inline-block cursor-pointer">{{"Quick Link" | translate}}</label>
+                <div class="col-md-1 col-xs-1">
                     <i class="ion ion-chevron-right affiliation-creative-link-icon"></i>
-                </a>
-            </div>
+                </div>
+            </a>
         </div>
         <div *ngIf="!quickLink" class="message">
             {{"No quick link is available for this campaign." | translate}}
@@ -15,13 +15,13 @@
     <div *ngFor="let textLink of textLinks">
         <hr>
         <div class="creative-panel">
-            <div class="row">
-                <label class="col-md-11 col-xs-11 d-inline-block">{{textLink.text}}</label>
-                <div class="col-md-1 col-xs-1">
-                    <a (click)="showDetails(creativeTypeText, textLink, false)">
+            <div class="row cursor-pointer">
+                <a (click)="showDetails(creativeTypeQuickLink, quickLink, true)" class="creative-panel-text-color">
+                    <label class="col-md-11 col-xs-11 d-inline-block cursor-pointer">{{textLink.text}}</label>
+                    <div class="col-md-1 col-xs-1">
                         <i class="ion ion-chevron-right affiliation-creative-link-icon"></i>
-                    </a>
-                </div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>
