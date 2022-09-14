@@ -914,5 +914,6 @@
   "minute(s)":"分鐘",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
-  "Sizes": "尺寸"
+  "Sizes": "尺寸",
+  "Download Image":"下載圖像"
 }

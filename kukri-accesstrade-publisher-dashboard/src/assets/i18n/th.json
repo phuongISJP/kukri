@@ -918,5 +918,6 @@
   "minute(s)":"นาที",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
-  "Sizes": "ขนาด"
+  "Sizes": "ขนาด",
+  "Download Image":"ดาวน์โหลดรูปภาพ"
 }
