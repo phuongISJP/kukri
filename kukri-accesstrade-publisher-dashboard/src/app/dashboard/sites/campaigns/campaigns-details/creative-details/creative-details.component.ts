@@ -2,6 +2,9 @@ import { Component, Input , Output, EventEmitter} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup, CreativeLinks, ShowCreative } from '../../../../../shared/models';
 import { creativeType } from '../../../../../shared/constants';
+import {
+    FileService
+} from '../../../../../shared/services';
 
 @Component({
   selector: 'app-creative-details',
@@ -24,7 +27,7 @@ export class CreativeDetailsComponent {
     @Input() showCreative: ShowCreative;
     @Output() hideCreativeDetails = new EventEmitter();
 
-    constructor( protected route: ActivatedRoute ) { }
+    constructor( protected route: ActivatedRoute, private fileService: FileService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -76,4 +79,18 @@ export class CreativeDetailsComponent {
     hideDetails( selectedTabIndex: number ) {
         this.hideCreativeDetails.emit( selectedTabIndex );
     }
+
+    downloadImage(): void {
+        const base64EncodedImage = this.creative.base64EncodedImage;
+        if ( base64EncodedImage != null ) {
+            const fileName = 'image-' + this.creative.id;
+            let fileExtension =  this.creative.imageUrl .split('.').pop();
+            let allowedImageExtensions = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
+            if ( allowedImageExtensions.indexOf(fileExtension.toLowerCase()) < 0 ) {
+                fileExtension = "jpg";
+            }
+            this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
+        }
+    }
+
 }

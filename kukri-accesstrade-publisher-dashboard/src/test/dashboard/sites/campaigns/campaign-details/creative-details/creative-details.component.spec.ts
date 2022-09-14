@@ -1,12 +1,17 @@
-import { inject, TestBed } from '@angular/core/testing';
+import { inject, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-details.component';
 import { Banner, BannerGroup, CreativeLinks, TextLink, QuickLink, ShowCreative } from 'src/app/shared/models';
+import {FileService} from 'src/app/shared/services';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
 }
+
+class MockFileService {
+    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ): void { };
+};
 
 describe( 'CreativeDetailsComponent Test', () => {
     let underTest: CreativeDetailsComponent;
@@ -16,16 +21,19 @@ describe( 'CreativeDetailsComponent Test', () => {
     const creativeName = 'name';
     const creativeUrl = 'url';
     const creativeType = 1;
+    const mockFileService = new MockFileService();
 
     beforeEach( () => {
         TestBed.configureTestingModule({
-            providers: [ { provide: ActivatedRoute, useValue: mockActivatedRoute } ]
+            providers: [ { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                         { provide: FileService, useValue: mockFileService }]
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute ],
-        ( activatedRoute: ActivatedRoute ) => {
-            underTest = new CreativeDetailsComponent( activatedRoute );
+    beforeEach( inject( [ ActivatedRoute, FileService ],
+        ( activatedRoute: ActivatedRoute,
+                fileService: FileService) => {
+            underTest = new CreativeDetailsComponent( activatedRoute, fileService );
         } )
     );
 
@@ -112,6 +120,55 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creativeLinks.textLink ).toEqual( creativeUrl );
         expect( underTest.creativeLinks.creativeType ).toEqual( textType );
     } );
+
+    it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
+        // given
+        underTest.creative = new Banner();
+        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/File:Google_2015_logo.svg';
+        underTest.creative.id = 1;
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
+
+        // when
+        underTest.downloadImage( );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
+    });
+
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', fakeAsync(() => {
+        // given
+        underTest.creative = new Banner();
+        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/File:Google_2015_logo.svg';
+        underTest.creative.id = 1;
+        underTest.creative.base64EncodedImage = 'base64EncodedImage';
+        let expectedFileName = "image-1";
+        let expectedFileExtension = "svg";
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
+
+        // when
+        underTest.downloadImage( );
+        tick(50);
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
+    }));
+
+    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
+        // given
+        underTest.creative = new Banner();
+        underTest.creative.imageUrl = 'https://google.com/123123123';
+        underTest.creative.id = 1;
+        underTest.creative.base64EncodedImage = 'base64EncodedImage';
+        let expectedFileName = "image-1";
+        let expectedFileExtension = "jpg";
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
+
+        // when
+        underTest.downloadImage( );
+
+        // then
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
+    });
 
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {
         return new ShowCreative( campaignId, campaignStatus, creativeType, creative );
