@@ -542,16 +542,4 @@ describe( 'PaymentsComponent Test', () => {
         expect( underTest.email.email ).toEqual( email );
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
-
-    it( 'Method setMail SHOULD not set email WHEN error in API call', () => {
-        // given
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
-
-        // when
-        underTest.setEmail();
-
-        // then
-        expect( underTest.email.email ).toBeUndefined();
-        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
-    } );
 });
