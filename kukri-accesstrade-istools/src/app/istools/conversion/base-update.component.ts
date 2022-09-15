@@ -38,6 +38,7 @@ export class BaseUpdateComponent {
     hasPermissionOfActionApproveCsv: boolean = false;
     hasPermissionOfApprovedToPendingOrRejected: boolean = false;
     hasPermissionOfRejectedToPendingOrApproved: boolean = false;
+    hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
     campaignsForSelector: Item[] = [];
     closedMonths: ClosureTargetMonth[] = [];
@@ -107,14 +108,22 @@ export class BaseUpdateComponent {
                 this.hasPermissionOfActionApproveCsv = hasPermission;
             }
         );
+
         this.permissionService.hasPermission( Permissions.approvedToPendingOrRejected ).subscribe(
             hasPermission => {
                 this.hasPermissionOfApprovedToPendingOrRejected = hasPermission;
             }
         );
+
         this.permissionService.hasPermission( Permissions.rejectedToPendingOrApproved ).subscribe(
             hasPermission => {
                 this.hasPermissionOfRejectedToPendingOrApproved = hasPermission;
+            }
+        );
+
+        this.permissionService.hasPermission( Permissions.pendingToApprovedOrRejected ).subscribe(
+            hasPermission => {
+                this.hasPermissionOfPendingToApprovedOrRejected = hasPermission;
             }
         );
     }

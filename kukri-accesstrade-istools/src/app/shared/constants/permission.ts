@@ -11,4 +11,5 @@ export module Permissions {
     export const campaignReferralSettingEdit: string = "referral:edit_campaign_setting";
     export const approvedToPendingOrRejected: string = "developer:approved_to_pending_or_rejected";
     export const rejectedToPendingOrApproved: string = "developer:rejected_to_pending_or_approved";
+    export const pendingToApprovedOrRejected: string = "action_approval:mass_action_approve_csv";
 }
