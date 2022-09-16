@@ -26,6 +26,13 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
 
     @Output() confirmPopup = new EventEmitter<boolean>();
 
+    promiseLoading : Promise<boolean> = new Promise(
+        ( resolve: (res: boolean)=> void, reject: (res: boolean)=> void) => {
+            const res: boolean = false;
+            resolve(res);
+        }
+    );
+
     constructor( private translate: TranslateService, protected localStorageService: LocalStorageService ) {
         super(localStorageService);
     }
@@ -34,5 +41,8 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
         this.confirmPopup.emit( isConfirmed );
         this.endCampaignTutorial();
         this.doSwitchTutorial();
+        this.promiseLoading = new Promise((resolve, reject) => {
+            setTimeout(resolve, 2500);
+        });
     }
 }

@@ -37,6 +37,7 @@
     "@types/crypto-js": "3.1.33",
     "@types/moment-timezone": "0.5.8",
     "angular2-daterangepicker": "0.0.5",
+    "angular2-promise-buttons": "^4.0.1",
     "bootstrap": "3.3.7",
     "bootstrap-daterangepicker": "3.1.0",
     "core-js": "2.4.1",
