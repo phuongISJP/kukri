@@ -44,8 +44,13 @@
                                             [direction]="'top'">
                                     </tutorial-tooltip>
                                     <div class="visible-xs"
-                                         (click)="navigateTo(['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]); goToStep(tutorialStep[tutorialStep.tapApply])" queryParamsHandling="preserve">
-                                        <img src="{{campaign.imageUrl || noImagePath}}">
+                                         (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
+                                         <a href="javascript:;"
+                                            [routerLink]="['/dashboard/sites/campaigns/details/', campaign.id, selectedTabName.toLowerCase()]"
+                                            queryParamsHandling="preserve"
+                                            target="_blank">
+                                            <img src="{{campaign.imageUrl || noImagePath}}">
+                                        </a>
                                     </div>
                                     <div class="hidden-xs"
                                          (click)="goToStep(tutorialStep[tutorialStep.tapApply])">
