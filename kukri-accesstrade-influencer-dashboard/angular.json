@@ -23,6 +23,9 @@
               "src/favicon.ico",
               "src/assets"
             ],
+            "allowedCommonJsDependencies": [
+              "lodash"
+           ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/slick-carousel/slick/slick.scss",
@@ -33,7 +36,6 @@
               "src/app/shared/assets/styles/customized/smart-phone-styles.css",
               "src/assets/css/animate.min.css",
               "src/assets/css/bootstrap.min.css",
-              "src/assets/css/font-awesome-ie7.min.css",
               "src/assets/css/font-awesome.min.css",
               "src/assets/css/slick.min.css",
               "src/assets/css/lobibox.min.css",
