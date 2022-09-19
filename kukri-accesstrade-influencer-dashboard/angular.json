@@ -18,12 +18,20 @@
             "main": "src/main.ts",
             "polyfills": "src/polyfills.ts",
             "tsConfig": "tsconfig.app.json",
-            "showCircularDependencies": false,
             "aot": false,
             "assets": [
               "src/favicon.ico",
               "src/assets"
             ],
+            "allowedCommonJsDependencies": [
+              "lodash",
+              "moment-timezone",
+              "crypto-js",
+              "rxjs",
+              "moment",
+              "ts-md5",
+              "clipboard"
+           ],
             "styles": [
               "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
               "node_modules/slick-carousel/slick/slick.scss",
@@ -34,7 +42,6 @@
               "src/app/shared/assets/styles/customized/smart-phone-styles.css",
               "src/assets/css/animate.min.css",
               "src/assets/css/bootstrap.min.css",
-              "src/assets/css/font-awesome-ie7.min.css",
               "src/assets/css/font-awesome.min.css",
               "src/assets/css/slick.min.css",
               "src/assets/css/lobibox.min.css",
@@ -56,7 +63,13 @@
               "src/assets/js/ion.rangeSlider.min.js",
               "src/assets/js/respond.min.js",
               "src/assets/js/wow.min.js"
-            ]
+            ],
+            "vendorChunk": true,
+            "extractLicenses": false,
+            "buildOptimizer": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true
           },
           "configurations": {
             "prod": {
@@ -69,7 +82,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -96,7 +108,6 @@
               "optimization": true,
               "outputHashing": "all",
               "sourceMap": false,
-              "extractCss": true,
               "namedChunks": false,
               "extractLicenses": true,
               "vendorChunk": false,
@@ -121,7 +132,8 @@
                 }
               ]
             }
-          }
+          },
+          "defaultConfiguration": ""
         },
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
@@ -163,19 +175,6 @@
             "scripts": []
           }
         },
-        "lint": {
-          "builder": "@angular-devkit/build-angular:tslint",
-          "options": {
-            "tsConfig": [
-              "tsconfig.app.json",
-              "tsconfig.spec.json",
-              "e2e/tsconfig.json"
-            ],
-            "exclude": [
-              "**/node_modules/**"
-            ]
-          }
-        },
         "e2e": {
           "builder": "@angular-devkit/build-angular:protractor",
           "options": {
@@ -191,5 +190,7 @@
       }
     }
   },
-  "defaultProject": "kukri-accesstrade-influencer-dashboard"
+  "cli": {
+    "analytics": false
+  }
 }

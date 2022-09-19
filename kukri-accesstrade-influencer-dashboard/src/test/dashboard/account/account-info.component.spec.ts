@@ -25,7 +25,7 @@ class MockBankAccountService {
 };
 
 class MockCountryService {
-    getPublisherCountryCode() {}
+    getPublisherCountryCode() : any {}
 }
 
 class MockLocalStorageService {

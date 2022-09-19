@@ -120,7 +120,7 @@ describe( 'RewardBoundaryPipe', () => {
         const countryCode = 'ID';
         const curency = 'Rp';
         const expected = 'Rp600~700';
-        spyOn( underTest, 'formatAmount' ).and.returnValues( 600, 700 );
+        spyOn( underTest, 'formatAmount' ).and.returnValues( '600', '700' );
         spyOn( Math, 'min' ).and.returnValue( 600 );
         spyOn( Math, 'max' ).and.returnValue( 700 );
         
@@ -262,7 +262,7 @@ describe( 'RewardBoundaryPipe', () => {
         // given
         const rewardKey = 'Reward'
         const expectedRewardKey = ' Reward'
-        spyOn( mockLocalizationService, 'localize' ).withArgs(rewardKey).and.returnValue(rewardKey);
+        spyOn( mockLocalizationService, 'localize' ).and.returnValue(rewardKey);
 
         // when
         const actual = underTest.formatRewardDisplayKey( rewardKey );

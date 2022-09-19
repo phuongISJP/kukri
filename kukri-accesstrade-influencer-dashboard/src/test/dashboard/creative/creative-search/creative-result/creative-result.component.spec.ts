@@ -23,7 +23,7 @@ class MockSiteService {
 }
 
 class MockRouter {
-    navigateByUrl(): Promise<boolean> { return Promise.resolve(true); }
+    navigateByUrl(...params : any): Promise<boolean> { return Promise.resolve(true); }
 }
 
 class MockActivatedRoute {

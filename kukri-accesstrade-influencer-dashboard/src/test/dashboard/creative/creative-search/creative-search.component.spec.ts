@@ -6,7 +6,7 @@ import { PublisherAccountService } from 'src/app';
 import { CreativeSearchComponent } from 'src/app/dashboard/creative/creative-search/creative-search.component';
 
 class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
     navigateByUrl(): Promise<boolean> { return Promise.resolve(true); }
     readonly url: string = '/dashboard/others';
 };
@@ -46,9 +46,6 @@ describe( 'CreativeSearchComponent', () => {
         }) );
 
     it( 'Method initCategoryTypes SHOULD init correct data WHEN called', () => {
-        // given
-        spyOn( mockActivatedRoute, 'queryParams' ).and.returnValue( of());
-        
         // when
         underTest.initCategoryTypes();
 

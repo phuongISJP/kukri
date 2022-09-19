@@ -15,7 +15,7 @@ export class MockActivatedRoute {
 }
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 }
 
 class MockAccessTradeAuthService {

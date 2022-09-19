@@ -7,12 +7,12 @@ import { SecondQuestionComponent } from 'src/app/dashboard/onboarding-question';
 import { SocialNetwork } from 'src/app/shared/models/account-settings/social-network.model';
 
 class MockPublisherAccountService {
-    updateAccountInformation(socialNetwork: SocialNetwork){}
-    updateQuestionProcess(onboardingQuestionProgress: string){}
+    updateAccountInformation(socialNetwork: SocialNetwork) : any {}
+    updateQuestionProcess(onboardingQuestionProgress: string) : any {}
 };
 
 export class MockRouter {
-    navigate(): void { };
+    navigate(...params : any): void { };
 };
 
 describe('SecondQuestionComponent', () => {

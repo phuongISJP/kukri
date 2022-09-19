@@ -17,9 +17,10 @@ import {
     Country, LocalizationService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
+import { async } from 'rxjs/internal/scheduler/async';
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 }
 
 class MockAuthService {
@@ -27,7 +28,7 @@ class MockAuthService {
     signIn( providerId: string ): Promise<SocialUser> {
         return new Promise(() => { } );
     }
-    signOut(): Promise<any> {
+    signOut(): any {
         return null;
     }
 }
@@ -245,10 +246,10 @@ describe( 'SignInComponent Test', () => {
         // given
         mockAuthService.authState = Observable.of( new SocialUser );
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signOut' ).and.callFake(() => {
-            return {
+        spyOn( mockAuthService, 'signOut' ).and.callFake(function (): { then: (callback: any) => any; } {
+            return ({
                 then: callback => callback()
-            };
+            });
         } );
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();

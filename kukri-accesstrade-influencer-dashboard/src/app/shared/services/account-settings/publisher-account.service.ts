@@ -1,12 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Http } from '@angular/http';
 import { Observable } from 'rxjs';
 import {
     localStorageName,
 } from '../../constants';
 import { ApiService } from '../common';
 import { Account } from '../../models';
-import { SocialNetwork } from '../../models/account-settings/social-network.model';
  
 @Injectable()
 export class PublisherAccountService {

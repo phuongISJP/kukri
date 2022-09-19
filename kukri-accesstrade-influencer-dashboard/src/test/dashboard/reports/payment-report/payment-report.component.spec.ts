@@ -21,7 +21,7 @@ class MockMomentService {
 };
 
 class MockReportService {
-    getPayments(): Observable<Payment> { return null }
+    getPayments(...params : any): Observable<any> { return null }
 };
 
 class MockCountryService {
