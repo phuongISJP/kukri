@@ -149,16 +149,22 @@ describe( 'BaseUpdateComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonthBySelectedCountry ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method hasMassActionApproveCsvShowPermisson SHOULD set hasPermissionOfActionApproveCsv correctly when called', () => {
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set hasPermissionOfActionApproveCsv correctly when called', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
 
         // when
-        underTest.hasMassActionApproveCsvShowPermisson();
+        underTest.hasMassActionApproveCsvShowPermission();
 
         // then
         expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:approved_to_pending_or_rejected' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:rejected_to_pending_or_approved' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:mass_action_approve_csv' );
         expect( underTest.hasPermissionOfActionApproveCsv ).toBeTruthy();
+        expect( underTest.hasPermissionOfApprovedToPendingOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeTruthy();
     } );
 
     it( 'Method setLastDayOfClosedMonth SHOULD set lastDayOfClosedTargetMonth WHEN API call is successful', () => {

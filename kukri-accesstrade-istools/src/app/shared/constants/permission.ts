@@ -9,4 +9,7 @@ export module Permissions {
     export const confirmedDateUpdateCsv: string = "action_approval:confirmed_date_update_csv";
     export const campaignReferralSettingShow: string = "referral:view_campaign_setting";
     export const campaignReferralSettingEdit: string = "referral:edit_campaign_setting";
+    export const approvedToPendingOrRejected: string = "developer:approved_to_pending_or_rejected";
+    export const rejectedToPendingOrApproved: string = "developer:rejected_to_pending_or_approved";
+    export const pendingToApprovedOrRejected: string = "action_approval:mass_action_approve_csv";
 }

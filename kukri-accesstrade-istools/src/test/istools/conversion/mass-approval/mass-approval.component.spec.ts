@@ -129,7 +129,7 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermission' ).and.stub();
         spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
@@ -138,7 +138,7 @@ describe( 'MassApprovalComponent Test', () => {
         // then
         expect( underTest.init ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
         expect( underTest.setLastDayOfClosedMonth ).not.toHaveBeenCalled();
         expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
     } );
@@ -151,7 +151,7 @@ describe( 'MassApprovalComponent Test', () => {
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermission' ).and.stub();
         spyOn( underTest, 'setDateRangePicker' ).and.stub();
 
         // when
@@ -162,7 +162,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonth ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateSuccessPopupConfiguration method WHEN variation is true and success update', () => {
@@ -296,7 +296,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.conditions.selectedConfirmationDate ).toBe( '2019-02-17' );
     } );
 
-    it( 'Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN called', () => {
+    it( 'Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN status is not pending', () => {
         // given
         underTest.conditions.selectedConversionStatus = conversionStatus.approved;
         underTest.conditions.selectedConfirmationDate = '2019-02-17';
@@ -322,6 +322,34 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
         expect( underTest.isShowUpdateConfirmPopup ).toBeTruthy();
         expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateConfirmMessage', message );
+        expect( underTest.updateConfirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
+    } );
+
+    it( 'Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN status is pending', () => {
+        // given
+        underTest.conditions.selectedConversionStatus = conversionStatus.pending;
+        underTest.conditions.selectedConfirmationDate = '2019-02-17';
+        underTest.conditions.ids = '12\n324\n6789';
+        underTest.email = 'staff@email.com';
+        spyOn( underTest, 'convertToLongDateFormat' ).and.returnValue( 'Feb 17th, 2019' );
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( localizedString ) );
+        const message: { [key: string]: number | string } = {
+            ['conversionStatus']: 'PENDING',
+            ['conversionIds']: 3,
+            ['email']: 'staff@email.com'
+        };
+
+        // when
+        underTest.setUpdateConfirmPopupConfiguration();
+
+        // then
+        expect( underTest.updateConfirmPopupConfiguration.title ).toBe( conversionPopupTitleOptions.updateTitle );
+        expect( underTest.updateConfirmPopupConfiguration.actionConfirmationButtonName ).toBe( conversionPopupActionsButtonName.confirmation );
+        expect( underTest.updateConfirmPopupConfiguration.actionCancellationButtonName ).toBe( conversionPopupActionsButtonName.cancellation );
+        expect( underTest.updateConfirmPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
+        expect( underTest.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
+        expect( underTest.isShowUpdateConfirmPopup ).toBeTruthy();
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( 'updateConfirmMessageIgnoreConfirmmationDate', message );
         expect( underTest.updateConfirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
     } );
 
