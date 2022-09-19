@@ -26,7 +26,7 @@
       <p *ngIf="creativeNameValidation.errors?.required"></p>
 
       <div [hidden]="!isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a></label>
+        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 3" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 3" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a></label>
         <input type="url" class="form-control" name="imageUrl" 
         placeholder="{{imageUrlsPlaceHolder ? ('Accepted URL Formats' | translate) + ': ' + imageUrlsPlaceHolder : ''}}" 
         [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" 
