@@ -121,15 +121,12 @@ export class CustomCreativeLinksComponent {
                 let acceptedImageUrlsPatterns: string[] = [];
                 for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
                     acceptedLandingUrlsPatterns.push( this.acceptedUrls.landingUrls[i].validationValue );
-                }
-                this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map(item => item.displayValue).join(', ');
-                
+                }                
                 for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
                     acceptedImageUrlsPatterns.push( this.acceptedUrls.imageUrls[i].validationValue );
                 }
-                
-                let imgUrls = this.acceptedUrls.imageUrls
-                this.imageUrlsPlaceHolder = imgUrls.length > 3 ? imgUrls.map(item => item.displayValue).join(', ') : '';
+                this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map(item => item.displayValue).join(', ');
+                this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map(item => item.displayValue).join(', ');
                 this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
                 this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
                 if ( !this.acceptedLandingUrlsPattern.trim() ) {
