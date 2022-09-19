@@ -13,7 +13,7 @@
   },
   "private": true,
   "dependencies": {
-    "@angular/animations": "^14.2.0",
+    "@angular/animations": "7.2.4",
     "@angular/cdk": "10.2.7",
     "@angular/common": "^14.2.0",
     "@angular/compiler": "14.2.0",
@@ -35,7 +35,7 @@
     "@types/crypto-js": "3.1.33",
     "@types/moment-timezone": "0.5.8",
     "angularx-social-login": "2.2.1",
-    "animate.css": "3.7.2",
+    "animate.css": "4.1.1",
     "bootstrap": "4.6.0",
     "bootstrap-social": "5.1.1",
     "core-js": "2.6.11",
