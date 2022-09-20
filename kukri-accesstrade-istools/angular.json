@@ -236,6 +236,14 @@
                   "with": "src/environments/environment.dev.vn.ts"
                 }
               ]
+            },
+            "fedev.vn": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.fedev.vn.ts"
+                }
+              ]
             }
           }
         },
@@ -253,6 +261,9 @@
             },
             "dev.vn": {
               "browserTarget": "kukri-project:build:dev.vn"
+            },
+            "fedev.vn": {
+              "browserTarget": "kukri-project:build:fedev.vn"
             },
             "staging.id": {
               "browserTarget": "kukri-project:build:staging.id"

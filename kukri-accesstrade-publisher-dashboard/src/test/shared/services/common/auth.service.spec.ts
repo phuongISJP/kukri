@@ -1,15 +1,17 @@
 import { TestBed, inject, async, } from '@angular/core/testing';
-import { AuthService, StringService, ApiService } from '../../../../app';
+import { AuthService, StringService, ApiService, ErrorLogService } from '../../../../app';
 import { HttpClient, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 
 export class MockApiService { }
 export class MockHttp { }
+export class MockErrorLogService {}
 
 describe( 'AuthService Test', () => {
     let underTest: AuthService;
     let mockApiService: MockApiService;
     let stringService: StringService;
+    let mockErrorLogService: MockErrorLogService;
     let http: HttpClient;
 
     beforeEach(() => {
@@ -17,15 +19,17 @@ describe( 'AuthService Test', () => {
             providers: [AuthService,
                 { provide: HttpClient, useValue: new MockHttp() },
                 { provide: ApiService, useValue: mockApiService },
-                StringService
+                StringService,
+                { provide: ErrorLogService, useValue: new MockErrorLogService() }
             ]
         });
     });
 
-    beforeEach( inject( [AuthService, HttpClient, StringService], (
+    beforeEach( inject( [AuthService, HttpClient, StringService, ErrorLogService], (
         authService: AuthService,
         httpInjection: HttpClient,
-        stringServiceInjection: StringService
+        stringServiceInjection: StringService,
+        errorLogService: ErrorLogService
     ) => {
         http = httpInjection;
         stringService = stringServiceInjection;
@@ -44,12 +48,13 @@ describe( 'AuthService Test', () => {
         const hashMd5 = 'hashMd5';
         const hashSha256 = 'hashSha256';
         const credentials = 'credentials';
+        const correlationId = 'correlationId';
         spyOn( stringService, 'hashSha256' ).and.returnValue( of( hashSha256 ) );
         spyOn( stringService, 'hashMd5' ).and.returnValue( hashMd5 );
         spyOn( underTest, 'authenticate' ).and.returnValue( of( credentials ) );
 
         // when
-        const actual = underTest.signIn( id, password );
+        const actual = underTest.signIn( id, password, correlationId );
 
         // then
         actual.subscribe( value => {
@@ -57,7 +62,7 @@ describe( 'AuthService Test', () => {
             expect( value ).toBe( credentials );
             expect( stringService.hashMd5 ).toHaveBeenCalledWith( password );
             expect( stringService.hashSha256 ).toHaveBeenCalledWith( lowerCaseId + ':' + hashMd5 );
-            expect( underTest.authenticate ).toHaveBeenCalledWith( id, hashSha256 );
+            expect( underTest.authenticate ).toHaveBeenCalledWith( id, hashSha256, correlationId );
         });
     }) );
 });

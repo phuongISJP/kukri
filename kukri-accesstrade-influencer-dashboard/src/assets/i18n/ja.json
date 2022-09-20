@@ -15,4 +15,9 @@
 	"Address": "住所（その他）",
 	"Reward drop down": "Reward",
 	"Length should be 64 chars or less": "64文字以下でご入力ください",
+
+	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
+	"Copy Invitation URL": "招待URLをコピー",
+	"Show more" : "続きを見る",
+	"Show less" : "閉じる"
 }

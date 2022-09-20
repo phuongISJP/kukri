@@ -48,3 +48,5 @@ export const utmMedium = 'utm_medium';
 export const utmContent = 'utm_content';
 export const utmCampaign = 'utm_campaign';
 export const utmTerm = 'utm_term';
+
+export const chatWidgetScriptId = 'chatWidgetScriptTag';

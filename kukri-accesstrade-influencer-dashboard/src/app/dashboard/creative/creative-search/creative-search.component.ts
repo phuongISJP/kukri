@@ -1,8 +1,9 @@
 import { Location } from '@angular/common';
 import { Component, ViewChild, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
+import { env } from 'src/environments/environment';
 import { mainCategoryType } from 'src/app';
-import { CreativeSummary } from 'src/app/shared';
+import { CreativeSummary, PublisherAccountService } from 'src/app/shared';
 import { CreativeResultComponent } from './creative-result/creative-result.component';
 
 @Component({
@@ -18,11 +19,16 @@ export class CreativeSearchComponent {
   keyword: string = "";
   creativeSummaries: CreativeSummary[];
   categoryByPath: string = "";
-  constructor(private router: Router, private location: Location, private activatedRoute: ActivatedRoute) {
+  inpageLink: string;
+  constructor(private router: Router, private location: Location, private activatedRoute: ActivatedRoute, private publisherAccountService: PublisherAccountService) {
     this.activatedRoute.queryParams.subscribe(queryParams => {
       this.keyword = queryParams.keyword;
     });
     this.initCategoryTypes();
+  }
+
+  ngOnInit() {
+      this.getInPageLink();
   }
 
   initCategoryTypes() {
@@ -73,5 +79,12 @@ export class CreativeSearchComponent {
 
   back() {
     this.location.back();
+  }
+
+  getInPageLink() {
+    this.publisherAccountService.generateSingleSignOnKey().subscribe((res: string) => {
+      const aes256Secret = res;
+      this.inpageLink = env.inpageLink + `${aes256Secret}`;
+    });
   }
 }

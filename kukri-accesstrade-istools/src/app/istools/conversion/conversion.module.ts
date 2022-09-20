@@ -13,6 +13,7 @@ import {
     PaymentMassUpdateService,
     StaffAccountService
 } from '../../shared/services';
+import { RegisterConversionCsvModule } from './register-conversion-csv/register-conversion-csv.module';
 import { ConversionComponent } from './conversion.component';
 import { MassApprovalModule } from './mass-approval/mass-approval.module';
 import { PaymentMassUpdateModule } from './payment-mass-update/payment-mass-update.module';
@@ -30,7 +31,7 @@ import { UpdateTotalPriceModule } from './update-total-price/update-total-price.
         StaffAccountService,
         ConversionService,
         PaymentMassUpdateService],
-    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule, UpdateTotalPriceModule,  MatProgressBarModule],
+    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, RegisterConversionCsvModule, PaymentMassUpdateModule, UpdateTotalPriceModule,  MatProgressBarModule],
     declarations: [ConversionComponent],
     exports: [ConversionComponent]
 })

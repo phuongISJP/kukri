@@ -175,7 +175,8 @@ export enum accountTypes {
     OVERSEAS_COMPANY,
     OVERSEAS_COMPANY_COD,
     COMPANY_VAT,
-    OVERSEAS_INDIVIDUAL
+    OVERSEAS_INDIVIDUAL,
+    INFLUENCER
 }
 
 export module CertificateApprovalStatus {

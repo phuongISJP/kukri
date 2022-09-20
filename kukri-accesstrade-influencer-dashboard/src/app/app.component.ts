@@ -21,7 +21,7 @@ export class AppComponent {
         private localStorageService: LocalStorageService,
         private router: Router,
         private sanitizer: DomSanitizer,
-        private route: ActivatedRoute ) {
+        private activatedRoute: ActivatedRoute ) {
             this.insertScriptForGoogleTagMamager();
             this.initMetaTag();
     }
@@ -33,20 +33,6 @@ export class AppComponent {
 
     ngAfterContentInit() {
         this.localStorageService.setBooleanItem( localStorageName.isAppRunning, true );
-        if (this.isInApp()) {
-            this.router.navigate( ['/user-redirection'] );
-        }
-    }
-
-    isInApp(): boolean {
-        const userAgent = window.navigator.userAgent;
-        const rules = [
-          'WebView',
-          '(iPhone|iPod|iPad)(?!.*Safari\/)',
-          'Android.*(wv|\.0\.0\.0)',
-        ];
-        const regex = new RegExp(`(${rules.join('|')})`, 'ig');
-        return Boolean(userAgent.match(regex));
     }
 
     insertScriptForGoogleTagMamager() {
@@ -69,7 +55,7 @@ export class AppComponent {
     }
 
     initMetaTag() {
-        this.route.queryParams.subscribe((params) => {
+        this.activatedRoute.queryParams.subscribe((params) => {
             const countryCode = params['country'] || '';
             const localeCode = navigator.language.indexOf('-') >= 0 ? navigator.language.split('-')[0] : navigator.language;
             if (localeCode.toLowerCase() == 'id' || countryCode.toLowerCase() == 'id') {

@@ -36,6 +36,11 @@ export class AccountProfileComponent extends BaseComponent implements OnInit {
 
   signOut() {
     this.authService.signOut();
+    this.reloadPage();
     this.router.navigate(['/sign-in']);
+  }
+
+  reloadPage() {
+    location.reload();
   }
 }

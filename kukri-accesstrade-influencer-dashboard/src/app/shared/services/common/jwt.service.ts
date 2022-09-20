@@ -41,10 +41,11 @@ export class JwtService {
 
     /**
      * Generate request options with auth info by a secret key.
-     * @param {string} A secret key string.
+     * @param {string} correlationId
+     *          ID for tracking log
      * @return {Observable<any>} Request options.
      */
-    generateRequestOptions(): Observable<any> {
+    generateRequestOptions(correlationId: string): Observable<any> {
         return from(
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
@@ -52,7 +53,8 @@ export class JwtService {
                     let headerList: HttpHeaders = new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
                         'Content-Type': apiRequestHeader.contentType,
-                        'X-ACCESSTRADE-USER-TYPE': 'publisher'
+                        'X-ACCESSTRADE-USER-TYPE': 'publisher',
+                        'X-Correlation-ID': correlationId
                     });
                     return { headers: headerList, observe: 'response' };
                 })
@@ -61,17 +63,19 @@ export class JwtService {
 
     /**
      * Generate request options with auth info by a secret key without content type
-     * @param {string} A secret key string.
+     * @param {string} correlationId
+     *          ID for tracking log
      * @return {Observable<any>} Request options.
      */
-    generateAuthorizationHeader(): Observable<any> {
+    generateAuthorizationHeader(correlationId: string): Observable<any> {
         return from(
             this.generateCryptoKey( this.secretKey )
                 .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
                 .then(( token: string ) => {
                     return new HttpHeaders( {
                         'Authorization': 'Bearer ' + token,
-                        'X-ACCESSTRADE-USER-TYPE': 'publisher'
+                        'X-ACCESSTRADE-USER-TYPE': 'publisher',
+                        'X-Correlation-ID': correlationId
                     });
                 })
         );
@@ -120,6 +124,10 @@ export class JwtService {
         );
     }
 
+    setTimestampApiPath( countryCode: string ) {
+        this.timestampApiPath = env.apiUrls[countryCode] + "/timestamp";
+    }
+
     private encodeSignatureString( userUid: string, cryptokey: CryptoKey, timestamp: string ): Promise<string> {
         let jwtPayload: string = `{"sub":"${userUid}","iat":${timestamp}}`;
         let jwtHeaderPayloadBase64: string = this.headerBase64 + '.' + this.stringService.encodeBase64( jwtPayload );
@@ -161,9 +169,5 @@ export class JwtService {
     private isCachedTimestampValid() {
         let delta: number = this.momentService.getUnixTimeInSeconds() - Number( localStorage.getItem( this.localTimestampKey ) );
         return this.timestampCacheExpirationInSeconds >= Math.abs( delta );
-    }
-    
-    setTimestampApiPath( countryCode: string) {
-        this.timestampApiPath = env.apiUrls[countryCode] + "/timestamp";
     }
 }

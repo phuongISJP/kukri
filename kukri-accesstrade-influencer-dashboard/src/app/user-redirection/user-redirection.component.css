@@ -1,0 +1,31 @@
+.direction-cont {
+    padding-top: 20px;
+}
+
+.direction-cont .content {
+    padding-bottom: 120px;
+}
+
+/*Direction */
+.direction-cont {
+    height: calc(100vh);
+}
+
+.direction-cont .at-logo {
+    width: 13rem;
+}
+
+.direction-cont .hatory {
+    width: 100%;
+    max-width: 25rem;
+    padding: 0 100px;
+}
+
+.direction-cont input {
+    background-color: transparent !important;
+    outline: none !important;
+    border: none !important;
+    -webkit-box-shadow: none !important;
+    -moz-box-shadow: none !important;
+    box-shadow: none !important;
+}
