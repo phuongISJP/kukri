@@ -1003,6 +1003,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         conversion.completed = true;
         return conversion;
     }
+
     function createConversion( reward: number ): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();
         conversion.reward = reward;

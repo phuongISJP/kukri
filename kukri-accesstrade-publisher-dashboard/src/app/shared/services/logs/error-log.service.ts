@@ -21,9 +21,11 @@ export class ErrorLogService {
      *
      * @param {string} errorMessage
      *          Given error context
+     * @param {string} correlationId
+     *          ID for tracing log
      */
-    public handleErrorLog( errorMessage: string ): void {
-        let generatedMessage = this.generateErrorMessage( errorMessage );
+    public handleErrorLog( errorMessage: string, correlationId: string ): void {
+        let generatedMessage = this.generateErrorMessage( errorMessage, correlationId );
         this.handleErrorMessages( generatedMessage );
     }
 
@@ -32,15 +34,24 @@ export class ErrorLogService {
      *
      * @param {string} errorMessage
      *          Input error that need to be generated
+     * @param {string} correlationId
+     *          ID for tracing log
      * @returns {string}
      *          Generated string from input error
      */
-    public generateErrorMessage( errorMessage: string ): string {
+    public generateErrorMessage( errorMessage: string, correlationId?: string ): string {
         let messages: string[] = [];
 
+        let id = correlationId;
+        let errorStacks = errorMessage != undefined ? errorMessage.split(" :: ") : [""];
+        const stack = errorStacks[0];
+        if (errorStacks.length > 1) {
+            correlationId = errorStacks[1];
+        }
         messages.push( errorMessageField.title );
         messages.push( errorMessage );
         messages.push( `Occurred DateTime: ${this.momentService.getDateTimeToday()}` );
+        messages.push( `Correlation ID: ${id}` );
         messages.push( `${errorMessageField.location}: ${this.getCurrentLocation()}` );
         messages.push( `${errorMessageField.localstorage}:` );
         for ( let i: number = 0; i < this.localStorageService.getLength(); i++ ) {

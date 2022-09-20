@@ -26,3 +26,28 @@
     border: none;
     cursor: pointer;
 }
+
+.background-success {
+    background-color: #4CAF50;
+    padding: 4px 6px 4px 6px;
+    color: white;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.background-danger {
+    background-color: #F44336;
+    padding: 4px 6px 4px 6px;
+    color: white;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.background-warning {
+    background-color: #FFEB3B;
+    padding: 4px 6px 4px 6px;
+    color: white;
+    line-height: 1;
+    white-space: nowrap;
+}
+

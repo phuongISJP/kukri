@@ -244,6 +244,10 @@
                 <th class="text-left">{{"Approved Transaction
                   Items" | translate}}</th>
                 <th class="text-left"
+                  *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">{{"Closed by" | translate}}</th>
+                <th class="text-left"
+                  *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">{{"Payment Data" | translate}}</th>
+                <th class="text-left"
                   *ngIf="selectedCampaignClosureStatus === 'VALIDATING'">{{"Action" | translate}}</th>
               </tr>
             </thead>
@@ -276,6 +280,12 @@
                   | thousandsSeparator}}</td>
                 <td class="text-right">{{campaignClosure.conversions}}</td>
                 <td class="text-right">{{campaignClosure.transactionItems}}</td>
+                <td class="text-right" *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">{{campaignClosure.closedBy}}</td>
+                <td class="text-right" *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">
+                  <p class="background-danger" *ngIf = "campaignClosure.paymentGenerationStatus === 'NOT_GENERATED'" >{{campaignClosure.paymentGenerationStatus | translate}}</p>
+                  <p class="background-warning" *ngIf = "campaignClosure.paymentGenerationStatus === 'IS_PROCESSING'" >{{campaignClosure.paymentGenerationStatus | translate}}</p>
+                  <p class="background-success" *ngIf = "campaignClosure.paymentGenerationStatus === 'GENERATED'" >{{campaignClosure.paymentGenerationStatus | translate}}</p>
+                </td>
                 <td class="text-left">
                     <button class="button-custom" *ngIf="selectedCampaignClosureStatus === 'VALIDATING' && !campaignClosure.closedTo && !isSameOrAfter(campaignClosure.closedFrom)">
                       <i class="fa fa-plus fa-custom" (click)="showPopupValidatingAction(campaignClosure)"></i>

@@ -16,6 +16,7 @@ import {
     ConversionService,
     PaymentMassUpdateService
 } from '../../shared/services';
+import { RegisterConversionCsvModule } from './register-conversion-csv/register-conversion-csv.module';
 
 @NgModule({
     providers: [ApiService,
@@ -28,7 +29,7 @@ import {
         StaffAccountService,
         ConversionService,
         PaymentMassUpdateService],
-    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, PaymentMassUpdateModule],
+    imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, RegisterConversionCsvModule, PaymentMassUpdateModule],
     declarations: [ConversionComponent],
     exports: [ConversionComponent]
 })
