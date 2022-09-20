@@ -5,6 +5,7 @@
     "start VN dev": "ng serve -c dev.vn --port 4200 --open",
     "start ID dev": "ng serve -c dev.id --port 4300 --open",
     "start TH dev": "ng serve -c dev.th --port 4400 --open",
+    "start ID fedev": "ng serve -c fedev.id --port 4500 --open",
     "start VN staging": "ng serve -c staging.vn --port 4201 --open",
     "start ID staging": "ng serve -c staging.id --port 4301 --open",
     "start TH staging": "ng serve -c staging.th --port 4401 --open",
