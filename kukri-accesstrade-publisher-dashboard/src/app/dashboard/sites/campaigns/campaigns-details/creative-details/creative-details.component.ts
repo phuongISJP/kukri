@@ -1,7 +1,7 @@
 import { Component, Input , Output, EventEmitter} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup, CreativeLinks, ShowCreative } from '../../../../../shared/models';
-import { creativeType } from '../../../../../shared/constants';
+import { creativeType, allowedImageExtensions } from '../../../../../shared/constants';
 import {
     FileService
 } from '../../../../../shared/services';
@@ -85,7 +85,6 @@ export class CreativeDetailsComponent {
         if ( base64EncodedImage != null ) {
             const fileName = 'image-' + this.creative.id;
             let fileExtension =  this.creative.imageUrl .split('.').pop();
-            let allowedImageExtensions = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
             if ( allowedImageExtensions.indexOf(fileExtension.toLowerCase()) < 0 ) {
                 fileExtension = "jpg";
             }
