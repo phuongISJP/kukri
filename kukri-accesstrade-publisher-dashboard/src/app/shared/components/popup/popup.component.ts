@@ -28,8 +28,8 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
 
     promiseLoading : Promise<boolean> = Promise.resolve(false);
 
-    @Input( 'promiseLoading' )
-    set setPromiseLoading( promiseLoading: Promise<boolean> ) {
+    @Input('promiseLoading')
+    set setPromiseLoading(promiseLoading: Promise<boolean>) {
         this.promiseLoading = promiseLoading;
     };
 

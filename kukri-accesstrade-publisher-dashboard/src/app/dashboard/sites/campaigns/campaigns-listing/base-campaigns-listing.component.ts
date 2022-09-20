@@ -1,28 +1,23 @@
-import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { HostListener } from "@angular/core";
 import {
-    affiliationStatus,
-    campaignDateFormat,
-    campaignTabName
-} from '../../../../shared/constants';
-import {
-    Campaign,
-    CampaignCount,
-    CampaignGroup,
-    PopupConfiguration,
-    QuickLink,
-    TextLink
-} from '../../../../shared/models';
-import {
-    CampaignService,
-    CreativeService,
-    LocalStorageService,
-    SiteService
-} from '../../../../shared/services';
+  affiliationStatus,
+  campaignDateFormat,
+  campaignTabName,
+  Campaign,
+  CampaignCount,
+  CampaignGroup,
+  PopupConfiguration,
+  QuickLink,
+  TextLink,
+  CampaignService,
+  CreativeService,
+  LocalStorageService,
+  SiteService,
+} from "../../../../shared";
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
 import { forkJoin } from 'rxjs';
-import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
@@ -172,7 +167,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                     });
                     resolve(true);
                 },
-                ( error: Response ) => {
+                error => {
                     this.isVisibleConfirmPopup = false;
                     reject(true);
                 }
