@@ -66,6 +66,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     campaignType: string = "";
 
     recommendedCampaignsCount : number = 0;
+    promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -156,23 +157,27 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     applyCampaigns() {
-        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
-            ( responseStatus: number ) => {
-                this.isVisibleConfirmPopup = false;
-                this.router.navigate( [], {
-                    queryParams: {
-                        keyword: this.keyword,
-                        categories: this.selectedCampaignCategories,
-                        campaignTypes: this.selectedCampaignTypes,
-                        customerCountries: this.selectedCountries,
-                        dataReload: new Date().getTime()
-                    }, replaceUrl: true
-                });
-            },
-            ( error: Response ) => {
-                this.isVisibleConfirmPopup = false;
-            }
-        );
+        this.promiseLoadingButton = new Promise((resolve, reject) => {
+            this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
+                ( responseStatus: number ) => {
+                    this.isVisibleConfirmPopup = false;
+                    this.router.navigate( [], {
+                        queryParams: {
+                            keyword: this.keyword,
+                            categories: this.selectedCampaignCategories,
+                            campaignTypes: this.selectedCampaignTypes,
+                            customerCountries: this.selectedCountries,
+                            dataReload: new Date().getTime()
+                        }, replaceUrl: true
+                    });
+                    resolve(true);
+                },
+                ( error: Response ) => {
+                    this.isVisibleConfirmPopup = false;
+                    reject(true);
+                }
+            );
+        });
     }
 
     isForTutorial( groupName: string, first: boolean ) {
