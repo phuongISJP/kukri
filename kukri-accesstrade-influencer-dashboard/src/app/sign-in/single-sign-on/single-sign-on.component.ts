@@ -9,6 +9,7 @@ import {
     JwtService,
     LocalStorageService
 } from '../../shared/services';
+import * as uuid from 'uuid';
 
 @Component( {
     templateUrl: './single-sign-on.component.html'
@@ -35,7 +36,8 @@ export class SingleSignOnComponent {
         const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
         this.countryCode = splitToken[1];
         this.saveCountryCode();
-        this.accessTradeAuthService.authenticateOauth( this.createUser( splitToken[0] ) )
+        const correlationId = this.getCorrelationId();
+        this.accessTradeAuthService.authenticateOauth( this.createUser( splitToken[0] ), correlationId )
             .subscribe(
                 success => {
                     this.jwtService.loadAuthInfo();
@@ -72,5 +74,9 @@ export class SingleSignOnComponent {
 
     saveSingleSignOn() {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, true );
+    }
+
+    getCorrelationId(): string {
+        return uuid.v4();
     }
 }

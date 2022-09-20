@@ -1,0 +1,11 @@
+.file-upload-group #fileUpload {
+  padding-top: 7px;
+}
+.file-upload-group .control-label.title {
+    text-align: left
+}
+.file-upload-group,
+.btn-register {
+  margin-left: 0;
+}
+

@@ -3,6 +3,7 @@ import { ConversionComponent } from './conversion.component';
 import { MassApprovalComponent } from './mass-approval/mass-approval.component';
 import { RegisterWithClickIdComponent } from './register-with-click-id/register-with-click-id.component';
 import { PaymentMassUpdateComponent } from './payment-mass-update/payment-mass-update.component';
+import { RegisterConversionCsvComponent } from './register-conversion-csv/register-conversion-csv.component';
 import {PaymentTaxMassUpdateComponent} from './payment-tax-mass-update/payment-tax-mass-update.component';
 
 export const ConversionRoutes: Routes = [
@@ -23,6 +24,11 @@ export const ConversionRoutes: Routes = [
             {
                 path: 'payment-mass-update',
                 component: PaymentMassUpdateComponent,
+                pathMatch: 'full'
+            },
+            {
+                path: 'register-csv',
+                component: RegisterConversionCsvComponent,
                 pathMatch: 'full'
             },
             {

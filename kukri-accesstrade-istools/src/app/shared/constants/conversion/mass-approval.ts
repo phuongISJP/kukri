@@ -11,6 +11,7 @@ export module conversionLocalizationMessages {
     export const updateConfirmMessage: string = "updateConfirmMessage";
     export const updateFailMessage: string = "updateFailMessage";
     export const registerConfirmMessage: string = "registerConfirmMessage";
+    export const registerConfirmMessageCsv : string = 'registerConfirmMessageCsv'
 }
 
 export module conversionPopupActionsButtonClass {

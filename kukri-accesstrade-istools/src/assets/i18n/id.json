@@ -60,6 +60,8 @@
   "updateConfirmMessage":"Status: {{conversionStatus}} <br> Confirmation Date: {{confirmationDate}} <br> Number of IDs: {{conversionIds}} <br><br>A notification will be sent to your email address {{email}} after all conversions were updated.<br><br>Are you sure you'd like to update the conversions?",
   "updateFailMessage":"Error Code: {{errorCode}} <br> Error Message: {{errorMessage}} ",
   "registerConfirmMessage":"Confirmation Date: {{confirmationDate}} <br> Number of Conversions: {{conversionCount}} <br><br>A notification will be sent to your email address {{email}} after all conversions were updated.<br><br>Are you sure you'd like to register the conversions?",
+  "registerConfirmMessageCsv":"Number of Conversions: {{conversionCount}} <br>A notification will be sent to your email address {{email}} after all conversions were updated.<br><br>Are you sure you'd like to register the conversions?",
+
   "paymentUpdateEmailMessage":"<p>An available email address is required to update the payments.</p><p>Please <a href='{{updateStaffEmailUrl}}' target='_blank'>update your email address</a> and try again.</p>",
   "paymentUpdateConfirmMessage":"Status: {{paymentStatus}} <br> Paid date: {{paidDate}} <br> Number of invoices: {{invoiceNumbers}} <br><br>An email will be sent to your email address {{email}} after all payments are updated.<br><br>Are you sure you'd like to update the payments?",
   "paymentTaxMassConfirmMessage": "An email will be sent to your email address {{email}} after all taxes are updated.<br>Are you sure you'd like to update the taxes?",
@@ -141,5 +143,9 @@
   "SOCIAL_NETWORKING": "SOCIAL_NETWORKING",
   "FORUM_SITE": "FORUM_SITE",
   "VOUCHER_SITE": "VOUCHER_SITE",
-  "TOTAL": "TOTAL"
+  "TOTAL": "TOTAL",
+
+  "NOT_GENERATED": "NOT GENERATED",
+  "GENERATED": "GENERATED",
+  "IS_PROCESSING": "PROCESSING"
 }
