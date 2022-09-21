@@ -26,6 +26,13 @@ export class PopupComponent extends TutorialContainingPageBaseComponent {
 
     @Output() confirmPopup = new EventEmitter<boolean>();
 
+    promiseLoading : Promise<boolean> = Promise.resolve(false);
+
+    @Input('promiseLoading')
+    set setPromiseLoading(promiseLoading: Promise<boolean>) {
+        this.promiseLoading = promiseLoading;
+    };
+
     constructor( private translate: TranslateService, protected localStorageService: LocalStorageService ) {
         super(localStorageService);
     }

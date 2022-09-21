@@ -1,28 +1,23 @@
-import { Response } from "@angular/http";
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { HostListener } from "@angular/core";
 import {
-    affiliationStatus,
-    campaignDateFormat,
-    campaignTabName
-} from '../../../../shared/constants';
-import {
-    Campaign,
-    CampaignCount,
-    CampaignGroup,
-    PopupConfiguration,
-    QuickLink,
-    TextLink
-} from '../../../../shared/models';
-import {
-    CampaignService,
-    CreativeService,
-    LocalStorageService,
-    SiteService
-} from '../../../../shared/services';
+  affiliationStatus,
+  campaignDateFormat,
+  campaignTabName,
+  Campaign,
+  CampaignCount,
+  CampaignGroup,
+  PopupConfiguration,
+  QuickLink,
+  TextLink,
+  CampaignService,
+  CreativeService,
+  LocalStorageService,
+  SiteService,
+} from "../../../../shared";
+import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
 import { forkJoin } from 'rxjs';
-import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base/tutorial-containing-page-base.component";
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 
@@ -66,6 +61,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     campaignType: string = "";
 
     recommendedCampaignsCount : number = 0;
+    promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -156,23 +152,30 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     applyCampaigns() {
-        this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
-            ( responseStatus: number ) => {
-                this.isVisibleConfirmPopup = false;
-                this.router.navigate( [], {
-                    queryParams: {
-                        keyword: this.keyword,
-                        categories: this.selectedCampaignCategories,
-                        campaignTypes: this.selectedCampaignTypes,
-                        customerCountries: this.selectedCountries,
-                        dataReload: new Date().getTime()
-                    }, replaceUrl: true
-                });
-            },
-            ( error: Response ) => {
-                this.isVisibleConfirmPopup = false;
-            }
-        );
+        this.promiseLoadingButton = new Promise((resolve, reject) => {
+            this.campaignService.applyCampaignsAndGetResponseStatus( this.siteId, this.applyingCampaignIds ).subscribe(
+                ( responseStatus: number ) => {
+                    this.isVisibleConfirmPopup = false;
+                    this.router.navigate( [], {
+                        queryParams: {
+                            keyword: this.keyword,
+                            categories: this.selectedCampaignCategories,
+                            campaignTypes: this.selectedCampaignTypes,
+                            customerCountries: this.selectedCountries,
+                            dataReload: new Date().getTime()
+                        }, replaceUrl: true
+                    }).then(()=>{
+                        this.applyingCampaignIds = [];
+                        resolve(true);
+                    })
+                    
+                },
+                error => {
+                    this.isVisibleConfirmPopup = false;
+                    reject(true);
+                }
+            );
+        });
     }
 
     isForTutorial( groupName: string, first: boolean ) {

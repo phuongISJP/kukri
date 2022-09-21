@@ -34,7 +34,8 @@
                                 </button>
                             </div>
                             <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionConfirmationButtonName">
-                                <button class="btn btn-success col-xs-offset-1 col-sm-offset-2 col-sm-8" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                                <button class="btn btn-success col-xs-offset-1 col-sm-offset-2 col-sm-8" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])" [promiseBtn]="promiseLoading">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                                    <span class="btn-spinner"></span>
                                 </button>
                                 <div class="clearfix"></div>
                                 <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
