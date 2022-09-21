@@ -164,8 +164,11 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                             customerCountries: this.selectedCountries,
                             dataReload: new Date().getTime()
                         }, replaceUrl: true
-                    });
-                    resolve(true);
+                    }).then(()=>{
+                        this.applyingCampaignIds = [];
+                        resolve(true);
+                    })
+                    
                 },
                 error => {
                     this.isVisibleConfirmPopup = false;
