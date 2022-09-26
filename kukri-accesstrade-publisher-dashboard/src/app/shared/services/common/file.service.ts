@@ -31,17 +31,6 @@ export class FileService {
             reader.onloadend = function() { window.open( reader.result as string ); };
             reader.readAsDataURL( blob );
         } else {
-            const url = window.URL.createObjectURL( blob );
-            const aTag: HTMLElement = document.createElement( "a" );
-            document.body.appendChild( aTag );
-            aTag.setAttribute( "href", url );
-            aTag.setAttribute( "visibility", "hidden" );
-            aTag.setAttribute( "download", fileName );
-            aTag.click();
-            setTimeout(() => {
-                window.URL.revokeObjectURL( url );
-            }, 1000 );
-            aTag.remove();
             this.save(blob, fileName);
         }
     }
