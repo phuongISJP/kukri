@@ -30,8 +30,8 @@ export class JwtService {
      * Load auth info from local storage.
      */
     loadAuthInfo() {
-        this.userUid = localStorage.getItem( localStorageName.userUid );
-        this.secretKey = localStorage.getItem( localStorageName.secretKey );
+        this.userUid = localStorage.getItem( localStorageName.userUid ) || "";
+        this.secretKey = localStorage.getItem( localStorageName.secretKey ) || "";
     }
 
     /**
