@@ -27,4 +27,11 @@ export module env {
     export const inpageLink = "https://inpage.es/autologin.php?secret=";
 
     export const influencerDashboardUrl = "https://influencer.accesstrade.global";
+    export const allowAccessInpageLinks = {
+        'ID' : true,
+        'MY' : true,
+        'SG' : true,
+        'TH' : false,
+        'VN' : false
+    }
 }
