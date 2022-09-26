@@ -155,3 +155,4 @@ export const campaignTargetDeviceTypes: Item[] = [
 export const isSiteChange = 'isSiteChange';
 
 export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];
+export const dot: string = '.';

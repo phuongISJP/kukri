@@ -1,4 +1,4 @@
-import { inject, TestBed, fakeAsync, tick } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-details.component';
@@ -10,7 +10,7 @@ class MockActivatedRoute {
 }
 
 class MockFileService {
-    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ): void { };
+    save( blob, fileName): void { };
 };
 
 describe( 'CreativeDetailsComponent Test', () => {
@@ -121,53 +121,21 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creativeLinks.creativeType ).toEqual( textType );
     } );
 
-    it( 'Method downloadImage SHOULD not call downloadImageFileFromBase64Data WHEN base64EncodedImage is null', () => {
+    it( 'Method downloadImage SHOULD call save WHEN image is downloaded', () => {
         // given
         underTest.creative = new Banner();
-        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/File:Google_2015_logo.svg';
+        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
         underTest.creative.id = 1;
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
+        spyOn( mockFileService, 'save' ).and.stub();
+        const response = new Blob();
+        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
 
         // when
         underTest.downloadImage( );
 
         // then
-        expect( mockFileService.downloadImageFileFromBase64Data ).not.toHaveBeenCalled();
-    });
-
-    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data WHEN base64EncodedImage is not null', fakeAsync(() => {
-        // given
-        underTest.creative = new Banner();
-        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/File:Google_2015_logo.svg';
-        underTest.creative.id = 1;
-        underTest.creative.base64EncodedImage = 'base64EncodedImage';
-        let expectedFileName = "image-1";
-        let expectedFileExtension = "svg";
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
-
-        // when
-        underTest.downloadImage( );
-        tick(50);
-
-        // then
-        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
-    }));
-
-    it( 'Method downloadImage SHOULD call downloadImageFileFromBase64Data with correct extension WHEN base64EncodedImage is not null and the file extension get from file name is not available', () => {
-        // given
-        underTest.creative = new Banner();
-        underTest.creative.imageUrl = 'https://google.com/123123123';
-        underTest.creative.id = 1;
-        underTest.creative.base64EncodedImage = 'base64EncodedImage';
-        let expectedFileName = "image-1";
-        let expectedFileExtension = "jpg";
-        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
-
-        // when
-        underTest.downloadImage( );
-
-        // then
-        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( 'base64EncodedImage', expectedFileName, expectedFileExtension );
+        expect( underTest.fetch ).toHaveBeenCalledWith( underTest.creative.imageUrl);
+        expect( mockFileService.save ).toHaveBeenCalledWith(response, 'image-1.jpg');
     });
 
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {

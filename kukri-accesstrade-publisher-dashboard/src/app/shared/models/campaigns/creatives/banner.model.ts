@@ -10,7 +10,6 @@ export class Banner {
     finalUrl: string;
     isGoogleAdsUrlsVisible: boolean = false;
     affiliateLink: string;
-    base64EncodedImage:string
 
     constructor() { }
 }
