@@ -23,7 +23,6 @@ export class AccountInfoComponent extends BaseComponent {
     isBankAccountFullFilled: boolean = false;
     superPointPageLink: string = '';
     coursesLink: string = '';
-    inpageLink: string = '';
     isSingleSignOn: boolean = false;
     isReferralAvailable: boolean = false;
 
@@ -70,7 +69,6 @@ export class AccountInfoComponent extends BaseComponent {
             const aes256Secret = data[0];
             const publisherCountryCode = data[1].toLowerCase();
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
-            this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${publisherCountryCode}`;
         } );
     }
