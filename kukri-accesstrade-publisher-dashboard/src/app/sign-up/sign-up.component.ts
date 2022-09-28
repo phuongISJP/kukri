@@ -39,6 +39,7 @@ import { localStorageName } from "../shared/constants/local-storage";
 import { defaultLanguageByCountryCode } from "../shared/constants/common";
 import { Item } from "../shared/models/common/item.model";
 import { Observable } from 'rxjs';
+import * as uuid from 'uuid';
 
 @Component( {
     templateUrl: 'sign-up.component.html'
@@ -325,7 +326,8 @@ export class SignUpComponent {
     }
 
     signIn( accountName: string, password: string ) {
-        this.authService.signIn( accountName, password ).subscribe(
+        const correlationId = uuid.v4();
+        this.authService.signIn( accountName, password, correlationId ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
                 this.router.navigate( ['/dashboard'] );

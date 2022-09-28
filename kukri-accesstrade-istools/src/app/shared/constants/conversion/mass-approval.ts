@@ -12,6 +12,7 @@ export module conversionLocalizationMessages {
     export const updateConfirmMessageIgnoreConfirmmationDate: string = "updateConfirmMessageIgnoreConfirmmationDate";
     export const updateFailMessage: string = "updateFailMessage";
     export const registerConfirmMessage: string = "registerConfirmMessage";
+    export const registerConfirmMessageCsv : string = 'registerConfirmMessageCsv'
 }
 
 export module conversionPopupActionsButtonClass {

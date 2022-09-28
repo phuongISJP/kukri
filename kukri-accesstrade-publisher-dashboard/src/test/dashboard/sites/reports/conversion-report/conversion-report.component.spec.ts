@@ -865,18 +865,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
     } );
 
-    it( 'Method setMail SHOULD not set email WHEN error in API call', () => {
-        // given
-        spyOn( mockPublisherAccountService, 'getEmail' ).and.returnValue( Observable.throwError( '' ) );
-
-        // when
-        underTest.setEmail();
-
-        // then
-        expect( underTest.emailToResend.email ).toBeUndefined();
-        expect( mockPublisherAccountService.getEmail ).toHaveBeenCalled();
-    } );
-
     function createConversion( reward: number ): ConversionReport {
         let conversion: ConversionReport = new ConversionReport();
         conversion.reward = reward;

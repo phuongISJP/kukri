@@ -112,6 +112,8 @@ describe( 'SingleSignOnComponent Test', () => {
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+        const correlationId = 'correlationId';
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
 
         // when
         underTest.ngOnInit();
@@ -121,7 +123,7 @@ describe( 'SingleSignOnComponent Test', () => {
         expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
         expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/dashboard' ] );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
