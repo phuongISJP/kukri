@@ -1,11 +1,10 @@
 import { Component, Input , Output, EventEmitter} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup, CreativeLinks, ShowCreative } from '../../../../../shared/models';
-import { creativeType, allowedImageExtensions, dot } from '../../../../../shared/constants';
+import { creativeType, allowedImageExtensions } from '../../../../../shared/constants';
 import { Observable } from 'rxjs';
-import {
-    FileService
-} from '../../../../../shared/services';
+import { CreativeService, FileService } from '../../../../../shared/services';
+import { Response } from "@angular/http";
 
 @Component({
   selector: 'app-creative-details',
@@ -24,11 +23,12 @@ export class CreativeDetailsComponent {
     creativeLinks: CreativeLinks;
     isQuickLink: boolean = false;
     selectedCreativeIndex: number = 0;
+    isCreativeDownloading: boolean = false;
 
     @Input() showCreative: ShowCreative;
     @Output() hideCreativeDetails = new EventEmitter();
 
-    constructor( protected route: ActivatedRoute, private fileService: FileService ) { }
+    constructor( protected route: ActivatedRoute, private creativeService: CreativeService, private fileService: FileService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -82,19 +82,24 @@ export class CreativeDetailsComponent {
     }
 
     downloadImage(): void {
-        let fileExtension = this.creative.imageUrl.split( dot ).pop();
-        if ( allowedImageExtensions.indexOf( fileExtension.toLowerCase() ) < 0 ) {
-            fileExtension = "jpg";
-        }
-        this.fetch( this.creative.imageUrl ).subscribe( response => {
-            this.fileService.save( response, 'image-' + this.creative.id + dot + fileExtension );
-        }
-        );
+        this.isCreativeDownloading = true;
+        this.creativeService.geImageOfCreative( this.creative.id ).subscribe(
+                ( base64EncodedImage: string ) => {
+                    if ( base64EncodedImage != null ) {
+                        const fileName = 'image-' + this.creative.id;
+                        let fileExtension =  this.creative.imageUrl .split('.').pop();
+                        if ( allowedImageExtensions.indexOf(fileExtension.toLowerCase()) < 0 ) {
+                            fileExtension = "jpg";
+                        }
+                        this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
+                        this.isCreativeDownloading = false;
+                    }
+                },
+                ( error: Response ) => {
+                    this.isCreativeDownloading = false;
+                    this.isFailed = true;
+                }
+            );
     }
 
-    fetch( url: string ): Observable<any> {
-        return Observable.from( fetch( url,  { mode: 'cors', method: 'GET' }).then(res => {
-            return res.blob();
-        }));
-    }
 }

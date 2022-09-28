@@ -3,14 +3,20 @@ import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-details.component';
 import { Banner, BannerGroup, CreativeLinks, TextLink, QuickLink, ShowCreative } from 'src/app/shared/models';
-import {FileService} from 'src/app/shared/services';
+import {FileService, CreativeService} from 'src/app/shared/services';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
 }
 
 class MockFileService {
-    save( blob, fileName): void { };
+    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ) { };
+};
+
+class MockCreativeService {
+    geImageOfCreative( creativeId: number): Observable<any> {
+        return null;
+    }
 };
 
 describe( 'CreativeDetailsComponent Test', () => {
@@ -22,18 +28,21 @@ describe( 'CreativeDetailsComponent Test', () => {
     const creativeUrl = 'url';
     const creativeType = 1;
     const mockFileService = new MockFileService();
+    const mockCreativeService = new MockCreativeService();
 
     beforeEach( () => {
         TestBed.configureTestingModule({
             providers: [ { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                         { provide: CreativeService, useValue: mockCreativeService },
                          { provide: FileService, useValue: mockFileService }]
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute, FileService ],
+    beforeEach( inject( [ ActivatedRoute, CreativeService, FileService ],
         ( activatedRoute: ActivatedRoute,
+                creativeService: CreativeService,
                 fileService: FileService) => {
-            underTest = new CreativeDetailsComponent( activatedRoute, fileService );
+            underTest = new CreativeDetailsComponent( activatedRoute, creativeService, fileService );
         } )
     );
 
@@ -121,21 +130,38 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creativeLinks.creativeType ).toEqual( textType );
     } );
 
-    it( 'Method downloadImage SHOULD call save WHEN image is downloaded', () => {
+    it( 'Method downloadImage SHOULD download image WHEN called', () => {
         // given
         underTest.creative = new Banner();
         underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
         underTest.creative.id = 1;
-        spyOn( mockFileService, 'save' ).and.stub();
-        const response = new Blob();
-        spyOn( underTest, 'fetch' ).and.returnValue( Observable.of( response ) );
+        const base64EncodedImage: string = "base64EncodedImage";
+        spyOn( mockCreativeService, 'geImageOfCreative' ).and.returnValue( Observable.of( base64EncodedImage ) );
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
-        underTest.downloadImage( );
+        underTest.downloadImage();
 
         // then
-        expect( underTest.fetch ).toHaveBeenCalledWith( underTest.creative.imageUrl);
-        expect( mockFileService.save ).toHaveBeenCalledWith(response, 'image-1.jpg');
+        expect( underTest.isCreativeDownloading ).toBeFalsy();
+        expect( mockCreativeService.geImageOfCreative ).toHaveBeenCalledWith( 1 );
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( base64EncodedImage, 'image-1', 'jpg' );
+    });
+
+    it( 'Method downloadImage SHOULD not download image WHEN error occured', () => {
+        // given
+        underTest.creative = new Banner();
+        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
+        underTest.creative.id = 1;
+        const error: Error = new Error();
+        spyOn( mockCreativeService, 'geImageOfCreative' ).and.returnValue( Observable.of( error ) );
+
+        // when
+        underTest.downloadImage();
+
+        // then
+        expect( underTest.isCreativeDownloading ).toBeFalsy();
+        expect( mockCreativeService.geImageOfCreative ).toHaveBeenCalledWith( 1 );
     });
 
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {

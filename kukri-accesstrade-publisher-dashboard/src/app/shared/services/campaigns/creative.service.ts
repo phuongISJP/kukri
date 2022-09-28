@@ -70,4 +70,8 @@ export class CreativeService {
     getQuickLink( siteId: number, campaignId: number ): Observable<QuickLink> {
         return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/campaigns/${campaignId}/creatives/quicklink` );
     }
+
+    geImageOfCreative( creativeId: number): Observable<any> {
+        return this.apiService.getPlainText( `/v1/publishers/me/sites/campaigns/creatives/image?creativeId=${creativeId}` );
+    }
 }
