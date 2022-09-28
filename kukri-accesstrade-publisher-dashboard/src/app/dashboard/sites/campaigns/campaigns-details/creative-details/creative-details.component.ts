@@ -4,7 +4,6 @@ import { Banner, BannerGroup, CreativeLinks, ShowCreative } from '../../../../..
 import { creativeType, allowedImageExtensions } from '../../../../../shared/constants';
 import { Observable } from 'rxjs';
 import { CreativeService, FileService } from '../../../../../shared/services';
-import { Response } from "@angular/http";
 
 @Component({
   selector: 'app-creative-details',
