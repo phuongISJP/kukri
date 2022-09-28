@@ -9,7 +9,7 @@ import { CreativeService, CacheService, CampaignService } from 'src/app/shared/s
 import { Brand, BrandCacheData, ScrollCacheData } from 'src/app/shared/models';
 import { Location } from '@angular/common';
 import { forkJoin } from 'rxjs/observable/forkJoin';
-import { cacheName } from '../../shared/constants'
+import { cacheName, localStorageName } from '../../shared/constants'
 import { env } from 'src/environments/environment';
 
 const maxNumberOfCreativesPerBrand = 100;
@@ -29,6 +29,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   searchedKeyword: string;
   campaignCategoryType: string;
   inpageLink: string;
+  hasPageLink: boolean = false;
 
   constructor(
     private location: Location,
@@ -154,6 +155,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
     this.publisherAccountService.generateSingleSignOnKey().subscribe((res: string) => {
       const aes256Secret = res;
       this.inpageLink = env.inpageLink + `${aes256Secret}`;
+      this.hasPageLink = env.allowAccessInpageLinks[localStorage.getItem( localStorageName.countryCode )];
     });
   }
 }

@@ -51,6 +51,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     othersBrands: Brand[] = [];
     keyword: string = "";
     inpageLink: string = "";
+    hasPageLink: boolean = false;
 
     constructor( private router: Router, private publisherAccountService: PublisherAccountService,
         private reportService: ReportService,
@@ -130,5 +131,6 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.initConditions();
         this.getSummaryReport();
         this.getCategoryCampaigns();
+        this.hasPageLink = env.allowAccessInpageLinks[this.countryCode];
     }
 }
