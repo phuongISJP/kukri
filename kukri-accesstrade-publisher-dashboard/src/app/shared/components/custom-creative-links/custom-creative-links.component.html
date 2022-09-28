@@ -3,7 +3,10 @@
     <div class="col-md-12 col-xs-12 form-group">
       <div [hidden]="!isCustomCreativeAvailable">
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i class="text-danger"> * </i></label>
-        <input type="url" class="col-md-12 col-xs-12 form-control" name="landingUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required [pattern]="acceptedLandingUrlsPattern">
+        <input type="url" class="col-md-12 col-xs-12 form-control" name="landingUrl" 
+        placeholder="{{landingUrlsPlaceHolder ? ('Accepted URL Formats' | translate) + ': ' + landingUrlsPlaceHolder : ''}}" 
+        [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" 
+        url required [pattern]="acceptedLandingUrlsPattern">
         <p *ngIf="landingUrlValidation.errors?.required"></p>
         <p *ngIf="landingUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
         <p *ngIf="!landingUrlValidation.errors?.url && landingUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
@@ -23,8 +26,11 @@
       <p *ngIf="creativeNameValidation.errors?.required"></p>
 
       <div [hidden]="!isCustomCreativeAvailable">
-        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.landingUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a></label>
-        <input type="url" class="form-control" name="imageUrl" placeholder="{{'Accepted URL Formats' | translate}}: https://example.com/, https://*.example.com/" [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" url [pattern]="acceptedImageUrlsPattern">
+        <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0" class="dash">-</label><a *ngIf="acceptedUrls && acceptedUrls.imageUrls.length > 0" class="accepted-url-format" routerLink="." (click)="openAcceptedUrlFormat(acceptedUrls.imageUrls);"> {{ "Accepted URL Formats" | translate}}</a></label>
+        <input type="url" class="form-control" name="imageUrl" 
+        placeholder="{{imageUrlsPlaceHolder ? ('Accepted URL Formats' | translate) + ': ' + imageUrlsPlaceHolder : ''}}" 
+        [(ngModel)]="newCustomCreative.imageUrl" #imageUrlValidation="ngModel" 
+        url [pattern]="acceptedImageUrlsPattern">
         <p *ngIf="imageUrlValidation.errors?.url" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
         <p *ngIf="!imageUrlValidation.errors?.url && imageUrlValidation.errors?.pattern" class="text-danger text-right xmedium">{{"URL is not in accepted URL formats" | translate}}</p>
 

@@ -16,6 +16,12 @@
     letter-spacing: 0.5px;
 }
 
+.link-copy-icon i {
+    font-size: 24px!important;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
 .vertical-line {
     left: 184px;
     top: 140px;

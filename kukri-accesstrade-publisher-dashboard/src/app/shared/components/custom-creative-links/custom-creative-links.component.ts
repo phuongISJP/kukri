@@ -76,8 +76,10 @@ export class CustomCreativeLinksComponent {
     maximumCreativePerPage: number;
     isVisibleAcceptedUrlFormat = false;
     landingUrls: AcceptedUrl[]=[];
+    landingUrlsPlaceHolder : string = '';
+    imageUrlsPlaceHolder : string = '';
     paginationMessage : string = "PaginationMessage {}";
-    localizedPaginationMessage : string = "";
+    localizedPaginationMessage : string = "";   
 
     constructor(
         private creativeService: CreativeService,
@@ -99,7 +101,7 @@ export class CustomCreativeLinksComponent {
                 if(this.newCustomCreative.isQuickLink){
                     this.selectedOriginalCreative = this.originalCreatives[0];
                 } else {
-                    const selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;;
+                    const selectedOriginalCreative = this.newCustomCreative.selectedOriginalCreative;
                     if ( selectedOriginalCreative ) {
                         this.selectedOriginalCreative = selectedOriginalCreative;
                     }
@@ -117,14 +119,10 @@ export class CustomCreativeLinksComponent {
                 this.acceptedUrls = acceptedUrls;
                 let acceptedLandingUrlsPatterns: string[] = [];
                 let acceptedImageUrlsPatterns: string[] = [];
-                for ( let i: number = 0; i < this.acceptedUrls.landingUrls.length; i++ ) {
-                    acceptedLandingUrlsPatterns.push( this.acceptedUrls.landingUrls[i].validationValue );
-                }
-
-                for ( let i: number = 0; i < this.acceptedUrls.imageUrls.length; i++ ) {
-                    acceptedImageUrlsPatterns.push( this.acceptedUrls.imageUrls[i].validationValue );
-                }
-
+                this.acceptedUrls.landingUrls.forEach(item => acceptedLandingUrlsPatterns.push(item.validationValue));
+                this.acceptedUrls.imageUrls.forEach(item => acceptedImageUrlsPatterns.push(item.validationValue));
+                this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map(item => item.displayValue).join(', ');
+                this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map(item => item.displayValue).join(', ');
                 this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
                 this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
                 if ( !this.acceptedLandingUrlsPattern.trim() ) {
@@ -150,6 +148,7 @@ export class CustomCreativeLinksComponent {
                     this.isLoading = false;
                 } );
         this.generateSubIdAdditional();
+
     }
 
     setGroupedCustomCreatives() {

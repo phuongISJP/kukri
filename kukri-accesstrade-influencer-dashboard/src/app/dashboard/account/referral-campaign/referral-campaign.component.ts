@@ -173,7 +173,7 @@ export class ReferralCampaignComponent extends BaseComponent implements OnInit {
 
     setShowCaseContent() {
         if ( this.campaignDetails.description.length > this.maxContentLengthNeedToShowMoreLess ) {
-            this.showCaseContent = this.campaignDetails.description.substring( 0, this.maxContentLengthNeedToShowMoreLess );
+            this.showCaseContent = this.campaignDetails.description.substring( 0, this.maxContentLengthNeedToShowMoreLess ) + '...';
         }
     };
 
