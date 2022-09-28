@@ -115,7 +115,6 @@ describe('AccountInfoComponent', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
-        const expectedInpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
         const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&country=sg`;
         spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( 'SG' ) );
@@ -126,7 +125,6 @@ describe('AccountInfoComponent', () => {
 
         // then
         expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
-        expect( underTest.inpageLink ).toEqual( expectedInpageLink );
         expect( underTest.superPointPageLink ).toEqual( expectedSuperPointPageLink );
     });
 

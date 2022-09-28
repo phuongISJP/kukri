@@ -10,7 +10,7 @@
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
             </div>
-            <div class="inpages"><a [href]="inpageLink" target="_blank" class="btn btn-inpages">inPages</a></div>
+            <div *ngIf="hasPageLink" class="inpages"><a [href]="inpageLink" target="_blank" class="btn btn-inpages">inPages</a></div>
         </div>
     </div>
 </nav>
