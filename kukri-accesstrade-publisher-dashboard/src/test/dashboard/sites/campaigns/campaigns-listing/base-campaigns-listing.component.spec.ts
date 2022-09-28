@@ -235,7 +235,7 @@ describe('BaseCampaignsListingComponent', () => {
         underTest.applyingCampaignIds = applyingCampaignIds;
         underTest.countSelectedCampaign = 1;
         spyOn( mockCampaignService, 'applyCampaignsAndGetResponseStatus' ).and.returnValue( of( 200 ) );
-        spyOn( mockRouter, 'navigate' ).and.stub();
+        spyOn( mockRouter, 'navigate' ).and.returnValue(Promise.resolve(true));
         spyOn( underTest, 'ngOnInit' ).and.stub();
 
         // when
