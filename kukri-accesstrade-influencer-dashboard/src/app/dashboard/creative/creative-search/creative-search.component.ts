@@ -3,7 +3,7 @@ import { Component, ViewChild, OnInit } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { env } from 'src/environments/environment';
 import { mainCategoryType } from 'src/app';
-import { CreativeSummary, PublisherAccountService } from 'src/app/shared';
+import { CreativeSummary, localStorageName, PublisherAccountService } from 'src/app/shared';
 import { CreativeResultComponent } from './creative-result/creative-result.component';
 
 @Component({
@@ -20,6 +20,8 @@ export class CreativeSearchComponent {
   creativeSummaries: CreativeSummary[];
   categoryByPath: string = "";
   inpageLink: string;
+  hasPageLink: boolean = false;
+
   constructor(private router: Router, private location: Location, private activatedRoute: ActivatedRoute, private publisherAccountService: PublisherAccountService) {
     this.activatedRoute.queryParams.subscribe(queryParams => {
       this.keyword = queryParams.keyword;
@@ -85,6 +87,7 @@ export class CreativeSearchComponent {
     this.publisherAccountService.generateSingleSignOnKey().subscribe((res: string) => {
       const aes256Secret = res;
       this.inpageLink = env.inpageLink + `${aes256Secret}`;
+      this.hasPageLink = env.allowAccessInpageLinks[localStorage.getItem(localStorageName.countryCode)];
     });
   }
 }

@@ -27,8 +27,8 @@
                             <span class="campaign-name">{{campaignDetails.name}}</span>
                         </div>
                         <div class="campaign-content roboto-font"  id="campaignContentId" >
-                            <span *ngIf="!showCaseContent || showMoreLess">{{campaignDetails.description}}</span>
-                            <span *ngIf="showCaseContent && !showMoreLess">{{showCaseContent}}...</span>
+                            <span *ngIf="!showCaseContent || showMoreLess" [innerHTML]="campaignDetails.description"></span>
+                            <span *ngIf="showCaseContent && !showMoreLess" [innerHTML]="showCaseContent" ></span>
                             <div *ngIf="showCaseContent" class="show-more-less">
                                 <div (click)="showMoreLess =! showMoreLess">
                                     <div *ngIf="showMoreLess">{{"Show less" | translate}} </div>
