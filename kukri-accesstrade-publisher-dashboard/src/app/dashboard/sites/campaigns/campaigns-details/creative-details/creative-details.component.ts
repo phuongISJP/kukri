@@ -82,7 +82,7 @@ export class CreativeDetailsComponent {
 
     downloadImage(): void {
         this.isCreativeDownloading = true;
-        this.creativeService.geImageOfCreative( this.creative.id ).subscribe(
+        this.creativeService.getImageOfCreative( this.creative.id ).subscribe(
                 ( base64EncodedImage: string ) => {
                     if ( base64EncodedImage != null ) {
                         const fileName = 'image-' + this.creative.id;

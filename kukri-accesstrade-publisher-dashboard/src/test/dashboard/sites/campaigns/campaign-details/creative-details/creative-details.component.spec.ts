@@ -14,7 +14,7 @@ class MockFileService {
 };
 
 class MockCreativeService {
-    geImageOfCreative( creativeId: number): Observable<any> {
+    getImageOfCreative( creativeId: number): Observable<any> {
         return null;
     }
 };
@@ -136,7 +136,7 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
         underTest.creative.id = 1;
         const base64EncodedImage: string = "base64EncodedImage";
-        spyOn( mockCreativeService, 'geImageOfCreative' ).and.returnValue( Observable.of( base64EncodedImage ) );
+        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( Observable.of( base64EncodedImage ) );
         spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
 
         // when
@@ -144,7 +144,7 @@ describe( 'CreativeDetailsComponent Test', () => {
 
         // then
         expect( underTest.isCreativeDownloading ).toBeFalsy();
-        expect( mockCreativeService.geImageOfCreative ).toHaveBeenCalledWith( 1 );
+        expect( mockCreativeService.getImageOfCreative ).toHaveBeenCalledWith( 1 );
         expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( base64EncodedImage, 'image-1', 'jpg' );
     });
 
@@ -154,14 +154,14 @@ describe( 'CreativeDetailsComponent Test', () => {
         underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
         underTest.creative.id = 1;
         const error: Error = new Error();
-        spyOn( mockCreativeService, 'geImageOfCreative' ).and.returnValue( Observable.of( error ) );
+        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( Observable.of( error ) );
 
         // when
         underTest.downloadImage();
 
         // then
         expect( underTest.isCreativeDownloading ).toBeFalsy();
-        expect( mockCreativeService.geImageOfCreative ).toHaveBeenCalledWith( 1 );
+        expect( mockCreativeService.getImageOfCreative ).toHaveBeenCalledWith( 1 );
     });
 
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {
