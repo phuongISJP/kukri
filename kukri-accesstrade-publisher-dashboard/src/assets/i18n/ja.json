@@ -917,5 +917,6 @@
   "minute(s)":"分",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
-  "Sizes": "サイズ"
+  "Sizes": "サイズ",
+  "Download Image":"画像をダウンロードする"
 }

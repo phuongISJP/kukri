@@ -918,5 +918,6 @@
   "minute(s)":"phút",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
-  "Sizes": "Kích cỡ"
+  "Sizes": "Kích cỡ",
+  "Download Image":"Tải hình ảnh"
 }

@@ -921,5 +921,6 @@
   "minute(s)":"minute(s)",
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
-  "Sizes": "Sizes"
+  "Sizes": "Sizes",
+  "Download Image":"Download Image"
 }

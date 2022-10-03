@@ -1,7 +1,9 @@
 import { Component, Input , Output, EventEmitter} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Banner, BannerGroup, CreativeLinks, ShowCreative } from '../../../../../shared/models';
-import { creativeType } from '../../../../../shared/constants';
+import { creativeType, allowedImageExtensions } from '../../../../../shared/constants';
+import { Observable } from 'rxjs';
+import { CreativeService, FileService } from '../../../../../shared/services';
 
 @Component({
   selector: 'app-creative-details',
@@ -20,11 +22,12 @@ export class CreativeDetailsComponent {
     creativeLinks: CreativeLinks;
     isQuickLink: boolean = false;
     selectedCreativeIndex: number = 0;
+    isCreativeDownloading: boolean = false;
 
     @Input() showCreative: ShowCreative;
     @Output() hideCreativeDetails = new EventEmitter();
 
-    constructor( protected route: ActivatedRoute ) { }
+    constructor( protected route: ActivatedRoute, private creativeService: CreativeService, private fileService: FileService ) { }
 
     ngOnInit() {
         this.isLoading = true;
@@ -76,4 +79,26 @@ export class CreativeDetailsComponent {
     hideDetails( selectedTabIndex: number ) {
         this.hideCreativeDetails.emit( selectedTabIndex );
     }
+
+    downloadImage(): void {
+        this.isCreativeDownloading = true;
+        this.creativeService.getImageOfCreative( this.creative.id ).subscribe(
+                ( base64EncodedImage: string ) => {
+                    if ( base64EncodedImage != null ) {
+                        const fileName = 'image-' + this.creative.id;
+                        let fileExtension =  this.creative.imageUrl .split('.').pop();
+                        if ( allowedImageExtensions.indexOf(fileExtension.toLowerCase()) < 0 ) {
+                            fileExtension = "jpg";
+                        }
+                        this.fileService.downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension );
+                        this.isCreativeDownloading = false;
+                    }
+                },
+                ( error: Response ) => {
+                    this.isCreativeDownloading = false;
+                    this.isFailed = true;
+                }
+            );
+    }
+
 }

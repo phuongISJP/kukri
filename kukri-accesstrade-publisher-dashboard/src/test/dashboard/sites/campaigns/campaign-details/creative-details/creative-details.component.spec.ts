@@ -3,10 +3,21 @@ import { ActivatedRoute } from '@angular/router';
 import { Observable } from 'rxjs';
 import { CreativeDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/creative-details/creative-details.component';
 import { Banner, BannerGroup, CreativeLinks, TextLink, QuickLink, ShowCreative } from 'src/app/shared/models';
+import {FileService, CreativeService} from 'src/app/shared/services';
 
 class MockActivatedRoute {
     params: Observable<any> = null;
 }
+
+class MockFileService {
+    downloadImageFileFromBase64Data( base64EncodedImage, fileName, fileExtension ) { };
+};
+
+class MockCreativeService {
+    getImageOfCreative( creativeId: number): Observable<any> {
+        return null;
+    }
+};
 
 describe( 'CreativeDetailsComponent Test', () => {
     let underTest: CreativeDetailsComponent;
@@ -16,16 +27,22 @@ describe( 'CreativeDetailsComponent Test', () => {
     const creativeName = 'name';
     const creativeUrl = 'url';
     const creativeType = 1;
+    const mockFileService = new MockFileService();
+    const mockCreativeService = new MockCreativeService();
 
     beforeEach( () => {
         TestBed.configureTestingModule({
-            providers: [ { provide: ActivatedRoute, useValue: mockActivatedRoute } ]
+            providers: [ { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                         { provide: CreativeService, useValue: mockCreativeService },
+                         { provide: FileService, useValue: mockFileService }]
         } );
     } );
 
-    beforeEach( inject( [ ActivatedRoute ],
-        ( activatedRoute: ActivatedRoute ) => {
-            underTest = new CreativeDetailsComponent( activatedRoute );
+    beforeEach( inject( [ ActivatedRoute, CreativeService, FileService ],
+        ( activatedRoute: ActivatedRoute,
+                creativeService: CreativeService,
+                fileService: FileService) => {
+            underTest = new CreativeDetailsComponent( activatedRoute, creativeService, fileService );
         } )
     );
 
@@ -112,6 +129,40 @@ describe( 'CreativeDetailsComponent Test', () => {
         expect( underTest.creativeLinks.textLink ).toEqual( creativeUrl );
         expect( underTest.creativeLinks.creativeType ).toEqual( textType );
     } );
+
+    it( 'Method downloadImage SHOULD download image WHEN called', () => {
+        // given
+        underTest.creative = new Banner();
+        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
+        underTest.creative.id = 1;
+        const base64EncodedImage: string = "base64EncodedImage";
+        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( Observable.of( base64EncodedImage ) );
+        spyOn( mockFileService, 'downloadImageFileFromBase64Data' ).and.stub();
+
+        // when
+        underTest.downloadImage();
+
+        // then
+        expect( underTest.isCreativeDownloading ).toBeFalsy();
+        expect( mockCreativeService.getImageOfCreative ).toHaveBeenCalledWith( 1 );
+        expect( mockFileService.downloadImageFileFromBase64Data ).toHaveBeenCalledWith( base64EncodedImage, 'image-1', 'jpg' );
+    });
+
+    it( 'Method downloadImage SHOULD not download image WHEN error occured', () => {
+        // given
+        underTest.creative = new Banner();
+        underTest.creative.imageUrl = 'https://en.wikipedia.org/wiki/Google#/media/Google_2015_logo.jpg';
+        underTest.creative.id = 1;
+        const error: Error = new Error();
+        spyOn( mockCreativeService, 'getImageOfCreative' ).and.returnValue( Observable.of( error ) );
+
+        // when
+        underTest.downloadImage();
+
+        // then
+        expect( underTest.isCreativeDownloading ).toBeFalsy();
+        expect( mockCreativeService.getImageOfCreative ).toHaveBeenCalledWith( 1 );
+    });
 
     function createShowCreative( campaignId: number, campaignStatus: string, creativeType: number, creative: any ): ShowCreative {
         return new ShowCreative( campaignId, campaignStatus, creativeType, creative );

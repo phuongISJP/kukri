@@ -3,14 +3,14 @@
     padding-right: 0 !important;
 }
 
-.creative-details-block div {
+.creative-details-block {
     background: #FFFFFF;
 }
 
 .creative-group-details {
     margin-right: 10px;
     height: auto;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .creative-group-name-block {
@@ -79,6 +79,7 @@
     padding-left: 0 !important;
     float: right;
     height:auto;
+    width : 100%;
 }
 
 .creative-group-description {
@@ -98,15 +99,10 @@
 }
 
 .creative-sizes-block {
-    padding-left: 16px;
-    padding-right: 16px;
     margin-bottom: 20px;
+    padding: 0 16px 20px 16px;
 }
 
-.creative-sizes-block div {
-    padding-left: 0 !important;
-    padding-right: 16px !important;
-}
 .creative-sizes-title {
     margin-top: 16px;
     height: 28px;
@@ -124,22 +120,6 @@
 
 .creative-sizes {
     height: 20px;
-}
-
-.creative-sizes select {
-    border: 1px solid #EEEEEE;
-    width: 240.25px;
-    height: 20px;
-    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
-    font-style: normal;
-    font-weight: 400;
-    font-size: 14px;
-    line-height: 20px;
-    display: flex;
-    align-items: center;
-    letter-spacing: 0.5px;
-    color: #AAAAAA;
-    background: #FFFFFF;
 }
 
 .creative-links-tab {
@@ -160,6 +140,52 @@
 .cursor-pointer {
     cursor: pointer;
 }
+
+.dropdown-select-button {
+    border: none;
+    border-bottom: 1px solid #E0E0E0;
+    box-shadow: none;
+    text-align: left;
+}
+
+.dropdown-menu{
+    margin: 0;
+}
+
+.ui-select-choices {
+    width: 100%;
+    padding: 0 5px;
+    border-radius: 0 0 2px 2px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    max-height: 250px;
+    overflow-x: auto;
+    cursor: pointer;
+}
+
+.ui-select-choices-row:hover{
+   background-color:#3f51b5 !important;
+   text-decoration: none;
+   color: #fff;
+}
+
+.ui-select-choices-row{
+    padding : 4px 0 4px 0;   
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-thumb {
+  width: 26px;
+  border-radius: 13px;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  background-color: #ffffff;
+}
+
+*::-webkit-scrollbar-thumb {        
+  box-shadow: inset 0 0 0 10px;
+  color : #efefef;
+}
+
 
 @media screen and (max-width: 767px) {
     .creative-group-details-xs {
@@ -184,6 +210,15 @@
         margin-right: 0;
         margin-bottom: 20px;
         margin-top: 0;
+    }
+    
+
+}
+
+@media screen and (max-width: 1200px) {
+        .download{
+        width: 100%; 
+        margin-top: 10px;
     }
 }
 
