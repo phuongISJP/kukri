@@ -1,4 +1,4 @@
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { HostListener } from "@angular/core";
 import {
@@ -15,6 +15,7 @@ import {
   CreativeService,
   LocalStorageService,
   SiteService,
+  Item,
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
 import { forkJoin } from 'rxjs';
@@ -42,6 +43,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     selectedCampaignCategories: string;
     selectedCampaignTypes: string;
     selectedCountries: string;
+    selectedSelectors: Item[] = [];
 
     datePipeDateFormat: string = campaignDateFormat;
 
@@ -227,5 +229,23 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     isCampaignStillAvailable() {
         return this.startIndex < this.totalCampaignCount;
+    }
+
+    deleteSelector( selector: Item ) {
+        const value = selector.value as string;
+        if (this.selectedCampaignCategories && this.selectedCampaignCategories.includes( value )) {
+            this.selectedCampaignCategories = this.selectedCampaignCategories.split('|').filter(item => item != value).join('|');
+        }
+        if (this.selectedCampaignTypes && this.selectedCampaignTypes.includes( value )) {
+            this.selectedCampaignTypes = this.selectedCampaignTypes.split('|').filter(item => item != value).join('|');
+        }
+        if (this.selectedCountries && this.selectedCountries.includes( value )) {
+            this.selectedCountries = this.selectedCountries.split('|').filter(item => item != value).join('|');
+        }
+        const queryParams: Params = { keyword: this.keyword, categories: this.selectedCampaignCategories, campaignTypes: this.selectedCampaignTypes, customerCountries: this.selectedCountries };
+        this.router.routeReuseStrategy.shouldReuseRoute = () => false;
+        this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
+            this.router.routeReuseStrategy.shouldReuseRoute = () => true;
+        });
     }
 }

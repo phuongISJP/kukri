@@ -1,9 +1,9 @@
+import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import {
     apiParamValueSeparator,
     campaignTabName,
-    campaignTypes,
     localStorageName,
     isSiteChange
 } from '../../../../shared/constants';
@@ -33,6 +33,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
 
+    allSelector: ItemGroup[] = [];
+
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
     selectedCountries: Item[] = [];
@@ -55,6 +57,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     navIsFixed: boolean = false;
     position: number = 0;
     lastScrollTop = 0;
+    childComponent;
 
     constructor(
         private campaignService: CampaignService,
@@ -86,13 +89,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.searchedCampaignTypes = params['campaignTypes'];
             this.searchedCountries = params['customerCountries'];
             this.campaignSearchCondition = new CampaignSearchCondition( this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries );
-
             this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
             this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
             this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
             this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
-
-
+            this.updateAllSelector();
             this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
                 .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
@@ -186,5 +187,25 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         setTimeout(() => {
             this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
         }, 100)
+    }
+
+    updateAllSelector(allSelector?: ItemGroup[]) {
+        if (allSelector) {
+            this.allSelector = allSelector;
+        }
+        if (this.allSelector.length > 0 && (this.selectedCampaignCategories.length > 0 || this.selectedCampaignTypes.length > 0 || this.selectedCountries.length > 0)) {
+            let selectedSelectors: Item[] = [];
+            this.selectedCampaignCategories.concat(this.selectedCampaignTypes).concat(this.selectedCountries).forEach(data => {
+                const item = this.allSelector.find(selector => selector.value == data.value);
+                selectedSelectors.push(item);
+            });
+            this.childComponent.selectedSelectors = selectedSelectors;
+        } else {
+            this.childComponent.selectedSelectors = [];
+        }
+    }
+
+    shareSelectedSelectors(component: BaseCampaignsListingComponent) {
+        this.childComponent = component;
     }
 }

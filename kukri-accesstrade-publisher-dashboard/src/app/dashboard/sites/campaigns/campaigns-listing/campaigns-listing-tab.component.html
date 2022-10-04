@@ -7,6 +7,15 @@
         </div>
     </div>
 </div>
+<div *ngIf="selectedSelectors.length > 0" class="col-md-12 mt10 display-flex hidden-scrollbar" style="overflow-x: auto; overflow-y: hidden;">
+    <div *ngFor="let selectedSelector of selectedSelectors" class="selector" (click)="deleteSelector(selectedSelector)">
+        <div class="ion selector-font">{{selectedSelector.name}}</div>
+        <i class="ion ion-close-circled"></i>
+    </div>
+</div>
+<div *ngIf="keyword" class="col-md-12 mt10">
+    Results from "<b>{{keyword}}</b>"
+</div>
 <div *ngIf="hasMultipleCampaignGroup">
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
         <div *ngIf="campaignsGroup.campaigns.length > 0" class="col-md-12 col-xs-12 mt10 control-label">

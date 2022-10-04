@@ -245,6 +245,10 @@ ul li a:hover {
         left: 0px;
         padding-right: 0px;
     }
+
+    .hidden-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
 }
 
 .h60px {
@@ -256,4 +260,35 @@ ul li a:hover {
     justify-content: space-between;
     gap: 5px;
     flex-flow: row nowrap;
+}
+
+.selector {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    gap: 4px;
+    background: #4CAF50;
+    border-radius: 24px;
+    width: fit-content;
+    margin-left: 5px;
+    color: white;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.selector-font {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.display-flex {
+    display: flex;
+}
+
+.keyword-result {
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
 }
