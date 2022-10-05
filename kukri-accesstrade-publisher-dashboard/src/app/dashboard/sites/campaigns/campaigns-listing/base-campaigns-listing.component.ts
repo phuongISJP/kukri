@@ -247,9 +247,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     navigate(queryParams) {
-        this.router.routeReuseStrategy.shouldReuseRoute = () => false;
-        this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
-            this.router.routeReuseStrategy.shouldReuseRoute = () => true;
-        });
+        this.router.navigate([], { relativeTo: this.route, queryParams: queryParams });
     }
 }
