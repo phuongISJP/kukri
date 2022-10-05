@@ -277,8 +277,9 @@ ul li a:hover {
 }
 
 .selector-font {
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
     font-weight: 600;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 .display-flex {
@@ -291,4 +292,23 @@ ul li a:hover {
     font-weight: 400;
     font-size: 14px;
     line-height: 20px;
+}
+
+.panel-selector {
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.selector-to-top-msg {
+    top: 150px;
+    width: 100%;
+    position: fixed;
+    z-index: 1;
+    border-bottom: 1px solid #EEEEEE;
+    height: 35px;
+    padding-left: 0px;
+    left: 0px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    background: white;
 }

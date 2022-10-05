@@ -243,6 +243,10 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.selectedCountries = this.selectedCountries.split('|').filter(item => item != value).join('|');
         }
         const queryParams: Params = { keyword: this.keyword, categories: this.selectedCampaignCategories, campaignTypes: this.selectedCampaignTypes, customerCountries: this.selectedCountries };
+        this.navigate(queryParams);
+    }
+
+    navigate(queryParams) {
         this.router.routeReuseStrategy.shouldReuseRoute = () => false;
         this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
             this.router.routeReuseStrategy.shouldReuseRoute = () => true;

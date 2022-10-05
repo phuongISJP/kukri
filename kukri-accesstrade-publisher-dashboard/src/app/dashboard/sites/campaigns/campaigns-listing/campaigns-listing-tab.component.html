@@ -7,7 +7,7 @@
         </div>
     </div>
 </div>
-<div *ngIf="selectedSelectors.length > 0" class="col-md-12 mt10 display-flex hidden-scrollbar" style="overflow-x: auto; overflow-y: hidden;">
+<div *ngIf="selectedSelectors.length > 0" class="col-md-12 mt10 display-flex hidden-scrollbar panel-selector">
     <div *ngFor="let selectedSelector of selectedSelectors" class="selector" (click)="deleteSelector(selectedSelector)">
         <div class="ion selector-font">{{selectedSelector.name}}</div>
         <i class="ion ion-close-circled"></i>

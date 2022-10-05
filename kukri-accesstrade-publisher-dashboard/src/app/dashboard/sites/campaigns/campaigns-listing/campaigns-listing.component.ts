@@ -142,6 +142,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 campaignTypes: this.searchedCampaignTypes,
                 customerCountries: this.searchedCountries
             }, replaceUrl: true
+        }).then(() => {
+            this.updateAllSelector();
         });
     }
 
@@ -175,9 +177,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
             this.navIsFixed = true;
             document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tab-to-top-msg');
+            document.getElementsByClassName('panel-selector')[0].classList.add('selector-to-top-msg');
         } else {
             this.navIsFixed = false;
             document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tab-to-top-msg');
+            document.getElementsByClassName('panel-selector')[0].classList.remove('selector-to-top-msg');
         }
         this.lastScrollTop = document.body.scrollTop;
     }

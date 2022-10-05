@@ -90,7 +90,6 @@ export class CampaignsSearchComponent {
         this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
         this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
         this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
-        console.log("updateValues");
         this.updateValues();
     }
 
