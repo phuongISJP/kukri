@@ -874,6 +874,7 @@
   "Paused on":"Tạm dừng ngày",
   "The campaigns which have been terminated":"Chiến dịch đã dừng",
   "Terminated on":"Dừng ngày",
+  "Results from":"Các kết quả từ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"Xem thêm",

@@ -877,6 +877,7 @@
   "Paused on":"Paused on",
   "The campaigns which have been terminated":"The campaigns which have been terminated",
   "Terminated on":"Terminated on",
+  "Results from":"Results from",
 
     "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Show More",

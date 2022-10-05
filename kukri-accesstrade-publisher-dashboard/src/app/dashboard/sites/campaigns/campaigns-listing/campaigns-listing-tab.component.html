@@ -13,8 +13,8 @@
         <i class="ion ion-close-circled"></i>
     </div>
 </div>
-<div *ngIf="keyword" class="col-md-12 mt10">
-    Results from "<b>{{keyword}}</b>"
+<div *ngIf="keyword" class="col-md-12 mt10 keyword-result">
+    {{"Results from" | translate}} "<b>{{keyword}}</b>"
 </div>
 <div *ngIf="hasMultipleCampaignGroup">
     <div *ngFor="let campaignsGroup of recommendedCampaigns">
