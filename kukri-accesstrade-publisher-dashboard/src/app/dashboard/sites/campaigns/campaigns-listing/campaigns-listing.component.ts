@@ -174,14 +174,15 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     @HostListener("window:scroll", [])
     onWindowScroll() {
+        const panelSelectorElements = document.getElementsByClassName('panel-selector');
         if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
             this.navIsFixed = true;
             document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tab-to-top-msg');
-            document.getElementsByClassName('panel-selector')[0].classList.add('selector-to-top-msg');
+            panelSelectorElements.length > 0 ? panelSelectorElements[0].classList.add('selector-to-top-msg') : null;
         } else {
             this.navIsFixed = false;
             document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tab-to-top-msg');
-            document.getElementsByClassName('panel-selector')[0].classList.remove('selector-to-top-msg');
+            panelSelectorElements.length > 0 ? panelSelectorElements[0].classList.remove('selector-to-top-msg') : null;
         }
         this.lastScrollTop = document.body.scrollTop;
     }
