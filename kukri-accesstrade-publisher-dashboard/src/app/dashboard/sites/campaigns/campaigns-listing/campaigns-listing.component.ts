@@ -172,7 +172,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     @ViewChild('search', {static: false}) searchComponent;
     ngAfterViewInit() {
         this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
-        this.childComponent.searchComponent = this.searchComponent;
+    }
+
+    ngAfterViewChecked() {
+        if (!this.childComponent.searchComponent) {
+            this.childComponent.searchComponent = this.searchComponent;
+        }
     }
 
     @HostListener("window:scroll", [])

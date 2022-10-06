@@ -187,6 +187,20 @@ ul li a:hover {
     padding-left: 0px;
 }
 
+.selector-to-top-msg {
+    top: 150px;
+    width: 100%;
+    position: fixed;
+    z-index: 1;
+    border-bottom: 1px solid #EEEEEE;
+    height: 35px;
+    left: 222px;
+    padding-left: 10px;
+    padding-bottom: 5px;
+    padding-top: 5px;
+    background: white;
+}
+
 @media screen and (max-width: 767px) {
     .slide-affiliated-tab-to-center-mobile {
         position: relative;
@@ -245,6 +259,9 @@ ul li a:hover {
         left: 0px;
         padding-right: 0px;
     }
+    .selector-to-top-msg {
+        left: 0px;
+    }
 
     .hidden-scrollbar::-webkit-scrollbar {
         display: none;
@@ -297,18 +314,4 @@ ul li a:hover {
 .panel-selector {
     overflow-x: auto;
     overflow-y: hidden;
-}
-
-.selector-to-top-msg {
-    top: 150px;
-    width: 100%;
-    position: fixed;
-    z-index: 1;
-    border-bottom: 1px solid #EEEEEE;
-    height: 35px;
-    padding-left: 0px;
-    left: 0px;
-    padding-bottom: 5px;
-    padding-top: 5px;
-    background: white;
 }
