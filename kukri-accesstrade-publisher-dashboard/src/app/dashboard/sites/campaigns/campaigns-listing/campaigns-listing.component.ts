@@ -27,6 +27,7 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
     styleUrls: ['./campaigns-listing.component.css']
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+
     keyword: string;
     isLoading: boolean;
     isFailed: boolean = false;
@@ -168,8 +169,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         return '';
     }
     @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
+    @ViewChild('search', {static: false}) searchComponent;
     ngAfterViewInit() {
         this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
+        this.childComponent.searchComponent = this.searchComponent;
     }
 
     @HostListener("window:scroll", [])

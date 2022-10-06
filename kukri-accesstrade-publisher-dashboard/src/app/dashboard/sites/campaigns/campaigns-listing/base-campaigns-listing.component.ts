@@ -16,6 +16,8 @@ import {
   LocalStorageService,
   SiteService,
   Item,
+  CampaignSearchCondition,
+  CampaignsSearchComponent,
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
 import { forkJoin } from 'rxjs';
@@ -64,6 +66,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     recommendedCampaignsCount : number = 0;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
+    searchComponent: CampaignsSearchComponent;
 
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
@@ -247,6 +250,9 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     }
 
     navigate(queryParams) {
-        this.router.navigate([], { relativeTo: this.route, queryParams: queryParams });
+        this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
+            this.searchComponent.campaignSearchCondition = new CampaignSearchCondition( this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries );
+            this.searchComponent.ngOnInit();
+        });
     }
 }
