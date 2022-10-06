@@ -188,7 +188,7 @@ ul li a:hover {
 }
 
 .selector-to-top-msg {
-    top: 150px;
+    top: 160px;
     width: 100%;
     position: fixed;
     z-index: 1;
