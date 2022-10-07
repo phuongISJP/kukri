@@ -1,9 +1,9 @@
+import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import {
     apiParamValueSeparator,
     campaignTabName,
-    campaignTypes,
     localStorageName,
     isSiteChange
 } from '../../../../shared/constants';
@@ -27,11 +27,14 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
     styleUrls: ['./campaigns-listing.component.css']
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+
     keyword: string;
     isLoading: boolean;
     isFailed: boolean = false;
     isSearchingConditionExpanded: boolean;
     campaignCount: CampaignCount;
+
+    allSelector: ItemGroup[] = [];
 
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
@@ -55,6 +58,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
     navIsFixed: boolean = false;
     position: number = 0;
     lastScrollTop = 0;
+    childComponent;
 
     constructor(
         private campaignService: CampaignService,
@@ -86,13 +90,11 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.searchedCampaignTypes = params['campaignTypes'];
             this.searchedCountries = params['customerCountries'];
             this.campaignSearchCondition = new CampaignSearchCondition( this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries );
-
             this.keyword = this.searchedKeyword ? this.searchedKeyword : '';
             this.selectedCampaignCategories = this.searchedCampaignCategories ? this.transform( this.searchedCampaignCategories ) : [];
             this.selectedCampaignTypes = this.searchedCampaignTypes ? this.transform( this.searchedCampaignTypes ) : [];
             this.selectedCountries = this.searchedCountries ? this.transform( this.searchedCountries ) : [];
-
-
+            this.updateAllSelector();
             this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
                 .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
@@ -141,6 +143,8 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                 campaignTypes: this.searchedCampaignTypes,
                 customerCountries: this.searchedCountries
             }, replaceUrl: true
+        }).then(() => {
+            this.updateAllSelector();
         });
     }
 
@@ -165,18 +169,28 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         return '';
     }
     @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
+    @ViewChild('search', {static: false}) searchComponent;
     ngAfterViewInit() {
         this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
     }
 
+    ngAfterViewChecked() {
+        if (!this.childComponent.searchComponent) {
+            this.childComponent.searchComponent = this.searchComponent;
+        }
+    }
+
     @HostListener("window:scroll", [])
     onWindowScroll() {
+        const panelSelectorElements = document.getElementsByClassName('panel-selector');
         if ((document.body.scrollTop > this.position && document.body.scrollTop < this.lastScrollTop)) {
             this.navIsFixed = true;
             document.getElementsByClassName('panel-campaign-tab')[0].classList.add('scroll-tab-to-top-msg');
+            panelSelectorElements.length > 0 ? panelSelectorElements[0].classList.add('selector-to-top-msg') : null;
         } else {
             this.navIsFixed = false;
             document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('scroll-tab-to-top-msg');
+            panelSelectorElements.length > 0 ? panelSelectorElements[0].classList.remove('selector-to-top-msg') : null;
         }
         this.lastScrollTop = document.body.scrollTop;
     }
@@ -186,5 +200,25 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         setTimeout(() => {
             this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
         }, 100)
+    }
+
+    updateAllSelector(allSelector?: ItemGroup[]) {
+        if (allSelector) {
+            this.allSelector = allSelector;
+        }
+        if (this.allSelector.length > 0 && (this.selectedCampaignCategories.length > 0 || this.selectedCampaignTypes.length > 0 || this.selectedCountries.length > 0)) {
+            let selectedSelectors: Item[] = [];
+            this.selectedCampaignCategories.concat(this.selectedCampaignTypes).concat(this.selectedCountries).forEach(data => {
+                const item = this.allSelector.find(selector => selector.value == data.value);
+                selectedSelectors.push(item);
+            });
+            this.childComponent.selectedSelectors = selectedSelectors;
+        } else {
+            this.childComponent.selectedSelectors = [];
+        }
+    }
+
+    shareSelectedSelectors(component: BaseCampaignsListingComponent) {
+        this.childComponent = component;
     }
 }

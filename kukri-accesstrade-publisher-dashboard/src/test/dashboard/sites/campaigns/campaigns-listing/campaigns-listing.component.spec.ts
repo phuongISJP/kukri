@@ -61,6 +61,10 @@ class MockRouter {
     navigate(): void { };
 }
 
+class MockComponent {
+    selectedSelectors: Item[] = [];
+}
+
 export class MockActivatedRoute {
     queryParams = { };
 }
@@ -84,6 +88,7 @@ describe('CampaignsListingComponent', () => {
   const mockRouter = new MockRouter();
   const mockActivatedRoute = new MockActivatedRoute()
   const mockItemValuesPipe = new ItemValuesPipe();
+  const mockComponent = new MockComponent();
 
   const searchedKeyword = "keyword";
   const searchedCategories = "0|1";
@@ -153,6 +158,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.of( campaignCount ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
+      spyOn( underTest, 'updateAllSelector' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -198,6 +204,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( mockCampaignService, 'countCampaignSummaries' ).and.returnValue( Observable.throw( error ) );
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
+      spyOn( underTest, 'updateAllSelector' ).and.stub();
 
       // when
       underTest.ngOnInit();
@@ -229,4 +236,34 @@ describe('CampaignsListingComponent', () => {
       // then
       expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/recommended'] );
   });
+
+  it( 'Method updateAllSelector SHOULD not set allSelector WHEN given no data', () => {
+    // given
+    underTest.childComponent = mockComponent;
+
+    // when
+    underTest.updateAllSelector();
+
+    // then
+    expect( underTest.allSelector ).toEqual( [] );
+    expect( mockComponent.selectedSelectors ).toEqual( [] );
+  } );
+
+  it( 'Method updateAllSelector SHOULD set allSelector and set correct selectedSelectors to child component WHEN given data', () => {
+    // given
+    underTest.childComponent = mockComponent;
+    const allSelector: ItemGroup[] = [ new ItemGroup('name1', 'value1'), new ItemGroup('name2', 'value2'), new ItemGroup('name3', 'value3'),
+                        new ItemGroup('name4', 'value4'), new ItemGroup('name5', 'value5'), new ItemGroup('name6', 'value6') ];
+    underTest.selectedCampaignCategories = [ new Item('', 'value1') ];
+    underTest.selectedCampaignTypes = [ new Item('', 'value3'), new Item('', 'value4') ];
+    underTest.selectedCountries = [ new Item('', 'value5') ];
+
+    // when
+    underTest.updateAllSelector( allSelector );
+
+    // then
+    expect( underTest.allSelector ).toEqual( allSelector );
+    expect( mockComponent.selectedSelectors ).toEqual( [ new ItemGroup('name1', 'value1'), new ItemGroup('name3', 'value3'),
+            new ItemGroup('name4', 'value4'), new ItemGroup('name5', 'value5') ] );
+  } );
 });

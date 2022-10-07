@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { forkJoin } from 'rxjs/observable/forkJoin';
@@ -15,6 +15,7 @@ import {
 } from '../../../../../shared/constants';
 import { CampaignGroup } from '../../../../../shared/models';
 import { BaseCampaignsListingComponent } from "../base-campaigns-listing.component";
+import { CampaignsListingComponent } from '../campaigns-listing.component';
 
 @Component( {
     selector: 'app-recommended-campaigns',

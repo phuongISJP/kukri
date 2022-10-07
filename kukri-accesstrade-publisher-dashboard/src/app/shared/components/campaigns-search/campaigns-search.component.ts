@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
+import { forkJoin } from 'rxjs/observable/forkJoin';
 import {
     apiParamValueSeparator,
     campaignTabName,
@@ -30,6 +31,7 @@ export class CampaignsSearchComponent {
     @Input() tab: string;
     @Input() campaignSearchCondition: CampaignSearchCondition = new CampaignSearchCondition();
     @Output() isExpanded = new EventEmitter<boolean>();
+    @Output() allSelector = new EventEmitter<ItemGroup[]>();
 
     keyword: string;
     isLoading: boolean;
@@ -40,6 +42,7 @@ export class CampaignsSearchComponent {
     campaignCategories: ItemGroup[] = [];
     campaignTypes: ItemGroup[] = [];
     countries: ItemGroup[] = [];
+    selector: ItemGroup[] = [];
     selectedTabName = '';
     selectedCampaignCategories: Item[] = [];
     selectedCampaignTypes: Item[] = [];
@@ -74,6 +77,7 @@ export class CampaignsSearchComponent {
 
     ngOnInit() {
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+        this.campaignTypes = [];
         campaignTypes.forEach( campaignType => {
             campaignType.checked = false;
             this.campaignTypes.push( campaignType );
@@ -91,18 +95,7 @@ export class CampaignsSearchComponent {
     }
 
     updateValues() {
-        this.categoryService.getCategories()
-            .subscribe( categories => {
-                this.campaignCategories = categories;
-                this.campaignCategories.forEach( campaignCategory => {
-                    this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
-                        if ( campaignCategory.value == selectedCampaignCategories.value ) {
-                            campaignCategory.checked = true;
-                        }
-                    })
-                });
-            });
-
+        this.selector = this.selector.concat( campaignTypes );
         this.campaignTypes.forEach( campaignType => {
             this.selectedCampaignTypes.forEach( selectedCampaignType => {
                 if ( campaignType.value == selectedCampaignType.value ) {
@@ -111,22 +104,36 @@ export class CampaignsSearchComponent {
             })
         });
 
-        this.campaignService.findCustomerCountries()
-            .subscribe(( customerCountries: ItemGroup[] ) => {
-                this.countries = customerCountries;
-                this.countries.forEach( country => {
-                    this.selectedCountries.forEach( selectedCountry => {
-                        if ( country.value == selectedCountry.value ) {
-                            country.checked = true;
-                        }
-                    })
-                });
-                this.isLoading = false;
-            },
-            error => {
-                this.isLoading = false;
-                this.isFailed = true;
+        forkJoin([this.categoryService.getCategories(), this.campaignService.findCustomerCountries()]).subscribe(data => {
+            const categories = data[0];
+            const customerCountries = data[1];
+            this.campaignCategories = categories;
+            this.selector = this.selector.concat( this.campaignCategories );
+            this.campaignCategories.forEach( campaignCategory => {
+                this.selector = this.selector.concat( campaignCategory.items as ItemGroup[] );
+                this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
+                    if ( campaignCategory.value == selectedCampaignCategories.value ) {
+                        campaignCategory.checked = true;
+                    }
+                })
             });
+
+            this.countries = customerCountries;
+            this.selector = this.selector.concat( this.countries );
+            this.countries.forEach( country => {
+                this.selectedCountries.forEach( selectedCountry => {
+                    if ( country.value == selectedCountry.value ) {
+                        country.checked = true;
+                    }
+                })
+            });
+            this.allSelector.emit( this.selector );
+            this.isLoading = false;
+        },
+        error => {
+            this.isLoading = false;
+            this.isFailed = true;
+        });
     }
 
     onCampaignCategoryChanged( selectedCampaignCategories: ItemGroup[] ) {
@@ -146,6 +153,7 @@ export class CampaignsSearchComponent {
         this.searchedCampaignCategories = this.itemValuesPipe.transform( this.selectedCampaignCategories, apiParamValueSeparator );
         this.searchedCampaignTypes = this.itemValuesPipe.transform( this.selectedCampaignTypes, apiParamValueSeparator );
         this.searchedCountries = this.itemValuesPipe.transform( this.selectedCountries, apiParamValueSeparator );
+        this.allSelector.emit( this.selector );
         this.navigateCampaignTab( ['dashboard/sites/campaigns/listing', this.tab] );
     }
 

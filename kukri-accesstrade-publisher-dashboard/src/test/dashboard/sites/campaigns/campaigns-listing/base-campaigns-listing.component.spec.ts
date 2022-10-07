@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { ViewportScroller } from "@angular/common";
 import { Observable, of, throwError } from 'rxjs';
 import {
@@ -7,6 +7,7 @@ import {
     Campaign,
     CampaignService,
     CreativeService,
+    Item,
     LocalStorageService,
     QuickLink,
     SiteService,
@@ -313,5 +314,53 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.textLinks ).toBeUndefined();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isFailed ).toBeTruthy();
+    });
+
+    it('Method deleteSelector SHOULD delete selectedCampaignTypes correctly WHEN given selectedCampaignTypes data', () => {
+        // given
+        underTest.keyword = 'keyword';
+        underTest.selectedCampaignCategories = '27|28|29';
+        underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCountries = 'IDN';
+        spyOn(underTest, 'navigate').and.stub();
+        const queryParams: Params = { keyword: 'keyword', categories: '27|28|29', campaignTypes: '', customerCountries: 'IDN' };
+
+        // when
+        underTest.deleteSelector( new Item('', 'CPC') );
+
+        // then
+        expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
+    });
+
+    it('Method deleteSelector SHOULD delete selectedCampaignCategories correctly WHEN given selectedCampaignCategories data', () => {
+        // given
+        underTest.keyword = 'keyword';
+        underTest.selectedCampaignCategories = '27|28|29';
+        underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCountries = 'IDN';
+        spyOn(underTest, 'navigate').and.stub();
+        const queryParams: Params = { keyword: 'keyword', categories: '27|29', campaignTypes: 'CPC', customerCountries: 'IDN' };
+
+        // when
+        underTest.deleteSelector( new Item('', '28') );
+
+        // then
+        expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
+    });
+
+    it('Method deleteSelector SHOULD delete selectedCountries correctly WHEN given selectedCountries data', () => {
+        // given
+        underTest.keyword = 'keyword';
+        underTest.selectedCampaignCategories = '27|28|29';
+        underTest.selectedCampaignTypes = 'CPC';
+        underTest.selectedCountries = 'IDN|VND';
+        spyOn(underTest, 'navigate').and.stub();
+        const queryParams: Params = { keyword: 'keyword', categories: '27|28|29', campaignTypes: 'CPC', customerCountries: 'IDN' };
+
+        // when
+        underTest.deleteSelector( new Item('', 'VND') );
+
+        // then
+        expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
     });
 });

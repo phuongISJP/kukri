@@ -874,6 +874,7 @@
   "Paused on":"Dijeda pada",
   "The campaigns which have been terminated":"Campaign telah dihentikan",
   "Terminated on":"Dihentikan pada",
+  "Results from":"Hasil Pencarian dari",
 
    "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Tampilkan lebih banyak",

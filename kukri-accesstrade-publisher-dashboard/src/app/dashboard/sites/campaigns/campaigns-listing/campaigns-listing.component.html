@@ -1,5 +1,5 @@
 <div  [class.over-hidden-x-wrapper-tutorial]="needReCentralAffiliatedTab()">
-    <app-campaigns-search [tab]="selectedTabName.toLowerCase()" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)"></app-campaigns-search>   
+    <app-campaigns-search #search [tab]="selectedTabName.toLowerCase()" [campaignSearchCondition]="campaignSearchCondition" (isExpanded)="activeCampaignSearch($event)" (allSelector)="updateAllSelector($event)"></app-campaigns-search>
     <div class="col-md-12 mt10">
         <div class="panel"  [ngClass]="{'scroll-tabs-to-top': navIsFixed}" #tabMessage>
             <ul class="campaign-tab" [class.slide-affiliated-tab-to-center-mobile]="needReCentralAffiliatedTab()" ngClass="{{getRightClassBaseOnLocale()}}">
@@ -48,7 +48,7 @@
         </div>
     </div>
 </div>
-<router-outlet></router-outlet>
+<router-outlet (activate)="shareSelectedSelectors($event)"></router-outlet>
 <div *ngIf="!isLoading && selectedTabCount == '0' && selectedTabName != campaignTabName.recommended" class="col-md-12 mt10">
     <div class="panel pd10 mh-100px">
         {{"No campaigns found at the moment." | translate}}
