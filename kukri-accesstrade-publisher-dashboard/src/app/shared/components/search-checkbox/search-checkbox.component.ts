@@ -17,6 +17,7 @@ export class SearchCheckboxComponent {
     searchedItemGroups: ItemGroup[];
     isHiddenSearchBox: boolean = true;
     keyword: string = '';
+    selectedValue: string = '';
     selectedItemGroup: Item[];
 
     constructor(
@@ -110,17 +111,20 @@ export class SearchCheckboxComponent {
     private updatePlaceHolder(): void {
         if ( this.selectedItemGroup.length == 0 ) {
             this.placeHolder = this.localizationService.localize( 'All ' + this.selectorName );
+            this.selectedValue = '';
         } else if ( this.selectedItemGroup.length == 1 ) {
-            this.placeHolder = this.selectedItemGroup[0].name;
-            if ( !this.placeHolder ) {
+            this.selectedValue = this.selectedItemGroup[0].name;
+            if ( !this.selectedValue ) {
                 this.searchedItemGroups.forEach( itemGroup => {
                     if ( itemGroup.value == this.selectedItemGroup[0].value ) {
                         this.placeHolder = itemGroup.name;
+                        this.selectedValue = itemGroup.name;
                         itemGroup.checked = true;
                     } else if ( itemGroup.items ) {
                         itemGroup.items.forEach( item => {
                             if ( item.value == this.selectedItemGroup[0].value ) {
                                 this.placeHolder = item.name;
+                                this.selectedValue = item.name;
                                 item.checked = true;
                             }
                         } )
@@ -128,7 +132,7 @@ export class SearchCheckboxComponent {
                 } )
             }
         } else {
-            this.placeHolder = this.localizationService.localize( 'Multiple ' + this.selectorName );
+            this.selectedValue = this.createSelectedValues( this.selectedItemGroup );
             this.searchedItemGroups.forEach( itemGroup => {
                 this.selectedItemGroup.forEach( selectedItem => {
                     if ( itemGroup.value == selectedItem.value ) {
@@ -143,6 +147,12 @@ export class SearchCheckboxComponent {
                 });
             } )
         }
+    }
+
+    private createSelectedValues(selectedItemGroup: Item[]): string {
+        return selectedItemGroup.map( selectedItem => {
+            return selectedItem.name;
+        }).join(', ');
     }
 
     private isExistingSearchedItemGroups(name): boolean {
