@@ -100,6 +100,7 @@ export class CampaignsSearchComponent {
             this.selectedCampaignTypes.forEach( selectedCampaignType => {
                 if ( campaignType.value == selectedCampaignType.value ) {
                     campaignType.checked = true;
+                    selectedCampaignType.name = campaignType.name;
                 }
             })
         });
@@ -111,9 +112,17 @@ export class CampaignsSearchComponent {
             this.selector = this.selector.concat( this.campaignCategories );
             this.campaignCategories.forEach( campaignCategory => {
                 this.selector = this.selector.concat( campaignCategory.items as ItemGroup[] );
-                this.selectedCampaignCategories.forEach( selectedCampaignCategories => {
-                    if ( campaignCategory.value == selectedCampaignCategories.value ) {
+                this.selectedCampaignCategories.forEach( selectedCampaignCategory => {
+                    if ( campaignCategory.value == selectedCampaignCategory.value ) {
                         campaignCategory.checked = true;
+                        selectedCampaignCategory.name = campaignCategory.name;
+                    } else if ( campaignCategory.items ) {
+                        campaignCategory.items.forEach( item => {
+                            if (item.value == selectedCampaignCategory.value) {
+                                item.checked = true;
+                                selectedCampaignCategory.name = item.name;
+                            }
+                        });
                     }
                 })
             });
@@ -124,6 +133,7 @@ export class CampaignsSearchComponent {
                 this.selectedCountries.forEach( selectedCountry => {
                     if ( country.value == selectedCountry.value ) {
                         country.checked = true;
+                        selectedCountry.name = country.name;
                     }
                 })
             });
