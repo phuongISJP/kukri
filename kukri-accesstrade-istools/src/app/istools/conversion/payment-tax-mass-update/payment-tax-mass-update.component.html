@@ -9,7 +9,7 @@
                 <div class="form-group row align-items-center payment-tax-box">
                     <label class="col-md-2 control-label title">Payment Tax CSV File</label>
                     <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
-                        <input type="file" id="fileUpload" (change)="onUploadFile($event)" accept=".csv" />
+                        <input type="file" #fileInput id="fileUpload" (change)="onUploadFile($event)" accept=".csv" />
                     </div>
                     <div class="col-md-2 control-label example">
                         <a href="assets/docs/PaymentTaxMassUpdateSample.csv">CSV file example</a>
