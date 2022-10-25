@@ -1,0 +1,124 @@
+<section id="bonus-report">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Bonus Report" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchBonusConfig"
+                  (ngSubmit)="handleSearch()">
+                <div class="column-left col-sm-6 col-lg-4 col-xs-12">
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Period" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <input formControlName="period" daterangepicker name="dateRangePicker"
+                                   class="form-control"
+                                   [options]="dateRangePicker.options"
+                                   (selected)="onDateRangeSelected($event)"/>
+                            <span matSuffix class="icon-calendar"></span>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Bonus Type" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <mat-radio-group
+                                    class="bonus-type-radio-group"
+                                    formControlName="bonusType">
+                                <mat-radio-button class="radio-button"
+                                                  *ngFor="let bonusType of bonusTypes"
+                                                  [value]="bonusType">
+                                    {{bonusType}}
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Bonus Setting ID" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <textarea formControlName="bonusSettingId" [placeholder]="'Bonus Setting ID' | translate" class="form-control resize-v overflow-auto"></textarea>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Campaign Name" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse select-multiple">
+                            <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren"
+                                            [selectedItemGroup]="selectedCampaignNames.slice()"
+                                            [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton"
+                                            [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder"
+                                            (onSearchItemGroup)="loadCampaigns($event)"
+                                            (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Campaign ID" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <textarea formControlName="campaignId" [placeholder]="'Campaign ID' | translate" class="form-control resize-v overflow-auto"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="column-right col-sm-6 col-lg-4 col-xs-12">
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Date Type" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <div class="ui-radio ui-radio-success text-left">
+                                <mat-radio-group
+                                        class="date-type-radio-group"
+                                        formControlName="dateType">
+                                    <mat-radio-button class="radio-button"
+                                                      value="{{periodBase.conversionDate}}">
+                                        {{"Conversion Date" | translate}}
+                                    </mat-radio-button>
+                                    <mat-radio-button class="radio-button"
+                                                      value="{{periodBase.confirmationDate}}">
+                                        {{"Confirmation Date" | translate}}
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Status" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <mat-checkbox formControlName="conversionStatus"
+                                          *ngFor="let conversionStatus of conversionStatuses"
+                                          [checked]="true">{{conversionStatus.name}}</mat-checkbox>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Site Name" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse select-multiple">
+                            <multi-selector name="publisherSiteName" [hasChildren]="hasSiteChildren"
+                                            [selectedItemGroup]="selectedSiteNames.slice()" [itemGroups]="siteNames"
+                                            [hasSearchButton]="hasSearchSiteButton" [elementId]="siteElementId"
+                                            [placeHolder]="sitePlaceHolder" (onSearchItemGroup)="loadSites($event)"
+                                            (onItemChanged)="onSiteChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Site ID" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <textarea name="siteIds" class="form-control resize-v overflow-auto"
+                                      [placeholder]="'Site ID'| translate" formControlName="siteIds"></textarea>
+                        </div>
+                    </div>
+                    <div class="element-group action-button">
+                        <button mat-flat-button color="primary">{{"Download" | translate}}</button>
+                        <button mat-flat-button color="primary">{{"Show report" | translate}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="panel-body">
+            <mat-tab-group class="w100 tab-group">
+                <mat-tab>
+                    <ng-template mat-tab-label>{{'Conversion Bonus' | translate}}</ng-template>
+                    <bonus-table></bonus-table>
+                </mat-tab>
+                <mat-tab>
+                    <ng-template mat-tab-label>{{'Fixed Bonus' | translate}}</ng-template>
+                    <bonus-table></bonus-table>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+    </div>
+</section>
