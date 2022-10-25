@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { ApiService } from "./api.service";
 import { Observable } from "rxjs";
-
+import { Permissions } from "../..";
 @Injectable()
 export class PermissionService {
 
