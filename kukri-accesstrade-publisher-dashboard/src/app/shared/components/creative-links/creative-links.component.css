@@ -1,0 +1,109 @@
+.custom-creative-links {
+    padding: 5px 16px;
+    border-radius: 2px;
+    margin: 0 10px;
+}
+
+.custom-creative-border {
+    border: 1px solid #4AAB4E;
+}
+
+.link-name-normal {
+    font-weight: 400;
+    margin: 8px 0;
+}
+
+.link-name-medium {
+    font-weight: 500;
+    margin: 8px 0;
+}
+
+.ion-android-close {
+    right: 6px;
+    font-size: 18px;
+    color: #464646;
+    margin-top: 10.5px;
+    cursor: pointer;
+}
+
+.copy-icon {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.link-copy-icon {
+    display: inline-block;
+    padding: 8px;
+    float: right;
+}
+
+.link-copy-wrapper {
+    display: inline-block;
+    width: calc(100% - 80px);
+}
+
+.copy-link {
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+    color: #3F51B5;
+    padding: 8px;
+    border-radius: 2px;
+}
+
+.copy-link > code {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+}
+
+.affiliate-link-area {
+    border: none;
+    width: 100%;
+    width: -moz-available;
+    width: -webkit-fill-available;
+    width: stretch;
+    height: 20px;
+    resize: none;
+    overflow: hidden;
+    word-break: break-all;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px;
+}
+
+.text-no-wrap {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+code {
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+code:focus {
+    animation: select 100ms step-end forwards;
+}
+
+.bold-text{
+    font-weight: bold;
+}
+
+@keyframes select {
+    to {
+        -webkit-user-select: text;
+        user-select: text;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .text-no-wrap-xs {
+        white-space: nowrap;
+        overflow: hidden;
+    }
+}

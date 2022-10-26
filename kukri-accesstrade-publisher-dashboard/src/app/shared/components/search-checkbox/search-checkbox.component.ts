@@ -1,0 +1,162 @@
+import { Component, Input, Output, EventEmitter } from "@angular/core";
+import { ItemGroup, Item } from "../../models"
+import { LocalizationService } from '../../services/common/localization.service';
+
+@Component({
+    selector: "search-checkbox",
+    templateUrl: 'search-checkbox.component.html',
+    styleUrls: ['./search-checkbox.component.css']
+})
+
+export class SearchCheckboxComponent {
+    originalItemGroups: ItemGroup[];
+    @Input() elementId: string = '';
+    @Input() placeHolder: string = '';
+    @Input() selectorName: string = '';
+    @Output() onItemChanged: EventEmitter<Item[]> = new EventEmitter<Item[]>();
+    searchedItemGroups: ItemGroup[];
+    isHiddenSearchBox: boolean = true;
+    keyword: string = '';
+    selectedValue: string = '';
+    selectedItemGroup: Item[];
+
+    constructor(
+        private localizationService: LocalizationService
+    ) { }
+
+    @Input()
+    set itemGroups( itemGroups: ItemGroup[] ) {
+        this.originalItemGroups = itemGroups;
+        this.searchedItemGroups = itemGroups;
+    }
+
+    @Input( 'selectedItemGroup' )
+    set setSelectedItemGroup( selectedItemGroup: Item[] ) {
+        this.selectedItemGroup = selectedItemGroup;
+        this.updatePlaceHolder();
+    }
+
+    search(event: Event) {
+        if (this.keyword.length > 0) {
+            this.searchedItemGroups = [];
+            for (const itemGroup of this.originalItemGroups) {
+                let searchedItem: ItemGroup = null;
+                if (itemGroup.items != undefined && itemGroup.items.length > 0) {
+                    for (const item of itemGroup.items) {
+                        if (item.name.toLowerCase().indexOf(this.keyword.toLowerCase()) > -1) {
+                            if (searchedItem == null) {
+                                searchedItem = new ItemGroup(itemGroup.name, itemGroup.value, [item], itemGroup.checked);
+                            } else {
+                                searchedItem.items.push(item);
+                            }
+                        }
+                    }
+                }
+                if (searchedItem == null && itemGroup.name.toLowerCase().indexOf(this.keyword.toLowerCase()) > -1) {
+                    searchedItem = itemGroup;
+                }
+                if (searchedItem != null && !this.isExistingSearchedItemGroups(itemGroup.name)) {
+                    this.searchedItemGroups.push(searchedItem);
+                }
+            }
+        } else {
+            this.searchedItemGroups = this.originalItemGroups;
+        }
+    }
+
+    change( selectedItem: Item ) {
+        if ( selectedItem.checked ) {
+            this.selectedItemGroup.push( new Item(selectedItem.name, selectedItem.value)  );
+        } else {
+            this.selectedItemGroup.forEach((item, index) => {
+                if (item.value == selectedItem.value)
+                    this.selectedItemGroup.splice(index, 1);
+            });
+        }
+        this.onItemChanged.emit( this.selectedItemGroup );
+        this.updatePlaceHolder();
+    }
+
+    clearAll(): void {
+        this.selectedItemGroup = [];
+        this.onItemChanged.emit( this.selectedItemGroup );
+        this.keyword = '';
+        for (let itemGroup of this.originalItemGroups) {
+            if (itemGroup.items != undefined && itemGroup.items.length > 0) {
+                for (let item of itemGroup.items) {
+                    item.checked = false;
+                }
+            }
+            itemGroup.checked = false;
+        }
+        this.searchedItemGroups = this.originalItemGroups;
+        this.updatePlaceHolder();
+    }
+
+    stopPropagation( event: Event ): void {
+        if ( document.getElementById( this.elementId ).classList.contains( 'open' ) ) {
+            event.stopPropagation();
+        }
+    }
+
+    checkDropdownMenuSize() {
+        setTimeout(() => {
+            const dropdownMenu: Element = document.getElementById(this.elementId).getElementsByClassName('dropdown-menu')[0];
+            if (dropdownMenu.scrollHeight > dropdownMenu.clientHeight) {
+                this.isHiddenSearchBox = false;
+            }
+        }, 100);
+    }
+
+    private updatePlaceHolder(): void {
+        if ( this.selectedItemGroup.length == 0 ) {
+            this.placeHolder = this.localizationService.localize( 'All ' + this.selectorName );
+            this.selectedValue = '';
+        } else if ( this.selectedItemGroup.length == 1 ) {
+            this.selectedValue = this.selectedItemGroup[0].name;
+            if ( !this.selectedValue ) {
+                this.searchedItemGroups.forEach( itemGroup => {
+                    if ( itemGroup.value == this.selectedItemGroup[0].value ) {
+                        this.placeHolder = itemGroup.name;
+                        this.selectedValue = itemGroup.name;
+                        itemGroup.checked = true;
+                    } else if ( itemGroup.items ) {
+                        itemGroup.items.forEach( item => {
+                            if ( item.value == this.selectedItemGroup[0].value ) {
+                                this.placeHolder = item.name;
+                                this.selectedValue = item.name;
+                                item.checked = true;
+                            }
+                        } )
+                    }
+                } )
+            }
+        } else {
+            this.selectedValue = this.createSelectedValues( this.selectedItemGroup );
+            this.searchedItemGroups.forEach( itemGroup => {
+                this.selectedItemGroup.forEach( selectedItem => {
+                    if ( itemGroup.value == selectedItem.value ) {
+                        itemGroup.checked = true;
+                    } else if ( itemGroup.items ) {
+                        itemGroup.items.forEach( item => {
+                            if ( item.value == selectedItem.value ) {
+                                item.checked = true;
+                            }
+                        } )
+                    }
+                });
+            } )
+        }
+    }
+
+    private createSelectedValues(selectedItemGroup: Item[]): string {
+        return selectedItemGroup.map( selectedItem => {
+            return selectedItem.name;
+        }).join(', ');
+    }
+
+    private isExistingSearchedItemGroups(name): boolean {
+        return this.searchedItemGroups.filter(item => item.name == name).length > 0
+    }
+
+}

@@ -48,6 +48,8 @@ import { TranslateService } from '@ngx-translate/core';
 export class MonthlyReportComponent extends MonthBasedReportComponent {
     conditions: MonthlyReportConditions;
     periodBase = periodBase;
+    isDisplaySearchResult: boolean;
+
     // Google charts table
     report: MonthlyReport[];
     comparisonReport: MonthlyReport[];
@@ -106,6 +108,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
         let fromDate: string = this.momentService.getMonthMonthsBefore( monthlyReportDefaultFromMonthsBefore );
         let toDate: string = this.momentService.getMonthToday();
         this.conditions = new MonthlyReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onComparisonChartSeriesChanged( selectedChartComparisonSeriesName: string ) {
@@ -125,6 +128,7 @@ export class MonthlyReportComponent extends MonthBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == this.periodBase.confirmationDate ) {
             this.monthlyReportTableColumnNames = monthlyReportTableColumnNamesByConfirmationDate;
             this.chartSeriesNames = reportChartSeriesByConfirmationDate;

@@ -74,6 +74,21 @@ export class BaseComponent implements OnInit {
     }
 
     ngOnInit() {
+//<<<<<<< HEAD
+//        forkJoin( [ this.permissionService.hasPermission( Permissions.merchantCampaignEdit ), 
+//                    this.permissionService.hasPermission( Permissions.brandBiddingDetectionSettingEdit ) ] )
+//            .subscribe(
+//                ( responseData: any[] ) => {
+//                    this.isPermissibleToEdit = responseData[0] || responseData[1];
+//                    if ( this.isPermissibleToEdit || this.isDetailPage ) {
+//                        this.loadCampaignDetails();
+//                    } else {
+//                        this.moveToDetailPage();
+//                    }
+//                },
+//                ( error: HttpErrorResponse ) => {
+//                    this.handleError( `${this.prefixErrorMessage} ${newLineHtml}${newLineHtml} ${JSON.stringify( error.error )}` );
+//=======
         forkJoin( [this.permissionService.hasPermission( Permissions.merchantCampaignEdit ),
         this.permissionService.hasPermission( Permissions.brandBiddingDetectionSettingEdit )] )
             .subscribe(
@@ -83,6 +98,7 @@ export class BaseComponent implements OnInit {
                     this.loadCampaignDetails();
                 } else {
                     this.moveToDetailPage();
+//>>>>>>> master
                 }
             },
             ( error: HttpErrorResponse ) => {

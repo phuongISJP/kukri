@@ -1,0 +1,228 @@
+.creative-details-block {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.creative-details-block {
+    background: #FFFFFF;
+}
+
+.creative-group-details {
+    margin-right: 10px;
+    height: auto;
+    overflow: visible;
+}
+
+.creative-group-name-block {
+    display: flex;
+    border-bottom: 1px solid rgba(224, 224, 224, 0.5);
+}
+
+.creative-group-name-icon {
+    padding: 20px 0 20px 20px;
+}
+
+.back-icon {
+    width: 24px;
+    height: 24px;
+    font-family: 'Ionicons';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 26px;
+    letter-spacing: 0.5px;
+    color: #464646;
+}
+
+.creative-group-name {
+    height: 32px;
+    padding: 20px 20px 20px 20px;
+}
+
+.creative-details {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: flex;
+}
+
+.creative-group-name label {
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+    color: #464646;
+}
+
+.creative-image {
+    -webkit-box-align:center;
+    -webkit-box-pack:center;
+    display:-webkit-box;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    float: left;
+    width: 300px;
+}
+
+.creative-image img {
+    object-fit: contain;
+    width: 300px;
+    height: 300px;
+    background: #FFFBF4;
+}
+
+.creative-contents {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+    float: right;
+    height:auto;
+    width : 100%;
+}
+
+.creative-group-description {
+    padding: 16px;
+}
+
+.creative-group-description label {
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #555555;
+    display: inline-block !important;
+    word-wrap: break-word;
+    margin-bottom: 0;
+}
+
+.creative-sizes-block {
+    margin-bottom: 20px;
+    padding: 0 16px 20px 16px;
+}
+
+.creative-sizes-title {
+    margin-top: 16px;
+    height: 28px;
+}
+
+.creative-sizes-title label {
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #464646;
+}
+
+.creative-sizes {
+    height: 20px;
+}
+
+.creative-links-tab {
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin-top: 10px;
+    margin-right: 10px;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.mt20 {
+    margin-top: 20px;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.dropdown-select-button {
+    border: none;
+    border-bottom: 1px solid #E0E0E0;
+    box-shadow: none;
+    text-align: left;
+}
+
+.dropdown-menu{
+    margin: 0;
+}
+
+.ui-select-choices {
+    width: 100%;
+    padding: 0 5px;
+    border-radius: 0 0 2px 2px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    max-height: 250px;
+    overflow-x: auto;
+    cursor: pointer;
+}
+
+.ui-select-choices-row:hover{
+   background-color:#3f51b5 !important;
+   text-decoration: none;
+   color: #fff;
+}
+
+.ui-select-choices-row{
+    padding : 4px 0 4px 0;   
+}
+
+*::-webkit-scrollbar,
+*::-webkit-scrollbar-thumb {
+  width: 26px;
+  border-radius: 13px;
+  background-clip: padding-box;
+  border: 10px solid transparent;
+  background-color: #ffffff;
+}
+
+*::-webkit-scrollbar-thumb {        
+  box-shadow: inset 0 0 0 10px;
+  color : #efefef;
+}
+
+
+@media screen and (max-width: 767px) {
+    .creative-group-details-xs {
+        margin-right: 0;
+    }
+
+  .creative-details-xs {
+        display: contents;
+    }
+
+    .creative-image-xs {
+        float: none;
+        display: block;
+        margin-left: auto;
+        margin-right: auto
+    }
+
+    .creative-contents-xs {
+        float: none;
+    }
+    .creative-links-tab-xs {
+        margin-right: 0;
+        margin-bottom: 20px;
+        margin-top: 0;
+    }
+    
+
+}
+
+@media screen and (max-width: 1200px) {
+        .download{
+        width: 100%; 
+        margin-top: 10px;
+    }
+}
+
+hr {
+    border-bottom: 1px solid #E4E4E4;
+    margin-bottom: 0px;
+}

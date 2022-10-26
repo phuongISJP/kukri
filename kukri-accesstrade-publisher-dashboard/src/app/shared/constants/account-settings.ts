@@ -5,86 +5,22 @@ import { Item, ItemGroup} from '../models';
  *  SITE 
  */
 export const siteTypes: ItemGroup[] = [
-    {
-        name: "EMPTY",
-        value: 0,
-        items: []
-    },
-    {
-        name: "BLOG",
-        value: 1,
-        items: []
-    },
-    {
-        name: "SOCIAL_NETWORK",
-        value: 5,
-        items: []
-    },
-    {
-        name: "COUPON",
-        value: 7,
-        items: []
-    },
-    {
-        name: "CASHBACK",
-        value: 9,
-        items: []
-    },
-    {
-        name: "REWARD_POINT",
-        value: 2,
-        items: []
-    },
-    {
-        name: "FORUM",
-        value: 6,
-        items: []
-    },
-    {
-        name: "COMMUNITY",
-        value: 4,
-        items: []
-    },
-    {
-        name: "PORTAL",
-        value: 8,
-        items: []
-    },
-    {
-        name: "SEARCH_ENGINE",
-        value: 3,
-        items: []
-    },
-    {
-        name: "AFFILIATE_NETWORK",
-        value: 10,
-        items: []
-    },
-    {
-        name: "OTHER_ADVERTISING_NETWORK",
-        value: 11,
-        items: []
-    },
-    {
-        name: "INFLUENCER",
-        value: 12,
-        items: []
-    },
-    {
-        name: "MEDIA_BUYER",
-        value: 13,
-        items: []
-    },
-    {
-        name: "COMPARISON",
-        value: 14,
-        items: []
-    },
-    {
-        name: "MEDIA",
-        value: 15,
-        items: []
-    }
+    new ItemGroup("EMPTY", 0),
+    new ItemGroup("BLOG", 1),
+    new ItemGroup("SOCIAL_NETWORK", 5),
+    new ItemGroup("COUPON", 7),
+    new ItemGroup("CASHBACK", 9),
+    new ItemGroup("REWARD_POINT", 2),
+    new ItemGroup("FORUM", 6),
+    new ItemGroup("COMMUNITY", 4),
+    new ItemGroup("PORTAL", 8),
+    new ItemGroup("SEARCH_ENGINE", 3),
+    new ItemGroup("AFFILIATE_NETWORK", 10),
+    new ItemGroup("OTHER_ADVERTISING_NETWORK", 11),
+    new ItemGroup("INFLUENCER", 12),
+    new ItemGroup("MEDIA_BUYER", 13),
+    new ItemGroup("COMPARISON", 14),
+    new ItemGroup("MEDIA", 15)
 ];
 export const hasSiteTypeChildren: boolean = false;
 export module siteStatus {
@@ -124,46 +60,20 @@ export const enum postbackParameterTypeValue {
 };
 
 export const postbackParameterTypes: Item[] = [
-    {
-        name: postbackParameterTypeName.fixed,
-        value: postbackParameterTypeValue.fixed
-    },
-    {
-        name: postbackParameterTypeName.conversionData,
-        value: postbackParameterTypeValue.conversionData
-    },
-    {
-        name: postbackParameterTypeName.utm,
-        value: postbackParameterTypeValue.subIdData
-    },
-    {
-        name: postbackParameterTypeName.target,
-        value: postbackParameterTypeValue.subIdData
-    },
-    {
-        name: postbackParameterTypeName.opt,
-        value: postbackParameterTypeValue.subIdData
-    },
-    {
-        name: postbackParameterTypeName.custom,
-        value: postbackParameterTypeValue.subIdData
-    }
+    new Item(postbackParameterTypeName.fixed, postbackParameterTypeValue.fixed),
+    new Item(postbackParameterTypeName.conversionData, postbackParameterTypeValue.conversionData),
+    new Item(postbackParameterTypeName.utm, postbackParameterTypeValue.subIdData),
+    new Item(postbackParameterTypeName.target, postbackParameterTypeValue.subIdData),
+    new Item(postbackParameterTypeName.opt, postbackParameterTypeValue.subIdData),
+    new Item(postbackParameterTypeName.custom, postbackParameterTypeValue.subIdData)
 ];
 
 /**
  *  BANK ACCOUNT 
  */
 export const bankAccountTypes: ItemGroup[] = [
-    {
-        name: "CURRENT",
-        value: 1,
-        items: []
-    },
-    {
-        name: "SAVINGS",
-        value: 2,
-        items: []
-    },
+    new ItemGroup("CURRENT", 1),
+    new ItemGroup("SAVINGS", 2)
 ];
 
 /**
@@ -192,148 +102,40 @@ export module CertificateApprovalStatusIconClass {
 };
 
 export const genderTypes: ItemGroup[] = [
-  {
-      name: "UNKNOWN",
-      value: 0,
-      items: []
-  },
-  {
-      name: "MALE",
-      value: 1,
-      items: []
-  },
-  {
-      name: "FEMALE",
-          value: 2,
-          items: []
-  },
+    new ItemGroup("UNKNOWN", 0),
+    new ItemGroup("MALE", 1),
+    new ItemGroup("FEMALE", 2)
 ];
 
 export const traffics: ItemGroup[] = [
-    {
-        name: "EMPTY",
-        value: 0,
-        items: []
-    },
-    {
-        name: "ORGANIC_SEARCH",
-        value: 1,
-        items: []
-    },
-    {
-        name: "PAID_SEARCH",
-        value: 2,
-        items: []
-    },
-    {
-        name: "OTHER_ORGANIC_TRAFFIC",
-        value: 3,
-        items: []
-    },
-    {
-        name: "OTHER_PAID_TRAFFIC",
-        value: 4,
-        items: []
-    },
-    {
-        name: "FACEBOOK_PAGE",
-        value: 5,
-        items: []
-    },
-    {
-        name: "FACEBOOK_ADS",
-        value: 6,
-        items: []
-    },
-    {
-        name: "YOUTUBE_CHANNEL",
-        value: 7,
-        items: []
-    },
-    {
-        name: "TWITTER",
-        value: 8,
-        items: []
-    },
-    {
-        name: "INSTAGRAM",
-        value: 9,
-        items: []
-    },
-    {
-        name: "OTHER_SOCIAL_NETWORK",
-        value: 10,
-        items: []
-    },
-    {
-        name: "EMAIL_MARKETING",
-        value: 11,
-        items: []
-    },
-    {
-        name: "AFFILIATE_NETWORK",
-        value: 12,
-        items: []
-    },
-    {
-        name: "OTHER_ADVERTISING_NETWORK",
-        value: 13,
-        items: []
-    }
+    new ItemGroup("EMPTY", 0),
+    new ItemGroup("ORGANIC_SEARCH", 1),
+    new ItemGroup("PAID_SEARCH", 2),
+    new ItemGroup("OTHER_ORGANIC_TRAFFIC", 3),
+    new ItemGroup("OTHER_PAID_TRAFFIC", 4),
+    new ItemGroup("FACEBOOK_PAGE", 5),
+    new ItemGroup("FACEBOOK_ADS", 6),
+    new ItemGroup("YOUTUBE_CHANNEL", 7),
+    new ItemGroup("TWITTER", 8),
+    new ItemGroup("INSTAGRAM", 9),
+    new ItemGroup("OTHER_SOCIAL_NETWORK", 10),
+    new ItemGroup("EMAIL_MARKETING", 11),
+    new ItemGroup("AFFILIATE_NETWORK", 12),
+    new ItemGroup("OTHER_ADVERTISING_NETWORK", 13)
 ];
 export const hasTrafficChildren: boolean = false;
 
 export const leadGenerations: ItemGroup[] = [
-    {
-        name: "EMPTY",
-        value: 0,
-        items: []
-    },
-    {
-        name: "PRODUCT_AND_SERVICE_REVIEW",
-        value: 1,
-        items: []
-    },
-    {
-        name: "COUPON",
-        value: 2,
-        items: []
-    },
-    {
-        name: "OTHER_DISCOUNT_INFORMATION",
-        value: 3,
-        items: []
-    },
-    {
-        name: "CASHBACK",
-        value: 4,
-        items: []
-    },
-    {
-        name: "REWARD_POINT",
-        value: 5,
-        items: []
-    },
-    {
-        name: "PRICE_COMPARISON",
-        value: 6,
-        items: []
-    },
-    {
-        name: "PROMOTION_BANNER",
-        value: 7,
-        items: []
-    },
-    {
-        name: "AFFILIATE_NETWORK",
-        value: 8,
-        items: []
-    },
-    {
-        name: "OTHER_ADVERTISING_NETWORK",
-        value: 9,
-        items: []
-    }
+    new ItemGroup("EMPTY", 0),
+    new ItemGroup("PRODUCT_AND_SERVICE_REVIEW", 1),
+    new ItemGroup("COUPON", 2),
+    new ItemGroup("OTHER_DISCOUNT_INFORMATION", 3),
+    new ItemGroup("CASHBACK", 4),
+    new ItemGroup("REWARD_POINT", 5),
+    new ItemGroup("PRICE_COMPARISON", 6),
+    new ItemGroup("PROMOTION_BANNER", 7),
+    new ItemGroup("AFFILIATE_NETWORK", 8),
+    new ItemGroup("OTHER_ADVERTISING_NETWORK", 9)
 ];
 export const hasLeadGenerationChildren: boolean = false;
 

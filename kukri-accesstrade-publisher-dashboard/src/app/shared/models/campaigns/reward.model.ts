@@ -8,7 +8,7 @@ export class Reward {
     customerTypeName: string;
     isAllSameRewardAmount:boolean;
 
-    constructor( id: string, name: string, reward: number,
+    constructor( id: string, name: string = '', reward: number,
         rewardByPublisherCurrency: number, type: string, customerType: string, customerTypeName: string, isAllSameRewardAmount:boolean ) {
         this.id = id;
         this.name = name;

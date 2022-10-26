@@ -1,58 +1,38 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { CampaignsDetailsComponent } from '../campaigns-details/campaigns-details.component';
 import {
     CampaignService,
-    CampaignTabService,
-    SiteService,
+    CreativeService,
     LocalStorageService,
+    SiteService,
     PublisherAccountService
 } from '../../../../shared/services';
-import { TranslateService } from '@ngx-translate/core';
-
-
-import { campaignTab } from "../../../../shared/constants/campaigns";
-import { MultiCampaignApplicationComponent } from "../campaign-base/multi-campaign-application.component";
+import { NgNavigatorShareService } from 'ng-navigator-share';
 
 @Component( {
-    templateUrl: 'available-campaigns.component.html'
+    selector: 'app-campaigns-details',
+    templateUrl: '../campaigns-details/campaigns-details.component.html',
+    styleUrls: [ '../campaigns-details/campaigns-details.component.scss']
 })
 
-export class AvailableCampaignsComponent extends MultiCampaignApplicationComponent {
-    keyword: string;
-    campaignTab: any = campaignTab;
-    constructor(
-        protected route: ActivatedRoute,
-        protected campaignService: CampaignService,
-        protected siteService: SiteService,
-        protected campaignTabService: CampaignTabService,
-        private translate: TranslateService,
-        protected localStorageService: LocalStorageService,
-        protected publisherAccountService: PublisherAccountService) {
-        super(siteService, campaignService, campaignTabService, localStorageService, publisherAccountService);
+export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
+    isLoading: boolean = false;
+
+    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
+                 protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
+                 protected router: Router, protected localStorageService: LocalStorageService, protected publisherAccountService: PublisherAccountService ) {
+        super( route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService, publisherAccountService );
     }
 
     ngOnInit() {
         this.isLoading = true;
         this.route.params.subscribe( params => {
-            let campaignId: number = parseInt( params['id'] );
-            let keyword = params['name'];
-
-            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId() ).subscribe(
-                ( response: any ) => {
-                    this.campaigns = response.content;
-                    this.setCurrency();
-                    if ( campaignId && keyword ) {
-                        this.showCampaign( campaignId, keyword, this.campaignTab.details );
-                    }
-
-                    this.isLoading = false;
-                },
-                error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
-            );
+            const campaignId: number = parseInt( params['id'] );
+            const keyword: string = params['name'];
+            if ( campaignId && keyword ) {
+                super.ngOnInit();
+            }
         });
     }
-
-}
+} 

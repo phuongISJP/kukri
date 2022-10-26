@@ -42,6 +42,7 @@ import { periodBase } from '../../../../../shared/constants/reports/report-condi
 export class DailyDeviceReportComponent extends DateBasedReportComponent {
     conditions: DailyDeviceReportConditions;
     periodBase = periodBase;
+    isDisplaySearchResult: boolean;
 
     // Goolge charts table
     report: DailyDeviceReport[];
@@ -107,6 +108,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new DailyDeviceReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     onChartSeriesChanged( selectedChartSeriesName: string ) {
@@ -116,6 +118,7 @@ export class DailyDeviceReportComponent extends DateBasedReportComponent {
 
     showReport() {
         this.isLoading = true;
+        this.isDisplaySearchResult = true;
         if ( this.conditions.selectedPeriodBase == periodBase.conversionDate ) {
             this.dailyDeviceReportTableColumnNames = dailyDeviceReportTableColumnNames;
             this.chartSeriesNames = dailyDeviceReportChartSeriesNames;

@@ -326,6 +326,10 @@ img {
         margin-left: 10px;
         float: left;
     }
+
+    .search-block div {
+        margin-bottom: 10px;
+    }
 }
 
 .search-results {
