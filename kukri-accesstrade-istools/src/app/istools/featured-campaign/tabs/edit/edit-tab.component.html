@@ -1,0 +1,28 @@
+<form role="form" class="form-horizontal ng-pristine ng-valid">
+<alert [alertClassName]="'alert-danger'" [autoHide]="false" [alertSwitch]="alertSwitch" [messages]="errorMessage"></alert>
+<div class="row">
+    <div class="col-md-7 col-xs-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="col-md-1 table-header">Order</th>
+                    <th class="col-md-8 table-header">Campaign</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="mb12-xs" *ngFor="let selectedCampaignName of selectedCampaignNames | keyvalue; let index = index">
+                    <td class="col-md-1 border-top-0-md table-contents">{{index+1}}</td>
+                    <td class="col-md-8 border-top-0-md table-contents" >
+                        <multi-selector name="campaignName+index" [hasChildren]="hasCampaignChildren" [selectedItemGroup]="selectedCampaignName.value.campaignNames.slice()" [itemGroups]="searchedCampaignNames[index].campaignNames" [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId+index" [placeHolder]="campaignPlaceHolder" (onSearchItemGroup)="loadCampaigns($event, index)" (onItemChanged)="onCampaignChanged($event, index)"></multi-selector>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="form-group col-md-7 col-xs-12 text-right">
+        <button class="btn btn-danger" type="button" (click)="moveDetailPage($event)">Cancel</button>
+        <button class="btn btn-success margin-left-5" type="button" (click)="upsertFeaturedCampaign()">Update</button>
+    </div>
+</div>
+</form>
+<loader [isLoaderVisible]="isLoading"></loader>

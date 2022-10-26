@@ -1,0 +1,17 @@
+<alert [alertClassName]="'alert-danger pre-wrapped word-break-all'" [alertSwitch]="alertFailSwitch" messages="{{'Failed to show/copy the product feed.' | translate}} {{'Please try again.' | translate}}"></alert>
+<div *ngIf="!isLoading" class="product-feed">
+  <alert [alertClassName]="'pre-wrapped word-break-all copy-message'" [alertSwitch]="alertCopiedSwitch" messages="{{'show_product_feed_alert_success' | translate:{show_product_feed_url : productFeedUrl} }}"></alert>
+  <div class="product-feed-title">{{"Product Feed" | translate}}</div>
+  <div class="display-flex pt8">
+    <div class="product-feed-link-block">
+      <textarea class="product-feed-link-area">{{productFeedUrl}}</textarea>
+    </div>
+    <div class="pd6">
+      <i class="ion ion-ios-copy product-feed-link-icon" clip="{{productFeedUrl}}" title="{{'Copy link' | translate}}" (onClip)="onCopyLink($event)"></i>
+    </div>
+    <div class="pd6">
+      <a href="{{productFeedUrl}}"><i class="ion ion-archive product-feed-link-icon" title="{{'Download' | translate}}"></i></a>
+    </div>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

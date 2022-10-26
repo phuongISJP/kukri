@@ -11,7 +11,6 @@ import {
     LocalizationService,
     MomentService,
     PublisherAccountService,
-    ReferralService,
     ReportService,
     SiteService
 } from "../../../../../app/shared/services";
@@ -45,6 +44,7 @@ class MockGoogleChartsService {
     jsonArrayToDataTable( jsonArray: any[], columnNames: string[] ): any[][]{
         return [];
     }
+    isSmartPhoneWidth() { }
 }
 class MockReportService {
     getSubIdReport() { }
@@ -97,7 +97,6 @@ describe('Test SubIdReportComponent: ', () => {
     let mockSiteService: MockSiteService = new MockSiteService();
     let mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     let mockTranslateService: MockTranslateService = new MockTranslateService();
-    const fractionalDigitCountInExportedReport = 4;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -158,6 +157,7 @@ describe('Test SubIdReportComponent: ', () => {
         getDateDaysBeforeBySpyOn.withArgs( prieodFromDate ).and.returnValue( fromDate );
         getDateDaysBeforeBySpyOn.withArgs( prieodToDate ).and.returnValue( toDate );
         const conditions = new SubIdReportConditions(fromDate, toDate);
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
 
         // when
         underTest.initConditions();
@@ -168,6 +168,7 @@ describe('Test SubIdReportComponent: ', () => {
 
         expect(mockMomentService.getDateDaysBefore).toHaveBeenCalled();
         expect(underTest.conditions).toEqual(conditions);
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
     });
 
     it('Method ngOnInit SHOULD set report items WHEN called', () => {

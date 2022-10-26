@@ -28,6 +28,7 @@ import { maxDaysReport, periodTo, subIdReportChartSeriesNames, subIdReportTableC
 import { SubIdReportConditions } from 'src/app/shared/models/reports/sub-report/sub-id-report-conditions.model';
 import { SubIdReport } from 'src/app/shared/models/reports/sub-report/sub-id-report.model';
 import { ItemGroup, fractionalDigitCountInExportedReport, periodExportLocalizationNames } from "src/app";
+
 @Component( {
     selector: 'app-sub-report',
     templateUrl: './sub-id-report.component.html',
@@ -88,6 +89,7 @@ export class SubIdReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateDaysBefore(periodToDateForSubIdReport);
         this.conditions = new SubIdReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
     updateReportTableAndChartOnLanguageChange() {
         this.translate.onLangChange.subscribe(() => {

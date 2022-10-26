@@ -1,0 +1,21 @@
+<div class="row">
+    <div class="col-md-7 col-xs-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th class="col-md-1 table-header">Order</th>
+                    <th class="col-md-11 table-header">Campaign</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr class="mb12-xs" *ngFor="let featuredCampaign of featuredCampaigns">
+                    <td class="col-md-1 border-top-0-md table-contents">{{featuredCampaign.index}}</td>
+                    <td class="col-md-11 border-top-0-md table-contents">{{featuredCampaign.campaignName}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div *ngIf="showEditButton" class="form-group col-md-7 col-xs-12">
+        <button class="btn btn-success right" (click)="moveEditPage()">Edit</button>
+    </div>
+</div>

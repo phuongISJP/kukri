@@ -4,13 +4,15 @@ import { PopupComponent } from '../components';
 import { TranslateModule } from "@ngx-translate/core";
 import { TutorialOverlayModule } from "./tutorial-overlay.module";
 import { TutorialTooltipModule } from "./tutorial-tooltip.module";
+import { Angular2PromiseButtonModule } from 'angular2-promise-buttons';
 
 @NgModule( {
     imports: [
         CommonModule,
         TranslateModule.forRoot(),
         TutorialOverlayModule,
-        TutorialTooltipModule
+        TutorialTooltipModule,
+        Angular2PromiseButtonModule.forRoot()
     ],
     declarations: [PopupComponent],
     exports: [PopupComponent],
