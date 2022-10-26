@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { ApiService } from "../common";
-import { RegisterConversionWithClickIdConditions } from "../../models";
+import { RegisterConversionWithClickIdConditions, PaymentTaxMassUpdateConditions } from "../../models";
 import { RegisterConversionCsvConditions } from "../../models/conversion/register-conversion-csv-conditions.model";
 
 @Injectable()
@@ -22,5 +22,11 @@ export class ConversionService {
         formData.append( 'confirmationDate', conditions.selectedConfirmationDate );
         formData.append( 'file', conditions.uploadedFile );
         return this.apiService.postFormDataAndExtractResult( '/v1/staff/conversion/csv', formData );
+    }
+
+    paymentTaxMassUpdate( conditions: PaymentTaxMassUpdateConditions ): Observable<any> {
+        let formData = new FormData();
+        formData.append( 'file', conditions.uploadedFile );
+        return this.apiService.postFormDataAndExtractResult( '/v1/staff/payment/tax-mass/csv', formData );
     }
 }
