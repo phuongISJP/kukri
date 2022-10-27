@@ -1,0 +1,52 @@
+.column-left, .column-right {
+  display: flex;
+  flex-direction: column;
+
+  .element-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 65px;
+
+    &.action-button {
+      justify-content: flex-end;
+      gap: 16px;
+      align-items: flex-end;
+      button {
+        min-width: 120px;
+      }
+    }
+
+    .entry-label {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    label {
+      margin-bottom: 0 !important;
+    }
+
+    .ng-valid, .bonus-type-radio-group, .date-type-radio-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
+
+      &.select-multiple {
+        display: block !important;
+      }
+
+      .ui-radio {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.tab-group {
+  margin-top: 1em;
+}
+
