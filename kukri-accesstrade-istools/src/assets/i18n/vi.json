@@ -156,14 +156,15 @@
   "Site Name": "Site Name",
   "Site ID": "Site ID",
   "All": "All",
-  "Pending": "Pending",
-  "Approved": "Approved",
-  "Rejected": "Rejected",
+  "Pending": "Chờ xử lý",
+  "Approved": "Đã duyệt",
+  "Rejected": "Từ chối",
   "Conversion Bonus": "Conversion Bonus",
   "Fixed Bonus": "Fixed Bonus",
   "Mapping" : "Mapping",
   "Publisher Bonus" : "Publisher Bonus",
   "AT Bonus" : "AT Bonus",
   "Publisher Agent Bonus" : "Publisher Agent Bonus",
-  "Merchant Agent Bonus" : "Merchant Agent Bonus"
+  "Merchant Agent Bonus" : "Merchant Agent Bonus",
+  "Not valid numbers" : "Not valid numbers"
 }

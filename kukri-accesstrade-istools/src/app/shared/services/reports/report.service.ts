@@ -2,6 +2,8 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ApiService } from '../common';
 import {
+    BonusReport,
+    BonusReportConditions,
     CampaignReport,
     CampaignReportConditions,
     CampaignReportConditionsForDownload,
@@ -180,6 +182,21 @@ export class ReportService {
         this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
         this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters);
         return this.apiService.getData( `/v1/staff/reports/site?${parameters.join( apiParamSeparator )}` );
+    }
+
+    getBonusReport( conditions: BonusReportConditions, zoneId: string ): Observable<BonusReport> {
+        let parameters: string[] = [
+            `fromDate=` + this.createDateParameter( conditions.fromDate, zoneId, 0 ),
+            `toDate=` + this.createDateParameter( conditions.toDate, zoneId, 1 ),
+            `periodBase=${conditions.selectedPeriodBase}`];
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+        this.createSelectedStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createSelectedPublisherAgencyIdParameter( conditions.publisherAgencyId, parameters);
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+        this.createPublisherTypeParameter( conditions.selectedPublisherType, parameters );
+        return this.apiService.getData( `/v1/staff/reports/bonus?${parameters.join( apiParamSeparator )}` );
     }
 
     /**

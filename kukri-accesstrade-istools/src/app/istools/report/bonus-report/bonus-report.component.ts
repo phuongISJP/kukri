@@ -1,12 +1,15 @@
 import {Component} from '@angular/core';
 import {
+    apiParamValueSeparator,
+    BonusProps,
     BonusReportConditions,
     BonusReportItem,
     CampaignService,
     CategoryService,
+    Checkbox,
     CheckboxFilterPipe,
     CheckboxService,
-    ConversionReportItem,
+    conversionStatus,
     conversionStatusNames,
     CountryService,
     dailyReportMaxDays,
@@ -18,17 +21,24 @@ import {
     LocalizationService,
     MerchantAccountService,
     MomentService,
+    periodBase,
     PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
-    ResponseStatusCodes,
     SiteService
 } from '../../../shared';
+
 import {MatDialog} from '@angular/material/dialog';
 import {MatSnackBar, MatSnackBarConfig, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition} from '@angular/material/snack-bar';
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {DateBasedReportComponent} from '../date-based-report.component';
+import {MatCheckboxChange} from '@angular/material';
+import {ActivatedRoute, Router} from '@angular/router';
+import {mockReportData} from './mockReportData';
+import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
+import * as XLSX from 'xlsx';
+import {env} from '../../../../environments/environment';
 
 @Component({
     selector: 'at-bonus-report',
@@ -41,28 +51,36 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     alertConfig: MatSnackBarConfig = {};
     horizontalPosition: MatSnackBarHorizontalPosition = 'center';
     verticalPosition: MatSnackBarVerticalPosition = 'top';
+    selectedCountryCode: string = env.countryCode;
     currentPageSize: number = 10;
     currentPage: number = 1;
     totalItems: number = 0;
     firstText: string = 'First';
     lastText: string = 'Last';
     conversionStatuses: any[] = [
-        {name: 'Pending', value: 'Pending'},
-        {name: 'Approved', value: 'Approved'},
-        {name: 'Rejected', value: 'Rejected'},
+        {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: false},
+        {name: conversionStatusNames.APPROVED, value: conversionStatus.approved, checked: false},
+        {name: conversionStatusNames.REJECTED, value: conversionStatus.rejected, checked: false},
     ];
-    currentPageData: BonusReportItem[];
-    bonusTypes: string[] = ['All', 'Conversion Bonus', 'Fixed Bonus'];
+    selectedStatuses: Checkbox[] = this.conversionStatuses.map(item => {
+        return {name: item.value, value: true};
+    });
+    bonusTypes: any[] = [
+        {name: 'All', value: ''},
+        {name: 'Fixed Bonus', value: 'FIXED'},
+        {name: 'Conversion Bonus', value: 'CONVERSION'},
+    ];
+    validateNumber: Validators = Validators.compose([Validators.max(99999), Validators.pattern('^[0-9]*$')]);
     searchBonusConfig: FormGroup = this.formBuilder.group({
-        period: new FormControl('', [Validators.required]),
-        bonusType: new FormControl('', [Validators.required]),
-        bonusSettingId: new FormControl('', [Validators.required]),
-        campaignName: new FormControl('', [Validators.required]),
-        campaignId: new FormControl('', [Validators.required]),
-        dateType: new FormControl('', [Validators.required]),
-        conversionStatus: new FormControl('', [Validators.required]),
-        siteName: new FormControl('', [Validators.required]),
-        siteIds: new FormControl('', [Validators.required]),
+        period: new FormControl(),
+        bonusType: new FormControl(this.bonusTypes[0].value),
+        bonusSettingId: new FormControl(),
+        campaignName: new FormControl(),
+        campaignId: new FormControl(),
+        periodBase: new FormControl(periodBase.occurrenceDate),
+        siteName: new FormControl(),
+        siteIds: new FormControl(),
+        selectedStatuses: new FormControl(this.selectedStatuses)
     });
 
     constructor(
@@ -87,6 +105,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         protected snackBar: MatSnackBar,
         protected dialog: MatDialog,
         protected formBuilder: FormBuilder,
+        private activatedRoute: ActivatedRoute,
+        private router: Router,
     ) {
         super(dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -95,8 +115,46 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             permissionService);
     }
 
-    handleSearch() {
-        console.log(this.searchBonusConfig.value);
+    ngOnInit() {
+        this.enablePublisherType();
+        this.initConditions();
+        this.bonusProps.currentPageData = mockReportData;
+        this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
+    }
+
+    exists = (item): boolean => this.conversionStatuses.indexOf(item.value) > -1;
+
+    toggleBonusStatus(item, event: MatCheckboxChange): void {
+        item.value = event.checked;
+    };
+
+    prepareReportConditions() {
+        this.conditions.countryCode = this.selectedCountryCode;
+        this.conditions.selectedCountryCode = this.selectedCountryCode;
+        this.conditions.selectedBonusType = this.searchBonusConfig.value.bonusType;
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform(this.selectedStatuses);
+        this.conditions.selectedPeriodBase = this.searchBonusConfig.value.periodBase;
+        this.conditions.bonusSettingIds = this.searchBonusConfig.value.bonusSettingId;
+        this.conditions.campaignIds = this.searchBonusConfig.value.campaignId;
+        this.conditions.siteIds = this.searchBonusConfig.value.siteIds;
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+        this.conditions.selectedSites = this.itemValuesPipe.transform(this.selectedSiteNames, apiParamValueSeparator);
+    };
+
+    downloadBonusReport(): void {
+        this.prepareReportConditions();
+        this.showDownloadConfirmationPopup(this.getConditions());
+    };
+
+    handleSearch(): void {
+        if (this.searchBonusConfig.valid) {
+            this.prepareReportConditions();
+            this.isLoading = true;
+            setTimeout(() => {
+                this.isLoading = false;
+            }, 1000);
+            //TODO : generate params & call api
+        }
     };
 
     processError = (error: any) => {
@@ -111,7 +169,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             this.alertMessage = error.error.errorMessage;
             this.snackBar.open(this.alertMessage, '', this.alertConfig);
         }
-        if (error.status != ResponseStatusCodes.notFound) {
+        if (!error.error || error.status === 0) {
             this.alertMessage = 'Something went wrong!';
             this.snackBar.open(this.alertMessage, '', this.alertConfig);
         }
@@ -123,71 +181,95 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         this.conditions = new BonusReportConditions(fromDate, toDate);
     };
 
-    setCurrentPageData(): void {
-        let endPoint: number = this.currentPage * this.currentPageSize;
-        this.currentPageData = this.reportItems.slice(endPoint - this.currentPageSize, endPoint);
+    exportBonusReport(fileType: string): void {
+        const periodFrom = this.getConditions().fromDate;
+        const periodTo = this.getConditions().toDate;
+        const fileName = `BonusReport_${periodFrom}-${periodTo}`;
+        const data = this.bonusProps.currentPageData.map(exportHeader => {
+            return {
+                'Bonus_ID': exportHeader.id,
+                'Status': exportHeader.status,
+                'Campaign_ID': exportHeader.campaignId,
+                'Confirmation_Date': exportHeader.confirmationTime,
+                'Publisher_Bonus': exportHeader.publisher_bonus,
+                'AT_Bonus': exportHeader.at_bonus,
+                'Publisher_Agent_Bonus': exportHeader.publisher_agent_bonus,
+                'Merchant_Agent_Bonus': exportHeader.merchant_agent_bonus,
+                'Site_ID': exportHeader.siteId,
+                'Bonus_Setting_ID': exportHeader.bonus_setting_id,
+            };
+        });
+
+        const options = {
+            fieldSeparator: ',',
+            quoteStrings: '"',
+            decimalSeparator: '.',
+            showLabels: true,
+            showTitle: false,
+            title: fileName,
+            useTextFile: false,
+            useBom: true,
+            headers: Object.keys(data[0]),
+            useKeysAsHeaders: true,
+        };
+
+        const excelFile = () => {
+            const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data);
+            const wb: XLSX.WorkBook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(wb, ws, 'bonus_report');
+            XLSX.writeFile(wb, fileName + '.xlsx');
+        };
+
+        switch (fileType) {
+            case 'csv':
+                new Angular5Csv(data, fileName, options);
+                break;
+            case 'xlsx':
+                excelFile();
+                break;
+            default:
+                break;
+        }
     };
 
-    setPage(pageNo: number): void {
-        this.currentPage = pageNo;
-        this.setCurrentPageData();
+    transformTextToTitleCase = (text: string): string => {
+        return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
     };
 
-    pageChanged(event: any): void {
-        this.setPage(event.currentPage);
+    handleError = (error: any) => {
+        this.alertClass = ['alert-danger', 'tax-alert'];
+        this.alertConfig = {
+            duration: 3000,
+            horizontalPosition: this.horizontalPosition,
+            verticalPosition: this.verticalPosition,
+            panelClass: this.alertClass
+        };
+        if (error.error && error.error.statusCode) {
+            this.alertMessage = error.error.errorMessage;
+            this.snackBar.open(this.alertMessage, '', this.alertConfig);
+        }
+        if (error.status === 0) {
+            this.alertMessage = 'Something went wrong. Please try again later!';
+            this.snackBar.open(this.alertMessage, '', this.alertConfig);
+        }
     };
 
-    addHeadersToExportData(flattenedData: Object[], exportHeaders: { [key: string]: string }, exportHeaderLabels: string[]): Object[] {
-        const exportData = flattenedData.map(item => exportHeaderLabels.map(label => {
-            const key = exportHeaders[label];
-            return item[key] != null ? item[key] : ' -- ';
-        }));
-        return [].concat([exportHeaderLabels]).concat(exportData);
-    };
-
-    getConditions(): BonusReportConditions {
+    private getConditions(): BonusReportConditions {
         return this.conditions;
     };
 
-    flattenParametersOf(conversionReportWithFlattenedParameters: ConversionReportItem[]): Object[] {
-        return conversionReportWithFlattenedParameters.map(conversionReportItem => {
-            const flattenedConversionReportItem: Object = Object();
-            Object.keys(conversionReportItem).forEach(key => {
-                const conversionReportItemAttribute = conversionReportItem[key];
-                if (conversionReportItemAttribute instanceof Object) {
-                    Object.keys(conversionReportItemAttribute).forEach(attributeKey => {
-                        const attributeValue = conversionReportItemAttribute[attributeKey];
-                        if (attributeValue.name) {
-                            flattenedConversionReportItem[attributeValue.name] = attributeValue.value ? attributeValue.value : '-empty-parameter-';
-                        } else {
-                            flattenedConversionReportItem[key] = conversionReportItemAttribute;
-                        }
-                    });
-                } else {
-                    flattenedConversionReportItem[key] = this.bonusReportItem(conversionReportItem, key);
-                }
-            });
-            return flattenedConversionReportItem;
-        });
+    bonusProps: BonusProps = {
+        totalItems: this.totalItems,
+        currentPage: this.currentPage,
+        currentPageSize: this.currentPageSize,
+        firstText: this.firstText,
+        lastText: this.lastText,
+        currentPageData: [] as BonusReportItem[],
+        conversionStatuses: this.conversionStatuses,
+        exportBonusReport: this.exportBonusReport.bind(this),
+        toggleBonusStatus: this.toggleBonusStatus.bind(this),
+        conditions: this.conditions,
+        selectedStatuses: this.selectedStatuses,
+        searchBonusConfig: this.searchBonusConfig,
     };
-
-    resetReportData(): void {
-        this.currentPageData = [];
-    };
-
-    bonusReportItem(reportRow: Object, columnName: string): any {
-        let convertedItem: any;
-        if (columnName == 'status') {
-            convertedItem = conversionStatusNames[reportRow[columnName]];
-        } else {
-            convertedItem = reportRow[columnName];
-        }
-        return convertedItem;
-    };
-
-    ngOnInit() {
-        this.enablePublisherType();
-        this.initConditions();
-        this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
-    }
 }

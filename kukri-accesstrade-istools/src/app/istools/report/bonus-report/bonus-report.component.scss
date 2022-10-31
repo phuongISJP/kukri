@@ -8,10 +8,11 @@
     justify-content: flex-start;
     min-height: 65px;
 
-    &.action-button {
+    &.action-buttons {
       justify-content: flex-end;
       gap: 16px;
       align-items: flex-end;
+
       button {
         min-width: 120px;
       }
@@ -50,3 +51,84 @@
   margin-top: 1em;
 }
 
+.pagination-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .total-entries-text {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    .total-entries-text {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  height: 95px;
+  justify-content: space-between;
+  &.flex-end {
+    justify-content: flex-end;
+  }
+  button {
+    min-width: 120px;
+  }
+  .right-action-group,
+  .left-action-group {
+    width: 30%;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .right-action-group {
+    justify-content: flex-end;
+  }
+}
+
+.status-filter {
+  cursor: pointer;
+}
+
+.status {
+  @mixin _style($color) {
+    padding: 4px;
+    color: white;
+    display: flex;
+    width: 70px;
+    justify-content: center;
+    align-items: center;
+    background: $color;
+  }
+
+  &__approved {
+    @include _style(#5cb85c);
+  }
+
+  &__rejected {
+    @include _style(#f44336);
+  }
+
+  &__pending {
+    @include _style(#f0ad4e);
+  }
+}
+
+.mat-checkbox {
+  padding-right: 0 !important;
+}
+
+.page-limit-select {
+  width: 90px;
+  border: 1px solid #ccc8c8;
+  padding: 5px 10px;
+  border-radius: 5px
+}

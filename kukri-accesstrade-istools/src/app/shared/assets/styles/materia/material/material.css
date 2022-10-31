@@ -2,7 +2,10 @@
 ====================
 */
 :root {
-    --color-success: #4caf50;
+    --color-success: #4AAB4E;
+    --color-warning: #F9A825;
+    --color-danger: #E74C3C;
+    --color-disabled: #e0e0e0;
 }
 
 [tabindex='-1']:focus {
@@ -864,9 +867,32 @@ button.md-no-style {
 .mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element, .mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element {
     background: var(--color-success);
 }
+
 .mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
     background-color: var(--color-success);
 }
+
 button.mat-flat-button.mat-button-base.mat-primary {
     background-color: var(--color-success);
+}
+button.mat-flat-button.mat-button-base.mat-primary[disabled] {
+    background-color: var(--color-disabled);
+}
+
+.alert-danger.tax-alert span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mat-simple-snackbar {
+    flex-direction: column;
+}
+
+.mat-dialog-container {
+    padding: 15px !important;
+}
+
+.mat-dialog-container h3 {
+    margin: 0 !important;
 }

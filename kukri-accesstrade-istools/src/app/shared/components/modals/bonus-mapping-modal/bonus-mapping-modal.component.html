@@ -1,0 +1,29 @@
+<h3 class="table-title">{{"Mapping" | translate}}</h3>
+<div class="data-table table-responsive mt10">
+    <table class="table table-hover table-single-line">
+        <thead class="thead-gray">
+        <tr>
+            <th>{{"Sequence Number" | translate}}</th>
+            <th>{{"Bonus ID" | translate}}</th>
+            <th>{{"Conversion ID" | translate}}</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of mappingData">
+            <td>{{item.sequence_number}}</td>
+            <td>{{item.bonus_id}}</td>
+            <td>{{item.conversion_id}}</td>
+        </tr>
+    </table>
+</div>
+<div class="pagination-group">
+    <div class="total-entries-text mb5">Showing 1 to 10 of 192 entries</div>
+    <div>
+        <ng-pagination [totalItems]="192"
+                       [maxSize]="5"
+                       first-text="{{'First' | translate}}"
+                       last-text="{{'Last' | translate}}">
+        </ng-pagination>
+    </div>
+</div>
