@@ -458,17 +458,16 @@ describe( 'Test DashboardComponent: ', () => {
 
     it( 'Method generateInfluencerLinkUrl SHOULD return correct influencer link Url WHEN called', () => {
         // given
-        const socialNetworkAccountId:string = '1234567890';
         underTest.publisherCountryCode = 'sg';
         spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( 'https://localhost:4200' );
-        spyOn( underTest, 'getEncryptSocialNetworkAccountToken' ).and.returnValue( 'encryptSocialNetworkAccountToken' );
+        spyOn( underTest, 'generateToken' ).and.returnValue( 'encryptToken' );
 
         // when
-        const actual = underTest.generateInfluencerLinkUrl( socialNetworkAccountId );
+        const actual = underTest.generateInfluencerLinkUrl( );
 
         // then
-        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptSocialNetworkAccountToken' );
-        expect( underTest.getEncryptSocialNetworkAccountToken ).toHaveBeenCalledWith( socialNetworkAccountId );
+        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptToken' );
+        expect( underTest.generateToken ).toHaveBeenCalled();
     } );
 
     function createPublisherAccount( accountType:string ): any {
