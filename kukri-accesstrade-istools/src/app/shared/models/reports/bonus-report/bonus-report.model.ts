@@ -42,6 +42,7 @@ export class BonusProps {
     public conditions: BonusReportConditions;
     public selectedStatuses: Checkbox[];
     public searchBonusConfig: FormGroup;
+    public reportItems: BonusReportItem[];
 }
 
 export class BonusReport extends Report<BonusReportItem> {

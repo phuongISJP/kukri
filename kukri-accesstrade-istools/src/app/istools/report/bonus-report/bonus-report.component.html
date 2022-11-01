@@ -20,9 +20,8 @@
                     </div>
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Bonus Type" | translate}}</label>
-                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse ui-radio ui-radio-success text-left">
                             <mat-radio-group
-                                    class="bonus-type-radio-group"
                                     formControlName="bonusType">
                                 <mat-radio-button class="radio-button"
                                                   *ngFor="let bonusType of bonusTypes"
@@ -72,7 +71,6 @@
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
                             <div class="ui-radio ui-radio-success text-left">
                                 <mat-radio-group
-                                        class="date-type-radio-group"
                                         formControlName="periodBase">
                                     <mat-radio-button class="radio-button"
                                                       value="{{periodBase.occurrenceDate}}">
@@ -88,7 +86,7 @@
                     </div>
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Status" | translate}}</label>
-                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse check-box-style text-left">
                             <mat-checkbox
                                     formControlName="selectedStatuses"
                                     *ngFor="let item of selectedStatuses"

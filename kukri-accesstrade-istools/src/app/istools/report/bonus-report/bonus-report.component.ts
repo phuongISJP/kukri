@@ -4,6 +4,7 @@ import {
     BonusProps,
     BonusReportConditions,
     BonusReportItem,
+    bonusTableColumnNames,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -34,7 +35,6 @@ import {MatSnackBar, MatSnackBarConfig, MatSnackBarHorizontalPosition, MatSnackB
 import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {MatCheckboxChange} from '@angular/material';
-import {ActivatedRoute, Router} from '@angular/router';
 import {mockReportData} from './mockReportData';
 import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
 import * as XLSX from 'xlsx';
@@ -70,6 +70,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         {name: 'Fixed Bonus', value: 'FIXED'},
         {name: 'Conversion Bonus', value: 'CONVERSION'},
     ];
+    selectedReportItems: BonusReportItem[] = [];
     validateNumber: Validators = Validators.compose([Validators.max(99999), Validators.pattern('^[0-9]*$')]);
     searchBonusConfig: FormGroup = this.formBuilder.group({
         period: new FormControl(),
@@ -105,8 +106,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         protected snackBar: MatSnackBar,
         protected dialog: MatDialog,
         protected formBuilder: FormBuilder,
-        private activatedRoute: ActivatedRoute,
-        private router: Router,
     ) {
         super(dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
@@ -116,6 +115,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     ngOnInit() {
+        this.reportItems = mockReportData;
         this.enablePublisherType();
         this.initConditions();
         this.bonusProps.currentPageData = mockReportData;
@@ -187,19 +187,18 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         const fileName = `BonusReport_${periodFrom}-${periodTo}`;
         const data = this.bonusProps.currentPageData.map(exportHeader => {
             return {
-                'Bonus_ID': exportHeader.id,
-                'Status': exportHeader.status,
-                'Campaign_ID': exportHeader.campaignId,
-                'Confirmation_Date': exportHeader.confirmationTime,
-                'Publisher_Bonus': exportHeader.publisher_bonus,
-                'AT_Bonus': exportHeader.at_bonus,
-                'Publisher_Agent_Bonus': exportHeader.publisher_agent_bonus,
-                'Merchant_Agent_Bonus': exportHeader.merchant_agent_bonus,
-                'Site_ID': exportHeader.siteId,
-                'Bonus_Setting_ID': exportHeader.bonus_setting_id,
+                [bonusTableColumnNames.bonusId]: exportHeader.id || '--',
+                [bonusTableColumnNames.status]: exportHeader.status || '--',
+                [bonusTableColumnNames.campaignId]: exportHeader.campaignId || '--',
+                [bonusTableColumnNames.confirmationTime]: exportHeader.confirmationTime || '--',
+                [bonusTableColumnNames.publisher_bonus]: exportHeader.publisher_bonus || '--',
+                [bonusTableColumnNames.at_bonus]: exportHeader.at_bonus || '--',
+                [bonusTableColumnNames.publisher_agent_bonus]: exportHeader.publisher_agent_bonus || '--',
+                [bonusTableColumnNames.merchant_agent_bonus]: exportHeader.merchant_agent_bonus || '--',
+                [bonusTableColumnNames.siteId]: exportHeader.siteId || '--',
+                [bonusTableColumnNames.bonus_setting_id]: exportHeader.bonus_setting_id || '--',
             };
         });
-
         const options = {
             fieldSeparator: ',',
             quoteStrings: '"',
@@ -212,14 +211,12 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             headers: Object.keys(data[0]),
             useKeysAsHeaders: true,
         };
-
         const excelFile = () => {
             const ws: XLSX.WorkSheet = XLSX.utils.json_to_sheet(data);
             const wb: XLSX.WorkBook = XLSX.utils.book_new();
             XLSX.utils.book_append_sheet(wb, ws, 'bonus_report');
             XLSX.writeFile(wb, fileName + '.xlsx');
         };
-
         switch (fileType) {
             case 'csv':
                 new Angular5Csv(data, fileName, options);
@@ -254,7 +251,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         }
     };
 
-    private getConditions(): BonusReportConditions {
+    getConditions(): BonusReportConditions {
         return this.conditions;
     };
 
@@ -271,5 +268,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         conditions: this.conditions,
         selectedStatuses: this.selectedStatuses,
         searchBonusConfig: this.searchBonusConfig,
+        reportItems: this.reportItems,
     };
 }

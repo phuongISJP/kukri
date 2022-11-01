@@ -1,8 +1,9 @@
 import {Component, Input, OnInit} from '@angular/core';
 import {BonusMappingModalComponent, BonusProps, BonusReportItem, Checkbox, LocalizationService, MomentService} from '../../../../shared';
 import {MatCheckboxChange} from '@angular/material/checkbox';
-import {MatDialog} from '@angular/material';
+import {MatDialog, MatSelectChange} from '@angular/material';
 import * as moment from 'moment';
+import {mockReportData} from '../mockReportData';
 
 @Component({
     selector: 'bonus-table',
@@ -14,8 +15,14 @@ export class BonusTableComponent implements OnInit {
     @Input() isFixedBonus = false;
     @Input() bonusProps: BonusProps;
     selectedItems: BonusReportItem[] = [];
+    page : number = 1;
     pageSizes: number[] = [10, 20, 50, 100];
-    selectedPageSize: number = 10;
+    fromItem: number;
+    toItem: number;
+    maxSize : number = 10;
+    currentPageSize: number = 10;
+    currentPage: number = 1;
+    currentPageData: BonusReportItem[];
 
     constructor(
         protected momentService: MomentService,
@@ -25,7 +32,9 @@ export class BonusTableComponent implements OnInit {
     }
 
     ngOnInit() {
-
+        this.bonusProps.reportItems = mockReportData;
+        this.fromItem = this.page * this.currentPageSize - this.currentPageSize + 1;
+        this.toItem = this.currentPageSize;
     }
 
     toggleCheckbox = (item, event: MatCheckboxChange): void => {
@@ -67,6 +76,33 @@ export class BonusTableComponent implements OnInit {
             console.log('The dialog was closed');
         });
     };
+
+    pageChanged(event: any): void {
+        event.itemsPerPage = this.currentPageSize;
+        this.setPage(event.currentPage);
+        this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
+        this.toItem = this.fromItem + event.itemsPerPage - 1;
+        //TODO need to fix when we have real data
+    }
+
+    pageSizesChanged(event: MatSelectChange) {
+        console.log(event);
+        this.currentPageSize = event.value;
+
+        this.setPage(1);
+        this.fromItem = 1;
+        this.toItem = this.currentPageSize;
+    }
+
+    setCurrentPageData(): void {
+        let endPoint: number = this.currentPage * this.currentPageSize;
+        this.currentPageData = this.bonusProps.reportItems.slice(endPoint - this.currentPageSize, endPoint);
+    }
+
+    setPage(pageNo: number): void {
+        this.currentPage = pageNo;
+        this.setCurrentPageData();
+    }
 
     transformTextToTitleCase = (text: string): string => {
         return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();

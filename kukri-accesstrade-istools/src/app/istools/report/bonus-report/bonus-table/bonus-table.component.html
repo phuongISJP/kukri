@@ -1,14 +1,14 @@
 <div class="action-buttons">
     <div class="left-action-group">
-        <button [disabled]="!isFixedBonus" mat-flat-button color="primary" (click)="handleMultiApprove()">{{'Approve' | translate}}</button>
-        <button [disabled]="!isFixedBonus" mat-flat-button color="warn" (click)="handleMultiReject()">{{'Reject' | translate}}</button>
+        <button *ngIf="isFixedBonus" mat-flat-button color="primary" (click)="handleMultiApprove()">{{'Approve' | translate}}</button>
+        <button *ngIf="isFixedBonus" mat-flat-button color="warn" (click)="handleMultiReject()">{{'Reject' | translate}}</button>
     </div>
     <div class="right-action-group">
         <button mat-stroked-button class="download-btn-container"
                 (click)="bonusProps.exportBonusReport('csv')">{{'CSV' | translate}}</button>
         <button mat-stroked-button class="download-btn-container"
                 (click)="bonusProps.exportBonusReport('xlsx')">{{'Excel' | translate}}</button>
-        <mat-select class="page-limit-select" [(value)]="selectedPageSize">
+        <mat-select class="page-limit-select" [(value)]="currentPageSize" (selectionChange)="pageSizesChanged($event)">
             <mat-option *ngFor="let pageSize of pageSizes" [value]="pageSize">{{pageSize}}</mat-option>
         </mat-select>
     </div>
@@ -77,10 +77,11 @@
     </table>
 </div>
 <div class="pagination-group">
-    <div class="total-entries-text">Showing 1 to 10 of 62,596 entries</div>
+    <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of 200 entries</div>
     <div>
-        <ng-pagination [totalItems]="1924"
-                       [maxSize]="10"
+        <ng-pagination [totalItems]="200"
+                       [maxSize]="currentPageSize"
+                       (pageChanged)="pageChanged($event)"
                        first-text="{{'First' | translate}}"
                        last-text="{{'Last' | translate}}">
         </ng-pagination>

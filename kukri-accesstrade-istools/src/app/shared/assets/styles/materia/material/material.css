@@ -16,6 +16,15 @@
     padding: 10px;
 }
 
+.check-box-style.text-left {
+    padding-top: 4px;
+    align-items: center;
+}
+
+.check-box-style.text-left span {
+    font-weight: 400
+}
+
 button.md-no-style {
     font-weight: normal;
     background-color: inherit;
@@ -875,6 +884,7 @@ button.md-no-style {
 button.mat-flat-button.mat-button-base.mat-primary {
     background-color: var(--color-success);
 }
+
 button.mat-flat-button.mat-button-base.mat-primary[disabled] {
     background-color: var(--color-disabled);
 }

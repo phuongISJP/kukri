@@ -1,10 +1,13 @@
+::placeholder {
+  vertical-align:middle;
+}
 .column-left, .column-right {
   display: flex;
   flex-direction: column;
 
   .element-group {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: flex-start;
     min-height: 65px;
 
@@ -25,7 +28,9 @@
       align-items: center;
     }
 
-    label {
+
+    .ui-radio, label {
+      padding-top: 7px;
       margin-bottom: 0 !important;
     }
 
@@ -75,12 +80,15 @@
   align-items: center;
   height: 95px;
   justify-content: space-between;
+
   &.flex-end {
     justify-content: flex-end;
   }
+
   button {
     min-width: 120px;
   }
+
   .right-action-group,
   .left-action-group {
     width: 30%;
