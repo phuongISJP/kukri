@@ -19,8 +19,11 @@ export class MockRouter {
 }
 
 class MockAccessTradeAuthService {
-    authenticateOauth( influencerUser: InfluencerUser ): Observable<any> {
+    validateToken( token: string ): Observable<any> {
         return null;
+    }
+
+    saveAuthInfo( response: any ) {
     }
 }
 
@@ -56,7 +59,6 @@ describe( 'SingleSignOnComponent Test', () => {
 
     const token: string = 'bKcxJJ5oDIhgsITU%2BwDW8q1wy9nJt%2BlJKzTFGkuuorw%3D';
     const decryptToken: string = "1234567890:SG";
-    const socialNetworkId: string = '1234567890';
     const countryCode: string = 'SG';
     const influencerUser: InfluencerUser = new InfluencerUser();
 
@@ -104,26 +106,21 @@ describe( 'SingleSignOnComponent Test', () => {
             underTest = new SingleSignOnComponent( route, router, accessTradeAuthService, jwtService, cryptoService, localStorageService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN authenticate is success', () => {
+    it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN validateToken is success', () => {
         // given
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( decryptToken );
+        const response = { acountId: 1, userUid: 'userUid' , secretKey: 'secretKey', countryCode: 'SG' };
+        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( Observable.of( response ) );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
-        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
-        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
-        const correlationId = 'correlationId';
-        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.countryCode ).toBe( countryCode );
-        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
-        expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
+        expect( underTest.countryCode ).toBe( countryCode );
+        expect( mockAccessTradeAuthService.validateToken ).toHaveBeenCalledWith( token );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/dashboard' ] );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
@@ -131,10 +128,8 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN an error occurred', () => {
         // given
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( decryptToken );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
-        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
-        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( Observable.throw( new Error ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
@@ -142,28 +137,13 @@ describe( 'SingleSignOnComponent Test', () => {
         // when
         underTest.ngOnInit();
 
-        expect( underTest.countryCode ).toBe( countryCode );
-        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
-        expect( underTest.saveCountryCode ).toHaveBeenCalled();
-        expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
+        expect( underTest.countryCode ).toBe( '' );
+        expect( underTest.saveCountryCode ).not.toHaveBeenCalled();
         expect( underTest.redirectWithQueryParams ).toHaveBeenCalledWith( '/user-redirection' );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method createUser SHOULD return correct data WHEN called', () => {
-        // given
-        underTest.countryCode = countryCode;
-
-        // when
-        const actual: InfluencerUser  = underTest.createUser( socialNetworkId );
-
-        // then
-        expect( actual.countryCode ).toBe( countryCode );
-        expect( actual.socialNetworkId ).toBe( socialNetworkId );
-        expect( actual.socialNetworkType ).toBe( socialNetworkType.google );
-    } );
-    
     it( 'Method saveCountryCode SHOULD call correct methods WHEN called', () => {
         // given
         underTest.countryCode = countryCode;

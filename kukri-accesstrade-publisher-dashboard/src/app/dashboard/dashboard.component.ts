@@ -219,7 +219,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 const accountType: string = publisherAccount.accountType;
                 this.isInfluencerPublisher = ( accountTypes.INFLUENCER == accountTypes[ accountType ] );
                 if ( this.isInfluencerPublisher ) {
-                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl( publisherAccount.socialNetworkAccountId );
+                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl();
                 }
             },
             error => {
@@ -229,18 +229,20 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         );
     }
 
-    generateInfluencerLinkUrl( socialNetworkAccountId: string ): string {
-        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?token=${this.getEncryptSocialNetworkAccountToken(socialNetworkAccountId)}`;
+    generateInfluencerLinkUrl(): string {
+        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?token=${this.generateToken()}`;
     }
 
     getInfluencerDashboardUrl(): string {
         return env.influencerDashboardUrl;
     }
 
-    getEncryptSocialNetworkAccountToken( socialNetworkAccountId: string ): string {
-        return encodeURIComponent(this.cryptoService.encryptAES256(
-                `${socialNetworkAccountId}:${this.publisherCountryCode.toUpperCase()}`,
-                this.aes256SingleSignOnKey,
-                this.aes256SingleSignOnIV));
+    generateToken(): string {
+        const userUid = localStorage.getItem( localStorageName.userUid ) || "";
+        const secretKey = localStorage.getItem( localStorageName.secretKey ) || "";
+        return encodeURIComponent( this.cryptoService.encryptAES256(
+            `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}`,
+            this.aes256SingleSignOnKey,
+            this.aes256SingleSignOnIV ) );
     }
 }

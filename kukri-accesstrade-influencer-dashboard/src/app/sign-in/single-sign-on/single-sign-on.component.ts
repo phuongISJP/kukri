@@ -9,16 +9,12 @@ import {
     JwtService,
     LocalStorageService
 } from '../../shared/services';
-import * as uuid from 'uuid';
 
 @Component( {
     templateUrl: './single-sign-on.component.html'
 } )
 
 export class SingleSignOnComponent {
-
-    private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
-    private aes256SingleSignOnIv: string = 'iv29V5ziYK3FlV1b';
 
     countryCode: string = '';
 
@@ -33,13 +29,13 @@ export class SingleSignOnComponent {
 
     ngOnInit() {
         const token = this.activatedRoute.snapshot.queryParams[ 'token' ];
-        const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
-        this.countryCode = splitToken[1];
-        this.saveCountryCode();
-        const correlationId = this.getCorrelationId();
-        this.accessTradeAuthService.authenticateOauth( this.createUser( splitToken[0] ), correlationId )
+        if(token){
+            this.accessTradeAuthService.validateToken(token)
             .subscribe(
-                success => {
+                    response => {
+                    this.accessTradeAuthService.saveAuthInfo( response );
+                    this.countryCode = response.countryCode;
+                    this.saveCountryCode();
                     this.jwtService.loadAuthInfo();
                     this.saveSingleSignOn();
                     this.router.navigate( ['/dashboard'] );
@@ -49,6 +45,7 @@ export class SingleSignOnComponent {
                     this.redirectWithQueryParams( '/user-redirection' );
                 }
         );
+        }
     }
 
     redirectWithQueryParams( targetPath: string ) {
@@ -59,14 +56,6 @@ export class SingleSignOnComponent {
         } );
     }
 
-    createUser( socialNetworkId: string ): InfluencerUser {
-        const influencerUser: InfluencerUser = new InfluencerUser();
-        influencerUser.countryCode = this.countryCode;
-        influencerUser.socialNetworkId = socialNetworkId;
-        influencerUser.socialNetworkType = socialNetworkType.google;
-        return influencerUser;
-    }
-
     saveCountryCode() {
         this.localStorageService.setItem( localStorageName.countryCode, this.countryCode );
         this.jwtService.setTimestampApiPath( this.countryCode );
@@ -74,9 +63,5 @@ export class SingleSignOnComponent {
 
     saveSingleSignOn() {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, true );
-    }
-
-    getCorrelationId(): string {
-        return uuid.v4();
     }
 }
