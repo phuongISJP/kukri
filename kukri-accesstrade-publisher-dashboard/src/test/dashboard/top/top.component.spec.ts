@@ -37,7 +37,7 @@ import {
 
 class MockReportService {
     getSummaryReport( conditions: SummaryReportConditions, zoneId: string ): Observable<SummaryReports> {
-        return Observable.of( null );
+        return Observable.of( new SummaryReports() );
     }
 };
 
@@ -54,16 +54,16 @@ class MockNumberService { };
 
 class MockCampaignService {
     getLatestCampaigns(): Observable<Campaign[]> {
-        return Observable.of( null );
+        return Observable.of( [] );
     }
     getPromotedCampaigns(): Observable<Campaign[]> {
-        return Observable.of( null );
+        return Observable.of( [] );
     }
 };
 
 class MockNotificationService {
     listNotifications(): Observable<Notification[]> {
-        return Observable.of( null );
+        return Observable.of( [] );
     }
 
     insertViewedNotifications(): Observable<number> {
@@ -76,14 +76,14 @@ class MockSiteService {
         return 0;
     }
     listSites(): Observable<Site[]> {
-        return Observable.of( null );
+        return Observable.of( [] );
     }
     setCurrentSiteId( currentSiteId: number ): void { }
 };
 
 class MockCountryService {
     getZoneId(): Observable<String> {
-        return Observable.of( null );
+        return Observable.of( "" );
     }
 };
 
@@ -138,7 +138,7 @@ class MockDateRangePickerService {
 
 class MockAuthService {
     resendActivationLinkByEmail( email:Email ) : Observable<number> {
-        return Observable.of( null );
+        return Observable.of( -123 );
     }
 };
 class MockPublisherAccountService {
@@ -155,7 +155,7 @@ class MockPublisherAccountService {
     }
 
     getCurrency(): Observable<string> {
-        return Observable.of( null );
+        return Observable.of( "" );
     }
 
     getEmail(): Observable<String> {
@@ -1439,7 +1439,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
-    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is not affiliate link retrieved and creative is accessed", () => {
+    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is affiliateLinkRetrieved and creative is accessed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.affiliateLinkRetrieved;
         const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();
@@ -1457,7 +1457,7 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.isShowPublisherOnboardingTaskPanel ).toBeFalsy();
     });
 
-    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is not affiliate link retrieved and creative is accessed", () => {
+    it( "Method checkOnboardingStatus SHOULD call updateOnboardingStatus method WHEN onboarding status is exploreWithUs and creative is accessed", () => {
         // given
         underTest.currentOnboardingStatus = onboardingStatus.exploreWithUs;
         const onboardingTaskProgress: OnboardingTaskProgress = new OnboardingTaskProgress();

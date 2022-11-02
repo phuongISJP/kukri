@@ -19,8 +19,8 @@ export module conversionPopupActionsButtonClass {
 }
 
 export module conversionPopupActionsButtonName {
-    export const confirmation: string = "yes";
-    export const cancellation: string = "no";
+    export const confirmation: string = "Yes";
+    export const cancellation: string = "No";
 }
 
 export module conversionPopupTitleOptions {

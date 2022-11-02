@@ -1,17 +1,20 @@
 import { Item } from '../common/item.model';
+import { ItemGroup } from '../common/item-group.model';
 import { Reward } from './reward.model';
+import { CategoryReward } from './category-reward.model';
+import { HighestRewardSummaries } from './highest-reward-summaries.model';
 
 export class Campaign {
     id: number;
     name: string;
     url: string;
     imageUrl: string;
-    categories: Item[];
+    categories: ItemGroup[];
     type: string;
     startDate: Date;
     endDate: Date;
     defaultRewards: Reward[];
-    categoryRewards: Reward[];
+    categoryRewards: CategoryReward[];
     pointBack: boolean;
     selfConversion: string;
     budgets: Reward[];
@@ -32,6 +35,18 @@ export class Campaign {
     quickLinkAvailable: boolean;
     isRewardsByCategoriesVisible: boolean;
     isCjAffiliateCampaign: boolean;
+    pausedDate: Date;
+    highestRewardSummaries: HighestRewardSummaries[];
+    campaignStatus: string;
+    deviceTypes: string[];
+    customerCountries: string[];
+    requiredActionLocal: string;
+    requiredActionEnglish: string;
+    rejectConditionLocal: string;
+    rejectConditionEnglish: string;
+    validationTermLocal: string;
+    validationTermEnglish: string;
+    conversionWindow: string;
 
     constructor( id: number, name: string ) {
         this.id = id;

@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation, OnInit } from "@angular/core";
+import { Component, OnInit } from "@angular/core";
 import { InvoiceDetail } from "src/app/shared/models/payments/invoice-detail.model";
 import {
     datePipeMonthFormat,

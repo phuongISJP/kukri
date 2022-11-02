@@ -125,6 +125,7 @@ export class RefereeReportComponent extends DateBasedReportComponent {
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForDailyReport );
         let toDate: string = this.momentService.getDateToday();
         this.conditions = new RefereeReportConditions( fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     initRefereeRegistrationDateRangePicker( fromDate: string, toDate: string ) {

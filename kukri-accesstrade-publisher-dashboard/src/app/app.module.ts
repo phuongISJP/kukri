@@ -27,16 +27,18 @@ import {
 import { AccountActivationModule } from './account-activation/account-activation.module';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
+import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
 
 @NgModule({
     imports: [
         HttpClientModule,
         BrowserModule,
-        RouterModule.forRoot(routes, { useHash: true }),
+        RouterModule.forRoot(routes, { useHash: true, scrollPositionRestoration: 'enabled' }),
         SignInModule,
         SignUpModule,
         DashboardModule,
         AccountActivationModule,
+        BrandBiddingKeywordsModule,
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
@@ -48,7 +50,7 @@ import { MatDialogModule } from '@angular/material';
         MatDialogModule
     ],
     declarations: [
-        AppComponent,
+        AppComponent
     ],
     entryComponents: [NotificationComponent],
     exports: [AppComponent],

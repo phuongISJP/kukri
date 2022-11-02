@@ -5,7 +5,6 @@ import { TopModule } from './top/top.module';
 import { ReportModule } from './report/report.module';
 import { OnboardingEmailModule } from './onboarding-email/onboarding-email.module';
 import { ConversionModule } from './conversion/conversion.module';
-
 import { IstoolsComponent } from './istools.component';
 import { IntegrationModule } from "./integration/integration.module";
 import { ReferralModule } from "./referral/referral.module";
@@ -13,6 +12,7 @@ import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction
 import { BiddingDetectionModule } from "./brand-bidding-detection/bidding-detection.module";
 import { ProductFeedModule } from "./product-feed/product-feed.module";
 import { CampaignBudgetModule } from "./campaign-budget/campaign-budget.module";
+import { FeaturedCampaignModule } from "./featured-campaign/featured-campaign.module";
 
 @NgModule({
     imports: [
@@ -27,7 +27,8 @@ import { CampaignBudgetModule } from "./campaign-budget/campaign-budget.module";
         BiddingDetectionModule,
         ProductFeedModule,
         CampaignClosureModule,
-        CampaignBudgetModule
+        CampaignBudgetModule,
+        FeaturedCampaignModule
     ],
     providers: [],
     declarations: [IstoolsComponent],

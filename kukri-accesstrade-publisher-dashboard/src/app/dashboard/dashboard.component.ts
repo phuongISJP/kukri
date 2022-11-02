@@ -134,13 +134,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     ngDoCheck() {
-        if ( this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapMenuIcon] ) {
+        if ( this.isTutorialActivated() ) {
             this.doSwitchTutorial();
         }
-        else if ( !this.isSmartPhone() &&
-            this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapCampaigns] ) {
-            this.doSwitchTutorial();
-       }
     }
 
     nextStepTutorial(event: {} = {}) {
