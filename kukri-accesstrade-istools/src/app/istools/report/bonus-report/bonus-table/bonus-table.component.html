@@ -1,8 +1,10 @@
 <div class="action-buttons multiupdate-status">
     <div class="left-action-group">
         <button *ngIf="isFixedBonus" mat-flat-button color="primary"
+                [disabled]="selectedItems.length<1"
                 (click)="handleMultiUpdate('APPROVED')">{{'Approve' | translate}}</button>
         <button *ngIf="isFixedBonus" mat-flat-button color="warn"
+                [disabled]="selectedItems.length<1"
                 (click)="handleMultiUpdate('REJECTED')">{{'Reject' | translate}}</button>
     </div>
     <div class="right-action-group">

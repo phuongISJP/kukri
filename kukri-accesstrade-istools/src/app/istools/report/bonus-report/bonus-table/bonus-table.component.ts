@@ -50,11 +50,11 @@ export class BonusTableComponent implements OnInit {
     currentPage: number = 1;
     email: string;
     isFailed: boolean = false;
-    multiUpdateStatusConfirmPopupConfiguration = new PopupConfiguration()
+    multiUpdateStatusConfirmPopupConfiguration = new PopupConfiguration();
     emailCheckPopupConfiguration = new PopupConfiguration();
-    multiUpdateStatusSuccessPopupConfiguration = new PopupConfiguration()
+    multiUpdateStatusSuccessPopupConfiguration = new PopupConfiguration();
     multiUpdateStatusFailPopupConfiguration = new PopupConfiguration();
-    bonusCount : number
+    bonusCount: number;
     isShowEmailCheckPopup: boolean = false;
     isShowUpdateConfirmPopup: boolean = false;
     isShowUpdateFailPopup: boolean = false;
@@ -76,7 +76,7 @@ export class BonusTableComponent implements OnInit {
         this.setCurrentPageData();
         this.fromItem = this.page * this.currentPageSize - this.currentPageSize + 1;
         this.toItem = this.fromItem + this.currentPageSize - 1;
-    }
+    };
 
     toggleCheckbox = (item, event: MatCheckboxChange): void => {
         if (event.checked) {
@@ -121,24 +121,24 @@ export class BonusTableComponent implements OnInit {
         if (this.toItem > this.totalItems) {
             this.toItem = this.totalItems;
         }
-    }
+    };
 
     pageSizesChanged(event: MatSelectChange) {
         this.currentPageSize = event.value;
         this.setPage(1);
         this.fromItem = 1;
         this.toItem = this.currentPageSize;
-    }
+    };
 
     setCurrentPageData(): void {
         let endPoint: number = this.currentPage * this.currentPageSize;
         this.bonusProps.currentPageData = this.bonusProps.reportItems.slice(endPoint - this.currentPageSize, endPoint);
-    }
+    };
 
     setPage(pageNo: number): void {
         this.currentPage = pageNo;
         this.setCurrentPageData();
-    }
+    };
 
     transformTextToTitleCase = (text: string): string => {
         return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
@@ -151,7 +151,7 @@ export class BonusTableComponent implements OnInit {
         this.setPage(1);
         this.fromItem = 1;
         this.toItem = this.currentPageSize;
-    }
+    };
 
     handleMultiUpdate(action: string) {
         let numberOfBonus = this.selectedItems.filter(item => item.status === action).length > 0;
@@ -166,7 +166,7 @@ export class BonusTableComponent implements OnInit {
             this.bonusCount = this.selectedItems.length;
             this.handleUpdate();
         }
-    }
+    };
 
     private handleUpdate(): void {
         this.staffAccountService.getEmail().subscribe(
