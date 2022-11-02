@@ -1,4 +1,4 @@
-import {periodBase} from '../../../constants';
+import {bonusType, periodBase} from '../../../constants';
 import {Checkbox} from '../../common';
 
 export class BonusReportConditions {
@@ -29,6 +29,7 @@ export class BonusReportConditions {
         this.fromDate = fromDate;
         this.toDate = toDate;
         this.selectedPeriodBase = periodBase.conversionDate;
+        this.selectedBonusType = bonusType.all;
         this.page = 1;
         this.limit = 10;
     }

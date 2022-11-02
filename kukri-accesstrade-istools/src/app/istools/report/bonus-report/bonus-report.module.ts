@@ -3,11 +3,13 @@ import {TranslateModule} from '@ngx-translate/core';
 import {BonusReportComponent} from './bonus-report.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
-    DateRangePickerModule, LoaderModule,
-    ModalsModule, MultilineNumberValidatorModule,
+    DateRangePickerModule,
+    LoaderModule,
+    MultilineNumberValidatorModule,
     MultiSelectorModule,
     PaginationModule,
-    PipesModule, PopupModule,
+    PipesModule,
+    PopupModule,
     SingleAutocompleteModule
 } from '../../../shared';
 import {CommonModule} from '@angular/common';
@@ -21,6 +23,8 @@ import {MatAutocompleteModule} from '@angular/material/autocomplete';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatButtonModule} from '@angular/material/button';
 import {MatTabsModule} from '@angular/material/tabs';
+import {RouterModule} from '@angular/router';
+import {BonusMappingModule} from './bonus-mapping/bonus-mapping.module';
 
 @NgModule({
     imports: [
@@ -43,10 +47,11 @@ import {MatTabsModule} from '@angular/material/tabs';
         BonusTableModule,
         MatTabsModule,
         MatButtonModule,
-        ModalsModule,
         MultilineNumberValidatorModule,
         PopupModule,
-        LoaderModule
+        LoaderModule,
+        RouterModule,
+        BonusMappingModule,
     ],
     declarations: [BonusReportComponent],
     exports: [BonusReportComponent],

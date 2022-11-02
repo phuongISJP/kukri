@@ -5,6 +5,7 @@ import {
     BonusReportConditions,
     BonusReportItem,
     bonusTableColumnNames,
+    bonusType,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -32,7 +33,7 @@ import {
 
 import {MatDialog} from '@angular/material/dialog';
 import {MatSnackBar, MatSnackBarConfig, MatSnackBarHorizontalPosition, MatSnackBarVerticalPosition} from '@angular/material/snack-bar';
-import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {MatCheckboxChange} from '@angular/material';
 import {mockReportData} from './mockReportData';
@@ -52,26 +53,30 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     horizontalPosition: MatSnackBarHorizontalPosition = 'center';
     verticalPosition: MatSnackBarVerticalPosition = 'top';
     selectedCountryCode: string = env.countryCode;
-    currentPageSize: number = 10;
-    currentPage: number = 1;
-    totalItems: number = 0;
-    firstText: string = 'First';
-    lastText: string = 'Last';
+    currentPageData : BonusReportItem[] = [];
+    isFixedBonus : boolean = false;
+    isConversionBonus : boolean = false;
+    isAllBonusType: boolean = true;
+    isFailed : boolean = false;
+    showFilterStatus : boolean = false;
+
     conversionStatuses: any[] = [
-        {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: false},
-        {name: conversionStatusNames.APPROVED, value: conversionStatus.approved, checked: false},
-        {name: conversionStatusNames.REJECTED, value: conversionStatus.rejected, checked: false},
+        {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: true},
+        {name: conversionStatusNames.APPROVED, value: conversionStatus.approved, checked: true},
+        {name: conversionStatusNames.REJECTED, value: conversionStatus.rejected, checked: true},
     ];
     selectedStatuses: Checkbox[] = this.conversionStatuses.map(item => {
-        return {name: item.value, value: true};
+        return new Checkbox(item.value, item.checked)
+    })
+    selectedStatusLabels: string[] = this.selectedStatuses.filter(item=>item.value).map(item => {
+        return item.name;
     });
     bonusTypes: any[] = [
-        {name: 'All', value: ''},
-        {name: 'Fixed Bonus', value: 'FIXED'},
-        {name: 'Conversion Bonus', value: 'CONVERSION'},
+        {name: 'All', value: bonusType.all},
+        {name: 'Fixed Bonus', value: bonusType.fixed},
+        {name: 'Conversion Bonus', value: bonusType.conversion},
     ];
     selectedReportItems: BonusReportItem[] = [];
-    validateNumber: Validators = Validators.compose([Validators.max(99999), Validators.pattern('^[0-9]*$')]);
     searchBonusConfig: FormGroup = this.formBuilder.group({
         period: new FormControl(),
         bonusType: new FormControl(this.bonusTypes[0].value),
@@ -115,10 +120,9 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     ngOnInit() {
-        this.reportItems = mockReportData;
         this.enablePublisherType();
         this.initConditions();
-        this.bonusProps.currentPageData = mockReportData;
+        this.bonusProps.currentPageData = [];
         this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
     }
 
@@ -127,6 +131,10 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     toggleBonusStatus(item, event: MatCheckboxChange): void {
         item.value = event.checked;
     };
+
+    showFilterStatuses(): void {
+        this.bonusProps.showFilterStatus = this.showFilterStatus;
+    }
 
     prepareReportConditions() {
         this.conditions.countryCode = this.selectedCountryCode;
@@ -153,6 +161,15 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             setTimeout(() => {
                 this.isLoading = false;
             }, 1000);
+            this.isConversionBonus = this.conditions.selectedBonusType === bonusType.conversion;
+            this.isFixedBonus = this.conditions.selectedBonusType === bonusType.fixed;
+            this.isAllBonusType = this.conditions.selectedBonusType === bonusType.all;
+            this.currentPageData = mockReportData;
+            this.showFilterStatuses();
+            this.selectedStatusLabels = this.selectedStatuses.filter(item=>item.value).map(item => {
+                return item.name;
+            });
+            this.bonusProps.selectedStatusLabels = this.selectedStatusLabels;
             //TODO : generate params & call api
         }
     };
@@ -185,18 +202,18 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         const periodFrom = this.getConditions().fromDate;
         const periodTo = this.getConditions().toDate;
         const fileName = `BonusReport_${periodFrom}-${periodTo}`;
-        const data = this.bonusProps.currentPageData.map(exportHeader => {
+        const data = this.bonusProps.reportItems.map(exportHeader => {
             return {
                 [bonusTableColumnNames.bonusId]: exportHeader.id || '--',
                 [bonusTableColumnNames.status]: exportHeader.status || '--',
                 [bonusTableColumnNames.campaignId]: exportHeader.campaignId || '--',
                 [bonusTableColumnNames.confirmationTime]: exportHeader.confirmationTime || '--',
-                [bonusTableColumnNames.publisher_bonus]: exportHeader.publisher_bonus || '--',
-                [bonusTableColumnNames.at_bonus]: exportHeader.at_bonus || '--',
-                [bonusTableColumnNames.publisher_agent_bonus]: exportHeader.publisher_agent_bonus || '--',
-                [bonusTableColumnNames.merchant_agent_bonus]: exportHeader.merchant_agent_bonus || '--',
+                [bonusTableColumnNames.publisherBonus]: exportHeader.publisher_bonus || '--',
+                [bonusTableColumnNames.atBonus]: exportHeader.at_bonus || '--',
+                [bonusTableColumnNames.publisherAgentBonus]: exportHeader.publisher_agent_bonus || '--',
+                [bonusTableColumnNames.merchantAgentBonus]: exportHeader.merchant_agent_bonus || '--',
                 [bonusTableColumnNames.siteId]: exportHeader.siteId || '--',
-                [bonusTableColumnNames.bonus_setting_id]: exportHeader.bonus_setting_id || '--',
+                [bonusTableColumnNames.bonusSettingId]: exportHeader.bonus_setting_id || '--',
             };
         });
         const options = {
@@ -205,7 +222,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             decimalSeparator: '.',
             showLabels: true,
             showTitle: false,
-            title: fileName,
             useTextFile: false,
             useBom: true,
             headers: Object.keys(data[0]),
@@ -233,41 +249,19 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         return text.charAt(0).toUpperCase() + text.substr(1).toLowerCase();
     };
 
-    handleError = (error: any) => {
-        this.alertClass = ['alert-danger', 'tax-alert'];
-        this.alertConfig = {
-            duration: 3000,
-            horizontalPosition: this.horizontalPosition,
-            verticalPosition: this.verticalPosition,
-            panelClass: this.alertClass
-        };
-        if (error.error && error.error.statusCode) {
-            this.alertMessage = error.error.errorMessage;
-            this.snackBar.open(this.alertMessage, '', this.alertConfig);
-        }
-        if (error.status === 0) {
-            this.alertMessage = 'Something went wrong. Please try again later!';
-            this.snackBar.open(this.alertMessage, '', this.alertConfig);
-        }
-    };
-
     getConditions(): BonusReportConditions {
         return this.conditions;
     };
 
     bonusProps: BonusProps = {
-        totalItems: this.totalItems,
-        currentPage: this.currentPage,
-        currentPageSize: this.currentPageSize,
-        firstText: this.firstText,
-        lastText: this.lastText,
-        currentPageData: [] as BonusReportItem[],
+        currentPageData: this.currentPageData,
         conversionStatuses: this.conversionStatuses,
         exportBonusReport: this.exportBonusReport.bind(this),
         toggleBonusStatus: this.toggleBonusStatus.bind(this),
+        showFilterStatus: this.showFilterStatus,
         conditions: this.conditions,
-        selectedStatuses: this.selectedStatuses,
+        selectedStatusLabels: this.selectedStatusLabels,
         searchBonusConfig: this.searchBonusConfig,
         reportItems: this.reportItems,
-    };
+    }
 }

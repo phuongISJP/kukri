@@ -1,7 +1,9 @@
-<div class="action-buttons">
+<div class="action-buttons multiupdate-status">
     <div class="left-action-group">
-        <button *ngIf="isFixedBonus" mat-flat-button color="primary" (click)="handleMultiApprove()">{{'Approve' | translate}}</button>
-        <button *ngIf="isFixedBonus" mat-flat-button color="warn" (click)="handleMultiReject()">{{'Reject' | translate}}</button>
+        <button *ngIf="isFixedBonus" mat-flat-button color="primary"
+                (click)="handleMultiUpdate('APPROVED')">{{'Approve' | translate}}</button>
+        <button *ngIf="isFixedBonus" mat-flat-button color="warn"
+                (click)="handleMultiUpdate('REJECTED')">{{'Reject' | translate}}</button>
     </div>
     <div class="right-action-group">
         <button mat-stroked-button class="download-btn-container"
@@ -25,12 +27,13 @@
                 ></mat-checkbox>
             </th>
             <th class="text-left {{isFixedBonus ? 'status-filter' : ''}}">
-                <span *ngIf="!isFixedBonus">{{"Status" | translate}}</span>
-                <button *ngIf="isFixedBonus" mat-button [matMenuTriggerFor]="status">{{ "Status" | translate}}
+                <span *ngIf="!isFixedBonus || bonusProps.selectedStatusLabels.length < 2">{{"Status" | translate}}</span>
+                <button *ngIf="isFixedBonus && bonusProps.selectedStatusLabels.length > 1" mat-button
+                        [matMenuTriggerFor]="status">{{ "Status" | translate}}
                     <mat-menu #status="matMenu">
                         <button mat-menu-item
-                                (click)="onSelectStatus(item)"
-                                *ngFor="let item of bonusProps.selectedStatuses">{{transformTextToTitleCase(item.name) | translate}}</button>
+                                (click)="onSelectStatus(status)"
+                                *ngFor="let status of bonusProps.selectedStatusLabels">{{ transformTextToTitleCase(status) | translate}}</button>
                     </mat-menu>
                     <i class="fa fa-chevron-down"></i>
                 </button>
@@ -70,16 +73,16 @@
             <td class="text-left">{{item.siteId}}</td>
             <td class="text-left">{{item.bonus_setting_id}}</td>
             <td *ngIf="isFixedBonus" class="text-left">
-                <button (click)="openMappingDialog()">{{"View" | translate}}</button>
+                <button (click)="openMapping(item.id)">{{"View" | translate}}</button>
             </td>
         </tr>
         </tbody>
     </table>
 </div>
 <div class="pagination-group">
-    <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of 200 entries</div>
+    <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}} entries</div>
     <div>
-        <ng-pagination [totalItems]="200"
+        <ng-pagination [totalItems]="totalItems"
                        [maxSize]="currentPageSize"
                        (pageChanged)="pageChanged($event)"
                        first-text="{{'First' | translate}}"
@@ -87,3 +90,7 @@
         </ng-pagination>
     </div>
 </div>
+<at-popup [popupConfiguration]="multiUpdateStatusConfirmPopupConfiguration" (confirmPopup)="confirmUpdateProcess($event)" [isVisible]="isShowUpdateConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></at-popup>
+<at-popup [popupConfiguration]="multiUpdateStatusSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowUpdateSuccessPopup"></at-popup>
+<at-popup [popupConfiguration]="multiUpdateStatusFailPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowUpdateFailPopup"></at-popup>

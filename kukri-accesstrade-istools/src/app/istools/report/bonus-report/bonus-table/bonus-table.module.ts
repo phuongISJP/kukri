@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {BonusTableComponent} from './bonus-table.component';
 import {TranslateModule} from '@ngx-translate/core';
 import {CommonModule} from '@angular/common';
-import {ModalsModule, PaginationModule} from '../../../../shared';
+import {PaginationModule, PopupModule} from '../../../../shared';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';
@@ -17,12 +17,12 @@ import {FormsModule} from '@angular/forms';
         PaginationModule,
         MatCheckboxModule,
         MatIconModule,
-        ModalsModule,
         MatButtonModule,
         _MatMenuDirectivesModule,
         MatMenuModule,
         MatSelectModule,
-        FormsModule
+        FormsModule,
+        PopupModule,
     ],
     declarations: [BonusTableComponent],
     exports: [BonusTableComponent],

@@ -1,6 +1,7 @@
 ::placeholder {
-  vertical-align:middle;
+  vertical-align: middle;
 }
+
 .column-left, .column-right {
   display: flex;
   flex-direction: column;
@@ -83,6 +84,17 @@
 
   &.flex-end {
     justify-content: flex-end;
+  }
+
+  &.multiupdate-status {
+    @media (max-width: 768px) {
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      margin: 5px 22px;
+      .left-action-group {
+        justify-content: flex-end;
+      }
+    }
   }
 
   button {

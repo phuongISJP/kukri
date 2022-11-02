@@ -1,3 +1,4 @@
+<router-outlet></router-outlet>
 <section id="bonus-report">
     <div class="panel background mb20 table-responsive">
         <div class="panel-heading">
@@ -117,7 +118,7 @@
                         </div>
                     </div>
                     <div class="element-group action-buttons">
-                        <button mat-flat-button color="primary"
+                        <button mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
                                 (click)="downloadBonusReport()">{{"Download" | translate}}</button>
                         <button mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
                                 (click)="handleSearch()">{{"Show report" | translate}}</button>
@@ -125,7 +126,11 @@
                 </div>
             </form>
         </div>
-        <div class="panel-body">
+        <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0"
+             class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
+        <div *ngIf="isFailed" class="panel-body alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+        <div *ngIf="isAllBonusType && currentPageData && currentPageData.length > 0"
+             class="panel-body">
             <mat-tab-group class="w100 tab-group">
                 <mat-tab>
                     <ng-template mat-tab-label>{{'Conversion Bonus' | translate}}</ng-template>
@@ -136,6 +141,12 @@
                     <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="true"></bonus-table>
                 </mat-tab>
             </mat-tab-group>
+        </div>
+        <div class="panel-body" *ngIf="isFixedBonus && currentPageData && currentPageData.length > 0" >
+            <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="true"></bonus-table>
+        </div>
+        <div class="panel-body" *ngIf="isConversionBonus && bonusProps.currentPageData && bonusProps.currentPageData.length > 0">
+            <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="false"></bonus-table>
         </div>
     </div>
 </section>

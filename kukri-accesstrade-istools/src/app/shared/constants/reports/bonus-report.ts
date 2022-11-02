@@ -5,10 +5,51 @@ export const bonusTableColumnNames: { [key: string]: string } = {
     campaignName: 'Campaign Name',
     confirmationTime: 'Confirmation Date',
     publisher_bonus: 'Publisher Bonus',
-    at_bonus: 'AT Bonus',
-    publisher_agent_bonus: 'Publisher Agent Bonus',
-    merchant_agent_bonus: 'Merchant Agent Bonus',
+    atBonus: 'AT Bonus',
+    publisherAgentBonus: 'Publisher Agent Bonus',
+    merchantAgentBonus: 'Merchant Agent Bonus',
     siteId: 'Site ID',
-    bonus_setting_id: 'Bonus Setting ID',
+    bonusSettingId: 'Bonus Setting ID',
     mapping: 'Mapping'
 };
+export const messageIgnoreApprove : string = 'Can not approve already approved bonus';
+export const messageIgnoreReject : string = 'Can not reject already rejected bonus';
+
+export module bonusReportPopupTitleOptions {
+    export const requestAcceptedTitle: string = "Your request has been accepted!";
+    export const requestFailedTitle: string = "Sorry! Your request failed.";
+    export const updateTitle: string = "Update";
+}
+
+export module bonusReportPopupActionsButtonClass {
+    export const xsW30: string = "text-center-xs buttons-xs w30-xs";
+}
+
+export module bonusReportPopupActionsButtonName {
+    export const confirmation: string = "Yes";
+    export const cancellation: string = "No";
+}
+
+export module bonusReportUpdateConfirmParamNames {
+    export const bonusStatus: string = "bonusStatus";
+    export const confirmationDate: string = "confirmationDate";
+    export const bonusIds: string = "bonusIds";
+    export const email: string = "email";
+    export const bonusCount: string = "bonusCount";
+}
+
+export module bonusReportLocalizationMessages {
+    export const updateEmailMessage: string = "updateEmailMessage";
+    export const updateConfirmMessage: string = "updateBonusConfirmMessage";
+    export const updateFailMessage: string = "updateBonusFailMessage";
+}
+
+export module bonusReportUpdateEmailParamNames {
+    export const updateStaffEmailUrl: string = "updateStaffEmailUrl";
+}
+
+export module bonusReportUpdateMessages {
+    export const updateSuccessMessage: string = "It may take several minutes for the system to update the conversions. Please kindly wait for the email. Thank you.";
+    export const updateFailMessage: string = "Sorry!Your request failed";
+    export const updateStaffEmailUrl: string = "/s/account-setting";
+}

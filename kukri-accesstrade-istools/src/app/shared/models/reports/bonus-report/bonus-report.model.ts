@@ -30,17 +30,13 @@ export class BonusReportItem extends BaseReport {
 
 
 export class BonusProps {
-    public firstText: string;
-    public lastText: string;
-    public totalItems: number;
-    public currentPageSize: number;
     public currentPageData: BonusReportItem[];
-    public currentPage: number;
     public exportBonusReport: (fileType: string) => void;
     public toggleBonusStatus: (item: BonusReportItem, event: MatCheckboxChange) => void;
+    public showFilterStatus: boolean;
     public conversionStatuses: any[];
     public conditions: BonusReportConditions;
-    public selectedStatuses: Checkbox[];
+    public selectedStatusLabels: string[];
     public searchBonusConfig: FormGroup;
     public reportItems: BonusReportItem[];
 }

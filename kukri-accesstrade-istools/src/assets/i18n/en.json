@@ -167,5 +167,6 @@
   "AT Bonus" : "AT Bonus",
   "Publisher Agent Bonus" : "Publisher Agent Bonus",
   "Merchant Agent Bonus" : "Merchant Agent Bonus",
-  "Not valid numbers" : "Not valid numbers"
+  "Not valid numbers" : "Not valid numbers",
+  "updateBonusConfirmMessage" : "<strong>Number of bonus : {{bonusCount}} </strong> <br />.<p>A notification will be sent to your email address <strong>{{email}}</strong> after all bonus were updated.</p><br /><p> Are you sure you'd like to update the bonuses?</p>"
 }
