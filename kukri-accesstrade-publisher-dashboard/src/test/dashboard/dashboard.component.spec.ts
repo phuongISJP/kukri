@@ -14,11 +14,15 @@ import {
     ReferralService,
     SiteService
 } from "../../app/shared/services";
+import { localStorageName } from "../../app/shared/constants";
 
 class MockAuthService {
 }
 
 class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return '';
+    }
 }
 
 class MockSiteService {
@@ -72,7 +76,10 @@ class MockCountryService {
     getPublisherCountryCode() {}
 }
 
-class mockCryptoService{
+class MockCryptoService{
+    encryptAES256( message: string, key: string, iv: string ): string {
+        return null;
+    }
 }
 
 describe( 'Test DashboardComponent: ', () => {
@@ -86,6 +93,7 @@ describe( 'Test DashboardComponent: ', () => {
     const mockReferralService: MockReferralService = new MockReferralService();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockCountryService: MockCountryService = new MockCountryService();
+    const mockCryptoService = new MockCryptoService();
     beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -469,6 +477,22 @@ describe( 'Test DashboardComponent: ', () => {
         expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptToken' );
         expect( underTest.generateToken ).toHaveBeenCalled();
     } );
+
+    it( 'Method generateToken SHOULD return correct token WHEN called', () => {
+        // given
+        const encryptedToken = 'encryptedToken';
+        underTest.publisherCountryCode = 'sg';
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'item' );
+        spyOn( mockCryptoService, 'encryptAES256' ).and.returnValue( encryptedToken );
+
+        // when
+        const actual = underTest.generateToken();
+
+        // then
+        expect( actual ).toBe( encryptedToken );
+        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
+        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+    });
 
     function createPublisherAccount( accountType:string ): any {
         const individual = new IndividualAccount();

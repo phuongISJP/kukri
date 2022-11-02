@@ -60,8 +60,6 @@ export class AuthService {
     }
 
     saveAuthInfo( response: any ) {
-        console.log(response);
-        console.log(response.accountId)
         localStorage.setItem( localStorageName.accountId, response.accountId );
         localStorage.setItem( localStorageName.userUid, response.userUid );
         localStorage.setItem( localStorageName.secretKey, response.secretKey );
