@@ -2,21 +2,23 @@
     <div class="left-action-group">
         <button *ngIf="isFixedBonus" mat-flat-button color="primary"
                 [disabled]="selectedItems.length<1"
-                (click)="handleMultiUpdate('APPROVED')">{{'Approve' | translate}}</button>
+                (click)="handleMultiUpdateStatus('APPROVED')">{{'Approve' | translate}}</button>
         <button *ngIf="isFixedBonus" mat-flat-button color="warn"
                 [disabled]="selectedItems.length<1"
-                (click)="handleMultiUpdate('REJECTED')">{{'Reject' | translate}}</button>
+                (click)="handleMultiUpdateStatus('REJECTED')">{{'Reject' | translate}}</button>
     </div>
     <div class="right-action-group">
         <button mat-stroked-button class="download-btn-container"
                 (click)="bonusProps.exportBonusReport('csv')">{{'CSV' | translate}}</button>
         <button mat-stroked-button class="download-btn-container"
                 (click)="bonusProps.exportBonusReport('xlsx')">{{'Excel' | translate}}</button>
-        <mat-select class="page-limit-select" [(value)]="currentPageSize" (selectionChange)="pageSizesChanged($event)">
+        <mat-select class="page-limit-select" [(value)]="bonusProps.currentPageSize" (selectionChange)="pageSizesChanged($event)">
             <mat-option *ngFor="let pageSize of pageSizes" [value]="pageSize">{{pageSize}}</mat-option>
         </mat-select>
     </div>
 </div>
+<alert *ngIf="messageForCannotUpdateStatus" [alertClassName]="'alert-danger'" [alertSwitch]="alertSwitch"
+       [autoHide]="true" [messages]="messageForCannotUpdateStatus"></alert>
 <div class="table-responsive">
     <table class="table table-hover table-single-line">
         <thead>
@@ -85,7 +87,7 @@
     <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}} entries</div>
     <div>
         <ng-pagination [totalItems]="totalItems"
-                       [maxSize]="currentPageSize"
+                       [maxSize]="bonusProps.currentPageSize"
                        (pageChanged)="pageChanged($event)"
                        first-text="{{'First' | translate}}"
                        last-text="{{'Last' | translate}}">

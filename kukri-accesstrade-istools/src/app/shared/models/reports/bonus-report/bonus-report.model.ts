@@ -1,8 +1,7 @@
 import {BaseReport} from '../base-report.model';
-import {Checkbox, Item} from '../../common';
+import {Item} from '../../common';
 import {BonusReportConditions} from './bonus-report-conditions.model';
 import {Report} from '../report.model';
-import {ConversionReportItem} from '../conversion-report';
 import {MatCheckboxChange} from '@angular/material/checkbox';
 import {FormGroup} from '@angular/forms';
 
@@ -31,26 +30,20 @@ export class BonusReportItem extends BaseReport {
 
 export class BonusProps {
     public currentPageData: BonusReportItem[];
-    public exportBonusReport: (fileType: string) => void;
-    public toggleBonusStatus: (item: BonusReportItem, event: MatCheckboxChange) => void;
     public showFilterStatus: boolean;
     public conversionStatuses: any[];
     public conditions: BonusReportConditions;
     public selectedStatusLabels: string[];
     public searchBonusConfig: FormGroup;
     public reportItems: BonusReportItem[];
+    public currentPage: number;
+    public currentPageSize: number;
+    public exportBonusReport: (fileType: string) => void;
+    public toggleBonusStatus: (item: BonusReportItem, event: MatCheckboxChange) => void;
+    public setCurrentPageData: () => void;
+    public setPage: (pageNo: number) => void;
 }
 
 export class BonusReport extends Report<BonusReportItem> {
+
 }
-
-export class BonusReportDownloadConfirmMessage {
-    message: string;
-    title: string;
-    status: string;
-}
-
-export const BonusReportMessages = {
-    downloadConfirmMessage: new BonusReportDownloadConfirmMessage()
-
-};

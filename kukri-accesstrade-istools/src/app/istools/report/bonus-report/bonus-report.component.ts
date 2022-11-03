@@ -36,7 +36,7 @@ import {MatSnackBar, MatSnackBarConfig, MatSnackBarHorizontalPosition, MatSnackB
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 import {DateBasedReportComponent} from '../date-based-report.component';
 import {MatCheckboxChange} from '@angular/material';
-import {mockReportData} from './mockReportData';
+import {mockReportData, shuffle} from './mockReportData';
 import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
 import * as XLSX from 'xlsx';
 import {env} from '../../../../environments/environment';
@@ -53,12 +53,15 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     horizontalPosition: MatSnackBarHorizontalPosition = 'center';
     verticalPosition: MatSnackBarVerticalPosition = 'top';
     selectedCountryCode: string = env.countryCode;
-    currentPageData : BonusReportItem[] = [];
-    isFixedBonus : boolean = false;
-    isConversionBonus : boolean = false;
+    currentPageData: BonusReportItem[];
+    isFixedBonus: boolean = false;
+    isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;
-    isFailed : boolean = false;
-    showFilterStatus : boolean = false;
+    isFailed: boolean = false;
+    showFilterStatus: boolean = false;
+    currentPage: number = 1;
+    currentPageSize: number = 10;
+
 
     conversionStatuses: any[] = [
         {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: true},
@@ -66,9 +69,9 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         {name: conversionStatusNames.REJECTED, value: conversionStatus.rejected, checked: true},
     ];
     selectedStatuses: Checkbox[] = this.conversionStatuses.map(item => {
-        return new Checkbox(item.value, item.checked)
-    })
-    selectedStatusLabels: string[] = this.selectedStatuses.filter(item=>item.value).map(item => {
+        return new Checkbox(item.value, item.checked);
+    });
+    selectedStatusLabels: string[] = this.selectedStatuses.filter(item => item.value).map(item => {
         return item.name;
     });
     bonusTypes: any[] = [
@@ -122,7 +125,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     ngOnInit() {
         this.enablePublisherType();
         this.initConditions();
-        this.bonusProps.currentPageData = [];
         this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
     }
 
@@ -164,14 +166,24 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
             this.isConversionBonus = this.conditions.selectedBonusType === bonusType.conversion;
             this.isFixedBonus = this.conditions.selectedBonusType === bonusType.fixed;
             this.isAllBonusType = this.conditions.selectedBonusType === bonusType.all;
-            this.currentPageData = mockReportData;
+            this.currentPageData = shuffle(mockReportData);
             this.showFilterStatuses();
-            this.selectedStatusLabels = this.selectedStatuses.filter(item=>item.value).map(item => {
+            this.initBonusProps();
+            this.selectedStatusLabels = this.selectedStatuses.filter(item => item.value).map(item => {
                 return item.name;
             });
-            this.bonusProps.selectedStatusLabels = this.selectedStatusLabels;
             //TODO : generate params & call api
         }
+    };
+
+    private initBonusProps(): void {
+        this.bonusProps.reportItems = shuffle(mockReportData);
+        this.bonusProps.currentPage = this.currentPage;
+        this.bonusProps.currentPageSize = this.currentPageSize;
+        this.bonusProps.setPage(1);
+        this.bonusProps.setCurrentPageData();
+        this.bonusProps.currentPageData = shuffle(mockReportData).slice(0, 10);
+        this.bonusProps.selectedStatusLabels = this.selectedStatusLabels;
     };
 
     processError = (error: any) => {
@@ -253,15 +265,32 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         return this.conditions;
     };
 
+    setCurrentPageData(): void {
+        let endPoint: number = this.bonusProps.currentPage * this.bonusProps.currentPageSize;
+        if (this.bonusProps.reportItems.length > 0) {
+            this.bonusProps.currentPageData = this.bonusProps.reportItems.slice(endPoint - this.bonusProps.currentPageSize, endPoint);
+        }
+    };
+
+    setPage(pageNo: number): void {
+        this.bonusProps.currentPage = pageNo;
+        this.setCurrentPageData();
+    };
+
     bonusProps: BonusProps = {
         currentPageData: this.currentPageData,
         conversionStatuses: this.conversionStatuses,
-        exportBonusReport: this.exportBonusReport.bind(this),
-        toggleBonusStatus: this.toggleBonusStatus.bind(this),
         showFilterStatus: this.showFilterStatus,
         conditions: this.conditions,
         selectedStatusLabels: this.selectedStatusLabels,
         searchBonusConfig: this.searchBonusConfig,
         reportItems: this.reportItems,
-    }
+        currentPage: this.currentPage,
+        currentPageSize: this.currentPageSize,
+        exportBonusReport: this.exportBonusReport.bind(this),
+        toggleBonusStatus: this.toggleBonusStatus.bind(this),
+        setCurrentPageData: this.setCurrentPageData.bind(this),
+        setPage: this.setPage.bind(this),
+
+    };
 }

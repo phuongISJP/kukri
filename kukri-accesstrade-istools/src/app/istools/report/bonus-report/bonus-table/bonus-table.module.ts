@@ -9,6 +9,7 @@ import {MatButtonModule} from '@angular/material/button';
 import {_MatMenuDirectivesModule, MatMenuModule} from '@angular/material/menu';
 import {MatSelectModule} from '@angular/material';
 import {FormsModule} from '@angular/forms';
+import {AlertModule} from '../../../../shared/modules/alert.module';
 
 @NgModule({
     imports: [
@@ -23,6 +24,7 @@ import {FormsModule} from '@angular/forms';
         MatSelectModule,
         FormsModule,
         PopupModule,
+        AlertModule,
     ],
     declarations: [BonusTableComponent],
     exports: [BonusTableComponent],

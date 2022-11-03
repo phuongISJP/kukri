@@ -49,7 +49,12 @@ export module bonusReportUpdateEmailParamNames {
 }
 
 export module bonusReportUpdateMessages {
-    export const updateSuccessMessage: string = "It may take several minutes for the system to update the conversions. Please kindly wait for the email. Thank you.";
+    export const updateSuccessMessage: string = "It may take several minutes for the system to update the bonus. Please kindly wait for the email. Thank you.";
     export const updateFailMessage: string = "Sorry!Your request failed";
     export const updateStaffEmailUrl: string = "/s/account-setting";
+}
+
+export module bonusReportUpdateFailParamNames {
+    export const errorCode: string = "errorCode";
+    export const errorMessage: string = "errorMessage";
 }

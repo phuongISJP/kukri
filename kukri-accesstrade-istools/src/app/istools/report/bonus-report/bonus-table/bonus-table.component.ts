@@ -7,13 +7,10 @@ import {
     bonusReportPopupActionsButtonName,
     bonusReportPopupTitleOptions,
     bonusReportUpdateConfirmParamNames,
-    bonusReportUpdateEmailParamNames, bonusReportUpdateMessages,
-    conversionLocalizationMessages,
-    conversionPopupActionsButtonClass,
-    conversionPopupTitleOptions,
+    bonusReportUpdateEmailParamNames,
+    bonusReportUpdateFailParamNames,
+    bonusReportUpdateMessages,
     conversionStatus,
-    conversionUpdateFailParamNames,
-    conversionUpdateMessages,
     defaultPopupActionsButtonName,
     LocalizationService,
     messageIgnoreApprove,
@@ -43,11 +40,9 @@ export class BonusTableComponent implements OnInit {
     page: number = 1;
     pageSizes: number[] = [10, 20, 50, 100];
     fromItem: number = 1;
-    currentPageSize: number = 10;
-    toItem: number = this.currentPageSize;
+    toItem: number = 10;
     totalItems: number = 0;
     maxSize: number = 10;
-    currentPage: number = 1;
     email: string;
     isFailed: boolean = false;
     multiUpdateStatusConfirmPopupConfiguration = new PopupConfiguration();
@@ -59,6 +54,8 @@ export class BonusTableComponent implements OnInit {
     isShowUpdateConfirmPopup: boolean = false;
     isShowUpdateFailPopup: boolean = false;
     isShowUpdateSuccessPopup: boolean = false;
+    messageForCannotUpdateStatus: string;
+    alertSwitch : boolean = false;
 
     constructor(
         protected momentService: MomentService,
@@ -73,9 +70,9 @@ export class BonusTableComponent implements OnInit {
     ngOnInit() {
         this.totalItems = mockReportData.length;
         this.bonusProps.reportItems = mockReportData;
-        this.setCurrentPageData();
-        this.fromItem = this.page * this.currentPageSize - this.currentPageSize + 1;
-        this.toItem = this.fromItem + this.currentPageSize - 1;
+        this.bonusProps.setCurrentPageData();
+        this.fromItem = this.page * this.bonusProps.currentPageSize - this.bonusProps.currentPageSize + 1;
+        this.toItem = this.fromItem + this.bonusProps.currentPageSize - 1;
     };
 
     toggleCheckbox = (item, event: MatCheckboxChange): void => {
@@ -114,30 +111,21 @@ export class BonusTableComponent implements OnInit {
     };
 
     pageChanged(event: any): void {
-        event.itemsPerPage = this.currentPageSize;
-        this.setPage(event.currentPage);
+        event.itemsPerPage = this.bonusProps.currentPageSize;
+        this.bonusProps.setPage(event.currentPage);
         this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
         this.toItem = this.fromItem + event.itemsPerPage - 1;
         if (this.toItem > this.totalItems) {
             this.toItem = this.totalItems;
         }
+        this.selectedItems = [];
     };
 
     pageSizesChanged(event: MatSelectChange) {
-        this.currentPageSize = event.value;
-        this.setPage(1);
+        this.bonusProps.currentPageSize = event.value;
+        this.bonusProps.setPage(1);
         this.fromItem = 1;
-        this.toItem = this.currentPageSize;
-    };
-
-    setCurrentPageData(): void {
-        let endPoint: number = this.currentPage * this.currentPageSize;
-        this.bonusProps.currentPageData = this.bonusProps.reportItems.slice(endPoint - this.currentPageSize, endPoint);
-    };
-
-    setPage(pageNo: number): void {
-        this.currentPage = pageNo;
-        this.setCurrentPageData();
+        this.toItem = this.bonusProps.currentPageSize;
     };
 
     transformTextToTitleCase = (text: string): string => {
@@ -148,20 +136,16 @@ export class BonusTableComponent implements OnInit {
         this.bonusProps.reportItems = mockReportData;
         this.bonusProps.reportItems = this.bonusProps.reportItems.filter(item => item.status === status);
         this.totalItems = this.bonusProps.reportItems.length;
-        this.setPage(1);
+        this.bonusProps.setPage(1);
         this.fromItem = 1;
-        this.toItem = this.currentPageSize;
+        this.toItem = this.bonusProps.currentPageSize;
     };
 
-    handleMultiUpdate(action: string) {
+    handleMultiUpdateStatus(action: string) {
         let numberOfBonus = this.selectedItems.filter(item => item.status === action).length > 0;
         if (numberOfBonus) {
-            const actionMessage = action === conversionStatus.approved ? messageIgnoreApprove : messageIgnoreReject;
-            this.snackBar.open(actionMessage, '', {
-                duration: 2000,
-                horizontalPosition: 'center',
-                verticalPosition: 'top',
-            });
+            this.alertSwitch = !this.alertSwitch;
+            this.messageForCannotUpdateStatus = action === conversionStatus.approved ? messageIgnoreApprove : messageIgnoreReject;
         } else {
             this.bonusCount = this.selectedItems.length;
             this.handleUpdate();
@@ -186,12 +170,12 @@ export class BonusTableComponent implements OnInit {
     confirmUpdateProcess(isConfirmed: boolean) {
         if (isConfirmed) {
             this.isShowUpdateConfirmPopup = false;
+            this.selectedItems = [];
             //TODO call api
         } else {
             this.isShowUpdateConfirmPopup = false;
         }
     };
-
 
     setUpdateConfirmPopupConfiguration() {
         this.multiUpdateStatusConfirmPopupConfiguration.title = bonusReportPopupTitleOptions.updateTitle;
@@ -216,7 +200,7 @@ export class BonusTableComponent implements OnInit {
         this.emailCheckPopupConfiguration.actionConfirmationButtonClass = bonusReportPopupActionsButtonClass.xsW30;
         this.emailCheckPopupConfiguration.isActionConfirmationButtonLeft = false;
         const message: { [key: string]: string } = {};
-        message[bonusReportUpdateEmailParamNames.updateStaffEmailUrl] = env.istoolsUrl + conversionUpdateMessages.updateStaffEmailUrl;
+        message[bonusReportUpdateEmailParamNames.updateStaffEmailUrl] = env.istoolsUrl + bonusReportUpdateMessages.updateStaffEmailUrl;
         this.localizationService.localizeWithParameters(bonusReportLocalizationMessages.updateEmailMessage, message).subscribe(
             (localizedString: string) => {
                 this.isShowEmailCheckPopup = true;
@@ -232,8 +216,8 @@ export class BonusTableComponent implements OnInit {
         this.multiUpdateStatusFailPopupConfiguration.isActionConfirmationButtonLeft = false;
         this.multiUpdateStatusFailPopupConfiguration.messageWithInnerHtml = bonusReportUpdateMessages.updateFailMessage;
         const message: { [key: string]: string } = {};
-        message[conversionUpdateFailParamNames.errorCode] = error.status;
-        message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
+        message[bonusReportUpdateFailParamNames.errorCode] = error.status;
+        message[bonusReportUpdateFailParamNames.errorMessage] = error.error.errorMessage;
         this.localizationService.localizeWithParameters(bonusReportLocalizationMessages.updateFailMessage, message).subscribe(
             (localizedString: string) => {
                 this.isShowUpdateFailPopup = true;
@@ -243,9 +227,9 @@ export class BonusTableComponent implements OnInit {
     };
 
     setUpdateSuccessPopupConfiguration() {
-        this.multiUpdateStatusSuccessPopupConfiguration.title = conversionPopupTitleOptions.requestAcceptedTitle;
+        this.multiUpdateStatusSuccessPopupConfiguration.title = bonusReportPopupTitleOptions.requestAcceptedTitle;
         this.multiUpdateStatusSuccessPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
-        this.multiUpdateStatusSuccessPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
+        this.multiUpdateStatusSuccessPopupConfiguration.actionConfirmationButtonClass = bonusReportPopupActionsButtonClass.xsW30;
         this.multiUpdateStatusSuccessPopupConfiguration.isActionConfirmationButtonLeft = false;
         this.multiUpdateStatusSuccessPopupConfiguration.messageWithInnerHtml = bonusReportUpdateMessages.updateSuccessMessage;
         this.isShowUpdateSuccessPopup = true;
