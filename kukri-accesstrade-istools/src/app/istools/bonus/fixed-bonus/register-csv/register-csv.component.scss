@@ -1,0 +1,23 @@
+.file-upload-group #fileUpload {
+  padding-top: 7px;
+}
+
+.file-upload-group .control-label.title {
+  text-align: left;
+  white-space: nowrap;
+}
+
+.file-upload-group,
+.btn-register {
+  margin-left: 0;
+}
+
+.file-upload-group {
+  .form-group {
+    display: flex;
+    @media (max-width: 767px) {
+      flex-direction: column;
+      gap: 20px
+    }
+  }
+}

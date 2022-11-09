@@ -1,0 +1,21 @@
+.browser-button {
+  border: 1px solid #eee;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #ddd;
+  color: #333;
+  cursor: pointer;
+}
+
+.drag-file-group {
+  display: flex;
+  gap: 1em;
+  align-items: center;
+  p {
+    margin-bottom: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px;
+  }
+}
