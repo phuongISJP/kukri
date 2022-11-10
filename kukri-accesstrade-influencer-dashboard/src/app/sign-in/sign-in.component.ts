@@ -1,6 +1,6 @@
 import { MatDialog } from '@angular/material/dialog';
 import { agencyIdParam } from './../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
@@ -32,7 +32,6 @@ import * as uuid from 'uuid';
         '../../../node_modules/bootstrap-social/bootstrap-social.css',
         '../../../node_modules/bootstrap-social/assets/css/font-awesome.css'
     ],
-    encapsulation: ViewEncapsulation.None,
 } )
 
 export class SignInComponent extends BaseComponent implements OnInit {

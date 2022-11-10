@@ -445,7 +445,7 @@ a {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 100;
+    z-index: 10;
 }
 
 .menuCont ul {
@@ -1147,10 +1147,9 @@ form input {
 
 /*Btn Toggle*/
 .btnToggle {
-    /*min-width: 7rem;*/
     max-width: 10rem;
     white-space: nowrap;
-    padding-right: 1rem;
+    padding-right: 1em;
 }
 .btnToggle::after {
     font-family: FontAwesome;
@@ -1158,6 +1157,9 @@ form input {
     font-size: .7rem;
     position: absolute;
     top: 4px;
+    right: 0;
+}
+.btnToggle[data-toggle="dropdown"]::after {
     right: 0;
 }
 .btnToggle[aria-expanded="true"]::after {
