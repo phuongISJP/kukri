@@ -137,7 +137,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.creatives = [];
         this.productSort = new ProductSort(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType);
         forkJoin( [ this.productService.findProductSummaries( this.siteId, maxRecordPerPage, this.startIndex, this.keyword, this.categories, this.minPrice, this.maxPrice, this.sortBy, this.sortType, this.selectedBrand, this.campaignCategoryType ),
-            this.creativeService.findCreatives(this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
+            this.creativeService.findCreatives(this.siteId, this.keyword, this.selectedBrand, this.campaignCategoryType, this.sortBy, this.sortType, maxNumberOfCreativesPerBrand),
             this.productService.countProductCreative(true, true, this.siteId, this.keyword, this.selectedBrand, this.categories, this.campaignCategoryType, this.minPrice, this.maxPrice)
         ] ).subscribe( data => {
                 this.searchedKeyword = this.keyword;

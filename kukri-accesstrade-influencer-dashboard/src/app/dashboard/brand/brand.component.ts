@@ -78,7 +78,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
   getBrandData() {
     this.showLoader();
     forkJoin([
-      this.creativeService.findCreatives(this.searchedKeyword, this.currentBrandName, null, null, null, maxNumberOfCreativesPerBrand),
+      this.creativeService.findCreatives(this.siteId, this.searchedKeyword, this.currentBrandName, null, null, null, maxNumberOfCreativesPerBrand),
       this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)
     ]).subscribe(
       ([brandDetails, categoryDetails]) => {
@@ -104,7 +104,8 @@ export class BrandComponent extends BaseComponent implements OnInit {
 
   setBrandData() {
     this.campaignCategoryType = CATEGORY_NAME_MAP[this.currentCategoryName];
-    this.currentBrandImageUrl = this.brands.find(o => o.name === this.currentBrandName).imageUrl;
+    const brandData = this.brands.find(o => o.name === this.currentBrandName);
+    this.currentBrandImageUrl = brandData != undefined ? brandData.imageUrl : '';
     this.initScript();
     this.hideLoader();
   }

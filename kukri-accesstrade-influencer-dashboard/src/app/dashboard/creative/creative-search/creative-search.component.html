@@ -4,9 +4,9 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
+            <div class="custom-search-cont align-items-center rounded-circle d-flex">
                 <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
-                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategoryType | translate}}</span>
+                    <span class="btnToggle relative" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategoryType | translate}}</span>
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
                         <div class="inner over-hidden">
@@ -16,7 +16,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                <div class="search-side w-100 align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
                         {{"Search in" | translate}} {{selectedCampaignCategoryType | translate}}
                     </div>
@@ -44,7 +44,7 @@
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
                             <!--if form input typing, add / remove class "active" on this container (search-side) to show clearTyping button-->
-                            <div class="search-side relative align-items-center px-3 d-flex">
+                            <div class="search-side w-100 align-items-center px-3 d-flex">
                                 <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" placeholder="{{'Search in' | translate}} {{selectedCampaignCategoryType | translate}}" class="form-control pl-0" autofocus>
                                 <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
                                 <i class="clearTyping fas fa-times-circle pointer ml-auto"></i>

@@ -5,9 +5,9 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex">
+            <div class="custom-search-cont align-items-center rounded-circle d-flex">
                 <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
-                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button"
+                    <span class="btnToggle relative" data-toggle="dropdown" id="cat-dropdown" role="button"
                         aria-haspopup="true" aria-expanded="false">{{currentBrandName}}</span>
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
@@ -22,8 +22,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="search-side relative align-items-center px-3 d-flex">
-                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal"
+                <div class="search-side w-100 align-items-center px-3 d-flex">
+                    <span class="search-input text-secondary w-100" data-toggle="modal"
                         data-target="#searchModal">{{"Search in" | translate}} {{currentBrandName}}</span>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
@@ -45,7 +45,7 @@
 
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
-                            <div class="search-side relative align-items-center px-3 d-flex">
+                            <div class="search-side w-100 align-items-center px-3 d-flex">
                                 <input type="text" name="searchResult" id="" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()"
                                     placeholder="{{'Search in' | translate}} {{currentBrandName}}" class="form-control pl-0" autofocus>
                                 <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)" data-dismiss="modal"></i>
@@ -59,7 +59,7 @@
     </div>
 </div>
 <div class="main-content" role="main">
-    <div class="container max-mob-size bg-medium-light px-0 pb-5">
+    <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
         <section class="brand-cont pt-6">
             <div class="header text-center relative mb-3">
                 <div class="imgCont py-1 px-2 d-inline-block">
