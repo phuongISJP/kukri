@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit, ViewEncapsulation } from "@angular/core";
+import { Component, Input, Output, EventEmitter, OnInit } from "@angular/core";
 import { socialMediaType } from "../..";
 import { Item, Site } from "../../models"
 import { SiteService } from "../../services";

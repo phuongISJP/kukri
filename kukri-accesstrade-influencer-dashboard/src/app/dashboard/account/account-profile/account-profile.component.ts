@@ -1,6 +1,6 @@
 import { AuthService } from './../../../shared/services/common/auth.service';
 import { Location } from '@angular/common';
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Account, BaseComponent, PublisherAccountService } from 'src/app/shared';
 import { Router } from '@angular/router';
 
