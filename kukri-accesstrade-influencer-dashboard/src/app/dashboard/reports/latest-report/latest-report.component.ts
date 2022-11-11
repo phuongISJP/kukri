@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { BaseComponent } from '../../../shared/components';
 import { ConversionReportConditions, RewardReport, Payment, Site } from '../../../shared/models';
 import { CountryService, ReportService, MomentService, SiteService } from '../../../shared/services';
@@ -8,7 +8,6 @@ import { PAYMENT_DATE_FORMAT, apiParamSeparator, socialMediaType } from '../../.
     selector: 'app-latest-report',
     templateUrl: './latest-report.component.html',
     styleUrls: ['./latest-report.component.css', '../reports.component.css'],
-    encapsulation: ViewEncapsulation.None
 })
 
 export class LatestReportComponent extends BaseComponent implements OnInit {
