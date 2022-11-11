@@ -19,7 +19,7 @@
                 <pre class="text-left pre-wrapped">{{generatedScript}}</pre>
             </div>
             <div *ngIf="isSmartLinkTagEnabled" class="form-group m-top-10">
-                <button class="btn btn-success"
+                <button class="btn btn-primary"
                         [disabled]="(isSmartLinkTagEnabled && currentSmartLinkTagKeyDetails.key)"
                         (click)="generateScript()"
                         type="button">

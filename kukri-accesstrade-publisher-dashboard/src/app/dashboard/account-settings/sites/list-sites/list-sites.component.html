@@ -35,14 +35,14 @@
 									title="Edit"
 									[routerLink]="['/dashboard/account-settings/sites/edit', site.id]"></button>
 								<button type="button"
-									class="btn btn-danger ion ion-trash-b icon ml5" title="Delete"
+									class="btn btn-default ion ion-trash-b icon ml5" title="Delete"
 									(click)="confirmDeletion(site.id)"></button>
 							</td>
 						</tr>
 					</tbody>
 				</table>
 				<div class="form-group">
-					<button class="btn btn-success"
+					<button class="btn btn-primary"
 						routerLink="/dashboard/account-settings/sites/new"
 						type="button">{{"New Site" | translate}}</button>
 				</div>

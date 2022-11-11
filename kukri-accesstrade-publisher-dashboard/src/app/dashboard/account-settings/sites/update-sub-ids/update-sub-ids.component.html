@@ -29,8 +29,8 @@
                 </div>
                 <div class="form-group">
                     <div class="col-md-7 control-label">
-                        <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]" >{{"Cancel" | translate}}</button>
-                        <button type="button" class="btn btn-success ml5" [disabled]="hasInvalidSubId" (click)="update()" >{{"Update" | translate}}</button>
+                        <button type="button" class="btn btn-default" [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]" >{{"Cancel" | translate}}</button>
+                        <button type="button" class="btn btn-primary ml5" [disabled]="hasInvalidSubId" (click)="update()" >{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>

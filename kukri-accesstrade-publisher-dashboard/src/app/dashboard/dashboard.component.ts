@@ -50,6 +50,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isInfluencerPublisher: boolean = false;
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
+    logoImage : string = '../../assets/images/accesstrade_logo_white.png'
 
     constructor(
         private siteService: SiteService,

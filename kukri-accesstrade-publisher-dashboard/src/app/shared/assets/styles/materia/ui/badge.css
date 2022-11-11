@@ -29,7 +29,7 @@
   font-size: 10px;
 }
 .badge-primary {
-  background-color: #3f51b5;
+  background-color: var(--at-primary);
 }
 .badge-success {
   background-color: #4CAF50;
