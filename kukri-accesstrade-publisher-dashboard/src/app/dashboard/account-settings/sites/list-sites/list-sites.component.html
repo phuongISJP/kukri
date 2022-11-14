@@ -6,45 +6,45 @@
 		<div class="panel-body">
 			<hr>
 			<div class="panel-body">
-        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
+				<div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show sites." | translate}} {{"Please try again." | translate}}</div>
 				<div *ngIf="isDeletionFailed" class="alert alert-danger">{{"Failed to delete a site." | translate}} {{"Please try again." | translate}}</div>
-        <table class="table table-bordered table-striped table-condensed">
+				<table class="table table-bordered table-striped table-condensed">
 					<thead>
-						<tr role="row">
-							<th rowspan="1" colspan="1">{{"Site Name" | translate}}</th>
-							<th rowspan="1" colspan="1">{{"Status" | translate}}</th>
-							<th rowspan="1" colspan="2">{{"Tracking setting" | translate}}</th>
-							<th rowspan="1" colspan="1"></th>
-						</tr>
+					<tr role="row">
+						<th rowspan="1" colspan="1">{{"Site Name" | translate}}</th>
+						<th rowspan="1" colspan="1">{{"Status" | translate}}</th>
+						<th rowspan="1" colspan="2">{{"Tracking setting" | translate}}</th>
+						<th rowspan="1" colspan="1"></th>
+					</tr>
 					</thead>
 					<tbody>
-						<tr *ngFor="let site of sites" role="row">
-							<td colspan="1"><a href="javascript:;"
-								[routerLink]="['/dashboard/account-settings/sites/show', site.id]">{{site.name}}</a></td>
-							<td colspan="1">
-								<button type="button"
+					<tr *ngFor="let site of sites" role="row">
+						<td colspan="1"><a href="javascript:;"
+										   [routerLink]="['/dashboard/account-settings/sites/show', site.id]">{{site.name}}</a></td>
+						<td colspan="1">
+							<button type="button"
 									class="btn ion btn-icon-circle icon {{site.status | siteStatusIconClass}}"
 									title="{{site.status}}"></button>
-							</td>
-							<td colspan="1"><a href="javascript:;"
-								[routerLink]="['/dashboard/account-settings/sites/sub-ids/show', site.id]">{{"Sub IDs" | translate}}</a></td>
-							<td colspan="1"><a href="javascript:;"
-								[routerLink]="['/dashboard/account-settings/sites/postback/show', site.id]">{{"Postback" | translate}}</a></td>
-							<td colspan="1">
-								<button type="button" class="btn btn-primary fa fa-pencil icon ml5"
+						</td>
+						<td colspan="1"><a href="javascript:;"
+										   [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', site.id]">{{"Sub IDs" | translate}}</a></td>
+						<td colspan="1"><a href="javascript:;"
+										   [routerLink]="['/dashboard/account-settings/sites/postback/show', site.id]">{{"Postback" | translate}}</a></td>
+						<td colspan="1">
+							<button type="button" class="btn btn-primary fa fa-pencil icon ml5"
 									title="Edit"
 									[routerLink]="['/dashboard/account-settings/sites/edit', site.id]"></button>
-								<button type="button"
+							<button type="button"
 									class="btn btn-default ion ion-trash-b icon ml5" title="Delete"
 									(click)="confirmDeletion(site.id)"></button>
-							</td>
-						</tr>
+						</td>
+					</tr>
 					</tbody>
 				</table>
 				<div class="form-group">
 					<button class="btn btn-primary"
-						routerLink="/dashboard/account-settings/sites/new"
-						type="button">{{"New Site" | translate}}</button>
+							routerLink="/dashboard/account-settings/sites/new"
+							type="button">{{"New Site" | translate}}</button>
 				</div>
 			</div>
 		</div>

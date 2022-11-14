@@ -17,7 +17,7 @@
                     <div class="row form-group">
                         <div *ngIf="popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 text-right {{popupConfiguration.actionConfirmationButtonClass}}">
                           <div class="d-inline-block col-xs-6" [ngClass]="{ 'col-xs-offset-3' : !popupConfiguration.actionCancellationButtonName}">
-                             <button class="btn btn-success col-xs-offset-1 col-sm-offset-2 col-sm-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                             <button class="btn btn-primary col-xs-offset-1 col-sm-offset-2 col-sm-8" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                              </button>
                              <div class="clearfix"></div>
                              <tutorial-tooltip class="hidden-xs" [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapYes]" [message]="'Click yes if you have read and accepted all promotion conditions'"></tutorial-tooltip>
@@ -30,11 +30,11 @@
                         </div>
                         <div *ngIf="!popupConfiguration.isActionConfirmationButtonLeft" class="text-center {{popupConfiguration.actionConfirmationButtonClass}}">
                             <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionCancellationButtonName">
-                                <button class="btn btn-danger col-xs-offset-1 col-sm-offset-2 col-sm-8" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
+                                <button class="btn btn-default col-xs-offset-1 col-sm-offset-2 col-sm-8" (click)="confirmDialog(false);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionCancellationButtonName | translate }}
                                 </button>
                             </div>
                             <div class="d-inline-block col-xs-6 col-md-6  col-sm-6" *ngIf="popupConfiguration.actionConfirmationButtonName">
-                                <button class="btn btn-success col-xs-offset-1 col-sm-offset-2 col-sm-8" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])" [promiseBtn]="promiseLoading">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                                <button class="btn btn-primary col-xs-offset-1 col-sm-offset-2 col-sm-8" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])" [promiseBtn]="promiseLoading">{{popupConfiguration.actionConfirmationButtonName | translate }}
                                     <span class="btn-spinner"></span>
                                 </button>
                                 <div class="clearfix"></div>
@@ -72,7 +72,7 @@
                     <div class="row form-group">
                         <div *ngIf="popupConfiguration.isActionConfirmationButtonLeft" class="col-sm-12 col-xs-12 text-center {{popupConfiguration.actionConfirmationButtonClass}}">
                           <div class="d-inline-block col-sm-12 col-xs-12">
-                             <button class="btn btn-success col-sm-8 col-xs-offset-1 col-sm-offset-2" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
+                             <button class="btn btn-primary col-sm-8 col-xs-offset-1 col-sm-offset-2" *ngIf="popupConfiguration.actionConfirmationButtonName" (click)="confirmDialog(true);goToStep(tutorialStep[tutorialStep.tapApplyCampaignEnd])">{{popupConfiguration.actionConfirmationButtonName | translate }}
                              </button>
                           </div>
                         </div>

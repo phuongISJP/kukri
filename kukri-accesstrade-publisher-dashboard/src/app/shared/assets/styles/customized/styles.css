@@ -143,6 +143,7 @@ fieldset[disabled] .btn-primary:hover,
 .btn-success.icon,
 .btn-warning.icon,
 .btn-danger.icon,
+.btn-default.icon,
 .btn-info.icon {
   width: 42px;
   height: 42px;
@@ -153,6 +154,7 @@ fieldset[disabled] .btn-primary:hover,
 .btn-success.icon.small,
 .btn-warning.icon.small,
 .btn-danger.icon.small,
+.btn-default.icon.small,
 .btn-info.icon.small {
   width: 28px;
   height: 28px;
