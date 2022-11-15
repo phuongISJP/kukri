@@ -30,7 +30,9 @@ import {env} from '../../../../../environments/environment';
 
 export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusCsvConditions> {
     conditions = new RegisterFixedBonusCsvConditions();
-
+    isFailed: boolean = false;
+    alertSwitch : boolean = false;
+    errorMessages : string;
     constructor(
         public bonusService: BonusService,
         public fileService: FileService,
@@ -170,4 +172,9 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
         this.isShowRegisterSuccessPopup = true;
     };
 
+    onUploadFail(event: boolean) {
+        this.isFailed = event;
+        this.errorMessages = this.localizationService.localize(bonusLocalizationMessages.invalidFileFormat);
+        this.alertSwitch = !this.alertSwitch;
+    }
 }

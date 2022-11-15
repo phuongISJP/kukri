@@ -4,7 +4,6 @@
 
 .file-upload-group .control-label.title {
   text-align: left;
-  white-space: nowrap;
 }
 
 .file-upload-group,
@@ -15,6 +14,7 @@
 .file-upload-group {
   .form-group {
     display: flex;
+    align-items: center;
     @media (max-width: 767px) {
       flex-direction: column;
       gap: 20px

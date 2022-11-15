@@ -1,7 +1,6 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {Observable, of, throwError} from 'rxjs';
 import {
-    bonusLocalizationMessages,
     BonusService,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
@@ -69,6 +68,7 @@ describe('RegisterCsvComponent', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
+                RegisterCsvComponent,
                 {provide: BonusService, userValue: mockBonusService},
                 {provide: FileService, useValue: mockFileService},
                 {provide: CountryService, useValue: mockCountryService},
@@ -92,7 +92,7 @@ describe('RegisterCsvComponent', () => {
                 permissionService, staffAccountService);
         }));
 
-    it('Method confirmRegisterProcess SHOULD not call any methods WHEN variation is false', () => {
+    it('Method confirmRegisterProcess SHOULD not call any methods WHEN isConfirmed is false', () => {
         // given
         spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of('update result'));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
@@ -106,6 +106,42 @@ describe('RegisterCsvComponent', () => {
         expect(underTest.setRegisterSuccessPopupConfiguration).not.toHaveBeenCalled();
         expect(underTest.setRegisterFailPopupConfiguration).not.toHaveBeenCalled();
         expect(underTest.isShowRegisterConfirmPopup).toBeFalsy();
+    });
+
+    it('Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN isConfirmed is true and success register', () => {
+        // given
+        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of('update result'));
+        spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
+        spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
+
+        // when
+        underTest.confirmRegisterProcess(true);
+
+        // then
+        expect(mockBonusService.registerFixedBonus).toHaveBeenCalledWith(underTest.conditions);
+        expect(underTest.setRegisterSuccessPopupConfiguration).toHaveBeenCalled();
+        expect(underTest.setRegisterFailPopupConfiguration).not.toHaveBeenCalled();
+        expect(underTest.isShowRegisterConfirmPopup).toBeFalsy();
+        expect(underTest.files).toEqual([]);
+
+    });
+
+    it('Method confirmRegisterProcess SHOULD call setRegisterFailPopupConfiguration method WHEN isConfirmed is true and error occurs', () => {
+        // given
+        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(throwError('error'));
+        spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
+        spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
+
+        // when
+        underTest.confirmRegisterProcess(true);
+
+        // then
+        expect(underTest.isShowRegisterConfirmPopup).toBeFalsy();
+        expect(underTest.isShowRegisterFailPopup).toBeTruthy();
+        expect(mockBonusService.registerFixedBonus).toHaveBeenCalledWith(underTest.conditions);
+        expect(underTest.setRegisterSuccessPopupConfiguration).not.toHaveBeenCalled();
+        expect(underTest.setRegisterFailPopupConfiguration).toHaveBeenCalled();
+        expect(underTest.files).toEqual([]);
     });
 
     it('Method handleRegister SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {

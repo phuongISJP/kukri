@@ -5,9 +5,7 @@ import {RegisterFixedBonusCsvConditions} from '../../models';
 
 @Injectable()
 export class BonusService {
-    constructor(private apiService: ApiService) {
-    }
-
+    constructor(private apiService: ApiService) {}
     registerFixedBonus(conditions: RegisterFixedBonusCsvConditions): Observable<boolean> {
         let formData = new FormData();
         formData.append('file', conditions.uploadedFile);
