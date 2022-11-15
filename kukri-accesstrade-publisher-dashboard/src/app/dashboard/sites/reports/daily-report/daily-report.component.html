@@ -48,7 +48,7 @@
               <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>
             </div>
             <div class="col-md-1 control-label mt20-xs">
-              <button class="btn btn-success w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+              <button class="btn btn-primary w100-xs" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
             </div>
           </div>
         </div>
@@ -58,7 +58,7 @@
       <div *ngIf="report && report.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
       <label class="control-label dropdown dropdown-legend">
         <div *ngIf="chartOptions && chartSeriesNames">
-          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-danger]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
+          <button *ngIf="chartSeriesName" class="btn btn-legend" [class.btn-default]="!isInDateRangeComparison" [class.btn-purple]="isInDateRangeComparison" data-toggle="dropdown" type="button" aria-haspopup="true" aria-expanded="false">
             {{chartSeriesName | translate}}
             <span class="caret"></span>
           </button>

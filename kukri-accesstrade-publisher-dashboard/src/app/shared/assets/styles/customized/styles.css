@@ -1,30 +1,30 @@
 /*
   Theme styles.
 */
-.theme-zero .panel-custom .panel-heading {border-bottom-color: #3f51b5;}
-.theme-zero .slider-selection {background: #3f51b5;}
-.theme-zero .breadcrumb .head {color: #3f51b5;}
-.theme-zero .tabs-fill .tab-content {border-color: #3f51b5;}
-.theme-zero .tabs-fill .nav-tabs > li.active > a:before {background: #3f51b5;}
+.theme-zero .panel-custom .panel-heading {border-bottom-color: var(--at-primary);}
+.theme-zero .slider-selection {background: var(--at-primary);}
+.theme-zero .breadcrumb .head {color: var(--at-primary);}
+.theme-zero .tabs-fill .tab-content {border-color: var(--at-primary);}
+.theme-zero .tabs-fill .nav-tabs > li.active > a:before {background: var(--at-primary);}
 .theme-zero .ui-checkbox-primary label > input:checked + span:before,
 .theme-zero .ui-radio-primary label > input:checked + span:before,
 .theme-zero .ui-checkbox-primary label > input:checked + i:before,
 .theme-zero .ui-radio-primary label > input:checked + i:before {
-  background-color: #3f51b5;
-  border: 1px solid #3f51b5;
+  background-color: var(--at-primary);
+  border: 1px solid var(--at-primary);
 }
 .theme-zero .ui-toggle label > input + span,
 .theme-zero .ui-toggle label > input + i {
-  background-color: #3f51b5;
+  background-color: var(--at-primary);
 }
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {
-  background: #3f51b5; color: #fff;
+  background: var(--at-primary); color: #fff;
 }
-.theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {color: #3f51b5;}
+.theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {color: var(--at-primary);}
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a i.ion,
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.open > a i.ion {
-  border-color: #3f51b5;
-  background: #3f51b5;
+  border-color: var(--at-primary);
+  background: var(--at-primary);
 }
 .theme-zero .main-container .nav-wrap .site-nav .nav-list > li a {
   padding-top: 12px;
@@ -58,6 +58,17 @@
   min-height: 600px;
 }
 
+a {
+    background-color: transparent;
+    color: var(--at-primary);
+    text-decoration: none;
+}
+
+a:hover {
+    background-color: transparent;
+    color: var(--at-secondary);
+    text-decoration: none;
+}
 
 /*
   Logo styles.
@@ -100,6 +111,31 @@
   top: 0;
 }
 
+.btn-primary,
+.btn-primary.disabled,
+.btn-primary.disabled.active,
+.btn-primary.disabled.focus,
+.btn-primary.disabled:active,
+.btn-primary.disabled:focus,
+.btn-primary.disabled:hover,
+.btn-primary[disabled],
+.btn-primary[disabled].active,
+.btn-primary[disabled].focus,
+.btn-primary[disabled]:active,
+.btn-primary[disabled]:focus,
+.btn-primary[disabled]:hover,
+fieldset[disabled] .btn-primary,
+fieldset[disabled] .btn-primary.active,
+fieldset[disabled] .btn-primary.focus,
+fieldset[disabled] .btn-primary:active,
+fieldset[disabled] .btn-primary:focus,
+fieldset[disabled] .btn-primary:hover,
+.btn-primary:hover, .btn-primary:focus, .btn-primary:active, .btn-primary.active,
+.open > .dropdown-toggle.btn-primary {
+    color: var(--white);
+    background-color: var(--at-primary);
+    border: none;
+}
 /*
   Icon styles.
 */
@@ -107,6 +143,7 @@
 .btn-success.icon,
 .btn-warning.icon,
 .btn-danger.icon,
+.btn-default.icon,
 .btn-info.icon {
   width: 42px;
   height: 42px;
@@ -117,6 +154,7 @@
 .btn-success.icon.small,
 .btn-warning.icon.small,
 .btn-danger.icon.small,
+.btn-default.icon.small,
 .btn-info.icon.small {
   width: 28px;
   height: 28px;
@@ -127,7 +165,7 @@
 	cursor: default;
 }
 .icon-primary {
-  color: #3f51b5;
+  color: var(--at-primary);
 }
 .icon-success {
   color: #4CAF50;
@@ -815,7 +853,7 @@ p .pr5 {
 
 .mat-tab-group-sub-creative-id .mat-tab-label.mat-tab-label-active {
   background-color: transparent;
-  color:#3f51b5;
+  color:var(--at-primary);
 }
 
 .absolute-position {
@@ -825,6 +863,7 @@ p .pr5 {
 .logo-image {
     width: 141px;
     height: 52.5px;
+    object-fit: contain;
 }
 
 .font-weight-700 {
@@ -835,11 +874,11 @@ p .pr5 {
   font-size: 12px;
 }
 
-.theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {color: #3f51b5;}
+.theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {color: var(--at-primary);}
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a i.fa,
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.open > a i.fa {
-  border-color: #3f51b5;
-  background: #3f51b5;
+  border-color: var(--at-primary);
+  background: var(--at-primary);
   color: #fff;
 }
 
