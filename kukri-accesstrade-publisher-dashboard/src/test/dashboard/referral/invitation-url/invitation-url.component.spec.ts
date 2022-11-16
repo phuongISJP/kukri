@@ -1,6 +1,6 @@
 import { ComponentFactoryResolver, ViewContainerRef } from '@angular/core';
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     InvitationUrlComponent,
     PublisherAccountService,
@@ -10,7 +10,6 @@ import {
     CampaignService,
     CampaignTabService
 } from '../../../../app';
-import { CampaignTabsComponent } from '../../../../app/dashboard/sites/campaigns/campaign-tabs/campaign-tabs.component';
 import { Campaign } from '../../../../app/shared/models';
 import { Observable, throwError, Subject } from 'rxjs';
 
@@ -58,6 +57,9 @@ class MockViewContainerRef {
 class MockActivatedRoute {
 }
 
+class MockRouter {
+}
+
 describe( 'InvitationUrlComponent Test', () => {
     let underTest: InvitationUrlComponent;
     const mockReferralService = new MockReferralService();
@@ -69,6 +71,7 @@ describe( 'InvitationUrlComponent Test', () => {
     const mockComponentFactoryResolver = new MockComponentFactoryResolver();
     const mockViewContainerRef = new MockViewContainerRef();
     const mockActivatedRoute = new MockActivatedRoute();
+    const mockRouter = new MockRouter();
     
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -81,7 +84,8 @@ describe( 'InvitationUrlComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ComponentFactoryResolver, useValue: mockComponentFactoryResolver },
                 { provide: ViewContainerRef, useValue: mockViewContainerRef },
-                { provide: ActivatedRoute, useValue: mockActivatedRoute }
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: Router, useValue: mockRouter }
             ]
         } );
     } );
@@ -92,8 +96,9 @@ describe( 'InvitationUrlComponent Test', () => {
             countryService: CountryService, campaignService: CampaignService,
             campaignTabService: CampaignTabService, siteService: SiteService,
             componentFactoryResolver: ComponentFactoryResolver,
-            route: ActivatedRoute) => {
-            underTest = new InvitationUrlComponent( referralService, publisherAccountService, countryService, campaignService, campaignTabService, siteService, componentFactoryResolver, route )
+            route: ActivatedRoute,
+            router: Router) => {
+            underTest = new InvitationUrlComponent( referralService, publisherAccountService, countryService, campaignService, campaignTabService, siteService, componentFactoryResolver, route, router )
         }) );
 
     it( 'Method ngOnInit SHOULD set correct invitationLinkUrl WHEN get hashed publisher id successfully', () => {

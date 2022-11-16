@@ -370,6 +370,8 @@ export class PaymentsComponent {
         this.publisherAccountService.getEmail().subscribe(
           ( email: string ) => {
               this.email.email = email;
+          },
+          error => {
           }
         );
     }

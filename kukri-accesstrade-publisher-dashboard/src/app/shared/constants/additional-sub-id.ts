@@ -53,3 +53,10 @@ export module ADDITIONAL_SUB_ID {
     export const URL_NOT_ACCEPTED_FORMATS_ERROR_MESSAGE = 'URL is not in accepted URL formats';
     export const PARAMETER_ALREADY_EXISTS_ERROR_MESSAGE = 'Parameter already exists';
 }
+
+export module TAB_VALUE{
+    export const UTM_TAB = 0;
+    export const TARGET_TAB = 1;
+    export const OTP_TAB = 2;
+    export const CUSTOM_Tab= 3;
+}

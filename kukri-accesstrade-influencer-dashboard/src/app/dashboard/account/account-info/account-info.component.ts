@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { Component } from '@angular/core';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { env } from 'src/environments/environment';
 import { BaseComponent } from '../../../shared/components';

@@ -14,6 +14,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     creativeSummaries: CreativeSummary[];
     brands = new Map();
     isNoResult: boolean = false;
+    siteId: string = '';
 
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
@@ -25,6 +26,7 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     }
 
     ngOnInit() {
+      this.siteId = this.siteService.getCurrentSiteId();
       this.activatedRoute.queryParams.subscribe(queryParams => {
         this.keyword = queryParams.keyword;
         this.findData();
@@ -55,8 +57,8 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
 
     findCreativeData() {
       this.showLoader();
-      forkJoin([this.creativeService.findCreatives(this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null, CATEGORY_CREATIVE_SIZE),
-                this.campaignService.getCampaignsAvailableForInfluencer(this.siteService.getCurrentSiteId())])
+      forkJoin([this.creativeService.findCreatives(this.siteId, this.keyword, null, this.selectedCampaignCategoryTypeIndex, null, null, CATEGORY_CREATIVE_SIZE),
+                this.campaignService.getCampaignsAvailableForInfluencer(this.siteId)])
                 .subscribe(data => {
         this.creativeSummaries = data[0];
         this.isNoResult = this.creativeSummaries.length === 0;

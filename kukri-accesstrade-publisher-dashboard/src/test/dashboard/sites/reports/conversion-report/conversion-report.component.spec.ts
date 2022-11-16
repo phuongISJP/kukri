@@ -58,10 +58,16 @@ class MockMomentService {
     getEndDateOfMonthByGivenDate() {
 
     }
+    getDateDaysBefore() {
+    }
+
+    getDateToday() {
+    }
 }
 
 class MockGoogleChartsService {
-
+    isSmartPhoneWidth() {
+    }
 }
 
 class MockReportService {
@@ -635,6 +641,26 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( localStorage.setItem ).toHaveBeenCalledWith( localStorageName.conversionReport, JSON.stringify( underTest.conditions ) );
     });
 
+    it( 'Method initConditions SHOULD set correct value WHEN called', () => {
+        // given
+        const fromDate = '2020-01-18';
+        const toDate = '2020-01-19';
+        spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( fromDate );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( toDate );
+        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect( fromDate ).toBe( underTest.conditions.fromDate );
+        expect( toDate ).toBe( underTest.conditions.toDate );
+
+        expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( defaultPeriodForDailyReport );
+        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
+    });
+
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is not confirmationDate ', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );
@@ -656,6 +682,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( mockCountryService.isPendingFormerchantPayment ).toHaveBeenCalled();
         expect( underTest.conversionStatuses ).toEqual(conversionStatuses);
     });
+
     it( 'Method initConversionStatus SHOULD set value conversion statuses WHEN publisher country has approved and pending for merchant payment and periodBase is confirmationDate', () => {
         // give
         underTest.conditions = new ConversionReportConditions( '', '' );

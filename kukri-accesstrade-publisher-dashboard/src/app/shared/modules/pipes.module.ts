@@ -7,7 +7,6 @@ import {
     ItemValuesPipe,
     SiteStatusIconClassPipe,
     AffiliationStatusIconClassPipe,
-    CampaignFilterPipe,
     CheckboxFilterPipe,
     CheckboxNamesPipe,
     CampaignSelectedPipe,
@@ -20,7 +19,10 @@ import {
     DecodeStringPipe,
     UnescapePipe,
     CustomDatePipe,
-    YearMonthPeriodPipe
+    TruncatePipe,
+    HighestRewardSummariesPipe,
+    YearMonthPeriodPipe,
+    CategoryRewardsPipe
 } from '../pipes';
 
 @NgModule( {
@@ -31,7 +33,6 @@ import {
         ItemValuesPipe,
         SiteStatusIconClassPipe,
         AffiliationStatusIconClassPipe,
-        CampaignFilterPipe,
         CheckboxFilterPipe,
         CheckboxNamesPipe,
         CampaignSelectedPipe,
@@ -44,7 +45,10 @@ import {
         DecodeStringPipe,
         UnescapePipe,
         CustomDatePipe,
-        YearMonthPeriodPipe],
+        TruncatePipe,
+        HighestRewardSummariesPipe,
+        YearMonthPeriodPipe,
+        CategoryRewardsPipe],
 
     exports: [
         RewardsPipe,
@@ -53,7 +57,6 @@ import {
         ItemValuesPipe,
         SiteStatusIconClassPipe,
         AffiliationStatusIconClassPipe,
-        CampaignFilterPipe,
         CheckboxFilterPipe,
         CheckboxNamesPipe,
         CampaignSelectedPipe,
@@ -66,8 +69,10 @@ import {
         DecodeStringPipe,
         UnescapePipe,
         CustomDatePipe,
-        YearMonthPeriodPipe]
-
+        TruncatePipe,
+        HighestRewardSummariesPipe,
+        YearMonthPeriodPipe,
+        CategoryRewardsPipe]
 })
 
 export class PipesModule { }

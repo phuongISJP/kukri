@@ -1,0 +1,64 @@
+.copy-link {
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+    color: #3F51B5;
+    padding: 8px;
+    border-radius: 2px;
+}
+
+.copy-link>code {
+    font-family: inherit;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    letter-spacing: 0.5px;
+}
+
+.link-copy-icon i {
+    font-size: 24px!important;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.vertical-line {
+    left: 184px;
+    top: 140px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+}
+
+.text-no-wrap{
+    white-space : nowrap;
+    overflow: hidden;
+}
+
+code {
+    -webkit-user-select: all;
+    user-select: all;
+}
+
+code:focus {
+    animation: select 100ms step-end forwards;
+}
+
+.center-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+}
+
+@keyframes select {to { -webkit-user-select:text;
+    user-select: text;
+}
+}
+@media screen and (max-width: 768px) {
+    .modal-body {
+        overflow-y: scroll;
+        height: 50%;
+    }
+}
