@@ -2,10 +2,10 @@ import {inject, TestBed} from '@angular/core/testing';
 import {Observable, of, throwError} from 'rxjs';
 import {
     BonusService,
+    bonusUpdateMessages,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
-    conversionUpdateMessages,
     CountryService,
     defaultPopupActionsButtonName,
     FileService,
@@ -79,6 +79,7 @@ describe('RegisterCsvComponent', () => {
             ]
         });
     });
+
     beforeEach(inject([BonusService, FileService, CountryService, MomentService, LocalizationService, PermissionService, StaffAccountService],
         (bonusService: BonusService,
          fileService: FileService,
@@ -110,38 +111,32 @@ describe('RegisterCsvComponent', () => {
 
     it('Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN isConfirmed is true and success register', () => {
         // given
-        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of('update result'));
+        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of(true));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
         spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
 
-        // when
-        underTest.confirmRegisterProcess(true);
-
-        // then
-        expect(mockBonusService.registerFixedBonus).toHaveBeenCalledWith(underTest.conditions);
-        expect(underTest.setRegisterSuccessPopupConfiguration).toHaveBeenCalled();
-        expect(underTest.setRegisterFailPopupConfiguration).not.toHaveBeenCalled();
-        expect(underTest.isShowRegisterConfirmPopup).toBeFalsy();
-        expect(underTest.files).toEqual([]);
-
+        //when
+        mockBonusService.registerFixedBonus(underTest.conditions).subscribe(
+            //then
+            () => {
+                expect(underTest.files).toEqual([]);
+                expect(underTest.isShowRegisterSuccessPopup).toBeFalsy();
+            });
     });
 
-    it('Method confirmRegisterProcess SHOULD call setRegisterFailPopupConfiguration method WHEN isConfirmed is true and error occurs', () => {
+    it('Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN isConfirmed is true and error occurs', () => {
         // given
-        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(throwError('error'));
+        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(throwError(new Error()));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
         spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
 
-        // when
-        underTest.confirmRegisterProcess(true);
-
-        // then
-        expect(underTest.isShowRegisterConfirmPopup).toBeFalsy();
-        expect(underTest.isShowRegisterFailPopup).toBeTruthy();
-        expect(mockBonusService.registerFixedBonus).toHaveBeenCalledWith(underTest.conditions);
-        expect(underTest.setRegisterSuccessPopupConfiguration).not.toHaveBeenCalled();
-        expect(underTest.setRegisterFailPopupConfiguration).toHaveBeenCalled();
+        mockBonusService.registerFixedBonus(underTest.conditions);
+        //then
         expect(underTest.files).toEqual([]);
+        expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.isShowRegisterFailPopup).toBeTruthy();
+        expect(underTest.isShowRegisterConfirmPopup).toBeFalsy();
+        expect(underTest.setRegisterFailPopupConfiguration).toHaveBeenCalled();
     });
 
     it('Method handleRegister SHOULD call setRegisterConfirmPopupConfiguration and email WHEN email exists', () => {
@@ -251,7 +246,7 @@ describe('RegisterCsvComponent', () => {
         expect(underTest.registerSuccessPopupConfiguration.actionConfirmationButtonName).toBe(defaultPopupActionsButtonName.confirmation);
         expect(underTest.registerSuccessPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
         expect(underTest.registerSuccessPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
-        expect(underTest.registerSuccessPopupConfiguration.messageWithInnerHtml).toBe(conversionUpdateMessages.registerSuccessMessage);
+        expect(underTest.registerSuccessPopupConfiguration.messageWithInnerHtml).toBe(bonusUpdateMessages.registerSuccessMessage);
         expect(underTest.isShowRegisterSuccessPopup).toBeTruthy();
     });
 
@@ -278,5 +273,20 @@ describe('RegisterCsvComponent', () => {
         expect(underTest.isShowRegisterFailPopup).toBeTruthy();
         expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('updateFailMessage', message);
         expect(underTest.registerFailPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
+    });
+
+    it('Method onFileChange SHOULD return correct data WHEN file type is CSV', () => {
+        // given
+        const mockFile = new File([''], 'filename', {type: 'text/csv'});
+        underTest.files = [mockFile];
+        const mockReader: FileReader = jasmine.createSpyObj('FileReader', ['readAsText', 'onloadend']);
+        spyOn(window as any, 'FileReader').and.returnValue(mockReader);
+
+        // when
+        underTest.onFileChange(underTest.files);
+
+        // then
+        expect((window as any).FileReader).toHaveBeenCalled();
+        expect(mockReader.readAsText).toHaveBeenCalledWith(mockFile);
     });
 });

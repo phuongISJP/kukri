@@ -2,7 +2,7 @@ import {Component} from '@angular/core';
 import {BaseBonusComponent} from '../../base-bonus.component';
 import {
     bonusLocalizationMessages,
-    BonusService,
+    BonusService, bonusUpdateMessages,
     conversionLocalizationMessages,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
@@ -31,8 +31,10 @@ import {env} from '../../../../../environments/environment';
 export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusCsvConditions> {
     conditions = new RegisterFixedBonusCsvConditions();
     isFailed: boolean = false;
-    alertSwitch : boolean = false;
-    errorMessages : string;
+    alertSwitch: boolean = false;
+    errorMessages: string;
+    files: File[] = [];
+
     constructor(
         public bonusService: BonusService,
         public fileService: FileService,
@@ -70,7 +72,7 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
         if (isConfirmed) {
             this.isShowRegisterConfirmPopup = false;
             this.bonusService.registerFixedBonus(this.conditions).subscribe(
-                (response: any) => {
+                success => {
                     this.setRegisterSuccessPopupConfiguration();
                     this.files = [];
                 },
@@ -168,7 +170,7 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
         this.registerSuccessPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.registerSuccessPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
         this.registerSuccessPopupConfiguration.isActionConfirmationButtonLeft = false;
-        this.registerSuccessPopupConfiguration.messageWithInnerHtml = conversionUpdateMessages.registerSuccessMessage;
+        this.registerSuccessPopupConfiguration.messageWithInnerHtml = bonusUpdateMessages.registerSuccessMessage;
         this.isShowRegisterSuccessPopup = true;
     };
 

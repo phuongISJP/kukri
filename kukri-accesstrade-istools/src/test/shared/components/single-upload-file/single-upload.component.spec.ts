@@ -61,6 +61,7 @@ describe('SingleUploadComponent Test', () => {
         spyOn(underTest.onFileUpload, 'emit').and.returnValue(of(files));
         spyOn(underTest, 'onFileChange').and.returnValue(of(files));
         spyOn(underTest, 'handleBrowseFile').and.stub();
+
         //when
         underTest.saveFiles(files);
 

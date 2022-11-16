@@ -1,3 +1,3 @@
 export class RegisterFixedBonusCsvConditions {
-    uploadedFile: File;
+    public uploadedFile: File;
 }
