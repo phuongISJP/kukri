@@ -84,4 +84,8 @@ export class SingleUploadComponent {
         }
         return newText;
     }
+
+    clearFile() {
+        this.onFileUpload.emit([]);
+    }
 }
