@@ -50,6 +50,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isInfluencerPublisher: boolean = false;
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
+    isSingleSignOn: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -81,6 +82,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.setReferralMenu();
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
+        this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
         this.setInfluencerPublisher();
     }
 
@@ -240,8 +242,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     generateToken(): string {
         const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || "";
         const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || "";
+        const isUserSingleSignIn = true;
         return encodeURIComponent( this.cryptoService.encryptAES256(
-            `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}`,
+            `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
             this.aes256SingleSignOnKey,
             this.aes256SingleSignOnIV ) );
     }
