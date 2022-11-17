@@ -32,5 +32,6 @@ export module env {
         'SG' : true,
         'TH' : false,
         'VN' : false
-    }
+    };
+    export const publisherDashboardUrl = "https://localhost:4200";
 }

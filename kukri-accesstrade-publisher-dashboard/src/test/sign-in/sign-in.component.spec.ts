@@ -54,6 +54,9 @@ export class MockLocalStorageService {
     getStringItem( key: string ): string | null {
         return null;
     }
+
+    setBooleanItem( key: string, value: boolean ): void {
+    }
 }
 
 describe( 'SignInComponent Test', () => {
@@ -107,6 +110,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo').and.stub();
         spyOn( underTest, 'setCurrentSite').and.stub();
+        spyOn( underTest, 'saveSingleSignOn').and.stub();
         spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
 
         // when
@@ -116,6 +120,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockAuthService.signIn ).toHaveBeenCalledWith(underTest.account.name, underTest.account.password, correlationId);
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.setCurrentSite ).toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
         expect(underTest.isAccountAuthFailed).toBeFalsy();
         expect( underTest.isSystemError ).toBeFalsy();
         expect(underTest.isLoading).toBeFalsy();
@@ -131,6 +136,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( responseMock ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( underTest, 'saveSingleSignOn').and.stub();
 
         // when
         underTest.signIn();
@@ -139,6 +145,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockAuthService.signIn ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
         expect( underTest.isAccountAuthFailed ).toBeTruthy();
         expect( underTest.isSystemError ).toBeFalsy();
         expect( underTest.isLoading ).toBeFalsy();
@@ -154,6 +161,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.throw( responseMock ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'setCurrentSite' ).and.stub();
+        spyOn( underTest, 'saveSingleSignOn').and.stub();
 
         // when
         underTest.signIn();
@@ -162,6 +170,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockAuthService.signIn ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
         expect( underTest.isAccountAuthFailed ).toBeFalsy();
         expect( underTest.isSystemError).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
