@@ -34,5 +34,11 @@ export module env {
         'TH' : false,
         'VN' : false
     };
-    export const publisherDashboardUrl = "https://localhost:4200";
+    export const publisherDashboardUrl = {
+        'ID': "https://publisher.accesstrade.co.id/#/sign-in/super-sign-in?token=",
+        'MY': "https://publisher.accesstrade.global/#/sign-in/super-sign-in?token=",
+        'SG': "https://publisher.accesstrade.global/#/sign-in/super-sign-in?token=",
+        'TH': "https://publisher.accesstrade.in.th/#/sign-in/super-sign-in?token=",
+        'VN': "https://publisher.accesstrade.vn/#/sign-in/super-sign-in?token="
+    };
 }

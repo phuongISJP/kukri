@@ -145,6 +145,7 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "Copy Invitation URL",
 	"Show more" : "Show more",
-	"Show less" : "Show less"
+	"Show less" : "Show less",
+	"Sign in to Publisher Pro Dashboard":"Sign in to Publisher Pro Dashboard"
 
 }
