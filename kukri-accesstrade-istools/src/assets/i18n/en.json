@@ -148,5 +148,11 @@
 
   "NOT_GENERATED": "NOT GENERATED",
   "GENERATED": "GENERATED",
-  "IS_PROCESSING": "PROCESSING"
+  "IS_PROCESSING": "PROCESSING",
+
+  "__BONUS__" : "__BOUNUS__",
+  "registerFixedBonusConfirmMessageCsv" : "Number of Fixed Bonus: {{conversionCount}} <br> A notification will be sent to your email address {{email}} after all fixed bonus were inserted.<br><br>Are you sure you'd like to register the fixed bonus?",
+  "Register Fixed Bonus CSV": "Register Fixed Bonus CSV",
+  "invalidFileFormat" : "Invalid file format. Please upload a CSV file."
+
 }
