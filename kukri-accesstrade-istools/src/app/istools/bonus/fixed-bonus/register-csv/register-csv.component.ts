@@ -17,7 +17,7 @@ import {
     LocalizationService,
     MomentService,
     PermissionService,
-    RegisterFixedBonusCsvConditions,
+    RegisterFixedBonusCsvConditions, SingleUploadComponent,
     StaffAccountService
 } from '../../../../shared';
 import {env} from '../../../../../environments/environment';
@@ -34,7 +34,7 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
     alertSwitch: boolean = false;
     errorMessages: string;
     files: File[] = [];
-
+    singleUploadComponent: SingleUploadComponent;
     constructor(
         public bonusService: BonusService,
         public fileService: FileService,

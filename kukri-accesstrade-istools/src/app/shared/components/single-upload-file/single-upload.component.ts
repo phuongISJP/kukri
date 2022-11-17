@@ -72,6 +72,7 @@ export class SingleUploadComponent {
 
     handleBrowseFile(event) {
         event.preventDefault();
+        this.uploadFileInput.nativeElement.value = '';
         this.uploadFileInput.nativeElement.click();
     }
 
@@ -83,9 +84,5 @@ export class SingleUploadComponent {
             newText = `${first}....${last3}`;
         }
         return newText;
-    }
-
-    clearFile() {
-        this.onFileUpload.emit([]);
     }
 }

@@ -36,7 +36,7 @@ describe('BonusService Test', () => {
     it('Method registerFixedBonus SHOULD send correct conditions WHEN called', () => {
         // given
         const url: string = '/v1/staff/bonus/fixed-bonus/register-csv';
-        const expected: boolean = true;
+        const expected: any = 'result';
         const file = createMockFile();
         const conditions = new RegisterFixedBonusCsvConditions();
         conditions.uploadedFile = file;

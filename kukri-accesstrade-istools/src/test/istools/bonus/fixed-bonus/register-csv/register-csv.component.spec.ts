@@ -69,7 +69,7 @@ describe('RegisterCsvComponent', () => {
         TestBed.configureTestingModule({
             providers: [
                 RegisterCsvComponent,
-                {provide: BonusService, userValue: mockBonusService},
+                {provide: BonusService, useValue: mockBonusService},
                 {provide: FileService, useValue: mockFileService},
                 {provide: CountryService, useValue: mockCountryService},
                 {provide: MomentService, useValue: mockMomentService},
@@ -111,7 +111,7 @@ describe('RegisterCsvComponent', () => {
 
     it('Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN isConfirmed is true and success register', () => {
         // given
-        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(of('update result'));
+        spyOn(mockBonusService, 'registerFixedBonus').withArgs(underTest.conditions).and.returnValue(of('update result'));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
         spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
 
@@ -129,7 +129,7 @@ describe('RegisterCsvComponent', () => {
 
     it('Method confirmRegisterProcess SHOULD call setRegisterFailPopupConfiguration method WHEN isConfirmed is true and error occurs', () => {
         // given
-        spyOn(mockBonusService, 'registerFixedBonus').and.returnValue(throwError('error'));
+        spyOn(mockBonusService, 'registerFixedBonus').withArgs(underTest.conditions).and.returnValue(throwError('error'));
         spyOn(underTest, 'setRegisterSuccessPopupConfiguration').and.stub();
         spyOn(underTest, 'setRegisterFailPopupConfiguration').and.stub();
 
