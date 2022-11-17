@@ -14,7 +14,9 @@ import {
     localStorageName,
     CryptoService,
     CountryService,
-    Country, LocalizationService
+    Country,
+    LocalizationService,
+    LocalStorageService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 
@@ -69,11 +71,17 @@ class MockLocalizationService {
         return;
     }
 }
+
 class MockDialog {
     open(): void {
         return;
     }
 }
+
+class MockLocalStorageService {
+    setBooleanItem( key: string, value: boolean ): void {}
+}
+
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter;
@@ -85,6 +93,7 @@ describe( 'SignInComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockLocalizationService = new MockLocalizationService();
     const mockDialog: MockDialog = new MockDialog();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
     const country1: Country = new Country( 'SG', 'Singapore' );
@@ -112,15 +121,16 @@ describe( 'SignInComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService, LocalStorageService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService );
+            jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService, localStorageService: LocalStorageService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService, localStorageService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
@@ -153,6 +163,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'completeSignInAction' ).and.stub();
         spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn();
@@ -167,6 +178,7 @@ describe( 'SignInComponent Test', () => {
         expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.completeSignInAction ).toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
@@ -179,6 +191,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn();
@@ -194,6 +207,7 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
         expect( underTest.redirectWithQueryParams ).toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
@@ -208,6 +222,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn();
@@ -223,7 +238,8 @@ describe( 'SignInComponent Test', () => {
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
-    } ) );
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
+    }) );
 
     it( 'Method signOut SHOULD remove user and not call social network sign-out method WHEN social network user is not sign-in', () => {
         // given

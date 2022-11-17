@@ -33,4 +33,5 @@ export module env {
         'TH' : false,
         'VN' : false
     }
+    export const publisherDashboardUrl = "http://localhost:4200";
 }

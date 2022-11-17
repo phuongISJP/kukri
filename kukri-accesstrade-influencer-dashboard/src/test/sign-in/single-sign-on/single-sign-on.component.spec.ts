@@ -160,10 +160,11 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method saveSingleSignOn SHOULD call correct method WHEN called', () => {
         // given
+        const isUserSingleSignIn = true;
         spyOn( mockLocalStorageService, 'setBooleanItem' ).and.stub();
 
         // when
-        underTest.saveSingleSignOn();
+        underTest.saveSingleSignOn(isUserSingleSignIn);
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, true );
