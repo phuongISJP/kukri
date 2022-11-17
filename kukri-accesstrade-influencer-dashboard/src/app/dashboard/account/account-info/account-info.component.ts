@@ -29,7 +29,7 @@ export class AccountInfoComponent extends BaseComponent {
     coursesLink: string = '';
     isSingleSignOn: boolean = false;
     isReferralAvailable: boolean = false;
-    publisherDashboarUrl: string = this.getPublisherDashboardUrl() + '/#/sign-in/super-sign-in?token='; 
+    publisherDashboarUrl: string = this.getPublisherDashboardUrl(); 
 
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
@@ -87,7 +87,7 @@ export class AccountInfoComponent extends BaseComponent {
     }
 
     getPublisherDashboardUrl() {
-        return env.publisherDashboardUrl;
+        return env.publisherDashboardUrl[localStorage.getItem( localStorageName.countryCode )];
     }
 
     generateToken( decryptedToken: string ): string {

@@ -33,5 +33,11 @@ export module env {
         'TH' : false,
         'VN' : false
     }
-    export const publisherDashboardUrl = "http://localhost:4200";
+    export const publisherDashboardUrl = {
+        'ID': "http://localhost:4200/#/sign-in/super-sign-in?token=",
+        'MY': "http://localhost:4200/#/sign-in/super-sign-in?token=",
+        'SG': "http://localhost:4200/#/sign-in/super-sign-in?token=",
+        'TH': "http://localhost:4200/#/sign-in/super-sign-in?token=",
+        'VN': "http://localhost:4200/#/sign-in/super-sign-in?token="
+    };
 }
