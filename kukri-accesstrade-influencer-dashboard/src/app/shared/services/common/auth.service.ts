@@ -84,8 +84,8 @@ export class AuthService {
     }
 
     /**
-     * Save user auth info.
-     * @param {string} User id.
+     * Save user auth information.
+     * @param {string} User ID.
      * @param {string} User password.
      * @param {string} correlationId for tracing log
      * @return {Observable<any>}
@@ -97,8 +97,8 @@ export class AuthService {
     }
 
     /**
-     * Get user auth info.
-     * @param {string} User id.
+     * Get user auth information.
+     * @param {string} User ID.
      * @param {string} User authorization.
      * @param {string} correlationId for tracing log
      * @return {Observable<any>}
