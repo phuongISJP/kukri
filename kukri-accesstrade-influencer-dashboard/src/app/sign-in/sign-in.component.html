@@ -47,6 +47,12 @@
                     <img src="assets/images/g-normal.png"
                       class="img-logo" alt=""> {{'Sign in with' | translate}} Google
                   </button>
+                  <button type="button" (click)="signInWithAccesstrade()"
+                    *ngIf="!isLoggedIn"
+                    class="btn btn-block btn-social btn-lg btn-sign-in">
+                    <img src="assets/images/new-AT-logo.jpg"
+                      class="img-logo" alt=""> {{'Sign in with' | translate}} ACCESSTRADE
+                  </button>
                   <button type="button" (click)="signOut()"
                     *ngIf="isLoggedIn"
                     class="btn btn-block btn-social btn-lg btn-sign-in">
