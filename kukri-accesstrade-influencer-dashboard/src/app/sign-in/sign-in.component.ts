@@ -119,6 +119,10 @@ export class SignInComponent extends BaseComponent implements OnInit {
         );
     }
 
+    signInWithAccesstrade() {
+        this.redirectWithQueryParams('/sign-in/accesstrade');
+    }
+
     redirectWithQueryParams( targetPath: string ) {
         this.router.navigate( [targetPath], {
             relativeTo: this.activatedRoute,

@@ -15,6 +15,9 @@
 	"and": "และ",
 	"Privacy Policy": "นโยบายความเป็นส่วนตัว",
 	"Your country": "ประเทศของคุณ",
+	"Forgot your password?": "ลืมรหัสผ่าน?",
+	"Sign in": "ลงชื่อเข้าใช้",
+	"Don't have an account?": "ยังไม่มีบัญชีผู้ใช้?",
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "การมีส่วนร่วม",
