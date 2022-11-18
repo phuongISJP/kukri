@@ -1,6 +1,7 @@
 import { fakeAsync, flush, flushMicrotasks, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService, GoogleLoginProvider, SocialUser } from 'angularx-social-login';
+import { stringify } from 'querystring';
 import { Observable } from 'rxjs';
 import {
     AuthService as AccessTradeAuthService, CryptoService, InfluencerUser, JwtService, LocalStorageService
@@ -44,7 +45,14 @@ class MockLocalStorageService {
 }
 
 class MockActivatedRoute {
-    queryParams = {
+    snapshot = {
+        queryParams : {
+            'utm_source': 'test11',
+            'utm_medium': 'test12',
+            'utm_content': 'test13',
+            'utm_campaign': 'test14',
+            'utm_term': 'test15'
+        }
     }
 }
 
@@ -437,6 +445,32 @@ describe('AccesstradeComponent Test', () => {
         expect(actual).toBeNull();
     });
 
+    it('Method forgetPassword SHOULD call open new window method WHEN called', () => {
+        // given
+        const url = 'https://url';
+        const countryCode = 'ID';
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
+        spyOn(underTest, 'getPublisherDashboardUrlBy').and.returnValue(url);
+        spyOn(underTest, 'openNewWindow').and.stub();
+
+        // when
+        underTest.forgetPassword();
+
+        // then
+        expect(underTest.openNewWindow).toHaveBeenCalledWith(url + '/#/sign-in/forgot-password');
+    });
+
+    it('Method getUtmParameters SHOULD get correct utm parameters WHEN called', () => {
+        // when
+        const actual = underTest.getUtmParameters();
+
+        // then
+        expect(actual.get('utm_source')).toEqual('test11');
+        expect(actual.get('utm_medium')).toEqual('test12');
+        expect(actual.get('utm_content')).toEqual('test13');
+        expect(actual.get('utm_campaign')).toEqual('test14');
+        expect(actual.get('utm_term')).toEqual('test15');
+    });
 
     afterEach(() => {
         TestBed.resetTestingModule();
