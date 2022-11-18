@@ -37,6 +37,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Click Referer': 'clickReferer',
     'Click URL': 'clickUrl',
     'Click User Agent': 'clickUserAgent',
+    'AT Bonus': 'atBonus',
     'Publisher Bonus': 'publisherBonus',
     'Publisher Agent Bonus': 'publisherAgentBonus',
     'Merchant Agent Bonus': 'merchantAgentBonus',
