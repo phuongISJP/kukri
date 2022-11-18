@@ -110,7 +110,7 @@ export class AuthService {
             'X-Correlation-ID': correlationId
         });
 
-        return this.http.get(this.apiService.getBaseApiUrl() + `/influencer-auth/${id}`, { headers: headers }).pipe(
+        return this.http.get(this.apiService.getBaseApiUrl() + `/influencer/auth/${id}`, { headers: headers }).pipe(
             map(this.saveAuthInfo),
             catchError(response => this.handleError(response, correlationId))
         );
