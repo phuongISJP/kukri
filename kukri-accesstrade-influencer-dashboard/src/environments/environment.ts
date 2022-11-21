@@ -8,5 +8,6 @@ export module env {
     export const superPointPageLink = '';
     export const inpageLink = "https://inpage.es/autologin.php?secret=";
     export const influencerDashboardUrl = "";
-    export const allowAccessInpageLinks = {}
+    export const allowAccessInpageLinks = {};
+    export const publisherDashboardUrls = {};
 }
