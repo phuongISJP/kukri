@@ -19,7 +19,7 @@ import {
     utmTerm
 } from '../shared/constants';
 import { InfluencerUser, Country } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService } from '../shared/services';
+import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService, LocalStorageService } from '../shared/services';
 import { take } from 'rxjs/operators';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import * as uuid from 'uuid';
@@ -50,7 +50,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private cryptoService: CryptoService,
         private countryService: CountryService,
         private dialog: MatDialog,
-        private localizationService: LocalizationService ) {
+        private localizationService: LocalizationService,
+        private localStorageService: LocalStorageService) {
         super();
     }
 
@@ -147,7 +148,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         } );
         this.accessTradeAuthService.signOut();
-        this.saveSingleSignOn();
     }
 
     createUser(): InfluencerUser {
@@ -274,6 +274,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     saveSingleSignOn() {
-        localStorage.setItem( localStorageName.isSingleSignOn, '' );
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }

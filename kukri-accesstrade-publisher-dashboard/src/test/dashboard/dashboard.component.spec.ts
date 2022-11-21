@@ -23,6 +23,10 @@ class MockLocalStorageService {
     getStringItem( key: string ): string | null {
         return '';
     }
+
+    getBooleanItem( key: string ): boolean {
+        return null ;
+    }
 }
 
 class MockSiteService {
@@ -94,7 +98,8 @@ describe( 'Test DashboardComponent: ', () => {
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockCryptoService = new MockCryptoService();
-    beforeEach( () => {
+    const isSingleSignOn = true;
+    beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
         };
@@ -166,6 +171,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
         spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue(isSingleSignOn );
 
         // when
         underTest.ngOnInit();
@@ -183,6 +189,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
         expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
+        expect( mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -198,6 +205,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
         spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue(isSingleSignOn );
 
         // when
         underTest.ngOnInit();
@@ -213,6 +221,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
         expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
+        expect( mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {

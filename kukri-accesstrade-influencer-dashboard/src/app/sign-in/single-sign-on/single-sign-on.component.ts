@@ -37,7 +37,7 @@ export class SingleSignOnComponent {
                     this.countryCode = response.countryCode;
                     this.saveCountryCode();
                     this.jwtService.loadAuthInfo();
-                    this.saveSingleSignOn();
+                    this.saveSingleSignOn(response.isUserSingleSignIn);
                     this.router.navigate( ['/dashboard'] );
                 },
                 error => {
@@ -61,7 +61,7 @@ export class SingleSignOnComponent {
         this.jwtService.setTimestampApiPath( this.countryCode );
     }
 
-    saveSingleSignOn() {
-        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, true );
+    saveSingleSignOn( isUserSingleSignIn: boolean ) {
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, isUserSingleSignIn );
     }
 }

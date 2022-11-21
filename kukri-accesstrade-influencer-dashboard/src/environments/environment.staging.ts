@@ -34,10 +34,10 @@ export module env {
         'VN' : false
     };
     export const publisherDashboardUrls = {
-        ID : 'https://publisher-staging.accesstrade.co.id',
-        MY : 'https://publisher-staging.accesstrade.co.id',
-        SG : 'https://publisher-staging.accesstrade.co.id',
-        TH : 'https://publisher-staging.accesstrade.in.th',
-        VN : 'https://publisher-staging.accesstrade.vn'
+        ID: 'https://publisher-staging.accesstrade.co.id',
+        MY: 'https://publisher-staging.accesstrade.co.id',
+        SG: 'https://publisher-staging.accesstrade.co.id',
+        TH: 'https://publisher-staging.accesstrade.in.th',
+        VN: 'https://publisher-staging.accesstrade.vn'
     };
 }

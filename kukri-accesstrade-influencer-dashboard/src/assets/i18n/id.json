@@ -147,5 +147,6 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "Salin URL Undangan",
 	"Show more" : "Lihat selengkapnya",
-	"Show less" : "Lihat lebih sedikit"
+	"Show less" : "Lihat lebih sedikit",
+	"Sign in to Publisher Pro Dashboard":"Masuk ke Dashboard Publisher Pro"
 }
