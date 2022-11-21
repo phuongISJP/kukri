@@ -87,7 +87,7 @@ export class AccountInfoComponent extends BaseComponent {
     }
 
     getPublisherDashboardUrl() {
-        return env.publisherDashboardUrl[localStorage.getItem( localStorageName.countryCode )];
+        return env.publisherDashboardUrls[localStorage.getItem( localStorageName.countryCode )] + `#/sign-in/super-sign-in?token=`;
     }
 
     generateToken( decryptedToken: string ): string {

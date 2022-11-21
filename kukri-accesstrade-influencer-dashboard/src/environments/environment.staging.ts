@@ -33,11 +33,11 @@ export module env {
         'TH' : false,
         'VN' : false
     };
-    export const publisherDashboardUrl = {
-            'ID': "https://publisher-staging.accesstrade.co.id/#/sign-in/super-sign-in?token=",
-            'MY': "https://publisher-staging.accesstrade.co.id/#/sign-in/super-sign-in?token=",
-            'SG': "https://publisher-staging.accesstrade.co.id/#/sign-in/super-sign-in?token=",
-            'TH': "https://publisher-staging.accesstrade.in.th/#/sign-in/super-sign-in?token=",
-            'VN': "https://publisher-staging.accesstrade.vn/#/sign-in/super-sign-in?token="
-        };
+    export const publisherDashboardUrls = {
+        ID: 'https://publisher-staging.accesstrade.co.id',
+        MY: 'https://publisher-staging.accesstrade.co.id',
+        SG: 'https://publisher-staging.accesstrade.co.id',
+        TH: 'https://publisher-staging.accesstrade.in.th',
+        VN: 'https://publisher-staging.accesstrade.vn'
+    };
 }

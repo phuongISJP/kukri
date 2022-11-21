@@ -52,6 +52,15 @@ class MockJwtService {
 class MockActivatedRoute {
     queryParams = {
     }
+    snapshot = {
+        queryParams : {
+            'utm_source': 'test11',
+            'utm_medium': 'test12',
+            'utm_content': 'test13',
+            'utm_campaign': 'test14',
+            'utm_term': 'test15'
+        }
+    }
 }
 
 class MockCryptoService {
@@ -497,6 +506,18 @@ describe( 'SignInComponent Test', () => {
 
         //then
         expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
+    } );
+
+    it( 'Method getUtmParameters SHOULD get correct utm parameters WHEN called', () => {
+        // when
+        const actual = underTest.getUtmParameters();
+
+        // then
+        expect( actual.get( 'utm_source' )).toEqual( 'test11' );
+        expect( actual.get( 'utm_medium' )).toEqual( 'test12' );
+        expect( actual.get( 'utm_content' )).toEqual( 'test13' );
+        expect( actual.get( 'utm_campaign' )).toEqual( 'test14' );
+        expect( actual.get( 'utm_term' )).toEqual( 'test15' );
     } );
 
     afterEach(() => {

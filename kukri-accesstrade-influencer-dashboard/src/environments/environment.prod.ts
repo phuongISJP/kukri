@@ -34,11 +34,11 @@ export module env {
         'TH' : false,
         'VN' : false
     };
-    export const publisherDashboardUrl = {
-        'ID': "https://publisher.accesstrade.global/#/sign-in/super-sign-in?token=",
-        'MY': "https://publisher.accesstrade.global/#/sign-in/super-sign-in?token=",
-        'SG': "https://publisher.accesstrade.global/#/sign-in/super-sign-in?token=",
-        'TH': "https://publisher.accesstrade.in.th/#/sign-in/super-sign-in?token=",
-        'VN': "https://publisher.accesstrade.vn/#/sign-in/super-sign-in?token="
+    export const publisherDashboardUrls = {
+        ID : 'https://publisher.accesstrade.co.id',
+        MY : 'https://pub.accesstrade.global',
+        SG : 'https://pub.accesstrade.global',
+        TH : 'https://publisher.accesstrade.in.th',
+        VN : 'https://publisher.accesstrade.vn' // can not use vn due to vn have their own dashboard
     };
 }
