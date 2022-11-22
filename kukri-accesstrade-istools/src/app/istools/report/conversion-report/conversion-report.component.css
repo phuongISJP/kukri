@@ -1,0 +1,5 @@
+.conversion-total-result {
+    flex-wrap: nowrap!important;
+    flex-direction: row;
+    display: flex;
+}
