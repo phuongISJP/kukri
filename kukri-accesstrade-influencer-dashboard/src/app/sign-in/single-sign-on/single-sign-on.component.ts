@@ -17,6 +17,8 @@ import {
 export class SingleSignOnComponent {
 
     countryCode: string = '';
+    private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
+    private aes256SingleSignOnIv: string = 'iv29V5ziYK3FlV1b';
 
     constructor(
         private activatedRoute: ActivatedRoute,
@@ -30,6 +32,9 @@ export class SingleSignOnComponent {
     ngOnInit() {
         const token = this.activatedRoute.snapshot.queryParams[ 'token' ];
         if(token){
+            const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
+            this.countryCode = splitToken[2];
+            this.saveCountryCode();
             this.accessTradeAuthService.validateToken(token)
             .subscribe(
                     response => {
