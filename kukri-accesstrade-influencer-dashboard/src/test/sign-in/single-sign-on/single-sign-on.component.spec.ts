@@ -8,7 +8,8 @@ import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
-    LocalStorageService
+    LocalStorageService,
+    LocalizationService
 } from '../../../app/shared/services';
 
 export class MockActivatedRoute {
@@ -44,6 +45,12 @@ export class MockLocalStorageService {
     setBooleanItem( key: string, value: boolean ): void { }
 }
 
+class MockLocalizationService {
+    setLanguage(): void {
+        return;
+    }
+}
+
 describe( 'SingleSignOnComponent Test', () => {
     let underTest: SingleSignOnComponent;
 
@@ -53,6 +60,7 @@ describe( 'SingleSignOnComponent Test', () => {
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockCryptoService = new MockCryptoService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockLocalizationService = new MockLocalizationService();
 
     const aes256SingleSignOnKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     const aes256SingleSignOnIv = 'iv29V5ziYK3FlV1b';
@@ -83,6 +91,7 @@ describe( 'SingleSignOnComponent Test', () => {
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
@@ -94,7 +103,8 @@ describe( 'SingleSignOnComponent Test', () => {
             AccessTradeAuthService,
             JwtService,
             CryptoService,
-            LocalStorageService
+            LocalStorageService,
+            LocalizationService
         ],
         (
             route: ActivatedRoute,
@@ -102,8 +112,9 @@ describe( 'SingleSignOnComponent Test', () => {
             accessTradeAuthService: AccessTradeAuthService,
             jwtService: JwtService,
             cryptoService: CryptoService,
-            localStorageService: LocalStorageService) => {
-            underTest = new SingleSignOnComponent( route, router, accessTradeAuthService, jwtService, cryptoService, localStorageService );
+            localStorageService: LocalStorageService,
+            localizationService : LocalizationService) => {
+            underTest = new SingleSignOnComponent( route, router, accessTradeAuthService, jwtService, cryptoService, localStorageService, localizationService );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN validateToken is success', () => {
@@ -115,6 +126,7 @@ describe( 'SingleSignOnComponent Test', () => {
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue(decryptedToken);
+        spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
