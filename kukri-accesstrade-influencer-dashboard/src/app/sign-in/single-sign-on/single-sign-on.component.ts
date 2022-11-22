@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component';
-import { localStorageName, socialNetworkType,} from '../../shared/constants';
+import { localStorageName, socialNetworkType, defaultLanguageByCountryCode} from '../../shared/constants';
 import { InfluencerUser } from '../../shared/models';
 import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
-    LocalStorageService
+    LocalStorageService,
+    LocalizationService
 } from '../../shared/services';
 
 @Component( {
@@ -26,7 +27,8 @@ export class SingleSignOnComponent {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private cryptoService: CryptoService,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private localizationService: LocalizationService) {
     }
 
     ngOnInit() {
@@ -41,6 +43,7 @@ export class SingleSignOnComponent {
                     this.accessTradeAuthService.saveAuthInfo( response );
                     this.countryCode = response.countryCode;
                     this.saveCountryCode();
+                    this.setLanguageByCountryCode( this.countryCode.toLowerCase() );
                     this.jwtService.loadAuthInfo();
                     this.saveSingleSignOn(response.isUserSingleSignIn);
                     this.router.navigate( ['/dashboard'] );
@@ -68,5 +71,9 @@ export class SingleSignOnComponent {
 
     saveSingleSignOn( isUserSingleSignIn: boolean ) {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, isUserSingleSignIn );
+    }
+
+    setLanguageByCountryCode( countryCode: string ) {
+        this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
     }
 }
