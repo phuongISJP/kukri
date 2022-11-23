@@ -87,21 +87,48 @@
     padding: 10px;
 }
 
-.btn-sign-in {
-    text-align: center !important;
-    color:#757575;
-    border: 5px;
-    background-color:#ffff;
-    width: auto !important;
-    display: unset !important;
-}
-.btn-sign-in:hover {
-    background-color: #F2F2F2 !important;
-    color:#757575;
-}
-
 .img-logo {
     margin-top: -3px;
+}
+
+.login-panel .login-button .btn-sign-in {
+    background: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+    border-radius: 20px;
+    height: 44px;
+    padding: 2px 0;
+}
+.login-panel .login-button .btn-sign-in:hover {
+    background: #F2F2F2;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+    border-radius: 20px;
+    height: 44px;
+    padding: 2px 0;
+}
+.login-panel .login-button .btn-sign-in {
+    display: flex;
+    justify-content: center;
+}
+.login-panel .login-button .btn-sign-in .child-btn-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 2px 0;
+}
+.login-panel .login-button .btn-sign-in .child-btn-container span {
+    font-family: 'Lato', serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 28px;
+    color: #212529;
+}
+.login-panel .login-button .btn-sign-in .child-btn-container .img-logo {
+    object-fit: contain;
+    height: 36px;
+    width: auto;
+    padding: 8px;
 }
 
 @media (max-width: 991px) {

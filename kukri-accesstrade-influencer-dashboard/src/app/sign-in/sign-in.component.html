@@ -17,7 +17,7 @@
   <div class="page-wrapper">
     <div class="authentication-box">
       <div class="container">
-        <div class="row">
+        <div class="row login-panel">
           <div class="col-md-5 p-0 card-left">
             <div class="card bg-primary">
               <img [src]="photoUrl" />
@@ -46,31 +46,36 @@
                 </ng-container>
                 <div class="login-button">
                   <button type="button" (click)="signIn()"
-                    *ngIf="!isLoggedIn"
-                    class="btn btn-block btn-social btn-lg btn-sign-in">
-                    <img src="assets/images/g-normal.png"
-                      class="img-logo" alt=""> {{'Sign in with' | translate}} Google
+                          *ngIf="!isLoggedIn"
+                          class="btn btn-block btn-social btn-lg btn-sign-in">
+                    <div class="child-btn-container">
+                      <img src="assets/images/google-icon.svg" class="img-logo" alt="">
+                      <span>{{'Sign in with' | translate}} Google</span>
+                    </div>
                   </button>
                   <button type="button" (click)="signInWithAccesstrade()"
-                    *ngIf="!isLoggedIn"
-                    class="btn btn-block btn-social btn-lg btn-sign-in">
-                    <img src="assets/images/new-AT-logo.jpg"
-                      class="img-logo" alt=""> {{'Sign in with' | translate}} ACCESSTRADE
+                          *ngIf="!isLoggedIn"
+                          class="btn btn-block btn-social btn-lg btn-sign-in">
+                    <div class="child-btn-container">
+                      <img src="assets/images/ATLogo.svg" class="img-logo" alt="">
+                      <span> {{'Sign in with' | translate}} ACCESSTRADE</span>
+                    </div>
                   </button>
                   <button type="button" (click)="signOut()"
-                    *ngIf="isLoggedIn"
-                    class="btn btn-block btn-social btn-lg btn-sign-in">
-                    <img src="assets/images/g-normal.png"
-                      class="img-logo" alt=""> Sign out from
-                    Google
+                          *ngIf="isLoggedIn"
+                          class="btn btn-block btn-social btn-lg btn-sign-in">
+                    <div class="child-btn-container">
+                      <img src="assets/images/google-icon.svg" class="img-logo" alt="">
+                      <span>Sign out from Google</span>
+                    </div>
                   </button>
                 </div>
                 <div class="doc-container">
-                  <span> {{'By continuing, you agree to our' | translate}} <br />
+                  <span> {{'By continuing, you agree to our' | translate}} <br/>
                     <a class="doc-downloader" [href]="termsOfServiceUrl"
-                    target="blank">{{'Terms of Service' | translate}}</a> {{'and' | translate}} <a
-                    class="doc-downloader" [href]="privacyPolicyUrl"
-                    target="blank">{{'Privacy Policy' | translate}}</a>
+                       target="blank">{{'Terms of Service' | translate}}</a> {{'and' | translate}} <a
+                            class="doc-downloader" [href]="privacyPolicyUrl"
+                            target="blank">{{'Privacy Policy' | translate}}</a>
                   </span>
                 </div>
                 <div class="footer"></div>
