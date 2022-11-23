@@ -60,13 +60,27 @@
 
 .backend-template .doc-downloader {
     text-decoration: underline;
-    color: #909090;
+    color: #ef6507;
 }
 
 .footer {
-    margin-top: 30px;
     text-align: center;
     color: #ff8084;
+    padding-bottom: 20px;
+}
+.footer p {
+    line-height: 24px;
+    margin-bottom: 0;
+    font-family: 'Roboto', serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    text-align: center;
+    color: #212529;
+}
+
+.footer p>span {
+    color: #ef6507;
 }
 
 .backend-template .bg-primary {

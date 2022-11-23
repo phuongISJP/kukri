@@ -1,89 +1,92 @@
 <div class="backend-template">
-  <header id="sticky" class="sticky">
-    <div class="top-header">
-      <div class="container">
-        <div class="row">
-          <div
-            class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
-            <a herf="#"> <img
-              src="assets/images/accesstrade_logo.png"
-              class="img-fluid logo" alt="">
-            </a>
-          </div>
+    <header id="sticky" class="sticky">
+        <div class="top-header">
+            <div class="container">
+                <div class="row">
+                    <div
+                            class="col-md-2 col-sm-12 text-center text-md-left top-search-sm">
+                        <a herf="#"> <img
+                                src="assets/images/accesstrade_logo.png"
+                                class="img-fluid logo" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-    </div>
-  </header>
-  <div class="page-wrapper">
-    <div class="authentication-box">
-      <div class="container">
-        <div class="row login-panel">
-          <div class="col-md-5 p-0 card-left">
-            <div class="card bg-primary">
-              <img [src]="photoUrl" />
-              <div class="single-item">
-                <div>
-                  <h3>
-                    {{'Welcome to' | translate}} <br />ACCESSTRADE<br />Influencers
-                  </h3>
-                </div>
-              </div>
-            </div>
-            <div *ngIf="shouldShowCountrySelection">
-              <button mat-button (click)="openDialog()"
-                class="btn btn-block text-muted">
-                <img src="assets/images/map.png" class="img-logo" alt="">
-                {{selectedCountry.name}}
-              </button>
-            </div>
-          </div>
-          <div class="col-md-5 p-2">
-            <div class="tab2-card">
-              <div>
-                <ng-container>
-                  <alert *ngIf="isNotActivated" [alertClassName]="'alert-danger border-radius-5 mb-0'"
-                      messages="{{'Please verify your account by clicking the activation link in the email we sent to your email address. We also recommend you to check your spam folder if the email can not be found in your inbox.' | translate}}"></alert>
-                </ng-container>
-                <div class="login-button">
-                  <button type="button" (click)="signIn()"
-                          *ngIf="!isLoggedIn"
-                          class="btn btn-block btn-social btn-lg btn-sign-in">
-                    <div class="child-btn-container">
-                      <img src="assets/images/google-icon.svg" class="img-logo" alt="">
-                      <span>{{'Sign in with' | translate}} Google</span>
+    </header>
+    <div class="page-wrapper">
+        <div class="authentication-box">
+            <div class="container">
+                <div class="row login-panel">
+                    <div class="col-md-5 p-0 card-left">
+                        <div class="card bg-primary">
+                            <img [src]="photoUrl"/>
+                            <div class="single-item">
+                                <div>
+                                    <h3>
+                                        {{'Welcome to' | translate}} <br/>ACCESSTRADE<br/>Influencers
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div *ngIf="shouldShowCountrySelection">
+                            <button mat-button (click)="openDialog()"
+                                    class="btn btn-block text-muted">
+                                <img src="assets/images/map.png" class="img-logo" alt="">
+                                {{selectedCountry.name}}
+                            </button>
+                        </div>
                     </div>
-                  </button>
-                  <button type="button" (click)="signInWithAccesstrade()"
-                          *ngIf="!isLoggedIn"
-                          class="btn btn-block btn-social btn-lg btn-sign-in">
-                    <div class="child-btn-container">
-                      <img src="assets/images/ATLogo.svg" class="img-logo" alt="">
-                      <span> {{'Sign in with' | translate}} ACCESSTRADE</span>
-                    </div>
-                  </button>
-                  <button type="button" (click)="signOut()"
-                          *ngIf="isLoggedIn"
-                          class="btn btn-block btn-social btn-lg btn-sign-in">
-                    <div class="child-btn-container">
-                      <img src="assets/images/google-icon.svg" class="img-logo" alt="">
-                      <span>Sign out from Google</span>
-                    </div>
-                  </button>
-                </div>
-                <div class="doc-container">
+                    <div class="col-md-5 p-2">
+                        <div class="tab2-card">
+                            <div>
+                                <ng-container>
+                                    <alert *ngIf="isNotActivated" [alertClassName]="'alert-danger border-radius-5 mb-0'"
+                                           messages="{{'Please verify your account by clicking the activation link in the email we sent to your email address. We also recommend you to check your spam folder if the email can not be found in your inbox.' | translate}}"></alert>
+                                </ng-container>
+                                <div class="login-button">
+                                    <button type="button" (click)="signIn()"
+                                            *ngIf="!isLoggedIn"
+                                            class="btn btn-block btn-social btn-lg btn-sign-in">
+                                        <div class="child-btn-container">
+                                            <img src="assets/images/google-icon.svg" class="img-logo" alt="">
+                                            <span>{{'Sign in with' | translate}} Google</span>
+                                        </div>
+                                    </button>
+                                    <button type="button" (click)="signInWithAccesstrade()"
+                                            *ngIf="!isLoggedIn"
+                                            class="btn btn-block btn-social btn-lg btn-sign-in">
+                                        <div class="child-btn-container">
+                                            <img src="assets/images/ATLogo.svg" class="img-logo" alt="">
+                                            <span> {{'Sign in with' | translate}} ACCESSTRADE</span>
+                                        </div>
+                                    </button>
+                                    <button type="button" (click)="signOut()"
+                                            *ngIf="isLoggedIn"
+                                            class="btn btn-block btn-social btn-lg btn-sign-in">
+                                        <div class="child-btn-container">
+                                            <img src="assets/images/google-icon.svg" class="img-logo" alt="">
+                                            <span>Sign out from Google</span>
+                                        </div>
+                                    </button>
+                                </div>
+                                <div class="doc-container">
                   <span> {{'By continuing, you agree to our' | translate}} <br/>
                     <a class="doc-downloader" [href]="termsOfServiceUrl"
                        target="blank">{{'Terms of Service' | translate}}</a> {{'and' | translate}} <a
-                            class="doc-downloader" [href]="privacyPolicyUrl"
-                            target="blank">{{'Privacy Policy' | translate}}</a>
+                              class="doc-downloader" [href]="privacyPolicyUrl"
+                              target="blank">{{'Privacy Policy' | translate}}</a>
                   </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="footer"></div>
-              </div>
             </div>
-          </div>
         </div>
-      </div>
     </div>
-  </div>
+    <div class="footer">
+        <p>Powered by <span>@ 2022 ACCESSTRADE</span></p>
+        <p>A product of <span>Interspace Co., Ltd.</span> All rights reserved</p>
+    </div>
 </div>

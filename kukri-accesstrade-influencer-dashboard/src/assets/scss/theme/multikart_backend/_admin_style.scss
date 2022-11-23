@@ -422,12 +422,15 @@
 	}
 	.authentication-box {
 		min-width: 100vw;
-		min-height: 100vh;
+		min-height: 85vh;
 		width: auto;
 		height: auto;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		@media screen and (max-width: 767px) {
+			min-height: 80vh;
+		}
 		.back-btn {
 		  svg {
 			position: absolute;
