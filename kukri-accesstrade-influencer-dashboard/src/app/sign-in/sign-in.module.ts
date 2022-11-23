@@ -1,3 +1,4 @@
+import { AlertModule } from 'src/app/shared/modules';
 import { NgModule } from '@angular/core';
 
 import { SignInComponent } from './sign-in.component';
@@ -21,7 +22,8 @@ import { AccessTradeModule } from './accesstrade/accesstrade.module';
         RouterModule,
         SingleSignOnModule,
         SocialLoginModule,
-        AccessTradeModule
+        AccessTradeModule,
+        AlertModule
     ],
     providers: [
         {
