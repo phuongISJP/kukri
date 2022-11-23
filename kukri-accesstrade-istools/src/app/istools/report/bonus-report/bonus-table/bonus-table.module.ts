@@ -2,7 +2,7 @@ import {NgModule} from '@angular/core';
 import {BonusTableComponent} from './bonus-table.component';
 import {TranslateModule} from '@ngx-translate/core';
 import {CommonModule} from '@angular/common';
-import {PaginationModule, PopupModule} from '../../../../shared';
+import { PaginationModule, PopupModule} from "../../../../shared";
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatIconModule} from '@angular/material/icon';
 import {MatButtonModule} from '@angular/material/button';

@@ -9,10 +9,10 @@
     </div>
     <div class="right-action-group">
         <button mat-stroked-button class="download-btn-container"
-                (click)="bonusProps.exportBonusReport('csv')">{{'CSV' | translate}}</button>
+                (click)="exportBonusReport('csv')">{{'CSV' | translate}}</button>
         <button mat-stroked-button class="download-btn-container"
-                (click)="bonusProps.exportBonusReport('xlsx')">{{'Excel' | translate}}</button>
-        <mat-select class="page-limit-select" [(value)]="bonusProps.currentPageSize" (selectionChange)="pageSizesChanged($event)">
+                (click)="exportBonusReport('xlsx')">{{'Excel' | translate}}</button>
+        <mat-select class="page-limit-select" [(value)]="currentPageSize" (selectionChange)="pageSizesChanged($event)">
             <mat-option *ngFor="let pageSize of pageSizes" [value]="pageSize">{{pageSize}}</mat-option>
         </mat-select>
     </div>
@@ -35,9 +35,16 @@
                 <button *ngIf="isFixedBonus && bonusProps.selectedStatusLabels.length > 1" mat-button
                         [matMenuTriggerFor]="status">{{ "Status" | translate}}
                     <mat-menu #status="matMenu">
-                        <button mat-menu-item
-                                (click)="onSelectStatus(status)"
-                                *ngFor="let status of bonusProps.selectedStatusLabels">{{ transformTextToTitleCase(status) | translate}}</button>
+                        <label mat-menu-item *ngFor="let status of bonusProps.selectedStatusLabels">
+                            <mat-checkbox
+                                    color="primary"
+                                    (click)="$event.stopPropagation(); setDataByStatus()"
+                                    (change)="$event ? toggleSelectStatus(status, $event) : null"
+                                    [checked]="existsLabel(status)"
+                            >
+                                {{ fn.transformTextToTitleCase( status ) | translate}}
+                            </mat-checkbox>
+                        </label>
                     </mat-menu>
                     <i class="fa fa-chevron-down"></i>
                 </button>
@@ -56,26 +63,26 @@
         </tr>
         </thead>
         <tbody>
-        <tr *ngFor="let item of bonusProps.currentPageData">
+        <tr *ngFor="let item of currentPageData">
             <td *ngIf="isFixedBonus" class="mat-checkbox">
                 <mat-checkbox color="primary"
                               (click)="$event.stopPropagation()"
                               (change)="$event ? toggleCheckbox(item, $event) : null"
-                              [checked]="exists(item)"
+                              [checked]="existsItems(item)"
                 ></mat-checkbox>
             </td>
             <td class="text-left"><span
-                    [class]="'status__' + item.status.toLocaleLowerCase()">{{transformTextToTitleCase(item.status)}}</span>
+                    [class]="'status__' + item.status.toLocaleLowerCase()">{{fn.transformTextToTitleCase( item.status )}}</span>
             </td>
             <td class="text-left">{{item.id}}</td>
             <td class="text-left">{{item.campaignId}}</td>
-            <td class="text-left">{{formatToLongDate(item.created_on)}}</td>
-            <td class="text-left">{{item.publisher_bonus}}</td>
-            <td class="text-left">{{item.at_bonus}}</td>
-            <td class="text-left">{{item.publisher_agent_bonus}}</td>
-            <td class="text-left">{{item.merchant_agent_bonus}}</td>
+            <td class="text-left">{{item.confirmationTime}}</td>
+            <td class="text-left">{{item.publisherBonus}}</td>
+            <td class="text-left">{{item.atBonus}}</td>
+            <td class="text-left">{{item.publisherAgentBonus}}</td>
+            <td class="text-left">{{item.merchantAgentBonus}}</td>
             <td class="text-left">{{item.siteId}}</td>
-            <td class="text-left">{{item.bonus_setting_id}}</td>
+            <td class="text-left">{{item.bonusSettingId}}</td>
             <td *ngIf="isFixedBonus" class="text-left">
                 <button (click)="openMapping(item.id)">{{"View" | translate}}</button>
             </td>
@@ -84,17 +91,25 @@
     </table>
 </div>
 <div class="pagination-group">
-    <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}} entries</div>
+    <div *ngIf="currentPageData.length>0" class="total-entries-text">Showing {{fromItem}} to {{toItem}}
+        of {{totalItems}} entries
+    </div>
+    <i *ngIf="currentPageData.length==0"
+         class="mt15 total-entries-text">{{ 'All statuses are unchecked' | translate }}</i>
     <div>
         <ng-pagination [totalItems]="totalItems"
-                       [maxSize]="bonusProps.currentPageSize"
+                       [maxSize]="currentPageSize"
                        (pageChanged)="pageChanged($event)"
                        first-text="{{'First' | translate}}"
                        last-text="{{'Last' | translate}}">
         </ng-pagination>
     </div>
 </div>
-<at-popup [popupConfiguration]="multiUpdateStatusConfirmPopupConfiguration" (confirmPopup)="confirmUpdateProcess($event)" [isVisible]="isShowUpdateConfirmPopup"></at-popup>
-<at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></at-popup>
-<at-popup [popupConfiguration]="multiUpdateStatusSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowUpdateSuccessPopup"></at-popup>
-<at-popup [popupConfiguration]="multiUpdateStatusFailPopupConfiguration" (confirmPopup)="closeFailPopup()" [isVisible]="isShowUpdateFailPopup"></at-popup>
+<at-popup [popupConfiguration]="multiUpdateStatusConfirmPopupConfiguration"
+          (confirmPopup)="confirmUpdateProcess($event)" [isVisible]="isShowUpdateConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()"
+          [isVisible]="isShowEmailCheckPopup"></at-popup>
+<at-popup [popupConfiguration]="multiUpdateStatusSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()"
+          [isVisible]="isShowUpdateSuccessPopup"></at-popup>
+<at-popup [popupConfiguration]="multiUpdateStatusFailPopupConfiguration" (confirmPopup)="closeFailPopup()"
+          [isVisible]="isShowUpdateFailPopup"></at-popup>
