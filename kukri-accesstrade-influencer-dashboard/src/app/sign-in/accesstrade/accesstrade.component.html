@@ -25,7 +25,6 @@
                                     <alert *ngIf="isNotActivated" [alertClassName]="'alert-danger border-radius-5 mb-0'"
                                         messages="{{'Please verify your account by clicking the activation link in the email we sent to your email address. We also recommend you to check your spam folder if the email can not be found in your inbox.' | translate}}"></alert>
                                 </ng-container>
-                                <!-- <div *ngIf="isSystemError" class="alert alert-danger">{{"Internal server error" | translate}} [{{systemErrorTime}}] [{{correlationId}}]. {{"Please contact our system administrator" | translate}}</div> -->
                                 <label class="control-label medium padding-top-16" >{{"Email" | translate}}</label>
                                 <input type="text" class="form-control" name="name" [(ngModel)]="account.name" required>
                                 <label class="control-label medium padding-top-30" >{{"Password" | translate}}</label>

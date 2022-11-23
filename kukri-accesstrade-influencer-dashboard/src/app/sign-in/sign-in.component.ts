@@ -23,6 +23,7 @@ import { AuthService as AccessTradeAuthService, JwtService, CryptoService, Count
 import { take } from 'rxjs/operators';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import * as uuid from 'uuid';
+import { ResponseStatusCodes } from '../shared/constants/response';
 
 @Component( {
     selector: 'app-login',
@@ -42,6 +43,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
+    isNotActivated: boolean = false;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
@@ -89,6 +91,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     signIn() {
+        this.isNotActivated = false;
         const correlationId = this.getCorrelationId();
         this.showLoader();
         this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then(( socialUser: SocialUser ) => {
@@ -102,7 +105,10 @@ export class SignInComponent extends BaseComponent implements OnInit {
                         this.saveSingleSignOn();
                         this.completeSignInAction ();
                     },
-                    error => {
+                    (error: Response) => {
+                        if (error.status == ResponseStatusCodes.badRequest) {
+                            this.isNotActivated = true;
+                        }
                         this.hideLoader();
                         this.isLoggedIn = false;
                         this.socialUser = null;
