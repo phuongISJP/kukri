@@ -803,12 +803,14 @@ describe( 'SignUpComponent Test', () => {
         const password = 'password';
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Observable.of( "" ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn( accountName, password );
 
         // then
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard'] );
     });
 

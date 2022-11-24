@@ -12,6 +12,9 @@
 	"Terms of Service": "Terms of Service",
 	"and": "and",
 	"Privacy Policy": "Privacy Policy",
+	"Forgot your password?": "Forgot your password?",
+	"Sign in": "Sign in",
+	"Don't have an account?": "Don't have an account?",
 
 	"__HOME__": "home.component.html",
 	"Search products, brands" : "Search products, brands",
@@ -145,6 +148,7 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "Copy Invitation URL",
 	"Show more" : "Show more",
-	"Show less" : "Show less"
+	"Show less" : "Show less",
+	"Sign in to Publisher Pro Dashboard":"Sign in to Publisher Pro Dashboard"
 
 }

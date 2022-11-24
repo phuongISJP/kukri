@@ -14,11 +14,19 @@ import {
     ReferralService,
     SiteService
 } from "../../app/shared/services";
+import { localStorageName } from "../../app/shared/constants";
 
 class MockAuthService {
 }
 
 class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return '';
+    }
+
+    getBooleanItem( key: string ): boolean {
+        return null ;
+    }
 }
 
 class MockSiteService {
@@ -72,7 +80,10 @@ class MockCountryService {
     getPublisherCountryCode() {}
 }
 
-class mockCryptoService{
+class MockCryptoService{
+    encryptAES256( message: string, key: string, iv: string ): string {
+        return null;
+    }
 }
 
 describe( 'Test DashboardComponent: ', () => {
@@ -86,7 +97,9 @@ describe( 'Test DashboardComponent: ', () => {
     const mockReferralService: MockReferralService = new MockReferralService();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockCountryService: MockCountryService = new MockCountryService();
-    beforeEach( () => {
+    const mockCryptoService = new MockCryptoService();
+    const isSingleSignOn = true;
+    beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
         };
@@ -158,6 +171,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
         spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue(isSingleSignOn );
 
         // when
         underTest.ngOnInit();
@@ -175,6 +189,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
         expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
+        expect( mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -190,6 +205,7 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
         spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
+        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue(isSingleSignOn );
 
         // when
         underTest.ngOnInit();
@@ -205,6 +221,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
         expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
+        expect( mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -458,18 +475,33 @@ describe( 'Test DashboardComponent: ', () => {
 
     it( 'Method generateInfluencerLinkUrl SHOULD return correct influencer link Url WHEN called', () => {
         // given
-        const socialNetworkAccountId:string = '1234567890';
         underTest.publisherCountryCode = 'sg';
         spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( 'https://localhost:4200' );
-        spyOn( underTest, 'getEncryptSocialNetworkAccountToken' ).and.returnValue( 'encryptSocialNetworkAccountToken' );
+        spyOn( underTest, 'generateToken' ).and.returnValue( 'encryptToken' );
 
         // when
-        const actual = underTest.generateInfluencerLinkUrl( socialNetworkAccountId );
+        const actual = underTest.generateInfluencerLinkUrl( );
 
         // then
-        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptSocialNetworkAccountToken' );
-        expect( underTest.getEncryptSocialNetworkAccountToken ).toHaveBeenCalledWith( socialNetworkAccountId );
+        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptToken' );
+        expect( underTest.generateToken ).toHaveBeenCalled();
     } );
+
+    it( 'Method generateToken SHOULD return correct token WHEN called', () => {
+        // given
+        const encryptedToken = 'encryptedToken';
+        underTest.publisherCountryCode = 'sg';
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'item' );
+        spyOn( mockCryptoService, 'encryptAES256' ).and.returnValue( encryptedToken );
+
+        // when
+        const actual = underTest.generateToken();
+
+        // then
+        expect( actual ).toBe( encryptedToken );
+        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
+        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+    });
 
     function createPublisherAccount( accountType:string ): any {
         const individual = new IndividualAccount();

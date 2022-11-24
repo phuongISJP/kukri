@@ -15,6 +15,9 @@
 	"Address": "住所（その他）",
 	"Reward drop down": "Reward",
 	"Length should be 64 chars or less": "64文字以下でご入力ください",
+	"Forgot your password?": "パスワードをお忘れの方はこちら",
+	"Sign in": "ログイン",
+	"Don't have an account?": "アカウントをお持ちでない方はこちら",
 
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "招待URLをコピー",

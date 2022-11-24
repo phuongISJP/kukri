@@ -330,6 +330,7 @@ export class SignUpComponent {
         this.authService.signIn( accountName, password, correlationId ).subscribe(
             success => {
                 this.jwtService.loadAuthInfo();
+                this.saveSingleSignOn();
                 this.router.navigate( ['/dashboard'] );
             }
         );
@@ -457,5 +458,9 @@ export class SignUpComponent {
 
     isUrlAccessibleValidationEnabled(): boolean {
         return this.countries.find( item => item.code === this.selectedCountryCode ).enabledForUrlAccessibleValidation;
+    }
+
+    saveSingleSignOn() {
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }
