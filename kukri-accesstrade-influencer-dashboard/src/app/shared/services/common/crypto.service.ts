@@ -9,7 +9,7 @@ export class CryptoService {
     decryptAES256( encryptedMessage: string, key: string, iv: string ): string {
         let keyUtf8 = CryptoJS.enc.Utf8.parse( key );
         let ivUtf8 = CryptoJS.enc.Utf8.parse( iv );
-        return CryptoJS.AES.decrypt( encryptedMessage, keyUtf8, { iv: ivUtf8, padding: CryptoJS.pad.ZeroPadding }).toString( CryptoJS.enc.Utf8 );
+        return CryptoJS.AES.decrypt( encryptedMessage, keyUtf8, { iv: ivUtf8, padding: CryptoJS.pad.Pkcs7 }).toString( CryptoJS.enc.Utf8 );
     }
 
     encryptAES256Base64( message: string, key: string, iv: string ): string {

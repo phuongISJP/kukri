@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component';
-import { localStorageName, socialNetworkType,} from '../../shared/constants';
+import { localStorageName, socialNetworkType, defaultLanguageByCountryCode} from '../../shared/constants';
 import { InfluencerUser } from '../../shared/models';
 import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
-    LocalStorageService
+    LocalStorageService,
+    LocalizationService
 } from '../../shared/services';
 
 @Component( {
@@ -17,6 +18,8 @@ import {
 export class SingleSignOnComponent {
 
     countryCode: string = '';
+    private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
+    private aes256SingleSignOnIv: string = 'iv29V5ziYK3FlV1b';
 
     constructor(
         private activatedRoute: ActivatedRoute,
@@ -24,18 +27,23 @@ export class SingleSignOnComponent {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private cryptoService: CryptoService,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private localizationService: LocalizationService) {
     }
 
     ngOnInit() {
         const token = this.activatedRoute.snapshot.queryParams[ 'token' ];
         if(token){
+            const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
+            this.countryCode = splitToken[2];
+            this.saveCountryCode();
             this.accessTradeAuthService.validateToken(token)
             .subscribe(
                     response => {
                     this.accessTradeAuthService.saveAuthInfo( response );
                     this.countryCode = response.countryCode;
                     this.saveCountryCode();
+                    this.setLanguageByCountryCode( this.countryCode.toLowerCase() );
                     this.jwtService.loadAuthInfo();
                     this.saveSingleSignOn(response.isUserSingleSignIn);
                     this.router.navigate( ['/dashboard'] );
@@ -63,5 +71,9 @@ export class SingleSignOnComponent {
 
     saveSingleSignOn( isUserSingleSignIn: boolean ) {
         this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, isUserSingleSignIn );
+    }
+
+    setLanguageByCountryCode( countryCode: string ) {
+        this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
     }
 }
