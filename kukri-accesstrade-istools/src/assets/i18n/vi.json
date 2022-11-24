@@ -152,5 +152,25 @@
   "__FIXED BONUS__" : "__FIXED BONUS__",
   "registerFixedBonusConfirmMessageCsv" : "Number of Fixed Bonus: {{conversionCount}} <br> A notification will be sent to your email address {{email}} after all fixed bonus were inserted.<br><br>Are you sure you'd like to register the fixed bonus?",
   "Register Fixed Bonus CSV": "Register Fixed Bonus CSV",
-  "invalidFileFormat" : "Invalid file format. Please upload a CSV file."
+  "invalidFileFormat" : "Invalid file format. Please upload a CSV file.",
+
+  "BONUS_REPORT": "BONUS_REPORT",
+  "Bonus Report": "Bonus Report",
+  "Bonus Setting ID": "Bonus Setting ID",
+  "Bonus Type": "Bonus Type",
+  "Site Name": "Site Name",
+  "Site ID": "Site ID",
+  "All": "All",
+  "Pending": "Chờ xử lý",
+  "Approved": "Đã duyệt",
+  "Rejected": "Từ chối",
+  "Conversion Bonus": "Conversion Bonus",
+  "Fixed Bonus": "Fixed Bonus",
+  "Mapping" : "Mapping",
+  "Publisher Bonus" : "Publisher Bonus",
+  "AT Bonus" : "AT Bonus",
+  "Publisher Agent Bonus" : "Publisher Agent Bonus",
+  "Merchant Agent Bonus" : "Merchant Agent Bonus",
+  "Not valid numbers" : "Not valid numbers",
+  "updateBonusConfirmMessage" : "<strong>Number of bonus : {{bonusCount}} </strong> <br />.<p>A notification will be sent to your email address <strong>{{email}}</strong> after all bonus were updated.</p><br /><p> Are you sure you'd like to update the bonuses?</p>"
 }

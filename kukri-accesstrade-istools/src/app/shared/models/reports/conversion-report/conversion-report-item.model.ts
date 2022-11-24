@@ -39,6 +39,10 @@ export class ConversionReportItem  extends BaseReport {
     public clickReferer: string;
     public clickUrl: string;
     public clickUserAgent: string;
-    public parameters: Item[] = [];
     public customerType: String;
+    public publisherBonus:number;
+    public publisherAgentBonus:number;
+    public merchantAgentBonus:number;
+    public bonusSettingId:number;
+    public parameters: Item[] = [];
 }

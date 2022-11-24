@@ -607,3 +607,7 @@ input.disabled-input[disabled] {
 .ui-checkbox label.ui-checkbox-inline{
   margin-bottom: 8px;
 }
+
+.thead-gray {
+    background-color: #f5f5f5;
+}
