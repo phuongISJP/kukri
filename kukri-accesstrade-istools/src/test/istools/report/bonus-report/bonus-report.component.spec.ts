@@ -1,7 +1,11 @@
 import { inject, TestBed } from "@angular/core/testing";
+import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { MatDialog } from "@angular/material";
+import { ActivatedRoute, Router } from "@angular/router";
 import { of } from "rxjs";
 import {
-    BonusReportComponent, BonusReportConditions, CampaignReportConditions,
+    BonusReportComponent,
+    BonusReportConditions,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -16,16 +20,16 @@ import {
     ItemValuesPipe,
     LocalizationService,
     MerchantAccountService,
-    MomentService, periodBase,
+    MomentService,
+    periodBase,
     PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
-    ReportService, SharedFunctions,
+    ReportService,
+    SharedFunctions,
     SiteService
 } from "../../../../app";
-import { MatDialog } from "@angular/material";
-import { ActivatedRoute, Router } from "@angular/router";
-import { FormBuilder, FormControl } from "@angular/forms";
+import any = jasmine.any;
 
 class MockDateRangePickerService {
 }
@@ -120,6 +124,15 @@ class MockSharedFunctions {
     }
 }
 
+class MockFormBuilder {
+    group( conditions: any ) {
+        return {
+            value: conditions,
+            valid: true
+        }
+    }
+}
+
 describe( "BonusReportComponent Test", () => {
     let underTest: BonusReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -141,7 +154,7 @@ describe( "BonusReportComponent Test", () => {
     const mockEmailService = new MockEmailService();
     const mockPermissionService = new MockPermissionService();
     const mockDialog = jasmine.createSpyObj( "MatDialog", ["open"] );
-    const mockFormbuilder = jasmine.createSpyObj( "FormBuilder", ["group"] );
+    const mockFormBuilder = new MockFormBuilder();
     const mockRouter = jasmine.createSpyObj( "Router", ["navigate"] );
     const mockActivatedRoute = jasmine.createSpyObj( "ActivatedRoute", ["snapshot"] );
     const mockSharedFunctions = new MockSharedFunctions();
@@ -168,7 +181,7 @@ describe( "BonusReportComponent Test", () => {
                 { provide: EmailService, useValue: mockEmailService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: MatDialog, useValue: mockDialog },
-                { provide: FormBuilder, useValue: mockFormbuilder },
+                { provide: FormBuilder, useValue: mockFormBuilder },
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: SharedFunctions, useValue: mockSharedFunctions }
@@ -297,20 +310,34 @@ describe( "BonusReportComponent Test", () => {
     it("Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is all and searchBonusConfig is valid", () => {
         // given
         const conditions = new BonusReportConditions('2018-01-01', '2018-01-31');
-        conditions.bonusTypes = 'ALL'
+        console.log(underTest.conditions);
+        underTest.selectedStatuses = [
+            new Checkbox( "APPROVED", true ),
+            new Checkbox( "PENDING", true ),
+            new Checkbox( "REJECTED", false )
+        ];
+        const fb = new FormBuilder();
+        underTest.searchBonusConfig = fb.group({
+            bonusType: ['ALL'],
+            bonusStatus: ['APPROVED,PENDING'],
+            fromDate: ['2018-01-01'],
+            toDate: ['2018-01-31']
+        });
         underTest.conversionBonusConditions = new BonusReportConditions('2018-01-01', '2018-01-31');
-        underTest.conversionBonusConditions.bonusTypes = 'CONVERSION'
+        underTest.conversionBonusConditions.selectedBonusType = 'CONVERSION'
         underTest.fixedBonusConditions = new BonusReportConditions('2018-01-01', '2018-01-31');
-        underTest.fixedBonusConditions.bonusTypes = 'FIXED'
+        underTest.fixedBonusConditions.selectedBonusType = 'FIXED'
         underTest.isAllBonusType = true;
         underTest.isFixedBonus = false;
         underTest.isConversionBonus = false;
+        underTest.selectedStatusLabels = ['APPROVED', 'PENDING']
+        underTest.bonusProps.selectedStatusLabels = underTest.selectedStatusLabels;
+
         spyOn(underTest, "prepareReportConditions").and.stub();
-        spyOn(underTest, 'setConditionsForBonusType').and.stub();
+        spyOn(underTest, 'setConditionsForBonusType').and.returnValue(of(conditions));
         spyOn(underTest, 'getConversionBonusReport').and.returnValue(of(underTest.conversionBonusConditions))
         spyOn(underTest, 'getFixedBonusReport').and.returnValue(of(underTest.fixedBonusConditions))
-        spyOn(underTest, 'showFilterStatus').and.stub();
-
+        spyOn(underTest, 'showFilterStatuses').and.stub();
 
     });
 

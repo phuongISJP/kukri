@@ -14,7 +14,6 @@ import {
     bonusReportPopupTitleOptions,
     bonusReportUpdateConfirmParamNames,
     bonusReportUpdateEmailParamNames,
-    bonusReportUpdateFailParamNames,
     bonusReportUpdateMessages,
     bonusTableColumnNames,
     conversionStatus,
