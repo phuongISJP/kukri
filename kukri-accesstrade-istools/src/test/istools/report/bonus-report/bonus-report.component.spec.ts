@@ -1,11 +1,14 @@
 import { inject, TestBed } from "@angular/core/testing";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { FormBuilder, FormControl } from "@angular/forms";
+import { Response, ResponseOptions } from "@angular/http";
 import { MatDialog } from "@angular/material";
 import { ActivatedRoute, Router } from "@angular/router";
-import { of } from "rxjs";
+import { Observable, of, throwError } from "rxjs";
 import {
     BonusReportComponent,
     BonusReportConditions,
+    BonusReportItem,
+    BonusReportResponse,
     CampaignService,
     CategoryService,
     Checkbox,
@@ -27,9 +30,9 @@ import {
     PublisherAgencyService,
     ReportService,
     SharedFunctions,
+    SiteReportConditions,
     SiteService
 } from "../../../../app";
-import any = jasmine.any;
 
 class MockDateRangePickerService {
 }
@@ -91,8 +94,12 @@ class MockSiteService {
 }
 
 class MockReportService {
+    getBonusReport( conditions: BonusReportConditions, zoneId: string ):
+        Observable<BonusReportResponse[]> { return of( null ); };
 
-}
+    requestSiteReportForAsyncExport( conditions: SiteReportConditions, zoneId: string ):
+        Observable<any> { return null; };
+};
 
 class MockGoogleChartsService {
 
@@ -119,8 +126,8 @@ class MockPermissionService {
 }
 
 class MockSharedFunctions {
-    transformTextToTitleCase( text: string ): string {
-        return null;
+    processError( error: any ): void {
+        return error
     }
 }
 
@@ -129,9 +136,40 @@ class MockFormBuilder {
         return {
             value: conditions,
             valid: true
-        }
+        };
     }
 }
+
+const mockReportData = [
+    {
+        id: 1,
+        campaignId: 100,
+        siteId: 1001,
+        confirmationTime: "2022-09-12 22:10:19",
+        status: "APPROVED",
+        atBonus: 100,
+        publisherBonus: 1000,
+        merchantAgentBonus: 0,
+        publisherAgentBonus: 0,
+        bonusSettingId: 1,
+        createdOn: "2022-02-12 00:10:22",
+        createdBy: "Cuong Nguyen"
+    },
+    {
+        id: 2,
+        campaignId: 100,
+        siteId: 1001,
+        confirmationTime: "2022-09-12 22:10:19",
+        status: "PENDING",
+        atBonus: 100,
+        publisherBonus: 1000,
+        merchantAgentBonus: 0,
+        publisherAgentBonus: 0,
+        bonusSettingId: 3,
+        createdOn: "2022-02-12 00:10:22",
+        createdBy: "Anthony"
+    }
+] as any;
 
 describe( "BonusReportComponent Test", () => {
     let underTest: BonusReportComponent;
@@ -213,29 +251,29 @@ describe( "BonusReportComponent Test", () => {
                 publisherAccountService, campaignService, siteService, reportService, googleChartsService,
                 categoryService, publisherAgencyService, countryService, emailService,
                 permissionService, dialog, formBuilder, fn );
-            const conditions = new BonusReportConditions('2018-01-01', '2018-01-31')
+            const conditions = new BonusReportConditions( "2018-01-01", "2018-01-31" );
             underTest.getConditions = () => conditions;
 
         } ) );
 
-    it("Method ngOnInit SHOULD call correct methods WHEN compontent is initialized", () => {
+    it( "Method ngOnInit SHOULD call correct methods WHEN compontent is initialized", () => {
         // given
         const fromDate = underTest.getConditions().fromDate;
         const toDate = underTest.getConditions().toDate;
-        spyOn(underTest, "initConditions").and.stub();
-        spyOn(underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode").and.stub();
-        spyOn(underTest, "initDateRangePicker").and.returnValues(of(fromDate, toDate, 180));
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
+        spyOn( underTest, "initDateRangePicker" ).and.returnValues( of( fromDate, toDate, 180 ) );
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect(underTest.getConditions().fromDate).toEqual("2018-01-01");
-        expect(underTest.getConditions().toDate).toEqual("2018-01-31");
-        expect(underTest.initConditions).toHaveBeenCalled();
-        expect(underTest.getActiveCountriesAndSetDefaultSelectedCountryCode).toHaveBeenCalled();
-        expect(underTest.initDateRangePicker).toHaveBeenCalledWith(fromDate, toDate, 180);
-    });
+        expect( underTest.getConditions().fromDate ).toEqual( "2018-01-01" );
+        expect( underTest.getConditions().toDate ).toEqual( "2018-01-31" );
+        expect( underTest.initConditions ).toHaveBeenCalled();
+        expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
+        expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, 180 );
+    } );
 
     it( "Method initConditions SHOULD set value to from date and to date WHEN called", () => {
         // given
@@ -294,8 +332,8 @@ describe( "BonusReportComponent Test", () => {
 
     it( "Method prepareReportConditions SHOULD call setSelectedItem correctly WHEN it called", () => {
         // given
-        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-        spyOn( mockCheckboxFilterPipe, 'transform' ).and.callThrough();
+        spyOn( mockItemValuesPipe, "transform" ).and.callThrough();
+        spyOn( mockCheckboxFilterPipe, "transform" ).and.callThrough();
         setSelectedItems();
 
         // when
@@ -307,42 +345,259 @@ describe( "BonusReportComponent Test", () => {
         assertSelectedSearchConditions();
     } );
 
-    it("Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is all and searchBonusConfig is valid", () => {
+    it( "Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is all and searchBonusConfig is valid", () => {
         // given
-        const conditions = new BonusReportConditions('2018-01-01', '2018-01-31');
-        console.log(underTest.conditions);
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.bonusTypes = 'ALL'
+        conditions.selectedBonusType = 'ALL'
         underTest.selectedStatuses = [
             new Checkbox( "APPROVED", true ),
             new Checkbox( "PENDING", true ),
             new Checkbox( "REJECTED", false )
         ];
         const fb = new FormBuilder();
-        underTest.searchBonusConfig = fb.group({
+        underTest.searchBonusConfig = fb.group( {
             bonusType: ['ALL'],
-            bonusStatus: ['APPROVED,PENDING'],
-            fromDate: ['2018-01-01'],
-            toDate: ['2018-01-31']
-        });
-        underTest.conversionBonusConditions = new BonusReportConditions('2018-01-01', '2018-01-31');
-        underTest.conversionBonusConditions.selectedBonusType = 'CONVERSION'
-        underTest.fixedBonusConditions = new BonusReportConditions('2018-01-01', '2018-01-31');
-        underTest.fixedBonusConditions.selectedBonusType = 'FIXED'
+            bonusStatus: ["APPROVED,PENDING"],
+            fromDate: ["2018-01-01"],
+            toDate: ["2018-01-31"]
+        } );
+        underTest.conditions = conditions;
+        underTest.conversionBonusConditions = new BonusReportConditions( "2018-01-01", "2018-01-31" );
+        underTest.fixedBonusConditions = new BonusReportConditions( "2018-01-01", "2018-01-31" );
+        underTest.conversionBonusConditions.selectedBonusType = "CONVERSION";
+        underTest.fixedBonusConditions.selectedBonusType = "FIXED";
         underTest.isAllBonusType = true;
         underTest.isFixedBonus = false;
         underTest.isConversionBonus = false;
-        underTest.selectedStatusLabels = ['APPROVED', 'PENDING']
+        underTest.selectedStatusLabels = ["APPROVED", "PENDING"];
         underTest.bonusProps.selectedStatusLabels = underTest.selectedStatusLabels;
 
-        spyOn(underTest, "prepareReportConditions").and.stub();
-        spyOn(underTest, 'setConditionsForBonusType').and.returnValue(of(conditions));
-        spyOn(underTest, 'getConversionBonusReport').and.returnValue(of(underTest.conversionBonusConditions))
-        spyOn(underTest, 'getFixedBonusReport').and.returnValue(of(underTest.fixedBonusConditions))
-        spyOn(underTest, 'showFilterStatuses').and.stub();
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        spyOn( underTest, "setConditionsForBonusType" ).and.returnValue( of( conditions ) );
+        spyOn( underTest, "getConversionBonusReport" ).and.returnValue( of( underTest.conversionBonusConditions ) );
+        spyOn( underTest, "getFixedBonusReport" ).and.returnValue( of( underTest.fixedBonusConditions ) );
+        spyOn( underTest, "showFilterStatuses" ).and.stub();
 
-    });
+        // when
+        underTest.handleSearch();
+
+        // then
+        expect( underTest.conditions.bonusTypes ).toEqual( 'ALL' );
+        expect( underTest.prepareReportConditions ).toHaveBeenCalled();
+        expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith( conditions );
+        expect( underTest.getConversionBonusReport ).toHaveBeenCalledWith( underTest.conversionBonusConditions );
+        expect( underTest.getFixedBonusReport ).toHaveBeenCalledWith( underTest.fixedBonusConditions );
+        expect( underTest.showFilterStatuses ).toHaveBeenCalled();
+        expect( underTest.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
+        expect( underTest.bonusProps.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
+        expect( underTest.isFixedBonus ).toBeFalsy();
+        expect( underTest.isConversionBonus ).toBeFalsy();
+        expect( underTest.isAllBonusType ).toBeTruthy();
+
+    } );
+
+    it( "Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is FIXED and searchBonusConfig is valid", () => {
+        // given
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.selectedBonusType = "FIXED";
+        underTest.selectedStatuses = [
+            new Checkbox( "APPROVED", true ),
+            new Checkbox( "PENDING", true ),
+            new Checkbox( "REJECTED", false )
+        ];
+        const fb = new FormBuilder();
+        underTest.searchBonusConfig = fb.group( {
+            bonusType: 'FIXED',
+            bonusStatus: ["APPROVED,PENDING"],
+            fromDate: ["2018-01-01"],
+            toDate: ["2018-01-31"]
+        } );
+        underTest.fixedBonusConditions = conditions;
+        underTest.fixedBonusConditions.selectedBonusType = "FIXED";
+        underTest.fixedBonusConditions.bonusTypes = "FIXED";
+        underTest.isAllBonusType = false;
+        underTest.isFixedBonus = true;
+        underTest.isConversionBonus = false;
+        underTest.selectedStatusLabels = ["APPROVED", "PENDING"];
+        underTest.bonusProps.selectedStatusLabels = underTest.selectedStatusLabels;
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        spyOn( underTest, "setConditionsForBonusType" ).and.returnValue( of( conditions ) );
+        spyOn( underTest, "getFixedBonusReport" ).and.returnValue( of( underTest.fixedBonusConditions ) );
+        spyOn( underTest, "showFilterStatuses" ).and.stub();
+
+        // when
+        underTest.handleSearch();
+
+        // then
+        expect( underTest.fixedBonusConditions.bonusTypes ).toEqual( 'FIXED' );
+        expect( underTest.prepareReportConditions ).toHaveBeenCalled();
+        expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith( conditions );
+        expect( underTest.getFixedBonusReport ).toHaveBeenCalledWith( underTest.fixedBonusConditions );
+        expect( underTest.showFilterStatuses ).toHaveBeenCalled();
+        expect( underTest.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
+        expect( underTest.bonusProps.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
+        expect( underTest.isFixedBonus ).toBeTruthy()
+        expect( underTest.isConversionBonus ).toBeFalsy();
+        expect( underTest.isAllBonusType ).toBeFalsy()
+    } );
+
+    it( "Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is FIXED and searchBonusConfig is valid", () => {
+        // given
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.selectedBonusType = "CONVERSION";
+        underTest.selectedStatuses = [
+            new Checkbox( "APPROVED", true ),
+            new Checkbox( "PENDING", true ),
+            new Checkbox( "REJECTED", false )
+        ];
+        const fb = new FormBuilder();
+        underTest.searchBonusConfig = fb.group( {
+            bonusType: 'CONVERSION',
+            bonusStatus: ["APPROVED,PENDING"],
+            fromDate: ["2018-01-01"],
+            toDate: ["2018-01-31"]
+        } );
+        underTest.conversionBonusConditions = conditions;
+        underTest.conversionBonusConditions.selectedBonusType = "CONVERSION";
+        underTest.conversionBonusConditions.bonusTypes = "CONVERSION";
+        underTest.isAllBonusType = false;
+        underTest.isFixedBonus = false;
+        underTest.isConversionBonus = true;
+        underTest.selectedStatusLabels = ["APPROVED", "PENDING"];
+        underTest.bonusProps.selectedStatusLabels = underTest.selectedStatusLabels;
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        spyOn( underTest, "setConditionsForBonusType" ).and.returnValue( of( conditions ) );
+        spyOn( underTest, "getConversionBonusReport" ).and.returnValue( of( underTest.conversionBonusConditions ) );
+        spyOn( underTest, "showFilterStatuses" ).and.stub();
+
+        // when
+        underTest.handleSearch();
+
+        // then
+        expect( underTest.conversionBonusConditions.bonusTypes ).toEqual( 'CONVERSION' );
+        expect( underTest.prepareReportConditions ).toHaveBeenCalled();
+        expect( underTest.setConditionsForBonusType ).toHaveBeenCalledWith( conditions );
+        expect( underTest.getConversionBonusReport ).toHaveBeenCalledWith( underTest.conversionBonusConditions );
+        expect( underTest.showFilterStatuses ).toHaveBeenCalled();
+        expect( underTest.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
+        expect( underTest.bonusProps.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
+        expect( underTest.isFixedBonus ).toBeFalsy()
+        expect( underTest.isConversionBonus ).toBeTruthy();
+        expect( underTest.isAllBonusType ).toBeFalsy()
+    } );
+
+    it( "Method getFixedBonusReport SHOULD return correct data WHEN called successfully", () => {
+        // given
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.bonusTypes = "FIXED";
+        const zoneId = "Asia/Ho_Chi_Minh";
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        const fixedBonusItems: BonusReportItem[] = [new BonusReportItem(), new BonusReportItem()];
+        const fixedBonusTotalCount = 2;
+        const bonusReportResponse = new BonusReportResponse();
+        bonusReportResponse.reports = fixedBonusItems;
+        bonusReportResponse.totalCount = fixedBonusTotalCount;
+
+        underTest.fixedBonusConditions = conditions;
+        underTest.fixedBonusConditions.selectedBonusType = "FIXED";
+        underTest.fixedBonusConditions.bonusTypes = "FIXED";
+        underTest.fixedBonusItems = bonusReportResponse.reports;
+        underTest.fixedBonusTotalCount = bonusReportResponse.totalCount;
+        spyOn( mockReportService, "getBonusReport" ).and.returnValue( of( bonusReportResponse ) );
+        spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
+
+        // when
+        underTest.getFixedBonusReport( conditions );
+
+        // then
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.fixedBonusItems ).toEqual( bonusReportResponse.reports );
+        expect( underTest.fixedBonusTotalCount ).toEqual( bonusReportResponse.totalCount );
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( "Method getFixedBonusReport SHOULD throw Error WHEN error occurred", () => {
+        // given
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.bonusTypes = "FIXED";
+        const zoneId = "Asia/Ho_Chi_Minh";
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        const response = new Response( new ResponseOptions() );
+        response.status = 500;
+        underTest.fixedBonusConditions = conditions;
+        underTest.fixedBonusConditions.selectedBonusType = "FIXED";
+        underTest.fixedBonusConditions.bonusTypes = "FIXED";
+        spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
+        spyOn( mockReportService, "getBonusReport" ).and.returnValue(throwError( response ));
+        spyOn(mockSharedFunctions, 'processError').and.returnValue(of(response, 3, ['response-fail']));
+
+        // when
+        underTest.getFixedBonusReport( conditions );
+
+        // then
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( mockSharedFunctions.processError).toHaveBeenCalledWith(response, 3, ['response-fail']);
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( "Method getConversionBonusReport SHOULD return correct data WHEN called successfully", () => {
+        // given
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.bonusTypes = "CONVERSION";
+        const zoneId = "Asia/Ho_Chi_Minh";
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        const conversionReportItems: BonusReportItem[] = [new BonusReportItem(), new BonusReportItem()];
+        const conversionBonusTotalCount = 2;
+        const bonusReportResponse = new BonusReportResponse();
+        bonusReportResponse.reports = conversionReportItems;
+        bonusReportResponse.totalCount = conversionBonusTotalCount;
+
+        underTest.conversionBonusConditions = conditions;
+        underTest.conversionBonusConditions.selectedBonusType = "CONVERSION";
+        underTest.conversionBonusConditions.bonusTypes = "CONVERSION";
+        underTest.conversionBonusItems = bonusReportResponse.reports;
+        underTest.conversionBonusTotalCount = bonusReportResponse.totalCount;
+        spyOn( mockReportService, "getBonusReport" ).and.returnValue( of( bonusReportResponse ) );
+        spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
+
+        // when
+        underTest.getConversionBonusReport( conditions );
+
+        // then
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( underTest.conversionBonusItems ).toEqual( bonusReportResponse.reports );
+        expect( underTest.conversionBonusTotalCount ).toEqual( bonusReportResponse.totalCount );
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
+
+    it( "Method getConversionBonusReport SHOULD throw Error WHEN error occurred", () => {
+        // given
+        const conditions = createBonusReportConditions( periodBase.confirmationDate );
+        conditions.bonusTypes = "CONVERSION";
+        const zoneId = "Asia/Ho_Chi_Minh";
+        spyOn( underTest, "prepareReportConditions" ).and.stub();
+        const response = new Response( new ResponseOptions() );
+        response.status = 500;
+        const error = [response, 3, ['response-fail']];
+        underTest.conversionBonusConditions = conditions;
+        underTest.conversionBonusConditions.selectedBonusType = "CONVERSION";
+        underTest.conversionBonusConditions.bonusTypes = "CONVERSION";
+        spyOn( underTest, "findZoneId" ).and.returnValue( zoneId );
+        spyOn( mockReportService, "getBonusReport" ).and.returnValue(throwError( response ));
+        spyOn(mockSharedFunctions, 'processError').and.returnValue(of(response, 3, ['response-fail']));
+
+        // when
+        underTest.getConversionBonusReport( conditions );
+
+        // then
+        expect( mockReportService.getBonusReport ).toHaveBeenCalledWith( conditions, zoneId );
+        expect( mockSharedFunctions.processError).toHaveBeenCalledWith(response, 3, ['response-fail']);
+        expect( underTest.isLoading ).toBeFalsy();
+    } );
 
     function createBonusReportConditions( confirmationDate: string ): BonusReportConditions {
-        const conditions = new BonusReportConditions( '2018-01-01', '2018-01-31' );
+        const conditions = new BonusReportConditions( "2018-01-01", "2018-01-31" );
         conditions.selectedPeriodBase = confirmationDate;
         underTest.conditions = conditions;
         return conditions;
@@ -353,13 +608,13 @@ describe( "BonusReportComponent Test", () => {
         underTest.searchBonusConfig = formBuilder.group( {
             period: new FormControl(),
             periodBase: new FormControl( periodBase.confirmationDate ),
-            bonusType: new FormControl(  ),
+            bonusType: new FormControl(),
             bonusSettingIds: new FormControl(),
             campaignName: new FormControl(),
-            campaignId: new FormControl(null),
+            campaignId: new FormControl( null ),
             siteName: new FormControl(),
             siteIds: new FormControl(),
-            selectedStatuses: new FormControl(  [new Checkbox( 'APPROVED', true )] )
+            selectedStatuses: new FormControl( [new Checkbox( "APPROVED", true )] )
         } );
         const conditions = createBonusReportConditions( periodBase.confirmationDate );
         underTest.conditions = conditions;
@@ -368,39 +623,39 @@ describe( "BonusReportComponent Test", () => {
         underTest.searchBonusConfig.value.periodBase = periodBase.confirmationDate;
         const selectedBonusType = undefined;
         underTest.searchBonusConfig.value.bonusType = selectedBonusType;
-        const selectedSites = [new Item( '', '' )];
+        const selectedSites = [new Item( "", "" )];
         underTest.selectedSiteNames = selectedSites;
-        const siteIds = '';
+        const siteIds = "";
         underTest.searchBonusConfig.value.siteIds = siteIds;
         const campaignIds = null;
         underTest.searchBonusConfig.value.campaignIds = campaignIds;
-        const bonusSettingIds = '';
+        const bonusSettingIds = "";
         underTest.searchBonusConfig.value.bonusSettingIds = bonusSettingIds;
-        const selectedCampaignNames = [new Item( '', '' )];
+        const selectedCampaignNames = [new Item( "", "" )];
         underTest.selectedCampaignNames = selectedCampaignNames;
-        const selectedSitesNames = [new Item( '', '' )];
+        const selectedSitesNames = [new Item( "", "" )];
         underTest.selectedSiteNames = selectedSitesNames;
-        const selectedStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true )];
+        const selectedStatuses: Checkbox[] = [new Checkbox( "APPROVED", true )];
         underTest.selectedStatuses = selectedStatuses;
     }
 
     function verifyMockItemValuesPipeTransform(): void {
-        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, '|' );
-        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignNames, '|' );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedSiteNames, "|" );
+        expect( mockItemValuesPipe.transform ).toHaveBeenCalledWith( underTest.selectedCampaignNames, "|" );
     }
 
     function verifyMockCheckboxFilterPipeTransform(): void {
         expect( mockCheckboxFilterPipe.transform ).toHaveBeenCalledWith( underTest.selectedStatuses );
     }
 
-    function assertSelectedSearchConditions () : void {
-        expect( underTest.conditions.countryCode ).toEqual( 'VN' );
-        expect(underTest.conditions.selectedCountryCode).toEqual('VN');
+    function assertSelectedSearchConditions(): void {
+        expect( underTest.conditions.countryCode ).toEqual( "VN" );
+        expect( underTest.conditions.selectedCountryCode ).toEqual( "VN" );
         expect( underTest.conditions.bonusTypes ).toEqual( undefined );
         expect( underTest.conditions.selectedStatuses ).toEqual( underTest.selectedStatuses );
         expect( underTest.conditions.selectedPeriodBase ).toEqual( periodBase.confirmationDate );
-        expect( underTest.conditions.siteIds ).toEqual( '' );
+        expect( underTest.conditions.siteIds ).toEqual( "" );
         expect( underTest.conditions.campaignIds ).toEqual( null );
-        expect( underTest.conditions.bonusSettingIds ).toEqual( '' );
+        expect( underTest.conditions.bonusSettingIds ).toEqual( "" );
     }
 } );
