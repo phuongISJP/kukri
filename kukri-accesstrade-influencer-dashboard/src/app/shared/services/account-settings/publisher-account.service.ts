@@ -42,4 +42,8 @@ export class PublisherAccountService {
     getHashedPublisherId(): Observable<string> {
         return this.apiService.getPlainText( '/v1/publishers/me/account/hashed-publisher-id' );
     }
+ 
+    getSsoToken(): Observable<string> {
+        return this.apiService.getPlainText( '/v1/publishers/me/account/sso-token' );
+    }
 }

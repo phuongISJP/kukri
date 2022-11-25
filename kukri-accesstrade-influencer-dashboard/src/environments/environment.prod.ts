@@ -33,5 +33,12 @@ export module env {
         'SG' : true,
         'TH' : false,
         'VN' : false
-    }
+    };
+    export const publisherDashboardUrls = {
+        ID : 'https://publisher.accesstrade.co.id',
+        MY : 'https://pub.accesstrade.global',
+        SG : 'https://pub.accesstrade.global',
+        TH : 'https://publisher.accesstrade.in.th',
+        VN : 'https://publisher.accesstrade.vn' // can not use vn due to vn have their own dashboard
+    };
 }

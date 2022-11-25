@@ -1,3 +1,4 @@
+import { AlertModule } from 'src/app/shared/modules';
 import { NgModule } from '@angular/core';
 
 import { SignInComponent } from './sign-in.component';
@@ -10,6 +11,7 @@ import { provideConfig } from '../shared/constants/';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import { MatDialogModule, MAT_DIALOG_DEFAULT_OPTIONS } from '@angular/material/dialog';
 import { SingleSignOnModule } from './single-sign-on/single-sign-on.module';
+import { AccessTradeModule } from './accesstrade/accesstrade.module';
 
 @NgModule( {
     imports: [
@@ -19,7 +21,9 @@ import { SingleSignOnModule } from './single-sign-on/single-sign-on.module';
         NgbModule,
         RouterModule,
         SingleSignOnModule,
-        SocialLoginModule
+        SocialLoginModule,
+        AccessTradeModule,
+        AlertModule
     ],
     providers: [
         {

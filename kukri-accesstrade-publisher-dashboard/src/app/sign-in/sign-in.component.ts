@@ -64,6 +64,7 @@ export class SignInComponent {
                 this.isLoading = false;
                 this.jwtService.loadAuthInfo();
                 this.setCurrentSite();
+                this.saveSingleSignOn();
             },
             ( error: Response ) => {
                 if ( error.status == ResponseStatusCodes.unauthorized ) {
@@ -99,5 +100,9 @@ export class SignInComponent {
 
     getCorrelationId(): string {
         return uuid.v4();
+    }
+
+    saveSingleSignOn() {
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }
