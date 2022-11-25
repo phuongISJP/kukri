@@ -38,6 +38,7 @@ export const availableCurrencies: Item<string>[] = [
     new Item("TH", "฿"),
     new Item("VN", "₫")
 ];
+export const publisherDashboardForgetPasswordPage = '/#/sign-in/forgot-password';
 export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';
 
