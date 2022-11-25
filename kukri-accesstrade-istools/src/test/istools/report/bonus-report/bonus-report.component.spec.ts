@@ -596,6 +596,106 @@ describe( "BonusReportComponent Test", () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
+    it("Method isEmptyData SHOULD return true WHEN bonusType is ALL && items count is 0", () => {
+        // given
+        underTest.isAllBonusType = true;
+        underTest.fixedBonusTotalCount = 0;
+        underTest.conversionBonusTotalCount = 0;
+
+        // when
+        const result = underTest.isEmptyData();
+
+        // then
+        expect(result).toBeTruthy();
+        expect(underTest.isFixedBonus).toBeFalsy();
+        expect(underTest.isConversionBonus).toBeFalsy();
+        expect(underTest.isAllBonusType).toBeTruthy();
+    });
+
+    it("Method isEmptyData SHOULD return true WHEN bonusType is FIXED && fixedBonusTotalCount is 0", () => {
+        // given
+        underTest.isAllBonusType = false;
+        underTest.fixedBonusTotalCount = 0;
+        underTest.isFixedBonus = true;
+        underTest.isConversionBonus = false;
+
+        // when
+        const result = underTest.isEmptyData();
+
+        // then
+        expect(result).toBeTruthy();
+        expect(underTest.isFixedBonus).toBeTruthy();
+        expect(underTest.isConversionBonus).toBeFalsy();
+        expect(underTest.isAllBonusType).toBeFalsy();
+    });
+
+    it("Method isEmptyData SHOULD return true WHEN bonusType is CONVERSION && conversionBonusTotalCount is 0", () => {
+        // given
+        underTest.isAllBonusType = false;
+        underTest.conversionBonusTotalCount = 0;
+        underTest.isFixedBonus = false;
+        underTest.isConversionBonus = true;
+
+        // when
+        const result = underTest.isEmptyData();
+
+        // then
+        expect(result).toBeTruthy();
+        expect(underTest.isFixedBonus).toBeFalsy();
+        expect(underTest.isConversionBonus).toBeTruthy();
+        expect(underTest.isAllBonusType).toBeFalsy();
+    });
+
+    it("Method isEmptyData SHOULD return false WHEN bonusType is ALL && items count is greater than 0", () => {
+        // given
+        underTest.isAllBonusType = true;
+        underTest.fixedBonusTotalCount = 1;
+        underTest.conversionBonusTotalCount = 1;
+
+        // when
+        const result = underTest.isEmptyData();
+
+        // then
+        expect(result).toBeFalsy();
+        expect(underTest.isFixedBonus).toBeFalsy();
+        expect(underTest.isConversionBonus).toBeFalsy();
+        expect(underTest.isAllBonusType).toBeTruthy();
+    });
+
+    it("Method isEmptyData SHOULD return false WHEN bonusType is FIXED && fixedBonusTotalCount is greater than 0", () => {
+        // given
+        underTest.isAllBonusType = false;
+        underTest.fixedBonusTotalCount = 1;
+        underTest.isFixedBonus = true;
+        underTest.isConversionBonus = false;
+
+        // when
+        const result = underTest.isEmptyData();
+
+        // then
+        expect(result).toBeFalsy();
+        expect(underTest.isFixedBonus).toBeTruthy();
+        expect(underTest.isConversionBonus).toBeFalsy();
+        expect(underTest.isAllBonusType).toBeFalsy();
+    });
+
+    it("Method isEmptyData SHOULD return false WHEN bonusType is CONVERSION && conversionBonusTotalCount is greater than 0", () => {
+        // given
+        underTest.isAllBonusType = false;
+        underTest.conversionBonusTotalCount = 1;
+        underTest.isFixedBonus = false;
+        underTest.isConversionBonus = true;
+
+        // when
+        const result = underTest.isEmptyData();
+
+        // then
+        expect(result).toBeFalsy();
+        expect(underTest.isFixedBonus).toBeFalsy();
+        expect(underTest.isConversionBonus).toBeTruthy();
+        expect(underTest.isAllBonusType).toBeFalsy();
+    });
+
     function createBonusReportConditions( confirmationDate: string ): BonusReportConditions {
         const conditions = new BonusReportConditions( "2018-01-01", "2018-01-31" );
         conditions.selectedPeriodBase = confirmationDate;

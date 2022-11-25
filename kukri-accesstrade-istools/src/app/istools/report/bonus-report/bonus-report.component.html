@@ -119,13 +119,13 @@
                     <div class="element-group action-buttons">
                         <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
                            (click)="downloadBonusReport()">{{"Download" | translate}}</a>
-                        <button mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
-                                (click)="handleSearch()">{{"Show report" | translate}}</button>
+                        <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
+                                (click)="handleSearch()">{{"Show report" | translate}}</a>
                     </div>
                 </div>
             </form>
         </div>
-        <div *ngIf="!isFailed && fixedBonusTotalCount == 0 || conversionBonusTotalCount == 0"
+        <div *ngIf="!isFailed && isEmptyData()"
              class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
         <div *ngIf="isFailed"
              class="panel-body alert alert-danger">{{"Failed to show bonus report. Please try again." | translate}}</div>

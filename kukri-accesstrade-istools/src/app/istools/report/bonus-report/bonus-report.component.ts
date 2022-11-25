@@ -178,6 +178,20 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         }
     };
 
+    isEmptyData( ): boolean {
+        const isFixedBonusEmpty = this.fixedBonusTotalCount === 0;
+        const isConversionBonusEmpty = this.conversionBonusTotalCount === 0;
+        if ( this.isAllBonusType ) {
+            return isFixedBonusEmpty && isConversionBonusEmpty;
+        }
+        if ( this.isConversionBonus ) {
+            return isConversionBonusEmpty;
+        }
+        if ( this.isFixedBonus ) {
+            return isFixedBonusEmpty;
+        }
+    }
+
     setConditionsForBonusType( condition: BonusReportConditions ): void {
         this.fixedBonusConditions = { ...condition, selectedBonusType: bonusType.fixed };
         this.conversionBonusConditions = { ...condition, selectedBonusType: bonusType.conversion };

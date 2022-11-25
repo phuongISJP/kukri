@@ -1303,7 +1303,7 @@ describe('ReportService Test', () => {
         new Checkbox( 'PENDING', true ),
         new Checkbox( 'REJECTED', false )];
         const parameters: string[] = [];
-        const expectedParameters: string[] = [ 'bonusStatuses=APPROVED|PENDING|' ];
+        const expectedParameters: string[] = [ 'statuses=APPROVED|PENDING|' ];
 
         // when
         underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
@@ -1329,7 +1329,7 @@ describe('ReportService Test', () => {
       // given
       const selectedBonusType: string = "FIXED";
       const parameters: string[] = [];
-      const expectedParameters: string[] = ["bonusTypes=FIXED"];
+      const expectedParameters: string[] = ["bonusType=FIXED"];
 
       // when
       underTest.createBonusTypeParameter( selectedBonusType, parameters );
@@ -1973,8 +1973,8 @@ describe('ReportService Test', () => {
         spyOn( underTest, 'createSiteIdsParameter' ).and.stub();
         spyOn( underTest, 'createCampaignIdsParameter' ).and.stub();
         spyOn( underTest, 'createBonusSettingIdsParameter' ).and.stub();
-        spyOn( underTest, 'createBonusTypeParameter' ).and.returnValue( 'bonusTypes=FIXED' );
-        spyOn( underTest, 'createSelectedBonusStatusesParameter' ).and.returnValue( 'bonusStatuses=APPROVED|PENDING|REJECTED' );
+        spyOn( underTest, 'createBonusTypeParameter' ).and.returnValue( 'bonusType=FIXED' );
+        spyOn( underTest, 'createSelectedBonusStatusesParameter' ).and.returnValue( 'statuses=APPROVED|PENDING|REJECTED' );
         spyOn( underTest, 'createCountryCodeParameter').and.returnValue( 'countryCode=VN' );
 
         // when

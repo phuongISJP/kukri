@@ -862,15 +862,8 @@ export class ReportService {
      */
     createSelectedBonusStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ): void {
         if ( selectedStatuses && selectedStatuses.length > 0 ) {
-            if ( selectedStatuses.some( item => item.name === conversionStatus.pendingForMerchantPayment ) ) {
-                let bonusStatuses = selectedStatuses.filter( item => item.name !== conversionStatus.pendingForMerchantPayment );
-                let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( bonusStatuses, apiParamValueSeparator );
-                parameters.push( `bonusStatuses=${ formattedBonusStatuses }` );
-                parameters.push( `isPendingForMerchantPayment=true` );
-            } else {
-                let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
-                parameters.push( `bonusStatuses=${ formattedBonusStatuses }` );
-            }
+            let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
+            parameters.push( `statuses=${ formattedBonusStatuses }` );
         }
     }
 
@@ -895,7 +888,7 @@ export class ReportService {
      */
     createBonusTypeParameter( selectedBonusTypes: string, parameters: string[] ) {
         if ( selectedBonusTypes ) {
-            parameters.push( `bonusTypes=${ selectedBonusTypes }` );
+            parameters.push( `bonusType=${ selectedBonusTypes }` );
         }
     }
 
