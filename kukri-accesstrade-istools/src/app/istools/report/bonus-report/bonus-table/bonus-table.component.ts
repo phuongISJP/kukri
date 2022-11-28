@@ -42,7 +42,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     @Output() updateData: any = new EventEmitter();
     selectedItems: BonusReportItem[] = [];
     currentPageData: BonusReportItem[] = [];
-    pageSizes: number[] = [2, 10, 20, 50, 100];
+    pageSizes: number[] = [10, 20, 50, 100];
     fromItem: number = 1;
     toItem: number = 10;
     email: string;

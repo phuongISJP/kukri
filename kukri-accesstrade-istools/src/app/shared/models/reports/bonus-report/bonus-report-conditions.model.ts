@@ -43,8 +43,7 @@ export class BonusReportConditionsForDownload {
     public publisherIds: string[];
     public campaignIds: string[];
     public siteIds: string[];
-    public bonusStatuses: string[];
-    public isPendingForMerchantPayment: boolean;
+    public statuses: string[];
 
     constructor( fromDate: string, toDate: string ) {
         this.fromDate = fromDate;

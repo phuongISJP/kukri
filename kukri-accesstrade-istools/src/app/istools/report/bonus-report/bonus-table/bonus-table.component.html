@@ -91,11 +91,13 @@
     </table>
 </div>
 <div class="pagination-group">
-    <div *ngIf="selectedStatusLabels.length>0" class="total-entries-text">Showing {{fromItem}} to {{toItem}}
+    <div *ngIf="selectedStatusLabels.length>0 && currentPageData.length > 0" class="total-entries-text">Showing {{fromItem}} to {{toItem}}
         of {{totalItems}} entries
     </div>
     <i *ngIf="selectedStatusLabels.length==0"
          class="mt15 total-entries-text">{{ 'All statuses are unchecked' | translate }}</i>
+    <i *ngIf="currentPageData.length==0"
+       class="mt15 total-entries-text">{{ 'No report data is available for these criteria at the moment.' | translate }}</i>
     <div>
         <ng-pagination [totalItems]="totalItems"
                        [maxSize]="currentPageSize"

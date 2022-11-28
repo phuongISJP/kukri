@@ -1303,7 +1303,7 @@ describe('ReportService Test', () => {
         new Checkbox( 'PENDING', true ),
         new Checkbox( 'REJECTED', false )];
         const parameters: string[] = [];
-        const expectedParameters: string[] = [ 'statuses=APPROVED|PENDING|' ];
+        const expectedParameters: string[] = [ 'bonusStatuses=APPROVED|PENDING|' ];
 
         // when
         underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
@@ -2452,7 +2452,7 @@ describe('ReportService Test', () => {
         bonusReportConditionsForDownload.periodBase = selectedPeriodBase;
         bonusReportConditionsForDownload.bonusSettingIds = expectedParameters;
         bonusReportConditionsForDownload.bonusType = selectedBonusType;
-        bonusReportConditionsForDownload.bonusStatuses = expectedParameters;
+        bonusReportConditionsForDownload.statuses = expectedParameters;
         bonusReportConditionsForDownload.siteIds = expectedParameters;
         bonusReportConditionsForDownload.campaignIds = expectedParameters;
         bonusReportConditionsForDownload.countryCode = countryCode;

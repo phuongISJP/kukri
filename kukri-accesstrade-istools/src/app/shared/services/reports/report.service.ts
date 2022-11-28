@@ -863,7 +863,7 @@ export class ReportService {
     createSelectedBonusStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ): void {
         if ( selectedStatuses && selectedStatuses.length > 0 ) {
             let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
-            parameters.push( `statuses=${ formattedBonusStatuses }` );
+            parameters.push( `bonusStatuses=${ formattedBonusStatuses }` );
         }
     }
 
@@ -1033,7 +1033,7 @@ export class ReportService {
 
         bonusReportConditionsForDownload.bonusSettingIds = this.createBonusSettingIds( conditions.bonusSettingIds );
 
-        bonusReportConditionsForDownload.bonusStatuses = this.createSelectedBonusStatuses( conditions.selectedStatuses );
+        bonusReportConditionsForDownload.statuses = this.createSelectedBonusStatuses( conditions.selectedStatuses );
 
         bonusReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
 
