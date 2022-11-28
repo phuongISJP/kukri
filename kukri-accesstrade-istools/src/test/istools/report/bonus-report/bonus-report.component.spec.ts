@@ -140,37 +140,6 @@ class MockFormBuilder {
     }
 }
 
-const mockReportData = [
-    {
-        id: 1,
-        campaignId: 100,
-        siteId: 1001,
-        confirmationTime: "2022-09-12 22:10:19",
-        status: "APPROVED",
-        atBonus: 100,
-        publisherBonus: 1000,
-        merchantAgentBonus: 0,
-        publisherAgentBonus: 0,
-        bonusSettingId: 1,
-        createdOn: "2022-02-12 00:10:22",
-        createdBy: "Cuong Nguyen"
-    },
-    {
-        id: 2,
-        campaignId: 100,
-        siteId: 1001,
-        confirmationTime: "2022-09-12 22:10:19",
-        status: "PENDING",
-        atBonus: 100,
-        publisherBonus: 1000,
-        merchantAgentBonus: 0,
-        publisherAgentBonus: 0,
-        bonusSettingId: 3,
-        createdOn: "2022-02-12 00:10:22",
-        createdBy: "Anthony"
-    }
-] as any;
-
 describe( "BonusReportComponent Test", () => {
     let underTest: BonusReportComponent;
     const mockDateRangePickerService = new MockDateRangePickerService();
