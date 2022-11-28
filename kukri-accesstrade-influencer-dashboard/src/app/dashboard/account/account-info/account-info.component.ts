@@ -30,7 +30,7 @@ export class AccountInfoComponent extends BaseComponent {
     isSingleSignOn: boolean = false;
     isReferralAvailable: boolean = false;
     publisherDashboarUrl: string = this.getPublisherDashboardUrl();
-    readonly noImagePath = 'assets/images/no-image.png';
+    readonly noImagePath = 'assets/images/no-image-camera-icon.png';
 
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
