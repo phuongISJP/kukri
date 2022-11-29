@@ -1,30 +1,31 @@
-import {Component, ViewChild} from '@angular/core';
-import { Router } from '@angular/router';
+import {Component, ElementRef, ViewChild} from '@angular/core';
+import {Router} from '@angular/router';
 import {
-    IndividualAccount,
+    accountTypes,
     CorporateAccount,
-    ItemGroup,
-    ImageFileModel,
-    FileReaderEvent
-} from '../../../../shared/models';
-import { accountTypes, genderTypes } from '../../../../shared/constants';
-import {
-    PublisherAccountService,
-    DateRangePickerService,
     CountryService,
-    MomentService
-} from '../../../../shared/services';
+    DateRangePickerService,
+    genderTypes,
+    ImageFileModel,
+    IndividualAccount,
+    ItemGroup,
+    MomentService,
+    PublisherAccountService
+} from '../../../../shared';
 import * as moment from 'moment';
-import { env } from "../../../../../environments/environment";
+import {env} from "../../../../../environments/environment";
+
 
 
 @Component({
-    templateUrl : "update-account-details.component.html",
+    templateUrl: "update-account-details.component.html",
     styleUrls: ["update-account-details.component.scss"]
 })
 
 export class UpdateAccountDetailsComponent {
-    @ViewChild('fileInput', {static: false}) uploadFileInput: ElementRef;
+    @ViewChild('idCardImageInput', {static: false}) uploadIdCardImage: ElementRef;
+    @ViewChild('npwpImageInput', {static: false}) uploadNpwpImage: ElementRef;
+    @ViewChild('pkpImageInput', {static: false}) uploadPkpImage: ElementRef;
     individual = new IndividualAccount();
     corporate = new CorporateAccount();
     isLoading: boolean = true;
@@ -36,20 +37,21 @@ export class UpdateAccountDetailsComponent {
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
-    isLegacyPublisherIdentificationDataEnabled : boolean = false;
+    isLegacyPublisherIdentificationDataEnabled: boolean = false;
     env = env;
     accountType: string;
     isIndividual: boolean;
     birthday: string;
     datePicker: any;
-    defaultImage : string = "../../../assets/images/default-img.svg";
+    defaultImage : string = "../../assets/images/default-img.svg";
 
-    constructor( private router: Router,
-            private publisherAccountService: PublisherAccountService,
-            private countryService: CountryService,
-            private momentService: MomentService,
-            private dateRangePickerService: DateRangePickerService,
-    ) {}
+    constructor(private router: Router,
+                private publisherAccountService: PublisherAccountService,
+                private countryService: CountryService,
+                private momentService: MomentService,
+                private dateRangePickerService: DateRangePickerService,
+    ) {
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -76,10 +78,10 @@ export class UpdateAccountDetailsComponent {
                     this.corporate = account;
                     this.isIndividual = false;
                     this.countryService.isLegacyPublisherIdentificationDataEnabled().subscribe(
-                            ( isLegacyPublisherIdentificationDataEnabled: boolean ) => {
-                                this.isLegacyPublisherIdentificationDataEnabled = isLegacyPublisherIdentificationDataEnabled;
-                            }
-                        );
+                        (isLegacyPublisherIdentificationDataEnabled: boolean) => {
+                            this.isLegacyPublisherIdentificationDataEnabled = isLegacyPublisherIdentificationDataEnabled;
+                        }
+                    );
                 }
                 this.isLoading = false;
             },
@@ -88,24 +90,24 @@ export class UpdateAccountDetailsComponent {
             }
         );
     }
-    
+
     initDatePicker() {
         if (this.birthday == null) {
             this.birthday = this.momentService.getDateToday();
         }
         this.datePicker = this.dateRangePickerService.generateDateSinglePickerOptions(this.birthday);
     }
-    
+
     onGenderChanged(selectedGenderType: ItemGroup) {
         this.selectedGenderType = selectedGenderType;
     }
-    
-    uploadImage( event, imageFile: ImageFileModel) {
+
+    uploadImage(event, imageFile: ImageFileModel) {
         if (event.target.files && event.target.files[0]) {
             let reader = new FileReader();
             imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             imageFile.fileDetail = event.target.files[0];
-            reader.onload = ( event ) => {
+            reader.onload = (event) => {
                 imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             };
             reader.readAsDataURL(event.target.files[0]);
@@ -120,33 +122,33 @@ export class UpdateAccountDetailsComponent {
         this.individual.gender = this.selectedGenderType.name;
         this.individual.birthday = moment(this.birthday).format("YYYY-MM-DD");
         this.publisherAccountService.updateIndividual(this.createAccountFormData(this.individual)).subscribe(
-                result => {
-                    this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
-                }, error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
+            result => {
+                this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
         );
     }
-    
+
     corporateSubmit() {
         this.isFailed = false;
         this.isLoading = true;
         this.publisherAccountService.updateCorporate(this.createAccountFormData(this.corporate)).subscribe(
-                result => {
-                    this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
-                }, error => {
-                    this.isFailed = true;
-                    this.isLoading = false;
-                }
+            result => {
+                this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
+            }, error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
         );
     }
-    
-    onDateSelected( date ) {
+
+    onDateSelected(date) {
         this.birthday = this.momentService.formatDate(date.start);
     }
 
-    private createAccountFormData(account: (CorporateAccount | IndividualAccount)): FormData{
+    private createAccountFormData(account: (CorporateAccount | IndividualAccount)): FormData {
         let formData: FormData = new FormData();
         formData.append('_content', JSON.stringify(account));
         formData.append('_content_type', 'application/json');
@@ -156,15 +158,25 @@ export class UpdateAccountDetailsComponent {
         if (this.npwpImage.imageEncodedData != undefined) {
             formData.append('npwpImage', this.npwpImage.fileDetail, this.npwpImage.fileDetail.name);
         }
-        if (this.idCardImage.fileDetail != undefined){
+        if (this.idCardImage.fileDetail != undefined) {
             formData.append("idCardImage", this.idCardImage.fileDetail, this.idCardImage.fileDetail.name);
         }
         return formData;
     }
 
-    handleBrowseFile(event) {
+    handleIdCardImageChange(event) {
         event.preventDefault();
-        this.uploadFileInput.nativeElement.value = '';
-        this.uploadFileInput.nativeElement.click();
+        this.uploadIdCardImage.nativeElement.value = '';
+        this.uploadIdCardImage.nativeElement.click();
+    }
+
+    handleNpwpImageChange() {
+        this.uploadNpwpImage.nativeElement.value = '';
+        this.uploadNpwpImage.nativeElement.click();
+    }
+
+    handlePkpImageChange() {
+        this.uploadPkpImage.nativeElement.value = '';
+        this.uploadPkpImage.nativeElement.click();
     }
 }

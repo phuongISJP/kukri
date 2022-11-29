@@ -2,32 +2,28 @@ import {Component} from '@angular/core';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {env} from '../../environments/environment';
 import {
-    AccountTabName,
     AccountTabPath,
     accountTypes,
-    campaignStatus,
-    localStorageName,
-    onboardingStatus,
-    siteStatus
-} from "../shared/constants";
-import {BankAccount, Currency, Site} from "../shared/models";
-import {
-    AuthService, BankAccountService,
+    AuthService,
+    BankAccount,
+    BankAccountService,
     CampaignService,
+    campaignStatus,
     CountryService,
     CryptoService,
     ErrorLogService,
+    localStorageName,
     LocalStorageService,
+    onboardingStatus,
     PublisherAccountService,
     ReferralService,
-    SiteService
-} from '../shared/services';
+    Site,
+    SiteService,
+    siteStatus
+} from "../shared";
 import {CustomNavigationExpansion} from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import {Router} from '@angular/router';
-import {
-    TutorialContainingPageBaseComponent
-} from "./tutorial-containing-page-base/tutorial-containing-page-base.component";
-import bankAccount = AccountTabName.bankAccount;
+import {TutorialContainingPageBaseComponent} from "./tutorial-containing-page-base";
 
 @Component({
     selector: 'body',
@@ -128,7 +124,6 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     getCurrentBankAccount() {
         this.isLoading = true;
-
         this.bankAccountService.getBankAccount().subscribe(
             (bankAccount: BankAccount) => {
                 this.bankAccount = bankAccount;
@@ -144,7 +139,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     setBankAccountInfo(bankAccount: BankAccount) {
         this.bankAccountService.setBankAccount(bankAccount);
-        this.bankAccountService.setBankAccountRequestItems(!this.bankAccountService.checkBankAccountIsRequest(bankAccount));
+        this.bankAccountService.setBankAccountIsRequest(!this.bankAccountService.checkBankAccountIsRequest(bankAccount));
         this.bankAccountService.bankAccountIsRequest$.subscribe(
             isRequestItems => this.bankAccountIsRequest = isRequestItems
         )

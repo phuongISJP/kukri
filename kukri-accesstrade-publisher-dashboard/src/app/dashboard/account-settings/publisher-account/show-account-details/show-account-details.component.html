@@ -5,7 +5,7 @@
                  class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
             <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="isIndividual">
                 <div class="row account-details">
-                    <div class="colum-1 col-sm-3">
+                    <div class="colum-1 col-sm-3" *ngIf="env.isIdCardEnabled">
                         <div class="form-group">
                             <label class="text-left">{{"Identity Card Photo" | translate}}</label>
                             <img [src]="defaultImage" class="img-responsive identity-card">
@@ -17,7 +17,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="colum-2 col-sm-9">
+                    <div class="colum-2 {{env.isIdCardEnabled  ? 'col-sm-9 left-light' : 'col-sm-12'}}">
                         <div class="row-item row">
                             <div class="col-sm-6 col-xs-12">
                                 <label>{{"First Name" | translate}}</label>
@@ -87,7 +87,7 @@
                  class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="col-sm-6">
-                    <div class="row-item row" *ngIf="!isLegacyPublisherIdentificationDataEnabled">
+                    <div class="row-item row" *ngIf="isLegacyPublisherIdentificationDataEnabled">
                         <div class="col-sm-12">
                             <label>{{"Company Name" | translate}}</label>
                             <p class="text-left">{{corporate.companyName}}</p>
@@ -114,17 +114,17 @@
                         </div>
                     </div>
                     <div class="row-item row">
-                        <div class="col-sm-6" *ngIf="!env.isCommercialRegistrationNumberEnabled">
+                        <div class="col-sm-6" *ngIf="env.isCommercialRegistrationNumberEnabled">
                             <label>{{"Commercial Registration Number" | translate}}</label>
                             <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
                         </div>
-                        <div class="col-sm-6" *ngIf="!env.isVATNumberEnabled">
+                        <div class="col-sm-6" *ngIf="env.isVATNumberEnabled">
                             <label>{{"VAT Number" | translate}}</label>
                             <p class="text-left">{{corporate.vatNumber}}</p>
                         </div>
                     </div>
                 </div>
-                <div *ngIf="!isLegacyPublisherIdentificationDataEnabled" class="col-sm-6">
+                <div *ngIf="isLegacyPublisherIdentificationDataEnabled" class="col-sm-6">
                     <div class="row-item row">
                         <div class="col-sm-6">
                             <div class="mb15">
@@ -143,7 +143,6 @@
                                    class="alert-warning">{{corporate.npwpRejectionMessage}}</span>
                             </div>
                         </div>
-
                         <div class="col-sm-6">
                             <div>
                                 <label>{{"PKP Number" | translate}}</label>

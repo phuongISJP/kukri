@@ -8,14 +8,16 @@ class MockRouter {
 }
 
 class MockBankAccountService {
-    getBankAccount() {};
+    getBankAccount() {
+        return null;
+    };
+    getBankAccountInfo = jasmine.createSpy('getBankAccountInfo');
 }
 
 describe( 'ShowBankAccountComponent Test', () => {
     let underTest: ShowBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
     const mockRouter = new MockRouter();
-
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
@@ -30,30 +32,15 @@ describe( 'ShowBankAccountComponent Test', () => {
             underTest = new ShowBankAccountComponent( router, bankAccountService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD call setData method WHEN not occurred error', () => {
+    it( 'Method ngOnInit SHOULD call getBankAccountInfo method WHEN component initial', () => {
         // given
-        const bankAccount = new BankAccount();
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of(bankAccount) );
-        spyOn( underTest, 'setData' ).and.stub();
+        spyOn( underTest, 'getBankAccountInfo' ).and.stub()
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.setData ).toHaveBeenCalledWith( bankAccount );
-    } );
-
-    it( 'Method ngOnInit SHOULD not call setData method WHEN occurred error', () => {
-        // given
-        const bankAccount = new BankAccount();
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.throwError("") );
-        spyOn( underTest, 'setData' ).and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( underTest.setData ).not.toHaveBeenCalled();
+        expect(underTest.getBankAccountInfo).toHaveBeenCalled();
     } );
 
     it( 'Method setData SHOULD not set currency and isOtherBank data method WHEN bank data had not values', () => {

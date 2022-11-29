@@ -347,9 +347,9 @@ fieldset[disabled] .btn-primary:hover,
   Corporate publisher account certificate image styles.
 */
 .certificate-image {
-    max-height: 80%;
     height: auto;
     object-fit: contain;
+    width: 100px;
 }
 
 /*
@@ -1218,4 +1218,8 @@ p .pr5 {
 .update-account-details .row-item .form-group {
     margin-left: 0 !important;
     margin-right: 0 !important;
+}
+
+.daterangepicker .drp-calendar {
+    max-width: 350px;
 }

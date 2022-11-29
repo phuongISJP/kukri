@@ -10,6 +10,7 @@ class MockRouter {
 class MockBankAccountService {
     getBankAccount() {};
     listBank() {};
+    currenBankAccount = new Observable<BankAccount>();
 }
 
 class MockCurrencyService {
@@ -49,7 +50,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const bankAccount: BankAccount = new BankAccount();
         const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        const spyBankAccount = mockBankAccountService.currenBankAccount = new Observable<BankAccount>( observer => {
+            observer.next( bankAccount );
+        } );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
@@ -61,6 +64,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect(spyBankAccount).toEqual(mockBankAccountService.currenBankAccount);
         expect( underTest.currencies.length ).toBe( 2 );
         expect( underTest.banks.length ).toBe( 2 );
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
@@ -78,7 +82,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
         bankAccount.bankId = 2;
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        const spyBankAccount = mockBankAccountService.currenBankAccount = new Observable<BankAccount>( observer => {
+            observer.next( bankAccount );
+        } );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
@@ -90,6 +96,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect(spyBankAccount).toEqual(mockBankAccountService.currenBankAccount);
         expect( underTest.currencies.length ).toBe( 2 );
         expect( underTest.banks.length ).toBe( 2 );
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
@@ -107,7 +114,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
         bankAccount.bankId = 2;
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        const spyBankAccount = mockBankAccountService.currenBankAccount = new Observable<BankAccount>( observer => {
+            observer.next( bankAccount );
+        } );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
@@ -119,6 +128,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect(spyBankAccount).toEqual(mockBankAccountService.currenBankAccount);
         expect( underTest.currencies.length ).toBe( 2 );
         expect( underTest.banks.length ).toBe( 2 );
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
@@ -136,8 +146,10 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
         bankAccount.bankId = 3;
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
+        const spyBankAccount = mockBankAccountService.currenBankAccount = new Observable<BankAccount>( observer => {
+            observer.next( bankAccount );
+        } );
         spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
         spyOn( mockLocalizationService, 'localize' ).and.callFake(data => {
@@ -148,6 +160,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect(spyBankAccount).toEqual(mockBankAccountService.currenBankAccount);
         expect( underTest.currencies.length ).toBe( 2 );
         expect( underTest.banks.length ).toBe( 2 );
         expect( underTest.checkOtherBank ).toHaveBeenCalled();
@@ -165,7 +178,9 @@ describe( 'UpdateBankAccountComponent Test', () => {
         const banks: Item[] = [new Item( "name1", 1 ), new Item( "name2", 2 )];
         bankAccount.bankId = 3;
         const currencies: Currency[] = [ new Currency( "code1", "name1" ), new Currency( "code2", "name2" ) ]
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( bankAccount ) );
+        const spyBankAccount = mockBankAccountService.currenBankAccount = new Observable<BankAccount>( observer => {
+            observer.next( bankAccount );
+        } );
         spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( banks ) );
         spyOn( mockCurrencyService, 'getAvailableCurrencies' ).and.returnValue( Observable.of(currencies) );
         spyOn( underTest, 'checkOtherBank' ).and.stub();
@@ -177,6 +192,7 @@ describe( 'UpdateBankAccountComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect(spyBankAccount).toEqual(mockBankAccountService.currenBankAccount);
         expect( underTest.currencies.length ).toBe( 2 );
         expect( underTest.banks.length ).toBe( 2 );
         expect( underTest.checkOtherBank ).toHaveBeenCalled();

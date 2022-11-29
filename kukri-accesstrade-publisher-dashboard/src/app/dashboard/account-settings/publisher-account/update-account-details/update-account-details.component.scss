@@ -2,13 +2,20 @@
   .column-2.left-border {
     border-left: 1px solid #EEEEEE;
     padding-left: 20px;
+    @media screen and (max-width: 767px) {
+      border-left: none;
+      padding-left: 0;
+    }
+
   }
+
   .upload-image-group {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
     align-items: center;
   }
+
   .upload-button {
     display: flex;
     background: #FFFFFF;
@@ -24,6 +31,7 @@
     height: 32px;
     align-items: center;
   }
+
   .certificate-image {
     width: 100px;
     height: 100px;

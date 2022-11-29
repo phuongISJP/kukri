@@ -1,21 +1,23 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { Router } from '@angular/router';
-import { Observable } from "rxjs/Observable";
-import { DashboardComponent } from "../../app/dashboard/dashboard.component";
-import { IndividualAccount, Site } from "../../app/shared/models";
+import {inject, TestBed} from "@angular/core/testing";
+import {Router} from '@angular/router';
+import {Observable} from "rxjs/Observable";
+import {DashboardComponent} from "../../app/dashboard/dashboard.component";
 import {
-    AuthService, BankAccountService,
+    AccountTabName,
+    AuthService, BankAccount,
+    BankAccountService,
     CampaignService,
     CountryService,
     CryptoService,
     ErrorLogService,
+    IndividualAccount,
     LocalStorageService,
     PublisherAccountService,
     ReferralService,
+    Site,
     SiteService
-} from "../../app/shared/services";
-import {AccountTabName} from "../../app";
-import bankAccount = AccountTabName.bankAccount;
+} from "../../app";
+import {of} from "rxjs";
 
 class MockAuthService {
 }
@@ -33,6 +35,9 @@ class MockSiteService {
 
     setCurrentSiteId() {
     }
+
+    sitesIsEmpty$ = new Observable<boolean>();
+    currentSites$ = new Observable<Site[]>();
 }
 
 class MockErrorLogService {
@@ -78,6 +83,20 @@ class mockCryptoService{
 }
 
 class MockBankAccountService {
+    getBankAccount() {};
+    listBank() {};
+    currenBankAccount = new Observable<BankAccount>();
+    setBankAccount() {};
+    setBankAccountIsRequest(isRequest : boolean) {
+        return null;
+    };
+    checkBankAccountIsRequest(bankAccount: BankAccount) {
+        return null;
+    };
+    bankAccountIsRequest$ = new Observable<boolean>();
+    bankAccountIsRequest() {
+        return null;
+    }
 }
 
 describe( 'Test DashboardComponent: ', () => {
@@ -168,6 +187,8 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
         spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
+        spyOn(underTest, 'getCurrentBankAccount').and.stub();
+        spyOn(underTest, 'getListSite').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -185,6 +206,9 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
         expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
+        expect(underTest.getCurrentBankAccount).toHaveBeenCalled();
+        expect(underTest.getListSite).toHaveBeenCalled();
+
     } );
 
     it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
@@ -200,6 +224,8 @@ describe( 'Test DashboardComponent: ', () => {
         spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
         spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
         spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
+        spyOn(underTest, 'getCurrentBankAccount').and.stub();
+        spyOn(underTest, 'getListSite').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -215,6 +241,8 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
         expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
         expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
+        expect(underTest.getCurrentBankAccount).toHaveBeenCalled();
+        expect(underTest.getListSite).toHaveBeenCalled()
     } );
 
     it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
@@ -232,6 +260,7 @@ describe( 'Test DashboardComponent: ', () => {
         site3.status = 'APPROVED';
 
         const sites: Site[] = [site1, site2, site3];
+        underTest.sites = sites;
         spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
@@ -239,11 +268,60 @@ describe( 'Test DashboardComponent: ', () => {
         underTest.setCurrentSite();
 
         // then
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 2 );
         expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
+        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 3 );
         expect( underTest.hasApprovedSite ).toBeTruthy();
         expect( underTest.isLoading ).toBeFalsy();
     } );
+
+    it('Method getCurrentBankAccount SHOULD call correct methods WHEN get current bank account successfully', () => {
+        // given
+        let bankAccount: BankAccount = new BankAccount();
+        underTest.isLoading = true;
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(underTest, 'setBankAccountInfo').withArgs(bankAccount).and.stub();
+
+        // when
+        underTest.getCurrentBankAccount();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(underTest.setBankAccountInfo).toHaveBeenCalledWith(bankAccount);
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method getCurrentBankAccount SHOULD call correct methods WHEN get current bank account failed', () => {
+        // given
+        underTest.isLoading = true;
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throw('error'));
+        spyOn(underTest, 'setBankAccountInfo').and.stub();
+
+        // when
+        underTest.getCurrentBankAccount();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(underTest.setBankAccountInfo).not.toHaveBeenCalled();
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method setBankAccountInfo SHOULD set correct variables WHEN bank account is not empty', () => {
+        // given
+        let bankAccount: BankAccount = new BankAccount();
+        bankAccount.bankId = 1;
+        mockBankAccountService.bankAccountIsRequest$ = Observable.of(false);
+        spyOn(mockBankAccountService,'setBankAccount').withArgs(bankAccount).and.stub();
+        spyOn(mockBankAccountService,'setBankAccountIsRequest').and.stub();
+
+        // when
+        underTest.setBankAccountInfo(bankAccount);
+
+        // then
+        expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.setBankAccountIsRequest).toHaveBeenCalledWith(!mockBankAccountService.checkBankAccountIsRequest(bankAccount));
+        expect(underTest.bankAccountIsRequest).toBeFalsy()
+    });
 
     it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is empty', () => {
         // given

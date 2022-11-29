@@ -1,10 +1,19 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { BankAccount, ItemGroup, Item, ImageFileModel, FileReaderEvent, Currency } from '../../../../shared/models';
-import { BankAccountService, CurrencyService, LocalizationService } from '../../../../shared/services';
-import {AccountTabPath, bankAccountTypes, otherBank} from '../../../../shared/constants';
-import { env } from '../../../../../environments/environment';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {forkJoin} from 'rxjs/observable/forkJoin';
+import {
+    AccountTabPath,
+    BankAccount,
+    BankAccountService,
+    bankAccountTypes,
+    Currency,
+    CurrencyService,
+    ImageFileModel,
+    ItemGroup,
+    LocalizationService,
+    otherBank
+} from '../../../../shared';
+import {env} from '../../../../../environments/environment';
 
 @Component( {
     templateUrl: 'update-bank-account.component.html'

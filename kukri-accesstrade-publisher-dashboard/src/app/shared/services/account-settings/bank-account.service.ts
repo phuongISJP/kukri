@@ -39,7 +39,7 @@ export class BankAccountService {
      * true: request bank account
      * false: bank account already added
      */
-    setBankAccountRequestItems(isRequest: boolean) {
+    setBankAccountIsRequest(isRequest: boolean) {
         this.bankAccountIsRequest.next(isRequest);
     }
 
@@ -52,7 +52,7 @@ export class BankAccountService {
             data => {
                 let isRequest = !this.checkBankAccountIsRequest(data);
                 this.setBankAccount(data);
-                this.setBankAccountRequestItems(isRequest);
+                this.setBankAccountIsRequest(isRequest);
             }
         );
     }

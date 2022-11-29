@@ -25,8 +25,8 @@ export class ShowAccountDetailsComponent {
     isLegacyPublisherIdentificationDataEnabled : boolean = false;
     env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
-    defaultImage : string = "../../../assets/images/default-img.svg";
-    
+    defaultImage : string = "../../assets/images/default-img.svg";
+
     constructor( private publisherAccountService: PublisherAccountService, private countryService: CountryService ) {}
 
     ngOnInit() {

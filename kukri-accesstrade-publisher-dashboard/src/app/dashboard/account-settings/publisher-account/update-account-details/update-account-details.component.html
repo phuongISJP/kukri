@@ -1,23 +1,18 @@
 <div class="col-md-12">
-    <div class="panel mb20 table-responsive">
+    <div class="panel mb20 table-responsive" *ngIf="isIndividual">
         <div class="panel-body">
             <div *ngIf="isFailed"
                  class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
-            <form (ngSubmit)="individualSubmit()" *ngIf="isIndividual" class="form-horizontal ng-pristine ng-valid">
+            <form (ngSubmit)="individualSubmit()" class="form-horizontal ng-pristine ng-valid">
                 <div class="row update-account-details">
                     <div class="column-1 col-sm-3" *ngIf="env.isIdCardEnabled">
                         <div class="form-group">
                             <label class="control-label mb15">{{"Identity Card Photo" | translate}}</label>
                             <div class="upload-image-group">
-                                <input #fileInput type="file" (change)="uploadImage($event, idCardImage)"
+                                <input #idCardImageInput type="file" (change)="uploadImage($event, idCardImage)"
                                        accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none">
-                                <div *ngIf="idCardImage?.imageEncodedData">
-                                    <img src="{{idCardImage.imageEncodedData}}" class="certificate-image">
-                                </div>
-                                <div *ngIf="idCardImage?.imageEncodedData">
-                                    <img src="{{defaultImage}}" class="certificate-image">
-                                </div>
-                                <button (click)="handleBrowseFile($event)"
+                                <img src="{{idCardImage.imageEncodedData || defaultImage}}" class="certificate-image">
+                                <button (click)="handleIdCardImageChange($event)"
                                         class="upload-button">{{'Upload Photo' | translate}}</button>
                             </div>
                         </div>
@@ -104,8 +99,10 @@
             </form>
         </div>
     </div>
-    <div class="panel mb20 table-responsive">
-        <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm" *ngIf="!isIndividual"
+    <div class="panel mb20 table-responsive" *ngIf="!isIndividual">
+        <div *ngIf="isFailed"
+             class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
+        <form (ngSubmit)="corporateSubmit()" #corporateForm="ngForm"
               class="form-horizontal ng-pristine ng-valid">
             <div class="panel-heading">
                 <h4 class="mb5 left">{{"Corporate Information" | translate}}</h4>
@@ -113,9 +110,9 @@
             <div class="panel-body">
                 <hr>
                 <div class="row update-account-details">
-                    <div class="column-1 {{!isLegacyPublisherIdentificationDataEnabled ? 'col-sm-6' : 'col-sm-12'}}">
+                    <div class="column-1 {{isLegacyPublisherIdentificationDataEnabled ? 'col-sm-6' : 'col-sm-12'}}">
                         <div class="row-item row">
-                            <div class="form-group col-sm-12" *ngIf="!isLegacyPublisherIdentificationDataEnabled">
+                            <div class="form-group col-sm-12" *ngIf="isLegacyPublisherIdentificationDataEnabled">
                                 <label class="control-label">{{"Company Name" | translate}}</label>
                                 <input type="text" class="form-control" name="companyName"
                                        [(ngModel)]="corporate.companyName"
@@ -158,7 +155,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="pdl20 column-2 col-sm-6" *ngIf="!isLegacyPublisherIdentificationDataEnabled">
+                    <div class="pdl20 column-2 col-sm-6" *ngIf="isLegacyPublisherIdentificationDataEnabled">
                         <div class="row-item row">
                             <div class="col-sm-6">
                                 <div class="form-group">
@@ -170,12 +167,17 @@
                                        class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb15">{{"NPWP" | translate}}</label>
-                                    <input type="file" (change)="uploadImage($event, npwpImage)"
-                                           placeholder="Upload file"
-                                           accept=".jpg,.jpeg,.png,.gif,.bmp">
-                                    <img src="{{corporate.npwpImageUrl || npwpImage.imageEncodedData || defaultImage}}"
-                                         class="certificate-image">
+                                    <label class="control-label mb15">{{"NPWP Photo" | translate}}</label>
+                                    <div class="w100">
+                                        <input #npwpImageInput (change)="uploadImage($event, npwpImage)"
+                                               accept=".jpg,.jpeg,.png,.gif,.bmp"
+                                               placeholder="Upload file"
+                                               style="display: none" type="file">
+                                        <img (click)="handleNpwpImageChange()"
+                                             class="certificate-image"
+                                             src="{{npwpImage.imageEncodedData || corporate.npwpImageUrl || defaultImage}}"
+                                             style="cursor: pointer">
+                                    </div>
                                 </div>
                             </div>
                             <div class="col-sm-6">
@@ -188,12 +190,17 @@
                                        class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb15">{{"PKP" | translate}}</label>
-                                    <input type="file" (change)="uploadImage($event, pkpImage)"
-                                           placeholder="Upload file"
-                                           accept=".jpg,.jpeg,.png,.gif,.bmp">
-                                    <img src="{{corporate.pkpImageUrl || pkpImage.imageEncodedData || defaultImage}}"
-                                         class="certificate-image">
+                                    <label class="control-label mb15">{{"PKP Photo" | translate}}</label>
+                                    <div class="w100">
+                                        <input #pkpImageInput (change)="uploadImage($event, pkpImage)"
+                                               accept=".jpg,.jpeg,.png,.gif,.bmp"
+                                               placeholder="Upload file"
+                                               style="display: none" type="file">
+                                        <img (click)="handlePkpImageChange()"
+                                             class="certificate-image"
+                                             src="{{pkpImage.imageEncodedData || corporate.pkpImageUrl || defaultImage}}"
+                                             style="cursor: pointer">
+                                    </div>
                                 </div>
                             </div>
                         </div>
