@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 })
 export class AccountProfileComponent extends BaseComponent implements OnInit {
   account: Account;
+  readonly noImagePath = 'assets/images/no-image-camera-icon.png';
 
   constructor(private location: Location,
     private router: Router,
