@@ -9,9 +9,9 @@ import {
     MultiSelectorModule,
     PaginationModule,
     PipesModule,
-    PopupModule,
+    PopupModule, SharedFunctions,
     SingleAutocompleteModule
-} from '../../../shared';
+} from "../../../shared";
 import {CommonModule} from '@angular/common';
 import {BonusTableModule} from './bonus-table/bonus-table.module';
 import {MatDialogModule} from '@angular/material/dialog';
