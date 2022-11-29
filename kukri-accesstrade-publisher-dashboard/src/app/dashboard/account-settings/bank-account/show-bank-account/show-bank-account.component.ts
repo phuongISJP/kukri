@@ -1,11 +1,13 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { BankAccount } from '../../../../shared/models';
-import { BankAccountService } from '../../../../shared/services';
-import { otherBank } from '../../../../shared/constants';
-import { env } from '../../../../../environments/environment';
+import {Component} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {BankAccount} from '../../../../shared/models';
+import {BankAccountService} from '../../../../shared/services';
+import {AccountTabName, AccountTabPath, otherBank} from '../../../../shared/constants';
+import {env} from '../../../../../environments/environment';
+import {forkJoin} from "rxjs/observable/forkJoin";
+import bankAccount = AccountTabName.bankAccount;
 
-@Component( {
+@Component({
     templateUrl: 'show-bank-account.component.html'
 })
 
@@ -16,21 +18,37 @@ export class ShowBankAccountComponent {
     isOtherBank: boolean = false;
     currency: string = "";
     env = env;
+    accountTabPath = AccountTabPath
 
-    constructor( private route: ActivatedRoute,
-            private bankAccountService: BankAccountService ) { }
+    constructor(
+        public router: Router,
+        private bankAccountService: BankAccountService
+    ) {
+    }
 
     ngOnInit() {
-        this.isLoading = true;
+        this.getBankAccountInfo();
+    }
 
-        this.bankAccountService.getBankAccount().subscribe(
-            (bankAccount: BankAccount) => {
-                this.setData(bankAccount);
-                this.isLoading = false; 
+    getBankAccountInfo() {
+        this.isLoading = true;
+        this.bankAccountService.currenBankAccount.subscribe(
+            bankAccount => {
+                this.setData(bankAccount)
+                this.isLoading = false;
             },
-            error => { this.isFailed = true; this.isLoading = false; }
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
+        this.bankAccountService.bankAccountIsRequest$.subscribe(
+            isRequest => {
+                if(isRequest) this.router.navigate([this.accountTabPath.bankAccountEditPath]);
+            }
         );
     }
+
 
     setData(bankAccount) {
         this.bankAccount = bankAccount;

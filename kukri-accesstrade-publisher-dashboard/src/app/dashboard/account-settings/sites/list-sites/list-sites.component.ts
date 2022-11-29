@@ -29,7 +29,7 @@ export class ListSiteComponent {
     this.isDeletionFailed = false;
 
     this.initSiteToDelete();
-    this.siteService.listSites().subscribe(
+    this.siteService.currentSites.subscribe(
       (sites: Site[]) => { this.sites = sites; this.isLoading = false; },
       error => { this.isFailed = true; this.isLoading = false; }
     );
@@ -78,16 +78,11 @@ export class ListSiteComponent {
         this.isLoading = true;
         this.isFailed = false;
         this.isDeletionFailed = false;
-
-        for (let i: number = 0; i < this.sites.length; i++) {
-          if (this.sites[i].id == this.siteToDelete.id) {
-            this.sites.splice(i, 1);
-            break;
-          }
-        }
+        this.sites.splice(this.sites.indexOf(this.siteToDelete), 1);
         this.refreshCurrentSiteIdAfterDeleted();
         this.initSiteToDelete();
         this.isLoading = false;
+        this.siteService.reloadSites();
       },
       error => { this.isDeletionFailed = true; this.isLoading = false; }
     );

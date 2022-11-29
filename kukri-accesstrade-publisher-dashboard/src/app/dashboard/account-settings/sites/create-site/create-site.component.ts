@@ -106,6 +106,7 @@ export class CreateSiteComponent {
             ( createdSite: Site ) => {
                 if ( createdSite && createdSite.id > 0 ) {
                     this.router.navigate( ['/dashboard/account-settings/sites/show', createdSite.id] );
+                    this.siteService.reloadSites();
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;

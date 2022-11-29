@@ -1,229 +1,215 @@
 <div class="col-md-12">
-    <div class="panel mb20 table-responsive">
+    <div class="panel mb20 table-responsive" *ngIf="isIndividual">
+        <div class="panel-body">
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
+            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="isIndividual">
+                <div class="row account-details">
+                    <div class="colum-1 col-sm-3">
+                        <div class="form-group">
+                            <label class="text-left">{{"Identity Card Photo" | translate}}</label>
+                            <img [src]="defaultImage" class="img-responsive identity-card">
+                        </div>
+                        <div class="form-group">
+                            <label class="text-left">{{"Identity Card Number" | translate}}</label>
+                            <div class="text-left">
+                                <p class="text-left">{{individual.idCardNumber}}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="colum-2 col-sm-9">
+                        <div class="row-item row">
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"First Name" | translate}}</label>
+                                <p class="text-left">{{individual.firstName}}</p>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Last Name" | translate}}</label>
+                                <p class="text-left">{{individual.lastName}}</p>
+                            </div>
+                        </div>
+                        <div class="row-item row">
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Gender" | translate}}</label>
+                                <p class="text-left">{{individual.gender}}</p>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Birthday" | translate}}</label>
+                                <p class="text-left">{{individual.birthday}}</p>
+                            </div>
+                        </div>
+                        <div class="row-item row">
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Address" | translate}}</label>
+                                <p class="text-left">{{individual.address}}</p>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Province" | translate}}</label>
+                                <p class="text-left">{{individual.province}}</p>
+                            </div>
+                        </div>
+                        <div class="row-item row">
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"City" | translate}}</label>
+                                <p class="text-left">{{individual.city}}</p>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Zip Code" | translate}}</label>
+                                <p class="text-left">{{individual.zipCode}}</p>
+                            </div>
+                        </div>
+                        <div class="row-item row">
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Phone Number" | translate}}</label>
+                                <p class="text-left">{{individual.phoneNumber}}</p>
+                            </div>
+                            <div class="col-sm-6 col-xs-12">
+                                <label>{{"Email" | translate}}</label>
+                                <p class="text-left">{{individual.email}}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group w100 text-right">
+                    <button class="btn btn-primary" type="button"
+                            [routerLink]="['/dashboard/account-settings/publisher-account/edit']">{{"Edit" | translate}}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div class="panel mb20 table-responsive" *ngIf="!isIndividual">
         <div class="panel-heading">
-          <h4 class="mb5 left">{{"Profile" | translate}}</h4>
+            <h4 class="mb5 left">{{"Corporate Information" | translate}}</h4>
         </div>
         <div class="panel-body">
-          <hr>
-          <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
-            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="isIndividual">
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.lastName}}</p>
-              </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"First Name" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.firstName}}</p>
+            <hr>
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="col-sm-6">
+                    <div class="row-item row" *ngIf="!isLegacyPublisherIdentificationDataEnabled">
+                        <div class="col-sm-12">
+                            <label>{{"Company Name" | translate}}</label>
+                            <p class="text-left">{{corporate.companyName}}</p>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="col-sm-6">
+                            <label>{{"Address" | translate}}</label>
+                            <p class="text-left">{{corporate.address}}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>{{"Province" | translate}}</label>
+                            <p class="text-left">{{corporate.province}}</p>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="col-sm-6">
+                            <label>{{"City" | translate}}</label>
+                            <p class="text-left">{{corporate.city}}</p>
+                        </div>
+                        <div class="col-sm-6">
+                            <label>{{"Zip Code" | translate}}</label>
+                            <p class="text-left">{{corporate.zipCode}}</p>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="col-sm-6" *ngIf="!env.isCommercialRegistrationNumberEnabled">
+                            <label>{{"Commercial Registration Number" | translate}}</label>
+                            <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
+                        </div>
+                        <div class="col-sm-6" *ngIf="!env.isVATNumberEnabled">
+                            <label>{{"VAT Number" | translate}}</label>
+                            <p class="text-left">{{corporate.vatNumber}}</p>
+                        </div>
+                    </div>
                 </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Gender" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.gender}}</p>
+                <div *ngIf="!isLegacyPublisherIdentificationDataEnabled" class="col-sm-6">
+                    <div class="row-item row">
+                        <div class="col-sm-6">
+                            <div class="mb15">
+                                <label>{{"NPWP Number" | translate}}</label>
+                                <p class="text-left">{{corporate.npwpNumber}}</p>
+                            </div>
+                            <div class="mb15">
+                                <label class="mb15">{{"NPWP" | translate}}</label>
+                                <span *ngIf="corporate.npwpStatus!==certificateApprovalStatus.approved"
+                                      class="{{corporate.npwpStatus}}-label">{{corporate.npwpStatus}}</span>
+                                <div class="mb15">
+                                    <img src="{{corporate.npwpImageUrl || defaultImage}}"
+                                         class="certificate-image"/>
+                                </div>
+                                <span *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == certificateApprovalStatus.rejected"
+                                   class="alert-warning">{{corporate.npwpRejectionMessage}}</span>
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div>
+                                <label>{{"PKP Number" | translate}}</label>
+                                <p class="text-left">{{corporate.pkpNumber}}</p>
+                                <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == certificateApprovalStatus.rejected"
+                                   class="alert-warning">{{corporate.pkpRejectionMessage}}</p>
+                            </div>
+                            <div>
+                                <label class="mb15">{{"PKP" | translate}}</label>
+                                <span *ngIf="corporate.pkpStatus!==certificateApprovalStatus.approved"
+                                      class="{{corporate.pkpStatus}}-label">{{corporate.pkpStatus}}</span>
+                                <div>
+                                    <img src="{{corporate.pkpImageUrl || defaultImage}}"
+                                         class="certificate-image"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Birthday" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.birthday}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.zipCode}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Province" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.province}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"City" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.city}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Address" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.address}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Email" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.email}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Phone Number" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.phoneNumber}}</p>
-                </div>
-              </div>
-              <div class="form-group" *ngIf="env.isIdCardEnabled">
-                <label class="col-md-2 control-label">{{"Identity Card Number" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.idCardNumber}}</p>
-                </div>
-              </div>
-              <div class="form-group" *ngIf="env.isIdCardEnabled">
-                <label class="col-md-2 control-label">{{"Identity Card Photo" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{individual.idCardImageName}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                  <div class="col-md-6 control-label">
-                      <button class="btn btn-primary" type="button" [routerLink]="['/dashboard/account-settings/publisher-account/edit']">{{"Edit" | translate}}</button>
-                  </div>
-              </div>
             </form>
-          <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="!isIndividual">
-              <div class="form-group">
-                <h4 class="col-md-12">{{"Corporate Information" | translate}}</h4>
-              </div>
-              <hr>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Company Name" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.companyName}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.zipCode}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Province" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.province}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"City" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.city}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Address" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.address}}</p>
-                </div>
-              </div>
-              <div *ngIf="isLegacyPublisherIdentificationDataEnabled">
-                <div class="form-group">
-                  <label class="col-md-2 control-label">{{"NPWP Number" | translate}}</label>
-                  <div class="col-md-4 control-label">
-                      <p class="text-left">{{corporate.npwpNumber}}</p>
-                      <p *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.npwpRejectionMessage}}</p>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="col-md-2 control-label">{{"NPWP Photo" | translate}}</label>
-                  <div class="col-md-2">
-                      <img src="{{corporate.npwpImageUrl}}" *ngIf="corporate.npwpImageUrl" class="certificate-image" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="col-md-2 control-label">{{"NPWP Approval Status" | translate}}</label>
-                  <div class="col-md-1">
-                      <button type="button"
-                      class="btn ion btn-icon-circle icon {{corporate.npwpStatus | certificateApprovalStatusIconClass}}"
-                      title="{{corporate.npwpStatus}}" *ngIf="corporate.npwpStatus"></button>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="col-md-2 control-label">{{"PKP Number" | translate}}</label>
-                  <div class="col-md-4 control-label">
-                      <p class="text-left">{{corporate.pkpNumber}}</p>
-                      <p *ngIf="corporate.pkpRejectionMessage && corporate.pkpStatus == certificateApprovalStatus.rejected" class="text-danger xmedium">{{corporate.pkpRejectionMessage}}</p>
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="col-md-2 control-label">{{"PKP Photo" | translate}}</label>
-                  <div class="col-md-2">
-                      <img src="{{corporate.pkpImageUrl}}" *ngIf="corporate.pkpImageUrl" class="certificate-image" />
-                  </div>
-                </div>
-                <div class="form-group">
-                  <label class="col-md-2 control-label">{{"PKP Approval Status" | translate}}</label>
-                  <div class="col-md-1">
-                      <button type="button"
-                      class="btn ion btn-icon-circle icon {{corporate.pkpStatus | certificateApprovalStatusIconClass}}"
-                      title="{{corporate.pkpStatus}}" *ngIf="corporate.pkpStatus"></button>
-                  </div>
-                </div>
-              </div>
-              <div class="form-group" *ngIf="env.isCommercialRegistrationNumberEnabled">
-                <label class="col-md-2 control-label">{{"Commercial Registration Number" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.commercialRegistrationNumber}}</p>
-                </div>
-              </div>
-              <div class="form-group" *ngIf="env.isVATNumberEnabled">
-                <label class="col-md-2 control-label">{{"VAT Number" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.vatNumber}}</p>
-                </div>
-              </div>
-              <br />
-              <div class="form-group">
-                <h4 class="col-md-12">{{"Contact Information" | translate}}</h4>
-              </div>
-              <hr>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Last Name" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.contactLastName}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"First Name" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.contactFirstName}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Department" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.contactDepartment}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Position" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.contactPosition}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Email" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.contactEmail}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                <label class="col-md-2 control-label">{{"Phone Number" | translate}}</label>
-                <div class="col-md-4 control-label">
-                    <p class="text-left">{{corporate.contactPhoneNumber}}</p>
-                </div>
-              </div>
-              <div class="form-group">
-                  <div class="col-md-6 control-label">
-                      <button class="btn btn-primary" type="button" [routerLink]="['/dashboard/account-settings/publisher-account/edit']">{{"Edit" | translate}}</button>
-                  </div>
-              </div>
-            </form>
-          </div>
         </div>
-      </div>
+
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Contact Information" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to show the account details." | translate}} {{"Please try again." | translate}}</div>
+            <form role="form" class="form-horizontal ng-pristine ng-valid col-sm-12">
+                <div class="row-item row">
+                    <div class="col-sm-6">
+                        <label>{{"First Name" | translate}}</label>
+                        <p class="text-left">{{corporate.contactFirstName}}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{"Last Name" | translate}}</label>
+                        <p class="text-left">{{corporate.contactLastName}}</p>
+                    </div>
+                </div>
+                <div class="row-item row">
+                    <div class="col-sm-6">
+                        <label>{{"Department" | translate}}</label>
+                        <p class="text-left">{{corporate.contactDepartment}}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{"Position" | translate}}</label>
+                        <p class="text-left">{{corporate.contactPosition}}</p>
+                    </div>
+                </div>
+                <div class="row-item row">
+                    <div class="col-sm-6">
+                        <label>{{"Phone Number" | translate}}</label>
+                        <p class="text-left">{{corporate.contactPhoneNumber}}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{"Email" | translate}}</label>
+                        <p class="text-left">{{corporate.contactEmail}}</p>
+                    </div>
+                </div>
+                <div class="form-group w100 text-right">
+                    <button class="btn btn-primary" type="button"
+                            [routerLink]="['/dashboard/account-settings/publisher-account/edit']">{{"Edit" | translate}}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 <loader [isLoaderVisible]="isLoading"></loader>

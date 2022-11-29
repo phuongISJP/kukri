@@ -1,10 +1,10 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
+import {ActivatedRoute, Router} from '@angular/router';
 import { ShowBankAccountComponent } from '../../../../../app/dashboard/account-settings/bank-account/show-bank-account/show-bank-account.component';
 import { BankAccountService, BankAccount, Currency } from '../../../../../app';
 import { Observable } from 'rxjs';
 
-class MockActivatedRoute {
+class MockRouter {
 }
 
 class MockBankAccountService {
@@ -14,20 +14,20 @@ class MockBankAccountService {
 describe( 'ShowBankAccountComponent Test', () => {
     let underTest: ShowBankAccountComponent;
     const mockBankAccountService = new MockBankAccountService();
-    const mockActivatedRoute = new MockActivatedRoute();
+    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: ActivatedRoute, useValue: mockActivatedRoute },
+                { provide: Router, useValue: mockRouter },
                 { provide: BankAccountService, useValue: mockBankAccountService },
             ]
         } );
     } );
 
-    beforeEach( inject( [ActivatedRoute, BankAccountService],
-        ( route: ActivatedRoute, bankAccountService: BankAccountService) => {
-            underTest = new ShowBankAccountComponent( route, bankAccountService );
+    beforeEach( inject( [Router, BankAccountService],
+        ( router: Router, bankAccountService: BankAccountService) => {
+            underTest = new ShowBankAccountComponent( router, bankAccountService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call setData method WHEN not occurred error', () => {

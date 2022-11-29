@@ -1,8 +1,26 @@
-import { Item, ItemGroup} from '../models';
+import {Item, ItemGroup, ItemTab} from '../models';
+
+
+export module AccountTabName {
+    export const profile: string = 'Profile';
+    export const changePassword: string = 'Change Password';
+    export const bankAccount: string = 'Bank Account';
+    export const properties: string = 'Properties';
+};
+
+export module AccountTabPath  {
+    export const profilePath : string = "/dashboard/account-settings/publisher-account/show";
+    export const bankAccountPath : string = "/dashboard/account-settings/bank-account/show";
+    export const changePasswordPath : string = "/dashboard/account-settings/publisher-account/update-password";
+    export const propertiesPath : string = "/dashboard/account-settings/sites/list";
+    export const bankAccountEditPath : string = "/dashboard/account-settings/bank-account/edit";
+
+};
+
 
 
 /**
- *  SITE 
+ *  SITE
  */
 export const siteTypes: ItemGroup[] = [
     new ItemGroup("EMPTY", 0),
@@ -33,7 +51,6 @@ export module siteStatusIconClass {
     export const reviewing: string = "ion-ios-clock btn-primary";
     export const rejected: string = "ion-close btn-danger";
 };
-
 
 /**
  *  SUB ID 

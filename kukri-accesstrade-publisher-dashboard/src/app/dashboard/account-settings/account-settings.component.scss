@@ -1,0 +1,41 @@
+.account-setting-panel {
+  background: var(--white);
+}
+
+.panel-heading[name="account-setting"] {
+  padding-bottom: 0;
+
+  hr.single-line {
+    border-bottom: 1px solid var(--light-gray);
+    margin-bottom: 0 !important;
+    margin-top: 15px;
+  }
+}
+
+.settings-tab {
+  display: flex;
+  padding: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  li {
+    display: flex;
+    flex-wrap: nowrap;
+    list-style: none !important;
+    cursor: pointer;
+    padding: 10px;
+    align-items: center;
+
+    &.active {
+      border-bottom: 3px solid var(--at-secondary);
+    }
+
+    a {
+      padding: 12px;
+      font-size: 12px;
+      font-weight: bold;
+      white-space: nowrap;
+      color: var(--grey-04);
+    }
+  }
+}

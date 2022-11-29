@@ -1,0 +1,32 @@
+.update-account-details {
+  .column-2.left-border {
+    border-left: 1px solid #EEEEEE;
+    padding-left: 20px;
+  }
+  .upload-image-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .upload-button {
+    display: flex;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 2px;
+    padding: 4px 10px;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 12px;
+    text-align: center;
+    letter-spacing: 0.5px;
+    color: #464646;
+    height: 32px;
+    align-items: center;
+  }
+  .certificate-image {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+  }
+}

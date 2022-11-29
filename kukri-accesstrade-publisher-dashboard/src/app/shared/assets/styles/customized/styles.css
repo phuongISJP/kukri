@@ -347,7 +347,9 @@ fieldset[disabled] .btn-primary:hover,
   Corporate publisher account certificate image styles.
 */
 .certificate-image {
-    max-height: 80px;
+    max-height: 80%;
+    height: auto;
+    object-fit: contain;
 }
 
 /*
@@ -1184,4 +1186,36 @@ p .pr5 {
 
 .creative-selector .dropdown-select-button {
     min-height: 30px;
+}
+
+.exclamation-mark {
+    font-family: 'Ionicons';
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 17px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    letter-spacing: 0.5px;
+    color: var(--at-error);
+}
+
+.menu-item[name="account-settings"] {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+}
+
+.menu-item span.exclamation-mark {
+    margin-left: -20px;
+}
+.row-item {
+    margin-left: -20px!important;
+    margin-right: -20px!important;
+}
+
+.update-account-details .row-item .form-group {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
 }

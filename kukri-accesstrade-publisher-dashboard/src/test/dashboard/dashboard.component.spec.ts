@@ -4,7 +4,7 @@ import { Observable } from "rxjs/Observable";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { IndividualAccount, Site } from "../../app/shared/models";
 import {
-    AuthService,
+    AuthService, BankAccountService,
     CampaignService,
     CountryService,
     CryptoService,
@@ -14,6 +14,8 @@ import {
     ReferralService,
     SiteService
 } from "../../app/shared/services";
+import {AccountTabName} from "../../app";
+import bankAccount = AccountTabName.bankAccount;
 
 class MockAuthService {
 }
@@ -75,6 +77,9 @@ class MockCountryService {
 class mockCryptoService{
 }
 
+class MockBankAccountService {
+}
+
 describe( 'Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     let mockAuthService: MockAuthService = new MockAuthService();
@@ -86,6 +91,7 @@ describe( 'Test DashboardComponent: ', () => {
     const mockReferralService: MockReferralService = new MockReferralService();
     const mockCampaignService: MockCampaignService = new MockCampaignService();
     const mockCountryService: MockCountryService = new MockCountryService();
+    const mockBankAccountService : MockBankAccountService = new MockBankAccountService();
     beforeEach( () => {
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -102,7 +108,8 @@ describe( 'Test DashboardComponent: ', () => {
                 { provide: ReferralService, useValue: mockReferralService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: CryptoService, useValue: mockCryptoService }
+                { provide: CryptoService, useValue: mockCryptoService },
+                { provide: BankAccountService, useValue: mockBankAccountService }
             ]
         } );
     } );
@@ -118,7 +125,8 @@ describe( 'Test DashboardComponent: ', () => {
             ReferralService,
             CampaignService,
             CountryService,
-            CryptoService
+            CryptoService,
+            BankAccountService
         ],
         (
             siteService: SiteService,
@@ -130,7 +138,8 @@ describe( 'Test DashboardComponent: ', () => {
             referralService: ReferralService,
             campaignService: CampaignService,
             countryService: CountryService,
-            cryptoService: CryptoService
+            cryptoService: CryptoService,
+            bankAccountService: BankAccountService
         ) => {
             underTest = new DashboardComponent(
                 siteService,
@@ -142,7 +151,8 @@ describe( 'Test DashboardComponent: ', () => {
                 referralService,
                 campaignService,
                 countryService,
-                cryptoService );
+                cryptoService,
+                bankAccountService);
         }) );
 
     it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {

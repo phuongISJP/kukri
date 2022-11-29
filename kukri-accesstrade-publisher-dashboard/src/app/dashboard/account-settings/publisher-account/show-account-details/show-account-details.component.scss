@@ -1,0 +1,60 @@
+.account-details {
+  display: flex;
+  margin: 0!important;
+  .colum-1 {
+    .identity-card {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+  }
+
+  .colum-2 {
+    border-left: 1px solid #eeeeee;
+    padding-left: 20px;
+  }
+
+  .row-item {
+    display: flex;
+    p {
+      font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 20px;
+      color: #464646;
+    }
+    label {
+      font-family: 'Roboto';
+      font-style: normal;
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      color: #464646;
+    }
+  }
+
+}
+.alert-warning {
+  padding: 10px 14px;
+  background: #F5F0C6;
+  border: 1px solid #F4EABE;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.075);
+  border-radius: 2px;
+}
+.REJECTED-label {
+  background: var(--at-error);
+  border: 1px solid var(--at-error);
+  border-radius: 2px;
+  color: #fff;
+  padding: 1px 4px;
+  margin-left: 4px;
+}
+.PENDING-label {
+  background: var(--at-alert);
+  border: 1px solid var(--at-alert);
+  border-radius: 2px;
+  color: #fff;
+  padding: 1px 4px;
+  margin-left: 4px;
+}

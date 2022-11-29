@@ -1,13 +1,17 @@
 <div class="page page-dashboard ng-scope">
-	<div class="row">
-		<!-- dashboard header -->
-		<div class="col-md-12">
-			<div class="dash-head clearfix mt15 mb20">
-				<div class="left">
-					<h5 class="mb5">{{"Account Settings" | translate}}</h5>
-				</div>
-			</div>
-		</div>
-		<router-outlet></router-outlet>
-	</div>
+    <div class="col-md-12">
+        <div class="account-setting-panel">
+            <div class="panel-heading" name="account-setting">
+                <h4 class="title">{{"Account Setting" | translate}}</h4>
+                <hr class="single-line">
+            </div>
+            <ul class="settings-tab panel-heading">
+                <li *ngFor="let tab of accountSettingsTabs, index as i" [ngClass]="{'active': tab.isCurrentTab}">
+                    <a [routerLink]="tab.itemPath">{{ tab.label | translate | uppercase}}</a>
+                    <span *ngIf="tab.isRequest" class="ion ion-android-alert exclamation-mark"></span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <router-outlet></router-outlet>
 </div>

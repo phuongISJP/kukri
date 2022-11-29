@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs/observable/forkJoin';
 import { BankAccount, ItemGroup, Item, ImageFileModel, FileReaderEvent, Currency } from '../../../../shared/models';
 import { BankAccountService, CurrencyService, LocalizationService } from '../../../../shared/services';
-import { bankAccountTypes, otherBank } from '../../../../shared/constants';
+import {AccountTabPath, bankAccountTypes, otherBank} from '../../../../shared/constants';
 import { env } from '../../../../../environments/environment';
 
 @Component( {
@@ -28,6 +28,8 @@ export class UpdateBankAccountComponent {
     isFailed: boolean = false;
     isOtherBank: boolean = false;
 
+    accountTabPath = AccountTabPath
+
     constructor( private router: Router, private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,
         private localizationService: LocalizationService ) { }
@@ -35,18 +37,20 @@ export class UpdateBankAccountComponent {
     ngOnInit() {
         this.isLoading = true;
 
-        forkJoin( [this.bankAccountService.getBankAccount(),
+        forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
-            this.bankAccount = data[0];
-            const currencies = data[2];
+            this.bankAccountService.currenBankAccount.subscribe( bankAccount => {
+                this.bankAccount = bankAccount;
+            })
+            const currencies = data[1];
             this.currencies = currencies .map(currency=> new ItemGroup(`${currency.code} - ${currency.name}`, currency.code ));
             this.selectedCurrency = new ItemGroup( " ", undefined );
             if ( this.bankAccount.currency ) {
                 const availableCurrency = this.currencies.find(currency => currency.value == this.bankAccount.currency.code)
                 this.selectedCurrency = availableCurrency ? availableCurrency : this.selectedCurrency;
             }
-            const banks = data[1];
+            const banks = data[0];
             this.banks = banks.map(bank => new ItemGroup(otherBank.name == bank.name ?
                     this.localizationService.localize( bank.name ) : bank.name, bank.value));
             this.selectedBank = new ItemGroup( " ", undefined );
@@ -99,7 +103,8 @@ export class UpdateBankAccountComponent {
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if ( isBankAccountUpdated ) {
-                    this.router.navigate( ['/dashboard/account-settings/bank-account/show'] );
+                    this.router.navigate( [this.accountTabPath.bankAccountPath] );
+                    this.bankAccountService.reloadBankAccountAfterUpdate();
                 } else {
                     this.isFailed = true;
                     this.isLoading = false;

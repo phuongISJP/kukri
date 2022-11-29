@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, ViewChild} from '@angular/core';
 import { Router } from '@angular/router';
 import {
     IndividualAccount,
@@ -19,10 +19,12 @@ import { env } from "../../../../../environments/environment";
 
 
 @Component({
-    templateUrl : "update-account-details.component.html"
+    templateUrl : "update-account-details.component.html",
+    styleUrls: ["update-account-details.component.scss"]
 })
 
 export class UpdateAccountDetailsComponent {
+    @ViewChild('fileInput', {static: false}) uploadFileInput: ElementRef;
     individual = new IndividualAccount();
     corporate = new CorporateAccount();
     isLoading: boolean = true;
@@ -40,6 +42,7 @@ export class UpdateAccountDetailsComponent {
     isIndividual: boolean;
     birthday: string;
     datePicker: any;
+    defaultImage : string = "../../../assets/images/default-img.svg";
 
     constructor( private router: Router,
             private publisherAccountService: PublisherAccountService,
@@ -106,6 +109,8 @@ export class UpdateAccountDetailsComponent {
                 imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             };
             reader.readAsDataURL(event.target.files[0]);
+            this.defaultImage = imageFile.imageEncodedData;
+
         }
     }
 
@@ -157,4 +162,9 @@ export class UpdateAccountDetailsComponent {
         return formData;
     }
 
+    handleBrowseFile(event) {
+        event.preventDefault();
+        this.uploadFileInput.nativeElement.value = '';
+        this.uploadFileInput.nativeElement.click();
+    }
 }
