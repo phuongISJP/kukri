@@ -29,7 +29,8 @@ export class AccountInfoComponent extends BaseComponent {
     coursesLink: string = '';
     isSingleSignOn: boolean = false;
     isReferralAvailable: boolean = false;
-    publisherDashboarUrl: string = this.getPublisherDashboardUrl(); 
+    publisherDashboarUrl: string = this.getPublisherDashboardUrl();
+    readonly noImagePath = 'assets/images/no-image-camera-icon.png';
 
     constructor( private bankAccountService: BankAccountService,
                  private publisherAccountService: PublisherAccountService,
