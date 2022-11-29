@@ -225,7 +225,7 @@ describe( "BonusReportComponent Test", () => {
 
         } ) );
 
-    it( "Method ngOnInit SHOULD call correct methods WHEN compontent is initialized", () => {
+    it( "Method ngOnInit SHOULD call correct methods WHEN component is initialized", () => {
         // given
         const fromDate = underTest.getConditions().fromDate;
         const toDate = underTest.getConditions().toDate;
@@ -276,27 +276,6 @@ describe( "BonusReportComponent Test", () => {
         // then
         expect( underTest.prepareReportConditions ).toHaveBeenCalled();
         expect( underTest.showDownloadConfirmationPopup ).toHaveBeenCalledWith( underTest.getConditions() );
-    } );
-
-    it( "Method initConditions SHOULD set value to from date and to date WHEN called", () => {
-        // given
-        const startDateOfThisMonth = "1538319600000";
-        const fromDate = "2018-10-01";
-        const toDate = "2018-10-17";
-        spyOn( mockMomentService, "getMomentStartDateOfThisMonth" ).and.returnValue( startDateOfThisMonth );
-        spyOn( mockMomentService, "formatDate" ).and.returnValue( fromDate );
-        spyOn( mockMomentService, "getDateToday" ).and.returnValue( toDate );
-
-        // when
-        underTest.initConditions();
-
-        // then
-        expect( fromDate ).toBe( underTest.conditions.fromDate );
-        expect( toDate ).toBe( underTest.conditions.toDate );
-
-        expect( mockMomentService.getMomentStartDateOfThisMonth ).toHaveBeenCalled();
-        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( startDateOfThisMonth );
-        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
     } );
 
     it( "Method prepareReportConditions SHOULD call setSelectedItem correctly WHEN it called", () => {
@@ -411,7 +390,7 @@ describe( "BonusReportComponent Test", () => {
         expect( underTest.isAllBonusType ).toBeFalsy()
     } );
 
-    it( "Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is FIXED and searchBonusConfig is valid", () => {
+    it( "Method handleSearch SHOULD call correct methods WHEN search button is clicked and bonus type is CONVERSION and searchBonusConfig is valid", () => {
         // given
         const conditions = createBonusReportConditions( periodBase.confirmationDate );
         conditions.selectedBonusType = "CONVERSION";
@@ -486,7 +465,7 @@ describe( "BonusReportComponent Test", () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( "Method getFixedBonusReport SHOULD throw Error WHEN error occurred", () => {
+    it( "Method getFixedBonusReport SHOULD throw error WHEN error occurred", () => {
         // given
         const conditions = createBonusReportConditions( periodBase.confirmationDate );
         conditions.bonusTypes = "FIXED";
