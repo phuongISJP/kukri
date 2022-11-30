@@ -161,7 +161,7 @@
               <span class="text">{{"Payments" | translate}}</span>
             </a>
           </li>
-          <li class="dropdown" *ngIf="!isSingleSignOn">
+          <li class="dropdown menu-item" name="account-settings" *ngIf="!isSingleSignOn">
             <a [routerLink]="accountTabPath.profilePath">
               <i class="ion ion-android-settings"></i>
               <span class="text">{{"Account Settings" | translate}}</span>

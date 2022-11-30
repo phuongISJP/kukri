@@ -3,22 +3,21 @@ import {Router} from '@angular/router';
 import {Observable} from "rxjs/Observable";
 import {DashboardComponent} from "../../app/dashboard/dashboard.component";
 import {
-    AccountTabName,
-    AuthService, BankAccount,
+    AuthService,
+    BankAccount,
     BankAccountService,
     CampaignService,
     CountryService,
     CryptoService,
     ErrorLogService,
     IndividualAccount,
+    localStorageName,
     LocalStorageService,
     PublisherAccountService,
     ReferralService,
     Site,
     SiteService
-} from "../../app/shared/services";
 } from "../../app";
-import {of} from "rxjs";
 
 class MockAuthService {
 }
