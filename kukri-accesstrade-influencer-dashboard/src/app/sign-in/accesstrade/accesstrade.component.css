@@ -1,0 +1,59 @@
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 80%;
+}
+
+.auth-container {
+    background: #fff;
+    width: 345px;
+    margin: 0 auto;
+    padding: 16px;
+    box-shadow: 0 1px 8px rgba(0, 0, 0, 0.14);
+    font-family: 'Roboto-regular';
+    font-size: 14px;
+}
+
+.auth-container label {
+    font-weight: 500;
+}
+
+h5.text-dark {
+    font-family: Lato-regular;
+}
+
+.at-logo {
+    width: 170.91px;
+    height: auto;
+}
+
+.padding-top-16 {
+    padding-top: 16px;
+}
+
+.form-control {
+    box-shadow: none;
+    transition: .2s ease-in-out;
+    border: none;
+    border-radius: 0!important;
+    border-bottom: 1px solid #EEEEEE;
+    overflow: hidden;
+    height: 32px;
+}
+
+.padding-top-30 {
+    padding-top: 30px;
+}
+
+.clearfix {
+    padding-top: 16px;
+}
+
+.password-visibility-icon {
+    font-size: 20px;
+    max-width: 30px;
+    float: right;
+    margin-top: -25px;
+}

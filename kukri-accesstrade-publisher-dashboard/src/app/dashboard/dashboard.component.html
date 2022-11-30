@@ -161,7 +161,7 @@
               <span class="text">{{"Payments" | translate}}</span>
             </a>
           </li>
-          <li class="dropdown">
+          <li class="dropdown" *ngIf="!isSingleSignOn">
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-android-settings"></i>
               <span class="text">{{"Account Settings" | translate}}</span>
@@ -262,7 +262,7 @@
               <span class="text">{{"FAQ" | translate}}</span>
             </a>
           </li>
-          <li *ngIf="isInfluencerPublisher">
+          <li *ngIf="!isSingleSignOn && isInfluencerPublisher">
             <a [href]="influencerDashboardUrl" target="_blank">
               <i class="ion ion-pound"></i>
               <span class="text">{{"INFLUENCER / KOL" | translate}}</span>

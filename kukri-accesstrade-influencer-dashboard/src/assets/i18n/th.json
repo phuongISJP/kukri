@@ -15,6 +15,9 @@
 	"and": "และ",
 	"Privacy Policy": "นโยบายความเป็นส่วนตัว",
 	"Your country": "ประเทศของคุณ",
+	"Forgot your password?": "ลืมรหัสผ่าน?",
+	"Sign in": "ลงชื่อเข้าใช้",
+	"Don't have an account?": "ยังไม่มีบัญชีผู้ใช้?",
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "การมีส่วนร่วม",
@@ -195,5 +198,6 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "คัดลอกลิงก์เชิญเพื่อน",
 	"Show more" : "Show more",
-	"Show less" : "Show less"
+	"Show less" : "Show less",
+	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard"
 }

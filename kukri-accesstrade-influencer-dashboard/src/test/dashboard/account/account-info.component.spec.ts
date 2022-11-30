@@ -6,7 +6,8 @@ import {
     CountryService,
     LocalStorageService,
     PublisherAccountService,
-    ReferralService
+    ReferralService,
+    CryptoService
 } from '../../../app/shared/services';
 
 export class MockLocation {
@@ -15,6 +16,7 @@ export class MockLocation {
 
 class MockPublisherAccountService {
     getAccount(): Observable<any> { return null };
+    getSsoToken(): Observable<string> { return null };
     generateSingleSignOnKey(): Observable<String> {
         return null;
     }
@@ -40,6 +42,12 @@ class MockReferralService {
     }
 }
 
+class MockCryptoService {
+    decryptAES256( encryptedMessage: string, key: string, iv: string ): string {
+        return null;
+    }
+}
+
 describe('AccountInfoComponent', () => {
     let underTest: AccountInfoComponent;
 
@@ -49,6 +57,7 @@ describe('AccountInfoComponent', () => {
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockReferralService: MockReferralService = new MockReferralService();
+    const mockCryptoService: MockCryptoService = new MockCryptoService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -57,7 +66,8 @@ describe('AccountInfoComponent', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: ReferralService, useValue: mockReferralService }
+                { provide: ReferralService, useValue: mockReferralService },
+                { provide: CryptoService, useValue: mockCryptoService }
            ]
          });
     });
@@ -69,39 +79,51 @@ describe('AccountInfoComponent', () => {
                 PublisherAccountService,
                 CountryService,
                 LocalStorageService,
-                ReferralService
+                ReferralService,
+                CryptoService
             ],
             (
                 bankAccountService: BankAccountService,
                 publisherAccountService: PublisherAccountService,
                 countryService: CountryService,
                 localStorageService: LocalStorageService,
-                referralService: ReferralService
+                referralService: ReferralService,
+                cryptoService: CryptoService
             ) => {
         underTest = new AccountInfoComponent(
                 bankAccountService, 
                 publisherAccountService, 
                 countryService, 
                 localStorageService,
-                referralService);
+                referralService,
+                cryptoService);
     } ) );
 
     it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', () => {
         // given
         const expectedAccount = initAccount();
         const expectedBankAccount = initBankAccount();
+        const ssoToken = 'token';
+        const decryptedToken = 'email:authorization:false';
+        const newGeneratedToken = 'newGeneratedToken';
         spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( expectedAccount ) );
         spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
+        spyOn( mockPublisherAccountService, 'getSsoToken' ).and.returnValue( Observable.of( ssoToken ) );
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( true );
         spyOn( mockReferralService, 'isReferralAvailable' ).and.returnValue( of( true ) );
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( Observable.of( decryptedToken ) );
+        spyOn( underTest, 'generateToken' ).and.returnValue( Observable.of( newGeneratedToken ) );
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect( mockPublisherAccountService.getAccount ).toHaveBeenCalled();
+        expect( mockBankAccountService.getBankAccount ).toHaveBeenCalled();
+        expect( mockPublisherAccountService.getSsoToken ).toHaveBeenCalled();
         expect( underTest.account ).toEqual( expectedAccount );
         expect( underTest.bankAccount ).toEqual( expectedBankAccount );
         expect( underTest.isSingleSignOn ).toBeTruthy();
