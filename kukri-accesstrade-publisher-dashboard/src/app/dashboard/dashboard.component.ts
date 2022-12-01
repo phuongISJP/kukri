@@ -20,10 +20,10 @@ import {
     Site,
     SiteService,
     siteStatus
-} from "../shared";
+} from '../shared';
 import {CustomNavigationExpansion} from '../shared/assets/scripts/customized/custom-navigation-expansion';
 import {Router} from '@angular/router';
-import {TutorialContainingPageBaseComponent} from "./tutorial-containing-page-base";
+import {TutorialContainingPageBaseComponent} from './tutorial-containing-page-base';
 
 @Component({
     selector: 'body',
@@ -51,12 +51,12 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isInfluencerPublisher: boolean = false;
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
-    logoImage: string = '../../assets/images/accesstrade_logo_white.png'
+    logoImage: string = '../../assets/images/accesstrade_logo_white.png';
     accountTabPath = AccountTabPath;
     bankAccount: BankAccount;
-    bankAccountIsRequired: boolean
+    bankAccountIsRequired: boolean;
     sites: Site[];
-    sitesIsEmpty: boolean
+    sitesIsEmpty: boolean;
     isSingleSignOn: boolean = false;
 
     constructor(
@@ -80,7 +80,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.initiateCustomNavigationExpansion();
         localStorage[localStorageName.canShowNoActiveSitePopup] = Number(true);
         this.errorLogService.commitAvailableErrorLog();
-        this.getListSite()
+        this.getListSite();
         if (this.siteService.getCurrentSiteId()) {
             this.hasApprovedSite = true;
             this.isLoading = false;
@@ -92,7 +92,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.setReferralMenu();
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
-        this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
+        this.isSingleSignOn = this.localStorageService.getBooleanItem(localStorageName.isSingleSignOn);
         this.setInfluencerPublisher();
         this.getCurrentBankAccount();
     }
@@ -109,13 +109,13 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 this.isFailed = true;
                 this.isLoading = false;
             }
-        )
+        );
     }
 
-    setCurrentSite(){
+    setCurrentSite() {
         if (this.sites != null) {
             this.sites.forEach(site => {
-                if (site.status == siteStatus.approved) {
+                if (site.status === siteStatus.approved) {
                     this.siteService.setCurrentSiteId(site.id);
                     this.hasApprovedSite = true;
                     this.isLoading = false;
@@ -144,7 +144,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.bankAccountService.setBankAccountIsRequired(!this.bankAccountService.checkBankAccountIsRequired(bankAccount));
         this.bankAccountService.bankAccountIsRequired$.subscribe(
             isRequiredItems => this.bankAccountIsRequired = isRequiredItems
-        )
+        );
     }
 
     signOut() {
@@ -278,9 +278,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         return env.influencerDashboardUrl;
     }
 
-    generateToken(): string{
-        const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || "";
-        const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || "";
+    generateToken(): string {
+        const userUid = this.localStorageService.getStringItem(localStorageName.userUid) || "";
+        const secretKey = this.localStorageService.getStringItem(localStorageName.secretKey) || "";
         const isUserSingleSignIn = true;
         return encodeURIComponent(this.cryptoService.encryptAES256(
             `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,

@@ -37,7 +37,7 @@ export class UpdateBankAccountComponent {
     isFailed: boolean = false;
     isOtherBank: boolean = false;
 
-    accountTabPath = AccountTabPath
+    accountTabPath = AccountTabPath;
 
     constructor( private router: Router, private bankAccountService: BankAccountService,
         private currencyService: CurrencyService,

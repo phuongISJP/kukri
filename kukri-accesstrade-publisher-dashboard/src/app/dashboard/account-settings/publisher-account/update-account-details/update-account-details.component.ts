@@ -114,7 +114,6 @@ export class UpdateAccountDetailsComponent {
             };
             reader.readAsDataURL(event.target.files[0]);
             this.defaultImage = imageFile.imageEncodedData;
-
         }
     }
 

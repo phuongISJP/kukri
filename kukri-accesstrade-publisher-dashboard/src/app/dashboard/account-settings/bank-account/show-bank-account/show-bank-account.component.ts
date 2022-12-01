@@ -16,7 +16,7 @@ export class ShowBankAccountComponent {
     isOtherBank: boolean = false;
     currency: string = "";
     env = env;
-    accountTabPath = AccountTabPath
+    accountTabPath = AccountTabPath;
 
     constructor(
         public router: Router,
@@ -33,7 +33,7 @@ export class ShowBankAccountComponent {
         const bankAccount$ = new BehaviorSubject(this.bankAccountService.bankAccount$)
         const isRequired$ = new BehaviorSubject(this.bankAccountService.bankAccountIsRequired$)
         forkJoin([bankAccount$, isRequired$]).subscribe(([bankAccount, isRequired]) => {
-                this.setData(bankAccount)
+                this.setData(bankAccount);
                 this.isLoading = false;
                 if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
             },
@@ -44,7 +44,6 @@ export class ShowBankAccountComponent {
         bankAccount$.complete();
         isRequired$.complete();
     }
-
 
     setData(bankAccount) {
         this.bankAccount = bankAccount;
