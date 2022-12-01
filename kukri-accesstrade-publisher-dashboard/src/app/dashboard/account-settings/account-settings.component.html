@@ -8,7 +8,7 @@
             <ul class="settings-tab panel-heading">
                 <li *ngFor="let tab of accountSettingsTabs, index as i" [ngClass]="{'active': tab.isCurrentTab}">
                     <a [routerLink]="tab.itemPath">{{ tab.label | translate | uppercase}}</a>
-                    <span *ngIf="tab.isRequest" class="ion ion-android-alert exclamation-mark"></span>
+                    <span *ngIf="tab.isRequired" class="ion ion-android-alert exclamation-mark"></span>
                 </li>
             </ul>
         </div>

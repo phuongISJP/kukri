@@ -49,7 +49,7 @@ export class UpdateBankAccountComponent {
         forkJoin( [
         this.bankAccountService.listBank(),
         this.currencyService.getAvailableCurrencies()] ).subscribe( data => {
-            this.bankAccountService.currenBankAccount.subscribe( bankAccount => {
+            this.bankAccountService.bankAccount$.subscribe( bankAccount => {
                 this.bankAccount = bankAccount;
             })
             const currencies = data[1];
@@ -112,7 +112,7 @@ export class UpdateBankAccountComponent {
         this.bankAccountService.updateBankAccount( this.prepareFormData() ).subscribe(
             ( isBankAccountUpdated: boolean ) => {
                 if ( isBankAccountUpdated ) {
-                    this.router.navigate( [this.accountTabPath.bankAccountPath] );
+                    this.router.navigate( [this.accountTabPath.bankAccount] );
                     this.bankAccountService.reloadBankAccountAfterUpdate();
                 } else {
                     this.isFailed = true;

@@ -162,11 +162,11 @@
             </a>
           </li>
           <li class="dropdown menu-item" name="account-settings" *ngIf="!isSingleSignOn">
-            <a [routerLink]="accountTabPath.profilePath">
+            <a [routerLink]="accountTabPath.profile">
               <i class="ion ion-android-settings"></i>
               <span class="text">{{"Account Settings" | translate}}</span>
             </a>
-                <span *ngIf="bankAccountIsRequest || sitesIsEmpty" class="ion ion-android-alert exclamation-mark"></span>
+                <span *ngIf="bankAccountIsRequired || sitesIsEmpty" class="ion ion-android-alert exclamation-mark"></span>
           </li>
           <li *ngIf="isReferralMenuEnabled" class="dropdown">
             <a href="#" data-toggle="dropdown">

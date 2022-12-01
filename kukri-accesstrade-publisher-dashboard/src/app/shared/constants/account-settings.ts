@@ -9,15 +9,20 @@ export module AccountTabName {
 };
 
 export module AccountTabPath  {
-    export const profilePath : string = "/dashboard/account-settings/publisher-account/show";
-    export const bankAccountPath : string = "/dashboard/account-settings/bank-account/show";
-    export const changePasswordPath : string = "/dashboard/account-settings/publisher-account/update-password";
-    export const propertiesPath : string = "/dashboard/account-settings/sites/list";
-    export const bankAccountEditPath : string = "/dashboard/account-settings/bank-account/edit";
-
+    export const profile : string = "/dashboard/account-settings/publisher-account/show";
+    export const bankAccount : string = "/dashboard/account-settings/bank-account/show";
+    export const changePassword : string = "/dashboard/account-settings/publisher-account/update-password";
+    export const properties : string = "/dashboard/account-settings/sites/list";
+    export const bankAccountEdit : string = "/dashboard/account-settings/bank-account/edit";
+    export const profileEdit : string = "/dashboard/account-settings/publisher-account/edit";
 };
 
-
+export const AccountSettingsTabs: ItemTab[] = [
+    new ItemTab(AccountTabName.profile, AccountTabPath.profile),
+    new ItemTab(AccountTabName.changePassword, AccountTabPath.changePassword),
+    new ItemTab(AccountTabName.bankAccount, AccountTabPath.bankAccount),
+    new ItemTab(AccountTabName.properties, AccountTabPath.properties),
+]
 
 /**
  *  SITE
@@ -163,5 +168,11 @@ export module onboardingStatus {
     export const affiliateLinkRetrieved : string = 'AFFILIATE_LINK_RETRIEVED';
     export const taskCompleted: string = 'TASK_COMPLETED';
 };
+
+export const PROFILE_TAB_INDEX: number = 0;
+export const CHANGE_PASSWORD_TAB_INDEX: number = 1;
+export const BANK_ACCOUNT_TAB_INDEX: number = 2
+export const PROPERTIES_TAB_INDEX: number = 3
+
 
 export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'

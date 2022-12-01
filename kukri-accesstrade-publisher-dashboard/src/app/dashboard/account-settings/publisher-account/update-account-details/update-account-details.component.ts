@@ -1,6 +1,7 @@
 import {Component, ElementRef, ViewChild} from '@angular/core';
 import {Router} from '@angular/router';
 import {
+    AccountTabPath,
     accountTypes,
     CorporateAccount,
     CountryService,
@@ -44,6 +45,7 @@ export class UpdateAccountDetailsComponent {
     birthday: string;
     datePicker: any;
     defaultImage : string = "../../assets/images/default-img.svg";
+    accountTabPath = AccountTabPath;
 
     constructor(private router: Router,
                 private publisherAccountService: PublisherAccountService,
@@ -123,7 +125,7 @@ export class UpdateAccountDetailsComponent {
         this.individual.birthday = moment(this.birthday).format("YYYY-MM-DD");
         this.publisherAccountService.updateIndividual(this.createAccountFormData(this.individual)).subscribe(
             result => {
-                this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
+                this.router.navigate([AccountTabPath.profile]);
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
@@ -136,7 +138,7 @@ export class UpdateAccountDetailsComponent {
         this.isLoading = true;
         this.publisherAccountService.updateCorporate(this.createAccountFormData(this.corporate)).subscribe(
             result => {
-                this.router.navigate(['/dashboard/account-settings/publisher-account/show']);
+                this.router.navigate([AccountTabPath.profile]);
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;

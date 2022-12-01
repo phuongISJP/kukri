@@ -9,7 +9,7 @@ import {ShowAccountDetailsComponent} from './show-account-details.component';
         BaseModule,
         FormsModule,
         LoaderModule,
-        PipesModule,
+        PipesModule
     ],
     declarations: [ShowAccountDetailsComponent],
     exports: [ShowAccountDetailsComponent]

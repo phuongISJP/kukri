@@ -1,6 +1,7 @@
 import {Component} from '@angular/core';
 
 import {
+    AccountTabPath,
     accountTypes,
     CertificateApprovalStatus,
     CorporateAccount,
@@ -26,6 +27,7 @@ export class ShowAccountDetailsComponent {
     env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
     defaultImage : string = "../../assets/images/default-img.svg";
+    accountTabPath = AccountTabPath;
 
     constructor( private publisherAccountService: PublisherAccountService, private countryService: CountryService ) {}
 

@@ -91,9 +91,9 @@
                 </div>
                 <div class="row-item row">
                     <div class="form-group col-sm-12 control-label">
-                        <button type="submit" class="btn btn-primary">{{"Update" | translate}}</button>
                         <button type="button" class="btn btn-default ml5"
-                                [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
+                                [routerLink]="[accountTabPath.profile]">{{"Cancel" | translate}}</button>
+                        <button type="submit" class="btn btn-primary">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>
@@ -216,17 +216,17 @@
                     <div class="col-sm-12">
                         <div class="row-item row">
                             <div class="form-group col-sm-6">
-                                <label class="control-label">{{"Last Name" | translate}}</label>
-                                <input type="text" class="form-control" name="contactLastName"
-                                       [(ngModel)]="corporate.contactLastName" #lastName="ngModel" required>
-                                <p *ngIf="lastName.errors?.required"
-                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                            </div>
-                            <div class="form-group col-sm-6">
                                 <label class="control-label">{{"First Name" | translate}}</label>
                                 <input type="text" class="form-control" name="contactFirstName"
                                        [(ngModel)]="corporate.contactFirstName" #firstName="ngModel" required>
                                 <p *ngIf="firstName.errors?.required"
+                                   class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                            </div>
+                            <div class="form-group col-sm-6">
+                                <label class="control-label">{{"Last Name" | translate}}</label>
+                                <input type="text" class="form-control" name="contactLastName"
+                                       [(ngModel)]="corporate.contactLastName" #lastName="ngModel" required>
+                                <p *ngIf="lastName.errors?.required"
                                    class="text-danger text-right xmedium">{{"Required" | translate}}</p>
                             </div>
                         </div>
@@ -257,10 +257,10 @@
                         </div>
                         <div class="row-item row">
                             <div class="form-group col-sm-12 control-label">
-                                <button type="submit" class="btn btn-primary"
-                                        [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
                                 <button type="button" class="btn btn-default ml5"
                                         [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
+                                <button type="submit" class="btn btn-primary"
+                                        [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
                             </div>
                         </div>
                     </div>

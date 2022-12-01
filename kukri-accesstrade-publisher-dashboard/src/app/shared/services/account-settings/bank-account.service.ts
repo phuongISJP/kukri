@@ -8,15 +8,25 @@ import {BankAccount, Item} from '../../models';
 @Injectable()
 export class BankAccountService {
     initBankAccount = new BehaviorSubject(new BankAccount());
-    bankAccountIsRequest = new BehaviorSubject<boolean>(false);
-    currenBankAccount = this.initBankAccount.asObservable();
-    bankAccountIsRequest$ = this.bankAccountIsRequest.asObservable();
+    bankAccountIsRequired = new BehaviorSubject<boolean>(false);
+    bankAccount$ = this.initBankAccount.asObservable();
+    bankAccountIsRequired$ = this.bankAccountIsRequired.asObservable();
 
     constructor(private http: Http, private apiService: ApiService) {
     }
 
     getBankAccount(): Observable<BankAccount> {
         return this.apiService.getData('/v1/publishers/me/bankaccount');
+    }
+
+    reloadBankAccountAfterUpdate() {
+        this.getBankAccount().subscribe(
+            data => {
+                let isRequired = !this.checkBankAccountIsRequired(data);
+                this.setBankAccount(data);
+                this.setBankAccountIsRequired(isRequired);
+            }
+        );
     }
 
     updateBankAccount(formData: FormData): Observable<boolean> {
@@ -35,25 +45,19 @@ export class BankAccountService {
     }
 
     /** Set status bank account requests to share with other components
-     * @param isRequest
+     * @param isRequired
      * true: request bank account
      * false: bank account already added
      */
-    setBankAccountIsRequest(isRequest: boolean) {
-        this.bankAccountIsRequest.next(isRequest);
+    setBankAccountIsRequired(isRequired: boolean) {
+        this.bankAccountIsRequired.next(isRequired);
     }
 
-    checkBankAccountIsRequest(bankAccount: BankAccount) {
-        return !!bankAccount
-    }
-
-    reloadBankAccountAfterUpdate() {
-        this.getBankAccount().subscribe(
-            data => {
-                let isRequest = !this.checkBankAccountIsRequest(data);
-                this.setBankAccount(data);
-                this.setBankAccountIsRequest(isRequest);
-            }
-        );
+    /** Check status of bank account is request or not
+     * @param bankAccount - bank account data
+     * @returns {boolean} - boolean - true: request bank account, false: bank account already added
+     */
+    checkBankAccountIsRequired(bankAccount: BankAccount) {
+        return !!bankAccount;
     }
 }

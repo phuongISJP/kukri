@@ -1,7 +1,16 @@
 import {Component} from '@angular/core';
 import {TranslateService} from '@ngx-translate/core';
-import {ActivatedRoute, Router} from "@angular/router";
-import {AccountTabName, AccountTabPath, BankAccount, BankAccountService, ItemTab, SiteService} from "../../shared";
+import {ActivatedRoute, Router} from '@angular/router';
+import {
+    AccountSettingsTabs,
+    BANK_ACCOUNT_TAB_INDEX,
+    BankAccountService,
+    CHANGE_PASSWORD_TAB_INDEX,
+    ItemTab,
+    PROFILE_TAB_INDEX,
+    PROPERTIES_TAB_INDEX,
+    SiteService
+} from '../../shared';
 
 /**
  *    This class represents the lazy loaded HomeComponent.
@@ -13,6 +22,7 @@ import {AccountTabName, AccountTabPath, BankAccount, BankAccountService, ItemTab
 })
 
 export class AccountSettingsComponent {
+    accountSettingsTabs: ItemTab[] = AccountSettingsTabs;
 
     constructor(
         protected translate: TranslateService,
@@ -22,31 +32,24 @@ export class AccountSettingsComponent {
         protected siteService: SiteService
     ) {
         activatedRoute.url.subscribe((val) => {
-            this.currentTab(this.router.url);
+            this.setCurrentTab(this.router.url);
         });
     }
 
     ngOnInit() {
-        this.bankAccountService.bankAccountIsRequest$.subscribe(isRequest => {
-            this.accountSettingsTabs[2].isRequest = isRequest;
-        })
-        this.siteService.sitesIsEmpty$.subscribe(isRequest => {
-            this.accountSettingsTabs[3].isRequest = isRequest;
+        this.bankAccountService.bankAccountIsRequired$.subscribe(isRequired => {
+            this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isRequired = isRequired;
+        });
+        this.siteService.sitesIsEmpty$.subscribe(isRequired => {
+            this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isRequired = isRequired;
         });
     }
 
-    accountSettingsTabs: ItemTab[] = [
-        new ItemTab(AccountTabName.profile, AccountTabPath.profilePath),
-        new ItemTab(AccountTabName.changePassword, AccountTabPath.changePasswordPath),
-        new ItemTab(AccountTabName.bankAccount, AccountTabPath.bankAccountPath),
-        new ItemTab(AccountTabName.properties, AccountTabPath.propertiesPath),
-    ]
-
-    currentTab(currentUrl: string): void {
-        this.accountSettingsTabs[0].isCurrentTab = currentUrl.includes('publisher-account/show') || currentUrl.includes('publisher-account/edit');
-        this.accountSettingsTabs[1].isCurrentTab = currentUrl.indexOf('update-password') > -1;
-        this.accountSettingsTabs[2].isCurrentTab = currentUrl.indexOf('bank-account') > -1;
-        this.accountSettingsTabs[3].isCurrentTab = currentUrl.indexOf('sites') > -1;
+    setCurrentTab(currentUrl: string): void {
+        this.accountSettingsTabs[PROFILE_TAB_INDEX].isCurrentTab = currentUrl.includes('publisher-account/show') || currentUrl.includes('publisher-account/edit');
+        this.accountSettingsTabs[CHANGE_PASSWORD_TAB_INDEX].isCurrentTab = currentUrl.indexOf('update-password') > -1;
+        this.accountSettingsTabs[BANK_ACCOUNT_TAB_INDEX].isCurrentTab = currentUrl.indexOf('bank-account') > -1;
+        this.accountSettingsTabs[PROPERTIES_TAB_INDEX].isCurrentTab = currentUrl.indexOf('sites') > -1;
     }
 }
 

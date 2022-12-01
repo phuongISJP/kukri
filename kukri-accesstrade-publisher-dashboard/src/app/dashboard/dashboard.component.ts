@@ -54,7 +54,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     logoImage: string = '../../assets/images/accesstrade_logo_white.png'
     accountTabPath = AccountTabPath;
     bankAccount: BankAccount;
-    bankAccountIsRequest: boolean
+    bankAccountIsRequired: boolean
     sites: Site[];
     sitesIsEmpty: boolean
     isSingleSignOn: boolean = false;
@@ -141,9 +141,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
 
     setBankAccountInfo(bankAccount: BankAccount) {
         this.bankAccountService.setBankAccount(bankAccount);
-        this.bankAccountService.setBankAccountIsRequest(!this.bankAccountService.checkBankAccountIsRequest(bankAccount));
-        this.bankAccountService.bankAccountIsRequest$.subscribe(
-            isRequestItems => this.bankAccountIsRequest = isRequestItems
+        this.bankAccountService.setBankAccountIsRequired(!this.bankAccountService.checkBankAccountIsRequired(bankAccount));
+        this.bankAccountService.bankAccountIsRequired$.subscribe(
+            isRequiredItems => this.bankAccountIsRequired = isRequiredItems
         )
     }
 

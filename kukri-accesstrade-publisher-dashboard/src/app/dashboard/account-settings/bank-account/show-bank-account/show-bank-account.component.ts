@@ -1,11 +1,9 @@
 import {Component} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
-import {BankAccount} from '../../../../shared/models';
-import {BankAccountService} from '../../../../shared/services';
-import {AccountTabName, AccountTabPath, otherBank} from '../../../../shared/constants';
+import {Router} from '@angular/router';
+import {AccountTabPath, BankAccount, BankAccountService, otherBank} from '../../../../shared';
 import {env} from '../../../../../environments/environment';
-import {forkJoin} from "rxjs/observable/forkJoin";
-import bankAccount = AccountTabName.bankAccount;
+import {forkJoin} from 'rxjs/observable/forkJoin';
+import {BehaviorSubject} from 'rxjs';
 
 @Component({
     templateUrl: 'show-bank-account.component.html'
@@ -32,21 +30,19 @@ export class ShowBankAccountComponent {
 
     getBankAccountInfo() {
         this.isLoading = true;
-        this.bankAccountService.currenBankAccount.subscribe(
-            bankAccount => {
+        const bankAccount$ = new BehaviorSubject(this.bankAccountService.bankAccount$)
+        const isRequired$ = new BehaviorSubject(this.bankAccountService.bankAccountIsRequired$)
+        forkJoin([bankAccount$, isRequired$]).subscribe(([bankAccount, isRequired]) => {
                 this.setData(bankAccount)
                 this.isLoading = false;
+                if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
             },
             error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-        );
-        this.bankAccountService.bankAccountIsRequest$.subscribe(
-            isRequest => {
-                if(isRequest) this.router.navigate([this.accountTabPath.bankAccountEditPath]);
-            }
-        );
+            })
+        bankAccount$.complete();
+        isRequired$.complete();
     }
 
 
