@@ -58,6 +58,16 @@ export class BankAccountService {
      * @returns {boolean} - boolean - true: request bank account, false: bank account already added
      */
     checkBankAccountIsRequired(bankAccount: BankAccount) {
-        return !!bankAccount;
+        return (
+            !!bankAccount &&
+            !!bankAccount.bankId &&
+            !!bankAccount.bankName &&
+            !!bankAccount.branchName &&
+            !!bankAccount.zipCode &&
+            !!bankAccount.address &&
+            !!bankAccount.currency &&
+            !!bankAccount.accountHolderName &&
+            !!bankAccount.accountNumber
+        );
     }
 }
