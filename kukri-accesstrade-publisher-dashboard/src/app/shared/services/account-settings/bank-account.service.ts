@@ -46,8 +46,6 @@ export class BankAccountService {
 
     /** Set status bank account requests to share with other components
      * @param isRequired
-     * true: request bank account
-     * false: bank account already added
      */
     setBankAccountIsRequired(isRequired: boolean) {
         this.bankAccountIsRequired.next(isRequired);
@@ -55,7 +53,7 @@ export class BankAccountService {
 
     /** Check status of bank account is request or not
      * @param bankAccount - bank account data
-     * @returns {boolean} - boolean - true: request bank account, false: bank account already added
+     * @returns {boolean} - boolean - false: request bank account, true: bank account already added
      */
     checkBankAccountIsRequired(bankAccount: BankAccount) {
         return (
