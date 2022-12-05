@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { CampaignService, ApiService } from '../../../../app';
+import { CampaignService, ApiService, EmailTemplateFormat } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
 import {
@@ -188,7 +188,7 @@ describe('CampaignService Test', () => {
       // given
       const campaignId : number = 123;
       const url : string = '/v1/staff/campaign/influencers-integration-setting/123';
-      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName' );
+      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName', EmailTemplateFormat.html, 'campaignDescription' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -208,16 +208,17 @@ describe('CampaignService Test', () => {
       const brandName : string = 'brandName';
       const callToActionButtonName : string = 'actionName';
       const state : number = 0;
+      const campaignDescription : string = 'campaignDescription';
       const url : string = '/v1/staff/campaign/influencers-integration-setting/update';
       const expected : number = 1;
 
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
-      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName );
+      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName, EmailTemplateFormat.html, campaignDescription );
 
       // then
-      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName } );
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName, format: 'HTML', campaignDescription: campaignDescription } );
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       } );

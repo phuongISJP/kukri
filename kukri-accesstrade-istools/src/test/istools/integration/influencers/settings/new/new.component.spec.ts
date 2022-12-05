@@ -1,10 +1,12 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from "rxjs";
+import { SanitizeHtmlPipe } from 'src/app';
 import { NewComponent } from "../../../../../../app/istools/integration/influencers/";
 import {
     CampaignService,
     CreativeService,
+    ExternalFileReaderService,
     PermissionService,
     ProductFeedSynchronizationService
 } from "../../../../../../app/shared/services/";
@@ -30,6 +32,16 @@ class MockRouter {
 class MockProductFeedSynchronizationService {
 }
 
+class MockSanitizeHtmlPipe {
+    transform() {
+    }
+}
+
+class MockExternalFileReaderService {
+    read( path: string ) {
+    }
+}
+
 describe( 'Component: NewComponent test', () => {
     let underTest: NewComponent;
     const mockActivatedRoute = new MockActivatedRoute();
@@ -38,6 +50,8 @@ describe( 'Component: NewComponent test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
     const mockProductFeedSynchronizationService = new MockProductFeedSynchronizationService();
+    const mockSanitizeHtmlPipe = new MockSanitizeHtmlPipe();
+    const mockExternalFileReaderService = new MockExternalFileReaderService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -47,7 +61,9 @@ describe( 'Component: NewComponent test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService }
+                { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService },
+                { provide: SanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe },
+                { provide: ExternalFileReaderService, useValue: mockExternalFileReaderService }
             ]
         } );
     } );
