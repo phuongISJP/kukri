@@ -19,10 +19,6 @@
         </div>
     </div>
 </div>
-<ng-container [ngTemplateOutlet]="loading"></ng-container>
-<ng-template #loading *ngIf="isLoading">
-    <span class="at-loader"></span>
-</ng-template>
 <ng-template #linkTmpl let-title="title" let-data="data">
     <div class="link-header w-100">
         {{title}}
