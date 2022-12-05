@@ -10,4 +10,7 @@
     --grey-04: #424242;
     --grey-05: #212121;
     --black: #000;
+    --at-alert: #FFB522;
+    --at-success: #4CAF50;
+    --at-error: #F44336;
 }

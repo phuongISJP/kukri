@@ -12,6 +12,7 @@ class MockRouter {
 class MockSiteService {
     createSite() { };
     isAccessibleUrl() { };
+    reloadSites = jasmine.createSpy('reloadSites');
 }
 
 class MockCategoryService {
@@ -163,7 +164,6 @@ describe( 'CreateSiteComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy;
         expect( mockRouter.navigate ).toHaveBeenCalledWith( ['/dashboard/account-settings/sites/show', id] );
-        expect( underTest.isLoading ).toBeFalsy;
         expect( underTest.site.categories.length ).toBe(1);
         expect( underTest.site.categories[0].name ).toBe(itemName);
         expect( underTest.site.categories[0].value ).toBe(itemValue);

@@ -1,12 +1,19 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 
-import { IndividualAccount, CorporateAccount } from '../../../../shared/models';
-import { accountTypes, CertificateApprovalStatus } from '../../../../shared/constants';
-import { PublisherAccountService, CountryService } from '../../../../shared/services';
-import { env } from '../../../../../environments/environment';
+import {
+    AccountTabPath,
+    accountTypes,
+    CertificateApprovalStatus,
+    CorporateAccount,
+    CountryService,
+    IndividualAccount,
+    PublisherAccountService,
+} from '../../../../shared';
+import {env} from '../../../../../environments/environment';
 
 @Component({
-    templateUrl : "show-account-details.component.html"
+    templateUrl : "show-account-details.component.html",
+    styleUrls   : ["show-account-details.component.scss"]
 })
 
 export class ShowAccountDetailsComponent {
@@ -15,11 +22,13 @@ export class ShowAccountDetailsComponent {
     isLoading: boolean = true;
     isFailed: boolean = false;
     accountType: string;
-    isIndividual: boolean;
+    isIndividual: boolean = true;
     isLegacyPublisherIdentificationDataEnabled : boolean = false;
     env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
-    
+    defaultImage : string = "../../assets/images/default-img.svg";
+    accountTabPath = AccountTabPath;
+
     constructor( private publisherAccountService: PublisherAccountService, private countryService: CountryService ) {}
 
     ngOnInit() {

@@ -1,11 +1,11 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { BankAccount } from '../../../../shared/models';
-import { BankAccountService } from '../../../../shared/services';
-import { otherBank } from '../../../../shared/constants';
-import { env } from '../../../../../environments/environment';
+import {Component} from '@angular/core';
+import {Router} from '@angular/router';
+import {AccountTabPath, BankAccount, BankAccountService, otherBank} from '../../../../shared';
+import {env} from '../../../../../environments/environment';
+import {forkJoin} from 'rxjs/observable/forkJoin';
+import {BehaviorSubject} from 'rxjs';
 
-@Component( {
+@Component({
     templateUrl: 'show-bank-account.component.html'
 })
 
@@ -16,20 +16,33 @@ export class ShowBankAccountComponent {
     isOtherBank: boolean = false;
     currency: string = "";
     env = env;
+    accountTabPath = AccountTabPath;
 
-    constructor( private route: ActivatedRoute,
-            private bankAccountService: BankAccountService ) { }
+    constructor(
+        public router: Router,
+        private bankAccountService: BankAccountService
+    ) {
+    }
 
     ngOnInit() {
-        this.isLoading = true;
+        this.getBankAccountInfo();
+    }
 
-        this.bankAccountService.getBankAccount().subscribe(
-            (bankAccount: BankAccount) => {
+    getBankAccountInfo() {
+        this.isLoading = true;
+        const bankAccount$ = new BehaviorSubject(this.bankAccountService.bankAccount$)
+        const isRequired$ = new BehaviorSubject(this.bankAccountService.bankAccountIsRequired$)
+        forkJoin([bankAccount$, isRequired$]).subscribe(([bankAccount, isRequired]) => {
                 this.setData(bankAccount);
-                this.isLoading = false; 
+                this.isLoading = false;
+                if (isRequired) this.router.navigate([this.accountTabPath.bankAccountEdit]);
             },
-            error => { this.isFailed = true; this.isLoading = false; }
-        );
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            })
+        bankAccount$.complete();
+        isRequired$.complete();
     }
 
     setData(bankAccount) {

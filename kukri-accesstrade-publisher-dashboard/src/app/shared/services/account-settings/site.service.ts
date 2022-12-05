@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
-import { Observable } from 'rxjs';
+import {BehaviorSubject, Observable} from 'rxjs';
 
 import { ApiService, LocalizationService } from '../common';
 import {
@@ -17,6 +17,11 @@ import { localStorageName, postbackParameterTypeName } from '../../constants';
 
 @Injectable()
 export class SiteService {
+    sites = new BehaviorSubject<Site[]>(null)
+    currentSites = this.sites.asObservable()
+    sitesIsEmpty = new BehaviorSubject<boolean>( true );
+    sitesIsEmpty$ = this.sitesIsEmpty.asObservable();
+
     constructor( private http: Http, private apiService: ApiService, private localizationService: LocalizationService ) { }
 
     listSites(): Observable<Site[]> {
@@ -127,4 +132,15 @@ export class SiteService {
         }
     }
 
+    /** Stores the sites in the sites BehaviorSubject */
+    setSites( sites: Site[] ): void {
+        this.sites.next( sites );
+        this.sitesIsEmpty.next( sites.length == 0 );
+    }
+
+    reloadSites() {
+        this.listSites().subscribe( sites => {
+            this.setSites( sites );
+        });
+    }
 }

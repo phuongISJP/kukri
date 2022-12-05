@@ -1,31 +1,34 @@
-import { inject, TestBed } from "@angular/core/testing";
-import { Router } from '@angular/router';
-import { Observable } from "rxjs/Observable";
-import { DashboardComponent } from "../../app/dashboard/dashboard.component";
-import { IndividualAccount, Site } from "../../app/shared/models";
+import {inject, TestBed} from "@angular/core/testing";
+import {Router} from '@angular/router';
+import {Observable} from "rxjs/Observable";
+import {DashboardComponent} from "../../app/dashboard/dashboard.component";
 import {
     AuthService,
+    BankAccount,
+    BankAccountService,
     CampaignService,
     CountryService,
     CryptoService,
     ErrorLogService,
+    IndividualAccount,
+    localStorageName,
     LocalStorageService,
     PublisherAccountService,
     ReferralService,
+    Site,
     SiteService
-} from "../../app/shared/services";
-import { localStorageName } from "../../app/shared/constants";
+} from "../../app";
 
 class MockAuthService {
 }
 
 class MockLocalStorageService {
-    getStringItem( key: string ): string | null {
+    getStringItem(key: string): string | null {
         return '';
     }
 
-    getBooleanItem( key: string ): boolean {
-        return null ;
+    getBooleanItem(key: string): boolean {
+        return null;
     }
 }
 
@@ -50,6 +53,7 @@ class MockPublisherAccountService {
     getOnboardingStatus(): Observable<String> {
         return null;
     }
+
     generateSingleSignOnKey(): Observable<String> {
         return null;
     }
@@ -70,23 +74,44 @@ class MockReferralService {
 }
 
 class MockCampaignService {
-    findCampaignStatus( campaignId: number ): Observable<any> {
+    findCampaignStatus(campaignId: number): Observable<any> {
         return null;
     }
 }
 
 class MockCountryService {
-    isSuperPointEnabled() {}
-    getPublisherCountryCode() {}
+    isSuperPointEnabled() {
+    }
+
+    getPublisherCountryCode() {
+    }
 }
 
-class MockCryptoService{
-    encryptAES256( message: string, key: string, iv: string ): string {
+class MockCryptoService {
+    encryptAES256(message: string, key: string, iv: string): string {
         return null;
     }
 }
 
-describe( 'Test DashboardComponent: ', () => {
+class MockBankAccountService {
+    getBankAccount() {
+    };
+
+    setBankAccount() {
+    };
+
+    setBankAccountIsRequired(isRequired: boolean) {
+        return null;
+    };
+
+    checkBankAccountIsRequired(bankAccount: BankAccount) {
+        return null;
+    };
+
+    bankAccountIsRequired$ = new Observable<boolean>();
+}
+
+describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
     let mockAuthService: MockAuthService = new MockAuthService();
     let mockSiteService: MockSiteService = new MockSiteService();
@@ -99,132 +124,145 @@ describe( 'Test DashboardComponent: ', () => {
     const mockCountryService: MockCountryService = new MockCountryService();
     const mockCryptoService = new MockCryptoService();
     const isSingleSignOn = true;
+    const mockBankAccountService: MockBankAccountService = new MockBankAccountService();
     beforeEach(() => {
         mockRouter = {
-            navigate: jasmine.createSpy( 'navigate' ),
+            navigate: jasmine.createSpy('navigate'),
         };
 
-        TestBed.configureTestingModule( {
+        TestBed.configureTestingModule({
             providers: [
-                { provide: AuthService, useValue: mockAuthService },
-                { provide: SiteService, useValue: mockSiteService },
-                { provide: ErrorLogService, useValue: mockErrorLogService },
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService},
-                { provide: Router, useValue: mockRouter },
-                { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: ReferralService, useValue: mockReferralService },
-                { provide: CampaignService, useValue: mockCampaignService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: CryptoService, useValue: mockCryptoService }
+                {provide: AuthService, useValue: mockAuthService},
+                {provide: SiteService, useValue: mockSiteService},
+                {provide: ErrorLogService, useValue: mockErrorLogService},
+                {provide: PublisherAccountService, useValue: mockPublisherAccountService},
+                {provide: Router, useValue: mockRouter},
+                {provide: LocalStorageService, useValue: mockLocalStorageService},
+                {provide: ReferralService, useValue: mockReferralService},
+                {provide: CampaignService, useValue: mockCampaignService},
+                {provide: CountryService, useValue: mockCountryService},
+                {provide: CryptoService, useValue: mockCryptoService},
+                {provide: BankAccountService, useValue: mockBankAccountService}
             ]
-        } );
-    } );
+        });
+    });
 
-    beforeEach( 
-        inject( [
-            SiteService,
-            AuthService,
-            ErrorLogService,
-            PublisherAccountService,
-            Router,
-            LocalStorageService,
-            ReferralService,
-            CampaignService,
-            CountryService,
-            CryptoService
-        ],
-        (
-            siteService: SiteService,
-            authService: AuthService,
-            errorLogService: ErrorLogService,
-            publisherAccountService: PublisherAccountService,
-            router: Router,
-            localStorageService: LocalStorageService,
-            referralService: ReferralService,
-            campaignService: CampaignService,
-            countryService: CountryService,
-            cryptoService: CryptoService
-        ) => {
-            underTest = new DashboardComponent(
-                siteService,
-                authService,
-                errorLogService,
-                publisherAccountService,
-                router,
-                localStorageService,
-                referralService,
-                campaignService,
-                countryService,
-                cryptoService );
-        }) );
+    beforeEach(
+        inject([
+                SiteService,
+                AuthService,
+                ErrorLogService,
+                PublisherAccountService,
+                Router,
+                LocalStorageService,
+                ReferralService,
+                CampaignService,
+                CountryService,
+                CryptoService,
+                BankAccountService
+            ],
+            (
+                siteService: SiteService,
+                authService: AuthService,
+                errorLogService: ErrorLogService,
+                publisherAccountService: PublisherAccountService,
+                router: Router,
+                localStorageService: LocalStorageService,
+                referralService: ReferralService,
+                campaignService: CampaignService,
+                countryService: CountryService,
+                cryptoService: CryptoService,
+                bankAccountService: BankAccountService
+            ) => {
+                underTest = new DashboardComponent(
+                    siteService,
+                    authService,
+                    errorLogService,
+                    publisherAccountService,
+                    router,
+                    localStorageService,
+                    referralService,
+                    campaignService,
+                    countryService,
+                    cryptoService,
+                    bankAccountService);
+            }));
 
-    it( 'Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
+    it('Method ngOnInit SHOULD call correct methods and not call setCurrentSite WHEN current site id is not empty', () => {
         // given
-        spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
-        spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( 123 );
-        spyOn( underTest, 'setCurrentSite' ).and.stub();
-        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
-        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
-        spyOn( underTest, 'setReferralMenu' ).and.stub();
-        spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
-        spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
-        spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
-        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue(isSingleSignOn );
+        spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
+        spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(123);
+        spyOn(underTest, 'setCurrentSite').and.stub();
+        spyOn(underTest, 'checkOnboardingStatus').and.stub();
+        spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
+        spyOn(underTest, 'generateSuperLoginLinks').and.stub();
+        spyOn(underTest, 'setReferralMenu').and.stub();
+        spyOn(underTest, 'setSuperPointEnabled').and.stub();
+        spyOn(underTest, 'setSmartLinkTagEnabled').and.stub();
+        spyOn(underTest, 'setInfluencerPublisher').and.stub();
+        spyOn(underTest, 'getCurrentBankAccount').and.stub();
+        spyOn(underTest, 'getListSite').and.stub();
+        spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
-        expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
-        expect( underTest.setCurrentSite ).not.toHaveBeenCalled();
-        expect( underTest.hasApprovedSite ).toBeTruthy();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
-        expect( underTest.setReferralMenu ).toHaveBeenCalled();
-        expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
-        expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
-        expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
-        expect( mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
-    } );
+        expect(mockErrorLogService.commitAvailableErrorLog).toHaveBeenCalled();
+        expect(underTest.initiateCustomNavigationExpansion).toHaveBeenCalled();
+        expect(underTest.setCurrentSite).not.toHaveBeenCalled();
+        expect(underTest.hasApprovedSite).toBeTruthy();
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
+        expect(underTest.endApplyCampaignTutorial).toHaveBeenCalled();
+        expect(underTest.generateSuperLoginLinks).toHaveBeenCalled();
+        expect(underTest.setReferralMenu).toHaveBeenCalled();
+        expect(underTest.setSuperPointEnabled).toHaveBeenCalled();
+        expect(underTest.setSmartLinkTagEnabled).toHaveBeenCalled();
+        expect(underTest.setInfluencerPublisher).toHaveBeenCalled();
+        expect(underTest.getCurrentBankAccount).toHaveBeenCalled();
+        expect(underTest.getListSite).toHaveBeenCalled();
+        expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
+    });
 
-    it( 'Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
+    it('Method ngOnInit SHOULD call correct methods WHEN current site id is empty', () => {
         // given
-        spyOn( mockErrorLogService, 'commitAvailableErrorLog' ).and.stub();
-        spyOn( underTest, 'initiateCustomNavigationExpansion' ).and.stub();
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '' );
-        spyOn( underTest, 'setCurrentSite' ).and.stub();
-        spyOn( underTest, 'checkOnboardingStatus' ).and.stub();
-        spyOn( underTest, 'endApplyCampaignTutorial' ).and.stub();
-        spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
-        spyOn( underTest, 'setReferralMenu' ).and.stub();
-        spyOn( underTest, 'setSuperPointEnabled' ).and.stub();
-        spyOn( underTest, 'setSmartLinkTagEnabled' ).and.stub();
-        spyOn( underTest, 'setInfluencerPublisher' ).and.stub();
-        spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue(isSingleSignOn );
+        spyOn(mockErrorLogService, 'commitAvailableErrorLog').and.stub();
+        spyOn(underTest, 'initiateCustomNavigationExpansion').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue('');
+        spyOn(underTest, 'setCurrentSite').and.stub();
+        spyOn(underTest, 'checkOnboardingStatus').and.stub();
+        spyOn(underTest, 'endApplyCampaignTutorial').and.stub();
+        spyOn(underTest, 'generateSuperLoginLinks').and.stub();
+        spyOn(underTest, 'setReferralMenu').and.stub();
+        spyOn(underTest, 'setSuperPointEnabled').and.stub();
+        spyOn(underTest, 'setSmartLinkTagEnabled').and.stub();
+        spyOn(underTest, 'setInfluencerPublisher').and.stub();
+        spyOn(underTest, 'getCurrentBankAccount').and.stub();
+        spyOn(underTest, 'getListSite').and.stub();
+        spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(isSingleSignOn);
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( mockErrorLogService.commitAvailableErrorLog ).toHaveBeenCalled();
-        expect( underTest.initiateCustomNavigationExpansion ).toHaveBeenCalled();
-        expect( underTest.setCurrentSite ).toHaveBeenCalled();
-        expect( underTest.checkOnboardingStatus ).toHaveBeenCalled();
-        expect( underTest.endApplyCampaignTutorial ).toHaveBeenCalled();
-        expect( underTest.generateSuperLoginLinks ).toHaveBeenCalled();
-        expect( underTest.setReferralMenu ).toHaveBeenCalled();
-        expect( underTest.setSuperPointEnabled ).toHaveBeenCalled();
-        expect( underTest.setSmartLinkTagEnabled ).toHaveBeenCalled();
-        expect( underTest.setInfluencerPublisher ).toHaveBeenCalled();
-        expect( mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
-    } );
+        expect(mockErrorLogService.commitAvailableErrorLog).toHaveBeenCalled();
+        expect(underTest.initiateCustomNavigationExpansion).toHaveBeenCalled();
+        expect(underTest.setCurrentSite).toHaveBeenCalled();
+        expect(underTest.checkOnboardingStatus).toHaveBeenCalled();
+        expect(underTest.endApplyCampaignTutorial).toHaveBeenCalled();
+        expect(underTest.generateSuperLoginLinks).toHaveBeenCalled();
+        expect(underTest.setReferralMenu).toHaveBeenCalled();
+        expect(underTest.setSuperPointEnabled).toHaveBeenCalled();
+        expect(underTest.setSmartLinkTagEnabled).toHaveBeenCalled();
+        expect(underTest.setInfluencerPublisher).toHaveBeenCalled();
+        expect(underTest.getCurrentBankAccount).toHaveBeenCalled();
+        expect(underTest.getListSite).toHaveBeenCalled()
+        expect(mockLocalStorageService.getBooleanItem).toHaveBeenCalled();
+    });
 
-    it( 'Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
+    it('Method setCurrentSite SHOULD call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is not empty', () => {
         // given
         let site1: Site = new Site();
         site1.id = 1;
@@ -239,274 +277,324 @@ describe( 'Test DashboardComponent: ', () => {
         site3.status = 'APPROVED';
 
         const sites: Site[] = [site1, site2, site3];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        underTest.sites = sites;
+        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
+        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
 
         // when
         underTest.setCurrentSite();
 
         // then
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledTimes( 1 );
-        expect( mockSiteService.setCurrentSiteId ).toHaveBeenCalledWith( 2 );
-        expect( underTest.hasApprovedSite ).toBeTruthy();
-        expect( underTest.isLoading ).toBeFalsy();
-    } );
+        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledTimes(2);
+        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledWith(2);
+        expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledWith(3);
+        expect(underTest.hasApprovedSite).toBeTruthy();
+        expect(underTest.isLoading).toBeFalsy();
+    });
 
-    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is empty', () => {
+    it('Method getCurrentBankAccount SHOULD call correct methods WHEN get current bank account successfully', () => {
         // given
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( [] ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        let bankAccount: BankAccount = new BankAccount();
+        underTest.isLoading = true;
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.of(bankAccount));
+        spyOn(underTest, 'setBankAccountInfo').withArgs(bankAccount).and.stub();
 
         // when
-        underTest.setCurrentSite();
+        underTest.getCurrentBankAccount();
 
         // then
-        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
-        expect( underTest.hasApprovedSite ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
-    } );
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(underTest.setBankAccountInfo).toHaveBeenCalledWith(bankAccount);
+        expect(underTest.isLoading).toBeFalsy();
+    });
 
-    it( 'Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites failed', () => {
+    it('Method getCurrentBankAccount SHOULD call correct methods WHEN get current bank account failed', () => {
         // given
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.throw( new Error ) );
-        spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
+        underTest.isLoading = true;
+        spyOn(mockBankAccountService, 'getBankAccount').and.returnValue(Observable.throw('error'));
+        spyOn(underTest, 'setBankAccountInfo').and.stub();
+
+        // when
+        underTest.getCurrentBankAccount();
+
+        // then
+        expect(mockBankAccountService.getBankAccount).toHaveBeenCalled();
+        expect(underTest.setBankAccountInfo).not.toHaveBeenCalled();
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method setBankAccountInfo SHOULD set correct variables WHEN bank account is not empty', () => {
+        // given
+        let bankAccount: BankAccount = new BankAccount();
+        bankAccount.bankId = 1;
+        mockBankAccountService.bankAccountIsRequired$ = Observable.of(false);
+        spyOn(mockBankAccountService, 'setBankAccount').withArgs(bankAccount).and.stub();
+        spyOn(mockBankAccountService, 'setBankAccountIsRequired').and.stub();
+
+        // when
+        underTest.setBankAccountInfo(bankAccount);
+
+        // then
+        expect(mockBankAccountService.setBankAccount).toHaveBeenCalledWith(bankAccount);
+        expect(mockBankAccountService.setBankAccountIsRequired).toHaveBeenCalledWith(!mockBankAccountService.checkBankAccountIsRequired(bankAccount));
+        expect(underTest.bankAccountIsRequired).toBeFalsy()
+    });
+
+    it('Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites successfully and sites is empty', () => {
+        // given
+        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of([]));
+        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
 
         // when
         underTest.setCurrentSite();
 
         // then
-        expect( mockSiteService.setCurrentSiteId ).not.toHaveBeenCalled();
-        expect( underTest.hasApprovedSite ).toBeFalsy();
-        expect( underTest.isLoading ).toBeFalsy();
-    } );
+        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
+        expect(underTest.hasApprovedSite).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
+    });
 
-    it( 'Method checkOnboardingStatus SHOULD navigate to join us page WHEN onboarding status is join us', () => {
+    it('Method setCurrentSite SHOULD not call setCurrentSiteId and set correct other variables WHEN get listSites failed', () => {
+        // given
+        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.throw(new Error));
+        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+
+        // when
+        underTest.setCurrentSite();
+
+        // then
+        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
+        expect(underTest.hasApprovedSite).toBeFalsy();
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method checkOnboardingStatus SHOULD navigate to join us page WHEN onboarding status is join us', () => {
         // given
         const joinUs: string = 'JOIN_US';
         const nextPage = '/dashboard/welcome-messages/join-us';
-        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( joinUs ) );
+        spyOn(mockPublisherAccountService, 'getOnboardingStatus').and.returnValue(Observable.of(joinUs));
 
         // when
         underTest.checkOnboardingStatus();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
-    } );
+        expect(mockRouter.navigate).toHaveBeenCalledWith([nextPage]);
+    });
 
-    it( 'Method checkOnboardingStatus SHOULD navigate to explore with us page WHEN onboarding status is explore with us', () => {
+    it('Method checkOnboardingStatus SHOULD navigate to explore with us page WHEN onboarding status is explore with us', () => {
         // given
         const exploreWithUs: string = 'EXPLORE_WITH_US';
         const nextPage = '/dashboard/welcome-messages/explore-with-us';
-        spyOn( mockPublisherAccountService, 'getOnboardingStatus' ).and.returnValue( Observable.of( exploreWithUs ) );
+        spyOn(mockPublisherAccountService, 'getOnboardingStatus').and.returnValue(Observable.of(exploreWithUs));
 
         // when
         underTest.checkOnboardingStatus();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalledWith( [nextPage] );
-    } );
+        expect(mockRouter.navigate).toHaveBeenCalledWith([nextPage]);
+    });
 
-    it( 'Method generateSuperLoginLinks SHOULD set correct data WHEN API call is successful', () => {
+    it('Method generateSuperLoginLinks SHOULD set correct data WHEN API call is successful', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
         const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
         const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&country=sg`;
-        spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( 'SG' ) );
-        spyOn( underTest, 'getSuperPointPageLink' ).and.returnValue( 'https://superpoint.accesstrade.global/autologin.php?secret=' );
+        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
+        spyOn(mockCountryService, 'getPublisherCountryCode').and.returnValue(Observable.of('SG'));
+        spyOn(underTest, 'getSuperPointPageLink').and.returnValue('https://superpoint.accesstrade.global/autologin.php?secret=');
 
         // when
         underTest.generateSuperLoginLinks();
 
         // then
-        expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
-        expect( underTest.inpageLink ).toEqual( expectedinpageLink );
-        expect( underTest.superPointPageLink ).toEqual( expectedSuperPointPageLink );
+        expect(underTest.coursesLink).toEqual(expectedCoursesLink);
+        expect(underTest.inpageLink).toEqual(expectedinpageLink);
+        expect(underTest.superPointPageLink).toEqual(expectedSuperPointPageLink);
     });
 
-    it( 'Method setReferralMenu SHOULD call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return valid campaign ID', () => {
+    it('Method setReferralMenu SHOULD call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return valid campaign ID', () => {
         // given
         const campaignId = 13;
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( campaignId ) );
-        spyOn( underTest, 'setReferralMenuAndInvitationUrlStatus' ).and.stub();
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(campaignId));
+        spyOn(underTest, 'setReferralMenuAndInvitationUrlStatus').and.stub();
 
         // when
         underTest.setReferralMenu();
 
         // then
-        expect( underTest.setReferralMenuAndInvitationUrlStatus ).toHaveBeenCalled();
-        expect( underTest.isReferralMenuEnabled ).toBeFalsy();
+        expect(underTest.setReferralMenuAndInvitationUrlStatus).toHaveBeenCalled();
+        expect(underTest.isReferralMenuEnabled).toBeFalsy();
     });
 
-    it( 'Method setReferralMenu SHOULD not call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return default campaign ID', () => {
+    it('Method setReferralMenu SHOULD not call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return default campaign ID', () => {
         // given
         const campaignId = 0;
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( Observable.of( campaignId ) );
-        spyOn( underTest, 'setReferralMenuAndInvitationUrlStatus' ).and.stub();
+        spyOn(mockReferralService, 'findReferralCampaignId').and.returnValue(Observable.of(campaignId));
+        spyOn(underTest, 'setReferralMenuAndInvitationUrlStatus').and.stub();
 
         // when
         underTest.setReferralMenu();
 
         // then
-        expect( underTest.setReferralMenuAndInvitationUrlStatus ).not.toHaveBeenCalled();
-        expect( underTest.isReferralMenuEnabled ).toBeFalsy();
+        expect(underTest.setReferralMenuAndInvitationUrlStatus).not.toHaveBeenCalled();
+        expect(underTest.isReferralMenuEnabled).toBeFalsy();
     });
 
-    it( 'Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled and isReferralUrlEnabled to false WHEN camapign status is terminated', () => {
+    it('Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled and isReferralUrlEnabled to false WHEN camapign status is terminated', () => {
         // given
         const terminated: string = 'TERMINATED';
-        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( terminated ) );
+        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(Observable.of(terminated));
         const campaignId = 12;
 
         // when
-        underTest.setReferralMenuAndInvitationUrlStatus( campaignId );
+        underTest.setReferralMenuAndInvitationUrlStatus(campaignId);
 
         // then
-        expect( underTest.isReferralMenuEnabled ).toBeFalsy();
-        expect( underTest.isReferralUrlEnabled ).toBeFalsy();
-        expect( mockCampaignService.findCampaignStatus ).toHaveBeenCalledWith( campaignId );
+        expect(underTest.isReferralMenuEnabled).toBeFalsy();
+        expect(underTest.isReferralUrlEnabled).toBeFalsy();
+        expect(mockCampaignService.findCampaignStatus).toHaveBeenCalledWith(campaignId);
     });
 
-    it( 'Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled and isReferralUrlEnabled to true WHEN camapign status is running', () => {
+    it('Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled and isReferralUrlEnabled to true WHEN camapign status is running', () => {
         // given
         const running: string = 'RUNNING';
-        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( running ) );
+        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(Observable.of(running));
         const campaignId = 12;
 
         // when
-        underTest.setReferralMenuAndInvitationUrlStatus( campaignId );
+        underTest.setReferralMenuAndInvitationUrlStatus(campaignId);
 
         // then
-        expect( underTest.isReferralMenuEnabled ).toBeTruthy()
-        expect( underTest.isReferralUrlEnabled ).toBeTruthy();
-        expect( mockCampaignService.findCampaignStatus ).toHaveBeenCalledWith( campaignId );
+        expect(underTest.isReferralMenuEnabled).toBeTruthy()
+        expect(underTest.isReferralUrlEnabled).toBeTruthy();
+        expect(mockCampaignService.findCampaignStatus).toHaveBeenCalledWith(campaignId);
     });
 
-    it( 'Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled to true and isReferralUrlEnabled to false WHEN camapign status is other than runnign and terminated', () => {
+    it('Method setReferralInvitationUrlStatus SHOULD set isReferralMenuEnabled to true and isReferralUrlEnabled to false WHEN camapign status is other than runnign and terminated', () => {
         // given
         const paused: string = 'PAUSED';
-        spyOn( mockCampaignService, 'findCampaignStatus' ).and.returnValue( Observable.of( paused ) );
+        spyOn(mockCampaignService, 'findCampaignStatus').and.returnValue(Observable.of(paused));
         const campaignId = 12;
 
         // when
-        underTest.setReferralMenuAndInvitationUrlStatus( campaignId );
+        underTest.setReferralMenuAndInvitationUrlStatus(campaignId);
 
         // then
-        expect( underTest.isReferralMenuEnabled ).toBeTruthy()
-        expect( underTest.isReferralUrlEnabled ).toBeFalsy();
-        expect( mockCampaignService.findCampaignStatus ).toHaveBeenCalledWith( campaignId );
+        expect(underTest.isReferralMenuEnabled).toBeTruthy()
+        expect(underTest.isReferralUrlEnabled).toBeFalsy();
+        expect(mockCampaignService.findCampaignStatus).toHaveBeenCalledWith(campaignId);
     });
 
-    it( 'Method setSuperPointEnabled SHOULD call set super point enabled WHEN return super point', () => {
+    it('Method setSuperPointEnabled SHOULD call set super point enabled WHEN return super point', () => {
         // given
         const expected = true;
-        spyOn( mockCountryService, 'isSuperPointEnabled' ).and.returnValue( Observable.of( expected ) );
+        spyOn(mockCountryService, 'isSuperPointEnabled').and.returnValue(Observable.of(expected));
 
         // when
         underTest.setSuperPointEnabled();
 
         // then
-        expect( underTest.isSuperPointEnabled ).toBeTruthy();
+        expect(underTest.isSuperPointEnabled).toBeTruthy();
     });
 
-    it( 'Method setSmartLinkTagEnabled SHOULD call getIsSmartLinkTagIsEnabled and set correct value for isSmartLinkTagMenuEnabled WHEN called', () => {
+    it('Method setSmartLinkTagEnabled SHOULD call getIsSmartLinkTagIsEnabled and set correct value for isSmartLinkTagMenuEnabled WHEN called', () => {
         // given
         const expected = true;
-        spyOn( mockPublisherAccountService, 'getIsSmartLinkTagIsEnabled' ).and.returnValue( Observable.of( expected ) );
+        spyOn(mockPublisherAccountService, 'getIsSmartLinkTagIsEnabled').and.returnValue(Observable.of(expected));
 
         // when
         underTest.setSmartLinkTagEnabled();
 
         // then
-        expect( underTest.isSmartLinkTagMenuEnabled ).toBeTruthy();
-    } );
+        expect(underTest.isSmartLinkTagMenuEnabled).toBeTruthy();
+    });
 
-    it( 'Method setInfluencerPublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
+    it('Method setInfluencerPublisher SHOULD set correct influencer dashboard Url WHEN publisher account exist and account type is influencer', () => {
         // given
-        const publisherAccount: any = createPublisherAccount( 'INFLUENCER' );
-        const influencerDashboardUrl:string = 'influencerDashboardUrl'
+        const publisherAccount: any = createPublisherAccount('INFLUENCER');
+        const influencerDashboardUrl: string = 'influencerDashboardUrl'
         underTest.isLoading = true;
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
-        spyOn( underTest, 'generateInfluencerLinkUrl' ).and.returnValue( influencerDashboardUrl );
+        spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.of(publisherAccount));
+        spyOn(underTest, 'generateInfluencerLinkUrl').and.returnValue(influencerDashboardUrl);
 
         // when
         underTest.setInfluencerPublisher();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isInfluencerPublisher ).toBeTruthy();
-        expect( underTest.influencerDashboardUrl ).toBe( influencerDashboardUrl );
-    } );
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isInfluencerPublisher).toBeTruthy();
+        expect(underTest.influencerDashboardUrl).toBe(influencerDashboardUrl);
+    });
 
-    it( 'Method setInfluencerPublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
+    it('Method setInfluencerPublisher SHOULD set empty to influencer dashboard Url WHEN publisher account exist and account type is not influencer', () => {
         // given
-        const publisherAccount: any = createPublisherAccount( 'INDIVIDUAL' );
+        const publisherAccount: any = createPublisherAccount('INDIVIDUAL');
         underTest.isLoading = true;
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( publisherAccount ) );
-        spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
+        spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.of(publisherAccount));
+        spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
 
         // when
         underTest.setInfluencerPublisher();
 
         // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isInfluencerPublisher ).toBeFalsy();
-        expect( underTest.influencerDashboardUrl ).toBe( '' );
-        expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isInfluencerPublisher).toBeFalsy();
+        expect(underTest.influencerDashboardUrl).toBe('');
+        expect(underTest.generateInfluencerLinkUrl).not.toHaveBeenCalled();
+    });
 
-    it( 'Method setInfluencerPublisher SHOULD set correct values WHEN an error occurred', () => {
+    it('Method setInfluencerPublisher SHOULD set correct values WHEN an error occurred', () => {
         // given
         underTest.isLoading = true;
         underTest.isFailed = false;
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.throw( new Error ) );
-        spyOn( underTest, 'generateInfluencerLinkUrl' ).and.stub();
+        spyOn(mockPublisherAccountService, 'getAccount').and.returnValue(Observable.throw(new Error));
+        spyOn(underTest, 'generateInfluencerLinkUrl').and.stub();
 
         // when
         underTest.setInfluencerPublisher();
-        
-        // then
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( underTest.influencerDashboardUrl ).toBe( '' );
-        expect( underTest.generateInfluencerLinkUrl ).not.toHaveBeenCalled();
-    } );
 
-    it( 'Method generateInfluencerLinkUrl SHOULD return correct influencer link Url WHEN called', () => {
+        // then
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.isFailed).toBeTruthy();
+        expect(underTest.influencerDashboardUrl).toBe('');
+        expect(underTest.generateInfluencerLinkUrl).not.toHaveBeenCalled();
+    });
+
+    it('Method generateInfluencerLinkUrl SHOULD return correct influencer link Url WHEN called', () => {
         // given
         underTest.publisherCountryCode = 'sg';
-        spyOn( underTest, 'getInfluencerDashboardUrl' ).and.returnValue( 'https://localhost:4200' );
-        spyOn( underTest, 'generateToken' ).and.returnValue( 'encryptToken' );
+        spyOn(underTest, 'getInfluencerDashboardUrl').and.returnValue('https://localhost:4200');
+        spyOn(underTest, 'generateToken').and.returnValue('encryptToken');
 
         // when
-        const actual = underTest.generateInfluencerLinkUrl( );
+        const actual = underTest.generateInfluencerLinkUrl();
 
         // then
-        expect( actual ).toBe( 'https://localhost:4200/#/sign-in/single-sign-on?token=encryptToken' );
-        expect( underTest.generateToken ).toHaveBeenCalled();
-    } );
+        expect(actual).toBe('https://localhost:4200/#/sign-in/single-sign-on?token=encryptToken');
+        expect(underTest.generateToken).toHaveBeenCalled();
+    });
 
-    it( 'Method generateToken SHOULD return correct token WHEN called', () => {
+    it('Method generateToken SHOULD return correct token WHEN called', () => {
         // given
         const encryptedToken = 'encryptedToken';
         underTest.publisherCountryCode = 'sg';
-        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'item' );
-        spyOn( mockCryptoService, 'encryptAES256' ).and.returnValue( encryptedToken );
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue('item');
+        spyOn(mockCryptoService, 'encryptAES256').and.returnValue(encryptedToken);
 
         // when
         const actual = underTest.generateToken();
 
         // then
-        expect( actual ).toBe( encryptedToken );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.userUid );
-        expect( mockLocalStorageService.getStringItem ).toHaveBeenCalledWith( localStorageName.secretKey );
+        expect(actual).toBe(encryptedToken);
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.userUid);
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.secretKey);
     });
 
-    function createPublisherAccount( accountType:string ): any {
+    function createPublisherAccount(accountType: string): any {
         const individual = new IndividualAccount();
         individual.accountType = accountType;
         individual.socialNetworkAccountId = 'socialNetworkAccountId';
         return individual;
     }
-} );
+});
