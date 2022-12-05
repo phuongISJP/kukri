@@ -1,4 +1,4 @@
-import { CreativeSummary } from "src/app";
+import {Brand, CreativeSummary } from "src/app";
 
 export class CreativeSearchCacheData {
     creativeSummaries: CreativeSummary[];

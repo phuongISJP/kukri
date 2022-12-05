@@ -13,6 +13,7 @@ import {
 import { Observable } from 'rxjs';
 import { PublisherAccountService, SiteService } from '../../../app/shared/services';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
+import { MatDialog } from '@angular/material/dialog';
 export class MockLocation {
     back(): void { }
 };
@@ -49,6 +50,10 @@ class MockPublisherAccountService {
     generateSingleSignOnKey(): Observable<string> { return null };
 };
 
+class MockDialog {
+    open(): void {};
+}
+
 describe('BrandComponent', () => {
     let underTest: BrandComponent;
     const mockLocation: MockLocation = new MockLocation();
@@ -59,6 +64,7 @@ describe('BrandComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockCacheService = new MockCacheService();
     const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockDialog = new MockDialog();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -80,16 +86,17 @@ describe('BrandComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CacheService, useValue: mockCacheService},
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService}
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService},
+                { provide: MatDialog, useValue: mockDialog}
             ]
         });
     });
 
     beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService, CacheService, PublisherAccountService],
         (location: Location, router: Router, route: ActivatedRoute, siteService: SiteService,
-            creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService, publisherAccountService: PublisherAccountService) => {
+            creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService, publisherAccountService: PublisherAccountService, dialog: MatDialog) => {
             underTest = new BrandComponent(location, router, route, siteService,
-                creativeService, campaignService, cacheService, publisherAccountService);
+                creativeService, campaignService, cacheService, publisherAccountService, dialog);
         }));
 
     it('Method getBrandData SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is e-commerce', () => {

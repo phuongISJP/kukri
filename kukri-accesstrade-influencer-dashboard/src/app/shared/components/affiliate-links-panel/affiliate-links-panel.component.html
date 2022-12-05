@@ -1,0 +1,36 @@
+<div *ngIf="isVisibleAffiliationLinkUrls" class="affiliate-panel container max-mob-size">
+    <div class="panel-header">
+        <i class="fa fa-close cursor-pointer" (click)="closePanel($event)"></i>
+        <h4 class="panel-title">{{'Affiliate Links' | translate}}</h4>
+        <i></i>
+    </div>
+    <div class="panel-body">
+        <div *ngIf="quickLink" class="row mb10 link-item">
+            <ng-container [ngTemplateOutlet]="linkTmpl"
+                          [ngTemplateOutletContext]="{ title: 'Affiliate Link', data: quickLink}">
+
+            </ng-container>
+        </div>
+        <div *ngFor="let textLink of textLinks" class="row mb10 link-item">
+            <ng-container [ngTemplateOutlet]="linkTmpl"
+                          [ngTemplateOutletContext]="{ title: textLink.text, data: textLink}">
+
+            </ng-container>
+        </div>
+    </div>
+</div>
+<ng-container [ngTemplateOutlet]="loading"></ng-container>
+<ng-template #loading *ngIf="isLoading">
+    <span class="at-loader"></span>
+</ng-template>
+<ng-template #linkTmpl let-title="title" let-data="data">
+    <div class="link-header w-100">
+        {{title}}
+    </div>
+    <div class="link-content">
+        <pre class="text-left copy-link"><code class="text-no-wrap" tabindex="0">{{data.affiliateLink}}</code></pre>
+    </div>
+    <i class="fa fa-clipboard link-icon" title="{{'Copy link' | translate}}"
+       [clip]="data.affiliateLink" (onClip)="onCopy($event, data.affiliateLink)"></i>
+    <div class="underline"></div>
+</ng-template>

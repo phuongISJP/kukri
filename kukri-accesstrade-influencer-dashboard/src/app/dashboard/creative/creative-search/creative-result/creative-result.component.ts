@@ -15,7 +15,12 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     brands = new Map();
     isNoResult: boolean = false;
     siteId: string = '';
-
+    campaignsByBrand : any[] = [];
+    isVisibleAffiliationLinkUrls : boolean = false;
+    campaignIndex: number;
+    isShowPanel: boolean = false;
+    selectedIndex: number;
+    
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -66,31 +71,12 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
         data[1][this.selectedCampaignCategoryType].forEach(brand => {
           this.brands.set(brand.name, brand.imageUrl);
         });
+        this.campaignsByBrand = (data[1][this.selectedCampaignCategoryType]);
         this.hideLoader();
         this.initScript();
       });
     }
-
-    redirectBrand(brandName: string) {
-      this.setScrollCacheData();
-      this.router.navigateByUrl(`/dashboard/${this.selectedCampaignCategoryType.toLowerCase()}/brand-details?brand=${brandName}`);
-    }
-
-    redirectCreative(creativeId: string) {
-      this.setScrollCacheData();
-      this.router.navigateByUrl(`/dashboard/details/${creativeId}`);
-    }
-
-    setScrollCacheData() {
-      const creativeSearchCacheData: CreativeSearchCacheData = new CreativeSearchCacheData(this.creativeSummaries, this.brands);
-      const scrollCacheData: ScrollCacheData = new ScrollCacheData(creativeSearchCacheData, this.getScrollY());
-      this.cacheService.set(cacheName.creativeSearch, scrollCacheData);
-    }
-
-    getScrollY() {
-      return window.scrollY;
-    }
-
+    
     initScript() {
       initializeScript();
     }

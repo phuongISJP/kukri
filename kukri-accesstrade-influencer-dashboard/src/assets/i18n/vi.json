@@ -98,5 +98,11 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "Sao chép invitation link",
 	"Show more" : "Xem thêm",
-	"Show less" : "Thu gọn"
+	"Show less" : "Thu gọn",
+
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Đã sao chép link",
+	"copyLinkFail": "Sao chép link thất bại",
+	"loadingAffiliateLinksFailed": "Tải Affiliate Link thất bại",
+	"Get Affiliate Link": "Lấy Affiliate Link"
 }
