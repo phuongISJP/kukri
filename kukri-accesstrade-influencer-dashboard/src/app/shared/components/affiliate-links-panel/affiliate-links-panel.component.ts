@@ -29,7 +29,6 @@ export class AffiliateLinksPanelComponent implements OnInit {
         timeOut: 500,
         preventDuplicates: true,
     }
-    isVisibleAffiliationLinkUrls: boolean = false;
 
     constructor(
         private creativeService: CreativeService,
@@ -39,13 +38,11 @@ export class AffiliateLinksPanelComponent implements OnInit {
     }
 
     ngOnInit() {
-        LoaderComponent.show();
+        this.showLoader();
         forkJoin([this.creativeService.getQuickLink(+this.siteId, +this.campaignId), this.creativeService.listTextLinks(+this.siteId, +this.campaignId)]).subscribe(([quickLink, textLinks]) => {
                 this.quickLink = quickLink;
                 this.textLinks = textLinks;
-                LoaderComponent.hide();
-                this.isLoading = false;
-                this.isVisibleAffiliationLinkUrls = true;
+                this.hideLoader();
             },
             (error) => {
                 let errorMsg = this.localizationService.localize('loadingAffiliateLinksFailed');
@@ -56,7 +53,7 @@ export class AffiliateLinksPanelComponent implements OnInit {
                     toastClass: this.ALERT_FAILED_CLASS
                 });
                 this.onClose.emit(false);
-                LoaderComponent.hide();
+                this.hideLoader();
             });
     }
 
@@ -88,5 +85,13 @@ export class AffiliateLinksPanelComponent implements OnInit {
     closePanel(event: Event) {
         event.stopPropagation();
         this.onClose.emit(false);
+    }
+
+    showLoader() {
+        LoaderComponent.show();
+    }
+
+    hideLoader() {
+        LoaderComponent.hide();
     }
 }

@@ -135,33 +135,7 @@ describe( 'CreativeResultComponent', () => {
         expect( underTest.brands.get("name1") ).toEqual( "imageUrl1" );
         expect( underTest.brands.get("name2") ).toEqual( "imageUrl2" );
     }));
-
-    it( 'Method redirectBrand SHOULD navigate correct url WHEN called', () => {
-        // given
-        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
-        spyOn( underTest, 'setScrollCacheData' ).and.stub();
-        underTest.selectedCampaignCategoryType = "Others";
-
-        // when
-        underTest.redirectBrand('nike');
-
-        // then
-        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/others/brand-details?brand=nike');
-    });
-
-    it( 'Method redirectCreative SHOULD navigate correct url WHEN called', () => {
-        // given
-        spyOn( mockRouter, 'navigateByUrl' ).and.stub();
-        spyOn( underTest, 'setScrollCacheData' ).and.stub();
-        underTest.selectedCampaignCategoryType = "Others";
-
-        // when
-        underTest.redirectCreative("c_123");
-
-        // then
-        expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/details/c_123');
-    });
-
+    
     it( 'Method back SHOULD navigate to correct url WHEN called', () => {
         // given
         spyOn( mockRouter, 'navigateByUrl' ).and.stub();
@@ -172,24 +146,5 @@ describe( 'CreativeResultComponent', () => {
 
         // then
         expect( mockRouter.navigateByUrl ).toHaveBeenCalledWith('/dashboard/orthers');
-    });
-
-    it( 'Method setScrollCacheData SHOULD set correct data WHEN called', () => {
-        // given
-        const brands = new Map();
-        const creativeSummaries = [new CreativeSummary()];
-        underTest.brands = brands;
-        underTest.creativeSummaries = creativeSummaries;
-        const scrollY = 150;
-        spyOn(underTest, 'getScrollY').and.returnValue(scrollY);
-        spyOn(mockCacheService, 'set').and.stub();
-        const creativeSearchCacheData: CreativeSearchCacheData = new CreativeSearchCacheData(creativeSummaries, brands);
-        const scrollCacheData: ScrollCacheData = new ScrollCacheData(creativeSearchCacheData, scrollY);
-
-        // when
-        underTest.setScrollCacheData();
-
-        // then
-        expect(mockCacheService.set).toHaveBeenCalledWith('creativeSearch', scrollCacheData);
     });
 });

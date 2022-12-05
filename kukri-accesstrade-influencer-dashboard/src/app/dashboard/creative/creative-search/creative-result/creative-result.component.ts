@@ -1,10 +1,19 @@
-import { Input, OnInit } from "@angular/core";
-import { ActivatedRoute, Router } from "@angular/router";
-import { forkJoin } from "rxjs";
-import { initialize as initializeScript } from './category-initial-script';
-import { BaseComponent, CampaignService, CreativeService, CacheService,
-  CreativeSummary, CATEGORY_CREATIVE_SIZE, SiteService,
-  cacheName, ScrollCacheData, CreativeSearchCacheData } from "src/app/shared";
+import {Input, OnInit} from "@angular/core";
+import {ActivatedRoute, Router} from "@angular/router";
+import {forkJoin} from "rxjs";
+import {initialize as initializeScript} from './category-initial-script';
+import {
+    BaseComponent,
+    cacheName,
+    CacheService,
+    CampaignService,
+    CATEGORY_CREATIVE_SIZE,
+    CreativeSearchCacheData,
+    CreativeService,
+    CreativeSummary,
+    ScrollCacheData,
+    SiteService
+} from "src/app/shared";
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;

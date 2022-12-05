@@ -1,4 +1,4 @@
-import {Component, Input, OnInit} from "@angular/core";
+import {Component, Input} from "@angular/core";
 import {Router} from "@angular/router";
 import {cacheName, CacheService, CreativeSearchCacheData, CreativeSummary, ScrollCacheData} from "src/app/shared";
 
