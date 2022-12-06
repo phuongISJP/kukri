@@ -30,7 +30,6 @@ export class SettingBaseComponent {
     valueHolder: string =  '';
     confirmationPopupAllowed: boolean;
     sanitizedHtml: any;
-    campaignDescriptionRequired: boolean;
     formatChangePopupConfiguration: PopupConfiguration = new PopupConfiguration();
     maxCampaignDescriptionByteSize: number = maxCampaignDescriptionByteSize;
     invalidMaxLengthCampaignDescription: boolean;
@@ -66,10 +65,6 @@ export class SettingBaseComponent {
 
     validateCampaignDescriptionLength() {
         this.invalidMaxLengthCampaignDescription = this.campaignDescription && this.campaignDescription.length > this.maxCampaignDescriptionByteSize;
-    }
-
-    getCampaignDescriptionInnerText(): string {
-        return document.querySelector( '.ql-editor' ) ? document.querySelector( '.ql-editor' ).textContent : '';
     }
 
     loadCampaignParameter() {
