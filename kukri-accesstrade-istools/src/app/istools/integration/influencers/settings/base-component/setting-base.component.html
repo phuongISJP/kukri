@@ -64,7 +64,7 @@
                             <div class="col-xs-5 col-md-5">
                                 <span class="text-bold">Campaign Description</span>
                             </div>
-                            <div class="col-md-7">
+                            <div class="col-xs-12 col-md-7">
                                 <quill-editor [(ngModel)]="campaignDescription" name="quillCampaignDescription" required></quill-editor>
                                 <p *ngIf="invalidMaxLengthCampaignDescription" class="text-danger text-right">Campaign description length should not be more
                                     than 4k characters. Please reduce the content.</p>
