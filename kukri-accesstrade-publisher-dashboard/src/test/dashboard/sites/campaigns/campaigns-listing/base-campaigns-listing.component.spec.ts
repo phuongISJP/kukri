@@ -276,11 +276,8 @@ describe('BaseCampaignsListingComponent', () => {
         // given
         const affiliateLink = "affiliateLink";
         const quickLink: QuickLink = new QuickLink( affiliateLink );
-        const textLink: TextLink = new TextLink();
-        textLink.affiliateLink = affiliateLink;
-        const textLinks: TextLink[] = [textLink];
         spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( of( quickLink ) );
-        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+        spyOn( underTest, 'getTextLinks' ).and.stub();
 
         // when
         underTest.getAffiliationLinks( campaignId, campaignName );
@@ -290,32 +287,59 @@ describe('BaseCampaignsListingComponent', () => {
         expect( underTest.campaignId ).toBe( campaignId );
         expect( underTest.campaignName ).toBe( campaignName );
         expect( underTest.quickLink ).toBe( quickLink );
-        expect( underTest.textLinks ).toBe( textLinks );
-        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isLoading ).toBeTruthy();
+        expect( underTest.getTextLinks ).toHaveBeenCalledWith( campaignId );
     });
 
     it( 'Method getAffiliationLinks SHOULD not set data WHEN api call is not successful', () => {
         // given
-        const affiliateLink = "affiliateLink";
-        const textLink: TextLink = new TextLink();
-        textLink.affiliateLink = affiliateLink;
-        const textLinks: TextLink[] = [textLink];
         spyOn( mockCreativeService, 'getQuickLink' ).and.returnValue( throwError( "" ) );
-        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+        spyOn( underTest, 'getTextLinks' ).and.stub();
 
         // when
         underTest.getAffiliationLinks( campaignId, campaignName );
 
         // then
         expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
-        expect( underTest.campaignId ).toBeUndefined();
-        expect( underTest.campaignName ).toBeUndefined();
+        expect( underTest.campaignId ).toBe(campaignId);
+        expect( underTest.campaignName ).toBe(campaignName);
         expect( underTest.quickLink ).toBeUndefined();
-        expect( underTest.textLinks ).toBeUndefined();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.isFailed ).toBeTruthy();
+        expect( underTest.isLoading ).toBeTruthy();
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.getTextLinks ).toHaveBeenCalledWith( campaignId );
     });
 
+    it( 'Method getTextLinks SHOULD set data WHEN api call is successful', () => {
+        // given
+        const affiliateLink = "affiliateLink";
+        const textLink: TextLink = new TextLink();
+        textLink.affiliateLink = affiliateLink;
+        const textLinks: TextLink[] = [textLink];
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+
+        // when
+        underTest.getTextLinks( campaignId );
+
+        // then
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeTruthy();
+        expect( underTest.textLinks ).toBe(textLinks);
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeFalsy();
+    });
+
+    it( 'Method getTextLinks SHOULD not set data WHEN api call is not successful', () => {
+        // given
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( throwError( "" ) );
+
+        // when
+        underTest.getTextLinks( campaignId );
+
+        // then
+        expect( underTest.isVisibleAffiliationLinkUrls ).toBeFalsy();
+        expect( underTest.textLinks ).toBeUndefined();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isFailed ).toBeTruthy()
+    });
     it('Method deleteSelector SHOULD delete selectedCampaignTypes correctly WHEN given selectedCampaignTypes data', () => {
         // given
         underTest.keyword = 'keyword';
