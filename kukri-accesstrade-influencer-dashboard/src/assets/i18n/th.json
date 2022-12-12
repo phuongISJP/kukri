@@ -205,5 +205,6 @@
 	"copyLinkSuccess": "Copied to clipboard",
 	"copyLinkFail": "Failed to copy to clipboard",
 	"loadingAffiliateLinksFailed" : "Failed to load affiliate links",
-	"Get Affiliate Link": "Get Affiliate Link"
+	"Get Affiliate Link": "Get Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available"
 }

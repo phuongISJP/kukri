@@ -17,12 +17,21 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
-  align-items: flex-start;
+  align-items: center;
   padding: 40px 15px 12px;
   gap: 4px;
   background: #FFFFFF;
   box-shadow: 0 0.5px 0 #E2E3E4;
   margin: 0 -15px 15px;
+  h5 {
+    font-family: 'Lato-regular', sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    margin-bottom: 0;
+    color: #212529;
+  }
 }
 
 @mixin links-style($fontSize, $lineHeight, $color) {
@@ -74,4 +83,8 @@ code {
 
 code:focus {
   animation: select 100ms step-end forwards;
+}
+
+pre::-webkit-scrollbar {
+  display: none;
 }

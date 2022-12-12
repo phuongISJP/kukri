@@ -15,6 +15,7 @@ export class AffiliateLinksPanelComponent implements OnInit {
     @Input() campaignId: string = '';
 
     @Output() onClose = new EventEmitter<boolean>();
+
     quickLink: QuickLink;
     textLinks: TextLink[];
     isFailed: boolean = false;
@@ -29,6 +30,7 @@ export class AffiliateLinksPanelComponent implements OnInit {
         timeOut: 500,
         preventDuplicates: true,
     }
+    errorContent : string = '';
 
     constructor(
         private creativeService: CreativeService,
@@ -52,7 +54,7 @@ export class AffiliateLinksPanelComponent implements OnInit {
                     timeOut: 3000,
                     toastClass: this.ALERT_FAILED_CLASS
                 });
-                this.onClose.emit(false);
+                this.errorContent = this.localizationService.localize('No Affiliate Links Available');
                 this.hideLoader();
             });
     }
