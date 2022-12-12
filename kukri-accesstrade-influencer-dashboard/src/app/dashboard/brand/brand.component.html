@@ -60,12 +60,13 @@
 </div>
 <div class="main-content" role="main">
     <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
-        <section class="brand-cont pt-6">
-            <div class="header text-center relative mb-3">
-                <div class="imgCont py-1 px-2 d-inline-block">
-                    <img src="{{currentBrandImageUrl}}" alt="">
+        <section class="brand-cont pt-4rem">
+            <div class="brand-details d-flex align-items-center background-while">
+                <div class="imgCont py-1 px-2 d-inline-block brand-details-img">
+                    <img class="brand-details-img" src="{{currentBrandImageUrl}}" alt="">
                     <small class="text-transparent">... products</small>
                 </div>
+                <a routerLink="/dashboard/{{currentBrandId}}/campaign-details"><span class="text-orangered">Details</span></a>
             </div>
             <div class="row mxm-2" *ngIf="creatives">
                 <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">

@@ -1,0 +1,250 @@
+.campaign-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    left: 0px;
+    top: 50px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.details-label {
+    height: 20px;
+    left: 16px;
+    top: 16px;
+}
+
+.text-font-normal {
+    font-weight: normal;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+}
+
+.pd20 {
+    padding: 20px 0px 0px 0px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.display-flex {
+    display: flex;
+}
+
+.pd0 {
+    padding: 0px;
+}
+
+.campaign-details-lable-padding {
+    padding: 0px 0px 0px 50px;
+}
+
+.details-sub-label {
+    height: 20px;
+}
+
+.text-font-bold {
+    font-weight: bold;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: #464646;
+    line-height: 20px;
+}
+
+.pd4 {
+    padding: 4px 0px 0px 0px;
+}
+
+.reward-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 16px;
+    left: 0px;
+    top: 706px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.reward-details-label {
+    height: 20px;
+}
+
+.reward-list {
+    left: 10px;
+    overflow: hidden;
+    padding: 0px;
+    background-color: inherit;
+    border: none;
+    margin: 0px;
+}
+
+.vertical-line {
+    left: 184px;
+    top: 140px;
+    border: 1px solid #F7F7F7;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.height-fit-content {
+    height: fit-content;
+}
+
+.roboto-font {
+    font-family: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.no-bullets {
+    list-style-type: none;
+}
+
+.category-reward {
+    overflow: hidden;
+    padding-left: 23px;
+    color: #777777;
+}
+
+@media screen and (max-width: 768px) {
+    .campaign-details {
+        display: block;
+        width: 100%
+    }
+    .campaign-details-lable-padding {
+        padding: 0px 0px 0px 16px;
+    }
+    .campaing-duration {
+        width: 100%;
+        display: block;
+    }
+    .details-sub-label {
+        width: 100%;
+    }
+    .display-flex {
+        flex-wrap: wrap;
+    }
+    .categories-label {
+        padding: 0px 0px 0px 0px;
+    }
+    .campaign-description {
+        width: 100%;
+    }
+    .conversion-details {
+        display: block;
+        width: 100%;
+        height: fit-content;
+    }
+    .reward-details {
+        display: block;
+        width: 100%;
+    }
+    .smartphone-padding {
+        padding: 0px;
+    }
+}
+
+.circle-logo {
+    height: 52px;
+    width: 52px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 1px solid #bbb;
+}
+
+.campaign-name {
+    padding-left: 1rem;
+    font-family: 'Roboto Roboto-regular';
+    font-weight: bold;
+}
+
+.expand {
+    overflow: visible!important;
+    height: auto!important;
+}
+
+.campaign-description {
+    position: static;
+    height: 120px;
+    left: 16px;
+    top: 140px;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.5px;
+    color: #555555;
+    flex: none;
+    order: 2;
+    align-self: stretch;
+    flex-grow: 0;
+    padding: 0px;
+    background-color: inherit;
+    border: none;
+    overflow: hidden;
+    display: block;
+}
+
+.show-more-less {
+    color: #ef6507;
+    cursor: pointer;
+    bottom: 0;
+    background: #fff;
+    width: 100%;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+.mb0 {
+    margin-bottom: 0;
+}
+
+.col-xs-6 {
+    width: 50%;
+}
+
+.col-xs-3 {
+    width: 30%;
+}
+
+.col-xs-4 {
+    width: 40%;
+}
+
+.conversion-details {
+    padding-top: 16px;
+    top: 366px;
+    background: #FFFFFF;
+    flex: none;
+    align-self: stretch;
+    flex-grow: 0;
+    margin: 0px 0px;
+}
+
+.pre-wrapped {
+    white-space: pre-wrap;       /* css-3 */
+    white-space: -moz-pre-wrap;  /* Mozilla, since 1999 */
+    white-space: -pre-wrap;      /* Opera 4-6 */
+    white-space: -o-pre-wrap;    /* Opera 7 */
+    word-wrap: break-word;
+    word-break: normal;
+}
+
+.sub-categories {
+    padding-left: 20px;
+    color: #777777;
+}
+
+.all-category-reawrd {
+    overflow: hidden;
+    height: 80px;
+}

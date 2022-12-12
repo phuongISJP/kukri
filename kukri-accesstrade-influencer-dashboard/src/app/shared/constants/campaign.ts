@@ -12,3 +12,8 @@ export module rewardType {
     export const cpaFixed: string = 'CPA_FIXED';
     export const cpaSales: string = 'CPA_SALES';
 };
+
+export module campaignStatus {
+    export const terminated: string = 'TERMINATED';
+    export const running: string = 'RUNNING';
+};
