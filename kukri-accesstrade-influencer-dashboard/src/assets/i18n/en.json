@@ -142,6 +142,7 @@
 	"Update account": "Update account",
 	"Edit account": "Edit account",
 	"Edit Account": "Edit Account",
+	"URL is not correct": "URL is not correct",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
 	"Profile": "Profile",
