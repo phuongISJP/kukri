@@ -35,12 +35,11 @@
                     <div class="element-group">
                         <label class="col-md-3 entry-label">{{"Bonus Setting ID" | translate}}</label>
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
-                            <textarea multilineNumberValidator formControlName="bonusSettingId"
+                            <textarea multilineNumberValidator formControlName="bonusSettingIds"
                                       [placeholder]="'Bonus Setting ID' | translate"
                                       class="form-control resize-v overflow-auto"></textarea>
-                            <mat-error *ngIf="searchBonusConfig.get('bonusSettingId').hasError('numericalInvalid')">
-                                {{'Not valid numbers' | translate}}
-                            </mat-error>
+                            <mat-error *ngIf="searchBonusConfig.get('bonusSettingIds').hasError('numericalInvalid')">
+                                {{'Bonus Setting ID is required' | translate}}</mat-error>
                         </div>
                     </div>
                     <div class="element-group">
@@ -93,7 +92,7 @@
                                     *ngFor="let item of selectedStatuses"
                                     [checked]="item.value"
                                     (change)="$event ? toggleBonusStatus(item, $event) : null"
-                            >{{transformTextToTitleCase(item.name) | translate}}</mat-checkbox>
+                            >{{fn.transformTextToTitleCase(item.name) | translate}}</mat-checkbox>
                         </div>
                     </div>
                     <div class="element-group">
@@ -118,35 +117,52 @@
                         </div>
                     </div>
                     <div class="element-group action-buttons">
-                        <button mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
-                                (click)="downloadBonusReport()">{{"Download" | translate}}</button>
-                        <button mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
-                                (click)="handleSearch()">{{"Show report" | translate}}</button>
+                        <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
+                           (click)="downloadBonusReport()">{{"Download" | translate}}</a>
+                        <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
+                                (click)="handleSearch()">{{"Show report" | translate}}</a>
                     </div>
                 </div>
             </form>
         </div>
-        <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0"
+        <div *ngIf="!isFailed && isEmptyData()"
              class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
-        <div *ngIf="isFailed" class="panel-body alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-        <div *ngIf="isAllBonusType && currentPageData && currentPageData.length > 0"
+        <div *ngIf="isFailed"
+             class="panel-body alert alert-danger">{{"Failed to show bonus report. Please try again." | translate}}</div>
+        <div *ngIf="isAllBonusType && (fixedBonusTotalCount > 0 || conversionBonusTotalCount > 0)"
              class="panel-body">
             <mat-tab-group class="w100 tab-group">
                 <mat-tab>
                     <ng-template mat-tab-label>{{'Conversion Bonus' | translate}}</ng-template>
-                    <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="false"></bonus-table>
+                    <bonus-table
+                            [bonusProps]="bonusProps"
+                            [bonusItems]="conversionBonusItems"
+                            [totalItems]="conversionBonusTotalCount"
+                            [isFixedBonus]="false"></bonus-table>
                 </mat-tab>
                 <mat-tab>
                     <ng-template mat-tab-label>{{'Fixed Bonus' | translate}}</ng-template>
-                    <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="true"></bonus-table>
+                    <bonus-table
+                            [bonusProps]="bonusProps"
+                            [bonusItems]="fixedBonusItems"
+                            [totalItems]="fixedBonusTotalCount"
+                            [isFixedBonus]="true"></bonus-table>
                 </mat-tab>
             </mat-tab-group>
         </div>
-        <div class="panel-body" *ngIf="isFixedBonus && currentPageData && currentPageData.length > 0" >
-            <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="true"></bonus-table>
+        <div class="panel-body" *ngIf="isFixedBonus && fixedBonusTotalCount > 0">
+            <bonus-table
+                    [bonusProps]="bonusProps"
+                    [bonusItems]="fixedBonusItems"
+                    [totalItems]="fixedBonusTotalCount"
+                    [isFixedBonus]="true"></bonus-table>
         </div>
-        <div class="panel-body" *ngIf="isConversionBonus && bonusProps.currentPageData && bonusProps.currentPageData.length > 0">
-            <bonus-table [bonusProps]="bonusProps" [isFixedBonus]="false"></bonus-table>
+        <div class="panel-body" *ngIf="isConversionBonus && conversionBonusTotalCount > 0">
+            <bonus-table
+                    [bonusProps]="bonusProps"
+                    [bonusItems]="conversionBonusItems"
+                    [totalItems]="conversionBonusTotalCount"
+                    [isFixedBonus]="false"></bonus-table>
         </div>
     </div>
 </section>

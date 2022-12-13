@@ -1,1 +1,46 @@
-<h3>Mapping {{mappingId}}</h3>
+<section id="bonus-report">
+    <div class="panel background mb20 table-responsive">
+        <div class="mapping panel-heading">
+            <h4 class="mb5 left">{{"Mapping" | translate}}</h4>
+            <button mat-flat-button color="primary" [disabled]="mappingItems.length == 0" (click)="downloadMapping()">{{ 'Download' | translate }}</button>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <div class="table-responsive mapping-table">
+                <div *ngIf="mappingItems.length == 0 ">
+                    {{'Mapping is not available for the bonus id.' | translate}}
+                </div>
+                <div *ngIf="mappingItems.length > 0">
+                    <table class="table table-hover table-single-line">
+                        <thead class="thead-gray">
+                        <tr>
+                            <th class="text-left">{{"Sequence Number" | translate}}</th>
+                            <th class="text-left">{{"Bonus ID" | translate}}</th>
+                            <th class="text-left">{{"Conversion ID" | translate}}</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let item of currentPageData">
+                            <td class="text-left">{{item.sequenceNumber}}</td>
+                            <td class="text-left">{{item.bonusId}}</td>
+                            <td class="text-left">{{item.conversionId}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                    <div class="pagination-group">
+                        <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}}entries
+                        </div>
+                        <div>
+                            <ng-pagination [totalItems]="mappingItems.length"
+                                           [maxSize]="currentPageSize"
+                                           (pageChanged)="pageChanged($event)"
+                                           first-text="{{'First' | translate}}"
+                                           last-text="{{'Last' | translate}}">
+                            </ng-pagination>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

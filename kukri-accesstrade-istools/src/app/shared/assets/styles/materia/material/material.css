@@ -857,7 +857,7 @@ button.md-no-style {
     -ms-transform: translate(0, 0);
     opacity: .8;
 }
-
+.mat-fab.mat-primary, .mat-flat-button.mat-primary, .mat-mini-fab.mat-primary, .mat-raised-button.mat-primary,
 .mat-radio-button.mat-accent .mat-radio-inner-circle,
 .mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
@@ -888,12 +888,13 @@ button.mat-flat-button.mat-button-base.mat-primary {
 button.mat-flat-button.mat-button-base.mat-primary[disabled] {
     background-color: var(--color-disabled);
 }
-
+.alert-danger.response-fail span,
 .alert-danger.tax-alert span {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
+
 
 .mat-simple-snackbar {
     flex-direction: column;

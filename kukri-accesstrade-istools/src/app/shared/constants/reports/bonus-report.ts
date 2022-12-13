@@ -4,14 +4,18 @@ export const bonusTableColumnNames: { [key: string]: string } = {
     campaignId: 'Campaign ID',
     campaignName: 'Campaign Name',
     confirmationTime: 'Confirmation Date',
-    publisher_bonus: 'Publisher Bonus',
+    publisherBonus: 'Publisher Bonus',
     atBonus: 'AT Bonus',
     publisherAgentBonus: 'Publisher Agent Bonus',
     merchantAgentBonus: 'Merchant Agent Bonus',
     siteId: 'Site ID',
     bonusSettingId: 'Bonus Setting ID',
-    mapping: 'Mapping'
+    mapping: 'Mapping',
+
+    sequenceNumber : 'Sequence Number',
+    conversionId: 'Conversion ID',
 };
+export const emptyCell : string = '--';
 export const messageIgnoreApprove : string = 'Can not approve already approved bonus';
 export const messageIgnoreReject : string = 'Can not reject already rejected bonus';
 
