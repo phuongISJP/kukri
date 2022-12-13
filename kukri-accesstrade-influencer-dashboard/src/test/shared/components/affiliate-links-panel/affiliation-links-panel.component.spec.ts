@@ -180,7 +180,7 @@ describe('AffiliateLinksPanelComponent Test', () => {
     });
 
     it('Method ngOnInit SHOULD show error message WHEN failed to get quick link', () => {
-        //given
+        // given
         const message = "error";
         const localizedMessage = 'loadingAffiliateLinksFailed';
         const config =

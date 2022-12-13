@@ -25,10 +25,6 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     isNoResult: boolean = false;
     siteId: string = '';
     campaignsByBrand : any[] = [];
-    isVisibleAffiliationLinkUrls : boolean = false;
-    campaignIndex: number;
-    isShowPanel: boolean = false;
-    selectedIndex: number;
     
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,

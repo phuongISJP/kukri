@@ -49,11 +49,6 @@ export class AffiliateLinksPanelComponent implements OnInit {
             (error) => {
                 let errorMsg = this.localizationService.localize('loadingAffiliateLinksFailed');
                 this.isFailed = true;
-                this.toasty.error(errorMsg, '', {
-                    ...this.toastConfig,
-                    timeOut: 3000,
-                    toastClass: this.ALERT_FAILED_CLASS
-                });
                 this.errorContent = this.localizationService.localize('No Affiliate Links Available');
                 this.hideLoader();
             });

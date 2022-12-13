@@ -1,7 +1,7 @@
 <div class="main-content" role="main">
     <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
         <section class="category1-cont pt-4em" *ngIf="creativeSummaries">
-            <div *ngFor="let creativeSummary of creativeSummaries, let index=index" class="product-list pt-4em">
+            <div *ngFor="let creativeSummary of creativeSummaries" class="product-list pt-4em">
                 <creative-single-item
                         [brands]="brands"
                         [siteId]="siteId"

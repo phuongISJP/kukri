@@ -44,7 +44,6 @@ describe('CreativeSingleItemComponent Test', () => {
             underTest = new CreativeSingleItemComponent(router, mockCacheService);
         }));
 
-
     it('Method redirectBrand SHOULD navigate correct url WHEN called', () => {
         // given
         spyOn(mockRouter, 'navigateByUrl').and.stub();
