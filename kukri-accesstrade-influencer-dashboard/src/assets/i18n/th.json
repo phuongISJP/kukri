@@ -191,6 +191,7 @@
 	"Update account": "อัพเดทบัญชี",
 	"Edit account": "แก้ไขบัญชี",
 	"Edit Account": "แก้ไขบัญชี",
+	"URL is not correct": "URL ไม่ถูกต้อง",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
 	"Profile": "ประวัติ",

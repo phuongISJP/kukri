@@ -141,6 +141,7 @@
 	"Update account": "Perbarui akun",
 	"Edit account": "Ubah akun",
 	"Edit Account": "Ubah Akun",
+	"URL is not correct": "URL salah",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
 	"Profile": "Profil",
