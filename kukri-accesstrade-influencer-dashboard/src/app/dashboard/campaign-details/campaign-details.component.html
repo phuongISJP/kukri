@@ -13,7 +13,7 @@
 <div class="container max-mob-size bg-white p-3 card mb-5 scrollbar" *ngIf="campaign">
     <div class="d-flex align-items-center">
         <span class="circle-logo pr-2">
-            <img src="{{campaign.imageUrl}}" style="border-radius: 50%;height: 50px; width: 50px;">
+            <img src="{{campaign.imageUrl}}" class="campaign-logo">
         </span>
         <span class="campaign-name">{{campaign.name}}</span>
     </div>
@@ -22,7 +22,7 @@
             <table>
                 <tr>
                     <td class="col-md-12 full-width pd0">
-                        <pre class="campaign-description pre-wrapped roboto-font mb0" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
+                        <pre class="campaign-description pre-wrapped roboto-font mb0 ellipsis" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
                     </td>
                 </tr>
                 <tr *ngIf="campaign.displayDescription.length > 500" class="show-more-center text-font-normal">
@@ -80,7 +80,7 @@
                                 <li style="list-style-type: disc">{{getMaxCategoryReward(categoryReward.maxReward, campaign.currency, currencyCode, ('Customer Type' | translate))}}</li>
                             </div>
                             <div>
-                                <pre class="reward-list pre-wrapped text-font-normal roboto-font no-bullets category-reward" [innerHtml]="categoryReward.allCategoryRewards | categoryRewards: campaign.currency: currencyCode"></pre>
+                                <pre class="reward-list pre-wrapped text-font-normal roboto-font no-bullets category-reward mb1" [innerHtml]="categoryReward.allCategoryRewards | categoryRewards: campaign.currency: currencyCode"></pre>
                             </div>
                         </div>
                     </div>
