@@ -4,7 +4,7 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class='fas fa-times'></i></a>
             <h5 class="w-100 ellipsis">
-                Campaign Detail
+                {{"Campaign Detail" | translate}}
             </h5>
         </div>
     </div>
@@ -22,10 +22,10 @@
             <table>
                 <tr>
                     <td class="col-md-12 full-width pd0">
-                        <pre class="campaign-description pre-wrapped roboto-font mb0 ellipsis" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
+                        <pre class="campaign-description pre-wrapped roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
                     </td>
                 </tr>
-                <tr *ngIf="campaign.displayDescription.length > 500" class="show-more-center text-font-normal">
+                <tr *ngIf="campaign.displayDescription.length > 400" class="show-more-center text-font-normal">
                     <td>
                         <a href="javascript:;" (click)="showFullDescription = !showFullDescription">
                             <div *ngIf="showFullDescription" class="show-more-less">{{"Show less" | translate}}</div>
@@ -50,7 +50,7 @@
                         <div class="details-sub-label text-font-bold ">{{"Categories" | translate}}</div>
                         <div class="pd4">
                             <div *ngFor="let category of campaign.categories">
-                                <li>{{category.name}}</li>
+                                <li class="unstyled">{{category.name}}</li>
                                 <div *ngIf="subCategories.length > 0" class="sub-categories">{{subCategories | itemNames}}
                                 </div>
                             </div>
@@ -67,7 +67,6 @@
         <div class="details-label text-font-normal">{{"REWARD" | translate}}</div>
         <div class="pd20 full-width">
             <div>
-                <div class="reward-details-label text-font-bold">{{"Rewards" | translate}}</div>
                 <div *ngIf="campaign.defaultRewards && campaign.defaultRewards.length > 0">
                     <pre class="reward-list pre-wrapped text-font-normal roboto-font" [class.expand]="showFullRewards" [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
                 </div>
@@ -110,8 +109,8 @@
                 </div>
                 <div class="col-md-6 col-xs-6 pd0">
                     <div class="campaign-details-lable-padding">
-                        <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
-                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">{{validationTerm}}
+                        <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
+                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">{{requiredAction}}
                         </div>
                     </div>
                 </div>
@@ -121,9 +120,9 @@
         <div class="pd20 full-width">
             <div class="display-flex flex-wrap">
                 <div class="col-md-6 col-xs-6 pd0">
-                    <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
-                    <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">{{requiredAction}}
-                    </div>
+                    <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
+                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">{{validationTerm}}
+                        </div>
                 </div>
                 <div class="col-md-6 col-xs-6 pd0">
                     <div class="campaign-details-lable-padding">

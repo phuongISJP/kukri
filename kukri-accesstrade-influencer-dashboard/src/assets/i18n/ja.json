@@ -24,6 +24,8 @@
 	"Show less" : "閉じる",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
+	"Campaign Detail": "Campaign Detail",
+	"Details": "Details",
 	"Show More":"もっと見る",
 	"CONVERSION":"成果",
 	"Conversion Window":"成果発生期間",

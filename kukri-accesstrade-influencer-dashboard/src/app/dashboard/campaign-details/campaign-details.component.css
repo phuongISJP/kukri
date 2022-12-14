@@ -12,13 +12,15 @@
 }
 
 .details-label {
-    height: 20px;
+    height: 24px;
     left: 16px;
     top: 16px;
+    font-family: 'Roboto';
 }
 
 .text-font-normal {
-    font-weight: normal;
+    font-style: normal;
+    font-weight: 400;
     font-size: 14px;
     letter-spacing: 0.5px;
     color: #464646;
@@ -73,10 +75,6 @@
     align-self: stretch;
     flex-grow: 0;
     margin: 0px 0px;
-}
-
-.reward-details-label {
-    height: 20px;
 }
 
 .reward-list {
@@ -258,4 +256,8 @@
 .all-category-reawrd {
     overflow: hidden;
     height: 80px;
+}
+
+.unstyled {
+    list-style-type: none;
 }

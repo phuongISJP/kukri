@@ -66,7 +66,7 @@
                     <img class="brand-details-img" src="{{currentBrandImageUrl}}" alt="">
                     <small class="text-transparent">... products</small>
                 </div>
-                <a routerLink="/dashboard/{{currentBrandId}}/campaign-details"><span class="text-orangered">Details</span></a>
+                <a routerLink="/dashboard/{{currentBrandId}}/campaign-details"><span class="text-orangered">{{"Details" | translate}}</span></a>
             </div>
             <div class="row mxm-2" *ngIf="creatives">
                 <div *ngFor="let creative of creatives;" class="list col-12 col-sm-6 mb-3">
