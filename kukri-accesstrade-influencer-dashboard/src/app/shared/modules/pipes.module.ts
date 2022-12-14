@@ -8,7 +8,8 @@ import {
     DateMonthYearPipe,
     MonthDayFormatPipe,
     UnescapePipe,
-    RewardBoundaryPipe
+    RewardBoundaryPipe,
+    EmptyValToDashPipe
 } from '../pipes';
 import { RewardsPipe } from "../pipes/common/rewards.pipe";
 
@@ -22,7 +23,8 @@ import { RewardsPipe } from "../pipes/common/rewards.pipe";
         MonthDayFormatPipe,
         UnescapePipe,
         RewardBoundaryPipe,
-        RewardsPipe
+        RewardsPipe,
+        EmptyValToDashPipe
     ],
     exports: [
         ThousandsSeparatorPipe,
@@ -33,7 +35,8 @@ import { RewardsPipe } from "../pipes/common/rewards.pipe";
         MonthDayFormatPipe,
         UnescapePipe,
         RewardBoundaryPipe,
-        RewardsPipe
+        RewardsPipe,
+        EmptyValToDashPipe
     ]
 })
 
