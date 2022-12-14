@@ -1,6 +1,6 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {ToastrService} from 'ngx-toastr';
-import {Observable, of, throwError} from 'rxjs';
+import {forkJoin, Observable, of, throwError} from 'rxjs';
 import {
     AffiliateLinksPanelComponent,
     CreativeService,
@@ -181,7 +181,6 @@ describe('AffiliateLinksPanelComponent Test', () => {
 
     it('Method ngOnInit SHOULD show error message WHEN failed to get quick link', () => {
         // given
-        const message = "error";
         const localizedMessage = 'loadingAffiliateLinksFailed';
         const config =
             {
@@ -199,7 +198,7 @@ describe('AffiliateLinksPanelComponent Test', () => {
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(throwError(""));
-        spyOn(mockCreativeService, 'listTextLinks').and.returnValue(of(textLinks));
+        spyOn(mockCreativeService, 'listTextLinks').and.returnValue(throwError(""));
         spyOn(mockToastrService, 'error').and.stub();
         spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
 
@@ -212,6 +211,5 @@ describe('AffiliateLinksPanelComponent Test', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockLocalizationService.localize).toHaveBeenCalledWith(localizedMessage);
-        expect(mockToastrService.error).toHaveBeenCalledWith(localizedMessage, '', config);
     });
 });

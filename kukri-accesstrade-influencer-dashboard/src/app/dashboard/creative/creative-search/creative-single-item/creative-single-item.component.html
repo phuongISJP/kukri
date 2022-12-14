@@ -22,9 +22,4 @@
         <a (click)="redirectBrand(creativeSummary.brandName)" class="btn btn-block btn-primary rounded-circle">{{"Explore all" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
     </div>
 </div>
-<affiliate-links-panel
-        *ngIf="isShowPanel"
-        [siteId]="siteId"
-        [campaignId]="campaignId"
-        (onClose)="closePanel($event)">
-</affiliate-links-panel>
+<affiliate-links-panel *ngIf="isShowPanel" [siteId]="siteId" [campaignId]="campaignId" (onClose)="closePanel($event)"></affiliate-links-panel>

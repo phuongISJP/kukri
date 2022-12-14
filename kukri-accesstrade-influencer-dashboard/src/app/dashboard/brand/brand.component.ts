@@ -16,7 +16,6 @@ import {Location} from '@angular/common';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {cacheName, localStorageName} from '../../shared/constants'
 import {env} from 'src/environments/environment';
-import {MatDialog} from '@angular/material/dialog';
 
 const maxNumberOfCreativesPerBrand = 100;
 
@@ -55,7 +54,6 @@ export class BrandComponent extends BaseComponent implements OnInit {
         private campaignService: CampaignService,
         private cacheService: CacheService,
         private publisherAccountService: PublisherAccountService,
-        private dialog: MatDialog
         ) {
         super();
     }

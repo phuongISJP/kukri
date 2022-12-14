@@ -87,7 +87,6 @@ describe('BrandComponent', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CacheService, useValue: mockCacheService},
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService},
-                { provide: MatDialog, useValue: mockDialog}
             ]
         });
     });
@@ -96,7 +95,7 @@ describe('BrandComponent', () => {
         (location: Location, router: Router, route: ActivatedRoute, siteService: SiteService,
             creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService, publisherAccountService: PublisherAccountService, dialog: MatDialog) => {
             underTest = new BrandComponent(location, router, route, siteService,
-                creativeService, campaignService, cacheService, publisherAccountService, dialog);
+                creativeService, campaignService, cacheService, publisherAccountService);
         }));
 
     it('Method getBrandData SHOULD set correct brands and creatives and currentBrandImageUrl WHEN API call is successful and currentCategoryName is e-commerce', () => {
