@@ -1,5 +1,5 @@
-ID,New Total Price,New Category Id,New Product Id,New Result Id,New Customer Type
-111111,44444.05,category 1,product 1,30,existing
-222222,685.47,category 2,product 2,30,mobile
-333333,685.47,category 2,product 2,30,
-444444,685.47,,,30,
+ID,New Total Price,New Category Id,New Product Id,New Result Id,New Customer Type,Bonus Setting ID, Publisher Bonus, Publisher Agent Bonus, Merchant Agent Bonus, AT Bonus
+111111,44444.05,category 1,product 1,30,existing, 500.20, 10.15, 5.15, 100.11
+222222,685.47,category 2,product 2,30,mobile, 120.10, 14.15, 15.15, 60.11
+333333,685.47,category 2,product 2,30,, 500.20, 10.15, 5.15, 100.11
+444444,685.47,,,30,, 500.20, 10.15, 5.15, 100.11
