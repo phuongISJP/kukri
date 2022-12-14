@@ -9,6 +9,7 @@
     align-self: stretch;
     flex-grow: 0;
     margin: 0px 0px;
+    padding-bottom: 10px;
 }
 
 .details-label {
@@ -27,8 +28,8 @@
     line-height: 20px;
 }
 
-.pd20 {
-    padding: 20px 0px 0px 0px;
+.pd10 {
+    padding: 10px 0px 0px 0px;
 }
 
 .full-width {
@@ -75,6 +76,7 @@
     align-self: stretch;
     flex-grow: 0;
     margin: 0px 0px;
+    padding-bottom: 10px;
 }
 
 .reward-list {
