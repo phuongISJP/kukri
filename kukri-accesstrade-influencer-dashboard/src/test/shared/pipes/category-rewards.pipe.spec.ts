@@ -7,7 +7,7 @@ describe( 'RewardsPipe', () => {
     const publisherCurrencyCode: string = 'IDR';
     const customerTypeLabel: string = 'type';
 
-    it( 'Method transform SHOULD return zero WHEN given Rewards is undefined', () => {
+    it( 'Method transform SHOULD return zero WHEN given rewards is undefined', () => {
         // given 
         const rewards: Reward[] = undefined;
         const expected = '';

@@ -110,7 +110,7 @@ describe('CampaignDetailsComponent', () => {
                 campaignService, countryService, translateService, publisherAccountService, localizationService, localStorageService);
         }));
 
-        it( 'Method ngOnInit SHOULD set correct product details WHEN API call is successful', fakeAsync(() => {
+        it( 'Method ngOnInit SHOULD set correct campaign details WHEN API call is successful', fakeAsync(() => {
             // given
             const siteId = 2;
             spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
@@ -188,7 +188,7 @@ describe('CampaignDetailsComponent', () => {
             expect( underTest.navigatePageNotFound ).not.toHaveBeenCalled();
         });
 
-        it( 'Method findCampaignDetails SHOULD hideLoader and navigatePageNotFound WHEN getCampaignDetails failed', () => {
+        it( 'Method findCampaignDetails SHOULD call hideLoader and navigatePageNotFound WHEN getCampaignDetails failed', () => {
             // given
             spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throwError("") );
             spyOn( underTest, 'localizeConversionWindow' ).and.stub();
@@ -213,7 +213,7 @@ describe('CampaignDetailsComponent', () => {
             expect( underTest.navigatePageNotFound ).toHaveBeenCalled();
         });
 
-        it( 'Method setCategories SHOULD should set correct values WHEN campaign has 1 main category', () => {
+        it( 'Method setCategories SHOULD should set correct values WHEN campaign has one main category', () => {
             // given
             underTest.campaign = campaign;
             const items: Item<any>[] = [new Item( 'itemName', 'itemValue' )];
@@ -340,8 +340,8 @@ describe('CampaignDetailsComponent', () => {
             assertDefaultString( actual );
         });
     
-        it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
-            //given
+        it( 'Method setCurrency SHOULD set correct currency code WHEN API call is successful', () => {
+            // given
             const expectedCurrencyCode = "THB";
             spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
     
@@ -354,8 +354,8 @@ describe('CampaignDetailsComponent', () => {
         });
 
         it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {
-            //given
-            const conversionWindow ="";
+            // given
+            const conversionWindow = "";
     
             // when
             underTest.localizeConversionWindow(conversionWindow);
