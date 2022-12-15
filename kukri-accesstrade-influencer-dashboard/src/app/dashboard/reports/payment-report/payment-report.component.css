@@ -1,5 +1,7 @@
 .background-white {
   background-color: white;
+  margin-left: 15px;
+  margin-right: 15px;
   margin-bottom: 0px;
   height: 100%;
 }
@@ -11,13 +13,4 @@ thead, th {
 
 .payment-scroll {
   overflow: auto;
-}
-
-.payment-report .card-body {
-  padding: 1.25rem 0;
-}
-
-.payment-report .col-md-12 {
-  padding-left: 0;
-  padding-right: 0;
 }
