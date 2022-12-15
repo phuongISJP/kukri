@@ -1,4 +1,6 @@
+import { ItemGroup } from '../common';
 import { Item } from '../common/item.model';
+import { CategoryReward } from './category-reward.model';
 import { Reward } from './reward.model';
 
 export class Campaign {
@@ -6,12 +8,12 @@ export class Campaign {
     name: string;
     url: string;
     imageUrl: string;
-    categories: Item<string>[];
+    categories: ItemGroup<any>[];
     type: string;
     startDate: Date;
     endDate: Date;
     defaultRewards: Reward[];
-    categoryRewards: Reward[];
+    categoryRewards: CategoryReward[];
     pointBack: boolean;
     selfConversion: string;
     budgetType: string;
@@ -30,9 +32,17 @@ export class Campaign {
     textLinksAvailable: boolean;
     isSelected: boolean = false;
     currency: string;
+    campaignStatus: string;
     quickLinkAvailable: boolean;
     isRewardsByCategoriesVisible: boolean;
     isCjAffiliateCampaign: boolean;
+    requiredActionLocal: string;
+    requiredActionEnglish: string;
+    rejectConditionLocal: string;
+    rejectConditionEnglish: string;
+    validationTermLocal: string;
+    validationTermEnglish: string;
+    conversionWindow: string;
 
     constructor( id: number, name: string ) {
         this.id = id;

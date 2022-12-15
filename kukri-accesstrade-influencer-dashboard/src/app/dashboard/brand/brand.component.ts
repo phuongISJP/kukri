@@ -28,6 +28,7 @@ const maxNumberOfCreativesPerBrand = 100;
 export class BrandComponent extends BaseComponent implements OnInit {
     creatives: CreativeDetails[];
     brands: Brand[];
+    currentBrandId: string = '';
     currentBrandName: string = '';
     currentBrandImageUrl: string = '';
     currentCategoryName: string = '';
@@ -122,6 +123,7 @@ export class BrandComponent extends BaseComponent implements OnInit {
     setBrandData() {
         this.campaignCategoryType = CATEGORY_NAME_MAP[this.currentCategoryName];
         const brandData = this.brands.find(o => o.name === this.currentBrandName);
+		this.currentBrandId = brandData != undefined ? brandData.id : '';
         this.currentBrandImageUrl = brandData != undefined ? brandData.imageUrl : '';
         this.initScript();
         this.hideLoader();

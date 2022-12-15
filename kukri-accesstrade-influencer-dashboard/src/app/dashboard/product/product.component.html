@@ -32,6 +32,13 @@
                     <i class="fas fa-copy" [clip]="shortedUrl" (onClip)="copyLink($event)"></i>
                 </div>
             </div>
+            <div class="brand-details d-flex align-items-center background-gray">
+                <div class="imgCont py-1 px-2 d-inline-block brand-details-img">
+                    <img class="brand-details-img" src="{{productDetails.campaignLogoUrl}}" alt="">
+                    <small class="text-transparent">... products</small>
+                </div>
+                <a routerLink="/dashboard/{{productDetails.campaignId}}/campaign-details"><span class="text-orangered">{{"Details" | translate}}</span></a>
+            </div>
             <div class="detail-info p-3">
                 <h1 class="h4">{{productDetails.name | unescape}}</h1>
                 <span class="merchant font-weight-medium text-orangered">{{productDetails.brandName}}</span>
