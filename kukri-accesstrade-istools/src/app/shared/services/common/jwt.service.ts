@@ -56,6 +56,20 @@ export class JwtService {
                 })
         );
     }
+    generateOptionsDragDrop(options: any): Observable<any> {
+        
+        return from(
+            this.generateCryptoKey( this.secretKey )
+                .then(( cryptoKey: CryptoKey ) => { return this.generateToken( this.userUid, cryptoKey ) })
+                .then(( token: string ) => {
+                    let headerList: HttpHeaders = new HttpHeaders({
+                        'Authorization': 'Bearer ' + token,
+                        'X-ACCESSTRADE-USER-TYPE': 'staff'
+                    });
+                    return Object.assign(options, {headers: headerList})
+                })
+        );
+    }
 
     /**
      * Generate request options with auth info by a secret key without content type
