@@ -1,10 +1,19 @@
-import { Input, OnInit } from "@angular/core";
-import { ActivatedRoute, Router } from "@angular/router";
-import { forkJoin } from "rxjs";
-import { initialize as initializeScript } from './category-initial-script';
-import { BaseComponent, CampaignService, CreativeService, CacheService,
-  CreativeSummary, CATEGORY_CREATIVE_SIZE, SiteService,
-  cacheName, ScrollCacheData, CreativeSearchCacheData } from "src/app/shared";
+import {Input, OnInit} from "@angular/core";
+import {ActivatedRoute, Router} from "@angular/router";
+import {forkJoin} from "rxjs";
+import {initialize as initializeScript} from './category-initial-script';
+import {
+    BaseComponent,
+    cacheName,
+    CacheService,
+    CampaignService,
+    CATEGORY_CREATIVE_SIZE,
+    CreativeSearchCacheData,
+    CreativeService,
+    CreativeSummary,
+    ScrollCacheData,
+    SiteService
+} from "src/app/shared";
 
 export class CreativeResultComponent extends BaseComponent implements OnInit {
     @Input() selectedCampaignCategoryType: string;
@@ -15,7 +24,8 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
     brands = new Map();
     isNoResult: boolean = false;
     siteId: string = '';
-
+    campaignsByBrand : any[] = [];
+    
     constructor(private creativeService: CreativeService,
         private campaignService: CampaignService,
         private siteService: SiteService,
@@ -66,31 +76,12 @@ export class CreativeResultComponent extends BaseComponent implements OnInit {
         data[1][this.selectedCampaignCategoryType].forEach(brand => {
           this.brands.set(brand.name, brand.imageUrl);
         });
+        this.campaignsByBrand = (data[1][this.selectedCampaignCategoryType]);
         this.hideLoader();
         this.initScript();
       });
     }
-
-    redirectBrand(brandName: string) {
-      this.setScrollCacheData();
-      this.router.navigateByUrl(`/dashboard/${this.selectedCampaignCategoryType.toLowerCase()}/brand-details?brand=${brandName}`);
-    }
-
-    redirectCreative(creativeId: string) {
-      this.setScrollCacheData();
-      this.router.navigateByUrl(`/dashboard/details/${creativeId}`);
-    }
-
-    setScrollCacheData() {
-      const creativeSearchCacheData: CreativeSearchCacheData = new CreativeSearchCacheData(this.creativeSummaries, this.brands);
-      const scrollCacheData: ScrollCacheData = new ScrollCacheData(creativeSearchCacheData, this.getScrollY());
-      this.cacheService.set(cacheName.creativeSearch, scrollCacheData);
-    }
-
-    getScrollY() {
-      return window.scrollY;
-    }
-
+    
     initScript() {
       initializeScript();
     }

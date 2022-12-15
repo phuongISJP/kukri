@@ -150,6 +150,13 @@
 	"Copy Invitation URL": "Copy Invitation URL",
 	"Show more" : "Show more",
 	"Show less" : "Show less",
-	"Sign in to Publisher Pro Dashboard":"Sign in to Publisher Pro Dashboard"
+	"Sign in to Publisher Pro Dashboard":"Sign in to Publisher Pro Dashboard",
+
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Copied to clipboard",
+	"copyLinkFail": "Failed to copy to clipboard",
+	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
+	"Get Affiliate Link": "Get Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available"
 
 }

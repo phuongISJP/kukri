@@ -39,3 +39,4 @@ export class Campaign {
         this.name = name;
     }
 }
+
