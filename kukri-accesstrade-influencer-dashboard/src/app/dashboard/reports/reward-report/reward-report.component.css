@@ -11,8 +11,17 @@ thead, th {
     padding: 0px;
 }
 
+.reward-report .background-white {
+    border-left: 0;
+    border-right: 0;
+}
+
 .card-body-reward {
     padding-bottom: 10rem !important;
+}
+
+.reward-report .card-body {
+    padding: 1.25rem 0;
 }
 
 .overlay {

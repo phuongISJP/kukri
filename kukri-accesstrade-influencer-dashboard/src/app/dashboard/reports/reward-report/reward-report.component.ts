@@ -1,4 +1,3 @@
-import { slideInOutAnimation } from '../../../shared/animations';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../../../shared/components';
@@ -20,9 +19,7 @@ import { Location } from '@angular/common';
 @Component( {
     selector: 'app-reward-report',
     templateUrl: './reward-report.component.html',
-    styleUrls: ['../reports.component.css', './reward-report.component.css'],
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', },
+    styleUrls: ['../reports.component.css', './reward-report.component.css']
 })
 
 export class RewardReportComponent extends BaseComponent implements OnInit {
