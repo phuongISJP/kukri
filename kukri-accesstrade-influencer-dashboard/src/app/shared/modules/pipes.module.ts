@@ -11,7 +11,7 @@ import {
     RewardBoundaryPipe,
     EmptyValToDashPipe,
     ItemNamesPipe,
-    CategoryRewardsPipe,
+    CategoryRewardsPipe
 } from '../pipes';
 import { RewardsPipe } from "../pipes/common/rewards.pipe";
 

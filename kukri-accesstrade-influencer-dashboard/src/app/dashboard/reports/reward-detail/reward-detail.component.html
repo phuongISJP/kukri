@@ -43,7 +43,7 @@
                             <tr>
                                 <td> <span class="colunm-name"> {{"Status" | translate}}</span> <br>
                                     <p [ngClass]="conversionReport.status | rewardColorPipe">
-                                        {{conversionReport.status | emptyValToDash}} </p>
+                                        {{conversionReport.status | lowercase | emptyValToDash}} </p>
                                 </td>
                             </tr>
                         </tbody>
