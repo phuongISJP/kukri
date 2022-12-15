@@ -38,16 +38,18 @@ import {
     CategoryService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
+import { ToastrModule } from 'ngx-toastr';
 
 @NgModule( {
     imports: [
-        HttpClientModule,
         BrowserModule,
+        HttpClientModule,
         BrowserAnimationsModule,
         RouterModule.forRoot(routes,{ useHash:true}),
         DashboardModule,
         SignInModule,
         UserRedirectionModule,
+        ToastrModule.forRoot(),
         TranslateModule.forRoot( {
             loader: {
                 provide: TranslateLoader,
@@ -55,7 +57,6 @@ import { SignInModule } from './sign-in/sign-in.module';
                 deps: [HttpClient]
             }
         }),
-        BrowserAnimationsModule
     ],
     declarations: [
         AppComponent, LoaderComponent

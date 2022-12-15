@@ -1,5 +1,4 @@
 {
-	"REWARD": "REWARD",
 	"PRICE": "PRICE",
 	"BEST MATCH": "BEST MATCH",
 	"back to home": "back to home",
@@ -22,5 +21,30 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "招待URLをコピー",
 	"Show more" : "続きを見る",
-	"Show less" : "閉じる"
+	"Show less" : "閉じる",
+
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Copied to clipboard",
+	"copyLinkFail": "Failed to copy to clipboard",
+	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
+	"Get Affiliate Link": "Get Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available"
+
+	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
+	"Campaign Detail": "Campaign Detail",
+	"Details": "Details",
+	"Show More":"もっと見る",
+	"CONVERSION":"成果",
+	"Conversion Window":"成果発生期間",
+	"Validation Term":"承認期間",
+  	"Required Action":"成果地点",
+  	"Reject Condition":"却下理由",
+  	"conversionWindow {}":"クリック発生後{{duration}}{{units}}以内",
+  	"day(s)":"日",
+  	"hour(s)":"時間",
+  	"minute(s)":"分",
+	"Period": "期間",
+	"Type": "タイプ",
+	"Categories": "カテゴリ",
+	"REWARD": "報酬"
 }
