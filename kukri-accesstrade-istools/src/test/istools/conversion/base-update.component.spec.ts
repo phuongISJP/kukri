@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { Observable, of, throwError } from 'rxjs'
+import { Observable, of, throwError } from 'rxjs';
 import {
     BaseUpdateComponent,
     CampaignService,
@@ -149,17 +149,24 @@ describe('BaseUpdateComponent Test', () => {
         expect(underTest.setLastDayOfClosedMonthBySelectedCountry).not.toHaveBeenCalled();
     });
 
-    it('Method hasMassActionApproveCsvShowPermisson SHOULD set hasPermissionOfActionApproveCsv correctly when called', () => {
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set hasPermissionOfActionApproveCsv correctly when called', () => {
         // given
         spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(true));
 
         // when
-        underTest.hasMassActionApproveCsvShowPermisson();
+        underTest.hasMassActionApproveCsvShowPermission();
 
         // then
-        expect(mockPermissionService.hasPermission).toHaveBeenCalledWith('action_approval:confirmed_date_update_csv');
-        expect(underTest.hasPermissionOfActionApproveCsv).toBeTruthy();
-    });
+
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:approved_to_pending_or_rejected' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:rejected_to_pending_or_approved' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:mass_action_approve_csv' );
+        expect( underTest.hasPermissionOfActionApproveCsv ).toBeTruthy();
+        expect( underTest.hasPermissionOfApprovedToPendingOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeTruthy();
+    } );
 
     it('Method setLastDayOfClosedMonth SHOULD set lastDayOfClosedTargetMonth WHEN API call is successful', () => {
         // given
@@ -365,7 +372,7 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method setSuccessPopupConfiguration SHOULD set correct successPopupConfiguration WHEN called', () => {
         // given
-        const updateSuccessMessage = 'updateSuccessMessage'
+        const updateSuccessMessage = 'updateSuccessMessage';
 
         // when
         underTest.setSuccessPopupConfiguration(updateSuccessMessage);
@@ -381,7 +388,7 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method confirmUpdateProcessBase SHOULD call isShowConfirmPopup WHEN variation is true', () => {
         // given
-        const doNext = () => { }
+        const doNext = () => { };
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
         const isConfirmed = true;
@@ -398,7 +405,7 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method confirmUpdateProcessBase SHOULD call setFailPopupConfiguration method WHEN variation is true and success update', () => {
         // given
-        const doNext = () => { }
+        const doNext = () => { };
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
         const isConfirmed = true;
@@ -416,7 +423,7 @@ describe('BaseUpdateComponent Test', () => {
     it('Method confirmUpdateProcessBase SHOULD call setFailPopupConfiguration WHEN variation is true and error occurs', () => {
         // given
         const isConfirmed = true;
-        const doNext = () => { }
+        const doNext = () => { };
         underTest.isFailed = false;
         underTest.isShowConfirmPopup = true;
         const error: any = new Response(new ResponseOptions());
@@ -492,7 +499,7 @@ describe('BaseUpdateComponent Test', () => {
 
     it('Method formatIds SHOULD set trim id in list WHEN called', () => {
         // given
-        underTest.conditions.ids = ' 1 \n 2'
+        underTest.conditions.ids = ' 1 \n 2';
 
         // when
         underTest.formatIds();

@@ -79,7 +79,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             this.loadCampaigns();
         }
         this.setTodayAsDefault();
-        this.hasMassActionApproveCsvShowPermisson();
+        this.hasMassActionApproveCsvShowPermission();
         this.setDateRangePicker();
     }
 
@@ -151,10 +151,15 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft = false;
         const message: { [key: string]: number | string } = {};
         message[conversionUpdateConfirmParamNames.conversionStatus] = this.conditions.selectedConversionStatus;
-        message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat( this.conditions.selectedConfirmationDate );
         message[conversionUpdateConfirmParamNames.conversionIds] = this.conditions.ids.split( "\n" ).length;
         message[conversionUpdateConfirmParamNames.email] = this.email;
-        this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateConfirmMessage, message ).subscribe(
+        let updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessage;
+        if (this.conditions.selectedConversionStatus != conversionStatus.pending) {
+            message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat(this.conditions.selectedConfirmationDate);
+        } else {
+            updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessageIgnoreConfirmmationDate;
+        }
+        this.localizationService.localizeWithParameters( updateConfirmMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowUpdateConfirmPopup = true;
                 this.updateConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
