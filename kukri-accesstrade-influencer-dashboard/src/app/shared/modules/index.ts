@@ -3,3 +3,4 @@ export * from './pipes.module';
 export * from './multi-checkbox.module';
 export * from './alert.module';
 export * from './popup.module';
+export * from './affiliate-links-panel.module'

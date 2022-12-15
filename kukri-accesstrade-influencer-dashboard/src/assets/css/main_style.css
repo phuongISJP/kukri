@@ -611,11 +611,9 @@ a {
 
 
 /*Category & Brand Header*/
-.brand-cont .header::before,
+
 .category1-cont .header::before {
     content: '';
-    border-top: 1px solid #d2d5da;
-    border-bottom: 1px solid #fff;
     height: 1px;
     position: absolute;
     top: 50%;
@@ -624,9 +622,7 @@ a {
     z-index: 1;
     display: block;
 }
-.brand-cont .header::before {
-    margin-top: -1rem;
-}
+
 .category1-cont .header::before {
     -webkit-transform: translateY(-50%);
     -moz-transform: translateY(-50%);
@@ -634,7 +630,7 @@ a {
     -o-transform: translateY(-50%);
     transform: translateY(-50%);
 }
-.brand-cont .header .imgCont,
+
 .category1-cont .header .imgCont {
     background-color: #f2f2f2;
     width: 8em;
@@ -648,6 +644,53 @@ a {
     z-index: 2;
 }
 
+.category1-cont {
+    padding-top: 4em;
+}
+.category1-cont .header,
+.product-list .header,
+.brand-cont .header {
+    background-color: #fff;
+    align-items: center;
+    padding: 0 15px;
+    gap: 15px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.category1-cont .header .left-content.brand-img,
+.product-list .header .left-content.brand-img,
+.brand-cont .header .left-content.brand-img {
+    height: 50px!important;
+    padding: 5px 0!important;
+}
+
+.category1-cont .header .left-content.brand-img img,
+.product-list .header .left-content.brand-img img,
+.brand-cont .header .left-content.brand-img img {
+    width: auto;
+    height: 100%;
+    object-fit: contain;
+}
+
+.category1-cont .header .right-content,
+.product-list .header .right-content,
+.brand-cont .header .right-content {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.category1-cont .header .right-content a,
+.product-list .header .right-content a,
+.brand-cont .header .right-content a {
+    font-family: 'Lato', serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+    color: #EF6507;
+}
 
 
 
@@ -858,10 +901,6 @@ a {
     align-items: center!important;
 }
 
-
-
-
-
 /*Detail Page*/
 .detail-cont {}
 .detail-cont .detail-info .new-price {
@@ -871,6 +910,12 @@ a {
 .detail-cont .detail-info .badge {
     font-size: 12px;
     font-weight: 500;
+}
+
+.brand-cont.pt-4em,
+.detail-cont.pt-4em {
+    padding-top: 4em!important;
+    padding-bottom: 4em!important;
 }
 
 
@@ -893,7 +938,6 @@ a {
     -moz-box-shadow: none!important;
     box-shadow: none!important;
 }
-
 
 /*Slider Range Custom*/
 .range-slider-content .values {
@@ -924,20 +968,11 @@ a {
     width: 100%!important;
 }
 
-
-
 /*Search empty*/
 .search-result-cont .search-empty {}
 .search-result-cont .search-empty .imgCont {
     width: 10rem;
 }
-
-
-
-
-
-
-
 
 
 /*Beta preview navigation & helper*/
@@ -953,7 +988,6 @@ a {
     z-index: 99999;
     display: block;
 }
-
 
 .developerCont {}
 .developerCont .menu {

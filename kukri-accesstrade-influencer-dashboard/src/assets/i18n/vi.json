@@ -99,6 +99,13 @@
 	"Show more" : "Xem thêm",
 	"Show less" : "Thu gọn",
 
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Đã sao chép link",
+	"copyLinkFail": "Sao chép link thất bại",
+	"loadingAffiliateLinksFailed": "Tải Affiliate Link thất bại",
+	"Get Affiliate Link": "Lấy Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available"
+
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "Campaign Detail",
 	"Details": "Details",
@@ -116,5 +123,4 @@
 	"Type": "Loại",
 	"Categories": "Danh mục",
 	"REWARD": "Hoa hồng"
-
 }

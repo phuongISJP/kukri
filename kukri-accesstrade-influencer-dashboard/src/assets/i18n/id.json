@@ -140,6 +140,7 @@
 	"Update account": "Perbarui akun",
 	"Edit account": "Ubah akun",
 	"Edit Account": "Ubah Akun",
+	"URL is not correct": "URL salah",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
 	"Profile": "Profil",
@@ -148,6 +149,13 @@
 	"Show more" : "Lihat selengkapnya",
 	"Show less" : "Lihat lebih sedikit",
 	"Sign in to Publisher Pro Dashboard":"Masuk ke Dashboard Publisher Pro",
+
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Copied to clipboard",
+	"copyLinkFail": "Failed to copy to clipboard",
+	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
+	"Get Affiliate Link": "Get Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available"
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "Detail Campaign",

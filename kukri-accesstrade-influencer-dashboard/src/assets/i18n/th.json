@@ -190,6 +190,7 @@
 	"Update account": "อัพเดทบัญชี",
 	"Edit account": "แก้ไขบัญชี",
 	"Edit Account": "แก้ไขบัญชี",
+	"URL is not correct": "URL ไม่ถูกต้อง",
 
 	"__ACCOUNT_PROFILE__": "account-profile.component.html",
 	"Profile": "ประวัติ",
@@ -199,6 +200,13 @@
 	"Show more" : "Show more",
 	"Show less" : "Show less",
 	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard",
+
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Copied to clipboard",
+	"copyLinkFail": "Failed to copy to clipboard",
+	"loadingAffiliateLinksFailed" : "Failed to load affiliate links",
+	"Get Affiliate Link": "Get Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available"
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "รายละเอียดแคมเปญ",
