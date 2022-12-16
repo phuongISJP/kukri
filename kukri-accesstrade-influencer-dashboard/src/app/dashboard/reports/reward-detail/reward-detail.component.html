@@ -10,38 +10,40 @@
                         <tbody>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Campaign" | translate}}</span> <br>
-                                    {{conversionReport.campaignName}}</td>
+                                    {{conversionReport.campaignName | emptyValToDash}}
+                                </td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Transaction ID"  | translate}}</span> <br>
-                                    {{conversionReport.verificationId}}</td>
+                                    {{conversionReport.verificationId | emptyValToDash}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Customer Type" | translate}}</span> <br>
-                                    {{conversionReport.customerType}}</td>
+                                    {{conversionReport.customerType | emptyValToDash}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Click Time" | translate}}</span> <br>
-                                    {{conversionReport.clickTime}}</td>
+                                    {{conversionReport.clickTime | emptyValToDash}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Conversion Time" | translate}}</span> <br>
-                                    {{conversionReport.conversionTime}}</td>
+                                    {{conversionReport.conversionTime | emptyValToDash}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Confirmation Time" | translate}}</span> <br>
-                                    {{conversionReport.confirmationTime}}</td>
+                                    {{conversionReport.confirmationTime | emptyValToDash}}</td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Reward" | translate}}</span> <br>
                                     <p [ngClass]="conversionReport.status | rewardColorPipe">
-                                        {{conversionReport.reward | price:countryCode}}</p>
+                                        {{conversionReport.reward | price:countryCode | emptyValToDash}}
+                                    </p>
                                 </td>
                             </tr>
                             <tr>
                                 <td> <span class="colunm-name"> {{"Status" | translate}}</span> <br>
                                     <p [ngClass]="conversionReport.status | rewardColorPipe">
-                                        {{conversionReport.status | lowercase}} </p>
+                                        {{conversionReport.status | lowercase | emptyValToDash}} </p>
                                 </td>
                             </tr>
                         </tbody>

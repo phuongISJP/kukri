@@ -9,6 +9,7 @@ import {
     MonthDayFormatPipe,
     UnescapePipe,
     RewardBoundaryPipe,
+    EmptyValToDashPipe,
     ItemNamesPipe,
     CategoryRewardsPipe
 } from '../pipes';
@@ -25,6 +26,7 @@ import { RewardsPipe } from "../pipes/common/rewards.pipe";
         UnescapePipe,
         RewardBoundaryPipe,
         RewardsPipe,
+        EmptyValToDashPipe,
         ItemNamesPipe,
         CategoryRewardsPipe
     ],
@@ -38,6 +40,7 @@ import { RewardsPipe } from "../pipes/common/rewards.pipe";
         UnescapePipe,
         RewardBoundaryPipe,
         RewardsPipe,
+        EmptyValToDashPipe,
         ItemNamesPipe,
         CategoryRewardsPipe
     ]
