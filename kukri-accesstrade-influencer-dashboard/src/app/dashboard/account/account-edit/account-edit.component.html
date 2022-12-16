@@ -3,7 +3,7 @@
         <page-title [title]="'Edit Profile'" [isTextCenter]="true" [isPageEdit]="true"></page-title>
         <div class="text-center mt-4rem">
             <img alt="" class="mt-3 mb-2 img-fluid img-90 rounded-circle blur-up lazyloaded"
-                src="{{account?.profilePictureUrl}}">
+                src="{{account?.profilePictureUrl || noImagePath }}">
         </div>
         <div class="col text-center">
             <div class="mb-3">

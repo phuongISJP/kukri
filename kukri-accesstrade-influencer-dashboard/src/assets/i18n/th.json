@@ -1,5 +1,4 @@
 {
-	"REWARD": "REWARD",
 	"PRICE": "PRICE",
 	"back to home": "back to home",
 	"Payment": "Payment",
@@ -200,6 +199,7 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "คัดลอกลิงก์เชิญเพื่อน",
 	"Show more" : "Show more",
+<<<<<<< HEAD
 	"Show less" : "Show less",
 	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard",
 
@@ -209,4 +209,24 @@
 	"loadingAffiliateLinksFailed" : "Failed to load affiliate links",
 	"Get Affiliate Link": "Get Affiliate Link",
 	"No Affiliate Links Available" : "No Affiliate Links Available"
+
+	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
+	"Campaign Detail": "รายละเอียดแคมเปญ",
+	"Details": "รายละเอียด",
+	"Show More":"แสดงเพิ่มเติม",
+	"CONVERSION":"CONVERSION",
+	"Conversion Window":"ระยะเวลาการทำคอนเวอร์ชั่น",
+	"Validation Term":"เงื่อนไขการอนุมัติ",
+  	"Required Action":"สิ่งที่จำเป็น",
+  	"Reject Condition":"เหตุผลที่ไม่ผ่านการอนุมัติ",
+  	"conversionWindow {}":"{{duration}}{{units}} หลังจาก affiliate link ถูกคลิก",
+  	"day(s)":"วัน",
+  	"hour(s)":"ชั่วโมง",
+  	"minute(s)":"นาที",
+	"Period": "ระยะเวลา",
+	"Type": "รูปแบบ",
+	"Categories": "ประเภท",
+	"REWARD": "ผลตอบแทน",
+	"Show less" : "Show less",
+	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard"
 }

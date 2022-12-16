@@ -1,5 +1,4 @@
 {
-	"REWARD": "REWARD",
 	"PRICE": "PRICE",
 	"back to home": "back to home",
 	"Payment": "Payment",
@@ -149,6 +148,7 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "Salin URL Undangan",
 	"Show more" : "Lihat selengkapnya",
+<<<<<<< HEAD
 	"Show less" : "Lihat lebih sedikit",
 	"Sign in to Publisher Pro Dashboard":"Masuk ke Dashboard Publisher Pro",
 
@@ -158,4 +158,24 @@
 	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
 	"Get Affiliate Link": "Get Affiliate Link",
 	"No Affiliate Links Available" : "No Affiliate Links Available"
+
+	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
+	"Campaign Detail": "Detail Campaign",
+	"Details": "Detail",
+	"Show More":"Tampilkan lebih banyak",
+	"CONVERSION":"Konversi",
+	"Conversion Window":"Jangka Waktu",
+	"Validation Term":"Persyaratan validasi",
+	"Required Action":"Tindakan yang Diperlukan",
+	"Reject Condition":"Kondisi Penolakan",
+	"conversionWindow {}":"{{duration}} {{units}} setelah tautan afiliasi diklik",
+  	"day(s)":"hari",
+  	"hour(s)":"jam",
+  	"minute(s)":"menit",
+	"Period": "Periode",
+	"Type": "Tipe",
+	"Categories": "Kategori",
+	"REWARD": "Komisi",
+	"Show less" : "Lihat lebih sedikit",
+	"Sign in to Publisher Pro Dashboard":"Masuk ke Dashboard Publisher Pro"
 }

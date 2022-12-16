@@ -141,6 +141,11 @@
   white-space: nowrap;
   background: #f7f7f7;
 }
+
+.main-container .nav-wrap .site-nav .nav-list > li > a.layout-upper-relative {
+  background: #f7f7f7 !important;
+}
+
 .main-container .nav-wrap .site-nav .nav-list > li a:hover {
   color: #455A64;
   background: #f7f7f7;

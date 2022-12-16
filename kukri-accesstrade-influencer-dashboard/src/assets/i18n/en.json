@@ -1,5 +1,4 @@
 {
-	"REWARD": "REWARD",
 	"PRICE": "PRICE",
 	"back to home": "back to home",
 	"Payment": "Payment",
@@ -158,6 +157,23 @@
 	"copyLinkFail": "Failed to copy to clipboard",
 	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
 	"Get Affiliate Link": "Get Affiliate Link",
-	"No Affiliate Links Available" : "No Affiliate Links Available"
+	"No Affiliate Links Available" : "No Affiliate Links Available",
 
+	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
+	"Campaign Detail": "Campaign Detail",
+	"Details": "Details",
+	"Show More":"Show More",
+	"CONVERSION":"CONVERSION",
+	"Conversion Window":"Conversion Window",
+  	"Validation Term":"Validation Term",
+  	"Required Action":"Required Action",
+  	"Reject Condition":"Reject Condition",
+	"conversionWindow {}":"{{duration}} {{units}} after the affiliate link is clicked.",
+  	"day(s)":"day(s)",
+  	"hour(s)":"hour(s)",
+  	"minute(s)":"minute(s)",
+	"Period": "Period",
+	"Type": "Type",
+	"Categories": "Categories",
+	"REWARD": "REWARD"
 }
