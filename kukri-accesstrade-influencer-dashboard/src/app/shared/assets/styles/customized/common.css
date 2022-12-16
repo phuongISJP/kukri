@@ -310,6 +310,7 @@ a.btn {
 
 .inpages .btn-inpages:hover {
     color: #FFFFFF;
+<<<<<<< HEAD
 }
 
 .height-100 {
@@ -339,4 +340,12 @@ a.btn {
 
 .background-gray {
     background: #F8F9FA;
+}
+
+.height-100 {
+    height: 100%;
+}
+
+.width-100 {
+    width: 100%;
 }
