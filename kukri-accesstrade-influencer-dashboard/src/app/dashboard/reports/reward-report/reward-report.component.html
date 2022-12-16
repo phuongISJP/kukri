@@ -1,6 +1,6 @@
 <!-- header start -->
 <header class="max-mob-size m-auto reward-report">
-  <div class="header w-100 align-items-center d-flex mt-3">
+  <div class="header w-100 align-items-center d-flex mt-3 border-bottom-line">
     <h5 class="text-dark font-weight-bold font-size-18 font-weight-700 title-styles">
         {{"Rewards" | translate}}
     </h5>
@@ -11,40 +11,43 @@
       <social-media-selector class="social-media-selector-reward" [haveAllSelector]=true [defaultSiteId]="siteId" (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
     </div>
   </div>
-  <hr />
-  <div class="report-container report-head-line">
-    <div class="text-left w-25">
-        <a [class.d-none]="!hasPreviousTime"
-            class="text-secondary text-left font-size-14 font-weight-400 line-height-36 text-decoration-underline"
-            (click)="changePeriodTime(-1)">
+  <div class="background-gray-header">
+    <div class="background-white border-top-radius">
+      <div class="report-container report-head-line border-top-radius">
+        <div class="text-left w-25">
+          <a [class.d-none]="!hasPreviousTime"
+             class="text-secondary text-left font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+             (click)="changePeriodTime(-1)">
             {{getPreviousTime() | monthYearformat}}
-        </a>
-    </div>
+          </a>
+        </div>
 
-    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">
-        {{currentTime | monthYearformat}}
-    </a>
-    <div class="text-right w-25">
-        <a [class.d-none]="!hasNextTime"
-            class="text-secondary text-right font-size-14 font-weight-400 line-height-36 text-decoration-underline"
-            (click)="changePeriodTime(1)">
-            {{getNextTime() | monthYearformat}}
+        <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">
+          {{currentTime | monthYearformat}}
         </a>
+        <div class="text-right w-25">
+          <a [class.d-none]="!hasNextTime"
+             class="text-secondary text-right font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+             (click)="changePeriodTime(1)">
+            {{getNextTime() | monthYearformat}}
+          </a>
+        </div>
+      </div>
+      <table class="table table-bordernone mb-0 text-center">
+        <thead>
+        <tr>
+          <th class="date-column text-left">{{"Date" | translate}}</th>
+          <th class="text-left">{{"Transaction ID" | translate}}</th>
+          <th class="reward-column text-right">{{"Reward" | translate}}</th>
+        </tr>
+        </thead>
+      </table>
     </div>
   </div>
-  <table class="table table-bordernone mb-0 text-center">
-    <thead>
-      <tr>
-        <th class="date-column text-left">{{"Date" | translate}}</th>
-        <th class="text-left">{{"Transaction ID" | translate}}</th>
-        <th class="reward-column text-right">{{"Reward" | translate}}</th>
-      </tr>
-    </thead>
-  </table>
 </header>
 <div class="max-mob-size m-auto report-side-form detail-report-pd reward-report" infinite-scroll (scrolled)="onScrollDown()"
      [scrollWindow]="false">
-  <div class="col-md-12 xl-100 background-white">
+  <div class="col-md-12 xl-100 background-white padding-header">
     <div class="card o-hidden widget-cards">
       <div class="card-body card-body-reward">
         <div class="user-status table-responsive latest-order-table">
