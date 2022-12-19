@@ -65,6 +65,7 @@
 	"No payments data available at the moment": "Tidak ada data pembayaran untuk sementara.",
 	"Paid Amount": "Jumblah Pembayaran",
 	"Payments": "Pembayaran",
+	"Brand Name": "Merek",
 
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "Akun Bank",

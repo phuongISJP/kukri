@@ -89,6 +89,7 @@
 	"No payments data available at the moment": "ไม่มีข้อมูลการชำระเงิน",
 	"Paid Amount": "จำนวนที่จ่าย",
 	"Payments": "การจ่ายเงิน",
+	"Brand Name": "ยี่ห้อ",
 
 	"__SHOW ACCOUNT__": "bank-account-info.component.html",
 	"Bank Account": "บัญชีธนาคาร",
