@@ -20,7 +20,6 @@
 
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "招待URLをコピー",
-	"Show more" : "続きを見る",
 	"Show less" : "閉じる",
 
 	"__AFFILIATE_LINK__": "affiliate-link.component.html",
@@ -28,7 +27,7 @@
 	"copyLinkFail": "Failed to copy to clipboard",
 	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
 	"Get Affiliate Link": "Get Affiliate Link",
-	"No Affiliate Links Available" : "No Affiliate Links Available"
+	"No Affiliate Links Available" : "No Affiliate Links Available",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "Campaign Detail",

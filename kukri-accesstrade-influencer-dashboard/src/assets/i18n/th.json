@@ -32,10 +32,7 @@
 	"To be paid": "ที่จะได้รับเงิน",
 	"Academy": "อคาเดมี่",
 	"See more": "ดูเพิ่มเติม",
-	"Home": "หน้าหลัก",
 	"Search": "ค้นหา",
-	"Report": "รายงาน",
-	"Account": "บัญชี",
 	"Search products, brands": "ค้นหาผลิตภัณฑ์ , แบรนด์",
 	"Explore all": "ดูทั้งหมด",
 	"E-commerce": "การซื้อขายออนไลน์",
@@ -207,7 +204,7 @@
 	"copyLinkFail": "Failed to copy to clipboard",
 	"loadingAffiliateLinksFailed" : "Failed to load affiliate links",
 	"Get Affiliate Link": "Get Affiliate Link",
-	"No Affiliate Links Available" : "No Affiliate Links Available"
+	"No Affiliate Links Available" : "No Affiliate Links Available",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "รายละเอียดแคมเปญ",
