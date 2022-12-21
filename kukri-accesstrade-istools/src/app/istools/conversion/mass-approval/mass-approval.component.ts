@@ -23,7 +23,9 @@ import {
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
     updateIdType,
-    conversionConfirmationTimeType
+    conversionConfirmationTimeType,
+    conversionPermissions,
+    Permissions
 } from '../../../shared/constants';
 import {
     ClosureTargetMonth,
@@ -32,6 +34,7 @@ import {
 } from '../../../shared/models';
 import { BaseUpdateComponent } from '../base-update.component';
 import { env } from "../../../../environments/environment";
+import { forkJoin } from "rxjs";
 
 @Component( {
     templateUrl: './mass-approval.component.html',
@@ -59,6 +62,8 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     updateConfirmPopupConfiguration = new PopupConfiguration();
     updateFailPopupConfiguration = new PopupConfiguration();
     updateSuccessPopupConfiguration = new PopupConfiguration();
+    errorMessage: string;
+   
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
@@ -69,7 +74,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         private massApprovalService: MassApprovalService,
         protected localizationService: LocalizationService,
         protected dateRangePickerService: DateRangePickerService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); console.log(this.hasPermission);}
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
@@ -81,6 +86,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.setTodayAsDefault();
         this.hasMassActionApproveCsvShowPermission();
         this.setDateRangePicker();
+        this.initStatusWithPermission();
     }
 
     confirmUpdateProcess( isConfirmed: boolean ) {
@@ -246,6 +252,37 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             case conversionConfirmationTimeType.custom:
                 this.conditions.selectedConfirmationDate = this.customDate;
             break;
+        }
+    }
+    
+    hasMassActionApproveCsvShowPermission() {
+        forkJoin([this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ),
+            this.permissionService.hasPermission( Permissions.approvedToPendingOrRejected ),
+            this.permissionService.hasPermission( Permissions.rejectedToPendingOrApproved ),
+            this.permissionService.hasPermission( Permissions.pendingToApprovedOrRejected )
+        ]).subscribe(([hasPermissionOfActionApproveCsv, hasPermissionOfApprovedToPendingOrRejected, hasPermissionOfRejectedToPendingOrApproved, hasPermissionOfPendingToApprovedOrRejected]) =>{
+            this.hasPermissionOfActionApproveCsv = hasPermissionOfActionApproveCsv;
+            this.hasPermissionOfApprovedToPendingOrRejected = hasPermissionOfApprovedToPendingOrRejected;
+            this.hasPermissionOfRejectedToPendingOrApproved = hasPermissionOfRejectedToPendingOrApproved;
+            this.hasPermissionOfPendingToApprovedOrRejected = hasPermissionOfPendingToApprovedOrRejected;
+            if (this.hasPermissionOfApprovedToPendingOrRejected || this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected){
+                this.hasPermission = true;
+                this.initStatusWithPermission();
+            }else {
+                this.errorMessage = conversionPermissions.noPermissions;
+                this.hasPermission = false;
+            }
+        }, error => {
+            this.errorMessage = conversionPermissions.noPermissions;
+            this.hasPermission = false;
+        });
+    }
+
+    initStatusWithPermission(){
+        if ( this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected ){
+            this.conditions.selectedConversionStatus = conversionStatus.approved;
+        } else if ( this.hasPermissionOfApprovedToPendingOrRejected) {
+            this.conditions.selectedConversionStatus = conversionStatus.rejected;
         }
     }
 }

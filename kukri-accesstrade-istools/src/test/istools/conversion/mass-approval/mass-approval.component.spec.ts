@@ -19,7 +19,8 @@ import {
     PermissionService,
     StaffAccountService,
     DateRangePickerService,
-    ClosureTargetMonth
+    ClosureTargetMonth,
+    conversionPermissions
 } from '../../../../app';
 import { Response, ResponseOptions } from "@angular/http";
 import { MassApprovalComponent } from 'src/app/istools/conversion/mass-approval/mass-approval.component';
@@ -63,6 +64,7 @@ class MockMonthlyClosureService {
 };
 
 class MockPermissionService {
+    hasPermission() {}
 };
 
 class MockStaffAccountService {
@@ -163,6 +165,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
         expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
+        
     } );
 
     it( 'Method confirmUpdateProcess SHOULD call setUpdateSuccessPopupConfiguration method WHEN variation is true and success update', () => {
@@ -441,5 +444,141 @@ describe( 'MassApprovalComponent Test', () => {
 
         // then
         expect( actual ).toBe( '2019-12-01' );
+    } );
+
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set hasPermissionOfActionApproveCsv and hasPermissionOfApprovedToPendingOrRejected and hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfRejectedToPendingOrApproved correctly WHEN has all permission', () => {
+        // given
+        spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(true));
+
+        // when
+        underTest.hasMassActionApproveCsvShowPermission();
+
+        // then
+
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:approved_to_pending_or_rejected' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:rejected_to_pending_or_approved' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:mass_action_approve_csv' );
+        expect( underTest.hasPermissionOfActionApproveCsv ).toBeTruthy();
+        expect( underTest.hasPermissionOfApprovedToPendingOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeTruthy();
+        expect(underTest.hasPermission).toBeTruthy();
+    } );
+
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error messgae WHEN not hasPermissionOfActionApproveCsv and hasPermissionOfApprovedToPendingOrRejected and hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfRejectedToPendingOrApproved', () => {
+        // given
+        spyOn(mockPermissionService, 'hasPermission')
+            .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(false))
+            .withArgs('developer:approved_to_pending_or_rejected').and.returnValue(of(true))
+            .withArgs('developer:rejected_to_pending_or_approved').and.returnValue(of(true))
+            .withArgs('action_approval:mass_action_approve_csv' ).and.returnValue(of(true));
+        spyOn(underTest, 'initStatusWithPermission').and.stub();
+
+        // when
+        underTest.hasMassActionApproveCsvShowPermission();
+
+        // then
+
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:approved_to_pending_or_rejected' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:rejected_to_pending_or_approved' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:mass_action_approve_csv' );
+        expect( underTest.hasPermissionOfActionApproveCsv ).toBeFalsy();
+        expect( underTest.hasPermissionOfApprovedToPendingOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeTruthy();
+        expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeTruthy();
+        expect(underTest.hasPermission).toBeTruthy();
+        expect(underTest.initStatusWithPermission).toHaveBeenCalled();
+
+    } );
+
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error messgae WHEN has not all permission', () => {
+        // given
+        spyOn(mockPermissionService, 'hasPermission')
+            .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(false))
+            .withArgs('developer:approved_to_pending_or_rejected').and.returnValue(of(false))
+            .withArgs('developer:rejected_to_pending_or_approved').and.returnValue(of(false))
+            .withArgs('action_approval:mass_action_approve_csv' ).and.returnValue(of(false));
+        spyOn(underTest,'initStatusWithPermission').and.stub();
+
+        // when
+        underTest.hasMassActionApproveCsvShowPermission();
+
+        // then
+
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:approved_to_pending_or_rejected' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:rejected_to_pending_or_approved' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:mass_action_approve_csv' );
+        expect( underTest.hasPermissionOfActionApproveCsv ).toBeFalsy();
+        expect( underTest.hasPermissionOfApprovedToPendingOrRejected ).toBeFalsy();
+        expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeFalsy();
+        expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeFalsy();
+        expect(underTest.hasPermission).toBeFalsy();
+        expect(underTest.errorMessage).toBe(conversionPermissions.noPermissions);
+        expect(underTest.initStatusWithPermission).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error messgae WHEN hasPermissionOfActionApproveCsv and not hasPermissionOfApprovedToPendingOrRejected and not hasPermissionOfPendingToApprovedOrRejected and not hasPermissionOfRejectedToPendingOrApproved', () => {
+        // given
+        spyOn(mockPermissionService, 'hasPermission')
+            .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(true))
+            .withArgs('developer:approved_to_pending_or_rejected').and.returnValue(of(false))
+            .withArgs('developer:rejected_to_pending_or_approved').and.returnValue(of(false))
+            .withArgs('action_approval:mass_action_approve_csv' ).and.returnValue(of(false));
+        spyOn(underTest,'initStatusWithPermission').and.stub();
+
+        // when
+        underTest.hasMassActionApproveCsvShowPermission();
+
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:confirmed_date_update_csv' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:approved_to_pending_or_rejected' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'developer:rejected_to_pending_or_approved' );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( 'action_approval:mass_action_approve_csv' );
+        expect( underTest.hasPermissionOfActionApproveCsv ).toBeTruthy();
+        expect( underTest.hasPermissionOfApprovedToPendingOrRejected ).toBeFalsy();
+        expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeFalsy();
+        expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeFalsy();
+        expect(underTest.hasPermission).toBeFalsy();
+        expect(underTest.errorMessage).toBe(conversionPermissions.noPermissions);
+        expect(underTest.initStatusWithPermission).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method initStatusWithPermission SHOULD set selectedConversionStatus is approved WHEN hasPermissionOfRejectedToPendingOrApproved', () => {
+        // given
+        underTest.hasPermissionOfRejectedToPendingOrApproved = true;
+
+        // when
+        underTest.initStatusWithPermission();
+
+        // then
+        expect(underTest.conditions.selectedConversionStatus).toBe(conversionStatus.approved);
+    } );
+
+    it( 'Method initStatusWithPermission SHOULD set selectedConversionStatus is approved WHEN not hasPermissionOfRejectedToPendingOrApproved and hasPermissionOfPendingToApprovedOrRejected', () => {
+        // given
+        underTest.hasPermissionOfRejectedToPendingOrApproved = false;
+        underTest.hasPermissionOfPendingToApprovedOrRejected = true;
+
+        // when
+        underTest.initStatusWithPermission();
+
+        // then
+        expect(underTest.conditions.selectedConversionStatus).toBe(conversionStatus.approved);
+    } );
+
+    it( 'Method initStatusWithPermission SHOULD set selectedConversionStatus is rejected WHEN not hasPermissionOfRejectedToPendingOrApproved and not hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfApprovedToPendingOrRejected', () => {
+        // given
+        underTest.hasPermissionOfRejectedToPendingOrApproved = false;
+        underTest.hasPermissionOfPendingToApprovedOrRejected = false;
+        underTest.hasPermissionOfApprovedToPendingOrRejected = true;
+
+        // when
+        underTest.initStatusWithPermission();
+
+        // then
+        expect(underTest.conditions.selectedConversionStatus).toBe(conversionStatus.rejected);
     } );
 } );
