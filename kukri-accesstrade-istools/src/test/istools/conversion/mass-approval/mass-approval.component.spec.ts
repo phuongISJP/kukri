@@ -466,7 +466,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect(underTest.hasPermission).toBeTruthy();
     } );
 
-    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error messgae WHEN not hasPermissionOfActionApproveCsv and hasPermissionOfApprovedToPendingOrRejected and hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfRejectedToPendingOrApproved', () => {
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error message WHEN hasPermissionOfApprovedToPendingOrRejected and hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfRejectedToPendingOrApproved and not hasPermissionOfActionApproveCsv', () => {
         // given
         spyOn(mockPermissionService, 'hasPermission')
             .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(false))
@@ -493,7 +493,7 @@ describe( 'MassApprovalComponent Test', () => {
 
     } );
 
-    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error messgae WHEN has not all permission', () => {
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error message WHEN has not all permission', () => {
         // given
         spyOn(mockPermissionService, 'hasPermission')
             .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(false))
@@ -520,7 +520,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect(underTest.initStatusWithPermission).not.toHaveBeenCalled();
     } );
 
-    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error messgae WHEN hasPermissionOfActionApproveCsv and not hasPermissionOfApprovedToPendingOrRejected and not hasPermissionOfPendingToApprovedOrRejected and not hasPermissionOfRejectedToPendingOrApproved', () => {
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error message WHEN hasPermissionOfActionApproveCsv and not hasPermissionOfApprovedToPendingOrRejected and not hasPermissionOfPendingToApprovedOrRejected and not hasPermissionOfRejectedToPendingOrApproved', () => {
         // given
         spyOn(mockPermissionService, 'hasPermission')
             .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(true))
