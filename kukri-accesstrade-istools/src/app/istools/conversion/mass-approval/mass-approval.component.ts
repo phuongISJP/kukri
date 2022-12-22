@@ -74,7 +74,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         private massApprovalService: MassApprovalService,
         protected localizationService: LocalizationService,
         protected dateRangePickerService: DateRangePickerService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); console.log(this.hasPermission);}
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {
@@ -86,7 +86,6 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.setTodayAsDefault();
         this.hasMassActionApproveCsvShowPermission();
         this.setDateRangePicker();
-        this.initStatusWithPermission();
     }
 
     confirmUpdateProcess( isConfirmed: boolean ) {

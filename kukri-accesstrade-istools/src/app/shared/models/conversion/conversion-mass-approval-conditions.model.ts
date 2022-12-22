@@ -9,7 +9,6 @@ export class ConversionMassApprovalConditions {
     public ids: string;
 
     constructor() {
-        this.selectedConversionStatus = undefined;
         this.selectedConversionIdType = updateIdType.conversionId;
         this.selectedConversionConfirmationTimeType = conversionConfirmationTimeType.today;
     }
