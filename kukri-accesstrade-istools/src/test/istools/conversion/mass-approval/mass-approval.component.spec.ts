@@ -466,7 +466,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect(underTest.hasPermission).toBeTruthy();
     } );
 
-    it( 'Method hasMassActionApproveCsvShowPermission SHOULD set error message WHEN hasPermissionOfApprovedToPendingOrRejected and hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfRejectedToPendingOrApproved and not hasPermissionOfActionApproveCsv', () => {
+    it( 'Method hasMassActionApproveCsvShowPermission SHOULD hasPermission and not set error message  WHEN hasPermissionOfApprovedToPendingOrRejected and hasPermissionOfPendingToApprovedOrRejected and hasPermissionOfRejectedToPendingOrApproved and not hasPermissionOfActionApproveCsv', () => {
         // given
         spyOn(mockPermissionService, 'hasPermission')
             .withArgs('action_approval:confirmed_date_update_csv').and.returnValue(of(false))
@@ -489,6 +489,7 @@ describe( 'MassApprovalComponent Test', () => {
         expect( underTest.hasPermissionOfPendingToApprovedOrRejected ).toBeTruthy();
         expect( underTest.hasPermissionOfRejectedToPendingOrApproved ).toBeTruthy();
         expect(underTest.hasPermission).toBeTruthy();
+        expect(underTest.errorMessage).toBe(undefined);
         expect(underTest.initStatusWithPermission).toHaveBeenCalled();
 
     } );
