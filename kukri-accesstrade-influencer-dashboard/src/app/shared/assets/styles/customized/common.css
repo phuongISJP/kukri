@@ -349,13 +349,8 @@ a.btn {
     width: 100%;
 }
 
-.creative-logo-img {
-    width: 25%;
-    height: auto;
-    object-fit: contain;
-}
-.product-logo-img {
-    width: 30%;
-    height: auto;
+.brand-logo-img {
+    width: auto;
+    height: 40px;
     object-fit: contain;
 }
