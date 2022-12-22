@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form role="form" class="form-horizontal ng-pristine ng-valid">
+            <form role="form" class="form-horizontal ng-pristine ng-valid" *ngIf="hasPermission">
                 <div class="row">
                     <div class="form-group" *ngIf="isCountrySelectionEnabled">
                         <label class="col-sm-1 control-label">{{"Country" | translate}}</label>
@@ -32,7 +32,7 @@
                         <label class="col-md-1 control-label">{{"New Status" | translate}}</label>
                         <div class="col-md-4 control-label">
                             <div class="ui-radio ui-radio-success text-left">
-                                <label class="ui-radio-inline" *ngIf="hasPermissionOfRejectedToPendingOrApproved">
+                                <label class="ui-radio-inline" *ngIf="hasPermissionOfRejectedToPendingOrApproved || hasPermissionOfPendingToApprovedOrRejected">
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.approved}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Approved" | translate}}</span>
                                 </label>
@@ -40,7 +40,7 @@
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.rejected}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Rejected" | translate}}</span>
                                 </label>
-                                <label class="ui-radio-inline" *ngIf="hasPermissionOfApprovedToPendingOrRejected || hasPermissionOfRejectedToPendingOrApproved || hasPermissionOfPendingToApprovedOrRejected">
+                                <label class="ui-radio-inline" *ngIf="hasPermissionOfApprovedToPendingOrRejected || hasPermissionOfRejectedToPendingOrApproved">
                                     <input type="radio" name="selectedConversionStatus" value="{{conversionStatus.pending}}" [(ngModel)]="conditions.selectedConversionStatus">
                                     <span>{{"Pending" | translate}}</span>
                                 </label>
@@ -98,6 +98,9 @@
                     </div>
                 </div>
             </form>
+            <div *ngIf="!hasPermission">
+                <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
+            </div>
         </div>
     </div>
 </div>
