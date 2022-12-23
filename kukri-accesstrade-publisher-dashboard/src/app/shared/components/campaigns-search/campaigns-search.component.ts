@@ -170,7 +170,7 @@ export class CampaignsSearchComponent {
     navigateCampaignTab( path: string[] ) {
         this.router.navigate( path, {
             queryParams: {
-                keyword: this.searchedKeyword,
+                keyword: this.searchedKeyword.trim(),
                 categories: this.searchedCampaignCategories,
                 campaignTypes: this.searchedCampaignTypes,
                 customerCountries: this.searchedCountries
