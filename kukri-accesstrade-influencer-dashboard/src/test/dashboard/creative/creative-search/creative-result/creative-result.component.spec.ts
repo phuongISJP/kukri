@@ -120,7 +120,7 @@ describe( 'CreativeResultComponent', () => {
         underTest.selectedCampaignCategoryType = "Others";
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        let creativeSummaries = [{brandName:"name1", creatives:[{documentId:"c_123", groupName:"groupName", groupDescription:"groupDescription", imageUrl: "imageUrl"}]}];
+        let creativeSummaries = [{brandName:"name1", creatives:[{documentId:"c_123", groupName:"groupName", groupDescription:"groupDescription", imageUrl: "imageUrl", brandLogoUrl: "brandLogoUrl"}]}];
         spyOn( mockCreativeService, 'findCreatives' ).and.returnValue(of(creativeSummaries));
         let campaigns = {"Others" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).and.returnValue(of(campaigns));

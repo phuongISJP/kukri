@@ -348,3 +348,9 @@ a.btn {
 .width-100 {
     width: 100%;
 }
+
+.brand-logo-img {
+    width: auto;
+    height: 40px;
+    object-fit: contain;
+}
