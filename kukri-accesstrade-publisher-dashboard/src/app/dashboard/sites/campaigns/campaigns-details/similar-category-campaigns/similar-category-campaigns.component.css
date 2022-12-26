@@ -75,6 +75,7 @@
     max-height: 100%;
     width: 120px;
     height: 76px;
+    object-fit: contain;
 }
 
 .vertical-line {
