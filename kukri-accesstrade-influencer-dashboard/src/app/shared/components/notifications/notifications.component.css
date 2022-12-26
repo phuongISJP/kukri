@@ -1,0 +1,27 @@
+.cdk-overlay-container {
+  background: rgba(0, 0, 0, 0.8) !important;
+  z-index: 9999 !important;
+}
+
+.cdk-overlay-dark-backdrop {
+  opacity: 0.8 !important;
+}
+
+.mat-dialog-container {
+  padding: 0;
+}
+
+#notificationModal {
+  margin: unset;
+  background: rgba(0, 0, 0, 0.8) !important;
+}
+
+.top-right {
+  position: fixed;
+  top: 5px;
+  right: 1rem;
+}
+
+.carousel-inner {
+  text-align: center;
+}

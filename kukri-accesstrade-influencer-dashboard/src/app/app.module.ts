@@ -38,6 +38,8 @@ import {
     CategoryService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
+import { NotificationComponent } from './shared/components/notifications/notifications.component';
+import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule( {
     imports: [
@@ -55,11 +57,13 @@ import { SignInModule } from './sign-in/sign-in.module';
                 deps: [HttpClient]
             }
         }),
-        BrowserAnimationsModule
+        BrowserAnimationsModule,
+        MatDialogModule
     ],
     declarations: [
-        AppComponent, LoaderComponent
+        AppComponent, LoaderComponent, NotificationComponent
     ],
+    entryComponents: [NotificationComponent],
     exports: [AppComponent],
     providers: [
         {
