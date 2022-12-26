@@ -10,3 +10,4 @@ export * from './rewards.pipe';
 export * from './empty-val-to-dash.pipe';
 export * from './item-names.pipe';
 export * from './category-rewards.pipe';
+export * from './sanitize-html.pipe';

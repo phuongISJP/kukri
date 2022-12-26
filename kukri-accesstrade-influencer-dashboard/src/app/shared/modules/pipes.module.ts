@@ -11,7 +11,8 @@ import {
     RewardBoundaryPipe,
     EmptyValToDashPipe,
     ItemNamesPipe,
-    CategoryRewardsPipe
+    CategoryRewardsPipe,
+    SanitizeHtmlPipe
 } from '../pipes';
 import { RewardsPipe } from "../pipes/common/rewards.pipe";
 
@@ -28,7 +29,8 @@ import { RewardsPipe } from "../pipes/common/rewards.pipe";
         RewardsPipe,
         EmptyValToDashPipe,
         ItemNamesPipe,
-        CategoryRewardsPipe
+        CategoryRewardsPipe,
+        SanitizeHtmlPipe
     ],
     exports: [
         ThousandsSeparatorPipe,
@@ -42,7 +44,8 @@ import { RewardsPipe } from "../pipes/common/rewards.pipe";
         RewardsPipe,
         EmptyValToDashPipe,
         ItemNamesPipe,
-        CategoryRewardsPipe
+        CategoryRewardsPipe,
+        SanitizeHtmlPipe
     ]
 })
 

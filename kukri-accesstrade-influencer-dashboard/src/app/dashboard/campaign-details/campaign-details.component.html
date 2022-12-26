@@ -18,11 +18,18 @@
         <span class="campaign-name">{{campaign.name}}</span>
     </div>
     <div class="campaign-details ng-star-inserted" [class.expand]="showFullDescription">
-        <div class="pd10 full-width">
+        <div class="pd10 full-width height-fit-content">
+            <div class="container-iframe">
+                <iframe *ngIf="sanitizedHtml" [srcdoc]="sanitizedHtml" frameborder="0" height="100%" width="100%" [class.expand]="showFullDescription" class="responsive-iframe"></iframe>
+            </div>
+            <a href="javascript:;" (click)="showFullDescription = !showFullDescription">
+                <div *ngIf="showFullDescription" class="show-more-less">{{"Show less" | translate}}</div>
+                <div *ngIf="!showFullDescription" class="show-more-less">{{"Show More" | translate}}</div>
+            </a>
             <table>
                 <tr>
                     <td class="col-md-12 full-width pd0">
-                        <pre class="campaign-description pre-wrapped roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
+                        <pre *ngIf="campaign.displayDescription" class="campaign-description pre-wrapped roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
                     </td>
                 </tr>
                 <tr *ngIf="campaign.displayDescription.length > 400" class="show-more-center text-font-normal">
@@ -110,7 +117,7 @@
                 <div class="col-md-6 col-xs-6 pd0">
                     <div class="campaign-details-lable-padding">
                         <div class="conversion-details-label text-font-bold">{{"Required Action" | translate}}</div>
-                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">{{requiredAction}}
+                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped" [innerHtml]="requiredAction">
                         </div>
                     </div>
                 </div>
@@ -121,14 +128,14 @@
             <div class="display-flex flex-wrap">
                 <div class="col-md-6 col-xs-6 pd0">
                     <div class="conversion-details-label text-font-bold">{{"Validation Term" | translate}}</div>
-                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">{{validationTerm}}
+                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped" [innerHtml]="validationTerm">
                         </div>
                 </div>
                 <div class="col-md-6 col-xs-6 pd0">
                     <div class="campaign-details-lable-padding">
                         <div class="conversion-details-label text-font-bold">{{"Reject Condition" | translate}}</div>
-                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped">
-                            {{rejectCondition}}</div>
+                        <div class="conversion-details-label pd4 text-font-normal height-fit-content pre-wrapped" [innerHtml]="rejectCondition">
+                        </div>
                     </div>
                 </div>
             </div>

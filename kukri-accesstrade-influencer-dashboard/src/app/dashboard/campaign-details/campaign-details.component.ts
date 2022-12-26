@@ -1,7 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit, ViewEncapsulation} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Campaign, CampaignService, campaignStatus, CountryService, Item, LocalizationService, localStorageName, LocalStorageService, PublisherAccountService, Reward, rewardType, SiteService, ThousandsSeparatorPipe } from 'src/app/shared';
+import {
+  Campaign,
+  CampaignService,
+  campaignStatus,
+  CountryService,
+  LocalizationService,
+  localStorageName,
+  LocalStorageService,
+  PublisherAccountService,
+  Reward,
+  rewardType,
+  SiteService,
+  ThousandsSeparatorPipe,
+  SanitizeHtmlPipe,
+  maxCampaignDescriptionByteSize
+} from 'src/app/shared';
 import { BaseComponent } from '../../shared/components/base.component';
 import { TranslateService } from '@ngx-translate/core';
 import * as moment from 'moment';
@@ -10,7 +25,8 @@ import {forkJoin} from 'rxjs';
 @Component({
   selector: 'app-campaign-details',
   templateUrl: './campaign-details.component.html',
-  styleUrls: ['./campaign-details.component.css']
+  styleUrls: ['./campaign-details.component.css'],
+  encapsulation: ViewEncapsulation.None,
 })
 export class CampaignDetailsComponent extends BaseComponent implements OnInit {
 
@@ -29,6 +45,11 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit {
   showFullDescription: boolean = false;
   siteId: string = '0';
   allCategoryRewardsCount: number;
+  sanitizedHtml: any;
+  previewIframeHeight: number = 0;
+  previewIframeHeightShouldBe: number = 300;
+  invalidMaxLengthCampaignDescription: boolean;
+  maxCampaignDescriptionByteSize: number = maxCampaignDescriptionByteSize;
 
   constructor(
     private location: Location,
@@ -40,7 +61,8 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit {
     private translate: TranslateService,
     private publisherAccountService: PublisherAccountService,
     private localizationService: LocalizationService,
-    private localStorageService: LocalStorageService) {
+    private localStorageService: LocalStorageService,
+    protected sanitizeHtmlPipe: SanitizeHtmlPipe) {
     super();
     this.siteId = this.siteService.getCurrentSiteId();
   }
@@ -163,8 +185,27 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit {
 
   getCampaignDescription(influencerCampaignDescription: string) {
     if (influencerCampaignDescription) {
-      return influencerCampaignDescription;
+      this.sanitizedHtml = this.sanitizeHtmlPipe.transform( influencerCampaignDescription );
+      this.validateCampaignDescriptionLength(influencerCampaignDescription);
+      this.setIframeHeight(influencerCampaignDescription);
+      return '';
     }
+    // if (influencerCampaignDescription) {
+    //   return influencerCampaignDescription;
+    // }
     return this.getDisplayLanguageValue(this.campaign.description, this.campaign.englishDescription);
+  }
+
+  setIframeHeight(influencerCampaignDescription: string) {
+    if ( influencerCampaignDescription && influencerCampaignDescription.trim().length > 0 ) {
+      this.previewIframeHeight = this.previewIframeHeightShouldBe;
+    } else {
+      this.previewIframeHeight = 0;
+    }
+  }
+
+  validateCampaignDescriptionLength(influencerCampaignDescription: string) {
+    this.invalidMaxLengthCampaignDescription = influencerCampaignDescription
+        && influencerCampaignDescription.length > this.maxCampaignDescriptionByteSize;
   }
 }
