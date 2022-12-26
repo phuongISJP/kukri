@@ -174,3 +174,8 @@
 .similar-category-campaigns .reward-info .reward-value{
     max-width: 210px;
 }
+
+.campaign-card {
+    padding: 5px;
+    position: relative;
+}
