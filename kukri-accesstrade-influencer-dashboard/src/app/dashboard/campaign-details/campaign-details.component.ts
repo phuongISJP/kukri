@@ -1,7 +1,7 @@
-import {Component, OnInit, ViewEncapsulation} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Campaign, CampaignService, campaignStatus, CountryService, Item, LocalizationService, localStorageName, LocalStorageService, PublisherAccountService, Reward, rewardType, SiteService, ThousandsSeparatorPipe } from 'src/app/shared';
+import { Campaign, CampaignService, campaignStatus, CountryService, LocalizationService, localStorageName, LocalStorageService, PublisherAccountService, Reward, rewardType, SiteService, ThousandsSeparatorPipe } from 'src/app/shared';
 import { BaseComponent } from '../../shared/components/base.component';
 import { TranslateService } from '@ngx-translate/core';
 import * as moment from 'moment';
@@ -10,8 +10,7 @@ import {forkJoin} from 'rxjs';
 @Component({
   selector: 'app-campaign-details',
   templateUrl: './campaign-details.component.html',
-  styleUrls: ['./campaign-details.component.css'],
-  encapsulation: ViewEncapsulation.None,
+  styleUrls: ['./campaign-details.component.css']
 })
 export class CampaignDetailsComponent extends BaseComponent implements OnInit {
 
