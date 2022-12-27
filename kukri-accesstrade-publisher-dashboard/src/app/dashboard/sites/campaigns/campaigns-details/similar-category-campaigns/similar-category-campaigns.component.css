@@ -75,6 +75,7 @@
     max-height: 100%;
     width: 120px;
     height: 76px;
+    object-fit: contain;
 }
 
 .vertical-line {
@@ -173,4 +174,9 @@
 }
 .similar-category-campaigns .reward-info .reward-value{
     max-width: 210px;
+}
+
+.campaign-card {
+    padding: 5px;
+    position: relative;
 }
