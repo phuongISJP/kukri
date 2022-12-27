@@ -19,7 +19,10 @@
       "es6",
       "dom",
       "dom.iterable"
-    ]
+    ],
+    "paths": {
+      "tslib": ["node_modules/tslib"]
+    }
   },
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,

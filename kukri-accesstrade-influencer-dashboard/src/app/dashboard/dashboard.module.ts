@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 
-import { BaseModule } from '../shared/modules';
+import {BaseModule, NotificationsModule} from '../shared/modules';
 import { HomeModule } from './home/home.module';
 import { ProductModule } from './product/product.module';
 import { PageNotFoundModule } from './page-not-found/page-not-found.module';
@@ -26,7 +26,8 @@ import { OnboardingQuestionModule } from './onboarding-question/onboarding-quest
         CreativeSearchModule,
         BrandModule,
         AccountModule,
-        OnboardingQuestionModule
+        OnboardingQuestionModule,
+        NotificationsModule
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]

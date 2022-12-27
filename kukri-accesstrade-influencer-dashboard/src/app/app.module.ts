@@ -1,16 +1,16 @@
-import { ErrorHandler, NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { APP_BASE_HREF } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { AppComponent } from './app.component';
-import { LoaderComponent } from './shared/components';
-import { routes } from './app.routes';
-import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { DashboardModule } from './dashboard/dashboard.module';
-import { UserRedirectionModule } from './user-redirection/user-redirection.module';
+import {ErrorHandler, NgModule} from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {APP_BASE_HREF} from '@angular/common';
+import {RouterModule} from '@angular/router';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
+import {AppComponent} from './app.component';
+import {LoaderComponent} from './shared/components';
+import {routes} from './app.routes';
+import {TranslateLoader, TranslateModule, TranslateService} from '@ngx-translate/core';
+import {TranslateHttpLoader} from '@ngx-translate/http-loader';
+import {DashboardModule} from './dashboard/dashboard.module';
+import {UserRedirectionModule} from './user-redirection/user-redirection.module';
 import {
     ApiService,
     AuthService,
@@ -37,23 +37,22 @@ import {
     StringService,
     CategoryService
 } from './shared/services';
-import { SignInModule } from './sign-in/sign-in.module';
-import { NotificationComponent } from './shared/components/notifications/notifications.component';
-import { MatDialogModule } from '@angular/material/dialog';
+import {SignInModule} from './sign-in/sign-in.module';
+import {MatDialogModule} from '@angular/material/dialog';
 
-@NgModule( {
+@NgModule({
     imports: [
         HttpClientModule,
         BrowserModule,
         BrowserAnimationsModule,
-        RouterModule.forRoot(routes,{ useHash:true}),
+        RouterModule.forRoot(routes, {useHash: true}),
         DashboardModule,
         SignInModule,
         UserRedirectionModule,
-        TranslateModule.forRoot( {
+        TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
-                useFactory: ( http: HttpClient ) => new TranslateHttpLoader( http, '/assets/i18n/', '.json' ),
+                useFactory: (http: HttpClient) => new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
                 deps: [HttpClient]
             }
         }),
@@ -61,9 +60,9 @@ import { MatDialogModule } from '@angular/material/dialog';
         MatDialogModule
     ],
     declarations: [
-        AppComponent, LoaderComponent, NotificationComponent
+        AppComponent, LoaderComponent
     ],
-    entryComponents: [NotificationComponent],
+    entryComponents: [],
     exports: [AppComponent],
     providers: [
         {
@@ -101,4 +100,5 @@ import { MatDialogModule } from '@angular/material/dialog';
     ],
     bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}

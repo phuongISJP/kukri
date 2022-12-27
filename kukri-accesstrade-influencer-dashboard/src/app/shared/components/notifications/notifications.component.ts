@@ -1,17 +1,16 @@
-import {Component, EventEmitter, Inject, Input, OnInit, Output} from "@angular/core";
+import {Component, EventEmitter, Inject, Input, OnInit, Output} from '@angular/core';
 import {
     Notification,
-} from "../../../shared/models";
+} from '../../models';
 import {
     NotificationService, LocalStorageService
-} from "../../../shared/services";
+} from '../../services';
 import {
     notificationStyle, localStorageName
-} from '../../../shared/constants';
-import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
+} from '../../constants';
 
 @Component({
-    selector: "notifications",
+    selector: 'app-notifications',
     templateUrl: 'notifications.component.html',
     styleUrls: ['./notifications.component.css'],
     providers: [NotificationService, LocalStorageService]
@@ -20,8 +19,10 @@ import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material";
 export class NotificationComponent {
     @Output() onCloseNotifications = new EventEmitter<any>();
     @Input() notifications: Notification[];
-    @Input() selectedNotification: number = 0;
+    @Input() selectedNotification = 0;
     viewedNotificationIds: number[];
+    activePopupNotificationId: number;
+    dataInterval: any;
 
     constructor(private notificationService: NotificationService) {
     }
@@ -31,7 +32,7 @@ export class NotificationComponent {
         if (this.viewedNotificationIds.length > 0) {
             this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
                 this.onCloseNotifications.emit(true);
-            })
+            });
         } else {
             this.onCloseNotifications.emit(true);
         }
@@ -40,9 +41,9 @@ export class NotificationComponent {
 
     createViewedNotificationIds() {
         return this.notifications.filter(notification => {
-            return !notification.isViewed && notification.style == notificationStyle.popup_onece;
+            return !notification.isViewed && notification.style === notificationStyle.popup_onece;
         }).map(notification => {
             return notification.id;
-        })
+        });
     }
 }

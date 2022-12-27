@@ -1,6 +1,6 @@
-import { CampaignService, SiteService } from 'src/app/shared/services';
-import { Component, OnInit } from '@angular/core';
-import { BaseComponent } from '../../shared/components/base.component';
+import {CampaignService, NotificationService, SiteService} from 'src/app/shared/services';
+import {Component, OnInit} from '@angular/core';
+import {BaseComponent} from '../../shared/components/base.component';
 import {
     PublisherAccountService,
     ReportService,
@@ -14,17 +14,19 @@ import {
     EngagementSummaryReport,
     SummaryReportConditions,
     Brand,
-    Country
+    Country, Notification
 } from '../../shared/models';
-import { Router } from '@angular/router';
+import {Router} from '@angular/router';
 import {
     localStorageName
-} from '../../shared/constants'
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { initialize as initializeScript } from './home-initial-script'
-import { env } from 'src/environments/environment';
+} from '../../shared/constants';
+import {forkJoin} from 'rxjs/observable/forkJoin';
+import {initialize as initializeScript} from './home-initial-script';
+import {env} from 'src/environments/environment';
+import {MatDialog} from '@angular/material/dialog';
+import {NotificationComponent} from '../../shared';
 
-@Component( {
+@Component({
     templateUrl: 'home.component.html',
     styleUrls: ['./home.component.css'],
 })
@@ -39,7 +41,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
         centerPadding: '20%'
     };
     academySeeMoreUrl = '';
-    shareSponsoredAdLinkPost = new AcademyPost( 'assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook?' );
+    shareSponsoredAdLinkPost = new AcademyPost('assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook?');
     academyData = [this.shareSponsoredAdLinkPost];
     rewardSummaryReport: RewardSummaryReport;
     engagementSummaryReport: EngagementSummaryReport;
@@ -49,44 +51,53 @@ export class HomeComponent extends BaseComponent implements OnInit {
     ecommerceBrands: Brand[] = [];
     financialBrands: Brand[] = [];
     othersBrands: Brand[] = [];
-    keyword: string = "";
-    inpageLink: string = "";
-    hasPageLink: boolean = false;
+    keyword = '';
+    inpageLink = '';
+    hasPageLink = false;
+    notifications: Notification[];
 
-    constructor( private router: Router, private publisherAccountService: PublisherAccountService,
-        private reportService: ReportService,
-        private countryService: CountryService,
-        private localStorageService: LocalStorageService,
-        private momentService: MomentService,
-        private campaignService: CampaignService,
-        private siteService: SiteService ) {
+    constructor(private router: Router,
+                private publisherAccountService: PublisherAccountService,
+                private reportService: ReportService,
+                private countryService: CountryService,
+                private localStorageService: LocalStorageService,
+                private momentService: MomentService,
+                private campaignService: CampaignService,
+                private siteService: SiteService,
+                private notificationService: NotificationService,
+                private dialog: MatDialog) {
         super();
     }
 
     ngOnInit() {
         this.handleHomeComponent();
+        this.getNotification();
     }
 
     public openSearch() {
-        this.router.navigate( ['/dashboard/product-search'] );
+        this.router.navigate(['/dashboard/product-search']);
     }
 
     initConditions() {
-        let fromDate: string = this.momentService.getMonthToday();
-        let toDate: string = this.momentService.getMonthToday();
-        this.conditions = new SummaryReportConditions( fromDate, toDate );
+        const fromDate: string = this.momentService.getMonthToday();
+        const toDate: string = this.momentService.getMonthToday();
+        this.conditions = new SummaryReportConditions(fromDate, toDate);
     }
 
     getSummaryReport() {
         this.countryService.getZoneId().subscribe(
-            ( zoneId: string ) => {
+            (zoneId: string) => {
                 this.zoneId = zoneId;
-                forkJoin( [this.reportService.getMonthlyEngagementReport( this.conditions, this.zoneId ), this.reportService.getRewardsSummaryReport()] )
-                    .subscribe( data => {
-                        this.engagementSummaryReport = data[0];
-                        this.rewardSummaryReport = data[1];
-                        this.hideLoader();
-                    }
+                forkJoin(
+                    [
+                        this.reportService.getMonthlyEngagementReport(this.conditions, this.zoneId),
+                        this.reportService.getRewardsSummaryReport()]
+                )
+                    .subscribe(data => {
+                            this.engagementSummaryReport = data[0];
+                            this.rewardSummaryReport = data[1];
+                            this.hideLoader();
+                        }
                     );
             }
         );
@@ -94,10 +105,10 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
     getCategoryCampaigns() {
         const siteId = this.siteService.getCurrentSiteId();
-        this.campaignService.getCampaignsAvailableForInfluencer( siteId ).subscribe( ( brandMap: any ) => {
-            this.ecommerceBrands = this.sortBrands( brandMap[ 'E-Commerce' ] );
-            this.financialBrands = this.sortBrands( brandMap[ 'Financial' ] );
-            this.othersBrands = this.sortBrands( brandMap[ 'Others' ] );
+        this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe((brandMap: any) => {
+            this.ecommerceBrands = this.sortBrands(brandMap['E-Commerce']);
+            this.financialBrands = this.sortBrands(brandMap['Financial']);
+            this.othersBrands = this.sortBrands(brandMap['Others']);
             this.initScript();
         });
     }
@@ -108,21 +119,21 @@ export class HomeComponent extends BaseComponent implements OnInit {
 
     redirectSearch(keyword: string) {
         if (keyword) {
-          this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}`);
+            this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}`);
         }
     }
 
-    redirectBrand(categoryName: string, brandName: string){
+    redirectBrand(categoryName: string, brandName: string) {
         this.router.navigate(['dashboard', categoryName, 'brand-details'], {queryParams: {brand: this.encodeURIComponent(brandName)}});
     }
 
     private sortBrands(brands: Brand[]): Brand[] {
-        return brands.sort( (a, b) => ( a.name > b.name ) ? 1 : ( a.name < b.name ) ? -1 : 0 );
+        return brands.sort((a, b) => (a.name > b.name) ? 1 : (a.name < b.name) ? -1 : 0);
     }
 
-    handleHomeComponent(){
-        this.countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
-        this.publisherAccountService.generateSingleSignOnKey().subscribe(( res: string ) => {
+    handleHomeComponent() {
+        this.countryCode = this.localStorageService.getStringItem(localStorageName.countryCode);
+        this.publisherAccountService.generateSingleSignOnKey().subscribe((res: string) => {
             const aes256Secret = res;
             this.academySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=influencer-marketing-19`;
             this.shareSponsoredAdLinkPost.link = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=how-to-share-sponsored-ad-link-in-facebook-2519`;
@@ -132,5 +143,12 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.getSummaryReport();
         this.getCategoryCampaigns();
         this.hasPageLink = env.allowAccessInpageLinks[this.countryCode];
+    }
+
+    getNotification() {
+        console.log('getNotification');
+        this.notificationService.listNotifications().subscribe((res: Notification[]): void => {
+            this.notifications = res;
+        });
     }
 }

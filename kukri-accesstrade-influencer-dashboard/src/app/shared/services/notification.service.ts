@@ -13,8 +13,6 @@ export class NotificationService {
     }
 
     insertViewedNotifications( notificationIds: number[] ): Observable<number> {
-        return this.apiService.postDataAndGetResponseStatus( `/v1/publishers/me/viewed/notifications`, {
-            "notificationIds": notificationIds
-        } );
+        return this.apiService.postDataAndGetResponseStatus( `/v1/publishers/me/viewed/notifications`, notificationIds );
     }
 }
