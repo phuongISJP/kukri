@@ -51,5 +51,3 @@ export const utmCampaign = 'utm_campaign';
 export const utmTerm = 'utm_term';
 
 export const chatWidgetScriptId = 'chatWidgetScriptTag';
-
-export const maxCampaignDescriptionByteSize: number = 4000;

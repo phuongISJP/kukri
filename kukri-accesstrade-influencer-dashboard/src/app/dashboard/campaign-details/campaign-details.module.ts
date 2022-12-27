@@ -2,7 +2,6 @@ import { NgModule } from '@angular/core';
 import { PipesModule } from '../../shared/modules/pipes.module';
 import { CampaignDetailsComponent } from './campaign-details.component';
 import { BaseModule } from 'src/app/shared/modules';
-import {SanitizeHtmlPipe} from '../../shared';
 
 @NgModule( {
     imports: [
@@ -10,8 +9,7 @@ import {SanitizeHtmlPipe} from '../../shared';
         PipesModule
     ],
     declarations: [CampaignDetailsComponent],
-    exports: [CampaignDetailsComponent],
-    providers: [SanitizeHtmlPipe]
+    exports: [CampaignDetailsComponent]
 })
 
 export class CampaignDetailsModule { }

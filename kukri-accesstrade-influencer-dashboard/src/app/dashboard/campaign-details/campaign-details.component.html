@@ -18,18 +18,11 @@
         <span class="campaign-name">{{campaign.name}}</span>
     </div>
     <div class="campaign-details ng-star-inserted" [class.expand]="showFullDescription">
-        <div class="pd10 full-width height-fit-content">
-            <div class="container-iframe">
-                <iframe *ngIf="sanitizedHtml" [srcdoc]="sanitizedHtml" frameborder="0" height="100%" width="100%" [class.expand]="showFullDescription" class="responsive-iframe"></iframe>
-            </div>
-            <a href="javascript:;" (click)="showFullDescription = !showFullDescription">
-                <div *ngIf="showFullDescription" class="show-more-less">{{"Show less" | translate}}</div>
-                <div *ngIf="!showFullDescription" class="show-more-less">{{"Show More" | translate}}</div>
-            </a>
+        <div class="pd10 full-width">
             <table>
                 <tr>
                     <td class="col-md-12 full-width pd0">
-                        <pre *ngIf="campaign.displayDescription" class="campaign-description pre-wrapped roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription"></pre>
+                        <div *ngIf="campaign.displayDescription" class="campaign-description roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription | sanitizeHtml"></div>
                     </td>
                 </tr>
                 <tr *ngIf="campaign.displayDescription.length > 400" class="show-more-center text-font-normal">
