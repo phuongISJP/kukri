@@ -1,4 +1,4 @@
-<div [id]="elementId" multiple="multiple" tabindex="0" aria-invalid="false">
+<div [id]="elementId">
     <div class="all-checklist category-checklist">
         <div *ngFor="let itemGroup of searchedItemGroups; let idx = index " class="custom-control custom-checkbox py-2">
             <div *ngIf="!itemGroup.items || itemGroup.items.length === 0">
