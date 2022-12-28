@@ -11,6 +11,7 @@ import { CreativeSearchRoutes } from './creative/creative-search/creative-search
 import { BrandRoutes } from './brand/brand.routes';
 import { AccountRoutes } from './account/account.routes';
 import { OnboardingQuestionRoutes } from './onboarding-question/onboarding-question.routes';
+import {NotificationComponent} from '../shared';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -29,6 +30,10 @@ export const DashboardRoutes: Route[] = [
             {
                 path: 'tbd',
                 component: ToBeDoneComponent
+            },
+            {
+                path: 'notifications',
+                component: NotificationComponent,
             }
         ],
         canActivate: [GuardService]

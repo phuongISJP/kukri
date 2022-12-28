@@ -23,10 +23,11 @@ export class NotificationComponent {
     viewedNotificationIds: number[];
     activePopupNotificationId: number;
     dataInterval: any;
+    images = [944, 1011, 984].map((n) => `https://picsum.photos/id/${n}/900/500`);
 
     constructor(private notificationService: NotificationService) {
+        console.log('NotificationComponent', this.notifications);
     }
-
     closeNotifications() {
         this.viewedNotificationIds = this.createViewedNotificationIds();
         if (this.viewedNotificationIds.length > 0) {

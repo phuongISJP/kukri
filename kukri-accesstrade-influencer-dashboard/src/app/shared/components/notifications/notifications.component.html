@@ -1,28 +1,31 @@
-  <div class="right" [mat-dialog-close]="true">
-      <div class="btn-danger text-center pd5 top-right clickable"><i class="ion-close"></i></div>
-  </div>
-<div id="notificationModal" class="carousel slide" data-ride="carousel" [attr.data-interval]="dataInterval">
-    <!-- Indicators -->
-    <ol class="carousel-indicators">
-      <li *ngFor="let notification of notifications let i = index;" data-target="#notificationModal"
-          [attr.data-slide-to]="i" [class.active]="notification.id == activePopupNotificationId">
-      </li>
-    </ol>
-
-    <!-- Wrapper for slides -->
-    <div class="carousel-inner">
-      <div *ngFor="let notification of notifications let i = index;" class="item" [class.active]="notification.id == activePopupNotificationId">
-        <div [innerHtml]="notification.description"></div>
-      </div>
-    </div>
-
-    <!-- Left and right controls -->
-    <a class="left carousel-control" href="#notificationModal" data-slide="prev">
-      <span class="glyphicon-chevron-left ion-ios-arrow-back" aria-hidden="true"></span>
-      <span class="sr-only">Previous</span>
-    </a>
-    <a class="right carousel-control" href="#notificationModal" data-slide="next">
-      <span class="glyphicon-chevron-right ion-ios-arrow-forward" aria-hidden="true"></span>
-      <span class="sr-only">Next</span>
-    </a>
-  </div>
+<div class="notification_slider max-mob-size">
+<ngb-carousel *ngIf="images">
+    <ng-template ngbSlide *ngFor="let image of images">
+        <div class="picsum-img-wrapper">
+            <img [src]="image" alt="Random first slide">
+        </div>
+        <div class="carousel-caption">
+            <h3>First slide label</h3>
+            <p>Nulla vitae elit libero, a pharetra augue mollis interdum.</p>
+        </div>
+    </ng-template>
+<!--    <ng-template ngbSlide>-->
+<!--        <div class="picsum-img-wrapper">-->
+<!--            <img [src]="images[1]" alt="Random second slide">-->
+<!--        </div>-->
+<!--        <div class="carousel-caption">-->
+<!--            <h3>Second slide label</h3>-->
+<!--            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>-->
+<!--        </div>-->
+<!--    </ng-template>-->
+<!--    <ng-template ngbSlide>-->
+<!--        <div class="picsum-img-wrapper">-->
+<!--            <img [src]="images[2]" alt="Random third slide">-->
+<!--        </div>-->
+<!--        <div class="carousel-caption">-->
+<!--            <h3>Third slide label</h3>-->
+<!--            <p>Praesent commodo cursus magna, vel scelerisque nisl consectetur.</p>-->
+<!--        </div>-->
+<!--    </ng-template>-->
+</ngb-carousel>
+</div>

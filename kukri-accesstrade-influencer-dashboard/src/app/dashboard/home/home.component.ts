@@ -149,6 +149,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
         console.log('getNotification');
         this.notificationService.listNotifications().subscribe((res: Notification[]): void => {
             this.notifications = res;
+            console.log('this.notifications', this.notifications);
         });
     }
 }
