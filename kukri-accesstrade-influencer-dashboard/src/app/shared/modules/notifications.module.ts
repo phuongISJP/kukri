@@ -1,17 +1,20 @@
 import {NgModule} from '@angular/core';
 import {CommonModule} from '@angular/common';
 import {PipesModule} from '../../shared/modules';
-import {MatDialogModule} from '@angular/material/dialog';
+import {MAT_DIALOG_DATA, MatDialogModule, MatDialogRef} from '@angular/material/dialog';
 import {NotificationComponent} from '../components';
 import {NotificationService} from '../services';
 import {NgbCarouselModule} from '@ng-bootstrap/ng-bootstrap';
+import {SafeHtmlPipe} from '../pipes';
 
 @NgModule({
     imports: [CommonModule, PipesModule, MatDialogModule, NgbCarouselModule],
     providers: [
-        NotificationService
+        NotificationService,
+        { provide: MatDialogRef, useValue: {}},
+        { provide: MAT_DIALOG_DATA, useValue: {} },
     ],
-    declarations: [NotificationComponent],
+    declarations: [NotificationComponent, SafeHtmlPipe],
     exports: [NotificationComponent],
     entryComponents: [NotificationComponent]
 })

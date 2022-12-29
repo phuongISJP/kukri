@@ -13,6 +13,7 @@ import { SearchModule } from './search/search.module';
 import { BrandModule } from './brand/brand.module';
 import { AccountModule } from './account/account.module';
 import { OnboardingQuestionModule } from './onboarding-question/onboarding-question.module';
+import {MatDialogModule} from '@angular/material/dialog';
 
 @NgModule( {
     imports: [
@@ -27,7 +28,7 @@ import { OnboardingQuestionModule } from './onboarding-question/onboarding-quest
         BrandModule,
         AccountModule,
         OnboardingQuestionModule,
-        NotificationsModule
+        MatDialogModule,
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]

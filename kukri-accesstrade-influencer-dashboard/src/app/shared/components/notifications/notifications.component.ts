@@ -8,6 +8,7 @@ import {
 import {
     notificationStyle, localStorageName
 } from '../../constants';
+import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 
 @Component({
     selector: 'app-notifications',
@@ -25,8 +26,11 @@ export class NotificationComponent {
     dataInterval: any;
     images = [944, 1011, 984].map((n) => `https://picsum.photos/id/${n}/900/500`);
 
-    constructor(private notificationService: NotificationService) {
-        console.log('NotificationComponent', this.notifications);
+    constructor(
+        private localStorageService: LocalStorageService,
+        public dialogRef: MatDialogRef<NotificationComponent>,
+        @Inject(MAT_DIALOG_DATA) public data: Notification[],
+        private notificationService: NotificationService) {
     }
     closeNotifications() {
         this.viewedNotificationIds = this.createViewedNotificationIds();
@@ -37,14 +41,19 @@ export class NotificationComponent {
         } else {
             this.onCloseNotifications.emit(true);
         }
-
     }
-
     createViewedNotificationIds() {
         return this.notifications.filter(notification => {
             return !notification.isViewed && notification.style === notificationStyle.popup_onece;
         }).map(notification => {
             return notification.id;
         });
+    }
+    onNoClick() {
+        this.dialogRef.close();
+    }
+
+    ngOnInit() {
+        console.log('NotificationComponent', this.data);
     }
 }

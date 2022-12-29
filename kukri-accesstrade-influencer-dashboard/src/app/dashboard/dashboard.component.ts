@@ -1,10 +1,12 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
-import { Router } from '@angular/router';
-import { forkJoin } from 'rxjs/observable/forkJoin';
-import { BaseComponent } from '../shared/components';
-import { chatWidgetScriptId, countryCodes, localStorageName, OnboardingQuestionProgresses, siteStatus } from '../shared/constants';
-import { Site } from '../shared/models';
-import { LocalStorageService, PublisherAccountService, SiteService } from '../shared/services';
+import {ChangeDetectorRef, Component, OnInit, Renderer2} from '@angular/core';
+import {Router} from '@angular/router';
+import {forkJoin} from 'rxjs/observable/forkJoin';
+import {BaseComponent, NotificationComponent} from '../shared/components';
+import {chatWidgetScriptId, countryCodes, localStorageName, OnboardingQuestionProgresses, siteStatus} from '../shared/constants';
+import {Site} from '../shared/models';
+import {LocalStorageService, NotificationService, PublisherAccountService, SiteService} from '../shared/services';
+import {Notification} from '../shared/models/notification.model';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
     selector: 'app-dashboard',
@@ -13,57 +15,63 @@ import { LocalStorageService, PublisherAccountService, SiteService } from '../sh
 
 export class DashboardComponent extends BaseComponent implements OnInit {
     isCurrentSiteLoaded: boolean = false;
+    notifications: Notification[];
+
     constructor(private siteService: SiteService,
-        private publisherAccountService: PublisherAccountService,
-        private router: Router,
-        private localStorageService: LocalStorageService,
-        private renderer2: Renderer2 ) {
+                private publisherAccountService: PublisherAccountService,
+                private router: Router,
+                private localStorageService: LocalStorageService,
+                private renderer2: Renderer2,
+                private notificationService: NotificationService,
+                public dialog: MatDialog,
+    ) {
         super();
     }
 
     ngOnInit() {
         this.checkOnboardingQuestionProgress();
         this.insertChatWidget();
+        this.openNotificationDialog();
     }
 
     checkOnboardingQuestionProgress() {
         this.showLoader();
-        forkJoin( [
+        forkJoin([
             this.siteService.listSites(),
             this.publisherAccountService.getOnboardingQuestionProgress()
-        ] ).subscribe(
-            ( [ sites, onboardingQuestionProgress ] ) => {
-                const approvedSite: Site = sites.find( site => site.status == siteStatus.approved );
+        ]).subscribe(
+            ([sites, onboardingQuestionProgress]) => {
+                const approvedSite: Site = sites.find(site => site.status == siteStatus.approved);
                 this.isCurrentSiteLoaded = true;
-                if ( this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn ) ) {
+                if (this.localStorageService.getBooleanItem(localStorageName.isSingleSignOn)) {
                     onboardingQuestionProgress = OnboardingQuestionProgresses.FINISH;
                 } else {
                     this.saveSingleSignOn();
                 }
-                switch ( onboardingQuestionProgress ) {
+                switch (onboardingQuestionProgress) {
                     case OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT: {
-                        if ( approvedSite ) {
-                            this.router.navigate( ['/dashboard/onboarding-question/first-question/edit-account', approvedSite.id] );
+                        if (approvedSite) {
+                            this.router.navigate(['/dashboard/onboarding-question/first-question/edit-account', approvedSite.id]);
                         } else {
-                            this.router.navigate( ['/dashboard/onboarding-question/first-question/add-account'] );
+                            this.router.navigate(['/dashboard/onboarding-question/first-question/add-account']);
                         }
                         break;
                     }
                     case OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE: {
-                        this.router.navigate( ['/dashboard/onboarding-question/second-question'] );
+                        this.router.navigate(['/dashboard/onboarding-question/second-question']);
                         break;
                     }
                     case OnboardingQuestionProgresses.CONTACT_INFO: {
-                        this.router.navigate( ['/dashboard/onboarding-question/third-question'] );
+                        this.router.navigate(['/dashboard/onboarding-question/third-question']);
                         break;
                     }
                     default: {
-                        this.setCurrentSite( approvedSite );
+                        this.setCurrentSite(approvedSite);
                         break;
                     }
                 }
                 this.hideLoader();
-            } );
+            });
     }
 
     setCurrentSite(approvedSite: Site) {
@@ -71,21 +79,45 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     }
 
     saveSingleSignOn() {
-        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
+        this.localStorageService.setBooleanItem(localStorageName.isSingleSignOn, false);
     }
 
-    insertChatWidget(){
-        const countryCode = this.localStorageService.getStringItem( localStorageName.countryCode );
-        if(countryCode == countryCodes.indonesia){
-            const s = document.createElement( 'script' );
+    insertChatWidget() {
+        const countryCode = this.localStorageService.getStringItem(localStorageName.countryCode);
+        if (countryCode === countryCodes.indonesia) {
+            const s = document.createElement('script');
             const scriptId = chatWidgetScriptId;
-            s.src = 'https://cdn.bitrix24.com/b11459819/crm/site_button/loader_6_1dpk8s.js' +'?'+(Date.now()/60000|0);
+            s.src = 'https://cdn.bitrix24.com/b11459819/crm/site_button/loader_6_1dpk8s.js' + '?' + (Date.now() / 60000 | 0);
             s.async = true;
             s.id = scriptId;
-            const oldScript = document.getElementById( scriptId );
-            if ( !oldScript ) {
+            const oldScript = document.getElementById(scriptId);
+            if (!oldScript) {
                 this.renderer2.appendChild(document.body, s);
             }
         }
+    }
+
+    getNotification() {
+        this.notificationService.listNotifications().subscribe({
+            next: (res) => {
+                this.notifications = res;
+            }
+        });
+    }
+    openNotificationDialog(notifications?: Notification[]) {
+        this.notificationService.listNotifications().subscribe(
+            (res) => {
+                const dialogRef = this.dialog.open(NotificationComponent, {
+                    disableClose: false,
+                    width: '500px',
+                    maxHeight: '500px',
+                    data: res
+                });
+
+                dialogRef.afterClosed().subscribe(result => {
+                    console.log('The dialog was closed');
+                });
+            }
+        );
     }
 }

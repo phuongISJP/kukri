@@ -7,3 +7,4 @@ export * from './date-month-day.pipe';
 export * from './unescape.pipe';
 export * from './reward-boundary.pipe';
 export * from './rewards.pipe';
+export * from './safe-html.pipe';

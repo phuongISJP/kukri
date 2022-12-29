@@ -54,7 +54,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     keyword = '';
     inpageLink = '';
     hasPageLink = false;
-    notifications: Notification[];
+
 
     constructor(private router: Router,
                 private publisherAccountService: PublisherAccountService,
@@ -64,14 +64,12 @@ export class HomeComponent extends BaseComponent implements OnInit {
                 private momentService: MomentService,
                 private campaignService: CampaignService,
                 private siteService: SiteService,
-                private notificationService: NotificationService,
                 private dialog: MatDialog) {
         super();
     }
 
     ngOnInit() {
         this.handleHomeComponent();
-        this.getNotification();
     }
 
     public openSearch() {
@@ -143,13 +141,5 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.getSummaryReport();
         this.getCategoryCampaigns();
         this.hasPageLink = env.allowAccessInpageLinks[this.countryCode];
-    }
-
-    getNotification() {
-        console.log('getNotification');
-        this.notificationService.listNotifications().subscribe((res: Notification[]): void => {
-            this.notifications = res;
-            console.log('this.notifications', this.notifications);
-        });
     }
 }
