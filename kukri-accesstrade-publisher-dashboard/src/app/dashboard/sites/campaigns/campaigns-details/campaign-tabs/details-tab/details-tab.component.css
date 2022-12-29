@@ -257,6 +257,13 @@ u {
     list-style-type: none;
 }
 
+:host >>> pre {
+    white-space: -moz-pre-wrap;
+    white-space: -pre-wrap;
+    white-space: -o-pre-wrap;
+    white-space: pre-wrap;
+}
+
 @media screen and (max-width: 768px) {
     .campaign-details {
         display: block;
