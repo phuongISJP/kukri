@@ -31,7 +31,8 @@ class MockActivatedRoute {
 };
 
 class MockCampaignService {
-    getCampaignDetails( siteId: number, campaignId: number ): Observable<any> { return null };
+    getCampaignDetails( siteId: number, campaignId: number ): Observable<any> { return null; }
+    getInfluencerCampaignDescription( campaignId: number ): Observable<any> {return null; }
 };
 
 class MockSiteService {
@@ -138,7 +139,8 @@ describe('CampaignDetailsComponent', () => {
             spyOn( underTest, 'hideLoader' ).and.stub();
             spyOn( underTest, 'countCategoryRewards' ).and.stub();
             spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
-            
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of('') );
+
             // when
             underTest.findCampaignDetails();
     
@@ -169,7 +171,8 @@ describe('CampaignDetailsComponent', () => {
             spyOn( underTest, 'hideLoader' ).and.stub();
             spyOn( underTest, 'navigatePageNotFound' ).and.stub();
             spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
-            
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of('') );
+
             // when
             underTest.findCampaignDetails();
     
@@ -191,6 +194,7 @@ describe('CampaignDetailsComponent', () => {
         it( 'Method findCampaignDetails SHOULD call hideLoader and navigatePageNotFound WHEN getCampaignDetails failed', () => {
             // given
             spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throwError("") );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of('description') );
             spyOn( underTest, 'localizeConversionWindow' ).and.stub();
             spyOn( underTest, 'getDisplayLanguageValue' ).and.stub;
             spyOn( underTest, 'setCurrency' ).and.stub();
@@ -211,6 +215,64 @@ describe('CampaignDetailsComponent', () => {
             expect( underTest.countCategoryRewards).not.toHaveBeenCalled();
             expect( underTest.hideLoader ).toHaveBeenCalled();
             expect( underTest.navigatePageNotFound ).toHaveBeenCalled();
+        });
+
+        it( 'Method findCampaignDetails SHOULD set influencer description WHEN getInfluencerCampaignDescription not empty', () => {
+            // given
+            const expected = 'description';
+            const initCampaignDetail = initCampaignDetails();
+            initCampaignDetail.campaignStatus = campaignStatus.running;
+            initCampaignDetail.validationTermLocal = 'term local';
+            initCampaignDetail.requiredActionLocal = 'action local';
+            initCampaignDetail.rejectConditionLocal = 'condition local';
+
+            spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( 'id' );
+            spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'ID' );
+            spyOn( underTest, 'localizeConversionWindow' ).and.stub();
+            spyOn( underTest, 'setCurrency' ).and.stub();
+            spyOn( underTest, 'setCategories' ).and.stub();
+            spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
+            spyOn( underTest, 'countCategoryRewards' ).and.stub();
+            spyOn( underTest, 'hideLoader' ).and.stub();
+            spyOn( underTest, 'navigatePageNotFound' ).and.stub();
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( initCampaignDetail ) );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of(expected) );
+
+            // when
+            underTest.findCampaignDetails();
+
+            // then
+            console.log(underTest.campaign);
+            expect( underTest.campaign.displayDescription ).toEqual( expected );
+        });
+
+        it( 'Method findCampaignDetails SHOULD set publisher description WHEN getInfluencerCampaignDescription is empty', () => {
+            // given
+            const expected = '';
+            const initCampaignDetail = initCampaignDetails();
+            initCampaignDetail.campaignStatus = campaignStatus.running;
+            initCampaignDetail.validationTermLocal = 'term local';
+            initCampaignDetail.requiredActionLocal = 'action local';
+            initCampaignDetail.rejectConditionLocal = 'condition local';
+
+            spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( 'id' );
+            spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( 'ID' );
+            spyOn( underTest, 'localizeConversionWindow' ).and.stub();
+            spyOn( underTest, 'setCurrency' ).and.stub();
+            spyOn( underTest, 'setCategories' ).and.stub();
+            spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
+            spyOn( underTest, 'countCategoryRewards' ).and.stub();
+            spyOn( underTest, 'hideLoader' ).and.stub();
+            spyOn( underTest, 'navigatePageNotFound' ).and.stub();
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( initCampaignDetail ) );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of(expected) );
+
+            // when
+            underTest.findCampaignDetails();
+
+            // then
+            console.log(underTest.campaign);
+            expect( underTest.campaign.displayDescription ).toEqual( 'TODO_EN' );
         });
 
         it( 'Method setCategories SHOULD should set correct values WHEN campaign has one main category', () => {

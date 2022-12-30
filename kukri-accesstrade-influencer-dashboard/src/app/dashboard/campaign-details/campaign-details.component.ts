@@ -1,10 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Campaign, CampaignService, campaignStatus, CountryService, Item, LocalizationService, localStorageName, LocalStorageService, PublisherAccountService, Reward, rewardType, SiteService, ThousandsSeparatorPipe } from 'src/app/shared';
+import { Campaign, CampaignService, campaignStatus, CountryService, LocalizationService, localStorageName, LocalStorageService, PublisherAccountService, Reward, rewardType, SiteService, ThousandsSeparatorPipe } from 'src/app/shared';
 import { BaseComponent } from '../../shared/components/base.component';
 import { TranslateService } from '@ngx-translate/core';
 import * as moment from 'moment';
+import {forkJoin} from 'rxjs';
 
 @Component({
   selector: 'app-campaign-details',
@@ -55,25 +56,26 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit {
   }
 
   findCampaignDetails() {
-    this.campaignService.getCampaignDetails(Number(this.siteId), this.campaignId).subscribe(
-      (campaignDetails) => {
-        this.campaign = campaignDetails;
-        this.localizeConversionWindow(this.campaign.conversionWindow);
-        this.campaign.displayDescription = this.getDisplayLanguageValue(this.campaign.description, this.campaign.englishDescription);
-        this.validationTerm = this.getDisplayLanguageValue(this.campaign.validationTermLocal, this.campaign.validationTermEnglish);
-        this.requiredAction = this.getDisplayLanguageValue(this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish);
-        this.rejectCondition = this.getDisplayLanguageValue(this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish);
-        this.setCurrency();
-        this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
-        this.setCategories();
-        this.updateOnLanguageChange();
-        this.countCategoryRewards();
-        this.hideLoader();
-      },
-      error => {
-        this.hideLoader();
-        this.navigatePageNotFound();
-      });
+    forkJoin([this.campaignService.getCampaignDetails(Number(this.siteId), this.campaignId),
+      this.campaignService.getInfluencerCampaignDescription(this.campaignId)]).subscribe(
+        ([campaignDetail, influencerCampaignDescription]) => {
+          this.campaign = campaignDetail;
+          this.localizeConversionWindow(this.campaign.conversionWindow);
+          this.campaign.displayDescription = this.getCampaignDescription(influencerCampaignDescription);
+          this.validationTerm = this.getDisplayLanguageValue(this.campaign.validationTermLocal, this.campaign.validationTermEnglish);
+          this.requiredAction = this.getDisplayLanguageValue(this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish);
+          this.rejectCondition = this.getDisplayLanguageValue(this.campaign.rejectConditionLocal, this.campaign.rejectConditionEnglish);
+          this.setCurrency();
+          this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
+          this.setCategories();
+          this.updateOnLanguageChange();
+          this.countCategoryRewards();
+          this.hideLoader();
+        },
+        error => {
+          this.hideLoader();
+          this.navigatePageNotFound();
+        });
   }
 
   navigatePageNotFound() {
@@ -157,5 +159,12 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit {
       return `${name}(${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`
     }
     return `${name}(${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
+  }
+
+  getCampaignDescription(influencerCampaignDescription: string) {
+    if (influencerCampaignDescription) {
+      return influencerCampaignDescription;
+    }
+    return this.getDisplayLanguageValue(this.campaign.description, this.campaign.englishDescription);
   }
 }

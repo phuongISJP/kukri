@@ -263,3 +263,16 @@
 .unstyled {
     list-style-type: none;
 }
+
+:host >>> .ql-editor {
+    overflow-y: hidden;
+    padding: inherit;
+    line-height: inherit;
+}
+
+:host >>> pre {
+    white-space: -moz-pre-wrap;
+    white-space: -pre-wrap;
+    white-space: -o-pre-wrap;
+    white-space: pre-wrap;
+}
