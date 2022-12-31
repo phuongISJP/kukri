@@ -13,35 +13,29 @@ import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 @Component({
     selector: 'app-notifications',
     templateUrl: 'notifications.component.html',
-    styleUrls: ['./notifications.component.css'],
+    styleUrls: ['./notifications.component.scss'],
     providers: [NotificationService, LocalStorageService]
 })
 
 export class NotificationComponent {
-    @Output() onCloseNotifications = new EventEmitter<any>();
-    @Input() notifications: Notification[];
-    @Input() selectedNotification = 0;
     viewedNotificationIds: number[];
     activePopupNotificationId: number;
-    dataInterval: any;
-    images = [944, 1011, 984].map((n) => `https://picsum.photos/id/${n}/900/500`);
+    notifications: Notification[];
 
     constructor(
         private localStorageService: LocalStorageService,
         public dialogRef: MatDialogRef<NotificationComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: Notification[],
+        @Inject(MAT_DIALOG_DATA) public data: any,
         private notificationService: NotificationService) {
+        this.notifications = this.data;
     }
-    closeNotifications() {
-        this.viewedNotificationIds = this.createViewedNotificationIds();
-        if (this.viewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
-                this.onCloseNotifications.emit(true);
-            });
-        } else {
-            this.onCloseNotifications.emit(true);
-        }
+
+    viewedKey = 'viewedNotifications';
+    
+    storageViewed() {
+        this.localStorageService.setItem(this.viewedKey, this.createViewedNotificationIds());
     }
+
     createViewedNotificationIds() {
         return this.notifications.filter(notification => {
             return !notification.isViewed && notification.style === notificationStyle.popup_onece;
@@ -49,11 +43,19 @@ export class NotificationComponent {
             return notification.id;
         });
     }
-    onNoClick() {
-        this.dialogRef.close();
+
+    onClose() {
+        this.viewedNotificationIds = this.createViewedNotificationIds();
+        console.log('viewedNotificationIds', this.viewedNotificationIds);
+        if ( this.viewedNotificationIds.length > 0 ) {
+            this.notificationService.insertViewedNotifications( this.viewedNotificationIds ).subscribe( res => {
+                this.storageViewed();
+            } )
+        } else {
+            this.storageViewed();
+        }
+        this.dialogRef.close(this.viewedNotificationIds);
     }
 
-    ngOnInit() {
-        console.log('NotificationComponent', this.data);
-    }
+    ngOnInit() {}
 }

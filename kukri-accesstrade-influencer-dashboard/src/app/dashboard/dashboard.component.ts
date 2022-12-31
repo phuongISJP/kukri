@@ -2,7 +2,10 @@ import {ChangeDetectorRef, Component, OnInit, Renderer2} from '@angular/core';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {BaseComponent, NotificationComponent} from '../shared/components';
-import {chatWidgetScriptId, countryCodes, localStorageName, OnboardingQuestionProgresses, siteStatus} from '../shared/constants';
+import {
+    chatWidgetScriptId, countryCodes, localStorageName, notificationStyle,
+    notificationType, OnboardingQuestionProgresses, siteStatus
+} from '../shared/constants';
 import {Site} from '../shared/models';
 import {LocalStorageService, NotificationService, PublisherAccountService, SiteService} from '../shared/services';
 import {Notification} from '../shared/models/notification.model';
@@ -16,6 +19,10 @@ import {MatDialog} from '@angular/material/dialog';
 export class DashboardComponent extends BaseComponent implements OnInit {
     isCurrentSiteLoaded: boolean = false;
     notifications: Notification[];
+    popUpNotifications: Notification[];
+    notificationStyle = notificationStyle;
+    notificationType = notificationType;
+    activePopupNotificationId: number;
 
     constructor(private siteService: SiteService,
                 private publisherAccountService: PublisherAccountService,
@@ -104,19 +111,29 @@ export class DashboardComponent extends BaseComponent implements OnInit {
             }
         });
     }
+    
     openNotificationDialog(notifications?: Notification[]) {
         this.notificationService.listNotifications().subscribe(
             (res) => {
-                const dialogRef = this.dialog.open(NotificationComponent, {
-                    disableClose: false,
-                    width: '500px',
-                    maxHeight: '500px',
-                    data: res
-                });
+                if (res.length > 0) {
+                    this.popUpNotifications = res.filter(notification => {
+                        return ((notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece)
+                                && !notification.isViewed) ||
+                            ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
+                                && this.localStorageService.getBooleanItem(localStorageName.isReloaded));
+                    });
+                    if (this.popUpNotifications.length > 0) {
+                        this.activePopupNotificationId = this.popUpNotifications[0].id;
 
-                dialogRef.afterClosed().subscribe(result => {
-                    console.log('The dialog was closed');
-                });
+                        const dialogRef = this.dialog.open(NotificationComponent, {
+                            width: '600px',
+                            data : this.popUpNotifications
+                        });
+                        dialogRef.afterClosed().subscribe(result => {
+                            console.log('The dialog was closed',  result);
+                        });
+                    }
+                }
             }
         );
     }
