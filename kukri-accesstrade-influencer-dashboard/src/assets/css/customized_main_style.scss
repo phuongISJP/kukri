@@ -181,3 +181,34 @@ span#cat-dropdown {
 .referral-link.form-control {
   padding-left: 2em !important;
 }
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+//toast message global;
+@mixin toast-style($color, $bgColor, $borderColor) {
+  background-color: $bgColor;
+  border-color: $borderColor;
+  color: $color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 235px;
+  height: 40px;
+  border-radius: 2px;
+  margin: 15px auto;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.5px;
+}
+.toast-success.alert-success {
+  @include toast-style(#066B54, #B9F1E4, #B0EFDB);
+}
+.toast-error.alert-danger {
+  @include toast-style(#721c24, #f8d7da, #FFC4C8);
+  background-image: none;
+}

@@ -8,3 +8,8 @@ export * from './unescape.pipe';
 export * from './reward-boundary.pipe';
 export * from './rewards.pipe';
 export * from './safe-html.pipe';
+
+export * from './empty-val-to-dash.pipe';
+export * from './item-names.pipe';
+export * from './category-rewards.pipe';
+export * from './sanitize-html.pipe';

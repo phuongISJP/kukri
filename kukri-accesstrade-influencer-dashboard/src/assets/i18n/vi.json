@@ -1,5 +1,4 @@
 {
-	"REWARD": "Hoa hồng",
 	"PRICE": "Giá",
 	"back to home": "Trang chủ",
   	"Payment": "Thanh toán",
@@ -98,5 +97,30 @@
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "Sao chép invitation link",
 	"Show more" : "Xem thêm",
-	"Show less" : "Thu gọn"
+	"Show less" : "Thu gọn",
+
+	"__AFFILIATE_LINK__": "affiliate-link.component.html",
+	"copyLinkSuccess": "Đã sao chép link",
+	"copyLinkFail": "Sao chép link thất bại",
+	"loadingAffiliateLinksFailed": "Tải Affiliate Link thất bại",
+	"Get Affiliate Link": "Lấy Affiliate Link",
+	"No Affiliate Links Available" : "No Affiliate Links Available",
+
+	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
+	"Campaign Detail": "Campaign Detail",
+	"Details": "Details",
+	"Show More":"Xem thêm",
+	"CONVERSION":"CONVERSION",
+	"Conversion Window":"Khung thời gian",
+  	"Validation Term":"Xác nhận điều khoản",
+  	"Required Action":"Hành động cần thiết",
+  	"Reject Condition":"Điều kiện từ chối",
+  	"conversionWindow {}":"{{duration}} {{units}} sau khi liên kết affiliate",
+  	"day(s)":"ngày",
+  	"hour(s)":"giờ",
+  	"minute(s)":"phút",
+	"Period": "Giai đoạn",
+	"Type": "Loại",
+	"Categories": "Danh mục",
+	"REWARD": "Hoa hồng"
 }

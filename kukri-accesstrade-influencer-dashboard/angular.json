@@ -36,9 +36,11 @@
               "src/assets/css/bootstrap.min.css",
               "src/assets/css/font-awesome-ie7.min.css",
               "src/assets/css/font-awesome.min.css",
+              "node_modules/ionicons/scss/ionicons.scss",
               "src/assets/css/slick.min.css",
               "src/assets/css/lobibox.min.css",
               "src/assets/css/ion.rangeSlider.min.css",
+              "node_modules/ngx-toastr/toastr.css",
               "src/assets/css/main_style.css",
               "src/assets/css/customized_main_style.scss"
             ],

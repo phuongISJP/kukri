@@ -9,3 +9,4 @@ export * from './alert/alert.component';
 export * from './popup/popup.component';
 export * from './social-media-selector/social-media-selector.component';
 export * from './notifications/notifications.component';
+export * from './affiliate-links-panel/affiliate-links-panel.component';

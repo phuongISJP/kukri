@@ -34,10 +34,10 @@ export module env {
         'VN' : false
     }
     export const publisherDashboardUrls = {
-        ID: 'http://localhost:5200',
-        MY: 'http://localhost:5200',
-        SG: 'http://localhost:5200',
-        TH: 'http://localhost:5200',
-        VN: 'http://localhost:5200'
+        ID : 'http://localhost:5200',
+        MY : 'http://localhost:5200',
+        SG : 'http://localhost:5200',
+        TH : 'http://localhost:5200',
+        VN : 'http://localhost:5200'
     };
 }

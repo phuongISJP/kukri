@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
+import { forkJoin } from 'rxjs';
 import { LocalizationService, Site, SiteService, totalFollowerLevels } from 'src/app/shared';
 import { PopupConfiguration } from 'src/app/shared/models/popup';
 
@@ -23,6 +24,7 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
   isDeletionFailed: boolean = false;
   totalFollowers: string = "";
   currentSiteId: number;
+  isShowDeleteButton: boolean = false;
 
   constructor(private router: Router,
     private siteService: SiteService,
@@ -36,7 +38,13 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
   }
 
   findSite() {
-    this.siteService.getSite(this.currentSiteId).subscribe(site => {
+    forkJoin([
+      this.siteService.listSites(),
+      this.siteService.getSite(this.currentSiteId)
+    ]).subscribe(([sites, site]) => {
+      if (sites.length > 1) {
+        this.isShowDeleteButton = true;
+      }
       this.site = site;
       this.totalFollowers = this.findTotalFollowerLevelRank();
       this.site.categories = this.site.categories.sort((category1, category2) => {
@@ -68,11 +76,11 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
     this.deleteAccountPopupConfiguration.actionCancellationButtonName = "Cancel";
     this.deleteAccountPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
     this.deleteAccountPopupConfiguration.isActionConfirmationButtonLeft = false;
-    let message: {[key:string] : string } = {};
+    let message: { [key: string]: string } = {};
     message[localizationDeleteSiteName] = this.site.name;
     message[localizationDeleteSiteUrl] = this.site.url;
     this.localizationService.localizeWithParameters(localizationStringDeleteSite, message).subscribe(
-      (localizedString: string) => {this.deleteAccountPopupConfiguration.messageWithInnerHtml = localizedString;}
+      (localizedString: string) => { this.deleteAccountPopupConfiguration.messageWithInnerHtml = localizedString; }
     );
   }
 
@@ -113,7 +121,7 @@ export class SocialMediaAccountDetailsComponent implements OnInit {
   cancelDeletion() {
     this.showDeleteAccountPopup = false;
   }
-  back(){
+  back() {
     this.router.navigate([this.backHref]);
   }
 }

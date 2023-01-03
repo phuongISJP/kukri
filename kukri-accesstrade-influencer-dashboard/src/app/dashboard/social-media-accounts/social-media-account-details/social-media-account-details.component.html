@@ -6,7 +6,7 @@
             <h5 class="w-100 ellipsis" [ngClass]="page === 'add' || page ==='edit' ? 'text-center' : ''">
                 {{titlePage | translate}}
             </h5>
-            <a *ngIf="page === 'details'" (click)="delete()" class="ml-auto mr-3"
+            <a *ngIf="page === 'details' && isShowDeleteButton" (click)="delete()" class="ml-auto mr-3"
                 style="color:#EF6507; font-family: 'Lato';"> {{ "Delete" | translate }}</a>
         </div>
     </div>

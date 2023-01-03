@@ -189,23 +189,33 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
 
     getAffiliationLinks( campaignId: number, campaignName :string ) {
         this.isLoading = true;
-        forkJoin( [this.creativeService.getQuickLink( this.siteId, campaignId ),
-        this.creativeService.listTextLinks( this.siteId, campaignId )] ).subscribe(
-            data => {
-                this.quickLink = data[0];
-                this.textLinks = data[1];
-                this.campaignId = campaignId;
-                this.campaignName = campaignName;
-                this.isVisibleAffiliationLinkUrls = true;
-                this.isLoading = false;
-            }, error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
+        this.campaignId = campaignId;
+        this.campaignName = campaignName;
+        this.creativeService.getQuickLink( this.siteId, campaignId )
+        .subscribe(( quickLink: QuickLink ) => {
+            this.quickLink = quickLink;
+            this.isVisibleAffiliationLinkUrls = true;
+            this.getTextLinks(campaignId);
+        }, error => {
+            this.getTextLinks(campaignId);
+        });
+    }
+
+    getTextLinks(campaignId: number) {
+        this.creativeService.listTextLinks( this.siteId, campaignId )
+        .subscribe(( textLinks: TextLink[] ) => {
+            this.textLinks = textLinks;
+            this.isVisibleAffiliationLinkUrls = true;
+            this.isLoading = false;
+        }, error => {
+            this.isFailed = true;
+            this.isLoading = false;
+        });
     }
 
     closeAffiliationLikUrls() {
+        this.textLinks = undefined;
+        this.quickLink = undefined;
         this.isVisibleAffiliationLinkUrls = false;
     }
 

@@ -12,6 +12,7 @@ import { BrandRoutes } from './brand/brand.routes';
 import { AccountRoutes } from './account/account.routes';
 import { OnboardingQuestionRoutes } from './onboarding-question/onboarding-question.routes';
 import {NotificationComponent} from '../shared';
+import { CampaignDetailsRoutes } from './campaign-details/campaign-details.routes';
 
 export const DashboardRoutes: Route[] = [
     {
@@ -27,14 +28,11 @@ export const DashboardRoutes: Route[] = [
             ...BrandRoutes,
             ...AccountRoutes,
             ...OnboardingQuestionRoutes,
+            ...CampaignDetailsRoutes,
             {
                 path: 'tbd',
                 component: ToBeDoneComponent
             },
-            {
-                path: 'notifications',
-                component: NotificationComponent,
-            }
         ],
         canActivate: [GuardService]
     }

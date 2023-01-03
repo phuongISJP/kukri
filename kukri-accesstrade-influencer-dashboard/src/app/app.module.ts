@@ -37,18 +37,20 @@ import {
     StringService,
     CategoryService
 } from './shared/services';
-import {SignInModule} from './sign-in/sign-in.module';
 import {MatDialogModule} from '@angular/material/dialog';
+import { SignInModule } from './sign-in/sign-in.module';
+import { ToastrModule } from 'ngx-toastr';
 
 @NgModule({
     imports: [
-        HttpClientModule,
         BrowserModule,
+        HttpClientModule,
         BrowserAnimationsModule,
         RouterModule.forRoot(routes, {useHash: true}),
         DashboardModule,
         SignInModule,
         UserRedirectionModule,
+        ToastrModule.forRoot(),
         TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,

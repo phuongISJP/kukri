@@ -14,6 +14,7 @@ import { BrandModule } from './brand/brand.module';
 import { AccountModule } from './account/account.module';
 import { OnboardingQuestionModule } from './onboarding-question/onboarding-question.module';
 import {MatDialogModule} from '@angular/material/dialog';
+import { CampaignDetailsModule } from './campaign-details/campaign-details.module';
 
 @NgModule( {
     imports: [
@@ -29,6 +30,8 @@ import {MatDialogModule} from '@angular/material/dialog';
         AccountModule,
         OnboardingQuestionModule,
         MatDialogModule,
+        OnboardingQuestionModule,
+        CampaignDetailsModule
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]

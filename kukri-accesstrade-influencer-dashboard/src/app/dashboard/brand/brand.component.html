@@ -38,11 +38,9 @@
         <div class="modal-content border-0 rounded-0">
             <div class="modal-header align-items-center border-bottom-0 py-0 px-2 px-md-3">
                 <div class="inner w-100 align-items-center d-flex">
-
                     <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
                         <i class="fa fa-arrow-left"></i>
                     </span>
-
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
                             <div class="search-side w-100 align-items-center px-3 d-flex">
@@ -60,11 +58,13 @@
 </div>
 <div class="main-content" role="main">
     <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
-        <section class="brand-cont pt-6">
-            <div class="header text-center relative mb-3">
-                <div class="imgCont py-1 px-2 d-inline-block">
+        <section class="brand-cont pt-4em">
+            <div class="header">
+                <div class="left-content brand-img">
                     <img src="{{currentBrandImageUrl}}" alt="">
-                    <small class="text-transparent">... products</small>
+                </div>
+                <div class="right-content">
+                    <a href="javascript:void(0)" (click)="getAffiliationLinks()">{{'Get Affiliate Links' | translate}}</a> | <a routerLink="/dashboard/{{currentBrandId}}/campaign-details"><span class="text-orangered">{{"Details" | translate}}</span></a>
                 </div>
             </div>
             <div class="row mxm-2" *ngIf="creatives">
@@ -81,3 +81,4 @@
         </section>
     </div>
 </div>
+<affiliate-links-panel  *ngIf="isShowPanel" [siteId]="siteId" [campaignId]="brandId" (onClose)="closePanel($event)"></affiliate-links-panel>

@@ -4,3 +4,5 @@ export * from './multi-checkbox.module';
 export * from './alert.module';
 export * from './popup.module';
 export * from './notifications.module';
+
+export * from './affiliate-links-panel.module'

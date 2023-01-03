@@ -31,17 +31,24 @@ export class AffiliateLinkTabComponent implements OnInit {
         this.isLoading = true;
         this.siteId = this.siteService.getCurrentSiteId();
         this.campaignId = this.campaign.id;
-        forkJoin( [this.creativeService.getQuickLink( this.siteId, this.campaignId ),
-        this.creativeService.listTextLinks( this.siteId, this.campaignId )] ).subscribe(
-            data => {
-                this.quickLink = data[0];
-                this.textLinks = data[1];
+        this.creativeService.getQuickLink( this.siteId, this.campaignId )
+        .subscribe(( quickLink: QuickLink ) => {
+            this.quickLink = quickLink;
+            this.getTextLinks();
+        }, error => {
+            this.getTextLinks();
+        });
+    }
+
+    getTextLinks() {
+        this.creativeService.listTextLinks( this.siteId, this.campaignId )
+            .subscribe(( textLinks: TextLink[] ) => {
+                this.textLinks = textLinks;
                 this.isLoading = false;
             }, error => {
                 this.isFailed = true;
                 this.isLoading = false;
-            }
-            );
+            });
     }
 
     showDetails( creativeType: number, creative: any, isQuickLink: boolean ) {
