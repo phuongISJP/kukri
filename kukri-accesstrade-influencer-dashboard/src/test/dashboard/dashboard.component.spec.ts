@@ -5,7 +5,8 @@ import { Observable } from "rxjs/Observable";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
 import { localStorageName, OnboardingQuestionProgresses, socialMediaType } from "../../app/shared/constants";
 import { Site } from "../../app/shared/models";
-import { LocalStorageService, PublisherAccountService, SiteService } from "../../app/shared/services";
+import { LocalStorageService, PublisherAccountService, SiteService, NotificationService } from "../../app/shared/services";
+import {MatDialog} from '@angular/material/dialog';
 
 class MockRouter {
     navigate(): void { };
@@ -31,6 +32,14 @@ class MockLocalStorageService {
     setBooleanItem( key: string, value: boolean ): void { }
 }
 
+class MockNotificationService {
+
+}
+
+class MockMatDialog {
+
+}
+
 describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
 
@@ -39,7 +48,9 @@ describe('Test DashboardComponent: ', () => {
     let mockRenderer2 = new MockRenderer2();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
-    
+    const mockNotificationService: MockNotificationService = new MockNotificationService();
+    const mockMatDialog : MockMatDialog = new MockMatDialog()
+
     beforeEach(() => {
         mockRouter = {
             navigate: jasmine.createSpy('navigate')
@@ -51,14 +62,16 @@ describe('Test DashboardComponent: ', () => {
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: Router, useValue: mockRouter },
                 { provide: SiteService, useValue: mockSiteService },
-                { provide: Renderer2, useValue: mockRenderer2 }
+                { provide: Renderer2, useValue: mockRenderer2 },
+                { provide: NotificationService, useValue: mockNotificationService },
+                { provide: MatDialog, useValue: mockMatDialog },
             ]
         });
     });
 
-    beforeEach( inject( [ SiteService, PublisherAccountService, Router, LocalStorageService, Renderer2 ],
-        ( siteService: SiteService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, renderer2: Renderer2 ) => {
-            underTest = new DashboardComponent( siteService, publisherAccountService, router, localStorageService, renderer2 );
+    beforeEach( inject( [ SiteService, PublisherAccountService, Router, LocalStorageService, Renderer2, NotificationService, MatDialog ],
+        ( siteService: SiteService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, renderer2: Renderer2, notificationService : NotificationService, dialog : MatDialog ) => {
+            underTest = new DashboardComponent( siteService, publisherAccountService, router, localStorageService, renderer2, notificationService, dialog );
         }));
 
     it('Method ngOnInit SHOULD call correct methods WHEN called', () => {

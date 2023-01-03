@@ -1,4 +1,4 @@
-import {CampaignService, NotificationService, SiteService} from 'src/app/shared/services';
+import {CampaignService, SiteService} from 'src/app/shared/services';
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from '../../shared/components/base.component';
 import {
@@ -14,7 +14,6 @@ import {
     EngagementSummaryReport,
     SummaryReportConditions,
     Brand,
-    Country, Notification
 } from '../../shared/models';
 import {Router} from '@angular/router';
 import {
@@ -23,8 +22,6 @@ import {
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {initialize as initializeScript} from './home-initial-script';
 import {env} from 'src/environments/environment';
-import {MatDialog} from '@angular/material/dialog';
-import {NotificationComponent} from '../../shared';
 
 @Component({
     templateUrl: 'home.component.html',
@@ -63,8 +60,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
                 private localStorageService: LocalStorageService,
                 private momentService: MomentService,
                 private campaignService: CampaignService,
-                private siteService: SiteService,
-                private dialog: MatDialog) {
+                private siteService: SiteService) {
         super();
     }
 
