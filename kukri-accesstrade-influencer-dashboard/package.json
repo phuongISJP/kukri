@@ -37,6 +37,7 @@
     "angularx-social-login": "2.2.1",
     "animate.css": "3.7.2",
     "bootstrap": "4.6.0",
+    "bootstrap-icons": "^1.10.3",
     "bootstrap-social": "5.1.1",
     "classlist.js": "1.1.20150312",
     "core-js": "2.6.11",

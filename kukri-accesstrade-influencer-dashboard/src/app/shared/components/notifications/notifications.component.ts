@@ -32,13 +32,13 @@ export class NotificationComponent {
 
     viewedKey = 'viewedNotifications';
     
-    storageViewed() {
-        this.localStorageService.setItem(this.viewedKey, this.createViewedNotificationIds());
+    storageViewed(ids : number[]) {
+        this.localStorageService.setItem(this.viewedKey, JSON.stringify(ids));
     }
 
     createViewedNotificationIds() {
         return this.notifications.filter(notification => {
-            return !notification.isViewed && notification.style === notificationStyle.popup_onece;
+            return !notification.isViewed && ((notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece));
         }).map(notification => {
             return notification.id;
         });
@@ -47,12 +47,16 @@ export class NotificationComponent {
     onClose() {
         this.viewedNotificationIds = this.createViewedNotificationIds();
         console.log('viewedNotificationIds', this.viewedNotificationIds);
+        this.storageViewed(this.viewedNotificationIds);
         if ( this.viewedNotificationIds.length > 0 ) {
+
             this.notificationService.insertViewedNotifications( this.viewedNotificationIds ).subscribe( res => {
-                this.storageViewed();
-            } )
+            },
+                err => {
+                    alert(err.error.errorMessage);
+                })
         } else {
-            this.storageViewed();
+            this.storageViewed(this.viewedNotificationIds);
         }
         this.dialogRef.close(this.viewedNotificationIds);
     }

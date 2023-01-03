@@ -33,7 +33,8 @@ class MockLocalStorageService {
 }
 
 class MockNotificationService {
-
+    listNotifications() { };
+    insertViewedNotifications() { };
 }
 
 class MockMatDialog {
@@ -78,6 +79,7 @@ describe('Test DashboardComponent: ', () => {
         // given
         spyOn( underTest, 'checkOnboardingQuestionProgress' ).and.stub();
         spyOn( underTest, 'insertChatWidget' ).and.stub();
+        spyOn( underTest, 'openNotificationDialog' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -85,6 +87,7 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect( underTest.checkOnboardingQuestionProgress ).toHaveBeenCalled();
         expect( underTest.insertChatWidget ).toHaveBeenCalled();
+        expect( underTest.openNotificationDialog ).toHaveBeenCalled();
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to edit page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size greater than or equal to 1', () => {

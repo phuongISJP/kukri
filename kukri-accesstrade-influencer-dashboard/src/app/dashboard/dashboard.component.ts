@@ -119,12 +119,11 @@ export class DashboardComponent extends BaseComponent implements OnInit {
                     this.popUpNotifications = res.filter(notification => {
                         return ((notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece)
                                 && !notification.isViewed) ||
-                            ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
-                                && this.localStorageService.getBooleanItem(localStorageName.isReloaded));
+                            ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time));
                     });
+                    console.log(this.popUpNotifications);
                     if (this.popUpNotifications.length > 0) {
                         this.activePopupNotificationId = this.popUpNotifications[0].id;
-
                         const dialogRef = this.dialog.open(NotificationComponent, {
                             width: '600px',
                             data : this.popUpNotifications
