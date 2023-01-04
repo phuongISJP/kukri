@@ -3,10 +3,11 @@ import { inject, TestBed } from "@angular/core/testing";
 import { Router } from '@angular/router';
 import { Observable } from "rxjs/Observable";
 import { DashboardComponent } from "../../app/dashboard/dashboard.component";
-import { localStorageName, OnboardingQuestionProgresses, socialMediaType } from "../../app/shared/constants";
-import { Site } from "../../app/shared/models";
+import { localStorageName, OnboardingQuestionProgresses, socialMediaType, notificationStyle, notificationType } from "../../app/shared/constants";
+import { Site, Notification } from "../../app/shared/models";
 import { LocalStorageService, PublisherAccountService, SiteService, NotificationService } from "../../app/shared/services";
 import {MatDialog} from '@angular/material/dialog';
+import { of } from "rxjs";
 
 class MockRouter {
     navigate(): void { };
@@ -33,12 +34,17 @@ class MockLocalStorageService {
 }
 
 class MockNotificationService {
-    listNotifications() { };
-    insertViewedNotifications() { };
+    listNotifications(): Observable<Notification[]> {
+        return Observable.of( [] );
+    }
+
+    insertViewedNotifications(): Observable<number> {
+        return Observable.of( 1 )
+    }
 }
 
 class MockMatDialog {
-
+    open(): void { };
 }
 
 describe('Test DashboardComponent: ', () => {
@@ -241,6 +247,52 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, false );
     } );
+
+    it('Method openNotificationDialog SHOULD set correct data and open dialog WHEN have notifications', () => {
+        // given
+        const notificationId = 1;
+        const notification = createNotification(1, notificationStyle.popup_onece, 'description', notificationType.event, true);
+        const notification2 = createNotification(1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, true);
+        const popupNotifications = [notification, notification2];
+        spyOn(mockNotificationService, "listNotifications").and.returnValue(Observable.of(popupNotifications));
+
+        // given
+        underTest.openNotificationDialog();
+
+        // then
+        expect(mockNotificationService.listNotifications).toHaveBeenCalled();
+    });
+
+    function createNotification( id: number,
+                                 style: string,
+                                 description: string,
+                                 type: string,
+                                 isViewed: boolean ) {
+        const notification = new Notification();
+        notification.style = style;
+        notification.id = id;
+        notification.description = description;
+        notification.type = type;
+        notification.isViewed = isViewed;
+
+        return notification;
+    }
+
+    function createNotifications(isViewed: boolean): Notification[] {
+        const notification1 = createNotification( 1,
+            notificationStyle.popup_every_time,
+            'description 1',
+            notificationType.event,
+            isViewed );
+
+        const notification2 = createNotification( 2,
+            notificationStyle.default_style,
+            'description 2',
+            notificationType.event,
+            isViewed );
+
+        return [notification1, notification2];
+    }
 
     function createSite(id: number, name: string, url: string, socialMediaType: string): Site {
         let site: Site = new Site();

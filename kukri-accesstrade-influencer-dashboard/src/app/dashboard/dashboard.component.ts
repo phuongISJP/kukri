@@ -104,14 +104,6 @@ export class DashboardComponent extends BaseComponent implements OnInit {
         }
     }
 
-    getNotification() {
-        this.notificationService.listNotifications().subscribe({
-            next: (res) => {
-                this.notifications = res;
-            }
-        });
-    }
-    
     openNotificationDialog(notifications?: Notification[]) {
         this.notificationService.listNotifications().subscribe(
             (res) => {
@@ -121,19 +113,19 @@ export class DashboardComponent extends BaseComponent implements OnInit {
                                 && !notification.isViewed) ||
                             ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time));
                     });
-                    console.log(this.popUpNotifications);
                     if (this.popUpNotifications.length > 0) {
                         this.activePopupNotificationId = this.popUpNotifications[0].id;
-                        const dialogRef = this.dialog.open(NotificationComponent, {
-                            width: '600px',
-                            data : this.popUpNotifications
-                        });
-                        dialogRef.afterClosed().subscribe(result => {
-                            console.log('The dialog was closed',  result);
-                        });
+                        this.openDialog();
                     }
                 }
             }
         );
+    }
+    
+    openDialog(): void {
+        this.dialog.open(NotificationComponent, {
+            width: '600px',
+            data : this.popUpNotifications
+        });
     }
 }
