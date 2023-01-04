@@ -10,7 +10,7 @@
           <label class="creative-group-title ellipsis cursor-pointer">{{creativeGroup.name}}</label>
         </div>
         <div>
-          <label class="creative-group-description ellipsis cursor-pointer">{{creativeGroup.description}}</label>
+          <label class="creative-group-description ellipsis cursor-pointer" [innerHtml]="creativeGroup.description"></label>
         </div>
         <div class="mt20 txt-div-wrapper cursor-pointer">
           <div class="creative-group-sizes-title">
