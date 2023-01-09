@@ -292,6 +292,7 @@ describe( 'CampaignClosureComponent Test', () => {
         expect(underTest.campaignClosures).toBe(content);
         expect(underTest.campaignClosurePages).toBe(pages);
         expect(underTest.totalItems ).toBe(20);
+        expect(underTest.isCampaignClosureTableLoading ).toBeFalsy();
     } );
 
     it( 'Method requestCampaignClosureSummary SHOULD set data correctly WHEN called', () => {
@@ -546,5 +547,19 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.initCheckList ).toHaveBeenCalled();
         expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
         expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setTablePageSize SHOULD set correct data WHEN called', () => {
+        // given
+        const expected = 15;
+        spyOn( underTest, 'loadCampaignClosureDetail' ).and.stub();
+
+        // when
+        underTest.setTablePageSize( expected );
+
+        // then
+        expect( underTest.currentPageSize ).toBe( expected );
+        expect( underTest.currentPage ).toBe( 1 );
+        expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
     } );
 } );
