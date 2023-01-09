@@ -1,6 +1,6 @@
 import { CampaignClosureSummary } from './../../shared/models/campaign-closure/campaign-closure-summary.model';
 import { CampaignClosure } from './../../shared/models/campaign-closure/campaign-closure.model';
-import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES } from './../../shared/constants/campaign-closure';
+import { campaignClosureActionType, campaignClosureStatus, lastMonth, statusToChanges, MAX_RETRIES, tablePageSizes } from './../../shared/constants/campaign-closure';
 import { Component, OnInit } from '@angular/core';
 import { env } from "../../../environments/environment";
 import {
@@ -12,7 +12,6 @@ import {
     hasSearchCampaignButton,
     campaignPlaceHolder,
     campaignElementId,
-    tablePageSizes,
     apiParamValueSeparator,
     conversionPopupTitleOptions,
     conversionPopupActionsButtonClass,
@@ -93,7 +92,9 @@ export class CampaignClosureComponent implements OnInit {
     downloadFailPopupConfiguration = new PopupConfiguration();
     isSearched: boolean = false;
     emailUpdatePopupConfiguration = new PopupConfiguration();
-
+    selectedCampaignIds: string = '';
+    selectedFromMonth: string = '';
+    selectedToMonth: string = '';
     constructor(
         private countryService: CountryService,
         private momentService: MomentService,
@@ -141,8 +142,8 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     onMonthRangeSelected( momentRange: any ) {
-        this.conditions.fromMonth = this.momentService.formatMonth( momentRange.start );
-        this.conditions.toMonth = this.momentService.formatMonth( momentRange.end );
+        this.selectedFromMonth = this.momentService.formatMonth( momentRange.start );
+        this.selectedToMonth = this.momentService.formatMonth( momentRange.end );
     }
 
     initMonthRangePicker( fromMonth: string, toMonth: string ): void {
@@ -190,8 +191,8 @@ export class CampaignClosureComponent implements OnInit {
 
     changeCountry( countryCode: any ) {
         this.selectedCountryCode = countryCode;
-        const selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
-        this.conditions.selectedCampaignClosureStatus = ( !this.hasApprovedAndPendingCountry()
+        const selectedCampaignClosureStatus = this.selectedCampaignClosureStatus;
+        this.selectedCampaignClosureStatus = ( !this.hasApprovedAndPendingCountry()
             && selectedCampaignClosureStatus === campaignClosureStatus.approvedAndPendingForMerchantPayment )
             ? campaignClosureStatus.validating : selectedCampaignClosureStatus;
     }
@@ -219,10 +220,7 @@ export class CampaignClosureComponent implements OnInit {
     search() {
         this.isSearched = true;
         this.setStatusToChange();
-        this.initCheckList();
-        this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
-        this.conditions.countryCode = this.selectedCountryCode;
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+        this.prepareCampaignClosureConditions();
         this.isCampaignClosureSummaryLoading = true;
         this.loadCampaignClosureDetail();
         this.requestCampaignClosureSummary();
@@ -230,10 +228,9 @@ export class CampaignClosureComponent implements OnInit {
 
     searchBy(campaignId: number) {
         this.setStatusToChange();
-        this.initCheckList();
-        this.selectedCampaignClosureStatus = this.conditions.selectedCampaignClosureStatus;
-        this.conditions.countryCode = this.selectedCountryCode;
+        this.prepareCampaignClosureConditions();
         this.conditions.campaignIds = campaignId.toString();
+        this.selectedCampaignIds = campaignId.toString();
         this.isCampaignClosureSummaryLoading = true;
         this.requestCampaignClosureSummary();
         this.loadCampaignClosureDetail();
@@ -246,6 +243,7 @@ export class CampaignClosureComponent implements OnInit {
             this.campaignClosurePages = campaignClosure.pages;
             this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
             this.isCampaignClosureTableLoading = false;
+            this.initCheckList();
         });
     }
 
@@ -356,7 +354,7 @@ export class CampaignClosureComponent implements OnInit {
 
     setStatusToChange() {
         this.statusToChange = this.hasApprovedAndPendingCountry()
-            ? ( this.conditions.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close )
+            ? ( this.selectedCampaignClosureStatus === campaignClosureStatus.validating ? statusToChanges.finish : statusToChanges.close )
             : statusToChanges.close;
     }
 
@@ -521,5 +519,14 @@ export class CampaignClosureComponent implements OnInit {
         this.currentPageSize = size;
         this.currentPage = 1;
         this.loadCampaignClosureDetail();
+    }
+
+    prepareCampaignClosureConditions(){
+        this.conditions.selectedCampaignClosureStatus = this.selectedCampaignClosureStatus;
+        this.conditions.countryCode = this.selectedCountryCode;
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+        this.conditions.campaignIds = this.selectedCampaignIds;
+        this.conditions.fromMonth = this.selectedFromMonth ? this.selectedFromMonth : this.conditions.fromMonth;
+        this.conditions.toMonth = this.selectedToMonth ? this.selectedToMonth : this.conditions.toMonth;
     }
 }
