@@ -53,6 +53,8 @@ describe('CampaignClosureService Test', () => {
 
     it('Method getDefaultCampaignClosures SHOULD return correct data WHEN called', () => {
         // given
+        const limit: number = 10;
+        const page: number = 1;
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
         const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
@@ -63,7 +65,7 @@ describe('CampaignClosureService Test', () => {
         spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
-        const actual = underTest.getDefaultCampaignClosures(conditions);
+        const actual = underTest.getDefaultCampaignClosures(conditions, limit, page);
 
         // then
         actual.subscribe(value => {
@@ -73,6 +75,8 @@ describe('CampaignClosureService Test', () => {
 
     it('Method getDefaultCampaignClosures SHOULD return correct data WHEN country code is not null', () => {
         // given
+        const limit: number = 10;
+        const page: number = 1;
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
         const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
@@ -84,7 +88,7 @@ describe('CampaignClosureService Test', () => {
         spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
-        const actual = underTest.getDefaultCampaignClosures(conditions);
+        const actual = underTest.getDefaultCampaignClosures(conditions, limit, page);
 
         // then
         actual.subscribe(value => {
@@ -94,6 +98,8 @@ describe('CampaignClosureService Test', () => {
 
     it('Method getDefaultCampaignClosures SHOULD return correct data WHEN campaignIds is not null', () => {
         // given
+        const limit: number = 10;
+        const page: number = 1;
         const fromDate: string = "2021-11";
         const toDate: string = "2021-11";
         const expectedFromDate = moment.parseZone( '2021-11-01T00:00:00Z' );
@@ -106,7 +112,7 @@ describe('CampaignClosureService Test', () => {
         spyOn( mockMomentService, 'getEndOfMonthsUtcBy' ).and.returnValue( expectedToDate );
 
         // when
-        const actual = underTest.getDefaultCampaignClosures(conditions);
+        const actual = underTest.getDefaultCampaignClosures(conditions, limit, page);
 
         // then
         actual.subscribe(value => {
