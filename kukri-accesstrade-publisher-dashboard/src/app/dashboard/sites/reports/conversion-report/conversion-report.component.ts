@@ -11,7 +11,7 @@ import {
     ItemGroup,
     PopupConfiguration
 } from '../../../../shared/models';
-import { ActivatedRoute} from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import {
     campaignPlaceHolder,
     conversionStatus,
@@ -200,7 +200,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.conversionCampaignSummaries.forEach(conversion => conversion.expanded = false);
         }
         campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
-        this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, campaignConversionSummary.campaignId).subscribe((conversionReportDetails: ConversionReport[]) => {
+        this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
+                    this.conditions, this.zoneId, campaignConversionSummary.campaignId,
+                    campaignConversionSummary.customerType).subscribe((conversionReportDetails: ConversionReport[]) => {
             campaignConversionSummary.conversionReports = conversionReportDetails;
             this.isLoading = false;
         })
@@ -233,7 +235,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     changeConversionStatusSelector() {
-        this.conditions.invoiceNumber ='';
+        this.conditions.invoiceNumber = '';
         if (this.conditions.selectedPeriodBase == periodBase.conversionDate) {
             this.changeConversionStatusSelectorForConversionDate();
         } else if (this.conditions.selectedPeriodBase == periodBase.confirmationDate) {
@@ -373,8 +375,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                     for (let i = 0; i < this.campaignsForSelector.length; i++) {
                         if (this.campaignsForSelector[i].value === referralCampaignId) {
                             this.selectedCampaign = this.campaignsForSelector[i];
-                            this.conditions.selectedCampaignIds = this.itemValuesPipe.transform( this.selectedCampaigns, apiParamValueSeparator);
-                            this.conditions.selectedCampaignNames = this.selectedCampaigns.map( campaign => campaign.name);
+                            this.conditions.selectedCampaignIds = this.itemValuesPipe.transform(this.selectedCampaigns, apiParamValueSeparator);
+                            this.conditions.selectedCampaignNames = this.selectedCampaigns.map(campaign => campaign.name);
                         }
                     }
                 }
@@ -408,11 +410,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     setEmail() {
         this.publisherAccountService.getEmail().subscribe(
-          ( email: string ) => {
-              this.emailToResend.email = email;
-          },
-          error => {
-          }
+            (email: string) => {
+                this.emailToResend.email = email;
+            },
+            error => {
+            }
         );
     }
 
@@ -438,7 +440,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         let pageSize = this.selectedPageSize.value as number;
         this.setTablePageSize(pageSize);
         this.showFrom = (this.currentPage - 1) * pageSize + 1;
-        this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount: (this.showFrom + pageSize - 1);
+        this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
         this.allComplete = false;
         this.isChecked = false;
     }
@@ -464,7 +466,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     updateAllComplete() {
         this.allComplete = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.every((t) => t.completed);
-        this.isChecked = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.some(summary => summary.completed); 
+        this.isChecked = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.some(summary => summary.completed);
     }
 
     showConversionDetails(campaignName: string, conversionReport: ConversionReport) {

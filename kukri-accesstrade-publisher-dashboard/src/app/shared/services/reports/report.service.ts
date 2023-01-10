@@ -177,13 +177,14 @@ export class ReportService {
         return this.apiService.getData(`/v1/publishers/me/reports/conversion/campaign-summary?${parameters.join(apiParamSeparator)}`);
     }
 
-    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number): Observable<ConversionReport[]> {
+    getConversionReportDetails(siteId: number, conditions: ConversionReportConditions, zoneId: string, campaignId: number,  customerType: string): Observable<ConversionReport[]> {
         let parameters: string[] = [
             `siteId=${siteId}`,
             `fromDate=` + this.createDateParameterForDays(conditions.fromDate, zoneId),
             `toDate=` + this.createDateParameterForDays(conditions.toDate, zoneId, 1),
             `periodBase=${conditions.selectedPeriodBase}`,
-            `campaignId=${campaignId}`];
+            `campaignId=${campaignId}`,
+            `customerType=${customerType}`];
         if (conditions.selectedConversionStatus != conversionStatus.all) {
             if (conditions.selectedConversionStatus == conversionStatus.approvedAndPendingForMerchant) {
                 parameters.push(`isPendingForMerchantPayment=true`);
