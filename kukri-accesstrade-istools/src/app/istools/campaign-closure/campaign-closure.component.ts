@@ -519,6 +519,7 @@ export class CampaignClosureComponent implements OnInit {
         this.currentPageSize = size;
         this.currentPage = 1;
         this.loadCampaignClosureDetail();
+        this.isAllChecked = false;
     }
 
     prepareCampaignClosureConditions(){
