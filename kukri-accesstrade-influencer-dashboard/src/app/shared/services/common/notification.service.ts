@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 
-import { ApiService } from './common';
-import { Notification } from '../models';
+import { ApiService } from './index';
+import { Notification } from '../../models';
 
 @Injectable()
 export class NotificationService {

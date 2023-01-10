@@ -1,6 +1,5 @@
-import { Routes } from '@angular/router';
-import { HomeComponent } from './home.component';
-import {NotificationComponent} from '../../shared';
+import {Routes} from '@angular/router';
+import {HomeComponent} from './home.component';
 
 export const HomeRoutes: Routes = [
     {

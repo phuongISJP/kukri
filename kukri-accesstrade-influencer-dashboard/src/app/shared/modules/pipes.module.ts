@@ -14,7 +14,7 @@ import {
     CategoryRewardsPipe,
     SanitizeHtmlPipe
 } from '../pipes';
-import { RewardsPipe } from "../pipes/common/rewards.pipe";
+import { RewardsPipe } from "../pipes";
 
 @NgModule( {
     declarations: [

@@ -2,9 +2,9 @@
     <i class="fa fa-times dialog-close" (click)="onClose()"></i>
     <div mat-dialog-content>
         <div class="notification_slider max-mob-size">
-            <ngb-carousel *ngIf="data.length>0">
+            <ngb-carousel *ngIf="data.length > 0">
                 <ng-template ngbSlide *ngFor="let item of notifications">
-                    <div class="picsum-img-wrapper" [innerHTML]="item.description | safeHtml">
+                    <div [innerHTML]="item.description | sanitizeHtml" class="picsum-img-wrapper">
 
                     </div>
                 </ng-template>

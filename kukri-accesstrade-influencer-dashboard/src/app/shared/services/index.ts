@@ -8,4 +8,3 @@ export * from './site';
 export * from './shorter-url';
 export * from './creative';
 export * from './referral';
-export * from './notification.service';

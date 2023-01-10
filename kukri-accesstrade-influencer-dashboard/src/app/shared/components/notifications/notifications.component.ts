@@ -1,25 +1,18 @@
-import {Component, EventEmitter, Inject, Input, OnInit, Output} from '@angular/core';
-import {
-    Notification,
-} from '../../models';
-import {
-    NotificationService, LocalStorageService
-} from '../../services';
-import {
-    notificationStyle, localStorageName
-} from '../../constants';
+import {Component, Inject} from '@angular/core';
+import {Notification,} from '../../models';
+import {LocalStorageService, NotificationService} from '../../services';
+import {notificationStyle} from '../../constants';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 
 @Component({
     selector: 'app-notifications',
     templateUrl: 'notifications.component.html',
     styleUrls: ['./notifications.component.scss'],
-    providers: [NotificationService, LocalStorageService]
+    providers: [LocalStorageService]
 })
 
 export class NotificationComponent {
     viewedNotificationIds: number[];
-    activePopupNotificationId: number;
     notifications: Notification[];
 
     constructor(
@@ -31,8 +24,8 @@ export class NotificationComponent {
     }
 
     viewedKey = 'viewedNotifications';
-    
-    storageViewed(ids : number[]) {
+
+    storageViewed(ids: number[]) {
         this.localStorageService.setItem(this.viewedKey, JSON.stringify(ids));
     }
 
@@ -46,12 +39,11 @@ export class NotificationComponent {
 
     onClose() {
         this.viewedNotificationIds = this.createViewedNotificationIds();
-        console.log('viewedNotificationIds', this.viewedNotificationIds);
         this.storageViewed(this.viewedNotificationIds);
-        if ( this.viewedNotificationIds.length > 0 ) {
+        if (this.viewedNotificationIds.length > 0) {
 
-            this.notificationService.insertViewedNotifications( this.viewedNotificationIds ).subscribe( res => {
-            },
+            this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
+                },
                 err => {
                     alert(err.error.errorMessage);
                 })
@@ -61,5 +53,6 @@ export class NotificationComponent {
         this.dialogRef.close(this.viewedNotificationIds);
     }
 
-    ngOnInit() {}
+    ngOnInit() {
+    }
 }
