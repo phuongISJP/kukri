@@ -14,6 +14,7 @@ import { BrandModule } from './brand/brand.module';
 import { AccountModule } from './account/account.module';
 import { OnboardingQuestionModule } from './onboarding-question/onboarding-question.module';
 import { CampaignDetailsModule } from './campaign-details/campaign-details.module';
+import {LinkModule} from './links/link.module';
 
 @NgModule( {
     imports: [
@@ -28,7 +29,8 @@ import { CampaignDetailsModule } from './campaign-details/campaign-details.modul
         BrandModule,
         AccountModule,
         OnboardingQuestionModule,
-        CampaignDetailsModule
+        CampaignDetailsModule,
+        LinkModule
     ],
     declarations: [DashboardComponent, ToBeDoneComponent],
     exports: [DashboardComponent, ToBeDoneComponent]

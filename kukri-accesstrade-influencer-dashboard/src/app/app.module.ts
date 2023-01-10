@@ -35,7 +35,8 @@ import {
     ShorterUrlService,
     SiteService,
     StringService,
-    CategoryService
+    CategoryService,
+    LinkService
 } from './shared/services';
 import { SignInModule } from './sign-in/sign-in.module';
 import { ToastrModule } from 'ngx-toastr';
@@ -94,7 +95,8 @@ import { ToastrModule } from 'ngx-toastr';
         CreativeService,
         FileService,
         CacheService,
-        CategoryService
+        CategoryService,
+        LinkService
     ],
     bootstrap: [AppComponent]
 })
