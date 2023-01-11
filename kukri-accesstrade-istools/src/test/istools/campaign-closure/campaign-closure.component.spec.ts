@@ -246,29 +246,25 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method search SHOULD work correctly WHEN called', () => {
         // given
-        underTest.selectedCountryCode = 'MY';
         let fromDate: string = "2021-11";
         let toDate: string = "2021-11";
         let conditions = new CampaignClosureConditions(fromDate, toDate);
-        conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
         const pendingForMerchantPaymentConfiguration = {"countryCode": "MY", "hasPendingMerchantPayment": false}
         underTest.pendingForMerchantPaymentConfigurations = [pendingForMerchantPaymentConfiguration];
         spyOn( mockItemValuesPipe, 'transform' ).and.returnValue( "1" );
         spyOn(underTest, 'setStatusToChange').and.stub();
-        spyOn(underTest, 'initCheckList').and.stub();
         spyOn(underTest, 'loadCampaignClosureDetail').and.stub();
         spyOn(underTest, 'requestCampaignClosureSummary').and.stub();
+        spyOn(underTest, 'prepareCampaignClosureConditions').and.stub();
 
         // when
         underTest.search();
 
         // then
         expect( underTest.selectedCampaignClosureStatus ).toBe( campaignClosureStatus.validating );
-        expect( underTest.conditions.countryCode ).toBe( 'MY' );
-        expect( underTest.conditions.selectedCampaigns ).toBe( "1" );
         expect( underTest.setStatusToChange ).toHaveBeenCalled();
-        expect( underTest.initCheckList ).toHaveBeenCalled();
+        expect( underTest.prepareCampaignClosureConditions ).toHaveBeenCalled();
         expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
         expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
     } );
@@ -284,6 +280,7 @@ describe( 'CampaignClosureComponent Test', () => {
         const pages = {1: 'page1', 2: 'page2'};
         const expected = {content: content, pages: pages}
         spyOn( mockCampaignClosureService, 'getDefaultCampaignClosures' ).and.returnValue( of( expected ) );
+        spyOn( underTest, 'initCheckList' ).and.stub();
 
         // when
         underTest.loadCampaignClosureDetail();
@@ -292,6 +289,8 @@ describe( 'CampaignClosureComponent Test', () => {
         expect(underTest.campaignClosures).toBe(content);
         expect(underTest.campaignClosurePages).toBe(pages);
         expect(underTest.totalItems ).toBe(20);
+        expect(underTest.isCampaignClosureTableLoading ).toBeFalsy();
+        expect(underTest.initCheckList ).toHaveBeenCalled();
     } );
 
     it( 'Method requestCampaignClosureSummary SHOULD set data correctly WHEN called', () => {
@@ -530,7 +529,6 @@ describe( 'CampaignClosureComponent Test', () => {
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
         spyOn(underTest, 'setStatusToChange').and.stub();
-        spyOn(underTest, 'initCheckList').and.stub();
         spyOn(underTest, 'loadCampaignClosureDetail').and.stub();
         spyOn(underTest, 'requestCampaignClosureSummary').and.stub();
 
@@ -543,8 +541,48 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.conditions.campaignIds ).toBe( '1' );
         expect( underTest.isCampaignClosureSummaryLoading ).toBeTruthy();
         expect( underTest.setStatusToChange ).toHaveBeenCalled();
-        expect( underTest.initCheckList ).toHaveBeenCalled();
         expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
         expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
     } );
+
+    it( 'Method setTablePageSize SHOULD set correct data WHEN called', () => {
+        // given
+        const expected = 15;
+        spyOn( underTest, 'loadCampaignClosureDetail' ).and.stub();
+
+        // when
+        underTest.setTablePageSize( expected );
+
+        // then
+        expect( underTest.currentPageSize ).toBe( expected );
+        expect( underTest.currentPage ).toBe( 1 );
+        expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
+    } );
+
+    it( 'Method prepareCampaignClosureConditions SHOULD set correct data WHEN called', () => {
+        // give
+        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        const expectedCampaignIds =  '2|3';
+        const expectedCountryCode =  'VN';
+        const expectedFromMonth =  '2022-10-01';
+        const expectedToMonth =  '2022-11-01';
+        const expectedStatus = campaignClosureStatus.closed;
+        underTest.conditions = new CampaignClosureConditions(expectedFromMonth, expectedToMonth);
+        underTest.selectedCampaignIds = expectedCampaignIds;
+        underTest.selectedCountryCode = expectedCountryCode;
+        underTest.selectedFromMonth = expectedFromMonth;
+        underTest.selectedToMonth = expectedToMonth;
+        underTest.selectedCampaignClosureStatus = expectedStatus;
+    
+        // when
+        underTest.prepareCampaignClosureConditions();
+    
+        // then
+        expect ( underTest.conditions.selectedCampaignClosureStatus).toBe(expectedStatus);
+        expect( underTest.conditions.campaignIds ).toBe( expectedCampaignIds );
+        expect( underTest.conditions.countryCode ).toBe( expectedCountryCode );
+        expect( underTest.conditions.fromMonth ).toBe( expectedFromMonth );
+        expect( underTest.conditions.toMonth ).toBe( expectedToMonth );
+        expect( underTest.conditions.toMonth ).toBe( expectedToMonth );
+    });
 } );
