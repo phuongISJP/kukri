@@ -216,7 +216,7 @@
         <div>
           <form role="form" class="form-horizontal">
             <div class="row"
-              *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
+              *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
               <div class="form-group control-label">
                 <div class="text-center">
                   <button class="btn btn-success" type="button"
@@ -234,7 +234,7 @@
               <thead>
                 <tr class="top-border-grey">
                   <th class="text-left"
-                    *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
+                    *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
                     <div class="ui-checkbox ui-checkbox-success">
                       <label class="ui-checkbox-inline"> <input
                         type="checkbox" [checked]="isAllChecked"
@@ -243,7 +243,7 @@
                     </div>
                   </th>
                   <th class="text-left"
-                    *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{"Campaign
+                    *ngIf="conditions.selectedCampaignClosureStatus === 'CLOSED'">{{"Campaign
                     Closure ID" | translate}}</th>
                   <th class="text-left">{{"Month" | translate}}</th>
                   <th class="text-left">{{"From" | translate}}</th>
@@ -263,11 +263,11 @@
                   <th class="text-left">{{"Approved Transaction
                     Items" | translate}}</th>
                   <th class="text-left"
-                    *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">{{"Closed by" | translate}}</th>
+                    *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{"Closed by" | translate}}</th>
                   <th class="text-left"
-                    *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">{{"Payment Data" | translate}}</th>
+                    *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{"Payment Data" | translate}}</th>
                   <th class="text-left"
-                    *ngIf="selectedCampaignClosureStatus === 'VALIDATING'">{{"Action" | translate}}</th>
+                    *ngIf="conditions.selectedCampaignClosureStatus === 'VALIDATING'">{{"Action" | translate}}</th>
                 </tr>
               </thead>
               <tbody>
@@ -275,7 +275,7 @@
                   *ngFor="let campaignClosure of campaignClosures; let i = index">
                 <tr>
                   <td class="text-left"
-                    *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
+                    *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
                     <div class="ui-checkbox ui-checkbox-success">
                       <label class="ui-checkbox-inline"> <input
                         type="checkbox" [checked]="checkList[i]"
@@ -284,7 +284,7 @@
                     </div>
                   </td>
                   <td class="text-left"
-                    *ngIf="selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.id}}</td>
+                    *ngIf="conditions.selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.id}}</td>
                   <td class="text-left">{{campaignClosure.closedMonth}}</td>
                   <td class="text-left">{{campaignClosure.closedFrom | customDate: 'YYYY-MM-DD HH:mm'}}</td>
                   <td class="text-left">{{campaignClosure.closedTo | customDate: 'YYYY-MM-DD HH:mm'}}</td>
@@ -299,14 +299,14 @@
                     | thousandsSeparator}}</td>
                   <td class="text-right">{{campaignClosure.conversions}}</td>
                   <td class="text-right">{{campaignClosure.transactionItems}}</td>
-                  <td class="text-right" *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">{{campaignClosure.closedBy}}</td>
-                  <td class="text-right" *ngIf="selectedCampaignClosureStatus !== 'VALIDATING'">
+                  <td class="text-right" *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{campaignClosure.closedBy}}</td>
+                  <td class="text-right" *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">
                     <p class="background-danger" *ngIf = "campaignClosure.paymentGenerationStatus === 'NOT_GENERATED'" >{{campaignClosure.paymentGenerationStatus | translate}}</p>
                     <p class="background-warning" *ngIf = "campaignClosure.paymentGenerationStatus === 'IS_PROCESSING'" >{{campaignClosure.paymentGenerationStatus | translate}}</p>
                     <p class="background-success" *ngIf = "campaignClosure.paymentGenerationStatus === 'GENERATED'" >{{campaignClosure.paymentGenerationStatus | translate}}</p>
                   </td>
                   <td class="text-left">
-                      <button class="button-custom" *ngIf="selectedCampaignClosureStatus === 'VALIDATING' && !campaignClosure.closedTo && !isSameOrAfter(campaignClosure.closedFrom)">
+                      <button class="button-custom" *ngIf="conditions.selectedCampaignClosureStatus === 'VALIDATING' && !campaignClosure.closedTo && !isSameOrAfter(campaignClosure.closedFrom)">
                         <i class="fa fa-plus fa-custom" (click)="showPopupValidatingAction(campaignClosure)"></i>
                       </button>
                   </td>
@@ -326,7 +326,7 @@
           </div>
           <form role="form" class="form-horizontal">
             <div class="row"
-              *ngIf="selectedCampaignClosureStatus !== 'CLOSED'">
+              *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
               <div class="form-group control-label">
                 <div class="text-center">
                   <button class="btn btn-success" type="button"
