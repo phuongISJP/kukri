@@ -1,10 +1,10 @@
 export class LinkCreationRequest {
 
-    public productLinkName: string;
-    public productLinkUrl: string;
+    public name: string;
+    public linkUrl: string;
 
-    constructor(productLinkName?: string, productLinkUrl?: string) {
-        this.productLinkName = productLinkName;
-        this.productLinkUrl = productLinkUrl;
+    constructor(name?: string, linkUrl?: string) {
+        this.name = name;
+        this.linkUrl = linkUrl;
     }
 }

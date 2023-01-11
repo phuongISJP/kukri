@@ -31,10 +31,11 @@ export class LinkDetailsComponent extends LinkAddComponent implements OnInit {
   }
 
   getLinkDetails(creativeId: number) {
-    this.linkService.getLinkDetails(creativeId).subscribe((link) => {
+    const siteId = this.linkService.getCurrentSiteId();
+    this.linkService.getLinkDetails(creativeId, siteId).subscribe((link) => {
       this.link = link;
-      this.productLinkName = link.productLinkName;
-      this.productLinkUrl = link.productLinkUrl;
+      this.name = link.name;
+      this.linkUrl = link.linkUrl;
     });
   }
 }

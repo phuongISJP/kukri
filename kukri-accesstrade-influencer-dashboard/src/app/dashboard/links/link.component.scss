@@ -82,25 +82,19 @@
    }
  }
 
- .link-success-message {
+ .link-success-alert {
    position: absolute;
    left: 15px;
    right: 15px;
    top: 81px;
-   border-radius: 4px;
-   background: #cec;
    padding: 0.5rem;
    z-index: 99;
-   color: #363;
-   font-size: 18px;
+   font-size: 15px;
    cursor: pointer;
  }
 
- .link-error-message {
-   border-radius: 4px;
-   background: #F8D7DA;
-   padding: 0.5rem;
-   color: #721C24;
+ .link-error-alert {
+   padding: 10px 15px;
    font-size: 15px;
-   cursor: pointer;
+   margin-bottom: 10px;
  }

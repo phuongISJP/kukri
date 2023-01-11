@@ -12,14 +12,13 @@ export class LinkAddComponent extends BaseComponent implements OnInit {
     successfulMessage = 'Link generated successful';
     failedMessage = 'This product link is not available for generating affiliate link.';
     creativeId: number;
-    productLinkName: string;
-    productLinkUrl: string;
+    name: string;
+    linkUrl: string;
     link: Link;
     showLeaveLinkPopup = false;
     leaveLinkPopupConfiguration = new PopupConfiguration();
     errorMessage = '';
     isShowMessage = false;
-    showMessageDuration: number = 5 * 1000;
     @Input() isUpdate = false;
     @Input() submitButton = 'Generate';
 
@@ -34,12 +33,12 @@ export class LinkAddComponent extends BaseComponent implements OnInit {
     submitLinkForm() {
         const siteId = this.linkService.getCurrentSiteId();
         if (this.isUpdate) {
-            const link = new Link(this.creativeId, this.productLinkName, this.productLinkUrl);
+            const link = new Link(this.creativeId, this.name, this.linkUrl);
             this.updateLinkForm(siteId, link);
         } else {
             this.showLoader();
-            const link = new LinkCreationRequest(this.productLinkName, this.productLinkUrl);
-            this.linkService.addLink(siteId, link).subscribe( next => {
+            const link = new LinkCreationRequest(this.name, this.linkUrl);
+            this.linkService.addLink(siteId, link).subscribe(next => {
                     this.onSendMessage(this.successfulMessage);
                     this.hideLoader();
                     this.router.navigate(['/dashboard/links']);
@@ -106,6 +105,9 @@ export class LinkAddComponent extends BaseComponent implements OnInit {
     }
 
     isChangedTextInfo(): boolean {
-        return this.productLinkName !== this.link.productLinkName || this.productLinkUrl !== this.link.productLinkUrl;
+        if (this.link) {
+            return this.name !== this.link.name || this.linkUrl !== this.link.linkUrl;
+        }
+        return true;
     }
 }

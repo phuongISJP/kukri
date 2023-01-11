@@ -7,9 +7,7 @@ import {localStorageName} from '../../constants';
 @Injectable()
 export class LinkService {
 
-  // private link$ = new BehaviorSubject<any>({});
   private message$ = new BehaviorSubject<any>({});
-  // selectedLink$ = this.link$.asObservable();
   successMessage$ = this.message$.asObservable();
 
   constructor( private apiService: ApiService ) { }
@@ -30,13 +28,9 @@ export class LinkService {
     return this.apiService.putDataAndExtractData(`/v1/publishers/me/influencer/${siteId}/creatives/custom`, request);
   }
 
-  getLinkDetails( creativeId: number ): Observable<Link> {
-    return this.apiService.getData(`/v1/publishers/me/creatives/${creativeId}`);
+  getLinkDetails( creativeId: number, siteId: string ): Observable<Link> {
+    return this.apiService.getData(`/v1/publishers/me/influencer/${siteId}/creative/${creativeId}`);
   }
-
-  // setLink(link: Link) {
-  //   this.link$.next(link);
-  // }
 
   setMessage(message: string) {
     this.message$.next(message);

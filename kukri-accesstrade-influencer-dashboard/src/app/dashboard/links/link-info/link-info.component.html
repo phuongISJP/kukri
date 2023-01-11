@@ -1,6 +1,7 @@
 <div class="max-mob-size m-auto" id="link">
-    <page-title [title]="titlePage" [hideBackButton]="true" [isTextCenter]="true" class="max-mob-size m-auto font-lato-regular"></page-title>
-    <div class="link-success-message" *ngIf="isShowMessage">
+    <page-title [title]="titlePage" [hideBackButton]="true" [isTextCenter]="true"
+                class="max-mob-size m-auto font-lato-regular"></page-title>
+    <div class="link-success-alert alert-success border-radius-5" *ngIf="isShowMessage">
         <i class="fas fa-check"></i>
         {{successMessage | translate}}
     </div>
@@ -11,11 +12,12 @@
                 <ng-container *ngFor="let link of links">
                     <div class="social-account d-flex justify-content-between align-items-center">
                         <div class="ellipsis">
-                            <p class="font-size-16 mb-1 ellipsis">{{link.productLinkName}}</p>
-                            <span class="text-muted">{{link.productLinkUrl}}</span>
+                            <p class="font-size-16 mb-1 ellipsis">{{link.name}}</p>
+                            <span class="text-muted">{{link.linkUrl}}</span>
                         </div>
                         <i class="icon fa fa-solid fa-pen pl-4 ml-auto" (click)="moveToEditPage(link.creativeId)"></i>
-                        <i [clip]="link.productLinkUrl" class="ion ion-ios-copy copy-icon mr-2" (onClip)="onCopyInfluencerLink($event)"></i>
+                        <i [clip]="link.linkUrl" class="ion ion-ios-copy copy-icon mr-2"
+                           (onClip)="onCopyInfluencerLink($event)"></i>
                     </div>
                     <div class="line"></div>
                 </ng-container>
@@ -31,8 +33,8 @@
                 <img src="assets/images/mascot.svg">
             </div>
             <div class="d-flex justify-content-center">
-            <a [routerLink]="'/dashboard/links/link-add'"
-               class="btn btn-block btn-primary button-link">{{"Generate link" | translate}}</a>
+                <a [routerLink]="'/dashboard/links/link-add'"
+                   class="btn btn-block btn-primary button-link">{{"Generate link" | translate}}</a>
             </div>
         </div>
     </div>

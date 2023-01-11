@@ -2,7 +2,6 @@ import { Routes } from '@angular/router';
 import {LinkComponent} from './link.component';
 import {LinkInfoComponent} from './link-info/link-info.component';
 import {LinkAddComponent} from './link-add/link-add.component';
-import {LinkEditComponent} from './link-edit/link-edit.component';
 import {LinkDetailsComponent} from './link-details/link-details.component';
 
 export const LinkRoutes: Routes = [
@@ -27,13 +26,7 @@ export const LinkRoutes: Routes = [
                 component: LinkDetailsComponent,
                 pathMatch: 'full',
                 data: { animation: 'LinkDetails'}
-            },
-            {
-                path: 'link-edit',
-                component: LinkEditComponent,
-                pathMatch: 'full',
-                data: { animation: 'LinkEdit'}
-            },
+            }
         ]
     }
 ];
