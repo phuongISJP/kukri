@@ -1,9 +1,9 @@
-<div>
+<div class="max-mob-size m-auto">
     <page-title *ngIf="!isOnboardingQuestion" [title]="titlePage" [isPageEdit]="true" [isTextCenter]="true"></page-title>
     <div class="container max-mob-size bg-white p-3 card mb-4rem" [class.mt-pb-4rem]="!isOnboardingQuestion">
         <div class="form-group">
             <div class="mb-3">
-                <input autofocus type="text" class="form-control border-radius-20 height-input-text"
+                <input type="text" #focus class="form-control border-radius-20 height-input-text"
                     [class.has-error]="accountName.invalid && (accountName.dirty || accountName.touched) && accountName.errors?.required"
                     name="accountName" placeholder="{{'Social media account name' | translate}}"
                     [(ngModel)]="socialMediaAccountName" #accountName="ngModel" required>

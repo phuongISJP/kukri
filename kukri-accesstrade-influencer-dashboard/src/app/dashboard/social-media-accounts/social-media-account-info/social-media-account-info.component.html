@@ -1,5 +1,6 @@
+<div class="max-mob-size m-auto">
     <page-title [title]="titlePage" [href]="backHref" class="max-mob-size m-auto"></page-title>
-    <div class="container pb-3 pt-3 mt-pb-4rem bg-medium-light social-media-names">
+    <div class="container max-mob-size pb-3 pt-3 mt-pb-4rem bg-medium-light social-media-names">
         <section class="card bg-white pd-15">
             <ng-container *ngFor="let site of sites">
                 <a routerLink="/dashboard/account/social-media-accounts/{{site.id}}/account-details">
@@ -37,3 +38,4 @@
             </div>
         </div>
     </div>
+</div>
