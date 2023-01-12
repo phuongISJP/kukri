@@ -14,7 +14,7 @@ export class LinkInfoComponent extends BaseComponent implements OnInit {
   successMessage = '';
   isShowMessage = false;
   showMessageDuration: number = 5 * 1000;
-  isLoading = true;
+  isLoading = false;
 
   constructor(protected linkService: LinkService,
               protected router: Router) {
@@ -31,7 +31,7 @@ export class LinkInfoComponent extends BaseComponent implements OnInit {
     const siteId = this.linkService.getCurrentSiteId();
     this.linkService.listLinks(siteId).subscribe(links => {
       this.links = links;
-      this.isLoading = false;
+      this.isLoading = true;
       this.hideLoader();
     });
   }
