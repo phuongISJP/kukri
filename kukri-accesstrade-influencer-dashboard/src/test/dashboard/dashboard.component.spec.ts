@@ -50,21 +50,6 @@ class MockLocalStorageService {
     }
 }
 
-class MockNotificationService {
-    listNotifications(): Observable<Notification[]> {
-        return Observable.of([]);
-    }
-
-    insertViewedNotifications(): Observable<number> {
-        return Observable.of(1)
-    }
-}
-
-class MockMatDialog {
-    open(): void {
-    };
-}
-
 describe('Test DashboardComponent: ', () => {
     let underTest: DashboardComponent;
 
@@ -73,8 +58,7 @@ describe('Test DashboardComponent: ', () => {
     let mockRenderer2 = new MockRenderer2();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
-    const mockNotificationService: MockNotificationService = new MockNotificationService();
-    const mockMatDialog: MockMatDialog = new MockMatDialog()
+    
 
     beforeEach(() => {
         mockRouter = {
@@ -88,22 +72,20 @@ describe('Test DashboardComponent: ', () => {
                 {provide: Router, useValue: mockRouter},
                 {provide: SiteService, useValue: mockSiteService},
                 {provide: Renderer2, useValue: mockRenderer2},
-                {provide: NotificationService, useValue: mockNotificationService},
-                {provide: MatDialog, useValue: mockMatDialog},
+                
             ]
         });
     });
 
-    beforeEach(inject([SiteService, PublisherAccountService, Router, LocalStorageService, Renderer2, NotificationService, MatDialog],
-        (siteService: SiteService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, renderer2: Renderer2, notificationService: NotificationService, dialog: MatDialog) => {
-            underTest = new DashboardComponent(siteService, publisherAccountService, router, localStorageService, renderer2, notificationService, dialog);
+    beforeEach(inject([SiteService, PublisherAccountService, Router, LocalStorageService, Renderer2],
+        (siteService: SiteService, publisherAccountService: PublisherAccountService, router: Router, localStorageService: LocalStorageService, renderer2: Renderer2) => {
+            underTest = new DashboardComponent(siteService, publisherAccountService, router, localStorageService, renderer2);
         }));
 
     it('Method ngOnInit SHOULD call correct methods WHEN called', () => {
         // given
         spyOn(underTest, 'checkOnboardingQuestionProgress').and.stub();
         spyOn(underTest, 'insertChatWidget').and.stub();
-        spyOn(underTest, 'openNotificationDialog').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -111,7 +93,6 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(underTest.checkOnboardingQuestionProgress).toHaveBeenCalled();
         expect(underTest.insertChatWidget).toHaveBeenCalled();
-        expect(underTest.openNotificationDialog).toHaveBeenCalled();
     });
 
     it('Method checkOnboardingQuestionProgress SHOULD navigate to edit page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size greater than or equal to 1', () => {
@@ -265,52 +246,6 @@ describe('Test DashboardComponent: ', () => {
         // then
         expect(mockLocalStorageService.setBooleanItem).toHaveBeenCalledWith(localStorageName.isSingleSignOn, false);
     });
-
-    it('Method openNotificationDialog SHOULD set correct data and open dialog WHEN have notifications', () => {
-        // given
-        const notificationId = 1;
-        const notification = createNotification(1, notificationStyle.popup_onece, 'description', notificationType.event, true);
-        const notification2 = createNotification(1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, true);
-        const popupNotifications = [notification, notification2];
-        spyOn(mockNotificationService, "listNotifications").and.returnValue(Observable.of(popupNotifications));
-
-        // given
-        underTest.openNotificationDialog();
-
-        // then
-        expect(mockNotificationService.listNotifications).toHaveBeenCalled();
-    });
-
-    function createNotification(id: number,
-                                style: string,
-                                description: string,
-                                type: string,
-                                isViewed: boolean) {
-        const notification = new Notification();
-        notification.style = style;
-        notification.id = id;
-        notification.description = description;
-        notification.type = type;
-        notification.isViewed = isViewed;
-
-        return notification;
-    }
-
-    function createNotifications(isViewed: boolean): Notification[] {
-        const notification1 = createNotification(1,
-            notificationStyle.popup_every_time,
-            'description 1',
-            notificationType.event,
-            isViewed);
-
-        const notification2 = createNotification(2,
-            notificationStyle.default_style,
-            'description 2',
-            notificationType.event,
-            isViewed);
-
-        return [notification1, notification2];
-    }
 
     function createSite(id: number, name: string, url: string, socialMediaType: string): Site {
         let site: Site = new Site();

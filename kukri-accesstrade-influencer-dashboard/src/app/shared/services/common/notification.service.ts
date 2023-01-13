@@ -9,7 +9,7 @@ export class NotificationService {
     constructor( private apiService: ApiService ) { }
 
     listNotifications(): Observable<Notification[]> {
-        return this.apiService.getData( `/v1/publishers/me/notifications` );
+        return this.apiService.getData( `/v1/publishers/me/influencer/notifications` );
     }
 
     insertViewedNotifications( notificationIds: number[] ): Observable<number> {

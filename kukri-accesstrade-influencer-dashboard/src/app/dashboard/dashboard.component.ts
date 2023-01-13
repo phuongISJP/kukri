@@ -1,15 +1,16 @@
-import {ChangeDetectorRef, Component, OnInit, Renderer2} from '@angular/core';
+import { Component, OnInit, Renderer2} from '@angular/core';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs/observable/forkJoin';
-import {BaseComponent, NotificationComponent} from '../shared/components';
+import {BaseComponent} from '../shared/components';
 import {
-    chatWidgetScriptId, countryCodes, localStorageName, notificationStyle,
-    notificationType, OnboardingQuestionProgresses, siteStatus
+    chatWidgetScriptId,
+    countryCodes,
+    localStorageName,
+    OnboardingQuestionProgresses,
+    siteStatus
 } from '../shared/constants';
 import {Site} from '../shared/models';
-import {LocalStorageService, NotificationService, PublisherAccountService, SiteService} from '../shared/services';
-import {Notification} from '../shared/models/notification.model';
-import {MatDialog} from '@angular/material/dialog';
+import {LocalStorageService, PublisherAccountService, SiteService} from '../shared/services';
 
 @Component({
     selector: 'app-dashboard',
@@ -18,19 +19,12 @@ import {MatDialog} from '@angular/material/dialog';
 
 export class DashboardComponent extends BaseComponent implements OnInit {
     isCurrentSiteLoaded: boolean = false;
-    notifications: Notification[];
-    popUpNotifications: Notification[];
-    notificationStyle = notificationStyle;
-    notificationType = notificationType;
-    activePopupNotificationId: number;
 
     constructor(private siteService: SiteService,
                 private publisherAccountService: PublisherAccountService,
                 private router: Router,
                 private localStorageService: LocalStorageService,
-                private renderer2: Renderer2,
-                private notificationService: NotificationService,
-                public dialog: MatDialog,
+                private renderer2: Renderer2
     ) {
         super();
     }
@@ -38,7 +32,7 @@ export class DashboardComponent extends BaseComponent implements OnInit {
     ngOnInit() {
         this.checkOnboardingQuestionProgress();
         this.insertChatWidget();
-        this.openNotificationDialog();
+        
     }
 
     checkOnboardingQuestionProgress() {
@@ -102,30 +96,5 @@ export class DashboardComponent extends BaseComponent implements OnInit {
                 this.renderer2.appendChild(document.body, s);
             }
         }
-    }
-
-    openNotificationDialog(notifications?: Notification[]) {
-        this.notificationService.listNotifications().subscribe(
-            (res) => {
-                if (res.length > 0) {
-                    this.popUpNotifications = res.filter(notification => {
-                        return ((notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece)
-                                && !notification.isViewed) ||
-                            ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time));
-                    });
-                    if (this.popUpNotifications.length > 0) {
-                        this.activePopupNotificationId = this.popUpNotifications[0].id;
-                        this.openDialog();
-                    }
-                }
-            }
-        );
-    }
-    
-    openDialog(): void {
-        this.dialog.open(NotificationComponent, {
-            width: '600px',
-            data : this.popUpNotifications
-        });
     }
 }

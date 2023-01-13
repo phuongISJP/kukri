@@ -1,7 +1,7 @@
 import {Component, Inject} from '@angular/core';
 import {Notification,} from '../../models';
 import {LocalStorageService, NotificationService} from '../../services';
-import {notificationStyle} from '../../constants';
+import {localStorageName, notificationStyle} from '../../constants';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
 
 @Component({
@@ -31,13 +31,14 @@ export class NotificationComponent {
 
     createViewedNotificationIds() {
         return this.notifications.filter(notification => {
-            return !notification.isViewed && ((notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece));
+            return !notification.isViewed && notification.style === notificationStyle.carousel_popup_onece;
         }).map(notification => {
             return notification.id;
         });
     }
 
     onClose() {
+        this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
         this.viewedNotificationIds = this.createViewedNotificationIds();
         this.storageViewed(this.viewedNotificationIds);
         if (this.viewedNotificationIds.length > 0) {

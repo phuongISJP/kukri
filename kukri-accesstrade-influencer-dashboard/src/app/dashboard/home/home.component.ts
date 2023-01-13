@@ -1,4 +1,4 @@
-import {CampaignService, SiteService} from 'src/app/shared/services';
+import {CampaignService, NotificationService, SiteService} from 'src/app/shared/services';
 import {Component, OnInit} from '@angular/core';
 import {BaseComponent} from '../../shared/components/base.component';
 import {
@@ -14,14 +14,17 @@ import {
     EngagementSummaryReport,
     SummaryReportConditions,
     Brand,
+    Notification,
 } from '../../shared/models';
 import {Router} from '@angular/router';
 import {
-    localStorageName
+    localStorageName, notificationStyle, notificationType
 } from '../../shared/constants';
 import {forkJoin} from 'rxjs/observable/forkJoin';
 import {initialize as initializeScript} from './home-initial-script';
 import {env} from 'src/environments/environment';
+import { MatDialog } from '@angular/material/dialog';
+import { NotificationComponent } from 'src/app/shared';
 
 @Component({
     templateUrl: 'home.component.html',
@@ -51,7 +54,11 @@ export class HomeComponent extends BaseComponent implements OnInit {
     keyword = '';
     inpageLink = '';
     hasPageLink = false;
-
+    notifications: Notification[];
+    popUpNotifications: Notification[];
+    notificationStyle = notificationStyle;
+    notificationType = notificationType;
+    activePopupNotificationId: number;
 
     constructor(private router: Router,
                 private publisherAccountService: PublisherAccountService,
@@ -60,12 +67,15 @@ export class HomeComponent extends BaseComponent implements OnInit {
                 private localStorageService: LocalStorageService,
                 private momentService: MomentService,
                 private campaignService: CampaignService,
-                private siteService: SiteService) {
+                private siteService: SiteService,
+                private notificationService: NotificationService,
+                public dialog: MatDialog) {
         super();
     }
 
     ngOnInit() {
         this.handleHomeComponent();
+        this.openNotificationDialog();
     }
 
     public openSearch() {
@@ -137,5 +147,30 @@ export class HomeComponent extends BaseComponent implements OnInit {
         this.getSummaryReport();
         this.getCategoryCampaigns();
         this.hasPageLink = env.allowAccessInpageLinks[this.countryCode];
+    }
+
+    openNotificationDialog(notifications?: Notification[]) {
+        this.notificationService.listNotifications().subscribe(
+            (res) => {
+                if (res.length > 0) {
+                    this.popUpNotifications = res.filter(notification => {
+                        return ((notification.style == notificationStyle.carousel_popup_onece) && !notification.isViewed) ||
+                            ((notification.style == notificationStyle.carousel_popup_every_time)
+                            && this.localStorageService.getBooleanItem(localStorageName.isReloaded))
+                    });
+                    if (this.popUpNotifications.length > 0) {
+                        this.activePopupNotificationId = this.popUpNotifications[0].id;
+                        this.openDialog();
+                    }
+                }
+            }
+        );
+    }
+    
+    openDialog(): void {
+        this.dialog.open(NotificationComponent, {
+            width: '600px',
+            data : this.popUpNotifications
+        });
     }
 }
