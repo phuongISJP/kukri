@@ -1,4 +1,5 @@
-import { ItemGroup } from "../../models";
+import { ItemGroup } from "../../models/common/item-group.model";
+
 
 export module conversionStatusIconClass {
     export const approved: string = 'badge-success';

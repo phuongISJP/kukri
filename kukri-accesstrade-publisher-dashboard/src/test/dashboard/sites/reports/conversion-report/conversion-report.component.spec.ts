@@ -23,7 +23,7 @@ import {
     ConversionReportConditions,
     ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { AuthService, CampaignSummary, conversionStatus, ConversionSummary, Email, ItemValuesPipe, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
+import { AuthService, CampaignSummary, conversionStatus, ConversionSummary, defaultPeriodForDailyReport, Email, ItemValuesPipe, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
 import { Response, ResponseOptions } from "@angular/http";
 import { MatDialog } from '@angular/material/dialog';
 
