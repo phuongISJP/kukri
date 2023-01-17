@@ -29,7 +29,7 @@
                 <p *ngIf="url.untouched || !url.errors?.required" class="text-muted font-14">
                     e.g. https://.... or test@testing.com</p>
             </div>
-            <div *ngIf="isShowMessage" class="link-error-alert alert-danger border-radius-5 mb-0">
+            <div *ngIf="errorMessage" class="link-error-alert alert-danger border-radius-5 mb-0">
                 <div class="d-flex justify-content-between">
                     <span class="mr-2">{{errorMessage | translate}}</span>
                     <i class="fa fa-times" (click)="closeErrorMessage()"></i>

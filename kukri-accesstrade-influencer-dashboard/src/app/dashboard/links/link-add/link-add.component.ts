@@ -18,7 +18,6 @@ export class LinkAddComponent extends BaseComponent implements OnInit {
     showLeaveLinkPopup = false;
     leaveLinkPopupConfiguration = new PopupConfiguration();
     errorMessage = '';
-    isShowMessage = false;
     @Input() isUpdate = false;
     @Input() submitButton = 'Generate';
 
@@ -62,7 +61,6 @@ export class LinkAddComponent extends BaseComponent implements OnInit {
 
     handleError(errorMessage: string = ''): void {
         this.errorMessage = errorMessage;
-        this.showErrorMessage();
     }
 
     leave() {
@@ -96,12 +94,8 @@ export class LinkAddComponent extends BaseComponent implements OnInit {
         this.linkService.setMessage(message);
     }
 
-    showErrorMessage() {
-        this.isShowMessage = true;
-    }
-
     closeErrorMessage() {
-        this.isShowMessage = false;
+        this.errorMessage = '';
     }
 
     isChangedTextInfo(): boolean {

@@ -3,65 +3,65 @@ import {BaseComponent, Link, LinkService} from '../../../shared';
 import {Router} from '@angular/router';
 
 @Component({
-  templateUrl: './link-info.component.html',
-  styleUrls: ['../link.component.scss']
+    templateUrl: './link-info.component.html',
+    styleUrls: ['../link.component.scss']
 })
 export class LinkInfoComponent extends BaseComponent implements OnInit {
-  titlePage = 'Links';
-  page = 'info';
-  links: Link[] = [];
-  copySuccessfulMessage = 'Link copied successful!';
-  successMessage = '';
-  isShowMessage = false;
-  showMessageDuration: number = 5 * 1000;
+    titlePage = 'Links';
+    page = 'info';
+    links: Link[] = [];
+    copySuccessfulMessage = 'Link copied successful!';
+    successMessage = '';
+    isShowMessage = false;
+    showMessageDuration = 5000;
 
-  constructor(protected linkService: LinkService,
-              protected router: Router) {
-    super();
-  }
-
-  ngOnInit() {
-    this.findLinks();
-    this.getSuccessMessage();
-  }
-
-  findLinks() {
-    this.showLoader();
-    const siteId = this.linkService.getCurrentSiteId();
-    this.linkService.listLinks(siteId).subscribe(links => {
-      this.links = links;
-      this.hideLoader();
-    });
-  }
-
-  onCopyInfluencerLink( isCopied: boolean ) {
-    if ( isCopied ) {
-      this.successMessage = this.copySuccessfulMessage;
-      this.showSuccessMessage();
+    constructor(protected linkService: LinkService,
+                protected router: Router) {
+        super();
     }
-  }
 
-  showSuccessMessage() {
-    this.isShowMessage = true;
-    this.setTimeOutForShowMessage();
-  }
-
-  setTimeOutForShowMessage() {
-    setTimeout( () => {
-      this.isShowMessage = false;
-    }, this.showMessageDuration );
-  }
-
-  moveToEditPage(creativeId: number) {
-    this.router.navigate(['/dashboard/links/link-details/', creativeId]);
-  }
-
-  getSuccessMessage() {
-    this.linkService.successMessage$.subscribe((value) => {
-      this.successMessage = value;
-    });
-    if (Object.keys(this.successMessage).length !== 0) {
-      this.showSuccessMessage();
+    ngOnInit() {
+        this.findLinks();
+        this.getSuccessMessage();
     }
-  }
+
+    findLinks() {
+        this.showLoader();
+        const siteId = this.linkService.getCurrentSiteId();
+        this.linkService.listLinks(siteId).subscribe(links => {
+            this.links = links;
+            this.hideLoader();
+        });
+    }
+
+    onCopyInfluencerLink(isCopied: boolean) {
+        if (isCopied) {
+            this.successMessage = this.copySuccessfulMessage;
+            this.showSuccessMessage();
+        }
+    }
+
+    showSuccessMessage() {
+        this.isShowMessage = true;
+        this.setTimeOutForShowMessage();
+    }
+
+    setTimeOutForShowMessage() {
+        setTimeout(() => {
+            this.isShowMessage = false;
+        }, this.showMessageDuration);
+    }
+
+    moveToEditPage(creativeId: number) {
+        this.router.navigate(['/dashboard/links/link-details/', creativeId]);
+    }
+
+    getSuccessMessage() {
+        this.linkService.successMessage$.subscribe((value) => {
+            this.successMessage = value;
+        });
+        if (Object.keys(this.successMessage).length !== 0) {
+            this.showSuccessMessage();
+        }
+    }
 }
