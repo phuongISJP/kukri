@@ -67,7 +67,7 @@ export class RegisterWithClickIdComponent extends BaseUpdateComponent {
             this.selectedCountryCode = env.countryCode;
         }
         this.setTodayAsDefault();
-        this.hasMassActionApproveCsvShowPermisson();
+        this.hasMassActionApproveCsvShowPermission();
     }
 
     confirmRegisterProcess( isConfirmed: boolean ) {
