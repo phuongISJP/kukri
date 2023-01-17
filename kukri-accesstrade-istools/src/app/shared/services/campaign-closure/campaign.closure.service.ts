@@ -26,11 +26,11 @@ export class CampaignClosureService {
      * Get default campaign closures from Gurkha API.
      * @returns {Observable<any>}
      */
-    getDefaultCampaignClosures(conditions: CampaignClosureConditions, limit: number, page: number): Observable<any> {
+    getDefaultCampaignClosures(conditions: CampaignClosureConditions): Observable<any> {
         let parameters: string[] = [
             `fromDate=${this.createDateParameterForFromMonths(conditions.fromMonth)}`,
             `toDate=${this.createDateParameterForToMonths(conditions.toMonth)}`,
-            `page=${page}&limit=${limit}`
+            `page=1&limit=10`
         ];
         if (conditions.countryCode) {
             parameters.push(`countryCode=${conditions.countryCode}`);
