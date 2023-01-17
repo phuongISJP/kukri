@@ -16,10 +16,6 @@ export class LinkService {
     return this.apiService.getData( `/v1/publishers/me/influencer/${siteId}/creatives/custom-links` );
   }
 
-  getCurrentSiteId(): string {
-    return localStorage.getItem( localStorageName.currentSiteId );
-  }
-
   addLink( siteId: string, request: LinkCreationRequest ): Observable<any> {
     return this.apiService.postDataAndExtractData(`/v1/publishers/me/influencer/${siteId}/creatives/custom`, request);
   }

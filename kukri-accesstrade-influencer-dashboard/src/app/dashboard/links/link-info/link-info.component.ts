@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {BaseComponent, Link, LinkService} from '../../../shared';
+import {BaseComponent, Link, LinkService, SiteService} from '../../../shared';
 import {Router} from '@angular/router';
 
 @Component({
@@ -16,6 +16,7 @@ export class LinkInfoComponent extends BaseComponent implements OnInit {
     showMessageDuration = 5000;
 
     constructor(protected linkService: LinkService,
+                protected siteService: SiteService,
                 protected router: Router) {
         super();
     }
@@ -27,7 +28,7 @@ export class LinkInfoComponent extends BaseComponent implements OnInit {
 
     findLinks() {
         this.showLoader();
-        const siteId = this.linkService.getCurrentSiteId();
+        const siteId = this.siteService.getCurrentSiteId();
         this.linkService.listLinks(siteId).subscribe(links => {
             this.links = links;
             this.hideLoader();

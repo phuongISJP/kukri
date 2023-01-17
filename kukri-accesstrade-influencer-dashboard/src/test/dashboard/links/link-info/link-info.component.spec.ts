@@ -1,5 +1,5 @@
 import {inject, TestBed} from '@angular/core/testing';
-import {Link, LinkService} from '../../../../app';
+import {Link, LinkService, SiteService} from '../../../../app';
 import {Observable} from 'rxjs-compat/Observable';
 import {Router} from '@angular/router';
 import {LinkInfoComponent} from '../../../../app/dashboard/links';
@@ -12,11 +12,13 @@ class MockRouter {
     }
 }
 
-class MockLinkService {
+class MockSiteService {
     getCurrentSiteId(): string {
         return null;
     }
+}
 
+class MockLinkService {
     listLinks(): Observable<Link[]> {
         return null;
     }
@@ -26,21 +28,24 @@ describe('LinkInfoComponent', () => {
     let underTest: LinkInfoComponent;
     const mockRouter = new MockRouter();
     const mockLinkService = new MockLinkService();
+    const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: LinkService, useValue: mockLinkService},
+                {provide: SiteService, useValue: mockSiteService},
                 {provide: Router, useValue: mockRouter}
             ]
         });
     });
 
-    beforeEach(inject([LinkService, Router],
+    beforeEach(inject([LinkService, Router, SiteService],
         (
             linkService: LinkService,
+            siteService: SiteService,
             router: Router) => {
-            underTest = new LinkInfoComponent(linkService, router);
+            underTest = new LinkInfoComponent(linkService, siteService, router);
         }));
 
     it('Method findLinks SHOULD set correct link data WHEN called', () => {
@@ -51,18 +56,18 @@ describe('LinkInfoComponent', () => {
         const link4: Link = createLink(68392, 'test4', 'url4');
         const links = [link1, link2, link3, link4];
         spyOn(mockLinkService, 'listLinks').and.returnValue(Observable.of(links));
-        spyOn(mockLinkService, 'getCurrentSiteId').and.stub();
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
+        spyOn(underTest, 'showLoader').and.stub();
+        spyOn(underTest, 'hideLoader').and.stub();
 
         // when
         underTest.findLinks();
 
         // then
         expect(underTest.links).toEqual(links);
-        expect ( underTest.showLoader ).toHaveBeenCalled();
-        expect ( underTest.hideLoader ).toHaveBeenCalled();
-        expect(mockLinkService.getCurrentSiteId).toHaveBeenCalled();
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
     });
 
     it('Method onCopyInfluencerLink SHOULD show success message WHEN isCopied is true', () => {
@@ -75,8 +80,8 @@ describe('LinkInfoComponent', () => {
 
         // then
         expect(underTest.successMessage).toEqual(underTest.copySuccessfulMessage);
-        expect ( underTest.isShowMessage ).toBeTruthy();
-        expect ( underTest.setTimeOutForShowMessage ).toHaveBeenCalled();
+        expect(underTest.isShowMessage).toBeTruthy();
+        expect(underTest.setTimeOutForShowMessage).toHaveBeenCalled();
     });
 
     function createLink(id: number, name: string, url: string): Link {

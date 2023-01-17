@@ -3,7 +3,7 @@
         <h5 class="text-dark w-100 text-center" style="margin: 0 30px;">{{ titlePage | translate }}</h5>
         <a class="text-dark position-absolute font-weight-bold fas fa-times" (click)="leave()"> </a>
     </div>
-    <div class="container max-mob-size bg-white p-3 card mb-5 scrollbar mt-4rem">
+    <div class="container max-mob-size bg-white p-3 card mb-5 mt-4rem">
         <div class="form-group">
             <div class="mb-3">
                 <input autofocus type="text" class="form-control border-radius-20 height-input-text"
@@ -39,8 +39,8 @@
         <div class="fixed-bottom">
             <div class="max-mob-size buttonCont fixed-bottom m-auto p-3 bg-white border-top-line">
                 <button type="button" class="btn btn-block btn-primary rounded-circle"
-                        (click)="submitLinkForm()"
-                        [disabled]="url.errors || linkName.errors || !isChangedTextInfo()">
+                        (click)="submitLink()"
+                        [disabled]="url.errors || linkName.errors || !isChangedText()">
                     {{ submitButton | translate }}
                 </button>
             </div>

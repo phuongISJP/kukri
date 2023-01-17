@@ -4,7 +4,7 @@ import {BrowserModule} from '@angular/platform-browser';
 import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
 import {LinkInfoComponent} from './link-info.component';
 import {ClipModule} from 'ng2-clip';
-import {LinkAddModule} from "../link-add/link-add.module";
+import {LinkAddModule} from '../link-add/link-add.module';
 
 @NgModule({
     declarations: [LinkInfoComponent],

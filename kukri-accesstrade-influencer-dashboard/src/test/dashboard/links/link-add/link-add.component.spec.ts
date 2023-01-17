@@ -1,124 +1,85 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {LinkAddComponent} from '../../../../app/dashboard/links';
-import {LinkService} from '../../../../app';
+import {LinkService, SiteService} from '../../../../app';
 import {Router} from '@angular/router';
 import {Observable} from 'rxjs-compat/Observable';
 
 class MockRouter {
     navigate(): void {
-    };
+    }
+}
 
-    navigateByUrl(): void {
-    };
-};
-
-class MockLinkService {
+class MockSiteService {
     getCurrentSiteId(): string {
         return null;
-    };
-
-    addLink(): Observable<any> {
-        return null;
     }
+}
 
-    updateLink(): Observable<any> {
+class MockLinkService {
+    addLink(): Observable<any> {
         return null;
     }
 
     setMessage() {
         return null;
     }
-};
+}
 
 describe('LinkAddComponent', () => {
     let underTest: LinkAddComponent;
     const mockRouter = new MockRouter();
     const mockLinkService = new MockLinkService();
-    const id = 123;
-    const linkURL = 'www.youtube.com';
-    const name = 'test';
+    const mockSiteService = new MockSiteService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: LinkService, useValue: mockLinkService},
+                {provide: SiteService, useValue: mockSiteService},
                 {provide: Router, useValue: mockRouter}
             ]
         });
     });
 
-    beforeEach(inject([LinkService, Router],
+    beforeEach(inject([LinkService, Router, SiteService],
         (
             linkService: LinkService,
+            siteService: SiteService,
             router: Router) => {
-            underTest = new LinkAddComponent(linkService, router);
+            underTest = new LinkAddComponent(linkService, siteService, router);
         }));
 
-    it('Method submitLinkForm SHOULD redirect to links page WHEN added new link successfully', () => {
+    it('Method submitLink SHOULD redirect to links page WHEN added new link successfully', () => {
         // given
-        underTest.isUpdate = false;
+        spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
         spyOn(mockLinkService, 'addLink').and.returnValue(Observable.of(200));
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn(underTest, 'showLoader').and.stub();
+        spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockLinkService, 'setMessage').and.stub();
 
         // when
-        underTest.submitLinkForm();
+        underTest.submitLink();
 
         // then
-        expect(underTest.isUpdate).toBeFalsy();
         expect(mockLinkService.addLink).toHaveBeenCalled();
-        expect ( underTest.hideLoader ).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/links']);
     });
 
-    it('Method submitLinkForm SHOULD show error message WHEN added new link failed', () => {
+    it('Method submitLink SHOULD show error message WHEN added new link failed', () => {
         // given
-        underTest.isUpdate = false;
-        spyOn( underTest, 'showLoader' ).and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
+        spyOn(underTest, 'showLoader').and.stub();
         spyOn(mockLinkService, 'addLink').and.returnValue(Observable.throwError('error occurred'));
-        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn(underTest, 'hideLoader').and.stub();
 
         // when
-        underTest.submitLinkForm();
+        underTest.submitLink();
 
         // then
-        expect(underTest.isUpdate).toBeFalsy();
-        expect(underTest.isShowMessage).toBeTruthy();
         expect(underTest.errorMessage).toBe(underTest.failedMessage);
         expect(mockLinkService.addLink).toHaveBeenCalled();
-        expect ( underTest.hideLoader ).toHaveBeenCalled();
-    });
-
-    it('Method submitLinkForm SHOULD redirect to links page WHEN updated link successfully', () => {
-        // given
-        underTest.isUpdate = true;
-        spyOn(mockLinkService, 'updateLink').and.returnValue(Observable.of(200));
-        spyOn(mockRouter, 'navigate').and.stub();
-        spyOn(mockLinkService, 'setMessage').and.stub();
-
-        // when
-        underTest.submitLinkForm();
-
-        // then
-        expect(underTest.isUpdate).toBeTruthy();
-        expect(mockLinkService.updateLink).toHaveBeenCalled();
-        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/links']);
-    });
-
-    it('Method submitLinkForm SHOULD show error message WHEN updated link failed', () => {
-        // given
-        underTest.isUpdate = true;
-        spyOn(mockLinkService, 'updateLink').and.returnValue(Observable.throwError('error occurred'));
-
-        // when
-        underTest.submitLinkForm();
-
-        // then
-        expect(underTest.isUpdate).toBeTruthy();
-        expect(underTest.isShowMessage).toBeTruthy();
-        expect(underTest.errorMessage).toBe(underTest.failedMessage);
-        expect(mockLinkService.updateLink).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
     });
 });

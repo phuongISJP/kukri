@@ -1,107 +1,34 @@
-import {Component, Input, OnInit} from '@angular/core';
-import {PopupConfiguration} from '../../../shared/models/popup';
-import {BaseComponent, Link, LinkCreationRequest, LinkService} from '../../../shared';
+import {Component} from '@angular/core';
+import {LinkCreationRequest, LinkService, SiteService} from '../../../shared';
 import {Router} from '@angular/router';
+import {CommonComponent} from '../common/common.component';
 
 @Component({
-    templateUrl: './link-add.component.html',
+    templateUrl: '../common/common.component.html',
     styleUrls: ['../link.component.scss']
 })
-export class LinkAddComponent extends BaseComponent implements OnInit {
+export class LinkAddComponent extends CommonComponent {
     titlePage = 'Generate Link';
-    successfulMessage = 'Link generated successful';
-    failedMessage = 'This product link is not available for generating affiliate link.';
-    creativeId: number;
-    name: string;
-    linkUrl: string;
-    link: Link;
-    showLeaveLinkPopup = false;
-    leaveLinkPopupConfiguration = new PopupConfiguration();
-    errorMessage = '';
-    @Input() isUpdate = false;
-    @Input() submitButton = 'Generate';
+    submitButton = 'Generate';
 
     constructor(protected linkService: LinkService,
+                protected siteService: SiteService,
                 protected router: Router) {
-        super();
+        super(linkService, router);
     }
 
-    ngOnInit() {
-    }
-
-    submitLinkForm() {
-        const siteId = this.linkService.getCurrentSiteId();
-        if (this.isUpdate) {
-            const link = new Link(this.creativeId, this.name, this.linkUrl);
-            this.updateLinkForm(siteId, link);
-        } else {
-            this.showLoader();
-            const link = new LinkCreationRequest(this.name, this.linkUrl);
-            this.linkService.addLink(siteId, link).subscribe(next => {
-                    this.onSendMessage(this.successfulMessage);
-                    this.hideLoader();
-                    this.router.navigate(['/dashboard/links']);
-                },
-                error => {
-                    this.hideLoader();
-                    this.handleError(this.failedMessage);
-                });
-        }
-    }
-
-    updateLinkForm(siteId, link) {
-        this.linkService.updateLink(siteId, link).subscribe((response) => {
+    submitLink() {
+        const siteId = this.siteService.getCurrentSiteId();
+        this.showLoader();
+        const link = new LinkCreationRequest(this.name, this.linkUrl);
+        this.linkService.addLink(siteId, link).subscribe(next => {
                 this.onSendMessage(this.successfulMessage);
+                this.hideLoader();
                 this.router.navigate(['/dashboard/links']);
             },
             error => {
+                this.hideLoader();
                 this.handleError(this.failedMessage);
             });
-    }
-
-    handleError(errorMessage: string = ''): void {
-        this.errorMessage = errorMessage;
-    }
-
-    leave() {
-        this.setLeaveLinkPopup();
-    }
-
-    private setLeaveLinkPopup() {
-        this.showLeaveLinkPopup = true;
-        this.leaveLinkPopupConfiguration.title = 'Are you sure you want to leave this page?';
-        this.leaveLinkPopupConfiguration.message = 'Data you have entered may not be saved';
-        this.leaveLinkPopupConfiguration.actionConfirmationButtonName = 'Leave';
-        this.leaveLinkPopupConfiguration.actionCancellationButtonName = 'Cancel';
-        this.leaveLinkPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
-        this.leaveLinkPopupConfiguration.isActionConfirmationButtonLeft = false;
-    }
-
-    confirmLeaving(isLeavingConfirmed: boolean) {
-        if (isLeavingConfirmed) {
-            window.location.href = '/#/dashboard/links';
-            this.onSendMessage('');
-        } else {
-            this.cancelLeaving();
-        }
-    }
-
-    cancelLeaving() {
-        this.showLeaveLinkPopup = false;
-    }
-
-    onSendMessage(message) {
-        this.linkService.setMessage(message);
-    }
-
-    closeErrorMessage() {
-        this.errorMessage = '';
-    }
-
-    isChangedTextInfo(): boolean {
-        if (this.link) {
-            return this.name !== this.link.name || this.linkUrl !== this.link.linkUrl;
-        }
-        return true;
     }
 }
