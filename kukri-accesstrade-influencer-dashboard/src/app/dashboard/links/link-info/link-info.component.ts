@@ -9,12 +9,11 @@ import {Router} from '@angular/router';
 export class LinkInfoComponent extends BaseComponent implements OnInit {
   titlePage = 'Links';
   page = 'info';
-  links: Link[];
+  links: Link[] = [];
   copySuccessfulMessage = 'Link copied successful!';
   successMessage = '';
   isShowMessage = false;
   showMessageDuration: number = 5 * 1000;
-  isLoading = false;
 
   constructor(protected linkService: LinkService,
               protected router: Router) {
@@ -31,7 +30,6 @@ export class LinkInfoComponent extends BaseComponent implements OnInit {
     const siteId = this.linkService.getCurrentSiteId();
     this.linkService.listLinks(siteId).subscribe(links => {
       this.links = links;
-      this.isLoading = true;
       this.hideLoader();
     });
   }

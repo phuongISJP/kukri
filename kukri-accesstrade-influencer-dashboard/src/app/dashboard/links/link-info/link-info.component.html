@@ -7,7 +7,7 @@
     </div>
     <div class="container max-mob-size pb-3 pt-3 mt-4rem background-gray"
          style="height: calc(100vh - 4rem)!important;">
-        <section *ngIf="links" class="card bg-white pd-15" id="link-list">
+        <section *ngIf="links.length" class="card bg-white pd-15" id="link-list">
             <div class="link-scroll">
                 <ng-container *ngFor="let link of links">
                     <div class="social-account d-flex justify-content-between align-items-center">
@@ -27,7 +27,7 @@
                    class="btn btn-block btn-primary rounded-circle">{{"Generate link" | translate}}</a>
             </div>
         </section>
-        <div *ngIf="!links && !isLoading" class="content mt-15">
+        <div *ngIf="!links.length" class="content mt-15">
             <h3 class="title-link">Generate your first link now!</h3>
             <div class="d-flex justify-content-center">
                 <img src="assets/images/mascot.svg">
