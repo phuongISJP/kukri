@@ -8,7 +8,7 @@
     <div class="container max-mob-size pb-3 pt-3 mt-4rem background-gray"
          style="height: calc(100vh - 4rem)!important;">
         <section *ngIf="links.length" class="card bg-white pd-15" id="link-list">
-            <div class="link-scroll">
+            <div [class.link-scroll]="links.length > 8">
                 <ng-container *ngFor="let link of links">
                     <div class="social-account d-flex justify-content-between align-items-center">
                         <div class="ellipsis">
@@ -22,7 +22,7 @@
                     <div class="line"></div>
                 </ng-container>
             </div>
-            <div class="margin-top-20">
+            <div [class.margin-top-20]="links.length > 8">
                 <a [routerLink]="'/dashboard/links/link-add'"
                    class="btn btn-block btn-primary rounded-circle">{{"Generate link" | translate}}</a>
             </div>

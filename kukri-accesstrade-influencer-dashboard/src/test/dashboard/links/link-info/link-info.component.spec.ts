@@ -48,6 +48,19 @@ describe('LinkInfoComponent', () => {
             underTest = new LinkInfoComponent(linkService, siteService, router);
         }));
 
+    it('Method ngOnInit SHOULD call correct methods WHEN called', () => {
+        // given
+        spyOn(underTest, 'findLinks').and.stub();
+        spyOn(underTest, 'getSuccessMessage').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.findLinks).toHaveBeenCalled();
+        expect(underTest.getSuccessMessage).toHaveBeenCalled();
+    });
+
     it('Method findLinks SHOULD set correct link data WHEN called', () => {
         // given
         const link1: Link = createLink(68390, 'test2', 'url2');

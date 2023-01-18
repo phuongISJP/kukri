@@ -68,6 +68,19 @@ describe('LinkDetailsComponent', () => {
             underTest = new LinkDetailsComponent(linkService, siteService, router, route);
         }));
 
+    it('Method ngOnInit SHOULD call correct methods WHEN called', () => {
+        // given
+        spyOn(underTest, 'getCreativeIdFromParameter').and.stub();
+        spyOn(underTest, 'getLinkDetails').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.getCreativeIdFromParameter).toHaveBeenCalled();
+        expect(underTest.getLinkDetails).toHaveBeenCalled();
+    });
+
     it('Method getLinkDetails SHOULD set correct link data WHEN called', () => {
         // given
         const creativeId = 1234;

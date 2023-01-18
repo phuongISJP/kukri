@@ -5,15 +5,15 @@ import {HttpResponse} from '@angular/common/http';
 import {Assert} from '../../../assert';
 
 class MockApiService {
-    getData( path: string ): Observable<any> {
-        return of( path );
-    }
-
-    postDataAndExtractData( path: string, data: any ): Observable<any> {
+    getData(path: string): Observable<any> {
         return of(path);
     }
 
-    putDataAndExtractData( path: string, data: any ): Observable<any> {
+    postDataAndExtractData(path: string, data: any): Observable<any> {
+        return of(path);
+    }
+
+    putDataAndExtractData(path: string, data: any): Observable<any> {
         return of(path);
     }
 }
@@ -27,89 +27,77 @@ describe('LinkService', () => {
     const creativeId = 123;
 
     beforeEach(() => {
-        TestBed.configureTestingModule( {
+        TestBed.configureTestingModule({
             providers: [LinkService,
-                { provide: ApiService, useValue: mockApiService }]
+                {provide: ApiService, useValue: mockApiService}]
         });
     });
 
-    beforeEach( inject( [LinkService], ( linkService: LinkService ) => {
+    beforeEach(inject([LinkService], (linkService: LinkService) => {
         underTest = linkService;
-    }) );
+    }));
 
-    it( 'Method getCurrentSiteId SHOULD return correct site number WHEN it is available in localStorage', () => {
+    it('Method listLinks SHOULD return correct data WHEN called', () => {
         // given
-        localStorage.setItem( 'currentSiteId', siteId );
-        const expected = '2';
-
-        // when
-        const actual = underTest.getCurrentSiteId();
-
-        // then
-        expect( actual ).toBe( expected );
-    });
-
-    it( 'Method listLinks SHOULD return correct data WHEN called', () => {
-        // given
-        const expected = `/v1/publishers/me/influencer/${siteId}/creatives/custom-links`;
+        const url = `/v1/publishers/me/influencer/${siteId}/creatives/custom-links`;
 
         // when
         const actual = underTest.listLinks(siteId);
 
         // then
-        actual.subscribe( value => {
-            expect( value.toString() ).toBe( expected );
+        actual.subscribe(value => {
+            expect(value.toString()).toBe(url);
         });
     });
 
-    it( 'Method addLink SHOULD return correct data WHEN called', () => {
+    it('Method addLink SHOULD return correct data WHEN called', () => {
         // given
         const url = `/v1/publishers/me/influencer/${siteId}/creatives/custom`;
-        const expected: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const expected: HttpResponse<any> = new HttpResponse({body: 'json', status: 200});
         const request: LinkCreationRequest = new LinkCreationRequest(name, linkUrl);
-        spyOn( mockApiService, 'postDataAndExtractData' ).and.returnValue( of( expected ) );
+        spyOn(mockApiService, 'postDataAndExtractData').and.returnValue(of(expected));
 
         // when
         const actual = underTest.addLink(siteId, request);
 
         // then
-        expect( mockApiService.postDataAndExtractData ).toHaveBeenCalledWith( url, request );
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
+        expect(mockApiService.postDataAndExtractData).toHaveBeenCalledWith(url, request);
+        actual.subscribe(value => {
+            Assert.assertSame(expected, value);
         });
     });
 
-    it( 'Method updateLink SHOULD return correct data WHEN called', () => {
+    it('Method updateLink SHOULD return correct data WHEN called', () => {
         // given
         const url = `/v1/publishers/me/influencer/${siteId}/creatives/custom`;
-        const expected: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        const expected: HttpResponse<any> = new HttpResponse({body: 'json', status: 200});
         const request: Link = new Link(creativeId, name, linkUrl);
-        spyOn( mockApiService, 'putDataAndExtractData' ).and.returnValue( of( expected ) );
+        spyOn(mockApiService, 'putDataAndExtractData').and.returnValue(of(expected));
 
         // when
         const actual = underTest.updateLink(siteId, request);
 
         // then
-        expect( mockApiService.putDataAndExtractData ).toHaveBeenCalledWith( url, request );
-        actual.subscribe( value => {
-            Assert.assertSame( expected, value );
+        expect(mockApiService.putDataAndExtractData).toHaveBeenCalledWith(url, request);
+        actual.subscribe(value => {
+            Assert.assertSame(expected, value);
         });
     });
 
-    it( 'Method getLinkDetails SHOULD return correct data WHEN called', () => {
+    it('Method getLinkDetails SHOULD return correct data WHEN called', () => {
         // given
-        const expected = `/v1/publishers/me/influencer/${siteId}/creative/${creativeId}`;
+        const url = `/v1/publishers/me/influencer/${siteId}/creative/${creativeId}`;
 
         // when
         const actual = underTest.getLinkDetails(creativeId, siteId);
 
         // then
-        actual.subscribe( value => {
-            expect( value.toString() ).toBe( expected );
+        actual.subscribe(value => {
+            expect(value.toString()).toBe(url);
         });
     });
 
-    it( 'Method setMessage SHOULD set correct message WHEN called', () => {
+    it('Method setMessage SHOULD set correct message WHEN called', () => {
         // given
         const expected = 'this is message';
 
@@ -117,8 +105,8 @@ describe('LinkService', () => {
         underTest.setMessage(expected);
 
         // then
-        underTest.successMessage$.subscribe( value => {
-            expect( value.toString() ).toBe( expected );
+        underTest.successMessage$.subscribe(value => {
+            expect(value.toString()).toBe(expected);
         });
     });
 });
