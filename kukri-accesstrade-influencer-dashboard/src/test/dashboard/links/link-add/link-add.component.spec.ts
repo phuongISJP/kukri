@@ -41,7 +41,7 @@ describe('LinkAddComponent', () => {
         });
     });
 
-    beforeEach(inject([LinkService, Router, SiteService],
+    beforeEach(inject([LinkService, SiteService, Router],
         (
             linkService: LinkService,
             siteService: SiteService,

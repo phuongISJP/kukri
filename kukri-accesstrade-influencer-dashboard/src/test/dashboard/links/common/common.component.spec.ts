@@ -13,6 +13,10 @@ class MockLinkService {
     getCurrentSiteId(): string {
         return null;
     }
+
+    setMessage() {
+        return null;
+    }
 }
 
 describe('CommonComponent', () => {
@@ -40,6 +44,7 @@ describe('CommonComponent', () => {
     it('Method confirmLeaving SHOULD redirect to links list page WHEN isLeavingConfirmed is true', () => {
         // given
         spyOn(mockRouter, 'navigate').and.stub();
+        spyOn(mockLinkService, 'setMessage').and.stub();
 
         // when
         underTest.confirmLeaving(true);

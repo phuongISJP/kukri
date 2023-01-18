@@ -35,7 +35,7 @@ class MockLinkService {
 class MockActivatedRoute {
     params: Observable<Params> = null;
     queryParams: Observable<Params> = null;
-};
+}
 
 describe('LinkDetailsComponent', () => {
     let underTest: LinkDetailsComponent;
@@ -59,7 +59,7 @@ describe('LinkDetailsComponent', () => {
         });
     });
 
-    beforeEach(inject([LinkService, Router, ActivatedRoute, SiteService],
+    beforeEach(inject([LinkService, SiteService, Router, ActivatedRoute],
         (
             linkService: LinkService,
             siteService: SiteService,
