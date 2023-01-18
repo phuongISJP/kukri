@@ -29,6 +29,7 @@ export class AppComponent {
     ngOnInit() {
         this.localizationService.init();
         this.googleTagManagerUrlSafe = this.sanitizer.bypassSecurityTrustResourceUrl( this.googleTagManagerUrl );
+        this.localStorageService.setBooleanItem( localStorageName.isReloaded, true );
     }
 
     ngAfterContentInit() {

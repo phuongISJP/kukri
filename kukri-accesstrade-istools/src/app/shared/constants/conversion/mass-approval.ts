@@ -9,6 +9,7 @@ export const dateMediumFormat: string = "MMM d, y";
 export module conversionLocalizationMessages {
     export const updateEmailMessage: string = "updateEmailMessage";
     export const updateConfirmMessage: string = "updateConfirmMessage";
+    export const updateConfirmMessageIgnoreConfirmmationDate: string = "updateConfirmMessageIgnoreConfirmmationDate";
     export const updateFailMessage: string = "updateFailMessage";
     export const registerConfirmMessage: string = "registerConfirmMessage";
     export const registerConfirmMessageCsv : string = 'registerConfirmMessageCsv'
@@ -51,6 +52,7 @@ export module conversionUpdateMessages {
     export const updateFailMessage: string = "Sorry!Your request failed";
     export const updateStaffEmailUrl: string = "/s/account-setting";
     export const registerSuccessMessage: string = "It may take several minutes for the system to register the report. Please kindly wait for the email. Thank you.";
+    export const updateTotalPriceSuccessMessage: string = "Update process has started. You will be notified via email after completion."
 }
 
 export module conversionConfirmationTimeType {

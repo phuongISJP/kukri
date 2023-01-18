@@ -11,7 +11,8 @@ import {
     conversionPopupTitleOptions,
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
-    defaultPopupActionsButtonName
+    defaultPopupActionsButtonName,
+    conversionPermissions
 } from '../../shared/constants';
 import {
     CampaignService,
@@ -36,6 +37,9 @@ export class BaseUpdateComponent {
     hasCampaignChildren: boolean = hasCampaignChildren;
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasPermissionOfActionApproveCsv: boolean = false;
+    hasPermissionOfApprovedToPendingOrRejected: boolean = false;
+    hasPermissionOfRejectedToPendingOrApproved: boolean = false;
+    hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
     campaignsForSelector: Item[] = [];
     closedMonths: ClosureTargetMonth[] = [];
@@ -69,6 +73,8 @@ export class BaseUpdateComponent {
     localizationUpdateEmailMessage: string;
     localizationUpdateFailMessage: string;
     updateFailMessage: string;
+    hasPermission: boolean;
+    errorMessage: string;
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
@@ -101,12 +107,10 @@ export class BaseUpdateComponent {
             )
     }
 
-    hasMassActionApproveCsvShowPermisson() {
-        this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe(
-            hasPermission => {
-                this.hasPermissionOfActionApproveCsv = hasPermission;
-            }
-        );
+    hasMassActionApproveCsvShowPermission() {
+       this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe((hasPermission) =>{
+            this.hasPermissionOfActionApproveCsv = hasPermission;
+        });
     }
 
     setLastDayOfClosedMonth(): void {
@@ -265,5 +269,16 @@ export class BaseUpdateComponent {
 
     convertToLongDateFormat( date: string ): string {
         return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
+    }
+    formatBytes(bytes : number, decimals = 2): string {
+        if (bytes === 0) return '0 Bytes';
+    
+        const k = 1024;
+        const dm = decimals < 0 ? 0 : decimals;
+        const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
+    
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+    
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
     }
 }

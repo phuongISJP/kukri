@@ -11,6 +11,4 @@ export * from './sort';
 export * from './cache';
 export * from './social-media-account';
 export * from './link';
-export * from './link';
-export * from './link';
-export * from './link';
+export * from './notification.model';

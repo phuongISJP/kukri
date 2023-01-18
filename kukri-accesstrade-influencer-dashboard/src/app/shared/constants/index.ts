@@ -15,3 +15,4 @@ export * from './social-media-type';
 export * from './social-media-account';
 export * from './onboarding-question-progress';
 export * from './campaign';
+export * from './notification';

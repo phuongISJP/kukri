@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { HomeComponent } from './home.component';
-import { BaseModule } from '../../shared/modules';
+import {BaseModule, NotificationsModule} from '../../shared/modules';
 import { SlickCarouselModule } from 'ngx-slick-carousel';
 import { PipesModule } from '../../shared/modules/pipes.module';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +10,8 @@ import { FormsModule } from '@angular/forms';
         BaseModule,
         SlickCarouselModule,
         PipesModule,
-        FormsModule
+        FormsModule,
+        NotificationsModule
     ],
     declarations: [HomeComponent],
     exports: [HomeComponent]

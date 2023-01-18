@@ -1,16 +1,16 @@
-import { ErrorHandler, NgModule } from '@angular/core';
-import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { APP_BASE_HREF } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
-import { AppComponent } from './app.component';
-import { LoaderComponent } from './shared/components';
-import { routes } from './app.routes';
-import { TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
-import { DashboardModule } from './dashboard/dashboard.module';
-import { UserRedirectionModule } from './user-redirection/user-redirection.module';
+import {ErrorHandler, NgModule} from '@angular/core';
+import {BrowserModule} from '@angular/platform-browser';
+import {BrowserAnimationsModule} from '@angular/platform-browser/animations';
+import {APP_BASE_HREF} from '@angular/common';
+import {RouterModule} from '@angular/router';
+import {HttpClient, HttpClientModule} from '@angular/common/http';
+import {AppComponent} from './app.component';
+import {LoaderComponent} from './shared/components';
+import {routes} from './app.routes';
+import {TranslateLoader, TranslateModule, TranslateService} from '@ngx-translate/core';
+import {TranslateHttpLoader} from '@ngx-translate/http-loader';
+import {DashboardModule} from './dashboard/dashboard.module';
+import {UserRedirectionModule} from './user-redirection/user-redirection.module';
 import {
     ApiService,
     AuthService,
@@ -38,30 +38,34 @@ import {
     CategoryService,
     LinkService
 } from './shared/services';
+import {MatDialogModule} from '@angular/material/dialog';
 import { SignInModule } from './sign-in/sign-in.module';
 import { ToastrModule } from 'ngx-toastr';
 
-@NgModule( {
+@NgModule({
     imports: [
         BrowserModule,
         HttpClientModule,
         BrowserAnimationsModule,
-        RouterModule.forRoot(routes,{ useHash:true}),
+        RouterModule.forRoot(routes, {useHash: true}),
         DashboardModule,
         SignInModule,
         UserRedirectionModule,
         ToastrModule.forRoot(),
-        TranslateModule.forRoot( {
+        TranslateModule.forRoot({
             loader: {
                 provide: TranslateLoader,
-                useFactory: ( http: HttpClient ) => new TranslateHttpLoader( http, '/assets/i18n/', '.json' ),
+                useFactory: (http: HttpClient) => new TranslateHttpLoader(http, '/assets/i18n/', '.json'),
                 deps: [HttpClient]
             }
         }),
+        BrowserAnimationsModule,
+        MatDialogModule
     ],
     declarations: [
         AppComponent, LoaderComponent
     ],
+    entryComponents: [],
     exports: [AppComponent],
     providers: [
         {
@@ -100,4 +104,5 @@ import { ToastrModule } from 'ngx-toastr';
     ],
     bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {
+}
