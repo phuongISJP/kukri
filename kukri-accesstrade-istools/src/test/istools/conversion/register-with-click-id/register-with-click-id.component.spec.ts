@@ -110,7 +110,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermission' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -118,7 +118,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         // then
         expect( underTest.init ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
         expect( underTest.setLastDayOfClosedMonth ).not.toHaveBeenCalled();
         expect( underTest.loadCampaigns ).not.toHaveBeenCalled();
     });
@@ -131,7 +131,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         spyOn( underTest, 'setTodayAsDefault' ).and.stub();
         spyOn( underTest, 'setLastDayOfClosedMonth' ).and.stub();
         spyOn( underTest, 'loadCampaigns' ).and.stub();
-        spyOn( underTest, 'hasMassActionApproveCsvShowPermisson' ).and.stub();
+        spyOn( underTest, 'hasMassActionApproveCsvShowPermission' ).and.stub();
 
         // when
         underTest.ngOnInit();
@@ -142,7 +142,7 @@ describe( 'RegisterWithClickIdComponent Test', () => {
         expect( underTest.setLastDayOfClosedMonth ).toHaveBeenCalled();
         expect( underTest.loadCampaigns ).toHaveBeenCalled();
         expect( underTest.setTodayAsDefault ).toHaveBeenCalled();
-        expect( underTest.hasMassActionApproveCsvShowPermisson ).toHaveBeenCalled();
+        expect( underTest.hasMassActionApproveCsvShowPermission ).toHaveBeenCalled();
     });
 
     it( 'Method confirmRegisterProcess SHOULD call setRegisterSuccessPopupConfiguration method WHEN variation is true and success register', () => {
