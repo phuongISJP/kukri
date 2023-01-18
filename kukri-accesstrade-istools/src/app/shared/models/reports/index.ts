@@ -7,3 +7,4 @@ export * from './site-report';
 export * from './onboarding-email-report';
 export * from './report.model';
 export * from './report-conditions.model';
+export * from './bonus-report';

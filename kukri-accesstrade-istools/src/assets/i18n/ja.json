@@ -148,5 +148,27 @@
 
   "NOT_GENERATED": "NOT GENERATED",
   "GENERATED": "GENERATED",
-  "IS_PROCESSING": "PROCESSING"
+  "IS_PROCESSING": "PROCESSING",
+
+  "BONUS_REPORT": "BONUS_REPORT",
+  "Bonus Report": "Bonus Report",
+  "Bonus Setting ID": "Bonus Setting ID",
+  "Bonus Type": "Bonus Type",
+  "Site Name": "Site Name",
+  "Site ID": "Site ID",
+  "All": "All",
+  "Pending": "Pending",
+  "Approved": "Approved",
+  "Rejected": "Rejected",
+  "Conversion Bonus": "Conversion Bonus",
+  "Fixed Bonus": "Fixed Bonus",
+  "Mapping" : "Mapping",
+  "Publisher Bonus" : "Publisher Bonus",
+  "AT Bonus" : "AT Bonus",
+  "Publisher Agent Bonus" : "Publisher Agent Bonus",
+  "Merchant Agent Bonus" : "Merchant Agent Bonus",
+  "Not valid numbers" : "Not valid numbers",
+  "updateBonusConfirmMessage" : "<strong>Number of bonus : {{bonusCount}} </strong> <br />.<p>A notification will be sent to your email address <strong>{{email}}</strong> after all bonus were updated.</p><br /><p> Are you sure you'd like to update the bonuses?</p>",
+  "Failed to show bonus report. Please try again." : "Failed to show bonus report. Please try again.",
+  "All statuses are unchecked" : "All statuses are unchecked"
 }

@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import { ApiService } from '../common';
+import { ApiService, MomentService } from '../common';
 import {
+    BonusMappingDetails,
+    BonusReportConditions,
+    BonusReportConditionsForDownload,
+    BonusReportResponse,
     CampaignReport,
     CampaignReportConditions,
     CampaignReportConditionsForDownload,
@@ -17,9 +21,7 @@ import {
     SiteReportConditions,
     SiteReportConditionsForDownload
 } from '../../models';
-import { apiParamSeparator, apiParamValueSeparator, EmailType, conversionStatus } from '../../constants';
-import { MomentService } from "../common/moment.service";
-
+import { apiParamSeparator, apiParamValueSeparator, conversionStatus, EmailType } from '../../constants';
 import { CheckboxNamesPipe } from '../../pipes';
 
 @Injectable()
@@ -204,6 +206,31 @@ export class ReportService {
     }
 
     /**
+     * Returns bonus report.
+     * @param {BonusReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return bonus report
+     */
+    getBonusReport( conditions: BonusReportConditions, zoneId: string ): Observable<BonusReportResponse> {
+        let parameters: string[] = [
+            `fromDate=` + conditions.fromDate.toString(),
+            `toDate=` + conditions.toDate.toString(),
+            `periodBase=${ conditions.selectedPeriodBase }`];
+
+        this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
+        this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+        this.createBonusTypeParameter( conditions.selectedBonusType, parameters );
+        this.createBonusSettingIdsParameter( conditions.bonusSettingIds, parameters );
+        this.createSelectedBonusStatusesParameter( conditions.selectedStatuses, parameters );
+        this.createCountryCodeParameter( conditions.selectedCountryCode, parameters );
+        return this.apiService.getData( `/v1/staff/reports/bonus?${ parameters.join( apiParamSeparator ) }` );
+    }
+
+    getBonusMappingDetails(bonusId: string): Observable<BonusMappingDetails[]> {
+        return this.apiService.getData(`/v1/staff/reports/bonus-mapping/${bonusId}`);
+    }
+
+    /**
      * Returns date parameter.
      * @param {string} date - the raw date parameter
      * @param {zoneId} zoneId - zoneId of the country
@@ -339,7 +366,7 @@ export class ReportService {
 
     /**
      * Create publisher IDs parameter
-     * @param {string} - the publisher IDs
+     * @param {string} publisherIds -  the publisher IDs
      * @param {string} selectedPublishers - the selected publishers
      * @param {string[]} parameters - the collected parameters
      */
@@ -804,6 +831,68 @@ export class ReportService {
     }
 
     /**
+     * Create bonus setting IDs
+     * @param {string} bonusSettingIds - the bonus setting IDs
+     * @return formattedBonusSettingIds
+     */
+    createBonusSettingIds( bonusSettingIds: string ): string[] {
+        if ( bonusSettingIds && bonusSettingIds.length > 0 ) {
+            let formattedBonusSettingIds: string = bonusSettingIds.replace( /\n/gi, apiParamValueSeparator );
+            return formattedBonusSettingIds.split( apiParamValueSeparator );
+        }
+        return [];
+    }
+
+    /**
+     * Create bonus setting IDs parameter
+     * @param {string} bonusSettingIds - the bonus setting IDs
+     * @param {string[]} parameters - the collected parameters
+     */
+    createBonusSettingIdsParameter( bonusSettingIds: string, parameters: string[] ): void {
+        if ( bonusSettingIds && bonusSettingIds.length > 0 ) {
+            let formattedBonusSettingIds: string = bonusSettingIds.replace( /\n/gi, apiParamValueSeparator );
+            parameters.push( `bonusSettingIds=${ formattedBonusSettingIds }` );
+        }
+    }
+
+    /**
+     * Create selected statuses parameter
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @param {string[]} parameters - the collected parameters
+     */
+    createSelectedBonusStatusesParameter( selectedStatuses: Checkbox[], parameters: string[] ): void {
+        if ( selectedStatuses && selectedStatuses.length > 0 ) {
+            let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( selectedStatuses, apiParamValueSeparator );
+            parameters.push( `bonusStatuses=${ formattedBonusStatuses }` );
+        }
+    }
+
+    /**
+     * Create selected statuses
+     * @param {Checkbox[]} selectedStatuses - the selected statuses
+     * @return formattedBonusStatuses
+     */
+    createSelectedBonusStatuses( selectedStatuses: Checkbox[] ): string[] {
+        let bonusStatuses = selectedStatuses.filter( item => item.name !== conversionStatus.pendingForMerchantPayment );
+        if ( bonusStatuses && bonusStatuses.length > 0 ) {
+            let formattedBonusStatuses: string = this.checkboxNamesPipe.transform( bonusStatuses, apiParamValueSeparator );
+            return formattedBonusStatuses.split( apiParamValueSeparator );
+        }
+        return [];
+    }
+
+    /**
+     * Create bonus types parameter
+     * @param {string} selectedBonusTypes - the selected bonus types
+     * @param {string[]} parameters - the collected parameters
+     */
+    createBonusTypeParameter( selectedBonusTypes: string, parameters: string[] ) {
+        if ( selectedBonusTypes ) {
+            parameters.push( `bonusType=${ selectedBonusTypes }` );
+        }
+    }
+
+    /**
      * send conversion report to Gurkha API for downloading process.
      * @param {ConversionReportConditions} conditions - the report search condition
      * @param {zoneId} zoneId - zoneId of the country
@@ -926,4 +1015,33 @@ export class ReportService {
         siteReportConditionsForDownload.publisherType = conditions.selectedPublisherType;
         return this.apiService.putDataAndExtractResult( '/v1/staff/reports/site/async-export', siteReportConditionsForDownload );
     }
+
+    /**
+     * send conversion report to Gurkha API for downloading process.
+     * @param {ConversionReportConditions} conditions - the report search condition
+     * @param {zoneId} zoneId - zoneId of the country
+     * @return Observable<any>
+     */
+    requestBonusReportForAsyncExport( conditions: BonusReportConditions, zoneId: string ): Observable<any> {
+
+        const bonusReportConditionsForDownload: BonusReportConditionsForDownload =
+            new BonusReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
+
+        bonusReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
+
+        bonusReportConditionsForDownload.bonusType = conditions.selectedBonusType;
+
+        bonusReportConditionsForDownload.bonusSettingIds = this.createBonusSettingIds( conditions.bonusSettingIds );
+
+        bonusReportConditionsForDownload.statuses = this.createSelectedBonusStatuses( conditions.selectedStatuses );
+
+        bonusReportConditionsForDownload.campaignIds = this.createCampaignIds( conditions.campaignIds, conditions.selectedCampaigns );
+
+        bonusReportConditionsForDownload.siteIds = this.createSiteIds( conditions.siteIds, conditions.selectedSites );
+
+        bonusReportConditionsForDownload.countryCode = conditions.selectedCountryCode;
+
+        return this.apiService.putDataAndExtractResult( '/v1/staff/reports/bonus/async-export', bonusReportConditionsForDownload );
+    }
+
 }
