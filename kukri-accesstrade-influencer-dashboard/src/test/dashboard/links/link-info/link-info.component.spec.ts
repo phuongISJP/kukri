@@ -3,6 +3,7 @@ import {Link, LinkService, SiteService} from '../../../../app';
 import {Observable} from 'rxjs-compat/Observable';
 import {Router} from '@angular/router';
 import {LinkInfoComponent} from '../../../../app/dashboard/links';
+import {throwError} from "rxjs";
 
 class MockRouter {
     navigate(): void {
@@ -81,6 +82,24 @@ describe('LinkInfoComponent', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
+    });
+
+    it('Method findLinks SHOULD redirect to 404 page WHEN system errors occur', () => {
+        // given
+        spyOn(mockLinkService, 'listLinks').and.returnValue(throwError(''));
+        spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
+        spyOn(underTest, 'showLoader').and.stub();
+        spyOn(underTest, 'hideLoader').and.stub();
+        spyOn(mockRouter, 'navigate').and.stub();
+
+        // when
+        underTest.findLinks();
+
+        // then
+        expect(underTest.showLoader).toHaveBeenCalled();
+        expect(underTest.hideLoader).toHaveBeenCalled();
+        expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
+        expect(mockRouter.navigate).toHaveBeenCalledWith(['/dashboard/404']);
     });
 
     it('Method onCopyInfluencerLink SHOULD show success message WHEN isCopied is true', () => {

@@ -30,9 +30,13 @@ export class LinkInfoComponent extends BaseComponent implements OnInit {
         this.showLoader();
         const siteId = this.siteService.getCurrentSiteId();
         this.linkService.listLinks(siteId).subscribe(links => {
-            this.links = links;
-            this.hideLoader();
-        });
+                this.links = links;
+                this.hideLoader();
+            },
+            error => {
+                this.hideLoader();
+                this.router.navigate(['/dashboard/404']);
+            });
     }
 
     onCopyInfluencerLink(isCopied: boolean) {
