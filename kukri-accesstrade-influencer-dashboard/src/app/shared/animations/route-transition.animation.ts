@@ -95,7 +95,6 @@ export const slider =
         transition( '* => editProfile', toUp ),
         transition( '* => AddSocialMediaAccount, * => EditSocialMediaAccount, * => EditBankAccount', toUp ),
         transition( 'AddSocialMediaAccount => *, EditSocialMediaAccount => *, EditBankAccount => *', toDown ),
-        transition( 'LinkInfo => *', toTheRight ),
-        transition( 'LinkAdd => *', toTheLeft ),
-        transition( 'LinkDetails => *', toTheLeft ),
+        transition( 'LinkAdd => LinkInfo, LinkDetails => LinkInfo', toDown ),
+        transition( 'LinkInfo => LinkAdd, LinkInfo => LinkDetails', toUp ),
     ] );
