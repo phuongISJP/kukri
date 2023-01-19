@@ -61,12 +61,4 @@ export class CommonComponent extends BaseComponent {
     isChangedText(): boolean {
         return this.name !== this.link.name || this.linkUrl !== this.link.linkUrl;
     }
-
-    showLoader() {
-        LoaderComponent.show();
-    }
-
-    hideLoader() {
-        LoaderComponent.hide();
-    }
 }
