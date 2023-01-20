@@ -11,7 +11,8 @@ import {
     conversionPopupTitleOptions,
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
-    defaultPopupActionsButtonName
+    defaultPopupActionsButtonName,
+    conversionPermissions
 } from '../../shared/constants';
 import {
     CampaignService,
@@ -36,6 +37,9 @@ export class BaseUpdateComponent {
     hasCampaignChildren: boolean = hasCampaignChildren;
     isCountrySelectionEnabled: boolean = env.isCountrySelectionEnabled;
     hasPermissionOfActionApproveCsv: boolean = false;
+    hasPermissionOfApprovedToPendingOrRejected: boolean = false;
+    hasPermissionOfRejectedToPendingOrApproved: boolean = false;
+    hasPermissionOfPendingToApprovedOrRejected: boolean = false;
 
     campaignsForSelector: Item[] = [];
     closedMonths: ClosureTargetMonth[] = [];
@@ -69,6 +73,8 @@ export class BaseUpdateComponent {
     localizationUpdateEmailMessage: string;
     localizationUpdateFailMessage: string;
     updateFailMessage: string;
+    hasPermission: boolean;
+    errorMessage: string;
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
@@ -101,12 +107,10 @@ export class BaseUpdateComponent {
             )
     }
 
-    hasMassActionApproveCsvShowPermisson() {
-        this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe(
-            hasPermission => {
-                this.hasPermissionOfActionApproveCsv = hasPermission;
-            }
-        );
+    hasMassActionApproveCsvShowPermission() {
+       this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe((hasPermission) =>{
+            this.hasPermissionOfActionApproveCsv = hasPermission;
+        });
     }
 
     setLastDayOfClosedMonth(): void {

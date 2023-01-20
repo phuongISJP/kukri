@@ -23,7 +23,9 @@ import {
     conversionUpdateMessages,
     defaultPopupActionsButtonName,
     updateIdType,
-    conversionConfirmationTimeType
+    conversionConfirmationTimeType,
+    conversionPermissions,
+    Permissions
 } from '../../../shared/constants';
 import {
     ClosureTargetMonth,
@@ -32,6 +34,7 @@ import {
 } from '../../../shared/models';
 import { BaseUpdateComponent } from '../base-update.component';
 import { env } from "../../../../environments/environment";
+import { forkJoin } from "rxjs";
 
 @Component( {
     templateUrl: './mass-approval.component.html',
@@ -59,6 +62,8 @@ export class MassApprovalComponent extends BaseUpdateComponent {
     updateConfirmPopupConfiguration = new PopupConfiguration();
     updateFailPopupConfiguration = new PopupConfiguration();
     updateSuccessPopupConfiguration = new PopupConfiguration();
+    errorMessage: string;
+   
 
     constructor( protected campaignService: CampaignService,
         protected countryService: CountryService,
@@ -79,7 +84,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             this.loadCampaigns();
         }
         this.setTodayAsDefault();
-        this.hasMassActionApproveCsvShowPermisson();
+        this.hasMassActionApproveCsvShowPermission();
         this.setDateRangePicker();
     }
 
@@ -151,10 +156,15 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         this.updateConfirmPopupConfiguration.isActionConfirmationButtonLeft = false;
         const message: { [key: string]: number | string } = {};
         message[conversionUpdateConfirmParamNames.conversionStatus] = this.conditions.selectedConversionStatus;
-        message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat( this.conditions.selectedConfirmationDate );
         message[conversionUpdateConfirmParamNames.conversionIds] = this.conditions.ids.split( "\n" ).length;
         message[conversionUpdateConfirmParamNames.email] = this.email;
-        this.localizationService.localizeWithParameters( conversionLocalizationMessages.updateConfirmMessage, message ).subscribe(
+        let updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessage;
+        if (this.conditions.selectedConversionStatus != conversionStatus.pending) {
+            message[conversionUpdateConfirmParamNames.confirmationDate] = this.convertToLongDateFormat(this.conditions.selectedConfirmationDate);
+        } else {
+            updateConfirmMessage = conversionLocalizationMessages.updateConfirmMessageIgnoreConfirmmationDate;
+        }
+        this.localizationService.localizeWithParameters( updateConfirmMessage, message ).subscribe(
             ( localizedString: string ) => {
                 this.isShowUpdateConfirmPopup = true;
                 this.updateConfirmPopupConfiguration.messageWithInnerHtml = localizedString;
@@ -241,6 +251,37 @@ export class MassApprovalComponent extends BaseUpdateComponent {
             case conversionConfirmationTimeType.custom:
                 this.conditions.selectedConfirmationDate = this.customDate;
             break;
+        }
+    }
+    
+    hasMassActionApproveCsvShowPermission() {
+        forkJoin([this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ),
+            this.permissionService.hasPermission( Permissions.approvedToPendingOrRejected ),
+            this.permissionService.hasPermission( Permissions.rejectedToPendingOrApproved ),
+            this.permissionService.hasPermission( Permissions.pendingToApprovedOrRejected )
+        ]).subscribe(([hasPermissionOfActionApproveCsv, hasPermissionOfApprovedToPendingOrRejected, hasPermissionOfRejectedToPendingOrApproved, hasPermissionOfPendingToApprovedOrRejected]) =>{
+            this.hasPermissionOfActionApproveCsv = hasPermissionOfActionApproveCsv;
+            this.hasPermissionOfApprovedToPendingOrRejected = hasPermissionOfApprovedToPendingOrRejected;
+            this.hasPermissionOfRejectedToPendingOrApproved = hasPermissionOfRejectedToPendingOrApproved;
+            this.hasPermissionOfPendingToApprovedOrRejected = hasPermissionOfPendingToApprovedOrRejected;
+            if (this.hasPermissionOfApprovedToPendingOrRejected || this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected){
+                this.hasPermission = true;
+                this.initStatusWithPermission();
+            }else {
+                this.errorMessage = conversionPermissions.noPermissions;
+                this.hasPermission = false;
+            }
+        }, error => {
+            this.errorMessage = conversionPermissions.noPermissions;
+            this.hasPermission = false;
+        });
+    }
+
+    initStatusWithPermission(){
+        if ( this.hasPermissionOfRejectedToPendingOrApproved || this.hasPermissionOfPendingToApprovedOrRejected ){
+            this.conditions.selectedConversionStatus = conversionStatus.approved;
+        } else if ( this.hasPermissionOfApprovedToPendingOrRejected) {
+            this.conditions.selectedConversionStatus = conversionStatus.rejected;
         }
     }
 }

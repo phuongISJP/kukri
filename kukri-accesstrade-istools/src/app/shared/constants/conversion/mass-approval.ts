@@ -9,6 +9,7 @@ export const dateMediumFormat: string = "MMM d, y";
 export module conversionLocalizationMessages {
     export const updateEmailMessage: string = "updateEmailMessage";
     export const updateConfirmMessage: string = "updateConfirmMessage";
+    export const updateConfirmMessageIgnoreConfirmmationDate: string = "updateConfirmMessageIgnoreConfirmmationDate";
     export const updateFailMessage: string = "updateFailMessage";
     export const registerConfirmMessage: string = "registerConfirmMessage";
     export const registerConfirmMessageCsv : string = 'registerConfirmMessageCsv'
