@@ -64,10 +64,10 @@ describe('LinkInfoComponent', () => {
 
     it('Method findLinks SHOULD set correct link data WHEN called', () => {
         // given
-        const link1: Link = createLink(68390, 'test2', 'url2');
-        const link2: Link = createLink(68391, 'test1', 'url1');
-        const link3: Link = createLink(12, 'test3', 'url3');
-        const link4: Link = createLink(68392, 'test4', 'url4');
+        const link1: Link = createLink(68390, 'test2', 'linkUrl2', 'affiliateLinkUrl2');
+        const link2: Link = createLink(68391, 'test1', 'linkUrl1', 'affiliateLinkUrl1');
+        const link3: Link = createLink(12, 'test3', 'linkUrl3', 'affiliateLinkUrl3');
+        const link4: Link = createLink(68392, 'test4', 'linkUrl4', 'affiliateLinkUrl4');
         const links = [link1, link2, link3, link4];
         spyOn(mockLinkService, 'listLinks').and.returnValue(Observable.of(links));
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
@@ -116,11 +116,12 @@ describe('LinkInfoComponent', () => {
         expect(underTest.setTimeOutForShowMessage).toHaveBeenCalled();
     });
 
-    function createLink(id: number, name: string, url: string): Link {
+    function createLink(id: number, name: string, linkUrl: string, affiliateLinkUrl: string): Link {
         const link: Link = new Link();
         link.creativeId = id;
         link.name = name;
-        link.linkUrl = url;
+        link.linkUrl = linkUrl;
+        link.affliateLink = affiliateLinkUrl;
         return link;
     }
 });
