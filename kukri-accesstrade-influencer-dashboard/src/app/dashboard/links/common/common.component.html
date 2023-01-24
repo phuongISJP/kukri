@@ -1,0 +1,51 @@
+<div class="max-mob-size m-auto link-add">
+    <div class="navbar bg-white title-header border-bottom-line max-mob-size m-auto p-3 fixed-top">
+        <h5 class="text-dark w-100 text-center" style="margin: 0 30px;">{{ titlePage | translate }}</h5>
+        <a class="text-dark position-absolute font-weight-bold fas fa-times" (click)="leave()"> </a>
+    </div>
+    <div class="container max-mob-size bg-white p-3 card mb-5 mt-4rem">
+        <div class="form-group">
+            <div class="mb-3">
+                <input autofocus type="text" class="form-control border-radius-20 height-input-text"
+                       [class.has-error]="linkName.invalid && (linkName.dirty || linkName.touched) && linkName.errors?.required"
+                       name="name" placeholder="{{'Link name' | translate}}"
+                       [(ngModel)]="name" #linkName="ngModel" required>
+                <div *ngIf="linkName.invalid && (linkName.dirty || linkName.touched)">
+                    <p *ngIf="linkName.errors?.required" class="text-left required-text">{{ "Required" | translate }}
+                    </p>
+                </div>
+            </div>
+            <div class="mb-3">
+                <textarea type="url" pattern="http(s)?://.*" class="border-radius-10 form-control  height-input-text"
+                          name="url" placeholder="{{'Product Link' | translate}}"
+                          [(ngModel)]="linkUrl" #url="ngModel"
+                          [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors"
+                          required></textarea>
+                <div *ngIf="url.invalid && (url.dirty || url.touched)">
+                    <p *ngIf="url.errors?.required" class="text-left required-text">{{"Required" | translate}}</p>
+                    <p *ngIf="url.errors?.pattern"
+                       class="text-left required-text">{{"URL is not correct" | translate}}</p>
+                </div>
+                <p *ngIf="url.untouched || !url.errors?.required" class="text-muted font-14">
+                    e.g. https://.... or test@testing.com</p>
+            </div>
+            <div *ngIf="errorMessage" class="link-error-alert alert-danger border-radius-5 mb-0">
+                <div class="d-flex justify-content-between">
+                    <span class="mr-2">{{errorMessage | translate}}</span>
+                    <i class="fa fa-times" (click)="closeErrorMessage()"></i>
+                </div>
+            </div>
+        </div>
+        <div class="fixed-bottom">
+            <div class="max-mob-size buttonCont fixed-bottom m-auto p-3 bg-white border-top-line">
+                <button type="button" class="btn btn-block btn-primary rounded-circle"
+                        (click)="submitLink()"
+                        [disabled]="url.errors || linkName.errors || !isChangedText()">
+                    {{ submitButton | translate }}
+                </button>
+            </div>
+        </div>
+    </div>
+    <at-popup [popupConfiguration]="leaveLinkPopupConfiguration" (confirmPopup)="confirmLeaving($event)"
+              [isVisible]="showLeaveLinkPopup"></at-popup>
+</div>

@@ -13,6 +13,12 @@
                   <span>{{"Report" | translate}}</span>
               </a>
           </li>
+          <li class="nav-item" [class.active]="isActiveLink" >
+              <a [routerLink]="['/dashboard/links']" class="py-2">
+                  <i class="fa fa-link mb-1 fa-rotate-90"></i>
+                  <span>{{"Links" | translate}}</span>
+              </a>
+          </li>
           <li class="nav-item" [class.active]="isActiveAccount" >
               <a [routerLink]="['/dashboard/account']" class="py-2">
                   <i class="fa fa-user mb-1"></i>
