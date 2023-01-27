@@ -506,9 +506,10 @@ describe( "BonusTableComponent Test", () => {
         expect( csvData ).toBeDefined();
     } );
 
-    it( "Method getDataForExport SHOULD return data for export WHEN called", () => {
+    it( "Method getDataForExport SHOULD return data for export WHEN isFixedBonus is true", () => {
         // given
         underTest.bonusItems = mockReportData;
+        underTest.isFixedBonus = true;
         const expected = [
             {
                 "Bonus ID": 1,
@@ -524,6 +525,44 @@ describe( "BonusTableComponent Test", () => {
             },
             {
                 "Bonus ID": 2,
+                "Campaign ID": 100,
+                "Site ID": 1001,
+                "Confirmation Date": "2022-09-12 22:10:19",
+                "Status": "PENDING",
+                "AT Bonus": 100,
+                "Publisher Bonus": 1000,
+                "Merchant Agent Bonus": "--",
+                "Publisher Agent Bonus": "--",
+                "Bonus Setting ID": 3
+            }
+        ];
+
+        // when
+        const actual = underTest.getDataForExport();
+
+        // then
+        expect( actual ).toEqual( expected );
+    } );
+
+    it( "Method getDataForExport SHOULD return data for export WHEN isFixedBonus is false", () => {
+        // given
+        underTest.bonusItems = mockReportData;
+        underTest.isFixedBonus = false
+        const expected = [
+            {
+                "Conversion ID": 1,
+                "Campaign ID": 100,
+                "Site ID": 1001,
+                "Confirmation Date": "2022-09-12 22:10:19",
+                "Status": "APPROVED",
+                "AT Bonus": 100,
+                "Publisher Bonus": 1000,
+                "Merchant Agent Bonus": "--",
+                "Publisher Agent Bonus": "--",
+                "Bonus Setting ID": 1
+            },
+            {
+                "Conversion ID": 2,
                 "Campaign ID": 100,
                 "Site ID": 1001,
                 "Confirmation Date": "2022-09-12 22:10:19",
