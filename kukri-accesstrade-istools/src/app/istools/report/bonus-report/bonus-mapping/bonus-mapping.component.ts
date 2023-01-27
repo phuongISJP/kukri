@@ -18,6 +18,7 @@ export class BonusMappingComponent {
     toItem: number = 10;
     totalItems: number;
     mappingItems: BonusMappingDetails[] = [];
+    isLoading: boolean = false;
 
     constructor(
         protected reportService: ReportService,
@@ -27,11 +28,14 @@ export class BonusMappingComponent {
     }
 
     ngOnInit() {
+        this.isLoading = true;
         this.reportService.getBonusMappingDetails( this.mappingId ).subscribe( ( result: BonusMappingDetails[] ) => {
             this.mappingItems = result;
             this.setCurrentPageData( this.mappingItems );
-
-        } );
+            this.isLoading = false;
+        }, error => {
+            this.isLoading = false;
+        });
     }
 
     setPage( pageNo: number ): void {
@@ -42,6 +46,7 @@ export class BonusMappingComponent {
     setCurrentPageData( mappingItems: BonusMappingDetails[] ): void {
         let endPoint: number = this.currentPage * this.currentPageSize;
         if ( mappingItems && mappingItems.length > 0 ) {
+            this.totalItems = mappingItems.length;
             this.currentPageData = mappingItems.slice( endPoint - this.currentPageSize, endPoint );
             this.fromItem = this.currentPage * this.currentPageSize - this.currentPageSize + 1;
             this.toItem = this.fromItem + this.currentPageSize - 1;
