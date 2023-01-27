@@ -456,10 +456,15 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaderLabels[35] ).toBe( 'Click Referer' );
         expect( exportHeaderLabels[36] ).toBe( 'Click URL' );
         expect( exportHeaderLabels[37] ).toBe( 'Click User Agent' );
-        expect( exportHeaderLabels[38] ).toBe( 'c1' );
-        expect( exportHeaderLabels[39] ).toBe( '2' );
-        expect( exportHeaderLabels[40] ).toBe( 'c3-1' );
-        expect( exportHeaderLabels[41] ).toBe( 'c3-2' );
+        expect( exportHeaderLabels[38] ).toBe( 'AT Bonus' );
+        expect( exportHeaderLabels[39] ).toBe( 'Publisher Bonus' );
+        expect( exportHeaderLabels[40] ).toBe( 'Publisher Agent Bonus' );
+        expect( exportHeaderLabels[41] ).toBe( 'Merchant Agent Bonus' );
+        expect( exportHeaderLabels[42] ).toBe( 'Bonus Setting ID' );
+        expect( exportHeaderLabels[43] ).toBe( 'c1' );
+        expect( exportHeaderLabels[44] ).toBe( '2' );
+        expect( exportHeaderLabels[45] ).toBe( 'c3-1' );
+        expect( exportHeaderLabels[46] ).toBe( 'c3-2' );
     } );
 
     it( 'Method flattenParametersOf SHOULD return correct data WHEN called', () => {
