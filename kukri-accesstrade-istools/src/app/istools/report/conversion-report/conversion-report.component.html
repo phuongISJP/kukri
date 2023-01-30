@@ -329,6 +329,11 @@
                               <th class="text-left">{{"Transaction Amount" | translate}}</th>
                               <th class="text-left">{{"Discount Amount" | translate}}</th>
                               <th class="text-left">{{"Commission Type" | translate}}</th>
+                              <th class="text-left">{{"At Bonus" | translate}}</th>
+                              <th class="text-left">{{"Publisher Bonus" | translate}}</th>
+                              <th class="text-left">{{"Merchant Agent Bonus" | translate}}</th>
+                              <th class="text-left">{{"Publisher Agent Bonus" | translate}}</th>
+                              <th class="text-left">{{"Bonus Setting ID" | translate}}</th>
                               <th class="text-left">{{"Publisher Reward" | translate}}</th>
                               <th class="text-left">{{"AT Commission" | translate}}</th>
                               <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
@@ -358,11 +363,6 @@
                               <th class="text-left">{{"Click Referer" | translate}}</th>
                               <th class="text-left">{{"Click URL" | translate}}</th>
                               <th class="text-left">{{"Click User Agent" | translate}}</th>
-                              <th class="text-left">{{"At Bonus" | translate}}</th>
-                              <th class="text-left">{{"Publisher Bonus" | translate}}</th>
-                              <th class="text-left">{{"Publisher Agent Bonus" | translate}}</th>
-                              <th class="text-left">{{"Merchant Agent Bonus" | translate}}</th>
-                              <th class="text-left">{{"Bonus Setting ID" | translate}}</th>
                               <th class="text-left">{{"Publisher Sub IDs" | translate}}</th>
                           </tr>
                       </thead>
@@ -378,6 +378,11 @@
                                   <td class="text-right">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
                                   <td class="text-right">{{conversionReport.discountAmount | thousandsSeparator}}</td>
                                   <td class="text-left">{{conversionReport.rewardType}}</td>
+                                  <td class="text-left">{{conversionReport.atBonus}}</td>
+                                  <td class="text-left">{{conversionReport.publisherBonus}}</td>
+                                  <td class="text-left">{{conversionReport.publisherAgentBonus}}</td>
+                                  <td class="text-left">{{conversionReport.merchantAgentBonus}}</td>
+                                  <td class="text-left">{{conversionReport.bonusSettingId}}</td>
                                   <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
                                   <td class="text-right">{{conversionReport.atCommission | thousandsSeparator}}</td>
                                   <td class="text-right">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>
@@ -409,11 +414,6 @@
                                   <td class="text-left">{{conversionReport.clickReferer}}</td>
                                   <td class="text-left">{{conversionReport.clickUrl}}</td>
                                   <td class="text-left">{{conversionReport.clickUserAgent}}</td>
-                                  <td class="text-left">{{conversionReport.atBonus}}</td>
-                                  <td class="text-left">{{conversionReport.publisherBonus}}</td>
-                                  <td class="text-left">{{conversionReport.publisherAgentBonus}}</td>
-                                  <td class="text-left">{{conversionReport.merchantAgentBonus}}</td>
-                                  <td class="text-left">{{conversionReport.bonusSettingId}}</td>
                                   <td class="text-left">
                                       <span *ngFor="let parameter of conversionReport.parameters; let i = index"><ng-container *ngIf="i > 0">&</ng-container>{{parameter.name}}={{parameter.value}}</span>
                                   </td>
