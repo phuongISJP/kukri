@@ -85,13 +85,12 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
 
     setDataByStatus() {
         let endPoint: number = this.currentPage * this.currentPageSize;
-        let dataByStatus = this.bonusItems.filter( item => this.selectedStatusLabels.indexOf( item.status ) >= 0 );
-        this.totalItems = dataByStatus.length;
-        if ( dataByStatus && dataByStatus.length > 0 ) {
-            this.currentPageData = dataByStatus.slice( endPoint - this.currentPageSize, endPoint );
-        } else {
-            this.currentPageData = [];
+        let dataByStatus = this.bonusItems;
+        if (this.selectedStatusLabels && this.selectedStatusLabels.length > 0){
+            dataByStatus = this.bonusItems.filter( item => this.selectedStatusLabels.indexOf( item.status ) >= 0 );
         }
+        this.totalItems = dataByStatus.length;
+        this.currentPageData = dataByStatus.slice( endPoint - this.currentPageSize, endPoint );
     }
 
     setCurrentPageData(): void {
