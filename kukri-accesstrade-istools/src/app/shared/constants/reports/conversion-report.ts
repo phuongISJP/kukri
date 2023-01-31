@@ -8,6 +8,11 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Transaction Amount': 'transactionAmount',
     'Discount Amount': 'discountAmount',
     'Commission Type': 'rewardType',
+    'AT Bonus': 'atBonus',
+    'Publisher Bonus': 'publisherBonus',
+    'Merchant Agent Bonus': 'merchantAgentBonus',
+    'Publisher Agent Bonus': 'publisherAgentBonus',
+    'Bonus Setting ID': 'bonusSettingId',
     'Publisher Reward': 'reward',
     'AT Commission': 'atCommission',
     'Merchant Agent Commission': 'merchantAgentCommission',
@@ -36,12 +41,7 @@ export const fixedExportHeaders: { [key: string]: string } = {
     'Publisher Site User ID': 'pointbackId',
     'Click Referer': 'clickReferer',
     'Click URL': 'clickUrl',
-    'Click User Agent': 'clickUserAgent',
-    'AT Bonus': 'atBonus',
-    'Publisher Bonus': 'publisherBonus',
-    'Publisher Agent Bonus': 'publisherAgentBonus',
-    'Merchant Agent Bonus': 'merchantAgentBonus',
-    'Bonus Setting ID': 'bonusSettingId'
+    'Click User Agent': 'clickUserAgent'
 };
 
 export const fixedExportHeaderLabels = Object.keys(fixedExportHeaders);
