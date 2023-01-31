@@ -1944,7 +1944,7 @@ describe('ReportService Test', () => {
         } );
     });
 
-    it( "Method getBonusReport SHOULD return correct response WHEN called", () => {
+    it( 'Method getBonusReport SHOULD return correct response WHEN called', () => {
         // given
         const fromDate = '2018-07-01';
         const toDate = '2018-07-31';
@@ -1956,18 +1956,20 @@ describe('ReportService Test', () => {
             new Checkbox('PENDING', true),
             new Checkbox('REJECTED', true),
         ];
-        conditions.selectedCountryCode = "VN";
-        conditions.bonusTypes = "ALL";
+        conditions.selectedCountryCode = 'VN';
+        conditions.bonusTypes = 'ALL';
         conditions.campaignIds = '';
         conditions.selectedCampaigns = '';
         conditions.siteIds = '';
         conditions.selectedSites = '';
         conditions.bonusSettingIds = '';
-        const expected = '/v1/staff/reports/bonus?fromDate=2018-07-01&toDate=2018-07-31&periodBase=CONFIRMATION_DATE';
+        const expected = '/v1/staff/reports/bonus?fromDate=2018-07-01&toDate=2018-07-31&periodBase=CONFIRMATION_DATE&limit=10&page=1';
         const parameters: string[] = [
             'fromDate=2018-07-01',
             'toDate=2018-07-31',
             'periodBase=CONFIRMATION_DATE',
+            'limit=10',
+            'page=1',
         ];
         const zoneId = 'Asia/Vietnam';
         spyOn( underTest, 'createSiteIdsParameter' ).and.stub();

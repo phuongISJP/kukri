@@ -308,7 +308,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
 
     setPage(pageNo: number): void {
         this.currentPage = pageNo;
-        !this.isFixedBonus ? this.setToItem() : this.setFixedBonusReportData();
+        !this.isFixedBonus ? this.setConversionBonusReportData() : this.setFixedBonusReportData();
     }
 
     setToItem = () => {
