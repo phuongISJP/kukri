@@ -419,10 +419,6 @@ describe( 'ConversionReportComponent Test', () => {
         expect( exportHeaders['Merchant Agent Bonus'] ).toBe( 'merchantAgentBonus' );
         expect( exportHeaders['Bonus Setting ID'] ).toBe( 'bonusSettingId' );
         expect( exportHeaders['c1'] ).toBe( 'c1' );
-        expect( exportHeaders['c1'] ).toBe( 'c1' );
-        expect( exportHeaders['c1'] ).toBe( 'c1' );
-
-        expect( exportHeaders['c1'] ).toBe( 'c1' );
         expect( exportHeaders['c3-1'] ).toBe( 'c3-1' );
         expect( exportHeaders['c3-2'] ).toBe( 'c3-2' );
         expect( exportHeaders['2'] ).toBe( '2' );
