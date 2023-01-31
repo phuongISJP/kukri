@@ -359,8 +359,6 @@ describe('BonusTableComponent Test', () => {
         bonusReportResponse.reports = bonusItems;
         bonusReportResponse.totalCount = bonusTotalCount;
 
-        // underTest.fixedBonusItems = bonusReportResponse.reports;
-        // underTest.fixedBonusTotalCount = bonusReportResponse.totalCount;
         spyOn(mockReportService, 'getBonusReport').and.returnValue(of(bonusReportResponse));
 
         // when
