@@ -3,6 +3,7 @@ import {TranslateModule} from '@ngx-translate/core';
 import {BonusReportComponent} from './bonus-report.component';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import {
+    BaseModule,
     DateRangePickerModule,
     LoaderModule,
     MultilineNumberValidatorModule,
@@ -28,6 +29,7 @@ import {BonusMappingModule} from './bonus-mapping/bonus-mapping.module';
 
 @NgModule({
     imports: [
+        BaseModule,
         MatDialogModule,
         MatSnackBarModule,
         TranslateModule,

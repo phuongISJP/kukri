@@ -31,7 +31,8 @@ import {
     ReportService,
     SharedFunctions,
     SiteReportConditions,
-    SiteService
+    SiteService,
+    Permissions
 } from "../../../../app";
 
 class MockDateRangePickerService {
@@ -122,7 +123,9 @@ class MockEmailService {
 }
 
 class MockPermissionService {
-
+    hasPermission(params: string): Observable<any> {
+        return of(null);
+    }
 }
 
 class MockSharedFunctions {
@@ -225,10 +228,11 @@ describe( "BonusReportComponent Test", () => {
 
         } ) );
 
-    it( "Method ngOnInit SHOULD call correct methods WHEN component is initialized", () => {
+    it( "Method ngOnInit SHOULD call correct methods WHEN staff have permission", () => {
         // given
         const fromDate = underTest.getConditions().fromDate;
         const toDate = underTest.getConditions().toDate;
+        spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(true));
         spyOn( underTest, "initConditions" ).and.stub();
         spyOn( underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
         spyOn( underTest, "initDateRangePicker" ).and.returnValues( of( fromDate, toDate, 180 ) );
@@ -242,6 +246,27 @@ describe( "BonusReportComponent Test", () => {
         expect( underTest.initConditions ).toHaveBeenCalled();
         expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).toHaveBeenCalled();
         expect( underTest.initDateRangePicker ).toHaveBeenCalledWith( fromDate, toDate, 180 );
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( Permissions.viewBonusReport );
+        
+    } );
+
+    it( "Method ngOnInit SHOULD call correct methods WHEN staff does not have permission", () => {
+        // given
+        const fromDate = underTest.getConditions().fromDate;
+        const toDate = underTest.getConditions().toDate;
+        spyOn(mockPermissionService, 'hasPermission').and.returnValue(of(false));
+        spyOn( underTest, "initConditions" ).and.stub();
+        spyOn( underTest, "getActiveCountriesAndSetDefaultSelectedCountryCode" ).and.stub();
+        spyOn( underTest, "initDateRangePicker" ).and.returnValues( of( fromDate, toDate, 180 ) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.initConditions ).not.toHaveBeenCalled();
+        expect( underTest.getActiveCountriesAndSetDefaultSelectedCountryCode ).not.toHaveBeenCalled();
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalledWith( Permissions.viewBonusReport );
+        
     } );
 
     it( "Method initConditions SHOULD set value to from date and to date WHEN called", () => {
