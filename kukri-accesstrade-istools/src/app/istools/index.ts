@@ -8,3 +8,4 @@ export * from './affiliation-mass-restriction/affiliation-mass-restriction.compo
 export * from './campaign-closure/campaign-closure.component';
 export * from './campaign-budget';
 export * from './featured-campaign';
+export * from './bonus';
