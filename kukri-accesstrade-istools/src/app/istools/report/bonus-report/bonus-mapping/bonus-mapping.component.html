@@ -1,5 +1,5 @@
 <section id="bonus-report">
-    <div class="panel background mb20 table-responsive">
+    <div *ngIf="!isLoading" class="panel background mb20 table-responsive">
         <div class="mapping panel-heading">
             <h4 class="mb5 left">{{"Mapping" | translate}}</h4>
             <button mat-flat-button color="primary" [disabled]="mappingItems.length == 0" (click)="downloadMapping()">{{ 'Download' | translate }}</button>
@@ -28,7 +28,7 @@
                         </tbody>
                     </table>
                     <div class="pagination-group">
-                        <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}}entries
+                        <div class="total-entries-text">Showing {{fromItem}} to {{toItem}} of {{totalItems}} entries
                         </div>
                         <div>
                             <ng-pagination [totalItems]="mappingItems.length"
@@ -44,3 +44,4 @@
         </div>
     </div>
 </section>
+<loader [isLoaderVisible]="isLoading"></loader>

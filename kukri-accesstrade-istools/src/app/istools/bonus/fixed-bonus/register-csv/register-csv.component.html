@@ -1,0 +1,46 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Register Fixed Bonus CSV" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="row file-upload-group">
+                    <div class="form-group">
+                        <label class="col-lg-1 col-sm-2 control-label title">Fixed Bonus CSV File</label>
+                        <div class="col-lg-2 col-sm-4 ng-valid ng-dirty ng-valid-parse">
+                            <at-single-upload [class]="'w100'" [files]="files"
+                                              (onFileUpload)="onFileChange($event)"
+                                              (onUploadFail)="onUploadFail($event)"
+                            ></at-single-upload>
+                        </div>
+                        <div class="col-lg-1 col-sm-2 control-label">
+                            <a href="assets/docs/RegisterFixedBonusSample.csv">CSV file example</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row btn-register">
+                    <div class="form-group">
+                        <div class="col-lg-4 col-sm-8 control-label">
+                            <button class="btn btn-success" type="button" (click)="handleRegister()"
+                                   [disabled]="files.length < 1 ">Register
+                            </button>
+                            <alert *ngIf="isFailed" [messages]="errorMessages" [alertSwitch]="alertSwitch" [alertClassName]="'alert-danger w100 mt10 text-left'"></alert>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<at-popup [popupConfiguration]="registerConfirmPopupConfiguration" (confirmPopup)="confirmRegisterProcess($event)"
+          [isVisible]="isShowRegisterConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()"
+          [isVisible]="isShowEmailCheckPopup"></at-popup>
+<at-popup [popupConfiguration]="registerSuccessPopupConfiguration" (confirmPopup)="closeSuccessPopup()"
+          [isVisible]="isShowRegisterSuccessPopup"></at-popup>
+<at-popup [popupConfiguration]="registerFailPopupConfiguration" (confirmPopup)="closeFailPopup()"
+          [isVisible]="isShowRegisterFailPopup"></at-popup>
+

@@ -37,9 +37,10 @@
                         <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
                             <textarea multilineNumberValidator formControlName="bonusSettingIds"
                                       [placeholder]="'Bonus Setting ID' | translate"
+                                      disabled
                                       class="form-control resize-v overflow-auto"></textarea>
                             <mat-error *ngIf="searchBonusConfig.get('bonusSettingIds').hasError('numericalInvalid')">
-                                {{'Bonus Setting ID is required' | translate}}</mat-error>
+                                {{'Bonus Setting ID is not number' | translate}}</mat-error>
                         </div>
                     </div>
                     <div class="element-group">
