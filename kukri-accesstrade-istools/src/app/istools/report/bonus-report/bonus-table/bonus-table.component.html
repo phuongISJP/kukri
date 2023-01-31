@@ -38,7 +38,7 @@
                         <label mat-menu-item *ngFor="let status of bonusProps.selectedStatusLabels">
                             <mat-checkbox
                                     color="primary"
-                                    (click)="$event.stopPropagation(); setDataByStatus()"
+                                    (click)="$event.stopPropagation(); setFixedBonusReportData()"
                                     (change)="$event ? toggleSelectStatus(status, $event) : null"
                                     [checked]="existsLabel(status)"
                             >

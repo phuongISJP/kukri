@@ -76,15 +76,15 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
 
     ngOnInit(): void {
         this.selectedStatusLabels = [...this.bonusProps.selectedStatusLabels];
+        this.setConversionBonusReportData();
+        this.setFixedBonusReportData();
     }
 
     ngAfterViewChecked(): void {
-        this.setToItem();
-        this.setDataByStatus();
         this.cdr.detectChanges();
     }
 
-    setDataByStatus() {
+    setFixedBonusReportData() {
         if (this.isFixedBonus) {
             const dataByStatus = this.bonusItems.filter(item => this.selectedStatusLabels.indexOf(item.status) >= 0);
             this.totalItems = dataByStatus.length;
@@ -96,6 +96,15 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
         }
     }
 
+    setConversionBonusReportData(): void {
+        if (this.bonusItems && this.bonusItems.length > 0) {
+            this.currentPageData = this.bonusItems;
+        } else {
+            this.currentPageData = [];
+        }
+        this.setToItem();
+    }
+
     toggleSelectStatus(status: string, event: MatCheckboxChange) {
         if (event.checked) {
             this.selectedStatusLabels.push(status);
@@ -105,7 +114,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
                 this.selectedStatusLabels.splice(index, 1);
             }
         }
-        this.setDataByStatus();
+        this.setFixedBonusReportData();
     }
 
     toggleCheckbox = (item: BonusReportItem, event: MatCheckboxChange): void => {
@@ -132,16 +141,18 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     }
 
     pageChanged(event: any): void {
+        const conditions = this.bonusProps.getConditions();
+        if (event.currentPage !== this.currentPage || conditions.limit !== this.currentPageSize) {
+            conditions.page = event.currentPage;
+            conditions.limit = this.currentPageSize;
+            this.getCurrentPageData(conditions);
+        }
         event.itemsPerPage = this.currentPageSize;
         this.setPage(event.currentPage);
         this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
         this.toItem = this.fromItem + event.itemsPerPage - 1;
         this.setToItem();
         this.resetSelectedItems();
-        const conditions = this.bonusProps.getConditions();
-        conditions.limit = this.currentPageSize;
-        conditions.page = event.currentPage;
-        this.getCurrentPageData(conditions);
     }
 
     getCurrentPageData(conditions: BonusReportConditions) {
@@ -297,7 +308,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
 
     setPage(pageNo: number): void {
         this.currentPage = pageNo;
-        !this.isFixedBonus ? this.setToItem() : this.setDataByStatus();
+        !this.isFixedBonus ? this.setToItem() : this.setFixedBonusReportData();
     }
 
     setToItem = () => {
