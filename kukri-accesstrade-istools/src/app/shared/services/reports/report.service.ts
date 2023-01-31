@@ -1026,7 +1026,7 @@ export class ReportService {
     requestBonusReportForAsyncExport( conditions: BonusReportConditions, zoneId: string ): Observable<any> {
 
         const bonusReportConditionsForDownload: BonusReportConditionsForDownload =
-            new BonusReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
+            new BonusReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 0 ) );
 
         bonusReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
 

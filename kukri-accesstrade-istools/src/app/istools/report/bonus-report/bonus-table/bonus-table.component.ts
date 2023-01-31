@@ -241,7 +241,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     getDataForExport(): { [p: string]: number | string | Date }[] {
         return this.bonusItems.map(exportHeader => {
             return {
-                [bonusTableColumnNames.bonusId]: exportHeader.id || emptyCell,
+                [this.isFixedBonus ? bonusTableColumnNames.bonusId : bonusTableColumnNames.conversionId]: exportHeader.id || emptyCell,
                 [bonusTableColumnNames.status]: exportHeader.status || emptyCell,
                 [bonusTableColumnNames.campaignId]: exportHeader.campaignId || emptyCell,
                 [bonusTableColumnNames.confirmationTime]: exportHeader.confirmationTime || emptyCell,
