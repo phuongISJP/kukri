@@ -276,6 +276,8 @@ describe( 'CampaignClosureComponent Test', () => {
         let conditions = new CampaignClosureConditions(fromDate, toDate);
         conditions.selectedCampaignClosureStatus = campaignClosureStatus.validating;
         underTest.conditions = conditions;
+        let pageSize = 10;
+        let pageNo = 1;
         const content = [];
         const pages = {1: 'page1', 2: 'page2'};
         const expected = {content: content, pages: pages}
@@ -283,7 +285,7 @@ describe( 'CampaignClosureComponent Test', () => {
         spyOn( underTest, 'initCheckList' ).and.stub();
 
         // when
-        underTest.loadCampaignClosureDetail();
+        underTest.loadCampaignClosureDetail( pageSize, pageNo);
 
         // then
         expect(underTest.campaignClosures).toBe(content);
@@ -468,7 +470,7 @@ describe( 'CampaignClosureComponent Test', () => {
 
     it( 'Method confirmDownloadProcess SHOULD set correct data and show download process information popup WHEN called', () => {
         // given
-        spyOn( underTest, 'prepareDownloadConditions' ).and.stub();
+        spyOn( underTest, 'prepareCampaignClosureConditions' ).and.stub();
         spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
         spyOn( mockCampaignClosureService, 'asyncExport' ).and.returnValue( of( 200 ) );
@@ -480,12 +482,12 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.setDownloadProcessInformationPopConfiguration ).toHaveBeenCalled();
         expect( underTest.setDownloadFailPopupConfiguration ).not.toHaveBeenCalled();
-        expect( underTest.prepareDownloadConditions ).toHaveBeenCalled();
+        expect( underTest.prepareCampaignClosureConditions ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmDownloadProcess SHOULD set correct data and show download fail popup WHEN can not call asyncExport ', () => {
         // given
-        spyOn( underTest, 'prepareDownloadConditions' ).and.stub();
+        spyOn( underTest, 'prepareCampaignClosureConditions' ).and.stub();
         spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
         spyOn( mockCampaignClosureService, 'asyncExport' ).and.returnValue( throwError( "" ) );
@@ -497,12 +499,12 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setDownloadFailPopupConfiguration ).toHaveBeenCalled();
-        expect( underTest.prepareDownloadConditions ).toHaveBeenCalled();
+        expect( underTest.prepareCampaignClosureConditions ).toHaveBeenCalled();
     } );
 
     it( 'Method confirmDownloadProcess SHOULD set correct data and does not call asyncExport WHEN given isConffirmed is false  ', () => {
         // given
-        spyOn( underTest, 'prepareDownloadConditions' ).and.stub();
+        spyOn( underTest, 'prepareCampaignClosureConditions' ).and.stub();
         spyOn( underTest, 'setDownloadProcessInformationPopConfiguration' ).and.stub();
         spyOn( underTest, 'setDownloadFailPopupConfiguration' ).and.stub();
         spyOn( mockCampaignClosureService, 'asyncExport' ).and.stub();
@@ -513,7 +515,7 @@ describe( 'CampaignClosureComponent Test', () => {
         // then
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.isShowDownloadConfirmationPopup  ).toBeFalsy();
-        expect( underTest.prepareDownloadConditions ).not.toHaveBeenCalled();
+        expect( underTest.prepareCampaignClosureConditions ).not.toHaveBeenCalled();
         expect( mockCampaignClosureService.asyncExport ).not.toHaveBeenCalled();
         expect( underTest.setDownloadProcessInformationPopConfiguration ).not.toHaveBeenCalled();
         expect( underTest.setDownloadFailPopupConfiguration ).not.toHaveBeenCalled();

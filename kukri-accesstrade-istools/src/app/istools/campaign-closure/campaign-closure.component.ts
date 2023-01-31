@@ -222,7 +222,9 @@ export class CampaignClosureComponent implements OnInit {
         this.setStatusToChange();
         this.prepareCampaignClosureConditions();
         this.isCampaignClosureSummaryLoading = true;
-        this.loadCampaignClosureDetail();
+        this.currentPageSize = tablePageSizes[0];
+        this.currentPage = 1;
+        this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
         this.requestCampaignClosureSummary();
     }
 
@@ -233,12 +235,14 @@ export class CampaignClosureComponent implements OnInit {
         this.selectedCampaignIds = campaignId.toString();
         this.isCampaignClosureSummaryLoading = true;
         this.requestCampaignClosureSummary();
-        this.loadCampaignClosureDetail();
+        this.currentPageSize = tablePageSizes[0];
+        this.currentPage = 1;
+        this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
     }
     
-    loadCampaignClosureDetail() : void {
+    loadCampaignClosureDetail(pageSize: number, pageNo: number) : void {
         this.isCampaignClosureTableLoading = true;
-        this.campaignClosureService.getDefaultCampaignClosures(this.conditions, this.currentPageSize, this.currentPage).subscribe(campaignClosure => {
+        this.campaignClosureService.getDefaultCampaignClosures(this.conditions, pageSize, pageNo).subscribe(campaignClosure => {
             this.campaignClosures = campaignClosure.content;
             this.campaignClosurePages = campaignClosure.pages;
             this.totalItems = Object.keys(this.campaignClosurePages).length * this.currentPageSize;
@@ -379,7 +383,7 @@ export class CampaignClosureComponent implements OnInit {
         this.isLoading = true;
         if( isConfirmed ) {
             this.isShowDownloadConfirmationPopup = false;
-            this.prepareDownloadConditions();
+            this.prepareCampaignClosureConditions();
             this.campaignClosureService.asyncExport( this.conditions ).subscribe(
                 success => {
                     this.isLoading = false;
@@ -489,11 +493,6 @@ export class CampaignClosureComponent implements OnInit {
         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
 
-    prepareDownloadConditions() {
-        this.conditions.countryCode = this.selectedCountryCode;
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
-    }
-
     showPopupValidatingAction( campaignClosure: CampaignClosure ) {
         this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerCampaignClosureOptions(
             campaignClosure.closedFrom,
@@ -518,7 +517,7 @@ export class CampaignClosureComponent implements OnInit {
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
         this.currentPage = 1;
-        this.loadCampaignClosureDetail();
+        this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
         this.isAllChecked = false;
     }
 
