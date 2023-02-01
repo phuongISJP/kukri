@@ -17,8 +17,8 @@
                   type="radio" name="selectedCountry"
                   value="{{country.code}}"
                   [ngModel]="selectedCountryCode"
-                  (ngModelChange)="changeCountry($event)"> <span>{{country.name
-                    | translate}}</span>
+                  (ngModelChange)="changeCountry($event)">
+                    <span>{{country.name | translate}}</span>
                 </label>
               </div>
             </div>
@@ -26,8 +26,7 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">{{"Period" |
-              translate}}</label>
+            <label class="col-md-1 control-label">{{"Period" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
               <input daterangepicker name="monthRangePicker"
                 class="form-control"
@@ -35,26 +34,26 @@
                 [ngModel]="monthRangePicker.range"
                 (selected)="onMonthRangeSelected($event)" />
             </div>
-            <label class="col-md-1 control-label">{{"Status" |
-              translate}}</label>
+            <label class="col-md-1 control-label">{{"Status" | translate}}</label>
             <div class="col-md-5 control-label">
               <div class="ui-radio ui-radio-success text-left">
                 <label class="ui-radio-inline"> <input
                   type="radio" name="selectedCampaignClosureStatus"
                   value="{{campaignClosureStatus.validating}}"
-                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Validating"
-                    | translate}}</span>
-                </label> <label class="ui-radio-inline"
+                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Validating" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline"
                   *ngIf="hasApprovedAndPendingCountry()"> <input
                   type="radio" name="selectedCampaignClosureStatus"
                   value="{{campaignClosureStatus.approvedAndPendingForMerchantPayment}}"
-                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Approved
-                    and pending for merchant's payment" | translate}}</span>
-                </label> <label class="ui-radio-inline"> <input
+                  [(ngModel)]="selectedCampaignClosureStatus">
+                    <span>{{"Approved and pending for merchant's payment" | translate}}</span>
+                </label>
+                <label class="ui-radio-inline"> <input
                   type="radio" name="selectedCampaignClosureStatus"
                   value="{{campaignClosureStatus.closed}}"
-                  [(ngModel)]="selectedCampaignClosureStatus"> <span>{{"Closed"
-                    | translate}}</span>
+                  [(ngModel)]="selectedCampaignClosureStatus">
+                    <span>{{"Closed"| translate}}</span>
                 </label>
               </div>
             </div>
@@ -62,39 +61,44 @@
         </div>
         <div class="row">
           <div class="form-group">
-            <label class="col-md-1 control-label">{{"Campaign
-              ID" | translate}}</label>
+            <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <textarea name="campaignIds"
-                class="form-control resize-v overflow-auto"
-                placeholder="Campaign ID"
-                [(ngModel)]="selectedCampaignIds"
-                multilineNumberValidator #campaignIds="ngModel"></textarea>
-              <div
-                *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)"
-                class="alert alert-danger">
-                <div *ngIf="campaignIds.errors.numericalInvalid">
-                  Not valid numbers.</div>
+              <textarea name="campaignIds" class="form-control resize-v overflow-auto" placeholder="Campaign ID"
+                [(ngModel)]="selectedCampaignIds" multilineNumberValidator #campaignIds="ngModel"></textarea>
+              <div *ngIf="campaignIds.invalid && (campaignIds.dirty || campaignIds.touched)" class="alert alert-danger">
+                <div *ngIf="campaignIds.errors.numericalInvalid"> Not valid numbers.</div>
               </div>
             </div>
-            <label class="col-md-1 control-label">{{"Campaign
-              Name" | translate}}</label>
+            <label class="col-md-1 control-label">{{"Campaign Name" | translate}}</label>
             <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-              <multi-selector name="merchantCampaignName"
-                [hasChildren]="hasCampaignChildren"
-                [selectedItemGroup]="selectedCampaignNames.slice()"
-                [itemGroups]="campaignNames"
-                [hasSearchButton]="hasSearchCampaignButton"
-                [elementId]="campaignElementId"
-                [placeHolder]="campaignPlaceHolder"
-                (onSearchItemGroup)="loadCampaigns($event)"
-                (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+              <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren"
+                [selectedItemGroup]="selectedCampaignNames.slice()" [itemGroups]="campaignNames"
+                [hasSearchButton]="hasSearchCampaignButton" [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder"
+                (onSearchItemGroup)="loadCampaigns($event)" (onItemChanged)="onCampaignChanged($event)"></multi-selector>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="form-group control-label">
-            <div class="col-md-8">
+            <div class="col-md-1 col-sm-1">
+              <div class="report-controller-container">
+                <div class="page-size-controller">
+                  <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+                      <li  class="floating-sidebar dropdown">
+                          <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
+                              {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
+                          </button>
+                          <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
+                              <li>
+                                  <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
+                              </li>
+                          </ul>
+                      </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-7 col-sm-11">
               <button class="btn btn-success" type="button" (click)="showDownloadConfirmationPopup()" [disabled]="campaignIds.invalid">
                 {{"Download" | translate}}</button>
               <button class="btn btn-success btn-search" type="button" (click)="search()">{{"Search" | translate}}</button>
@@ -102,22 +106,6 @@
           </div>
         </div>
       </form>
-    </div>
-    <div class="report-controller-container" *ngIf="campaignClosures && campaignClosures.length > 0" >
-      <div class="page-size-controller">
-          <ul class="list-unstyled right-elems ng-scope label-inline-block ">
-              <li  class="floating-sidebar dropdown">
-                  <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true" aria-expanded="true" class="btn dropdown-toggle">
-                      {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true" aria-expanded="true"> {{currentPageSize}} <i class="fa fa-caret-down" aria-hidden="true"></i></span>
-                  </button>
-                  <ul  class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang"  >
-                      <li>
-                          <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable" (click)="setTablePageSize(size)">{{size}}</a>
-                      </li>
-                  </ul>
-              </li>
-          </ul>
-      </div>
     </div>
     <div class="panel-body">
       <ng-container *ngIf="isSearched && campaignClosures.length > 0">
@@ -129,8 +117,7 @@
                 <div class="clearfix">
                   <div class="info left">
                     <h4 class="mt0 text-info text-bold">{{campaignClosureSummary.totalCampaigns}}</h4>
-                    <h5 class="text-light mb0">{{"Campaigns" |
-                      translate}}</h5>
+                    <h5 class="text-light mb0">{{"Campaigns" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -142,11 +129,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-danger text-bold">{{campaignClosureSummary.totalCommission
-                      | number: summaryReportDecimalFormat | currency:
+                    <h4 class="mt0 text-danger text-bold">{{campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat | currency:
                       currencyCode}}</h4>
-                    <h5 class="text-light mb0">{{"Approved Total
-                      Commission" | translate}}</h5>
+                    <h5 class="text-light mb0">{{"Approved Total Commission" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -158,11 +143,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission
-                      | number: summaryReportDecimalFormat | currency:
+                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission | number: summaryReportDecimalFormat | currency:
                       currencyCode}}</h4>
-                    <h5 class="text-light mb0">{{"Approved AT
-                      Commission" | translate}}</h5>
+                    <h5 class="text-light mb0">{{"Approved AT Commission" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -174,11 +157,9 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward
-                      | number: summaryReportDecimalFormat | currency:
+                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat | currency:
                       currencyCode}}</h4>
-                    <h5 class="text-light mb0">{{"Approved
-                      Publisher Reward" | translate}}</h5>
+                    <h5 class="text-light mb0">{{"Approved Publisher Reward" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -191,8 +172,7 @@
                 <div class="clearfix">
                   <div class="info left">
                     <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.conversions}}</h4>
-                    <h5 class="text-light mb0">{{"Approved
-                      Conversions" | translate}}</h5>
+                    <h5 class="text-light mb0">{{"Approved Conversions" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -205,8 +185,7 @@
                 <div class="clearfix">
                   <div class="info left">
                     <h4 class="mt0 text-success text-bold">{{campaignClosureSummary.transactionItems}}</h4>
-                    <h5 class="text-light mb0">{{"Approved
-                      Transaction Items" | translate}}</h5>
+                    <h5 class="text-light mb0">{{"Approved Transaction Items" | translate}}</h5>
                   </div>
                 </div>
               </div>
@@ -221,8 +200,7 @@
                 <div class="text-center">
                   <button class="btn btn-success" type="button"
                     [disabled]="!checkList.includes(true)"
-                    (click)="confirm()">{{ statusToChange |
-                    translate}}</button>
+                    (click)="confirm()">{{ statusToChange | translate}}</button>
                 </div>
               </div>
             </div>
@@ -242,61 +220,43 @@
                       </label>
                     </div>
                   </th>
-                  <th class="text-left"
-                    *ngIf="conditions.selectedCampaignClosureStatus === 'CLOSED'">{{"Campaign
-                    Closure ID" | translate}}</th>
+                  <th class="text-left" *ngIf="conditions.selectedCampaignClosureStatus === 'CLOSED'">{{"Campaign Closure ID" | translate}}</th>
                   <th class="text-left">{{"Month" | translate}}</th>
                   <th class="text-left">{{"From" | translate}}</th>
                   <th class="text-left">{{"To" | translate}}</th>
                   <th class="text-left">{{"Note" | translate}}</th>
-                  <th class="text-left">{{"Campaign ID" |
-                    translate}}</th>
+                  <th class="text-left">{{"Campaign ID" | translate}}</th>
                   <th class="text-left">{{"Campaign" | translate}}</th>
-                  <th class="text-left">{{"Approved Total
-                    Commission" | translate}}</th>
-                  <th class="text-left">{{"Approved AT Commission" |
-                    translate}}</th>
-                  <th class="text-left">{{"Approved Publisher
-                    Reward" | translate}}</th>
-                  <th class="text-left">{{"Approved Conversions" |
-                    translate}}</th>
-                  <th class="text-left">{{"Approved Transaction
-                    Items" | translate}}</th>
-                  <th class="text-left"
-                    *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{"Closed by" | translate}}</th>
-                  <th class="text-left"
-                    *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{"Payment Data" | translate}}</th>
-                  <th class="text-left"
-                    *ngIf="conditions.selectedCampaignClosureStatus === 'VALIDATING'">{{"Action" | translate}}</th>
+                  <th class="text-left">{{"Approved Total Commission" | translate}}</th>
+                  <th class="text-left">{{"Approved AT Commission" | translate}}</th>
+                  <th class="text-left">{{"Approved Publisher Reward" | translate}}</th>
+                  <th class="text-left">{{"Approved Conversions" | translate}}</th>
+                  <th class="text-left">{{"Approved Transaction Items" | translate}}</th>
+                  <th class="text-left" *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{"Closed by" | translate}}</th>
+                  <th class="text-left" *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{"Payment Data" | translate}}</th>
+                  <th class="text-left" *ngIf="conditions.selectedCampaignClosureStatus === 'VALIDATING'">{{"Action" | translate}}</th>
                 </tr>
               </thead>
               <tbody>
-                <ng-container
-                  *ngFor="let campaignClosure of campaignClosures; let i = index">
+                <ng-container *ngFor="let campaignClosure of campaignClosures; let i = index">
                 <tr>
-                  <td class="text-left"
-                    *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
+                  <td class="text-left" *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
                     <div class="ui-checkbox ui-checkbox-success">
-                      <label class="ui-checkbox-inline"> <input
-                        type="checkbox" [checked]="checkList[i]"
-                        (change)="checkItem(i)"> <span></span>
+                      <label class="ui-checkbox-inline"> <input type="checkbox" [checked]="checkList[i]" (change)="checkItem(i)">
+                        <span></span>
                       </label>
                     </div>
                   </td>
-                  <td class="text-left"
-                    *ngIf="conditions.selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.id}}</td>
+                  <td class="text-left" *ngIf="conditions.selectedCampaignClosureStatus === 'CLOSED'">{{campaignClosure.id}}</td>
                   <td class="text-left">{{campaignClosure.closedMonth}}</td>
                   <td class="text-left">{{campaignClosure.closedFrom | customDate: 'YYYY-MM-DD HH:mm'}}</td>
                   <td class="text-left">{{campaignClosure.closedTo | customDate: 'YYYY-MM-DD HH:mm'}}</td>
                   <td class="text-left">{{campaignClosure.note}}</td>
                   <td class="text-left">{{campaignClosure.campaignId}}</td>
                   <td class="text-left">{{campaignClosure.campaignName}}</td>
-                  <td class="text-right">{{campaignClosure.totalCommission
-                    | thousandsSeparator}}</td>
-                  <td class="text-right">{{campaignClosure.atCommission
-                    | thousandsSeparator}}</td>
-                  <td class="text-right">{{campaignClosure.publisherReward
-                    | thousandsSeparator}}</td>
+                  <td class="text-right">{{campaignClosure.totalCommission | thousandsSeparator}}</td>
+                  <td class="text-right">{{campaignClosure.atCommission | thousandsSeparator}}</td>
+                  <td class="text-right">{{campaignClosure.publisherReward | thousandsSeparator}}</td>
                   <td class="text-right">{{campaignClosure.conversions}}</td>
                   <td class="text-right">{{campaignClosure.transactionItems}}</td>
                   <td class="text-right" *ngIf="conditions.selectedCampaignClosureStatus !== 'VALIDATING'">{{campaignClosure.closedBy}}</td>
@@ -329,10 +289,7 @@
               *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
               <div class="form-group control-label">
                 <div class="text-center">
-                  <button class="btn btn-success" type="button"
-                    [disabled]="!checkList.includes(true)"
-                    (click)="confirm()">{{ statusToChange |
-                    translate}}</button>
+                  <button class="btn btn-success" type="button" [disabled]="!checkList.includes(true)" (click)="confirm()">{{statusToChange | translate}}</button>
                 </div>
               </div>
             </div>
