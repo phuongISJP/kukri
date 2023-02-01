@@ -33,7 +33,8 @@ import {
     PublisherAgencyService,
     ReportService,
     SharedFunctions,
-    SiteService
+    SiteService,
+    Permissions
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
 
@@ -54,6 +55,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     fixedBonusItems: BonusReportItem[] = [];
     conversionBonusItems: BonusReportItem[] = [];
     zoneId: string;
+    isLoading: boolean = false;
 
     bonusStatuses: any[] = [
         {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: true},
@@ -95,6 +97,8 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     conversionBonusTotalCount: number;
     fixedBonusConditions: BonusReportConditions;
     conversionBonusConditions: BonusReportConditions;
+    hasPermission: boolean = false;
+    readonly noPermissionMessage: string = "You do not have permission.";
 
     constructor(
         dateRangePickerService: DateRangePickerService,
@@ -127,9 +131,24 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     ngOnInit() {
-        this.initConditions();
-        this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
-        this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+        this.isLoading = true;
+        this.permissionService.hasPermission( Permissions.viewBonusReport ).subscribe(
+            hasPermission => {
+                if ( hasPermission ) {
+                    this.hasPermission = hasPermission;
+                    this.initConditions();
+                    this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+                    this.getActiveCountriesAndSetDefaultSelectedCountryCode();
+                }
+                else {
+                    this.isLoading = false;
+                }
+            },
+            error => {
+                this.isFailed = true;
+                this.isLoading = false;
+            }
+        );
     }
 
     toggleBonusStatus(item, event: MatCheckboxChange): void {
