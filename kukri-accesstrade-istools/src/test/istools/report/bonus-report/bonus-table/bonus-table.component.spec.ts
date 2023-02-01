@@ -1,15 +1,15 @@
-import { ChangeDetectorRef } from "@angular/core";
-import { inject, TestBed } from "@angular/core/testing";
-import { MatCheckboxChange, MatDialog, MatSelectChange } from "@angular/material";
-import { Router } from "@angular/router";
-import { Angular5Csv } from "angular5-csv/dist/Angular5-csv";
-import { Observable, of, throwError } from "rxjs";
+import {ChangeDetectorRef} from '@angular/core';
+import {inject, TestBed} from '@angular/core/testing';
+import {MatCheckboxChange, MatDialog, MatSelectChange} from '@angular/material';
+import {Router} from '@angular/router';
+import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
+import {Observable, of, throwError} from 'rxjs';
 import {
-    BonusProps,
+    BonusProps, BonusReportConditions,
     BonusReportItem,
     bonusReportPopupActionsButtonClass,
     bonusReportPopupActionsButtonName,
-    bonusReportPopupTitleOptions,
+    bonusReportPopupTitleOptions, BonusReportResponse,
     BonusTableComponent,
     conversionPopupActionsButtonClass,
     conversionPopupTitleOptions,
@@ -17,28 +17,34 @@ import {
     LocalizationService,
     messageIgnoreApprove,
     messageIgnoreReject,
-    MomentService,
+    MomentService, periodBase, ReportService,
     SharedFunctions,
     StaffAccountService
-} from "../../../../../app";
+} from '../../../../../app';
 
 class MockMomentService {
     getMomentStartDateOfThisMonth(): string {
-        return "";
+        return '';
     }
 
     getDateToday(): string {
-        return "";
+        return '';
     }
 
-    formatDate( momentDate: any ) {
-        return "";
+    formatDate(momentDate: any) {
+        return '';
     }
 }
 
 class MockLocalizationService {
-    localizeWithParameters( localizationString: string, parameters = {} ): Observable<string> {
-        return of( "" );
+    localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
+        return of('');
+    }
+}
+
+class MockReportService {
+    getBonusReport(): Observable<BonusReportResponse> {
+        return of(null);
     }
 }
 
@@ -57,29 +63,29 @@ const mockReportData = [
         id: 1,
         campaignId: 100,
         siteId: 1001,
-        confirmationTime: "2022-09-12 22:10:19",
-        status: "APPROVED",
+        confirmationTime: '2022-09-12 22:10:19',
+        status: 'APPROVED',
         atBonus: 100,
         publisherBonus: 1000,
         merchantAgentBonus: 0,
         publisherAgentBonus: 0,
         bonusSettingId: 1,
-        createdOn: "2022-02-12 00:10:22",
-        createdBy: "Cuong Nguyen"
+        createdOn: '2022-02-12 00:10:22',
+        createdBy: 'Cuong Nguyen'
     },
     {
         id: 2,
         campaignId: 100,
         siteId: 1001,
-        confirmationTime: "2022-09-12 22:10:19",
-        status: "PENDING",
+        confirmationTime: '2022-09-12 22:10:19',
+        status: 'PENDING',
         atBonus: 100,
         publisherBonus: 1000,
         merchantAgentBonus: 0,
         publisherAgentBonus: 0,
         bonusSettingId: 3,
-        createdOn: "2022-02-12 00:10:22",
-        createdBy: "Anthony"
+        createdOn: '2022-02-12 00:10:22',
+        createdBy: 'Anthony'
     }
 ] as any;
 
@@ -90,68 +96,72 @@ class MockMatCheckboxChange {
 
 }
 
-describe( "BonusTableComponent Test", () => {
+describe('BonusTableComponent Test', () => {
     let underTest: BonusTableComponent;
     const mockMomentService = new MockMomentService();
     const mockLocalizationService = new MockLocalizationService();
     const mockStaffAccountService = new MockStaffAccountService();
-    const mockDialog = jasmine.createSpyObj( "MatDialog", ["open"] );
-    const mockRouter = jasmine.createSpyObj( "Router", ["navigate"] );
+    const mockReportService = new MockReportService();
+    const mockDialog = jasmine.createSpyObj('MatDialog', ['open']);
+    const mockRouter = jasmine.createSpyObj('Router', ['navigate']);
     const mockSharedFunctions = new MockSharedFunctions();
     const mockChangeDetectorRef = new MockChangeDetectorRef();
     const mockEvent = new MockMatCheckboxChange();
-    const localizedString = "localizedString";
-    beforeEach( () => {
-        TestBed.configureTestingModule( {
+    const localizedString = 'localizedString';
+    beforeEach(() => {
+        TestBed.configureTestingModule({
             providers: [
-                { provide: MomentService, useValue: mockMomentService },
-                { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: StaffAccountService, useValue: mockStaffAccountService },
-                { provide: MatDialog, useValue: mockDialog },
-                { provide: Router, useValue: mockRouter },
-                { provide: SharedFunctions, useValue: mockSharedFunctions },
-                { provide: ChangeDetectorRef, useValue: mockChangeDetectorRef },
-                { provide: MatCheckboxChange, useValue: mockEvent }
+                {provide: MomentService, useValue: mockMomentService},
+                {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: StaffAccountService, useValue: mockStaffAccountService},
+                {provide: ReportService, useValue: mockReportService},
+                {provide: MatDialog, useValue: mockDialog},
+                {provide: Router, useValue: mockRouter},
+                {provide: SharedFunctions, useValue: mockSharedFunctions},
+                {provide: ChangeDetectorRef, useValue: mockChangeDetectorRef},
+                {provide: MatCheckboxChange, useValue: mockEvent}
             ]
-        } );
-    } );
+        });
+    });
 
-    beforeEach( inject( [MomentService, LocalizationService, StaffAccountService, MatDialog, Router, SharedFunctions, ChangeDetectorRef],
+    beforeEach(inject([MomentService, LocalizationService, StaffAccountService, ReportService, MatDialog, Router, SharedFunctions, ChangeDetectorRef],
         (
             momentService: MomentService,
             localizationService: LocalizationService,
             staffAccountService: StaffAccountService,
+            reportService: ReportService,
             dialog: MatDialog,
             router: Router,
             fn: SharedFunctions,
             cdr: ChangeDetectorRef
         ) => {
-            underTest = new BonusTableComponent( momentService, localizationService, staffAccountService, dialog, router, fn, cdr );
+            underTest = new BonusTableComponent(momentService, localizationService, staffAccountService, reportService, dialog, router, fn, cdr);
             underTest.bonusProps = new BonusProps();
             underTest.bonusProps.getConditions = () => {
                 return {
-                    fromDate: "2022-02-01",
-                    toDate: "2022-02-28"
+                    fromDate: '2022-02-01',
+                    toDate: '2022-02-28'
                 };
             };
-        } ) );
+        }));
 
-    it( "Method ngOnInit SHOULD return selectedStatusLabels WHEN component is initialized", () => {
+    it('Method ngOnInit SHOULD return selectedStatusLabels WHEN component is initialized', () => {
         // given
         underTest.bonusProps = new BonusProps();
-        underTest.bonusProps.selectedStatusLabels = ["APPROVED", "PENDING"];
+        underTest.bonusProps.selectedStatusLabels = ['APPROVED', 'PENDING'];
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.selectedStatusLabels ).toEqual( ["APPROVED", "PENDING"] );
-    } );
+        expect(underTest.selectedStatusLabels).toEqual(['APPROVED', 'PENDING']);
+    });
 
-    it( "Method setDataByStatus SHOULD return correct data WHEN called and data is not empty", () => {
+    it('Method setFixedBonusReportData SHOULD return correct data WHEN called and data is not empty', () => {
         // given
+        underTest.isFixedBonus = true;
         underTest.bonusItems = mockReportData;
-        underTest.selectedStatusLabels = ["APPROVED", "PENDING"];
+        underTest.selectedStatusLabels = ['APPROVED', 'PENDING'];
         underTest.totalItems = 2;
         const expectedData = [
             mockReportData[0],
@@ -159,29 +169,29 @@ describe( "BonusTableComponent Test", () => {
         ];
 
         // when
-        underTest.setDataByStatus();
+        underTest.setFixedBonusReportData();
 
         // then
-        expect( underTest.totalItems ).toEqual( 2 );
-        expect( underTest.currentPageData ).toEqual( expectedData );
-    } );
+        expect(underTest.totalItems).toEqual(2);
+        expect(underTest.currentPageData).toEqual(expectedData);
+    });
 
-    it( "Method setDataByStatus SHOULD return correct data WHEN called and data not include items with REJECTED status", () => {
+    it('Method setFixedBonusReportData SHOULD return correct data WHEN called and data not include items with REJECTED status', () => {
         // given
         underTest.bonusItems = mockReportData;
-        underTest.selectedStatusLabels = ["REJECTED"];
+        underTest.selectedStatusLabels = ['REJECTED'];
         underTest.totalItems = 0;
         const expectedData = [];
 
         // when
-        underTest.setDataByStatus();
+        underTest.setFixedBonusReportData();
 
         // then
-        expect( underTest.totalItems ).toEqual( 0 );
-        expect( underTest.currentPageData ).toEqual( expectedData );
-    } );
+        expect(underTest.totalItems).toEqual(0);
+        expect(underTest.currentPageData).toEqual(expectedData);
+    });
 
-    it( "Method setCurrentPageData SHOULD return correct data WHEN called and bonus total items is not empty", () => {
+    it('Method setConversionBonusReportData SHOULD return correct data WHEN called and bonus total items is not empty', () => {
         // given
         underTest.bonusItems = mockReportData;
         underTest.totalItems = 2;
@@ -191,64 +201,64 @@ describe( "BonusTableComponent Test", () => {
         ];
 
         // when
-        underTest.setCurrentPageData();
+        underTest.setConversionBonusReportData();
 
         // then
-        expect( underTest.currentPageData ).toEqual( expectedData );
-        expect( underTest.totalItems ).toEqual( 2 );
-    } );
+        expect(underTest.currentPageData).toEqual(expectedData);
+        expect(underTest.totalItems).toEqual(2);
+    });
 
-    it( "Method setCurrentPageData SHOULD return correct data WHEN called and bonus total items is empty", () => {
+    it('Method setConversionBonusReportData SHOULD return correct data WHEN called and bonus total items is empty', () => {
         // given
         underTest.bonusItems = [];
         underTest.totalItems = 0;
         const expectedData = [];
 
         // when
-        underTest.setCurrentPageData();
+        underTest.setConversionBonusReportData();
 
         // then
-        expect( underTest.currentPageData ).toEqual( expectedData );
-        expect( underTest.totalItems ).toEqual( 0 );
-    } );
+        expect(underTest.currentPageData).toEqual(expectedData);
+        expect(underTest.totalItems).toEqual(0);
+    });
 
-    it( "Method toggleSelectStatus SHOULD add status to selectedStatusLabels WHEN status is not in selectedStatusLabels", () => {
+    it('Method toggleSelectStatus SHOULD add status to selectedStatusLabels WHEN status is not in selectedStatusLabels', () => {
         // given
-        underTest.selectedStatusLabels = ["APPROVED"];
-        const status = "PENDING";
+        underTest.selectedStatusLabels = ['APPROVED'];
+        const status = 'PENDING';
         const mockEvent = new MatCheckboxChange();
         mockEvent.checked = true;
-        const expectedData = ["APPROVED", "PENDING"];
-        spyOn( underTest, "setDataByStatus" ).and.stub();
+        const expectedData = ['APPROVED', 'PENDING'];
+        spyOn(underTest, 'setFixedBonusReportData').and.stub();
 
         // when
-        underTest.toggleSelectStatus( status, mockEvent );
+        underTest.toggleSelectStatus(status, mockEvent);
 
         // then
-        expect( mockEvent.checked ).toBeTruthy();
-        expect( underTest.selectedStatusLabels ).toEqual( expectedData );
-        expect( underTest.setDataByStatus ).toHaveBeenCalled();
-    } );
+        expect(mockEvent.checked).toBeTruthy();
+        expect(underTest.selectedStatusLabels).toEqual(expectedData);
+        expect(underTest.setFixedBonusReportData).toHaveBeenCalled();
+    });
 
-    it( "Method toggleSelectStatus SHOULD remove status from selectedStatusLabels WHEN status is in selectedStatusLabels", () => {
+    it('Method toggleSelectStatus SHOULD remove status from selectedStatusLabels WHEN status is in selectedStatusLabels', () => {
         // given
-        underTest.selectedStatusLabels = ["APPROVED", "PENDING"];
-        const status = "APPROVED";
-        const expectedData = ["PENDING"];
+        underTest.selectedStatusLabels = ['APPROVED', 'PENDING'];
+        const status = 'APPROVED';
+        const expectedData = ['PENDING'];
         const mockEvent = new MatCheckboxChange();
         mockEvent.checked = false;
-        spyOn( underTest, "setDataByStatus" ).and.stub();
+        spyOn(underTest, 'setFixedBonusReportData').and.stub();
 
         // when
-        underTest.toggleSelectStatus( status, mockEvent );
+        underTest.toggleSelectStatus(status, mockEvent);
 
         // then
-        expect( mockEvent.checked ).toBeFalsy();
-        expect( underTest.selectedStatusLabels ).toEqual( expectedData );
-        expect( underTest.setDataByStatus ).toHaveBeenCalled();
-    } );
+        expect(mockEvent.checked).toBeFalsy();
+        expect(underTest.selectedStatusLabels).toEqual(expectedData);
+        expect(underTest.setFixedBonusReportData).toHaveBeenCalled();
+    });
 
-    it( "Method toggleCheckbox SHOULD add item to selectedItems WHEN item is not in selectedItems", () => {
+    it('Method toggleCheckbox SHOULD add item to selectedItems WHEN item is not in selectedItems', () => {
         // given
         underTest.selectedItems = [];
         const item = mockReportData[0];
@@ -257,14 +267,14 @@ describe( "BonusTableComponent Test", () => {
         const expectedData = [item];
 
         // when
-        underTest.toggleCheckbox( item, mockEvent );
+        underTest.toggleCheckbox(item, mockEvent);
 
         // then
-        expect( mockEvent.checked ).toBeTruthy();
-        expect( underTest.selectedItems ).toEqual( expectedData );
-    } );
+        expect(mockEvent.checked).toBeTruthy();
+        expect(underTest.selectedItems).toEqual(expectedData);
+    });
 
-    it( "Method toggleCheckbox SHOULD remove item to selectedItems WHEN item is not in selectedItems", () => {
+    it('Method toggleCheckbox SHOULD remove item to selectedItems WHEN item is not in selectedItems', () => {
         // given
         underTest.selectedItems = [mockReportData[0], mockReportData[1]];
         const item = mockReportData[0];
@@ -273,33 +283,33 @@ describe( "BonusTableComponent Test", () => {
         const expectedData = [mockReportData[1]];
 
         // when
-        underTest.toggleCheckbox( item, mockEvent );
+        underTest.toggleCheckbox(item, mockEvent);
 
         // then
-        expect( mockEvent.checked ).toBeFalsy();
-        expect( underTest.selectedItems ).toEqual( expectedData );
-    } );
+        expect(mockEvent.checked).toBeFalsy();
+        expect(underTest.selectedItems).toEqual(expectedData);
+    });
 
-    it( "Method selectAll SHOULD add items to selectedItems exclude items exits in list WHEN called", () => {
+    it('Method selectAll SHOULD add items to selectedItems exclude items exits in list WHEN called', () => {
         // given
         underTest.selectedItems = [];
         underTest.currentPageData = [mockReportData[0], mockReportData[1]];
         const mockEvent = new MatCheckboxChange();
         mockEvent.checked = true;
         const expectedData = [mockReportData[0], mockReportData[1]];
-        spyOn( underTest, "existsItems" ).and.stub();
+        spyOn(underTest, 'existsItems').and.stub();
 
 
         // when
-        underTest.selectAll( mockEvent );
+        underTest.selectAll(mockEvent);
 
         // then
-        expect( underTest.selectedItems ).toEqual( expectedData );
-        expect( underTest.existsItems ).toHaveBeenCalledTimes( 2 );
-        expect( mockEvent.checked ).toBeTruthy();
-    } );
+        expect(underTest.selectedItems).toEqual(expectedData);
+        expect(underTest.existsItems).toHaveBeenCalledTimes(2);
+        expect(mockEvent.checked).toBeTruthy();
+    });
 
-    it( "Method selectAll SHOULD remove all items from selectedItems WHEN called", () => {
+    it('Method selectAll SHOULD remove all items from selectedItems WHEN called', () => {
         // given
         underTest.selectedItems = [mockReportData[0], mockReportData[1]];
         underTest.currentPageData = [mockReportData[0], mockReportData[1]];
@@ -308,210 +318,274 @@ describe( "BonusTableComponent Test", () => {
         const expectedData = [];
 
         // when
-        underTest.selectAll( mockEvent );
+        underTest.selectAll(mockEvent);
 
         // then
-        expect( underTest.selectedItems ).toEqual( expectedData );
-        expect( underTest.existsItems ).toBeTruthy();
-        expect( mockEvent.checked ).toBeFalsy();
-    } );
+        expect(underTest.selectedItems).toEqual(expectedData);
+        expect(underTest.existsItems).toBeTruthy();
+        expect(mockEvent.checked).toBeFalsy();
+    });
 
-    it( "Method pageChanged SHOULD call setPage WHEN called", () => {
+    it('Method pageChanged SHOULD call setPage WHEN called', () => {
         // given
         underTest.currentPageSize = 10;
-        const event = { currentPage: 2 };
-        spyOn( underTest, "setPage" ).and.stub();
-        spyOn( underTest, "resetSelectedItems" ).and.stub();
-        spyOn( underTest, "setToItem" ).and.stub();
+        const event = {currentPage: 2};
+        spyOn(underTest, 'setPage').and.stub();
+        spyOn(underTest, 'resetSelectedItems').and.stub();
+        spyOn(underTest, 'setToItem').and.stub();
+        spyOn(underTest, 'getCurrentPageData').and.stub();
 
         // when
-        underTest.pageChanged( event );
+        underTest.pageChanged(event);
 
         // then
-        expect( underTest.setPage ).toHaveBeenCalledWith( 2 );
-        expect( underTest.fromItem ).toEqual( 11 );
-        expect( underTest.toItem ).toEqual( 20 );
-        expect( underTest.resetSelectedItems ).toHaveBeenCalled();
-        expect( underTest.setToItem ).toHaveBeenCalled();
-    } );
+        expect(underTest.setPage).toHaveBeenCalledWith(2);
+        expect(underTest.fromItem).toEqual(11);
+        expect(underTest.toItem).toEqual(20);
+        expect(underTest.resetSelectedItems).toHaveBeenCalled();
+        expect(underTest.setToItem).toHaveBeenCalled();
+    });
 
-    it( "Method pageSizesChanged SHOULD change the current page size WHEN called", () => {
+    it('Method getCurrentPageData SHOULD call API to get bonus report WHEN called', () => {
+        // given
+        const conditions = createBonusReportConditions(periodBase.confirmationDate);
+        conditions.bonusTypes = 'FIXED';
+        conditions.selectedBonusType = 'FIXED';
+        const zoneId = 'Asia/Ho_Chi_Minh';
+        underTest.bonusProps.zoneId = zoneId;
+        const bonusItems: BonusReportItem[] = [new BonusReportItem(), new BonusReportItem()];
+        const bonusTotalCount = 2;
+        const bonusReportResponse = new BonusReportResponse();
+        bonusReportResponse.reports = bonusItems;
+        bonusReportResponse.totalCount = bonusTotalCount;
+
+        spyOn(mockReportService, 'getBonusReport').and.returnValue(of(bonusReportResponse));
+
+        // when
+        underTest.getCurrentPageData(conditions);
+
+        // then
+        expect(mockReportService.getBonusReport).toHaveBeenCalledWith(conditions, zoneId);
+        expect(underTest.currentPageData).toEqual(bonusReportResponse.reports);
+        expect(underTest.totalItems).toEqual(bonusReportResponse.totalCount);
+    });
+
+    it('Method pageSizesChanged SHOULD change the current page size WHEN called', () => {
         // given
         underTest.currentPageSize = 50;
-        const mockEvent = new MatSelectChange( null, 10 );
-        spyOn( underTest, "setPage" ).and.stub();
-        spyOn( underTest, "setToItem" ).and.stub();
+        const mockEvent = new MatSelectChange(null, 10);
+        spyOn(underTest, 'setPage').and.stub();
+        spyOn(underTest, 'setToItem').and.stub();
 
         // when
-        underTest.pageSizesChanged( mockEvent );
+        underTest.pageSizesChanged(mockEvent);
 
         // then
-        expect( underTest.setPage ).toHaveBeenCalledWith( 1 );
-        expect( underTest.fromItem ).toEqual( 1 );
-        expect( underTest.toItem ).toEqual( 10 );
-        expect( underTest.setToItem ).toHaveBeenCalled();
-    } );
+        expect(underTest.setPage).toHaveBeenCalledWith(1);
+        expect(underTest.fromItem).toEqual(1);
+        expect(underTest.toItem).toEqual(10);
+        expect(underTest.setToItem).toHaveBeenCalled();
+    });
 
-    it( "Method handleMultiUpdateStatus SHOULD call handleUpdate WHEN called with action REJECT and currently selected items have status APPROVED", () => {
+    it('Method handleMultiUpdateStatus SHOULD call handleUpdate WHEN called with action REJECT and currently selected items have status APPROVED', () => {
         // given
         underTest.selectedItems = [mockReportData[0]];
-        spyOn( underTest, "confirmUpdate" ).and.stub();
+        spyOn(underTest, 'confirmUpdate').and.stub();
 
         // when
-        underTest.handleMultiUpdateStatus( "REJECTED" );
+        underTest.handleMultiUpdateStatus('REJECTED');
 
         // then
-        expect( underTest.bonusCount ).toEqual( 1 );
-        expect( underTest.confirmUpdate ).toHaveBeenCalled();
-    } );
+        expect(underTest.bonusCount).toEqual(1);
+        expect(underTest.confirmUpdate).toHaveBeenCalled();
+    });
 
-    it( "Method handleMultiUpdateStatus SHOULD call handleUpdate WHEN called with action APPROVE and currently selected items have status PENDING", () => {
+    it('Method handleMultiUpdateStatus SHOULD call handleUpdate WHEN called with action APPROVE and currently selected items have status PENDING', () => {
         // given
         underTest.selectedItems = [mockReportData[1]];
-        spyOn( underTest, "confirmUpdate" ).and.stub();
+        spyOn(underTest, 'confirmUpdate').and.stub();
 
         // when
-        underTest.handleMultiUpdateStatus( "APPROVED" );
+        underTest.handleMultiUpdateStatus('APPROVED');
 
         // then
-        expect( underTest.bonusCount ).toEqual( 1 );
-        expect( underTest.confirmUpdate ).toHaveBeenCalled();
-    } );
+        expect(underTest.bonusCount).toEqual(1);
+        expect(underTest.confirmUpdate).toHaveBeenCalled();
+    });
 
-    it( "Method handleMultiUpdateStatus SHOULD not call handleUpdate and show an alert message WHEN Approve selected items with status APPROVED", () => {
+    it('Method handleMultiUpdateStatus SHOULD not call handleUpdate and show an alert message WHEN Approve selected items with status APPROVED', () => {
         // given
         underTest.selectedItems = [mockReportData[0]];
         underTest.alertSwitch = false;
         underTest.messageForCannotUpdateStatus = messageIgnoreApprove;
 
         // when
-        underTest.handleMultiUpdateStatus( "APPROVED" );
+        underTest.handleMultiUpdateStatus('APPROVED');
 
         // then
-        expect( underTest.alertSwitch ).toBeTruthy();
-        expect( underTest.messageForCannotUpdateStatus ).toEqual( messageIgnoreApprove );
-    } );
+        expect(underTest.alertSwitch).toBeTruthy();
+        expect(underTest.messageForCannotUpdateStatus).toEqual(messageIgnoreApprove);
+    });
 
-    it( "Method handleMultiUpdateStatus SHOULD not call handleUpdate and show an alert message WHEN Reject selected items with status REJECTED", () => {
+    it('Method handleMultiUpdateStatus SHOULD not call handleUpdate and show an alert message WHEN Reject selected items with status REJECTED', () => {
         // given
         const item = new BonusReportItem();
-        item.status = "REJECTED";
+        item.status = 'REJECTED';
         underTest.selectedItems = [item];
         underTest.alertSwitch = false;
         underTest.messageForCannotUpdateStatus = messageIgnoreReject;
 
         // when
-        underTest.handleMultiUpdateStatus( "REJECTED" );
+        underTest.handleMultiUpdateStatus('REJECTED');
 
         // then
-        expect( underTest.alertSwitch ).toBeTruthy();
-        expect( underTest.messageForCannotUpdateStatus ).toEqual( messageIgnoreReject );
-    } );
+        expect(underTest.alertSwitch).toBeTruthy();
+        expect(underTest.messageForCannotUpdateStatus).toEqual(messageIgnoreReject);
+    });
 
-    it( "Method confirmUpdate SHOULD call setUpdateConfirmPopupConfiguration and email WHEN email exists", () => {
+    it('Method confirmUpdate SHOULD call setUpdateConfirmPopupConfiguration and email WHEN email exists', () => {
         // given
-        const email = "staff@email.com";
-        spyOn( mockStaffAccountService, "getEmail" ).and.returnValue( of( email ) );
-        spyOn( underTest, "setUpdateConfirmPopupConfiguration" ).and.stub();
+        const email = 'staff@email.com';
+        spyOn(mockStaffAccountService, 'getEmail').and.returnValue(of(email));
+        spyOn(underTest, 'setUpdateConfirmPopupConfiguration').and.stub();
 
         // when
         underTest.confirmUpdate();
 
         // then
-        expect( underTest.email ).toBe( email );
-        expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
-        expect( underTest.setUpdateConfirmPopupConfiguration ).toHaveBeenCalled();
-    } );
+        expect(underTest.email).toBe(email);
+        expect(mockStaffAccountService.getEmail).toHaveBeenCalled();
+        expect(underTest.setUpdateConfirmPopupConfiguration).toHaveBeenCalled();
+    });
 
-    it( "Method confirmUpdate SHOULD call setEmailCheckPopupConfiguration method WHEN email does not exists", () => {
+    it('Method confirmUpdate SHOULD call setEmailCheckPopupConfiguration method WHEN email does not exists', () => {
         // given
-        spyOn( mockStaffAccountService, "getEmail" ).and.returnValue( of( undefined ) );
-        spyOn( underTest, "setEmailCheckPopupConfiguration" ).and.stub();
+        spyOn(mockStaffAccountService, 'getEmail').and.returnValue(of(undefined));
+        spyOn(underTest, 'setEmailCheckPopupConfiguration').and.stub();
 
         // when
         underTest.confirmUpdate();
 
         // then
-        expect( underTest.email ).toEqual( undefined );
-        expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
-        expect( underTest.setEmailCheckPopupConfiguration ).toHaveBeenCalled();
-    } );
+        expect(underTest.email).toEqual(undefined);
+        expect(mockStaffAccountService.getEmail).toHaveBeenCalled();
+        expect(underTest.setEmailCheckPopupConfiguration).toHaveBeenCalled();
+    });
 
-    it( "Method confirmUpdate SHOULD not call any methods WHEN error occurs", () => {
+    it('Method confirmUpdate SHOULD not call any methods WHEN error occurs', () => {
         // given
-        spyOn( mockStaffAccountService, "getEmail" ).and.returnValue( throwError( new Error() ) );
-        spyOn( underTest, "setUpdateConfirmPopupConfiguration" ).and.stub();
-        spyOn( underTest, "setEmailCheckPopupConfiguration" ).and.stub();
+        spyOn(mockStaffAccountService, 'getEmail').and.returnValue(throwError(new Error()));
+        spyOn(underTest, 'setUpdateConfirmPopupConfiguration').and.stub();
+        spyOn(underTest, 'setEmailCheckPopupConfiguration').and.stub();
 
         // when
         underTest.confirmUpdate();
 
         // then
-        expect( underTest.isFailed ).toBeTruthy();
-        expect( mockStaffAccountService.getEmail ).toHaveBeenCalled();
-        expect( underTest.setUpdateConfirmPopupConfiguration ).not.toHaveBeenCalled();
-        expect( underTest.setEmailCheckPopupConfiguration ).not.toHaveBeenCalled();
-    } );
+        expect(underTest.isFailed).toBeTruthy();
+        expect(mockStaffAccountService.getEmail).toHaveBeenCalled();
+        expect(underTest.setUpdateConfirmPopupConfiguration).not.toHaveBeenCalled();
+        expect(underTest.setEmailCheckPopupConfiguration).not.toHaveBeenCalled();
+    });
 
-    it( "Method exportBonusReport SHOULD export bonus report to excel file WHEN called with params XLSX", () => {
+    it('Method exportBonusReport SHOULD export bonus report to excel file WHEN called with params XLSX', () => {
         // given
-        const fileType = "xlsx";
-        const fromDate = "2022-02-01";
-        const toDate = "2022-02-28";
-        const fileName = `BonusReport_${ fromDate }_${ toDate }`;
+        const fileType = 'xlsx';
+        const fromDate = '2022-02-01';
+        const toDate = '2022-02-28';
+        const fileName = `BonusReport_${fromDate}_${toDate}`;
         const data = [
-            { "header1": "value1" },
-            { "header2": "value2" },
-            { "header3": "value3" }
+            {header1: 'value1'},
+            {header2: 'value2'},
+            {header3: 'value3'}
         ];
-        spyOn( underTest, "getDataForExport" ).and.returnValue( data );
-        spyOn( underTest, "excelFile" ).and.returnValues( of( data, fileName ) );
-        spyOn( underTest.bonusProps, "getConditions" ).and.returnValue( { fromDate: fromDate, toDate: toDate } );
+        spyOn(underTest, 'getDataForExport').and.returnValue(data);
+        spyOn(underTest, 'excelFile').and.returnValues(of(data, fileName));
+        spyOn(underTest.bonusProps, 'getConditions').and.returnValue({fromDate, toDate});
 
         // when
-        underTest.exportBonusReport( fileType );
+        underTest.exportBonusReport(fileType);
 
         // then
-        expect( fileType ).toBe( "xlsx" );
-        expect( fileName ).toBe( `BonusReport_${ fromDate }_${ toDate }` );
-        expect( underTest.excelFile ).toHaveBeenCalledWith( data, fileName );
-        expect( underTest.getDataForExport ).toHaveBeenCalled();
-    } );
+        expect(fileType).toBe('xlsx');
+        expect(fileName).toBe(`BonusReport_${fromDate}_${toDate}`);
+        expect(underTest.excelFile).toHaveBeenCalledWith(data, fileName);
+        expect(underTest.getDataForExport).toHaveBeenCalled();
+    });
 
-    it( "Method exportBonusReport SHOULD export bonus report to csv file WHEN called with params csv", () => {
+    it('Method exportBonusReport SHOULD export bonus report to csv file WHEN called with params csv', () => {
         // given
-        const fileType = "csv";
-        const fromDate = "2022-02-01";
-        const toDate = "2022-02-28";
-        const fileName = `BonusReport_${ fromDate }_${ toDate }`;
+        const fileType = 'csv';
+        const fromDate = '2022-02-01';
+        const toDate = '2022-02-28';
+        const fileName = `BonusReport_${fromDate}_${toDate}`;
 
         const data = [
-            { "header1": "value1" },
-            { "header2": "value2" },
-            { "header3": "value3" }
+            {header1: 'value1'},
+            {header2: 'value2'},
+            {header3: 'value3'}
         ];
 
-        const options = { headers: Object.keys( data[0] ) };
-        const csvData = new Angular5Csv( data, fileName, options );
-        spyOn( underTest, "getDataForExport" ).and.returnValue( data );
-        spyOn( underTest.bonusProps, "getConditions" ).and.returnValue( { fromDate: fromDate, toDate: toDate } );
+        const options = {headers: Object.keys(data[0])};
+        const csvData = new Angular5Csv(data, fileName, options);
+        spyOn(underTest, 'getDataForExport').and.returnValue(data);
+        spyOn(underTest.bonusProps, 'getConditions').and.returnValue({fromDate, toDate});
 
         // when
-        underTest.exportBonusReport( fileType );
+        underTest.exportBonusReport(fileType);
 
         // then
-        expect( fileType ).toBe( "csv" );
-        expect( fileName ).toBe( `BonusReport_${ fromDate }_${ toDate }` );
-        expect( underTest.getDataForExport ).toHaveBeenCalled();
-        expect( csvData ).toBeDefined();
-    } );
+        expect(fileType).toBe('csv');
+        expect(fileName).toBe(`BonusReport_${fromDate}_${toDate}`);
+        expect(underTest.getDataForExport).toHaveBeenCalled();
+        expect(csvData).toBeDefined();
+    });
 
-    it( "Method getDataForExport SHOULD return data for export WHEN called", () => {
+    it( "Method getDataForExport SHOULD return data for export WHEN isFixedBonus is true", () => {
         // given
         underTest.bonusItems = mockReportData;
+        underTest.isFixedBonus = true;
         const expected = [
             {
-                "Bonus ID": 1,
+                'Bonus ID': 1,
+                'Campaign ID': 100,
+                'Site ID': 1001,
+                'Confirmation Date': '2022-09-12 22:10:19',
+                Status: 'APPROVED',
+                'AT Bonus': 100,
+                'Publisher Bonus': 1000,
+                'Merchant Agent Bonus': '--',
+                'Publisher Agent Bonus': '--',
+                'Bonus Setting ID': 1
+            },
+            {
+                'Bonus ID': 2,
+                'Campaign ID': 100,
+                'Site ID': 1001,
+                'Confirmation Date': '2022-09-12 22:10:19',
+                Status: 'PENDING',
+                'AT Bonus': 100,
+                'Publisher Bonus': 1000,
+                'Merchant Agent Bonus': '--',
+                'Publisher Agent Bonus': '--',
+                'Bonus Setting ID': 3
+            }
+        ];
+
+        // when
+        const actual = underTest.getDataForExport();
+
+        // then
+        expect(actual).toEqual(expected);
+    });
+
+    it( "Method getDataForExport SHOULD return data for export WHEN isFixedBonus is false", () => {
+        // given
+        underTest.bonusItems = mockReportData;
+        underTest.isFixedBonus = false
+        const expected = [
+            {
+                "Conversion ID": 1,
                 "Campaign ID": 100,
                 "Site ID": 1001,
                 "Confirmation Date": "2022-09-12 22:10:19",
@@ -523,7 +597,7 @@ describe( "BonusTableComponent Test", () => {
                 "Bonus Setting ID": 1
             },
             {
-                "Bonus ID": 2,
+                "Conversion ID": 2,
                 "Campaign ID": 100,
                 "Site ID": 1001,
                 "Confirmation Date": "2022-09-12 22:10:19",
@@ -546,76 +620,76 @@ describe( "BonusTableComponent Test", () => {
     it( "Method setEmailCheckPopupConfiguration SHOULD set correct emailCheckPopupConfiguration WHEN called", () => {
         // given
         const message: { [key: string]: number | string } = {
-            ["updateStaffEmailUrl"]: "http://localhost:8080/istools/s/account-setting"
+            ['updateStaffEmailUrl']: 'http://localhost:8080/istools/s/account-setting'
         };
-        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( of( "localizedString" ) );
+        spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of('localizedString'));
 
         // when
         underTest.setEmailCheckPopupConfiguration();
 
         // then
-        expect( underTest.emailCheckPopupConfiguration.title ).toBe( conversionPopupTitleOptions.updateTitle );
-        expect( underTest.emailCheckPopupConfiguration.actionConfirmationButtonName ).toBe( defaultPopupActionsButtonName.confirmation );
-        expect( underTest.emailCheckPopupConfiguration.actionConfirmationButtonClass ).toBe( conversionPopupActionsButtonClass.xsW30 );
-        expect( underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
-        expect( underTest.isShowEmailCheckPopup ).toBeTruthy();
-        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( "updateEmailMessage", message );
-        expect( underTest.emailCheckPopupConfiguration.messageWithInnerHtml ).toBe( "localizedString" );
-    } );
+        expect(underTest.emailCheckPopupConfiguration.title).toBe(conversionPopupTitleOptions.updateTitle);
+        expect(underTest.emailCheckPopupConfiguration.actionConfirmationButtonName).toBe(defaultPopupActionsButtonName.confirmation);
+        expect(underTest.emailCheckPopupConfiguration.actionConfirmationButtonClass).toBe(conversionPopupActionsButtonClass.xsW30);
+        expect(underTest.emailCheckPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
+        expect(underTest.isShowEmailCheckPopup).toBeTruthy();
+        expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('updateEmailMessage', message);
+        expect(underTest.emailCheckPopupConfiguration.messageWithInnerHtml).toBe('localizedString');
+    });
 
-    it( "Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN called", () => {
+    it('Method setUpdateConfirmPopupConfiguration SHOULD set correct updateConfirmPopupConfiguration WHEN called', () => {
         // given
         underTest.bonusCount = 5;
-        underTest.email = "staff@email.com";
-        spyOn( mockLocalizationService, "localizeWithParameters" ).and.returnValue( of( localizedString ) );
+        underTest.email = 'staff@email.com';
+        spyOn(mockLocalizationService, 'localizeWithParameters').and.returnValue(of(localizedString));
         const message: { [key: string]: number | string } = {
-            ["bonusCount"]: 5,
-            ["email"]: "staff@email.com"
+            ['bonusCount']: 5,
+            ['email']: 'staff@email.com'
         };
 
         // when
         underTest.setUpdateConfirmPopupConfiguration();
 
         // then
-        expect( underTest.multiUpdateStatusConfirmPopupConfiguration.title ).toBe( bonusReportPopupTitleOptions.updateTitle );
-        expect( underTest.multiUpdateStatusConfirmPopupConfiguration.actionConfirmationButtonName ).toBe( bonusReportPopupActionsButtonName.confirmation );
-        expect( underTest.multiUpdateStatusConfirmPopupConfiguration.actionCancellationButtonName ).toBe( bonusReportPopupActionsButtonName.cancellation );
-        expect( underTest.multiUpdateStatusConfirmPopupConfiguration.actionConfirmationButtonClass ).toBe( bonusReportPopupActionsButtonClass.xsW30 );
-        expect( underTest.multiUpdateStatusConfirmPopupConfiguration.isActionConfirmationButtonLeft ).toBeFalsy();
-        expect( underTest.isShowUpdateConfirmPopup ).toBeTruthy();
-        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalledWith( "updateBonusConfirmMessage", message );
-        expect( underTest.multiUpdateStatusConfirmPopupConfiguration.messageWithInnerHtml ).toBe( localizedString );
-    } );
+        expect(underTest.multiUpdateStatusConfirmPopupConfiguration.title).toBe(bonusReportPopupTitleOptions.updateTitle);
+        expect(underTest.multiUpdateStatusConfirmPopupConfiguration.actionConfirmationButtonName).toBe(bonusReportPopupActionsButtonName.confirmation);
+        expect(underTest.multiUpdateStatusConfirmPopupConfiguration.actionCancellationButtonName).toBe(bonusReportPopupActionsButtonName.cancellation);
+        expect(underTest.multiUpdateStatusConfirmPopupConfiguration.actionConfirmationButtonClass).toBe(bonusReportPopupActionsButtonClass.xsW30);
+        expect(underTest.multiUpdateStatusConfirmPopupConfiguration.isActionConfirmationButtonLeft).toBeFalsy();
+        expect(underTest.isShowUpdateConfirmPopup).toBeTruthy();
+        expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('updateBonusConfirmMessage', message);
+        expect(underTest.multiUpdateStatusConfirmPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
+    });
 
-    it( "Method setPage SHOULD set correct page WHEN called and bonusType is Fixed Bonus", () => {
+    it('Method setPage SHOULD set correct page WHEN called and bonusType is Fixed Bonus', () => {
         // given
         const page = 2;
         underTest.isFixedBonus = true;
-        spyOn( underTest, "setDataByStatus" ).and.stub();
+        spyOn(underTest, 'setFixedBonusReportData').and.stub();
 
         // when
-        underTest.setPage( page );
+        underTest.setPage(page);
 
         // then
-        expect( underTest.currentPage ).toBe( page );
-        expect( underTest.setDataByStatus ).toHaveBeenCalled();
-    } );
+        expect(underTest.currentPage).toBe(page);
+        expect(underTest.setFixedBonusReportData).toHaveBeenCalled();
+    });
 
-    it( "Method setPage SHOULD set correct page WHEN called and bonusType is Conversion Bonus", () => {
+    it('Method setPage SHOULD set correct page WHEN called and bonusType is Conversion Bonus', () => {
         // given
         const page = 2;
         underTest.isFixedBonus = false;
-        spyOn( underTest, "setCurrentPageData" ).and.stub();
+        spyOn(underTest, 'setConversionBonusReportData').and.stub();
 
         // when
-        underTest.setPage( page );
+        underTest.setPage(page);
 
         // then
-        expect( underTest.currentPage ).toBe( page );
-        expect( underTest.setCurrentPageData ).toHaveBeenCalled();
-    } );
+        expect(underTest.currentPage).toBe(page);
+        expect(underTest.setConversionBonusReportData).toHaveBeenCalled();
+    });
 
-    it( "Method setToItem SHOULD set toItem equals totalItems if totalItems less than toItem WHEN called", () => {
+    it('Method setToItem SHOULD set toItem equals totalItems if totalItems less than toItem WHEN called', () => {
         // given
         underTest.totalItems = 10;
         underTest.toItem = 20;
@@ -624,10 +698,10 @@ describe( "BonusTableComponent Test", () => {
         underTest.setToItem();
 
         // then
-        expect( underTest.toItem ).toBe( underTest.totalItems );
-    } );
+        expect(underTest.toItem).toBe(underTest.totalItems);
+    });
 
-    it( "Method setToItem SHOULD do nothing if totalItems greater than toItem WHEN called", () => {
+    it('Method setToItem SHOULD do nothing if totalItems greater than toItem WHEN called', () => {
         // given
         underTest.totalItems = 20;
         underTest.toItem = 10;
@@ -636,10 +710,10 @@ describe( "BonusTableComponent Test", () => {
         underTest.setToItem();
 
         // then
-        expect( underTest.toItem ).toBe( 10 );
-    } );
+        expect(underTest.toItem).toBe(10);
+    });
 
-    it( "Method resetSelectedItems SHOULD reset selectedItems to empty WHEN called", () => {
+    it('Method resetSelectedItems SHOULD reset selectedItems to empty WHEN called', () => {
         // given
         underTest.selectedItems = [mockReportData[0], mockReportData[1]];
 
@@ -647,23 +721,23 @@ describe( "BonusTableComponent Test", () => {
         underTest.resetSelectedItems();
 
         // then
-        expect( underTest.selectedItems ).toEqual( [] );
-    } );
+        expect(underTest.selectedItems).toEqual([]);
+    });
 
-    it( "Method allChecked SHOULD return true if selectedItems length equals bonusItems length WHEN called", () => {
+    it('Method allChecked SHOULD return true if selectedItems length equals bonusItems length WHEN called', () => {
         // given
         underTest.selectedItems = [mockReportData[0], mockReportData[1]];
         underTest.bonusItems = [mockReportData[0], mockReportData[1]];
-        spyOn( underTest, "allChecked" ).and.returnValue( of( true ) );
+        spyOn(underTest, 'allChecked').and.returnValue(of(true));
 
         // when
         const actual = underTest.allChecked();
 
         // then
-        expect( actual ).toBeTruthy();
-    } );
+        expect(actual).toBeTruthy();
+    });
 
-    it( "Method allChecked SHOULD return false if selectedItems length not equals bonusItems length WHEN called", () => {
+    it('Method allChecked SHOULD return false if selectedItems length not equals bonusItems length WHEN called', () => {
         // given
         underTest.selectedItems = [mockReportData[0]];
         underTest.bonusItems = [mockReportData[0], mockReportData[1]];
@@ -672,10 +746,10 @@ describe( "BonusTableComponent Test", () => {
         const actual = underTest.allChecked();
 
         // then
-        expect( actual ).toBeFalsy();
-    } );
+        expect(actual).toBeFalsy();
+    });
 
-    it( "Method isIndeterminate SHOULD return true if selectedItems length not equals 0 and selectedItems length not equals bonusItems length WHEN called", () => {
+    it('Method isIndeterminate SHOULD return true if selectedItems length not equals 0 and selectedItems length not equals bonusItems length WHEN called', () => {
         // given
         underTest.selectedItems = [mockReportData[0]];
         underTest.bonusItems = [mockReportData[0], mockReportData[1]];
@@ -684,10 +758,10 @@ describe( "BonusTableComponent Test", () => {
         const actual = underTest.isIndeterminate();
 
         // then
-        expect( actual ).toBeTruthy();
-    } );
+        expect(actual).toBeTruthy();
+    });
 
-    it( "Method isIndeterminate SHOULD return false if selectedItems length equals 0 WHEN called", () => {
+    it('Method isIndeterminate SHOULD return false if selectedItems length equals 0 WHEN called', () => {
         // given
         underTest.selectedItems = [];
         underTest.bonusItems = [mockReportData[0], mockReportData[1]];
@@ -696,75 +770,81 @@ describe( "BonusTableComponent Test", () => {
         const actual = underTest.isIndeterminate();
 
         // then
-        expect( actual ).toBeFalsy();
-    } );
+        expect(actual).toBeFalsy();
+    });
 
-    it( "Method existsItems SHOULD return true WHEN item was selected", () => {
+    it('Method existsItems SHOULD return true WHEN item was selected', () => {
         // given
-        spyOn( underTest, "existsItems" ).and.returnValue( true );
+        spyOn(underTest, 'existsItems').and.returnValue(true);
         const index = 0;
         const item = mockReportData[0];
         underTest.selectedItems = [mockReportData[0]];
         underTest.selectedItems[index] = mockReportData[0];
 
         // when
-        const actual = underTest.existsItems( item );
+        const actual = underTest.existsItems(item);
 
         // then
-        expect( actual ).toBeTruthy();
-    } );
+        expect(actual).toBeTruthy();
+    });
 
-    it( "Method existsItems SHOULD return false WHEN item was not selected", () => {
+    it('Method existsItems SHOULD return false WHEN item was not selected', () => {
         // given
-        spyOn( underTest, "existsItems" ).and.returnValue( false );
+        spyOn(underTest, 'existsItems').and.returnValue(false);
         const item = mockReportData[1];
         underTest.selectedItems = [mockReportData[0]];
 
         // when
-        const actual = underTest.existsItems( item );
+        const actual = underTest.existsItems(item);
 
         // then
-        expect( actual ).toBeFalsy();
-    } );
+        expect(actual).toBeFalsy();
+    });
 
-    it( "Method existsLabel SHOULD return true WHEN status label was selected", () => {
+    it('Method existsLabel SHOULD return true WHEN status label was selected', () => {
         // given
-        spyOn( underTest, "existsLabel" ).and.returnValue( true );
+        spyOn(underTest, 'existsLabel').and.returnValue(true);
         const index = 0;
         const label = mockReportData[0].status;
         underTest.selectedStatusLabels = [mockReportData[0].status];
         underTest.selectedStatusLabels[index] = mockReportData[0].status;
 
         // when
-        const actual = underTest.existsLabel( label );
+        const actual = underTest.existsLabel(label);
 
         // then
-        expect( actual ).toBeTruthy();
-    } );
+        expect(actual).toBeTruthy();
+    });
 
-    it( "Method existsLabel SHOULD return false WHEN status label was not selected", () => {
+    it('Method existsLabel SHOULD return false WHEN status label was not selected', () => {
         // given
-        spyOn( underTest, "existsLabel" ).and.returnValue( false );
+        spyOn(underTest, 'existsLabel').and.returnValue(false);
         const label = mockReportData[1].status;
         underTest.selectedStatusLabels = [mockReportData[0].status];
 
         // when
-        const actual = underTest.existsLabel( label );
+        const actual = underTest.existsLabel(label);
 
         // then
-        expect( actual ).toBeFalsy();
-    } );
+        expect(actual).toBeFalsy();
+    });
 
-    it( "Method openMapping SHOULD open mapping page WHEN called", () => {
+    it('Method openMapping SHOULD open mapping page WHEN called', () => {
         // given
         const bonusId = 1;
-        const targetLink = "#/istools/report/bonus/mapping/" + bonusId;
-        spyOn( window, "open" ).and.stub();
+        const targetLink = '#/istools/report/bonus/mapping/' + bonusId;
+        spyOn(window, 'open').and.stub();
 
         // when
-        underTest.openMapping( bonusId );
+        underTest.openMapping(bonusId);
 
         // then
-        expect( window.open ).toHaveBeenCalledWith( targetLink, "_blank" );
-    } );
-} );
+        expect(window.open).toHaveBeenCalledWith(targetLink, '_blank');
+    });
+
+    function createBonusReportConditions(confirmationDate: string): BonusReportConditions {
+        const conditions = new BonusReportConditions('2018-01-01', '2018-01-31');
+        conditions.selectedPeriodBase = confirmationDate;
+        return conditions;
+    }
+});

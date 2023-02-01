@@ -215,7 +215,8 @@ export class ReportService {
         let parameters: string[] = [
             `fromDate=` + conditions.fromDate.toString(),
             `toDate=` + conditions.toDate.toString(),
-            `periodBase=${ conditions.selectedPeriodBase }`];
+            `periodBase=${ conditions.selectedPeriodBase }`,
+            'limit=' + conditions.limit.toString(), 'page=' + conditions.page.toString()];
 
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
         this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );
@@ -1025,7 +1026,7 @@ export class ReportService {
     requestBonusReportForAsyncExport( conditions: BonusReportConditions, zoneId: string ): Observable<any> {
 
         const bonusReportConditionsForDownload: BonusReportConditionsForDownload =
-            new BonusReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 1 ) );
+            new BonusReportConditionsForDownload( this.changeDateFormatFor( conditions.fromDate, zoneId, 0 ), this.changeDateFormatFor( conditions.toDate, zoneId, 0 ) );
 
         bonusReportConditionsForDownload.periodBase = conditions.selectedPeriodBase;
 
