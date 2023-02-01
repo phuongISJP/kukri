@@ -12,6 +12,11 @@ export class ConversionReportItem  extends BaseReport {
     public transactionAmount: number;
     public discountAmount: number;
     public rewardType: string;
+    public atBonus:number;
+    public publisherBonus:number;
+    public merchantAgentBonus:number;
+    public publisherAgentBonus:number;
+    public bonusSettingId:number;
     public reward: number;
     public atCommission: number;
     public merchantAgentCommission: number;
@@ -40,9 +45,5 @@ export class ConversionReportItem  extends BaseReport {
     public clickUrl: string;
     public clickUserAgent: string;
     public customerType: String;
-    public publisherBonus:number;
-    public publisherAgentBonus:number;
-    public merchantAgentBonus:number;
-    public bonusSettingId:number;
     public parameters: Item[] = [];
 }
