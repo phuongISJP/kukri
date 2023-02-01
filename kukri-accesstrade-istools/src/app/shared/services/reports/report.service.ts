@@ -215,7 +215,8 @@ export class ReportService {
         let parameters: string[] = [
             `fromDate=` + conditions.fromDate.toString(),
             `toDate=` + conditions.toDate.toString(),
-            `periodBase=${ conditions.selectedPeriodBase }`];
+            `periodBase=${ conditions.selectedPeriodBase }`,
+            'limit=' + conditions.limit.toString(), 'page=' + conditions.page.toString()];
 
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
         this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );

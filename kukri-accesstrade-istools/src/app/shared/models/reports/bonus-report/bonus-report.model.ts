@@ -1,5 +1,5 @@
 import { BaseReport } from '../base-report.model';
-import { Item } from '../../common';
+import {Country, Item} from '../../common';
 
 export class BonusReportItem extends BaseReport {
     public id: number;
@@ -28,6 +28,9 @@ export class BonusReportItem extends BaseReport {
     public showFilterStatus: boolean;
     public selectedStatusLabels: string[];
     public getConditions: () => any;
+    public countries: Country[];
+    public selectedCountryCode: string;
+    public zoneId: string;
 }
 
 export class BonusReportResponse {

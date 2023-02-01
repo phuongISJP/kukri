@@ -1,9 +1,8 @@
-import { Component } from "@angular/core";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
-import { MatCheckboxChange } from "@angular/material";
+import {Component} from '@angular/core';
+import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
+import {MatCheckboxChange} from '@angular/material';
 
-import { MatDialog } from "@angular/material/dialog";
-import { MatSnackBar } from "@angular/material/snack-bar";
+import {MatDialog} from '@angular/material/dialog';
 import {
     apiParamValueSeparator,
     BonusProps,
@@ -35,14 +34,14 @@ import {
     ReportService,
     SharedFunctions,
     SiteService
-} from "../../../shared";
-import { DateBasedReportComponent } from "../date-based-report.component";
+} from '../../../shared';
+import {DateBasedReportComponent} from '../date-based-report.component';
 
-@Component( {
-    selector: "at-bonus-report",
-    templateUrl: "./bonus-report.component.html",
-    styleUrls: ["./bonus-report.component.scss"]
-} )
+@Component({
+    selector: 'at-bonus-report',
+    templateUrl: './bonus-report.component.html',
+    styleUrls: ['./bonus-report.component.scss']
+})
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
@@ -54,38 +53,42 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     totalItems: number;
     fixedBonusItems: BonusReportItem[] = [];
     conversionBonusItems: BonusReportItem[] = [];
+    zoneId: string;
 
     bonusStatuses: any[] = [
-        { name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: true },
-        { name: conversionStatusNames.APPROVED, value: conversionStatus.approved, checked: true },
-        { name: conversionStatusNames.REJECTED, value: conversionStatus.rejected, checked: true }
+        {name: conversionStatusNames.PENDING, value: conversionStatus.pending, checked: true},
+        {name: conversionStatusNames.APPROVED, value: conversionStatus.approved, checked: true},
+        {name: conversionStatusNames.REJECTED, value: conversionStatus.rejected, checked: true}
     ];
-    selectedStatuses: Checkbox[] = this.bonusStatuses.map( item => {
-        return new Checkbox( item.value, item.checked );
-    } );
+    selectedStatuses: Checkbox[] = this.bonusStatuses.map(item => {
+        return new Checkbox(item.value, item.checked);
+    });
     selectedStatusLabels: string[];
     bonusTypes: any[] = [
-        { name: "All", value: bonusType.all },
-        { name: "Fixed Bonus", value: bonusType.fixed },
-        { name: "Conversion Bonus", value: bonusType.conversion }
+        {name: 'All', value: bonusType.all},
+        {name: 'Fixed Bonus', value: bonusType.fixed},
+        {name: 'Conversion Bonus', value: bonusType.conversion}
     ];
-    searchBonusConfig: FormGroup = this.formBuilder.group( {
+    searchBonusConfig: FormGroup = this.formBuilder.group({
         period: new FormControl(),
-        bonusType: new FormControl( this.bonusTypes[0].value ),
+        bonusType: new FormControl(this.bonusTypes[0].value),
         bonusSettingIds: new FormControl(),
         campaignName: new FormControl(),
         campaignId: new FormControl(),
-        periodBase: new FormControl( periodBase.occurrenceDate ),
+        periodBase: new FormControl(periodBase.occurrenceDate),
         siteName: new FormControl(),
         siteIds: new FormControl(),
-        selectedStatuses: new FormControl( this.selectedStatuses )
-    } );
+        selectedStatuses: new FormControl(this.selectedStatuses)
+    });
 
     bonusProps: BonusProps = {
         conversionStatuses: this.conversionStatuses,
         showFilterStatus: this.showFilterStatus,
         selectedStatusLabels: this.selectedStatusLabels,
-        getConditions: this.getConditions.bind( this )
+        getConditions: this.getConditions.bind(this),
+        countries: this.countries,
+        selectedCountryCode: this.selectedCountryCode,
+        zoneId: this.zoneId
     };
 
     fixedBonusTotalCount: number;
@@ -116,20 +119,20 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         protected formBuilder: FormBuilder,
         public fn: SharedFunctions
     ) {
-        super( dateRangePickerService, momentService, localizationService, fileService,
+        super(dateRangePickerService, momentService, localizationService, fileService,
             merchantAccountService, publisherAccountService, campaignService,
             siteService, reportService, googleChartsService, categoryService,
             checkboxService, publisherAgencyService, countryService, emailService,
-            permissionService );
+            permissionService);
     }
 
     ngOnInit() {
         this.initConditions();
-        this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+        this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
         this.getActiveCountriesAndSetDefaultSelectedCountryCode();
     }
 
-    toggleBonusStatus( item, event: MatCheckboxChange ): void {
+    toggleBonusStatus(item, event: MatCheckboxChange): void {
         item.value = event.checked;
     };
 
@@ -141,95 +144,98 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedBonusType = this.searchBonusConfig.value.bonusType;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform( this.selectedStatuses );
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform(this.selectedStatuses);
         this.conditions.selectedPeriodBase = this.searchBonusConfig.value.periodBase;
         this.conditions.siteIds = this.searchBonusConfig.value.siteIds;
         this.conditions.campaignIds = this.searchBonusConfig.value.campaignId;
         this.conditions.bonusSettingIds = this.searchBonusConfig.value.bonusSettingIds;
-        this.conditions.selectedCampaigns = this.itemValuesPipe.transform( this.selectedCampaignNames, apiParamValueSeparator );
-        this.conditions.selectedSites = this.itemValuesPipe.transform( this.selectedSiteNames, apiParamValueSeparator );
-    };
+        this.conditions.selectedCampaigns = this.itemValuesPipe.transform(this.selectedCampaignNames, apiParamValueSeparator);
+        this.conditions.selectedSites = this.itemValuesPipe.transform(this.selectedSiteNames, apiParamValueSeparator);
+        this.conditions.limit = this.currentPageSize;
+        this.conditions.page = this.currentPage;
+    }
 
     downloadBonusReport(): void {
         this.prepareReportConditions();
-        this.showDownloadConfirmationPopup( this.getConditions() );
-    };
+        this.showDownloadConfirmationPopup(this.getConditions());
+    }
 
     handleSearch(): void {
-        if ( this.searchBonusConfig.valid ) {
+        if (this.searchBonusConfig.valid) {
             this.prepareReportConditions();
             this.isConversionBonus = this.conditions.selectedBonusType === bonusType.conversion;
             this.isFixedBonus = this.conditions.selectedBonusType === bonusType.fixed;
             this.isAllBonusType = this.conditions.selectedBonusType === bonusType.all;
-            this.setConditionsForBonusType( this.conditions );
-            if ( this.isAllBonusType ) {
-                this.getConversionBonusReport( this.conversionBonusConditions );
-                this.getFixedBonusReport( this.fixedBonusConditions );
-            } else if ( this.isConversionBonus ) {
-                this.getConversionBonusReport( this.conversionBonusConditions );
-            } else if ( this.isFixedBonus ) {
-                this.getFixedBonusReport( this.fixedBonusConditions );
+            this.setConditionsForBonusType(this.conditions);
+            if (this.isAllBonusType) {
+                this.getConversionBonusReport(this.conversionBonusConditions);
+                this.getFixedBonusReport(this.fixedBonusConditions);
+            } else if (this.isConversionBonus) {
+                this.getConversionBonusReport(this.conversionBonusConditions);
+            } else if (this.isFixedBonus) {
+                this.getFixedBonusReport(this.fixedBonusConditions);
             }
             this.showFilterStatuses();
-            this.selectedStatusLabels = this.selectedStatuses.filter( item => item.value ).map( item => {
+            this.selectedStatusLabels = this.selectedStatuses.filter(item => item.value).map(item => {
                 return item.name;
-            } );
+            });
             this.bonusProps.selectedStatusLabels = this.selectedStatusLabels;
         }
-    };
+    }
 
-    isEmptyData( ): boolean {
+    isEmptyData(): boolean {
         const isFixedBonusEmpty = this.fixedBonusTotalCount === 0;
         const isConversionBonusEmpty = this.conversionBonusTotalCount === 0;
-        if ( this.isAllBonusType ) {
+        if (this.isAllBonusType) {
             return isFixedBonusEmpty && isConversionBonusEmpty;
         }
-        if ( this.isConversionBonus ) {
+        if (this.isConversionBonus) {
             return isConversionBonusEmpty;
         }
-        if ( this.isFixedBonus ) {
+        if (this.isFixedBonus) {
             return isFixedBonusEmpty;
         }
     }
 
-    setConditionsForBonusType( condition: BonusReportConditions ): void {
-        this.fixedBonusConditions = { ...condition, selectedBonusType: bonusType.fixed };
-        this.conversionBonusConditions = { ...condition, selectedBonusType: bonusType.conversion };
+    setConditionsForBonusType(condition: BonusReportConditions): void {
+        this.fixedBonusConditions = {...condition, selectedBonusType: bonusType.fixed};
+        this.conversionBonusConditions = {...condition, selectedBonusType: bonusType.conversion};
     }
 
-    getFixedBonusReport( conditions: BonusReportConditions ): void {
+    getFixedBonusReport(conditions: BonusReportConditions): void {
         this.isLoading = true;
-        this.reportService.getBonusReport( conditions, this.findZoneId() ).subscribe( ( response: BonusReportResponse ) => {
+        this.zoneId = this.findZoneId();
+        this.reportService.getBonusReport(conditions, this.zoneId).subscribe((response: BonusReportResponse) => {
                 this.fixedBonusItems = response.reports;
                 this.fixedBonusTotalCount = response.totalCount;
                 this.isLoading = false;
             },
             error => {
                 this.isLoading = false;
-                this.fn.processError( error, 3, ["response-fail"] );
-            } );
+                this.fn.processError(error, 3, ['response-fail']);
+            });
     }
 
-    getConversionBonusReport( conditions: BonusReportConditions ): void {
+    getConversionBonusReport(conditions: BonusReportConditions): void {
         this.isLoading = true;
-        this.reportService.getBonusReport( conditions, this.findZoneId() ).subscribe( ( response: BonusReportResponse ) => {
+        this.reportService.getBonusReport(conditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
                 this.conversionBonusItems = response.reports;
                 this.conversionBonusTotalCount = response.totalCount;
                 this.isLoading = false;
             },
             error => {
                 this.isLoading = false;
-                this.fn.processError( error, 3, ["response-fail"] );
-            } );
+                this.fn.processError(error, 3, ['response-fail']);
+            });
     }
 
     initConditions(): void {
-        let fromDate: string = this.momentService.formatDate( this.momentService.getMomentStartDateOfThisMonth() );
+        let fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
         let toDate: string = this.momentService.getDateToday();
-        this.conditions = new BonusReportConditions( fromDate, toDate );
-    };
+        this.conditions = new BonusReportConditions(fromDate, toDate);
+    }
 
     getConditions(): BonusReportConditions {
         return this.conditions;
-    };
+    }
 }
