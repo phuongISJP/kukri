@@ -6,22 +6,21 @@ const maxDisplayedPageCount: number = 10;
     selector: 'ng-pagination',
     templateUrl: 'pagination.component.html'
 } )
-export class PaginationComponent implements OnInit {
+export class PaginationComponent{
     @Input( 'first-text' ) firstText: string;
     @Input( 'last-text' ) lastText: string;
     @Input( 'totalItems' ) set updateTotalItems( totalItems: number ) {
         this.totalItems = totalItems;
-        this.setCurrentPage( firstPageNumber );
     };
 
     @Input( 'maxSize' )  set setPageSize( maxSize: number ) {
         this.pageSize = maxSize;
-        this.setCurrentPage( firstPageNumber );
     };
 
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
     @Input( 'selectedPageNumber' ) set updateSelectedPage( selectedPage: number ){
         this.selectedPage = selectedPage;
+        this.setCurrentPage( selectedPage );
     }
     currentPage: number;
     pageList: Array<number> = [];
@@ -34,11 +33,6 @@ export class PaginationComponent implements OnInit {
     private previousItemValid: boolean;
 
     constructor() {
-    }
-
-    ngOnInit() {
-        this.currentPage = firstPageNumber;
-        this.doPaging();
     }
 
     doPaging() {
@@ -64,7 +58,6 @@ export class PaginationComponent implements OnInit {
         } else {
             this.previousItemValid = false;
         }
-        this.setSelectedPage( this.currentPage );
     }
 
     setSelectedPage( pageNo: number ) {
@@ -80,17 +73,20 @@ export class PaginationComponent implements OnInit {
     lastPage() {
         let totalPages = (this.totalItems / this.pageSize);
         this.currentPage = (totalPages) - (totalPages % maxDisplayedPageCount === 0 ? maxDisplayedPageCount : totalPages % maxDisplayedPageCount) + 1;
-        this.doPaging()
+        this.doPaging();
+        this.setSelectedPage( this.currentPage );
     }
 
     nextPage( pageNo: number ) {
         this.setCurrentPage( pageNo );
+        this.setSelectedPage( this.currentPage );
     }
 
     previousPage( pageNo: number ) {
         let pageNumber = pageNo - maxDisplayedPageCount;
         pageNumber = pageNumber > 0 ? pageNumber : 1;
         this.setCurrentPage( pageNumber );
+        this.setSelectedPage( this.currentPage );
     }
 
     pageChangeListener() {
