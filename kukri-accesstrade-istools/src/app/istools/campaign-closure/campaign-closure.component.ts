@@ -226,7 +226,6 @@ export class CampaignClosureComponent implements OnInit {
         this.currentPage = 1;
         this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
         this.requestCampaignClosureSummary();
-        this.searchCount++;
     }
 
     searchBy(campaignId: number) {
@@ -238,7 +237,6 @@ export class CampaignClosureComponent implements OnInit {
         this.requestCampaignClosureSummary();
         this.currentPage = 1;
         this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
-        this.searchCount++;
     }
     
     loadCampaignClosureDetail(pageSize: number, pageNo: number) : void {
@@ -518,7 +516,7 @@ export class CampaignClosureComponent implements OnInit {
     setTablePageSize( size: number ): void {
         this.currentPageSize = size;
         this.currentPage = 1;
-        if(this.searchCount != 1){
+        if(this.isSearched){
             this.loadCampaignClosureDetail(this.currentPageSize, this.currentPage);
         }
         this.isAllChecked = false;

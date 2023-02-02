@@ -547,11 +547,11 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.requestCampaignClosureSummary ).toHaveBeenCalled();
     } );
 
-    it( 'Method setTablePageSize SHOULD set correct data and call loadCampaignClosureDetail WHEN searchCount is not one', () => {
+    it( 'Method setTablePageSize SHOULD set correct data and call loadCampaignClosureDetail WHEN isSearched is true', () => {
         // given
         const expected = 15;
         spyOn( underTest, 'loadCampaignClosureDetail' ).and.stub();
-        underTest.searchCount = 2;
+        underTest.isSearched = true;
 
         // when
         underTest.setTablePageSize( expected );
@@ -562,11 +562,11 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.loadCampaignClosureDetail ).toHaveBeenCalled();
     } );
 
-    it( 'Method setTablePageSize SHOULD set correct data and not call loadCampaignClosureDetail WHEN searchCount is one', () => {
+    it( 'Method setTablePageSize SHOULD set correct data and not call loadCampaignClosureDetail WHEN isSearched is false', () => {
         // given
         const expected = 15;
         spyOn( underTest, 'loadCampaignClosureDetail' ).and.stub();
-        underTest.searchCount = 1;
+        underTest.isSearched = false;
 
         // when
         underTest.setTablePageSize( expected );

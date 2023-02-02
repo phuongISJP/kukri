@@ -108,7 +108,7 @@
       </form>
     </div>
     <div class="panel-body">
-      <ng-container *ngIf="isSearched && campaignClosures.length > 0">
+      <ng-container *ngIf="isSearched">
         <div class="row" *ngIf="currencyCode">
           <div class="col-md-2 col-sm-6">
             <div
@@ -192,7 +192,9 @@
             </div>
           </div>
         </div>
-        <div>
+        <ngx-skeleton-loader *ngIf="isCampaignClosureTableLoading && !isCampaignClosureSummaryLoading" count="10"
+            [theme]="{'height.px': 24, 'background-color': '#e4e4e4'}"></ngx-skeleton-loader>
+        <div  *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
           <form role="form" class="form-horizontal">
             <div class="row"
               *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
@@ -206,9 +208,8 @@
             </div>
           </form>
           <div class="panel-body table-responsive">
-            <ngx-skeleton-loader *ngIf="isCampaignClosureTableLoading" count="10"
-              [theme]="{'height.px': 24, 'background-color': '#e4e4e4'}"></ngx-skeleton-loader>
-            <table class="table campaign-closure-table" *ngIf="!isCampaignClosureTableLoading">
+            
+            <table class="table campaign-closure-table">
               <thead>
                 <tr class="top-border-grey">
                   <th class="text-left"
@@ -320,5 +321,5 @@
   [isVisible]="isShowDownloadFailPopup"></at-popup>
 <at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()"
   [isVisible]="isShowEmailUpdatePopup"></at-popup>
-<loader [isLoaderVisible]="isLoading"></loader>
-<loader [isLoaderVisible]="isCampaignClosureSummaryLoading"></loader>
+  <loader [isLoaderVisible]="isLoading"></loader>
+  <loader [isLoaderVisible]="isCampaignClosureSummaryLoading "></loader>
