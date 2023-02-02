@@ -321,5 +321,4 @@
   [isVisible]="isShowDownloadFailPopup"></at-popup>
 <at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()"
   [isVisible]="isShowEmailUpdatePopup"></at-popup>
-  <loader [isLoaderVisible]="isLoading"></loader>
-  <loader [isLoaderVisible]="isCampaignClosureSummaryLoading "></loader>
+  <loader [isLoaderVisible]="isLoading || isCampaignClosureSummaryLoading"></loader>
