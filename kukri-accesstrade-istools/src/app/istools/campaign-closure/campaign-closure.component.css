@@ -51,3 +51,6 @@
     white-space: nowrap;
 }
 
+.report-controller-container {
+    padding: 0;
+}
