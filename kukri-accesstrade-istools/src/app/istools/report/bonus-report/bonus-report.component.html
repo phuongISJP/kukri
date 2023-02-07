@@ -1,6 +1,6 @@
 <router-outlet></router-outlet>
 <section id="bonus-report">
-    <div *ngIf="!isLoading && hasPermission" class="panel background mb20 table-responsive">
+    <div *ngIf="hasPermission" class="panel background mb20 table-responsive">
         <div class="panel-heading">
             <h4 class="mb5 left">{{"Bonus Report" | translate}}</h4>
         </div>
@@ -166,7 +166,7 @@
                     [isFixedBonus]="false"></bonus-table>
         </div>
     </div>
-    <div *ngIf="!isLoading && !hasPermission">
+    <div *ngIf="!hasPermission">
                 <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="noPermissionMessage"></alert>
     </div>
 </section>

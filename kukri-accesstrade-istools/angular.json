@@ -193,7 +193,7 @@
                   "with": "src/environments/environment.staging.vn.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
