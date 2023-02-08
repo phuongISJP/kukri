@@ -100,11 +100,14 @@
 	"Show less" : "Thu gọn",
 
 	"__AFFILIATE_LINK__": "affiliate-link.component.html",
-	"copyLinkSuccess": "Đã sao chép link",
-	"copyLinkFail": "Sao chép link thất bại",
-	"loadingAffiliateLinksFailed": "Tải Affiliate Link thất bại",
+	"copyLinkSuccess": "Đã sao chép",
+	"copyLinkFail": "Sao chép thất bại",
+	"loadingAffiliateLinksFailed": "Lấy Affiliate Links thất bại",
 	"Get Affiliate Link": "Lấy Affiliate Link",
-	"No Affiliate Links Available" : "No Affiliate Links Available",
+	"Get Affiliate Links": "Lấy Affiliate Links",
+	"No Affiliate Links Available" : "Không có Affiliate Links",
+	"Affiliate Links" : "Affiliate Links",
+	"Affiliate Link" : "Affiliate Link",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "Campaign Detail",
