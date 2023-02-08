@@ -1,0 +1,183 @@
+<router-outlet></router-outlet>
+<section id="bonus-report">
+    <div *ngIf="hasPermission" class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Bonus Report" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchBonusConfig"
+                  (ngSubmit)="handleSearch()">
+                <div class="column-left col-sm-6 col-lg-4 col-xs-12">
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Period" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <input formControlName="period" daterangepicker name="dateRangePicker"
+                                   class="form-control"
+                                   [options]="dateRangePicker.options"
+                                   (selected)="onDateRangeSelected($event)"/>
+                            <span matSuffix class="icon-calendar"></span>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Bonus Type" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse ui-radio ui-radio-success text-left">
+                            <mat-radio-group
+                                    formControlName="bonusType">
+                                <mat-radio-button class="radio-button"
+                                                  *ngFor="let bonusType of bonusTypes"
+                                                  [value]="bonusType.value">
+                                    {{bonusType.name | translate}}
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Bonus Setting ID" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator formControlName="bonusSettingIds"
+                                      [placeholder]="'Bonus Setting ID' | translate"
+                                      disabled
+                                      class="form-control resize-v overflow-auto"></textarea>
+                            <mat-error *ngIf="searchBonusConfig.get('bonusSettingIds').hasError('numericalInvalid')">
+                                {{'Bonus Setting ID is not number' | translate}}</mat-error>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Campaign Name" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse select-multiple">
+                            <multi-selector name="merchantCampaignName" [hasChildren]="hasCampaignChildren"
+                                            [selectedItemGroup]="selectedCampaignNames.slice()"
+                                            [itemGroups]="campaignNames" [hasSearchButton]="hasSearchCampaignButton"
+                                            [elementId]="campaignElementId" [placeHolder]="campaignPlaceHolder"
+                                            (onSearchItemGroup)="loadCampaigns($event)"
+                                            (onItemChanged)="onCampaignChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Campaign ID" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator formControlName="campaignId"
+                                      [placeholder]="'Campaign ID' | translate"
+                                      class="form-control resize-v overflow-auto"></textarea>
+                            <mat-error *ngIf="searchBonusConfig.get('campaignId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}
+                            </mat-error>
+                        </div>
+                    </div>
+                </div>
+                <div class="column-right col-sm-6 col-lg-4 col-xs-12">
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Date Type" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <div class="ui-radio ui-radio-success text-left">
+                                <mat-radio-group
+                                        formControlName="periodBase">
+                                    <mat-radio-button class="radio-button"
+                                                      value="{{periodBase.occurrenceDate}}">
+                                        {{"Occurrence Date" | translate}}
+                                    </mat-radio-button>
+                                    <mat-radio-button class="radio-button"
+                                                      value="{{periodBase.confirmationDate}}">
+                                        {{"Confirmation Date" | translate}}
+                                    </mat-radio-button>
+                                </mat-radio-group>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Status" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse check-box-style text-left">
+                            <mat-checkbox
+                                    formControlName="selectedStatuses"
+                                    *ngFor="let item of selectedStatuses"
+                                    [checked]="item.value"
+                                    (change)="$event ? toggleBonusStatus(item, $event) : null"
+                            >{{fn.transformTextToTitleCase(item.name) | translate}}</mat-checkbox>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Site Name" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse select-multiple">
+                            <multi-selector name="publisherSiteName" [hasChildren]="hasSiteChildren"
+                                            [selectedItemGroup]="selectedSiteNames.slice()" [itemGroups]="siteNames"
+                                            [hasSearchButton]="hasSearchSiteButton" [elementId]="siteElementId"
+                                            [placeHolder]="sitePlaceHolder" (onSearchItemGroup)="loadSites($event)"
+                                            (onItemChanged)="onSiteChanged($event)"></multi-selector>
+                        </div>
+                    </div>
+                    <div class="element-group">
+                        <label class="col-md-3 entry-label">{{"Site ID" | translate}}</label>
+                        <div class="col-md-9 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator name="siteIds"
+                                      class="form-control resize-v overflow-auto"
+                                      [placeholder]="'Site ID'| translate" formControlName="siteIds"></textarea>
+                            <mat-error *ngIf="searchBonusConfig.get('siteIds').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}
+                            </mat-error>
+                        </div>
+                    </div>
+                    <div class="element-group action-buttons">
+                        <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
+                           (click)="downloadBonusReport()">{{"Download" | translate}}</a>
+                        <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
+                                (click)="handleSearch()">{{"Show report" | translate}}</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div *ngIf="!isFailed && isEmptyData()"
+             class="panel-body">{{"No report data is available for these criteria at the moment." | translate}}</div>
+        <div *ngIf="isFailed"
+             class="panel-body alert alert-danger">{{"Failed to show bonus report. Please try again." | translate}}</div>
+        <div *ngIf="isAllBonusType && (fixedBonusTotalCount > 0 || conversionBonusTotalCount > 0)"
+             class="panel-body">
+            <mat-tab-group class="w100 tab-group">
+                <mat-tab>
+                    <ng-template mat-tab-label>{{'Conversion Bonus' | translate}}</ng-template>
+                    <bonus-table
+                            [bonusProps]="bonusProps"
+                            [bonusItems]="conversionBonusItems"
+                            [totalItems]="conversionBonusTotalCount"
+                            [isFixedBonus]="false"></bonus-table>
+                </mat-tab>
+                <mat-tab>
+                    <ng-template mat-tab-label>{{'Fixed Bonus' | translate}}</ng-template>
+                    <bonus-table
+                            [bonusProps]="bonusProps"
+                            [bonusItems]="fixedBonusItems"
+                            [totalItems]="fixedBonusTotalCount"
+                            [isFixedBonus]="true"></bonus-table>
+                </mat-tab>
+            </mat-tab-group>
+        </div>
+        <div class="panel-body" *ngIf="isFixedBonus && fixedBonusTotalCount > 0">
+            <bonus-table
+                    [bonusProps]="bonusProps"
+                    [bonusItems]="fixedBonusItems"
+                    [totalItems]="fixedBonusTotalCount"
+                    (updateData)="onUpdateData($event)"
+                    [isFixedBonus]="true"></bonus-table>
+        </div>
+        <div class="panel-body" *ngIf="isConversionBonus && conversionBonusTotalCount > 0">
+            <bonus-table
+                    [bonusProps]="bonusProps"
+                    [bonusItems]="conversionBonusItems"
+                    [totalItems]="conversionBonusTotalCount"
+                    (updateData)="onUpdateData($event)"
+                    [isFixedBonus]="false"></bonus-table>
+        </div>
+    </div>
+    <div *ngIf="!hasPermission">
+                <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="noPermissionMessage"></alert>
+    </div>
+</section>
+<at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)"
+          [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadInformationPopupConfiguration"
+          (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
+<at-popup [popupConfiguration]="downloadFailPopupConfiguration" (confirmPopup)="confirmDownloadFailPopup()"
+          [isVisible]="isShowDownloadFailPopup"></at-popup>
+<at-popup [popupConfiguration]="emailUpdatePopupConfiguration" (confirmPopup)="confirmEmailUpdatePopup()"
+          [isVisible]="isShowEmailUpdatePopup"></at-popup>
+<loader [isLoaderVisible]="isLoading"></loader>
