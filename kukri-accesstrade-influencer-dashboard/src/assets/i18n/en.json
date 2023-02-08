@@ -7,6 +7,7 @@
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "Welcome to",
 	"Sign in with": "Sign in with",
+	"Sign up with": "Sign up with",
 	"By continuing, you agree to our": "By continuing, you agree to our",
 	"Terms of Service": "Terms of Service",
 	"and": "and",
@@ -14,6 +15,8 @@
 	"Forgot your password?": "Forgot your password?",
 	"Sign in": "Sign in",
 	"Don't have an account?": "Don't have an account?",
+	"Email": "Email",
+	"Password": "Password",
 
 	"__HOME__": "home.component.html",
 	"Search products, brands" : "Search products, brands",
