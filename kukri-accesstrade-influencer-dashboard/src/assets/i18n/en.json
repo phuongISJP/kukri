@@ -17,6 +17,8 @@
 	"Don't have an account?": "Don't have an account?",
 	"Email": "Email",
 	"Password": "Password",
+	"Email or password is not correct.": "Email or password is not correct.",
+	"The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.": "The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.",
 
 	"__HOME__": "home.component.html",
 	"Search products, brands" : "Search products, brands",

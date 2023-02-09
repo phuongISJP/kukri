@@ -17,6 +17,8 @@
 	"Don't have an account?": "Belum Punya Akun?",
 	"Email": "Email",
 	"Password": "Password",
+	"Email or password is not correct.": "Email atau Password salah",
+	"The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.": "Akun yang diinput bukan akun Influencer. Akun ini tidak diizinkan masuk ke dashboard Influencer.",
 	
 	"__HOME__": "home.component.html",
 	"Search products, brands" : "Pencarian produk, merek",
