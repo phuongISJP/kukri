@@ -103,6 +103,7 @@
         <ng-pagination [totalItems]="totalItems"
                        [maxSize]="currentPageSize"
                        (pageChanged)="pageChanged($event)"
+                       [selectedPageNumber]="currentPage"
                        first-text="{{'First' | translate}}"
                        last-text="{{'Last' | translate}}">
         </ng-pagination>

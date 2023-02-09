@@ -216,7 +216,7 @@ export class ReportService {
             `fromDate=` + conditions.fromDate.toString(),
             `toDate=` + conditions.toDate.toString(),
             `periodBase=${ conditions.selectedPeriodBase }`,
-            'limit=' + conditions.limit.toString(), 'page=' + conditions.page.toString()];
+            'limit=' + conditions.limit, 'page=' + conditions.page];
 
         this.createSiteIdsParameter( conditions.siteIds, conditions.selectedSites, parameters );
         this.createCampaignIdsParameter( conditions.campaignIds, conditions.selectedCampaigns, parameters );

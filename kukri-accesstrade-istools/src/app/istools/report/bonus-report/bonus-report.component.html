@@ -156,6 +156,7 @@
                     [bonusProps]="bonusProps"
                     [bonusItems]="fixedBonusItems"
                     [totalItems]="fixedBonusTotalCount"
+                    (updateData)="onUpdateData($event)"
                     [isFixedBonus]="true"></bonus-table>
         </div>
         <div class="panel-body" *ngIf="isConversionBonus && conversionBonusTotalCount > 0">
@@ -163,6 +164,7 @@
                     [bonusProps]="bonusProps"
                     [bonusItems]="conversionBonusItems"
                     [totalItems]="conversionBonusTotalCount"
+                    (updateData)="onUpdateData($event)"
                     [isFixedBonus]="false"></bonus-table>
         </div>
     </div>

@@ -6,12 +6,14 @@ import {Angular5Csv} from 'angular5-csv/dist/Angular5-csv';
 import * as XLSX from 'xlsx';
 import {env} from '../../../../../environments/environment';
 import {
-    BonusProps, BonusReportConditions,
+    BonusProps,
+    BonusReportConditions,
     BonusReportItem,
     bonusReportLocalizationMessages,
     bonusReportPopupActionsButtonClass,
     bonusReportPopupActionsButtonName,
-    bonusReportPopupTitleOptions, BonusReportResponse,
+    bonusReportPopupTitleOptions,
+    BonusReportResponse,
     bonusReportUpdateConfirmParamNames,
     bonusReportUpdateEmailParamNames,
     bonusReportUpdateMessages,
@@ -23,7 +25,8 @@ import {
     messageIgnoreApprove,
     messageIgnoreReject,
     MomentService,
-    PopupConfiguration, ReportService,
+    PopupConfiguration,
+    ReportService,
     SharedFunctions,
     StaffAccountService
 } from '../../../../shared';
@@ -33,13 +36,13 @@ import {
     templateUrl: './bonus-table.component.html',
     styleUrls: ['../bonus-report.component.scss']
 })
-export class BonusTableComponent implements AfterViewChecked, OnInit {
+export class BonusTableComponent implements OnInit {
     @Input() hasMapping: boolean = false;
     @Input() isFixedBonus = false;
     @Input() bonusProps: BonusProps;
     @Input() bonusItems: BonusReportItem[];
     @Input() totalItems: number = 0;
-    @Output() updateData: any = new EventEmitter();
+    @Output() updateData = new EventEmitter<BonusReportConditions>();
     selectedItems: BonusReportItem[] = [];
     currentPageData: BonusReportItem[] = [];
     pageSizes: number[] = [10, 20, 50, 100];
@@ -61,6 +64,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     currentPage: number = 1;
     currentPageSize: number = 10;
     selectedStatusLabels: string[] = [];
+    conditions: BonusReportConditions
 
     constructor(
         protected momentService: MomentService,
@@ -70,7 +74,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
         public dialog: MatDialog,
         public router: Router,
         public fn: SharedFunctions,
-        private cdr: ChangeDetectorRef
+        public cdr: ChangeDetectorRef
     ) {
     }
 
@@ -78,10 +82,6 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
         this.selectedStatusLabels = [...this.bonusProps.selectedStatusLabels];
         this.setConversionBonusReportData();
         this.setFixedBonusReportData();
-    }
-
-    ngAfterViewChecked(): void {
-        this.cdr.detectChanges();
     }
 
     setFixedBonusReportData() {
@@ -127,7 +127,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
                 this.selectedItems.splice(index, 1);
             }
         }
-    }
+    };
 
     selectAll(event: MatCheckboxChange): void {
         if (event.checked) {
@@ -142,18 +142,17 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     }
 
     pageChanged(event: any): void {
-        const conditions = this.bonusProps.getConditions();
-        if (event.currentPage !== this.currentPage || conditions.limit !== this.currentPageSize) {
-            conditions.page = event.currentPage;
-            conditions.limit = this.currentPageSize;
-            this.getCurrentPageData(conditions);
-        }
+        this.conditions = this.bonusProps.getConditions();
+        this.conditions.page = event.currentPage;
+        this.conditions.limit = this.currentPageSize;
         event.itemsPerPage = this.currentPageSize;
         this.setPage(event.currentPage);
         this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
         this.toItem = this.fromItem + event.itemsPerPage - 1;
         this.setToItem();
         this.resetSelectedItems();
+        this.cdr.detectChanges();
+        this.updateData.emit(this.conditions);
     }
 
     getCurrentPageData(conditions: BonusReportConditions) {
@@ -167,11 +166,15 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     }
 
     pageSizesChanged(event: MatSelectChange) {
+        this.conditions = this.bonusProps.getConditions();
+        this.conditions.limit = event.value;
         this.currentPageSize = event.value;
+        this.conditions.page = 1;
         this.setPage(1);
         this.fromItem = 1;
         this.toItem = this.currentPageSize;
         this.setToItem();
+        this.updateData.emit(this.conditions);
     }
 
     handleMultiUpdateStatus(action: string) {
@@ -309,7 +312,6 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
 
     setPage(pageNo: number): void {
         this.currentPage = pageNo;
-        !this.isFixedBonus ? this.setConversionBonusReportData() : this.setFixedBonusReportData();
     }
 
     setToItem = () => {

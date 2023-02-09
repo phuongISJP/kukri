@@ -1,4 +1,4 @@
-import {Component} from '@angular/core';
+import {Component, SimpleChanges} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 import {MatCheckboxChange} from '@angular/material';
 
@@ -28,13 +28,13 @@ import {
     MerchantAccountService,
     MomentService,
     periodBase,
+    Permissions,
     PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
     SharedFunctions,
-    SiteService,
-    Permissions
+    SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
 
@@ -132,15 +132,14 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
 
     ngOnInit() {
         this.isLoading = true;
-        this.permissionService.hasPermission( Permissions.viewBonusReport ).subscribe(
+        this.permissionService.hasPermission(Permissions.viewBonusReport).subscribe(
             hasPermission => {
-                if ( hasPermission ) {
+                if (hasPermission) {
                     this.hasPermission = hasPermission;
                     this.initConditions();
-                    this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+                    this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
                     this.getActiveCountriesAndSetDefaultSelectedCountryCode();
-                }
-                else {
+                } else {
                     this.isLoading = false;
                 }
             },
@@ -218,6 +217,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getFixedBonusReport(conditions: BonusReportConditions): void {
+        console.log('getFixedBonusReport');
         this.isLoading = true;
         this.zoneId = this.findZoneId();
         this.reportService.getBonusReport(conditions, this.zoneId).subscribe((response: BonusReportResponse) => {
@@ -232,6 +232,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getConversionBonusReport(conditions: BonusReportConditions): void {
+        console.log('getConversionBonusReport');
         this.isLoading = true;
         this.reportService.getBonusReport(conditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
                 this.conversionBonusItems = response.reports;
@@ -252,5 +253,9 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
 
     getConditions(): BonusReportConditions {
         return this.conditions;
+    }
+
+    onUpdateData($event: any) {
+        console.log('onUpdateData', $event);
     }
 }
