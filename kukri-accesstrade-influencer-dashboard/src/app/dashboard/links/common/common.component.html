@@ -17,7 +17,7 @@
             </div>
             <div class="mb-3">
                 <textarea type="url" pattern="http(s)?://.*" class="border-radius-10 form-control  height-input-text"
-                          name="url" placeholder="{{'Product Link' | translate}}"
+                          name="url" placeholder="{{'Product link' | translate}}"
                           [(ngModel)]="linkUrl" #url="ngModel"
                           [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors"
                           required></textarea>

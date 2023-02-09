@@ -24,17 +24,17 @@
             </div>
             <div [class.margin-top-20]="links.length > 8">
                 <a [routerLink]="'/dashboard/links/link-add'"
-                   class="btn btn-block btn-primary rounded-circle">{{"Generate link" | translate}}</a>
+                   class="btn btn-block btn-primary rounded-circle">{{"Generate Link" | translate}}</a>
             </div>
         </section>
         <div *ngIf="links.length == 0 && isLoaded" class="content mt-15">
-            <h3 class="title-link">Generate your first link now!</h3>
+            <h3 class="title-link">{{"Generate your first link now!" | translate}}</h3>
             <div class="d-flex justify-content-center">
                 <img src="assets/images/mascot.svg">
             </div>
             <div class="d-flex justify-content-center">
                 <a [routerLink]="'/dashboard/links/link-add'"
-                   class="btn btn-block btn-primary button-link">{{"Generate link" | translate}}</a>
+                   class="btn btn-block btn-primary button-link">{{"Generate Link" | translate}}</a>
             </div>
         </div>
     </div>

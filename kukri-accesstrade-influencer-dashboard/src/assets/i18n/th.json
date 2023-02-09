@@ -224,5 +224,22 @@
 	"Categories": "ประเภท",
 	"REWARD": "ผลตอบแทน",
 	"Show less" : "Show less",
-	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard"
+	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard",
+
+	"__LINK INFO__": "link-info.component.html",
+	"Generate": "สร้าง",
+	"Generate Link": "สร้างลิงก์",
+	"Generate your first link now!": "สร้างลิงก์แรกของคุณ",
+	"Links": "ลิงก์",
+	"Link generated successful": "สร้างลิงก์สำเร็จ",
+	"Link updated successful": "อัพเดทลิงก์สำเร็จ",
+
+	"__LINK ADD__": "common.component.html",
+	"Edit Link": "แก้ไขลิงก์",
+	"Link name": "ชื่อลิงก์",
+	"Product link": "ลิงก์สินค้า",
+	"Are you sure you want to leave this page?": "คุณแน่ใจหรือไม่ว่าต้องการออกจากหน้านี้",
+	"Data you have entered may not be saved": "ข้อมูลที่คุณป้อนอาจไม่ได้รับการบันทึก",
+	"Leave": "ออกจากหน้านี้",
+	"This product link is not available for generating affiliate link.": "ลิงก์สินค้านี้ไม่สามารถสร้าง Affiliate Link ได้"
 }
