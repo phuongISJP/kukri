@@ -4,6 +4,7 @@ import {
   Item,
   ItemGroup,
   OnboardingQuestionProgresses,
+  patternUrl,
   PublisherAccountService,
   Site,
   SiteService,
@@ -32,6 +33,7 @@ export class CommonComponent implements OnInit {
   isChangedTotalFollowers: boolean = false;
   titlePage: string;
   @Input() isOnboardingQuestion = false;
+  patternUrl = patternUrl;
 
   constructor(protected siteService: SiteService,
     protected router: Router,
