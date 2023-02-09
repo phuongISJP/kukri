@@ -85,11 +85,13 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
     }
 
     setFixedBonusReportData() {
-        if (this.isFixedBonus) {
+        if ( this.isFixedBonus ) {
             let dataByStatus = this.bonusItems;
-            if (this.selectedStatusLabels && this.selectedStatusLabels.length > 0){
-            dataByStatus = this.bonusItems.filter(item => this.selectedStatusLabels.indexOf(item.status) >= 0);
-        	}
+            if ( this.selectedStatusLabels && this.selectedStatusLabels.length > 0 ) {
+                dataByStatus = this.bonusItems.filter( item => this.selectedStatusLabels.indexOf( item.status ) >= 0 );
+            } else {
+                dataByStatus = [];
+            }
             this.totalItems = dataByStatus.length;
             this.currentPageData = dataByStatus;
         }
@@ -314,7 +316,7 @@ export class BonusTableComponent implements AfterViewChecked, OnInit {
         if (this.toItem > this.totalItems) {
             this.toItem = this.totalItems;
         }
-    }
+    };
     resetSelectedItems = () => this.selectedItems = [];
     allChecked = (): boolean => this.selectedItems.length > 0 && this.selectedItems.length === this.currentPageData.length;
     isIndeterminate = (): boolean => this.selectedItems.length > 0 && !this.allChecked();

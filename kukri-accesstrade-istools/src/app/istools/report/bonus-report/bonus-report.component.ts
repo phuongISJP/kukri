@@ -151,10 +151,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         );
     }
 
-    toggleBonusStatus(item, event: MatCheckboxChange): void {
-        item.value = event.checked;
-    };
-
     showFilterStatuses(): void {
         this.bonusProps.showFilterStatus = this.showFilterStatus;
     }
@@ -163,7 +159,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedBonusType = this.searchBonusConfig.value.bonusType;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform(this.selectedStatuses);
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform(this.searchBonusConfig.value.selectedStatuses);
         this.conditions.selectedPeriodBase = this.searchBonusConfig.value.periodBase;
         this.conditions.siteIds = this.searchBonusConfig.value.siteIds;
         this.conditions.campaignIds = this.searchBonusConfig.value.campaignId;
