@@ -195,8 +195,8 @@
 
 	"__REFERRAL_CAMPAIGN__": "referral-campaign.component.html",
 	"Copy Invitation URL": "คัดลอกลิงก์เชิญเพื่อน",
-	"Show more" : "Show more",
-	"Show less" : "Show less",
+	"Show more" : "แสดงเพิ่มเติม",
+	"Show less":"แสดงน้อยลง",
 	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard",
 
 	"__AFFILIATE_LINK__": "affiliate-link.component.html",
@@ -223,6 +223,5 @@
 	"Type": "รูปแบบ",
 	"Categories": "ประเภท",
 	"REWARD": "ผลตอบแทน",
-	"Show less" : "Show less",
 	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard"
 }
