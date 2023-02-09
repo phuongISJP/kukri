@@ -1,4 +1,4 @@
-import {Component, SimpleChanges} from '@angular/core';
+import {Component, SimpleChanges, ViewChild} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
 import {MatCheckboxChange} from '@angular/material';
 
@@ -37,6 +37,7 @@ import {
     SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
+import {BonusTableComponent} from "./bonus-table/bonus-table.component";
 
 @Component({
     selector: 'at-bonus-report',
@@ -44,6 +45,10 @@ import {DateBasedReportComponent} from '../date-based-report.component';
     styleUrls: ['./bonus-report.component.scss']
 })
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
+    @ViewChild('bonusTable1', {static : false}) bonusTable1 : BonusTableComponent;
+    @ViewChild('bonusTable2', {static : false}) bonusTable2 : BonusTableComponent;
+    @ViewChild('bonusTable3', {static : false}) bonusTable3 : BonusTableComponent;
+    @ViewChild('bonusTable4', {static : false}) bonusTable4 : BonusTableComponent;
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;
@@ -217,7 +222,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getFixedBonusReport(conditions: BonusReportConditions): void {
-        console.log('getFixedBonusReport');
         this.isLoading = true;
         this.zoneId = this.findZoneId();
         this.reportService.getBonusReport(conditions, this.zoneId).subscribe((response: BonusReportResponse) => {
@@ -232,7 +236,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getConversionBonusReport(conditions: BonusReportConditions): void {
-        console.log('getConversionBonusReport');
         this.isLoading = true;
         this.reportService.getBonusReport(conditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
                 this.conversionBonusItems = response.reports;
@@ -253,9 +256,5 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
 
     getConditions(): BonusReportConditions {
         return this.conditions;
-    }
-
-    onUpdateData($event: any) {
-        console.log('onUpdateData', $event);
     }
 }

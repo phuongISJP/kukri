@@ -1,4 +1,13 @@
-import {AfterViewChecked, ChangeDetectorRef, Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
+import {
+    AfterViewChecked,
+    ChangeDetectorRef,
+    Component,
+    EventEmitter,
+    Input,
+    OnChanges,
+    OnInit,
+    Output
+} from '@angular/core';
 import {MatDialog, MatSelectChange} from '@angular/material';
 import {MatCheckboxChange} from '@angular/material/checkbox';
 import {Router} from '@angular/router';
@@ -36,7 +45,7 @@ import {
     templateUrl: './bonus-table.component.html',
     styleUrls: ['../bonus-report.component.scss']
 })
-export class BonusTableComponent implements OnInit {
+export class BonusTableComponent implements OnChanges, OnInit {
     @Input() hasMapping: boolean = false;
     @Input() isFixedBonus = false;
     @Input() bonusProps: BonusProps;
@@ -74,12 +83,17 @@ export class BonusTableComponent implements OnInit {
         public dialog: MatDialog,
         public router: Router,
         public fn: SharedFunctions,
-        public cdr: ChangeDetectorRef
     ) {
+        this.setConversionBonusReportData();
+        this.setFixedBonusReportData();
     }
 
     ngOnInit(): void {
         this.selectedStatusLabels = [...this.bonusProps.selectedStatusLabels];
+
+    }
+
+    ngOnChanges(): void {
         this.setConversionBonusReportData();
         this.setFixedBonusReportData();
     }
@@ -151,18 +165,7 @@ export class BonusTableComponent implements OnInit {
         this.toItem = this.fromItem + event.itemsPerPage - 1;
         this.setToItem();
         this.resetSelectedItems();
-        this.cdr.detectChanges();
         this.updateData.emit(this.conditions);
-    }
-
-    getCurrentPageData(conditions: BonusReportConditions) {
-        this.reportService.getBonusReport(conditions, this.bonusProps.zoneId).subscribe((response: BonusReportResponse) => {
-                this.currentPageData = response.reports;
-                this.totalItems = response.totalCount;
-            },
-            error => {
-                this.fn.processError(error, 3, ['response-fail']);
-            });
     }
 
     pageSizesChanged(event: MatSelectChange) {

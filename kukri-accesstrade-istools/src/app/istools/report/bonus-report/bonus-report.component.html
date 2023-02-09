@@ -121,7 +121,7 @@
                         <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
                            (click)="downloadBonusReport()">{{"Download" | translate}}</a>
                         <a mat-flat-button color="primary" [disabled]="searchBonusConfig.invalid"
-                                (click)="handleSearch()">{{"Show report" | translate}}</a>
+                           (click)="handleSearch()">{{"Show report" | translate}}</a>
                     </div>
                 </div>
             </form>
@@ -136,40 +136,43 @@
                 <mat-tab>
                     <ng-template mat-tab-label>{{'Conversion Bonus' | translate}}</ng-template>
                     <bonus-table
-                            [bonusProps]="bonusProps"
-                            [bonusItems]="conversionBonusItems"
-                            [totalItems]="conversionBonusTotalCount"
-                            [isFixedBonus]="false"></bonus-table>
+                        [bonusProps]="bonusProps"
+                        [bonusItems]="conversionBonusItems"
+                        [totalItems]="conversionBonusTotalCount"
+                        (updateData)="getConversionBonusReport($event)"
+                        [isFixedBonus]="false"></bonus-table>
                 </mat-tab>
                 <mat-tab>
                     <ng-template mat-tab-label>{{'Fixed Bonus' | translate}}</ng-template>
                     <bonus-table
-                            [bonusProps]="bonusProps"
-                            [bonusItems]="fixedBonusItems"
-                            [totalItems]="fixedBonusTotalCount"
-                            [isFixedBonus]="true"></bonus-table>
+                        [bonusProps]="bonusProps"
+                        [bonusItems]="fixedBonusItems"
+                        [totalItems]="fixedBonusTotalCount"
+                        (updateData)="getFixedBonusReport($event)"
+                        [isFixedBonus]="true"></bonus-table>
                 </mat-tab>
             </mat-tab-group>
         </div>
         <div class="panel-body" *ngIf="isFixedBonus && fixedBonusTotalCount > 0">
             <bonus-table
-                    [bonusProps]="bonusProps"
-                    [bonusItems]="fixedBonusItems"
-                    [totalItems]="fixedBonusTotalCount"
-                    (updateData)="onUpdateData($event)"
-                    [isFixedBonus]="true"></bonus-table>
+                [bonusProps]="bonusProps"
+                [bonusItems]="fixedBonusItems"
+                [totalItems]="fixedBonusTotalCount"
+                (updateData)="getFixedBonusReport($event)"
+                [isFixedBonus]="true"></bonus-table>
         </div>
         <div class="panel-body" *ngIf="isConversionBonus && conversionBonusTotalCount > 0">
             <bonus-table
-                    [bonusProps]="bonusProps"
-                    [bonusItems]="conversionBonusItems"
-                    [totalItems]="conversionBonusTotalCount"
-                    (updateData)="onUpdateData($event)"
-                    [isFixedBonus]="false"></bonus-table>
+                [bonusProps]="bonusProps"
+                [bonusItems]="conversionBonusItems"
+                [totalItems]="conversionBonusTotalCount"
+                (updateData)="getConversionBonusReport($event)"
+                [isFixedBonus]="false"></bonus-table>
         </div>
     </div>
     <div *ngIf="!hasPermission">
-                <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="noPermissionMessage"></alert>
+        <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"
+               [messages]="noPermissionMessage"></alert>
     </div>
 </section>
 <at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)"
