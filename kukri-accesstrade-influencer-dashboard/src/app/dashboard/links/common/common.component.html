@@ -1,5 +1,5 @@
 <div class="max-mob-size m-auto link-add">
-    <div class="navbar bg-white title-header border-bottom-line max-mob-size m-auto p-3 fixed-top">
+    <div class="navbar bg-white title-header border-bottom-line max-mob-size m-auto p-3 fixed-top font-lato-regular">
         <h5 class="text-dark w-100 text-center" style="margin: 0 30px;">{{ titlePage | translate }}</h5>
         <a class="text-dark position-absolute font-weight-bold fas fa-times" (click)="leave()"> </a>
     </div>
@@ -17,7 +17,7 @@
             </div>
             <div class="mb-3">
                 <textarea type="url" pattern="http(s)?://.*" class="border-radius-10 form-control  height-input-text"
-                          name="url" placeholder="{{'Product Link' | translate}}"
+                          name="url" placeholder="{{'Product link' | translate}}"
                           [(ngModel)]="linkUrl" #url="ngModel"
                           [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors"
                           required></textarea>

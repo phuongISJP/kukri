@@ -179,5 +179,22 @@
 	"Period": "Periode",
 	"Type": "Tipe",
 	"Categories": "Kategori",
-	"REWARD": "Komisi"
+	"REWARD": "Komisi",
+
+	"__LINK INFO__": "link-info.component.html",
+	"Generate": "Buat",
+	"Generate Link": "Membuat Link",
+	"Generate your first link now!": "Buat link petama kamu sekarang!",
+	"Links": "Link",
+	"Link generated successful": "Link berhasil dibuat",
+	"Link updated successful": "Link berhasil diperbarui",
+
+	"__LINK ADD__": "common.component.html",
+	"Edit Link": "Ubah link",
+	"Link name": "Nama link",
+	"Product link": "Link produk",
+	"Are you sure you want to leave this page?": "Apakah kamu ingin meninggalkan halaman ini?",
+	"Data you have entered may not be saved": "Data yang kamu masukan mungkin belum disimpan",
+	"Leave": "Keluar",
+	"This product link is not available for generating affiliate link.": "Produk link ini tidak tersedia untuk menghasilkan link afiliasi."
 }

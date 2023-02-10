@@ -180,5 +180,22 @@
 	"Period": "Period",
 	"Type": "Type",
 	"Categories": "Categories",
-	"REWARD": "REWARD"
+	"REWARD": "REWARD",
+
+	"__LINK INFO__": "link-info.component.html",
+	"Generate": "Generate",
+	"Generate Link": "Generate Link",
+	"Generate your first link now!": "Generate your first link now!",
+	"Links": "Links",
+	"Link generated successful": "Link generated successful",
+	"Link updated successful": "Link updated successful",
+
+	"__LINK ADD__": "common.component.html",
+	"Edit Link": "Edit Link",
+	"Link name": "Link name",
+	"Product link": "Product link",
+	"Are you sure you want to leave this page?": "Are you sure you want to leave this page?",
+	"Data you have entered may not be saved": "Data you have entered may not be saved",
+	"Leave": "Leave",
+	"This product link is not available for generating affiliate link.": "This product link is not available for generating affiliate link."
 }
