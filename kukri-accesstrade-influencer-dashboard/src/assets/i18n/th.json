@@ -9,6 +9,7 @@
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "ยินดีต้อนรับสู่",
 	"Sign in with": "เข้าสู่ระบบโดย",
+	"Sign up with": "สมัครด้วยบัญชี",
 	"By continuing, you agree to our": "หากคุณดำเนินการต่อ แสดงว่าคุณตกลงรับ",
 	"Terms of Service": "เงื่อนไขการให้บริการ",
 	"and": "และ",
@@ -17,6 +18,10 @@
 	"Forgot your password?": "ลืมรหัสผ่าน?",
 	"Sign in": "ลงชื่อเข้าใช้",
 	"Don't have an account?": "ยังไม่มีบัญชีผู้ใช้?",
+	"Email": "อีเมล์",
+	"Password": "รหัสผ่าน",
+	"Email or password is not correct.": "อีเมล์หรือรหัสผ่านไม่ถูกต้อง",
+	"The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.": "ประเภทของบัญชีที่ใช้ไม่ใช่บัญชี Influencer บัญชีนี้ไม่ได้รับอนุญาตให้ลงชื่อเข้าใช้ Influencer Dashboard",
 	
 	"__HOME__": "home.component.html",
 	"Engagements": "การมีส่วนร่วม",
