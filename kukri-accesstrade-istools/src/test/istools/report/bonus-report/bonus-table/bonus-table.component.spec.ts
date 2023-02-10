@@ -135,7 +135,7 @@ describe('BonusTableComponent Test', () => {
             fn: SharedFunctions,
             cdr: ChangeDetectorRef
         ) => {
-            underTest = new BonusTableComponent(momentService, localizationService, staffAccountService, reportService, dialog, router, fn, cdr);
+            underTest = new BonusTableComponent(momentService, localizationService, staffAccountService, reportService, dialog, router, fn);
             underTest.bonusProps = new BonusProps();
             underTest.bonusProps.getConditions = () => {
                 return {
@@ -333,7 +333,7 @@ describe('BonusTableComponent Test', () => {
         spyOn(underTest, 'setPage').and.stub();
         spyOn(underTest, 'resetSelectedItems').and.stub();
         spyOn(underTest, 'setToItem').and.stub();
-        spyOn(underTest, 'getCurrentPageData').and.stub();
+        spyOn(underTest.updateData, 'emit').and.stub();
 
         // when
         underTest.pageChanged(event);
@@ -344,30 +344,7 @@ describe('BonusTableComponent Test', () => {
         expect(underTest.toItem).toEqual(20);
         expect(underTest.resetSelectedItems).toHaveBeenCalled();
         expect(underTest.setToItem).toHaveBeenCalled();
-    });
-
-    it('Method getCurrentPageData SHOULD call API to get bonus report WHEN called', () => {
-        // given
-        const conditions = createBonusReportConditions(periodBase.confirmationDate);
-        conditions.bonusTypes = 'FIXED';
-        conditions.selectedBonusType = 'FIXED';
-        const zoneId = 'Asia/Ho_Chi_Minh';
-        underTest.bonusProps.zoneId = zoneId;
-        const bonusItems: BonusReportItem[] = [new BonusReportItem(), new BonusReportItem()];
-        const bonusTotalCount = 2;
-        const bonusReportResponse = new BonusReportResponse();
-        bonusReportResponse.reports = bonusItems;
-        bonusReportResponse.totalCount = bonusTotalCount;
-
-        spyOn(mockReportService, 'getBonusReport').and.returnValue(of(bonusReportResponse));
-
-        // when
-        underTest.getCurrentPageData(conditions);
-
-        // then
-        expect(mockReportService.getBonusReport).toHaveBeenCalledWith(conditions, zoneId);
-        expect(underTest.currentPageData).toEqual(bonusReportResponse.reports);
-        expect(underTest.totalItems).toEqual(bonusReportResponse.totalCount);
+        expect(underTest.updateData.emit).toHaveBeenCalled();
     });
 
     it('Method pageSizesChanged SHOULD change the current page size WHEN called', () => {
@@ -376,6 +353,7 @@ describe('BonusTableComponent Test', () => {
         const mockEvent = new MatSelectChange(null, 10);
         spyOn(underTest, 'setPage').and.stub();
         spyOn(underTest, 'setToItem').and.stub();
+        spyOn(underTest.updateData, 'emit').and.stub();
 
         // when
         underTest.pageSizesChanged(mockEvent);
@@ -385,6 +363,7 @@ describe('BonusTableComponent Test', () => {
         expect(underTest.fromItem).toEqual(1);
         expect(underTest.toItem).toEqual(10);
         expect(underTest.setToItem).toHaveBeenCalled();
+        expect(underTest.updateData.emit).toHaveBeenCalled();
     });
 
     it('Method handleMultiUpdateStatus SHOULD call handleUpdate WHEN called with action REJECT and currently selected items have status APPROVED', () => {
@@ -659,34 +638,6 @@ describe('BonusTableComponent Test', () => {
         expect(underTest.isShowUpdateConfirmPopup).toBeTruthy();
         expect(mockLocalizationService.localizeWithParameters).toHaveBeenCalledWith('updateBonusConfirmMessage', message);
         expect(underTest.multiUpdateStatusConfirmPopupConfiguration.messageWithInnerHtml).toBe(localizedString);
-    });
-
-    it('Method setPage SHOULD set correct page WHEN called and bonusType is Fixed Bonus', () => {
-        // given
-        const page = 2;
-        underTest.isFixedBonus = true;
-        spyOn(underTest, 'setFixedBonusReportData').and.stub();
-
-        // when
-        underTest.setPage(page);
-
-        // then
-        expect(underTest.currentPage).toBe(page);
-        expect(underTest.setFixedBonusReportData).toHaveBeenCalled();
-    });
-
-    it('Method setPage SHOULD set correct page WHEN called and bonusType is Conversion Bonus', () => {
-        // given
-        const page = 2;
-        underTest.isFixedBonus = false;
-        spyOn(underTest, 'setConversionBonusReportData').and.stub();
-
-        // when
-        underTest.setPage(page);
-
-        // then
-        expect(underTest.currentPage).toBe(page);
-        expect(underTest.setConversionBonusReportData).toHaveBeenCalled();
     });
 
     it('Method setToItem SHOULD set toItem equals totalItems if totalItems less than toItem WHEN called', () => {
