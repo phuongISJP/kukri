@@ -47,7 +47,6 @@ export class AffiliateLinksPanelComponent implements OnInit {
                 this.hideLoader();
             },
             (error) => {
-                let errorMsg = this.localizationService.localize('loadingAffiliateLinksFailed');
                 this.isFailed = true;
                 this.errorContent = this.localizationService.localize('No Affiliate Links Available');
                 this.hideLoader();
