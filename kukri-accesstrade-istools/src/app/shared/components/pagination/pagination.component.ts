@@ -74,7 +74,7 @@ export class PaginationComponent {
         this.currentPage = pageNo;
         let totalPages = (this.totalItems / this.pageSize);
         if ( this.currentPage > totalPages ) {
-            this.currentPage = 1
+            this.currentPage = totalPages
         }
         this.doPaging();
     }
