@@ -1,6 +1,6 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {ToastrService} from 'ngx-toastr';
-import {forkJoin, Observable, of, throwError} from 'rxjs';
+import {Observable, of, throwError} from 'rxjs';
 import {
     AffiliateLinksPanelComponent,
     CreativeService,
@@ -106,7 +106,7 @@ describe('AffiliateLinksPanelComponent Test', () => {
     });
 
     it("Method showCopiedSuccessAlert SHOULD show success message WHEN success copied to clipborad", () => {
-        //given
+        // given
         const message = "Copied to clipboard";
         const localizedMessage = "copyLinkSuccess";
         const config =
@@ -122,16 +122,16 @@ describe('AffiliateLinksPanelComponent Test', () => {
         spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
         spyOn(mockToastrService, 'success').and.stub();
 
-        //when
+        // when
         underTest.showCopiedSuccessAlert();
 
-        //then
+        // then
         expect(mockLocalizationService.localize).toHaveBeenCalledWith(localizedMessage);
         expect(mockToastrService.success).toHaveBeenCalledWith(localizedMessage, '', config);
     });
 
     it("Method showCopiedFailedAlert SHOULD show error message WHEN failed copy to clipborad", () => {
-        //given
+        // given
         const message = "Copied to clipboard";
         const localizedMessage = "copyLinkFailed";
         const config =
@@ -147,10 +147,10 @@ describe('AffiliateLinksPanelComponent Test', () => {
         spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
         spyOn(mockToastrService, 'error').and.stub();
 
-        //when
+        // when
         underTest.showCopiedFailedAlert();
 
-        //then
+        // then
         expect(mockLocalizationService.localize).toHaveBeenCalledWith(localizedMessage);
         expect(mockToastrService.error).toHaveBeenCalledWith(localizedMessage, '', config);
     });
