@@ -19,7 +19,6 @@ export class AffiliateLinksPanelComponent implements OnInit {
     quickLink: QuickLink;
     textLinks: TextLink[];
     isFailed: boolean = false;
-    isLoading: boolean = false;
     copiedLink: string;
     ALERT_SUCCESSES_CLASS: string = 'alert-success';
     ALERT_FAILED_CLASS: string = 'alert-danger';
@@ -30,7 +29,7 @@ export class AffiliateLinksPanelComponent implements OnInit {
         timeOut: 500,
         preventDuplicates: true,
     }
-    errorContent : string = '';
+    errorContent: string = '';
 
     constructor(
         private creativeService: CreativeService,
@@ -47,7 +46,6 @@ export class AffiliateLinksPanelComponent implements OnInit {
                 this.hideLoader();
             },
             (error) => {
-                let errorMsg = this.localizationService.localize('loadingAffiliateLinksFailed');
                 this.isFailed = true;
                 this.errorContent = this.localizationService.localize('No Affiliate Links Available');
                 this.hideLoader();

@@ -22,7 +22,7 @@
 	"Password": "รหัสผ่าน",
 	"Email or password is not correct.": "อีเมล์หรือรหัสผ่านไม่ถูกต้อง",
 	"The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.": "ประเภทของบัญชีที่ใช้ไม่ใช่บัญชี Influencer บัญชีนี้ไม่ได้รับอนุญาตให้ลงชื่อเข้าใช้ Influencer Dashboard",
-	
+
 	"__HOME__": "home.component.html",
 	"Engagements": "การมีส่วนร่วม",
 	"Search products & share to earn": "ค้นหาผลิตภัณฑ์และแชร์เพื่อรับรายได้",
@@ -205,11 +205,14 @@
 	"Sign in to Publisher Pro Dashboard":"Login เข้าสู่ระบบ Publisher Pro Dashboard",
 
 	"__AFFILIATE_LINK__": "affiliate-link.component.html",
-	"copyLinkSuccess": "Copied to clipboard",
-	"copyLinkFail": "Failed to copy to clipboard",
-	"loadingAffiliateLinksFailed" : "Failed to load affiliate links",
-	"Get Affiliate Link": "Get Affiliate Link",
-	"No Affiliate Links Available" : "No Affiliate Links Available",
+	"copyLinkSuccess": "คัดลอกไปยังคลิปบอร์ด",
+	"copyLinkFail": "การคัดลอกล้มเหลว",
+	"loadingAffiliateLinksFailed" : "ล้มเหลวในการโหลดลิงค์ตัวแทนจำหน่าย",
+	"Get Affiliate Link": "รับลิงก์สำหรับโปรโมท",
+	"Get Affiliate Links": "รับลิงก์สำหรับโปรโมท",
+	"No Affiliate Links Available" : "ไม่สามารถใช้ได้ลิงค์แอฟฟิลิเอท",
+	"Affiliate Links" : "ลิงค์แอฟฟิลิเอท",
+	"Affiliate Link" : "ลิงค์แอฟฟิลิเอท",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "รายละเอียดแคมเปญ",

@@ -26,19 +26,6 @@ class MockLocalizationService {
     }
 }
 
-class MockCacheService {
-    set(key: string, value: any): void {
-    };
-
-    pop(key: string): any {
-        return null
-    };
-
-    has(key: string): boolean {
-        return false
-    };
-}
-
 class MockToastrService {
     success(message: string, title?: string, options?: any): void {
     }
@@ -51,10 +38,8 @@ describe('AffiliateLinksPanelComponent Test', () => {
     let underTest: AffiliateLinksPanelComponent;
     let mockCreativeService = new MockCreativeService();
 
-    let mockCacheService = new MockCacheService();
     const mockLocalizationService = new MockLocalizationService();
     const mockToastrService = new MockToastrService();
-    const localizedMessage = 'localizedMessage';
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -107,7 +92,6 @@ describe('AffiliateLinksPanelComponent Test', () => {
 
     it("Method showCopiedSuccessAlert SHOULD show success message WHEN success copied to clipborad", () => {
         // given
-        const message = "Copied to clipboard";
         const localizedMessage = "copyLinkSuccess";
         const config =
             {
@@ -132,7 +116,6 @@ describe('AffiliateLinksPanelComponent Test', () => {
 
     it("Method showCopiedFailedAlert SHOULD show error message WHEN failed copy to clipborad", () => {
         // given
-        const message = "Copied to clipboard";
         const localizedMessage = "copyLinkFailed";
         const config =
             {
@@ -176,25 +159,14 @@ describe('AffiliateLinksPanelComponent Test', () => {
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(underTest.quickLink).toBe(quickLink);
         expect(underTest.textLinks).toBe(textLinks);
-        expect(underTest.hideLoader()).toBeFalsy();
     });
 
     it('Method ngOnInit SHOULD show error message WHEN failed to get quick link', () => {
         // given
-        const localizedMessage = 'loadingAffiliateLinksFailed';
-        const config =
-            {
-                maxOpened: 1,
-                positionClass: 'toast-bottom-center',
-                autoDismiss: true,
-                timeOut: 3000,
-                preventDuplicates: true,
-                toastClass: 'alert-danger'
-            }
+        const localizedMessage = 'No Affiliate Links Available';
         const affiliateLink = "affiliateLink";
         const textLink: TextLink = new TextLink();
         textLink.affiliateLink = affiliateLink;
-        const textLinks: TextLink[] = [textLink];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(throwError(""));

@@ -19,7 +19,7 @@
 	"Password": "Password",
 	"Email or password is not correct.": "Email atau Password salah",
 	"The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.": "Akun yang diinput bukan akun Influencer. Akun ini tidak diizinkan masuk ke dashboard Influencer.",
-	
+
 	"__HOME__": "home.component.html",
 	"Search products, brands" : "Pencarian produk, merek",
 	"Explore all": "Tampilkan semua",
@@ -160,8 +160,11 @@
 	"copyLinkSuccess": "Copied to clipboard",
 	"copyLinkFail": "Failed to copy to clipboard",
 	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
-	"Get Affiliate Link": "Get Affiliate Link",
-	"No Affiliate Links Available" : "No Affiliate Links Available",
+	"Get Affiliate Link": "Dapatkan Link Afiliasi",
+	"Get Affiliate Links": "Dapatkan Link Afiliasi",
+	"No Affiliate Links Available" : "Tidak Ada Tautan Afiliasi Tersedia",
+	"Affiliate Links" : "Link Afiliasi",
+	"Affiliate Link" : "Link Afiliasi",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "Detail Campaign",
