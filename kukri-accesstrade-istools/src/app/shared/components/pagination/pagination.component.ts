@@ -22,7 +22,8 @@ export class PaginationComponent {
     @Input( 'maxSize' )
     set setPageSize( maxSize: number ) {
         this.pageSize = maxSize;
-        this.setCurrentPage( this.currentPage ? this.currentPage : firstPageNumber );
+        this.setCurrentPage( firstPageNumber );
+        this.setSelectedPage( firstPageNumber );
     };
 
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
@@ -72,10 +73,6 @@ export class PaginationComponent {
 
     setCurrentPage( pageNo: number ) {
         this.currentPage = pageNo;
-        let totalPages = (this.totalItems / this.pageSize);
-        if ( this.currentPage > totalPages ) {
-            this.currentPage = totalPages
-        }
         this.doPaging();
     }
 
