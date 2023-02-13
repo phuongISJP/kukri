@@ -194,7 +194,6 @@ describe('AffiliateLinksPanelComponent Test', () => {
         const affiliateLink = "affiliateLink";
         const textLink: TextLink = new TextLink();
         textLink.affiliateLink = affiliateLink;
-        const textLinks: TextLink[] = [textLink];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(throwError(""));
