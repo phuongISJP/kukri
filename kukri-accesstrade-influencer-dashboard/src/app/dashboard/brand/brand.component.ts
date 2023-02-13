@@ -126,7 +126,30 @@ export class BrandComponent extends BaseComponent implements OnInit {
 		this.currentBrandId = brandData != undefined ? brandData.id : '';
         this.currentBrandImageUrl = brandData != undefined ? brandData.imageUrl : '';
         this.initScript();
-        this.hideLoader();
+        this.generateAffiliation();
+    }
+
+    generateAffiliation() {
+        this.campaignService.isAffiliated( Number( this.currentBrandId ), Number( this.siteId ) )
+            .subscribe(
+                isAffiliated => {
+                    if ( Boolean( isAffiliated ) ) {
+                        this.hideLoader();
+                    } else {
+                        this.campaignService.applyCampaigns( this.siteId, [Number( this.currentBrandId )] )
+                            .subscribe( () => {
+                                    this.hideLoader();
+                                },
+                                error => {
+                                    this.hideLoader();
+                                }
+                            );
+                    }
+                },
+                error => {
+                    this.hideLoader();
+                }
+            );
     }
 
     setCurrentCategoryNameFromPathParams() {
