@@ -7,6 +7,7 @@
 	"__SIGNIN__": "sign-in.component.html",
 	"Welcome to": "Welcome to",
 	"Sign in with": "Sign in with",
+	"Sign up with": "Sign up with",
 	"By continuing, you agree to our": "By continuing, you agree to our",
 	"Terms of Service": "Terms of Service",
 	"and": "and",
@@ -14,6 +15,10 @@
 	"Forgot your password?": "Forgot your password?",
 	"Sign in": "Sign in",
 	"Don't have an account?": "Don't have an account?",
+	"Email": "Email",
+	"Password": "Password",
+	"Email or password is not correct.": "Email or password is not correct.",
+	"The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.": "The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.",
 
 	"__HOME__": "home.component.html",
 	"Search products, brands" : "Search products, brands",
@@ -175,5 +180,22 @@
 	"Period": "Period",
 	"Type": "Type",
 	"Categories": "Categories",
-	"REWARD": "REWARD"
+	"REWARD": "REWARD",
+
+	"__LINK INFO__": "link-info.component.html",
+	"Generate": "Generate",
+	"Generate Link": "Generate Link",
+	"Generate your first link now!": "Generate your first link now!",
+	"Links": "Links",
+	"Link generated successful": "Link generated successful",
+	"Link updated successful": "Link updated successful",
+
+	"__LINK ADD__": "common.component.html",
+	"Edit Link": "Edit Link",
+	"Link name": "Link name",
+	"Product link": "Product link",
+	"Are you sure you want to leave this page?": "Are you sure you want to leave this page?",
+	"Data you have entered may not be saved": "Data you have entered may not be saved",
+	"Leave": "Leave",
+	"This product link is not available for generating affiliate link.": "This product link is not available for generating affiliate link."
 }
