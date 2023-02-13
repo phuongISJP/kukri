@@ -142,46 +142,69 @@ describe('AffiliateLinksPanelComponent Test', () => {
         // given
         const affiliateLink = "affiliateLink";
         const quickLink: QuickLink = new QuickLink(affiliateLink);
-        const textLink: TextLink = new TextLink();
-        textLink.affiliateLink = affiliateLink;
-        const textLinks: TextLink[] = [textLink];
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(underTest.onClose, 'emit').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(of(quickLink));
-        spyOn(mockCreativeService, 'listTextLinks').and.returnValue(of(textLinks));
+        spyOn(underTest, 'getTextLinks').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
         expect(underTest.quickLink).toBe(quickLink);
-        expect(underTest.textLinks).toBe(textLinks);
+        expect(underTest.getTextLinks).toHaveBeenCalled();
     });
 
-    it('Method ngOnInit SHOULD show error message WHEN failed to get quick link', () => {
+    it('Method ngOnInit SHOULD get text links WHEN failed to get quick link', () => {
         // given
-        const localizedMessage = 'No Affiliate Links Available';
         const affiliateLink = "affiliateLink";
         const textLink: TextLink = new TextLink();
         textLink.affiliateLink = affiliateLink;
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(throwError(""));
-        spyOn(mockCreativeService, 'listTextLinks').and.returnValue(throwError(""));
-        spyOn(mockToastrService, 'error').and.stub();
-        spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
+        spyOn(underTest, 'getTextLinks').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(underTest.quickLink).toBeUndefined();
-        expect(underTest.textLinks).toBeUndefined();
+        expect(underTest.getTextLinks).toHaveBeenCalled();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockLocalizationService.localize).toHaveBeenCalledWith(localizedMessage);
+    });
+
+    it( 'Method getTextLinks SHOULD set data WHEN api call is successful', () => {
+        // given
+        const affiliateLink = "affiliateLink";
+        const textLink: TextLink = new TextLink();
+        textLink.affiliateLink = affiliateLink;
+        const textLinks: TextLink[] = [textLink];
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( of( textLinks ) );
+
+        // when
+        underTest.getTextLinks();
+
+        // then
+        expect( underTest.textLinks ).toBe(textLinks);
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.isFailed ).toBeFalsy();
+    });
+
+    it( 'Method getTextLinks SHOULD not set data WHEN api call is not successful', () => {
+        // given
+        const localizedMessage = 'loadingAffiliateLinksFailed';
+        spyOn( underTest, 'hideLoader' ).and.stub();
+        spyOn( mockCreativeService, 'listTextLinks' ).and.returnValue( throwError( "" ) );
+        spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
+
+        // when
+        underTest.getTextLinks( );
+
+        // then
+        expect( underTest.textLinks ).toBeUndefined();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.isFailed ).toBeTruthy();
+        expect(underTest.errorContent).toBe(localizedMessage);
     });
 });

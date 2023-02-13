@@ -19,6 +19,7 @@
                 </ng-container>
             </div>
             <div *ngIf="errorContent != ''" class="text-danger text-center"> {{errorContent}}</div>
+            <div *ngIf="!quickLink && textLinks?.length == 0" class="text-danger text-center"> {{'No Affiliate Links Available' | translate}}</div>
         </ng-container>
     </div>
 </div>

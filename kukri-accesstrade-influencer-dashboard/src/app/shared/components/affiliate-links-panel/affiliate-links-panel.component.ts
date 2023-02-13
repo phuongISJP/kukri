@@ -1,16 +1,15 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {QuickLink, TextLink} from '../../models';
 import {CreativeService, LocalizationService} from '../../services';
-import {forkJoin} from 'rxjs/observable/forkJoin';
 import {ToastrService} from 'ngx-toastr';
-import {LoaderComponent} from '../loader/loader.component';
+import { BaseComponent } from '../base.component';
 
 @Component({
     selector: 'affiliate-links-panel',
     templateUrl: './affiliate-links-panel.component.html',
     styleUrls: ['./affiliate-links-panel.component.scss']
 })
-export class AffiliateLinksPanelComponent implements OnInit {
+export class AffiliateLinksPanelComponent extends BaseComponent implements OnInit {
     @Input() siteId: string = '';
     @Input() campaignId: string = '';
 
@@ -36,20 +35,17 @@ export class AffiliateLinksPanelComponent implements OnInit {
         private localizationService: LocalizationService,
         private toasty: ToastrService,
     ) {
+        super();
     }
 
     ngOnInit() {
         this.showLoader();
-        forkJoin([this.creativeService.getQuickLink(+this.siteId, +this.campaignId), this.creativeService.listTextLinks(+this.siteId, +this.campaignId)]).subscribe(([quickLink, textLinks]) => {
-                this.quickLink = quickLink;
-                this.textLinks = textLinks;
-                this.hideLoader();
-            },
-            (error) => {
-                this.isFailed = true;
-                this.errorContent = this.localizationService.localize('No Affiliate Links Available');
-                this.hideLoader();
-            });
+        this.creativeService.getQuickLink(+this.siteId, +this.campaignId).subscribe((quickLink) => {
+            this.quickLink = quickLink;
+            this.getTextLinks();
+        }, (error) => {
+            this.getTextLinks();
+        });
     }
 
     showCopiedSuccessAlert() {
@@ -82,11 +78,15 @@ export class AffiliateLinksPanelComponent implements OnInit {
         this.onClose.emit(false);
     }
 
-    showLoader() {
-        LoaderComponent.show();
-    }
-
-    hideLoader() {
-        LoaderComponent.hide();
+    getTextLinks(){
+        this.creativeService.listTextLinks(+this.siteId, +this.campaignId).subscribe((textLinks)=>{
+            this.textLinks = textLinks;
+                this.hideLoader();
+        },
+        (error) => {
+            this.isFailed = true;
+            this.errorContent = this.localizationService.localize('loadingAffiliateLinksFailed');
+            this.hideLoader();
+        });
     }
 }
