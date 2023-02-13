@@ -42,7 +42,7 @@
                                     (change)="$event ? toggleSelectStatus(status, $event) : null"
                                     [checked]="existsLabel(status)"
                             >
-                                {{ fn.transformTextToTitleCase( status ) | translate}}
+                                {{ fn.transformTextToTitleCase(status) | translate}}
                             </mat-checkbox>
                         </label>
                     </mat-menu>
@@ -73,7 +73,7 @@
                 ></mat-checkbox>
             </td>
             <td class="text-left"><span
-                    [class]="'status__' + item.status.toLocaleLowerCase()">{{fn.transformTextToTitleCase( item.status )}}</span>
+                    [class]="'status__' + item.status.toLocaleLowerCase()">{{fn.transformTextToTitleCase(item.status)}}</span>
             </td>
             <td class="text-left">{{item.id}}</td>
             <td class="text-left">{{item.campaignId}}</td>
@@ -92,18 +92,18 @@
     </table>
 </div>
 <div class="pagination-group">
-    <div *ngIf="selectedStatusLabels.length>0 && currentPageData.length > 0" class="total-entries-text">Showing {{fromItem}} to {{toItem}}
+    <div *ngIf="selectedStatusLabels.length>0 && currentPageData.length > 0" class="total-entries-text">
+        Showing {{fromItem}} to {{toItem}}
         of {{totalItems}} entries
     </div>
     <i *ngIf="selectedStatusLabels.length==0"
-         class="mt15 total-entries-text">{{ 'All statuses are unchecked' | translate }}</i>
+       class="mt15 total-entries-text">{{ 'All statuses are unchecked' | translate }}</i>
     <i *ngIf="currentPageData.length==0"
        class="mt15 total-entries-text">{{ 'No report data is available for these criteria at the moment.' | translate }}</i>
     <div>
         <ng-pagination [totalItems]="totalItems"
                        [maxSize]="currentPageSize"
                        (pageChanged)="pageChanged($event)"
-                       [selectedPageNumber]="currentPage"
                        first-text="{{'First' | translate}}"
                        last-text="{{'Last' | translate}}">
         </ng-pagination>

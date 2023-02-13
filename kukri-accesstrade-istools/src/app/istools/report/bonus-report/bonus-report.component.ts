@@ -1,6 +1,5 @@
-import {Component, SimpleChanges, ViewChild} from '@angular/core';
+import {Component, ViewChild} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
-import {MatCheckboxChange} from '@angular/material';
 
 import {MatDialog} from '@angular/material/dialog';
 import {
@@ -45,10 +44,10 @@ import {BonusTableComponent} from "./bonus-table/bonus-table.component";
     styleUrls: ['./bonus-report.component.scss']
 })
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
-    @ViewChild('bonusTable1', {static : false}) bonusTable1 : BonusTableComponent;
-    @ViewChild('bonusTable2', {static : false}) bonusTable2 : BonusTableComponent;
-    @ViewChild('bonusTable3', {static : false}) bonusTable3 : BonusTableComponent;
-    @ViewChild('bonusTable4', {static : false}) bonusTable4 : BonusTableComponent;
+    @ViewChild('bonusTable1', {static: false}) bonusTable1: BonusTableComponent;
+    @ViewChild('bonusTable2', {static: false}) bonusTable2: BonusTableComponent;
+    @ViewChild('bonusTable3', {static: false}) bonusTable3: BonusTableComponent;
+    @ViewChild('bonusTable4', {static: false}) bonusTable4: BonusTableComponent;
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;
@@ -180,6 +179,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     handleSearch(): void {
+        this.isLoading = true;
         if (this.searchBonusConfig.valid) {
             this.prepareReportConditions();
             this.isConversionBonus = this.conditions.selectedBonusType === bonusType.conversion;
@@ -222,7 +222,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getFixedBonusReport(conditions: BonusReportConditions): void {
-        this.isLoading = true;
         this.zoneId = this.findZoneId();
         this.reportService.getBonusReport(conditions, this.zoneId).subscribe((response: BonusReportResponse) => {
                 this.fixedBonusItems = response.reports;
@@ -236,7 +235,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getConversionBonusReport(conditions: BonusReportConditions): void {
-        this.isLoading = true;
         this.reportService.getBonusReport(conditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
                 this.conversionBonusItems = response.reports;
                 this.conversionBonusTotalCount = response.totalCount;
