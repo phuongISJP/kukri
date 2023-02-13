@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import {AfterViewInit, Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
 import { Campaign, CampaignService, campaignStatus, CountryService, LocalizationService, localStorageName, LocalStorageService, PublisherAccountService, Reward, rewardType, SiteService, ThousandsSeparatorPipe } from 'src/app/shared';
@@ -12,8 +12,9 @@ import {forkJoin} from 'rxjs';
   templateUrl: './campaign-details.component.html',
   styleUrls: ['./campaign-details.component.css']
 })
-export class CampaignDetailsComponent extends BaseComponent implements OnInit {
-
+export class CampaignDetailsComponent extends BaseComponent implements OnInit, AfterViewInit {
+  @ViewChild('campaignDisplayDescription', {read: ElementRef, static:false}) elementView: ElementRef;
+  campaignDescriptionDivHeight: number;
   campaignId: number;
   campaign: Campaign;
   localizedConversionWindow: string = "";
@@ -53,6 +54,12 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit {
         this.findCampaignDetails();
       }
     });
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => {
+      this.campaignDescriptionDivHeight = this.elementView.nativeElement.offsetHeight;
+    }, 1000);
   }
 
   findCampaignDetails() {

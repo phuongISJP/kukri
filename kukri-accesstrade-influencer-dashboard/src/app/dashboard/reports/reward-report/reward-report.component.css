@@ -26,6 +26,7 @@ thead, th {
 
 .card-body-reward {
     padding-bottom: 10rem !important;
+    padding: 1.25rem 0;
 }
 
 .overlay {
@@ -53,4 +54,8 @@ thead, th {
 
 .social-media-selector-reward .inner{
   margin-top: 19px;
+}
+
+.table td {
+    padding: 15px !important;
 }

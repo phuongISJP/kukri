@@ -3,7 +3,6 @@ import {BaseComponent, Link, LinkService, LoaderComponent} from '../../../shared
 import {Router} from '@angular/router';
 
 export class CommonComponent extends BaseComponent {
-    successfulMessage = 'Link generated successful';
     failedMessage = 'This product link is not available for generating affiliate link.';
     creativeId: number;
     name: string;

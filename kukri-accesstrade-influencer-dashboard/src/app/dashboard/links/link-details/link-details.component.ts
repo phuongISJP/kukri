@@ -11,6 +11,7 @@ export class LinkDetailsComponent extends CommonComponent implements OnInit {
 
     titlePage = 'Edit Link';
     submitButton = 'Update';
+    successfulMessage = 'Link updated successful';
 
     constructor(protected linkService: LinkService,
                 protected siteService: SiteService,

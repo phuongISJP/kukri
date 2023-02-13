@@ -10,6 +10,7 @@ import {CommonComponent} from '../common/common.component';
 export class LinkAddComponent extends CommonComponent {
     titlePage = 'Generate Link';
     submitButton = 'Generate';
+    successfulMessage = 'Link generated successful';
 
     constructor(protected linkService: LinkService,
                 protected siteService: SiteService,
