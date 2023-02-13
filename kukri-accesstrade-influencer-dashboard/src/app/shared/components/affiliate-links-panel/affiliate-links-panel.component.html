@@ -8,7 +8,7 @@
         <ng-container>
             <div *ngIf="quickLink" class="row mb10 link-item">
                 <ng-container [ngTemplateOutlet]="linkTmpl"
-                              [ngTemplateOutletContext]="{ title: 'Affiliate Link', data: quickLink}">
+                              [ngTemplateOutletContext]="{ title: 'Affiliate Link' | translate, data: quickLink}">
 
                 </ng-container>
             </div>

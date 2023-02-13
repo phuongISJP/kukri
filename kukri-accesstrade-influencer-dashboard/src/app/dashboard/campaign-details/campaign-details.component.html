@@ -22,10 +22,10 @@
             <table>
                 <tr>
                     <td class="col-md-12 full-width pd0">
-                        <div class="campaign-description roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription | sanitizeHtml"></div>
+                        <div #campaignDisplayDescription class="campaign-description roboto-font" [class.expand]="showFullDescription" [innerHtml]="campaign.displayDescription | sanitizeHtml"></div>
                     </td>
                 </tr>
-                <tr *ngIf="campaign.displayDescription.length > 400" class="show-more-center text-font-normal">
+                <tr *ngIf="campaignDescriptionDivHeight > 100" class="show-more-center text-font-normal">
                     <td>
                         <a href="javascript:;" (click)="showFullDescription = !showFullDescription">
                             <div *ngIf="showFullDescription" class="show-more-less">{{"Show less" | translate}}</div>

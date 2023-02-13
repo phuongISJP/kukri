@@ -1,9 +1,7 @@
 import {Component, EventEmitter, Input, OnInit, Output} from '@angular/core';
 import {QuickLink, TextLink} from '../../models';
 import {CreativeService, LocalizationService} from '../../services';
-import {forkJoin} from 'rxjs/observable/forkJoin';
 import {ToastrService} from 'ngx-toastr';
-import {LoaderComponent} from '../loader/loader.component';
 import { BaseComponent } from '../base.component';
 
 @Component({
@@ -20,7 +18,6 @@ export class AffiliateLinksPanelComponent extends BaseComponent implements OnIni
     quickLink: QuickLink;
     textLinks: TextLink[];
     isFailed: boolean = false;
-    isLoading: boolean = false;
     copiedLink: string;
     ALERT_SUCCESSES_CLASS: string = 'alert-success';
     ALERT_FAILED_CLASS: string = 'alert-danger';
@@ -31,7 +28,7 @@ export class AffiliateLinksPanelComponent extends BaseComponent implements OnIni
         timeOut: 500,
         preventDuplicates: true,
     }
-    errorContent : string = '';
+    errorContent: string = '';
 
     constructor(
         private creativeService: CreativeService,

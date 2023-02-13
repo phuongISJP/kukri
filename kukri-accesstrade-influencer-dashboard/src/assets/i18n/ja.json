@@ -26,8 +26,11 @@
 	"copyLinkSuccess": "Copied to clipboard",
 	"copyLinkFail": "Failed to copy to clipboard",
 	"loadingAffiliateLinksFailed": "Failed to load affiliate links",
-	"Get Affiliate Link": "Get Affiliate Link",
+	"Get Affiliate Link": "アフィリエイトリンクを取得",
+	"Get Affiliate Links": "アフィリエイトリンクを取得",
 	"No Affiliate Links Available" : "No Affiliate Links Available",
+	"Affiliate Links" : "Affiliate Links",
+	"Affiliate Link" : "Affiliate Link",
 
 	"__CAMPAIGN_DETAILS__": "campaign-details.component.html",
 	"Campaign Detail": "Campaign Detail",
