@@ -155,8 +155,9 @@ describe('NotificationComponent Test', () => {
         ];
         underTest.viewedNotificationIds = [1];
         spyOn(localStorageService, 'setBooleanItem').and.stub();
+        spyOn(underTest, 'createViewedNotificationIds').and.returnValue([1]);
         spyOn(underTest, 'storageViewed').and.stub();
-        spyOn(notificationService, 'insertViewedNotifications').and.stub();
+        spyOn(notificationService, 'insertViewedNotifications').and.returnValue(of(1));
 
         // when
         underTest.onClose();
