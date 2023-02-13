@@ -181,7 +181,7 @@ describe('AffiliateLinksPanelComponent Test', () => {
 
     it('Method ngOnInit SHOULD show error message WHEN failed to get quick link', () => {
         // given
-        const localizedMessage = 'loadingAffiliateLinksFailed';
+        const localizedMessage = 'No Affiliate Links Available';
         const config =
             {
                 maxOpened: 1,
