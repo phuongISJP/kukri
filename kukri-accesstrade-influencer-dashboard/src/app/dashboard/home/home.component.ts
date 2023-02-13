@@ -59,6 +59,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
     notificationStyle = notificationStyle;
     notificationType = notificationType;
     activePopupNotificationId: number;
+    openModalEvent: boolean = false;
 
     constructor(private router: Router,
                 private publisherAccountService: PublisherAccountService,
@@ -160,17 +161,12 @@ export class HomeComponent extends BaseComponent implements OnInit {
                     });
                     if (this.popUpNotifications.length > 0) {
                         this.activePopupNotificationId = this.popUpNotifications[0].id;
-                        this.openDialog();
+                        setTimeout(() => {
+                            this.openModalEvent = true;
+                        }, 2000)
                     }
                 }
             }
         );
-    }
-    
-    openDialog(): void {
-        this.dialog.open(NotificationComponent, {
-            width: '600px',
-            data : this.popUpNotifications
-        });
     }
 }

@@ -1,26 +1,29 @@
-import {Component, Inject} from '@angular/core';
+import {Component, Input, OnChanges, ViewChild} from '@angular/core';
 import {Notification,} from '../../models';
 import {LocalStorageService, NotificationService} from '../../services';
 import {localStorageName, notificationStyle} from '../../constants';
-import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
+import {NgbModal} from "@ng-bootstrap/ng-bootstrap";
 
 @Component({
     selector: 'app-notifications',
     templateUrl: 'notifications.component.html',
     styleUrls: ['./notifications.component.scss'],
-    providers: [LocalStorageService]
+    providers: [LocalStorageService],
 })
 
-export class NotificationComponent {
+export class NotificationComponent implements OnChanges {
+    @ViewChild('content', {static: false}) content: NotificationComponent;
+    @Input() openModal: boolean;
+    @Input() modalData: Notification[];
     viewedNotificationIds: number[];
     notifications: Notification[];
 
     constructor(
         private localStorageService: LocalStorageService,
-        public dialogRef: MatDialogRef<NotificationComponent>,
-        @Inject(MAT_DIALOG_DATA) public data: any,
-        private notificationService: NotificationService) {
-        this.notifications = this.data;
+        private notificationService: NotificationService,
+        private modalService: NgbModal
+    ) {
+
     }
 
     viewedKey = 'viewedNotifications';
@@ -38,11 +41,10 @@ export class NotificationComponent {
     }
 
     onClose() {
-        this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
+        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
         this.viewedNotificationIds = this.createViewedNotificationIds();
         this.storageViewed(this.viewedNotificationIds);
         if (this.viewedNotificationIds.length > 0) {
-
             this.notificationService.insertViewedNotifications(this.viewedNotificationIds).subscribe(res => {
                 },
                 err => {
@@ -51,9 +53,15 @@ export class NotificationComponent {
         } else {
             this.storageViewed(this.viewedNotificationIds);
         }
-        this.dialogRef.close(this.viewedNotificationIds);
     }
 
-    ngOnInit() {
+    ngOnChanges() {
+        this.notifications = this.modalData;
+        if (this.openModal && this.notifications.length > 0) {
+            this.modalService.open(this.content, {centered: true, backdrop: 'static'})
+                .result.then(() => this.onClose(), () => this.onClose());
+        }
     }
+
+
 }

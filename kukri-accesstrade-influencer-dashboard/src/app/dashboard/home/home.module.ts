@@ -1,20 +1,22 @@
-import { NgModule } from '@angular/core';
-import { HomeComponent } from './home.component';
-import {BaseModule, NotificationsModule} from '../../shared/modules';
-import { SlickCarouselModule } from 'ngx-slick-carousel';
-import { PipesModule } from '../../shared/modules/pipes.module';
-import { FormsModule } from '@angular/forms';
+import {NgModule} from '@angular/core';
+import {HomeComponent} from './home.component';
+import {BaseModule, NotificationsModule, PipesModule} from '../../shared/modules';
+import {SlickCarouselModule} from 'ngx-slick-carousel';
+import {FormsModule} from '@angular/forms';
+import {NgbModule} from "@ng-bootstrap/ng-bootstrap";
 
-@NgModule( {
+@NgModule({
     imports: [
         BaseModule,
         SlickCarouselModule,
         PipesModule,
         FormsModule,
-        NotificationsModule
+        NotificationsModule,
+        NgbModule
     ],
     declarations: [HomeComponent],
     exports: [HomeComponent]
 })
 
-export class HomeModule { }
+export class HomeModule {
+}
