@@ -255,6 +255,7 @@ describe('HomeComponent', () => {
 
     it('Method openNotificationDialog SHOULD set correct data and open dialog WHEN have notifications', () => {
         // given
+        underTest.openModalEvent = true;
         const notification = createNotification(1, notificationStyle.carousel_popup_every_time, 'description', notificationType.event, false);
         const notification2 = createNotification(1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, false);
         const popupNotifications = [notification, notification2];
@@ -267,6 +268,7 @@ describe('HomeComponent', () => {
         // then
         expect(mockNotificationService.listNotifications).toHaveBeenCalled();
         expect(underTest.popUpNotifications).toEqual(popupNotifications);
+        expect(underTest.openModalEvent).toBeTruthy();
     });
 
     function initInPageLink(aes256Secret: string) {
