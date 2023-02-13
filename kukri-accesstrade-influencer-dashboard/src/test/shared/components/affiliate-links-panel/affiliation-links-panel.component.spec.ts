@@ -1,6 +1,6 @@
 import {inject, TestBed} from '@angular/core/testing';
 import {ToastrService} from 'ngx-toastr';
-import {forkJoin, Observable, of, throwError} from 'rxjs';
+import {Observable, of, throwError} from 'rxjs';
 import {
     AffiliateLinksPanelComponent,
     CreativeService,
@@ -26,19 +26,6 @@ class MockLocalizationService {
     }
 }
 
-class MockCacheService {
-    set(key: string, value: any): void {
-    };
-
-    pop(key: string): any {
-        return null
-    };
-
-    has(key: string): boolean {
-        return false
-    };
-}
-
 class MockToastrService {
     success(message: string, title?: string, options?: any): void {
     }
@@ -51,10 +38,8 @@ describe('AffiliateLinksPanelComponent Test', () => {
     let underTest: AffiliateLinksPanelComponent;
     let mockCreativeService = new MockCreativeService();
 
-    let mockCacheService = new MockCacheService();
     const mockLocalizationService = new MockLocalizationService();
     const mockToastrService = new MockToastrService();
-    const localizedMessage = 'localizedMessage';
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -106,8 +91,7 @@ describe('AffiliateLinksPanelComponent Test', () => {
     });
 
     it("Method showCopiedSuccessAlert SHOULD show success message WHEN success copied to clipborad", () => {
-        //given
-        const message = "Copied to clipboard";
+        // given
         const localizedMessage = "copyLinkSuccess";
         const config =
             {
@@ -122,17 +106,16 @@ describe('AffiliateLinksPanelComponent Test', () => {
         spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
         spyOn(mockToastrService, 'success').and.stub();
 
-        //when
+        // when
         underTest.showCopiedSuccessAlert();
 
-        //then
+        // then
         expect(mockLocalizationService.localize).toHaveBeenCalledWith(localizedMessage);
         expect(mockToastrService.success).toHaveBeenCalledWith(localizedMessage, '', config);
     });
 
     it("Method showCopiedFailedAlert SHOULD show error message WHEN failed copy to clipborad", () => {
-        //given
-        const message = "Copied to clipboard";
+        // given
         const localizedMessage = "copyLinkFailed";
         const config =
             {
@@ -147,10 +130,10 @@ describe('AffiliateLinksPanelComponent Test', () => {
         spyOn(mockLocalizationService, 'localize').and.returnValue(localizedMessage);
         spyOn(mockToastrService, 'error').and.stub();
 
-        //when
+        // when
         underTest.showCopiedFailedAlert();
 
-        //then
+        // then
         expect(mockLocalizationService.localize).toHaveBeenCalledWith(localizedMessage);
         expect(mockToastrService.error).toHaveBeenCalledWith(localizedMessage, '', config);
     });
@@ -176,21 +159,11 @@ describe('AffiliateLinksPanelComponent Test', () => {
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(underTest.quickLink).toBe(quickLink);
         expect(underTest.textLinks).toBe(textLinks);
-        expect(underTest.hideLoader()).toBeFalsy();
     });
 
     it('Method ngOnInit SHOULD show error message WHEN failed to get quick link', () => {
         // given
         const localizedMessage = 'No Affiliate Links Available';
-        const config =
-            {
-                maxOpened: 1,
-                positionClass: 'toast-bottom-center',
-                autoDismiss: true,
-                timeOut: 3000,
-                preventDuplicates: true,
-                toastClass: 'alert-danger'
-            }
         const affiliateLink = "affiliateLink";
         const textLink: TextLink = new TextLink();
         textLink.affiliateLink = affiliateLink;
