@@ -13,7 +13,7 @@
                 </div>
             </div>
             <div class="mb-3">
-                <input type="url" [pattern]="patternUrl" class="border-radius-20 form-control  height-input-text"
+                <input type="url" [pattern]="validParternUrl" class="border-radius-20 form-control  height-input-text"
                     name="url" placeholder="{{'Social media account URL' | translate}}"
                     [(ngModel)]="socialMediaAccountUrl" #url="ngModel"
                     [class.has-error]="url.invalid && (url.dirty || url.touched) && url.errors" required>

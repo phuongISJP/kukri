@@ -51,4 +51,4 @@ export const utmCampaign = 'utm_campaign';
 export const utmTerm = 'utm_term';
 
 export const chatWidgetScriptId = 'chatWidgetScriptTag';
-export const patternUrl: string = '(https?://)([\\da-z.-]+)\\.([a-z.]{2,6})[=#?&@/\\w .-]*/?';
+export const validParternUrl : string = '[(http(s)?)://(www\\.)?a-zA-Z0-9@:%._+~#=]{2,256}\\.[a-z]{2,6}\\b([-a-zA-Z0-9@:%_\\+.~#?&//=]*)';
