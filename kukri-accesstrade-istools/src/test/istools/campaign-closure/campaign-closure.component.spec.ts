@@ -229,35 +229,18 @@ describe( 'CampaignClosureComponent Test', () => {
         expect( underTest.campaignClosures ).toBe( campaignClosures.content );
     } );
 
-    it( 'Method pageChanged SHOULD call set page and initCheckList WHEN the current page is not same as event current page', () => {
+    it( 'Method pageChanged SHOULD call set page and initCheckList WHEN called', () => {
         // given
-        underTest.currentPage = 9;
         const event = { currentPage: 10 };
         spyOn( underTest, 'setPage' ).and.stub();
         spyOn( underTest, 'initCheckList' ).and.stub();
 
         // when
-        underTest.pageChanged( event );
+        underTest.pageChanged( event )
 
         // then
         expect( underTest.setPage ).toHaveBeenCalledWith( 10 );
         expect( underTest.initCheckList ).toHaveBeenCalledWith();
-
-    } );
-
-    it( 'Method pageChanged SHOULD not call set page and initCheckList WHEN the current page is same as event current page', () => {
-        // given
-        underTest.currentPage = 10;
-        const event = { currentPage: 10 };
-        spyOn( underTest, 'setPage' ).and.stub();
-        spyOn( underTest, 'initCheckList' ).and.stub();
-
-        // when
-        underTest.pageChanged( event );
-
-        // then
-        expect( underTest.setPage ).not.toHaveBeenCalled();
-        expect( underTest.initCheckList ).not.toHaveBeenCalledWith();
 
     } );
 

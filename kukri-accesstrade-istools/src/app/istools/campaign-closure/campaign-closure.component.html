@@ -129,9 +129,8 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-danger text-bold">
-                      {{campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat | currency: currencyCode}}
-                    </h4>
+                    <h4 class="mt0 text-danger text-bold">{{campaignClosureSummary.totalCommission | number: summaryReportDecimalFormat | currency:
+                      currencyCode}}</h4>
                     <h5 class="text-light mb0">{{"Approved Total Commission" | translate}}</h5>
                   </div>
                 </div>
@@ -144,7 +143,8 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.atCommission | number: summaryReportDecimalFormat | currency:
+                      currencyCode}}</h4>
                     <h5 class="text-light mb0">{{"Approved AT Commission" | translate}}</h5>
                   </div>
                 </div>
@@ -157,7 +157,8 @@
               <div class="panel-body">
                 <div class="clearfix">
                   <div class="info left">
-                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                    <h4 class="mt0 text-primary text-bold">{{campaignClosureSummary.publisherReward | number: summaryReportDecimalFormat | currency:
+                      currencyCode}}</h4>
                     <h5 class="text-light mb0">{{"Approved Publisher Reward" | translate}}</h5>
                   </div>
                 </div>
@@ -191,9 +192,10 @@
             </div>
           </div>
         </div>
-
-        <div >
-          <form role="form" class="form-horizontal" *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
+        <ngx-skeleton-loader *ngIf="isCampaignClosureTableLoading && !isCampaignClosureSummaryLoading" count="10"
+            [theme]="{'height.px': 24, 'background-color': '#e4e4e4'}"></ngx-skeleton-loader>
+        <div  *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
+          <form role="form" class="form-horizontal">
             <div class="row"
               *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
               <div class="form-group control-label">
@@ -208,8 +210,8 @@
           <div class="panel-body table-responsive">
             
             <table class="table campaign-closure-table">
-              <thead *ngIf="campaignClosures.length > 0">
-                <tr class="top-border-grey" >
+              <thead>
+                <tr class="top-border-grey">
                   <th class="text-left"
                     *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
                     <div class="ui-checkbox ui-checkbox-success">
@@ -236,15 +238,7 @@
                   <th class="text-left" *ngIf="conditions.selectedCampaignClosureStatus === 'VALIDATING'">{{"Action" | translate}}</th>
                 </tr>
               </thead>
-              <tbody *ngIf="isCampaignClosureTableLoading && !isCampaignClosureSummaryLoading">
-              <tr >
-                <td colspan="37">
-                  <ngx-skeleton-loader count="10" [theme]="{'height.px': 24, 'background-color': '#e4e4e4'}">
-                  </ngx-skeleton-loader>
-                </td>
-              </tr>
-              </tbody>
-              <tbody *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
+              <tbody>
                 <ng-container *ngFor="let campaignClosure of campaignClosures; let i = index">
                 <tr>
                   <td class="text-left" *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
@@ -280,10 +274,10 @@
                 </tr>
                 </ng-container>
               </tbody>
-              <tr *ngIf="campaignClosures.length > 0">
+              <tr>
                 <td colspan="37"><ng-pagination
-                    [totalItems]="totalItems"
-                    [maxSize]="currentPageSize"
+                    [selectedPageNumber]="currentPage"
+                    [totalItems]="totalItems" [maxSize]="currentPageSize"
                     (pageChanged)="pageChanged($event)"
                     first-text="{{ firstText | translate }}"
                     last-text="{{ lastText | translate }}">
@@ -291,7 +285,7 @@
               </tr>
             </table>
           </div>
-          <form role="form" class="form-horizontal" *ngIf="!isCampaignClosureTableLoading && campaignClosures.length > 0">
+          <form role="form" class="form-horizontal">
             <div class="row"
               *ngIf="conditions.selectedCampaignClosureStatus !== 'CLOSED'">
               <div class="form-group control-label">

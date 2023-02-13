@@ -34,6 +34,7 @@ import { CampaignClosureService } from 'src/app/shared/services/campaign-closure
 import { PendingForMerchantPaymentConfiguration } from 'src/app/shared/models/campaign-closure/pending-for-merchant-payment-configurations.model';
 import { ValidatingActionComponent } from './validating-action/validating-action.component';
 import { MatDialog } from '@angular/material';
+import * as moment from 'moment';
 
 @Component({
     selector: 'app-campaign-closure',
@@ -94,6 +95,7 @@ export class CampaignClosureComponent implements OnInit {
     selectedCampaignIds: string = '';
     selectedFromMonth: string = '';
     selectedToMonth: string = '';
+    searchCount: number = 1;
     constructor(
         private countryService: CountryService,
         private momentService: MomentService,
@@ -210,13 +212,10 @@ export class CampaignClosureComponent implements OnInit {
     }
 
     pageChanged( event: any ): void {
-
-        if ( this.currentPage != event.currentPage ) {
-            this.isCampaignClosureTableLoading = true;
-            this.setPage( event.currentPage );
-            this.initCheckList();
-            this.isAllChecked = false;
-        }
+        this.isCampaignClosureTableLoading = true;
+        this.setPage( event.currentPage );
+        this.initCheckList();
+        this.isAllChecked = false;
     }
 
     search() {

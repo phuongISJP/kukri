@@ -203,7 +203,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
     doNext = () => {
         this.totalItems = this.reportItems.length;
         this.setPage( 1 );
-    };
+    }
 
     downloadReport(): void {
         this.prepareReportConditions();
@@ -230,7 +230,7 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
             if (item.countryCode == this.selectedCountryCode && item.hasPendingMerchantPayment) {
                 statuses.push(conversionStatus.pendingForMerchantPayment);
             }
-        });
+        })
         this.conversionStatuses = this.checkboxService.initCheckboxesAllChecked(statuses);
     }
 }
