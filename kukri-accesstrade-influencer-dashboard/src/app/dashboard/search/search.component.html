@@ -122,7 +122,7 @@
                                         <a [routerLink]="" (click)="redirectTo(creative.documentId)">
                                             <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                                     class="card-img"></div>
-                                            <div><img src="{{creative.brandLogoUrl}}" alt="" class="brand-logo-img"></div>
+                                            <div class="mb-2"><img src="{{creative.brandLogoUrl}}" alt="" class="brand-logo-img"></div>
                                             <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
                                         </a>
                                     </div>
@@ -138,7 +138,7 @@
                                             <img src="{{product.imageUrl}}" alt="" class="card-img">
                                         </div>
                                         <div class="card-body">
-                                            <img src="{{product.brandLogoUrl}}" alt="" class="brand-logo-img">
+                                            <img src="{{product.brandLogoUrl}}" alt="" class="brand-logo-img mb-2">
                                             <h6 class="card-title limit-text-2">{{product.name | unescape | truncatePipe : 10}}</h6>
                                             <div class="price h6 my-1">
                                                 <span class="new-price" *ngIf="product.price && !product.discountedPrice">
@@ -171,7 +171,7 @@
                                     <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                             class="card-img"></div>
                                     <div class="card-body py-0">
-                                        <div><img src="{{creative.brandLogoUrl}}" alt="" class="brand-logo-img"></div>
+                                        <div class="mb-2"><img src="{{creative.brandLogoUrl}}" alt="" class="brand-logo-img"></div>
                                         <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
                                     </div>
                                 </a>
