@@ -378,7 +378,7 @@ describe('BrandComponent', () => {
         // then
         expect( mockCampaignService.isAffiliated ).toHaveBeenCalledWith( 10,  1 );
         expect( mockCampaignService.applyCampaigns ).toHaveBeenCalledWith( siteId, [10] );
-        //expect( underTest.hideLoader ).toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
     function initInPageLink(aes256Secret: string) {
