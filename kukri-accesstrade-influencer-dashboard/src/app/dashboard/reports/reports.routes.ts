@@ -12,9 +12,10 @@ export const ReportsRoutes: Routes = [
         component: ReportsComponent,
         children: [
                        {
-                        path: '',
-                        component: LatestReportComponent,
-                        pathMatch: 'full'
+                           path: '',
+                           component: LatestReportComponent,
+                           pathMatch: 'full',
+                           data: { animation: 'Reports'}
                        },
                        {
                            path: 'payment-report',
@@ -24,12 +25,14 @@ export const ReportsRoutes: Routes = [
                        {
                            path: 'reward-detail',
                            component: RewardDetailComponent,
-                           pathMatch: 'prefix'
+                           pathMatch: 'prefix',
+                           data: { animation: 'RewardDetail'}
                        },
                        {
                            path: 'reward-report',
                            component: RewardReportComponent,
-                           pathMatch: 'full'
+                           pathMatch: 'full',
+                           data: { animation: 'RewardReport'}
                        }
                    ]
     }
