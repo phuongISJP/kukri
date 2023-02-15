@@ -8,6 +8,7 @@ export class FooterComponent {
     isActiveHome = false;
     isActiveReport = false;
     isActiveAccount = false;
+    isActiveLink = false;
     @Input() selectedPage = 'home';
 
     ngOnInit(): void {
@@ -18,6 +19,10 @@ export class FooterComponent {
             }
             case 'bank': {
                 this.isActiveAccount = true;
+                break;
+            }
+            case 'link': {
+                this.isActiveLink = true;
                 break;
             }
             default: {

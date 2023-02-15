@@ -1,0 +1,91 @@
+.affiliate-panel {
+  position: fixed;
+  height: 100%;
+  top: 0;
+  z-index: 9999;
+  background: #fff;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  overflow: auto;
+}
+
+.link-item {
+  margin: 0!important;
+}
+
+.panel-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40px 15px 12px;
+  gap: 4px;
+  background: #FFFFFF;
+  box-shadow: 0 0.5px 0 #E2E3E4;
+  margin: 0 -15px 15px;
+  h5 {
+    font-family: 'Lato-regular', sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 24px;
+    margin-bottom: 0;
+    color: #212529;
+  }
+}
+
+@mixin links-style($fontSize, $lineHeight, $color) {
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: $fontSize;
+  line-height: $lineHeight;
+  color: $color;
+}
+
+.link-header {
+  @include links-style(16px, 24px, #212529);
+}
+
+.link-content {
+  width: 90%;
+}
+
+.link-icon {
+  width: 10%;
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 23px;
+  align-items: center;
+  text-align: right;
+  color: #343A40;
+  margin-top: -10px;
+  cursor: pointer;
+}
+
+.copy-message {
+  &.show {
+    animation: fadeIn 2s ease-in-out;
+  }
+}
+
+.underline {
+  border-bottom: 1px solid #E4E4E4;
+  width: 100%;
+  margin: 0 0 15px;
+}
+
+code {
+  -webkit-user-select: all;
+  user-select: all;
+  @include links-style(14px, 20px, #6C757D);
+}
+
+code:focus {
+  animation: select 100ms step-end forwards;
+}
+
+pre::-webkit-scrollbar {
+  display: none;
+}

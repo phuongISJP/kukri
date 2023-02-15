@@ -24,7 +24,7 @@ export class LoaderComponent {
         LoaderComponent.currentInstance.toggleShow(false);
     }
 
-    private toggleShow(isShow) {
+    public toggleShow(isShow) {
         if (isShow) {
             this.renderer.removeClass(this.element.nativeElement, 'd-none');
         } else {

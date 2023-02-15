@@ -1,17 +1,16 @@
 import { HttpErrorResponse } from "@angular/common/http";
 import { ComponentFactoryResolver } from '@angular/core';
-import { inject, TestBed } from '@angular/core/testing';
-import { Response, ResponseOptions } from "@angular/http";
+import { inject, TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute, Params } from "@angular/router";
-import { Observable, of, throwError } from 'rxjs'
+import { Observable, of, throwError } from 'rxjs';
 
-import { Country, Item} from 'src/app/shared/models';
+import { BaseComponent } from 'src/app/istools/featured-campaign/base-component';
+import { Country, Item } from 'src/app/shared/models';
 import {
     CampaignService,
     CountryService,
-    PermissionService,
+    PermissionService
 } from 'src/app/shared/services';
-import { BaseComponent } from 'src/app/istools/featured-campaign/base-component';
 
 class MockActivatedRoute {
     queryParams: Observable<Params> = null;
@@ -172,7 +171,7 @@ describe( 'BaseComponent Test', () => {
         expect( underTest.loadFeaturedCampaigns ).toHaveBeenCalledWith( countryCodeTh );
     } );
 
-    it( 'Method ngOnInit SHOULD call handleError method WHEN isAllCountryDataAccessPermitted method throws an exception', () => {
+    it( 'Method ngOnInit SHOULD call handleError method WHEN isAllCountryDataAccessPermitted method throws an exception', fakeAsync(() => {
         // given
         underTest.isLoading = true;
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( throwError( errorResponse ) );
@@ -185,14 +184,15 @@ describe( 'BaseComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        tick(100);
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + ' <br><br>' + expectedErrorMessage );
         expect( mockCountryService.getStaffCountryCode ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.loadFeaturedCampaigns ).not.toHaveBeenCalled();
-    } );
+    } ));
 
-    it( 'Method ngOnInit SHOULD call handleError method WHEN getStaffCountryCode method throws an exception', () => {
+    it( 'Method ngOnInit SHOULD call handleError method WHEN getStaffCountryCode method throws an exception', fakeAsync(() => {
         // given
         underTest.isLoading = true;
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( of( true ) );
@@ -205,12 +205,13 @@ describe( 'BaseComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        tick(100);
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.handleError ).toHaveBeenCalledWith( prefixErrorMessage + ' <br><br>' + expectedErrorMessage );
         expect( mockPermissionService.isAllCountryDataAccessPermitted ).toHaveBeenCalled();
         expect( mockCountryService.getActiveCountries ).toHaveBeenCalled();
         expect( underTest.loadFeaturedCampaigns ).not.toHaveBeenCalled();
-    } );
+    } ));
 
     it( 'Method handleError SHOULD set error message WHEN called', () => {
         // when
