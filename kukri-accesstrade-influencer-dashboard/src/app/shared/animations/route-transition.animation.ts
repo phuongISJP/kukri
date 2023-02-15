@@ -99,4 +99,5 @@ export const slider =
         transition( 'LinkInfo => LinkAdd, LinkInfo => LinkDetails', toUp ),
         transition( 'Reports => *, RewardReport => RewardDetail', toTheRight ),
         transition( 'RewardReport => Reports, RewardDetail => *', toTheLeft ),
+        transition( 'PaymentReport => Reports', toTheLeft ),
     ] );

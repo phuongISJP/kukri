@@ -20,7 +20,8 @@ export const ReportsRoutes: Routes = [
                        {
                            path: 'payment-report',
                            component: PaymentReportComponent,
-                           pathMatch: 'full'
+                           pathMatch: 'full',
+                           data: { animation: 'PaymentReport'}
                        },
                        {
                            path: 'reward-detail',
