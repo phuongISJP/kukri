@@ -1,15 +1,14 @@
 import { NgModule } from "@angular/core";
-import { SettingsComponent } from "./settings.component";
-import { RouterModule } from "@angular/router";
 import { FormsModule } from "@angular/forms";
+import { RouterModule } from "@angular/router";
 import { BaseModule } from "../../../../shared/modules/base.module";
 import {
     CampaignService,
-    CreativeService,
-    FieldMappingService,
+    CreativeService, FieldMappingService,
     PermissionService,
     ProductFeedSynchronizationService
 } from "../../../../shared/services/";
+import { SettingsComponent } from "./settings.component";
 
 @NgModule( {
     providers: [
@@ -21,7 +20,7 @@ import {
     ],
     imports: [
         BaseModule,
-        FormsModule
+        FormsModule,
     ],
     declarations: [ SettingsComponent ],
     exports: [ SettingsComponent, RouterModule ]

@@ -1,0 +1,96 @@
+
+
+ ::ng-deep .font-lato-regular {
+   h5.text-dark {
+     font-family: 'Lato-regular', sans-serif !important;
+   }
+}
+ #link {
+   .content {
+     padding: 0 49px;
+     .title-link {
+       text-align: center;
+       font-size: 28px;
+       margin-top: 60px;
+       font-weight: 500;
+       line-height: 34px;
+     }
+     img {
+       margin-top: 40px;
+       width: 65%;
+     }
+     .button-link {
+       font-size: 18px;
+       line-height: 28px;
+       border-radius: 50px;
+       margin-top: 60px;
+       padding: 10px 16px;
+       width: fit-content;
+     }
+   }
+ }
+
+ .link-scroll {
+   overflow-y: scroll;
+   height: calc(92vh - 180px);
+ }
+
+ .margin-top-20 {
+   margin-top: 20px;
+ }
+
+ #link-list {
+   .icon {
+     font-size: 20px;
+   }
+   .ion {
+     font-size: 30px;
+     margin-left: 24px;
+   }
+ }
+
+ .border-radius-10 {
+   border-radius: 10px !important;
+ }
+
+ ::ng-deep .link-add {
+   .modal-content {
+     border-radius: 10px;
+   }
+   .modal-header {
+     display: contents !important;
+   }
+   .modal-title {
+     margin-bottom:0;
+     line-height:initial;
+     text-align: center;
+     padding: 20px 20px 0px 20px;
+   }
+   .modal-body {
+     p {
+       padding: 16px;
+       border-bottom: 1px solid #CED4DA;
+       border-top: 1px solid #CED4DA;
+     }
+   }
+   .modal-backdrop.in {
+     opacity: 0.8 !important;
+   }
+ }
+
+ .link-success-alert {
+   position: absolute;
+   left: 15px;
+   right: 15px;
+   top: 81px;
+   padding: 0.5rem;
+   z-index: 99;
+   font-size: 15px;
+   cursor: pointer;
+ }
+
+ .link-error-alert {
+   padding: 10px 15px;
+   font-size: 15px;
+   margin-bottom: 10px;
+ }

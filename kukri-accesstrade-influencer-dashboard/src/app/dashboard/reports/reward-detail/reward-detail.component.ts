@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import { BaseComponent } from '../../../shared/components';
-import { slideInOutAnimation } from 'src/app/shared/animations';
-import { ConversionReport, RewardReport } from '../../../shared/models';
+import { ConversionReport } from '../../../shared/models';
 import { CountryService, ReportService, SiteService } from '../../../shared/services';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -9,8 +8,6 @@ import { ActivatedRoute, Router } from '@angular/router';
     selector: 'app-reward-detail',
     templateUrl: './reward-detail.component.html',
     styleUrls: ['../reports.component.css', './reward-detail.component.css'],
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', }
 } )
 
 export class RewardDetailComponent extends BaseComponent {

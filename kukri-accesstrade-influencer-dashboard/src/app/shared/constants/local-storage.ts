@@ -13,4 +13,5 @@ export module localStorageName {
     export const sortType: string = 'sortType';
     export const isSingleSignOn: string = 'isSingleSignOn';
     export const apiTimestampKey: string = 'timestampApi';
-};
+    export const isReloaded: string = 'isReloaded';
+}

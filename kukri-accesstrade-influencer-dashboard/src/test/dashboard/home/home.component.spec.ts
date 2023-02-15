@@ -11,10 +11,15 @@ import {
     MomentService,
     AcademyPost,
     SiteService,
-    CampaignService
+    CampaignService,
+    NotificationService,
+    Notification,
+    notificationStyle,
+    notificationType
 } from '../../../app';
 import { Router } from '@angular/router';
 import { env } from 'src/environments/environment';
+import { MatDialog } from '@angular/material/dialog';
 
 export class MockRouter {
     navigate(): void { };
@@ -46,6 +51,9 @@ class MockCountryService {
 
 class MockLocalStorageService {
     getStringItem(): string { return null };
+    getBooleanItem(key: string): boolean {
+        return true;
+    }
 };
 
 class MockCampaignService {
@@ -60,6 +68,20 @@ class MockSiteService {
     }
 };
 
+class MockNotificationService {
+    listNotifications(): Observable<Notification[]> {
+        return Observable.of([]);
+    }
+
+    insertViewedNotifications(): Observable<number> {
+        return Observable.of(1)
+    }
+}
+
+class MockMatDialog {
+    open(): void {
+    };
+}
 describe('HomeComponent', () => {
     let underTest: HomeComponent;
     const mockPublisherAccountService = new MockPublisherAccountService();
@@ -70,6 +92,8 @@ describe('HomeComponent', () => {
     const mockMomentService = new MockMomentService();
     const mockCampaignService = new MockCampaignService();
     const mockSiteService = new MockSiteService();
+    const mockNotificationService: MockNotificationService = new MockNotificationService();
+    const mockMatDialog: MockMatDialog = new MockMatDialog()
 
     beforeEach(() => {
         mockRouter = {
@@ -85,12 +109,14 @@ describe('HomeComponent', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: MockCampaignService, useValue: mockCampaignService },
-                { provide: MockSiteService, useValue: mockSiteService }
+                { provide: MockSiteService, useValue: mockSiteService },
+                { provide: NotificationService, useValue: mockNotificationService},
+                { provide: MatDialog, useValue: mockMatDialog},
             ]
         });
     });
 
-    beforeEach(inject([Router, PublisherAccountService, ReportService, CountryService, LocalStorageService, MomentService, MockCampaignService, MockSiteService],
+    beforeEach(inject([Router, PublisherAccountService, ReportService, CountryService, LocalStorageService, MomentService, MockCampaignService, MockSiteService, NotificationService, MatDialog],
         (router: Router,
             publisherAccountService: PublisherAccountService,
             reportService: ReportService,
@@ -98,19 +124,23 @@ describe('HomeComponent', () => {
             localStorageService: LocalStorageService,
             momentService: MomentService,
             campaignService: CampaignService,
-            siteService: SiteService) => {
-            underTest = new HomeComponent(router, publisherAccountService, reportService, countryService, localStorageService, momentService, campaignService, siteService);
+            siteService: SiteService,
+            notificationService: NotificationService,
+            dialog: MatDialog) => {
+            underTest = new HomeComponent(router, publisherAccountService, reportService, countryService, localStorageService, momentService, campaignService, siteService, notificationService, dialog);
         }));
 
     it('Method ngOnInit SHOULD set correct data WHEN API call is successful', () => {
         // given
         spyOn(underTest, 'handleHomeComponent').and.stub();
+        spyOn(underTest, 'openNotificationDialog').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
         expect(underTest.handleHomeComponent).toHaveBeenCalled();
+        expect(underTest.openNotificationDialog).toHaveBeenCalled();
     });
 
     it('Method handleHomeComponent SHOULD set correct data WHEN API call is successful', () => {
@@ -223,7 +253,56 @@ describe('HomeComponent', () => {
         expect(mockRouter.navigate).toHaveBeenCalledWith(['dashboard', 'e-commerce', 'brand-details'], Object({ queryParams: Object({ brand: 'AXA%28Cancer%2dInsurance%2dOnline%26%5B%5D%3D%2B%2d%2e%2a%5E%25%24pattern%23%40%21%29' }) }));
     });
 
+    it('Method openNotificationDialog SHOULD set correct data and open dialog WHEN have notifications', () => {
+        // given
+        underTest.openModalEvent = true;
+        const notification = createNotification(1, notificationStyle.carousel_popup_every_time, 'description', notificationType.event, false);
+        const notification2 = createNotification(1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, false);
+        const popupNotifications = [notification, notification2];
+        spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(true);
+        spyOn(mockNotificationService, "listNotifications").and.returnValue(Observable.of(popupNotifications));
+
+        // given
+        underTest.openNotificationDialog();
+
+        // then
+        expect(mockNotificationService.listNotifications).toHaveBeenCalled();
+        expect(underTest.popUpNotifications).toEqual(popupNotifications);
+        expect(underTest.openModalEvent).toBeTruthy();
+    });
+
     function initInPageLink(aes256Secret: string) {
         return `https://inpage.es/autologin.php?secret=${aes256Secret}`;
+    }
+
+    function createNotifications(isViewed: boolean): Notification[] {
+        const notification1 = createNotification(1,
+            notificationStyle.popup_every_time,
+            'description 1',
+            notificationType.event,
+            isViewed);
+
+        const notification2 = createNotification(2,
+            notificationStyle.default_style,
+            'description 2',
+            notificationType.event,
+            isViewed);
+
+        return [notification1, notification2];
+    }
+
+    function createNotification(id: number,
+        style: string,
+        description: string,
+        type: string,
+        isViewed: boolean) {
+        const notification = new Notification();
+        notification.style = style;
+        notification.id = id;
+        notification.description = description;
+        notification.type = type;
+        notification.isViewed = isViewed;
+
+        return notification;
     }
 });

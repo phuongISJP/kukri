@@ -3,48 +3,99 @@
     <div class="row">
         <form (ngSubmit)="updateSetting()" #fieldMappingForm="ngForm" class="form-horizontal ng-pristine ng-valid">
             <div class="col-xs-12 form-group">
-              <label class="col-xs-3 col-md-2">{{"Integration" | translate}}</label>
-              <div class="col-xs-3 col-md-2">
-                <div class="col-sm-12 ui-radio ui-radio-success text-left">
-                  <label class="ui-radio-inline" *ngFor="let state of states">
-                  <input type="radio" name="selectedState" value="{{state.value}}" [(ngModel)]="settingDetails.state">
-                  <span>{{state.name}}</span>
-                  </label>
+                <div class="col-md-6">
+                    <div class="col-md-12 form-group">
+                        <label class="col-xs-5 col-md-5">{{"Integration" | translate}}</label>
+                        <div class="col-xs-7 col-md-7">
+                            <div class="col-sm-12 ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" *ngFor="let state of states">
+                                    <input type="radio" name="selectedState" value="{{state.value}}" [(ngModel)]="settingDetails.state">
+                                    <span>{{state.name}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 form-group">
+                        <div class="col-xs-5 col-md-5">
+                            <span class="text-bold">Brand name</span>
+                        </div>
+                        <div class="col-xs-7 col-md-7">
+                            <input class="form-control" [ngModelOptions]="{standalone: true}" type="text"
+                                [(ngModel)]="settingDetails.brandName" #brandName="ngModel" maxlength="32" required noSpace />
+                            <p *ngIf="brandName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 32</p>
+                            <p *ngIf="brandName?.errors?.required" class="text-danger text-right xsmall">Required</p>
+                        </div>
+                    </div>
+                    <div class="col-md-12 form-group">
+                        <div class="col-xs-5 col-md-5">
+                            <span class="text-bold">Call-to-action button name</span>
+                        </div>
+                        <div class="col-xs-7 col-md-7">
+                            <input class="form-control"
+                                   [ngModelOptions]="{standalone: true}"
+                                   type="text" [(ngModel)]="settingDetails.callToActionButtonName"
+                                   #actionName="ngModel"
+                                   maxlength="64" />
+                            <p *ngIf="actionName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 32</p>
+                        </div>
+                    </div>
                 </div>
-              </div>
+                <div class="col-md-6">
+                    <div class="col-md-12 form-group">
+                        <div class="col-xs-5 col-md-5">
+                            <span class="text-bold">{{"Campaign description format" | translate}}</span>
+                        </div>
+                        <div class="col-md-7 control-label">
+                            <div class="ui-radio ui-radio-success text-left">
+                                <label class="ui-radio-inline" (change)="showFormatChangedConfirmationPopup()">
+                                    <input type="radio" name="selectedPeriodBase" value="{{valueHolder}}" [(ngModel)]="format">
+                                    <span>Rich Text</span>
+                                </label>
+                                <label class="ui-radio-inline">
+                                    <input type="radio" name="selectedPeriodBase" value="{{emailTemplateFormat.html}}"
+                                        [(ngModel)]="format">
+                                    <span>HTML</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 form-group">
+                        <div *ngIf="format == emailTemplateFormat.richText">
+                            <div class="col-xs-5 col-md-5">
+                                <span class="text-bold">Campaign Description</span>
+                            </div>
+                            <div class="col-xs-12 col-md-7">
+                                <quill-editor [(ngModel)]="campaignDescription" name="quillCampaignDescription" required></quill-editor>
+                                <p *ngIf="invalidMaxLengthCampaignDescription" class="text-danger text-right">Campaign description length should not be more
+                                    than 4k characters. Please reduce the content.</p>
+                            </div>
+                        </div>
+                        <div *ngIf="format == emailTemplateFormat.html">
+                            <div class="col-xs-5 col-md-5">
+                                <span class="text-bold">Campaign Description</span>
+                            </div>
+                            <div class="col-md-7">
+                                <textarea [(ngModel)]="campaignDescription" name="campaignDescription" #campaignDescriptionField="ngModel"
+                                    class="form-control resize-v overflow-auto ql-editor ql-container ql-snow" required></textarea>
+                                <p *ngIf="invalidMaxLengthCampaignDescription" class="text-danger text-right">Campaign description length should not be more
+                                                        than 4k characters. Please reduce the content.</p>
+                            </div>
+                            <div class="col-xs-5 col-md-5">
+                                <span class="text-bold">Preview</span>
+                            </div>
+                            <div class="col-md-7">
+                                <iframe [srcdoc]="sanitizedHtml" frameborder="0" width="100%" height="{{previewIframeHeight}}"></iframe>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="col-xs-12 form-group">
-                <div class="col-xs-3 col-md-2">
-                    <span class="text-bold">Brand name</span>
-                </div>
-                <div class="col-xs-3 col-md-2">
-                    <input class="form-control"
-                           [ngModelOptions]="{standalone: true}"
-                           type="text" [(ngModel)]="settingDetails.brandName"
-                           #brandName="ngModel"
-                           maxlength="32" required noSpace/>
-                    <p *ngIf="brandName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 32</p>
-                    <p *ngIf="brandName?.errors?.required" class="text-danger text-right xsmall">Required</p>
-                </div>
-            </div>
-            <div class="col-xs-12 form-group">
-                <div class="col-xs-3 col-md-2">
-                    <span class="text-bold">Call-to-action button name</span>
-                </div>
-                <div class="col-xs-3 col-md-2">
-                    <input class="form-control"
-                           [ngModelOptions]="{standalone: true}"
-                           type="text" [(ngModel)]="settingDetails.callToActionButtonName"
-                           #actionName="ngModel"
-                           maxlength="64" />
-                    <p *ngIf="actionName?.errors?.maxlength" class="text-danger text-right xsmall">The maximum length is 32</p>
-                </div>
-            </div>
-            <div class="col-xs-12 col-sm-9 col-md-7 pd20 text-right">
+            <div class="col-xs-12 col-sm-9 col-md-12 pd20 text-right">
                 <button routerLink="/istools/influencers/settings/detail/{{campaignId}}" class="btn btn-danger" >Cancel</button>
-                <button type="submit" [disabled]="brandName?.errors" class="btn btn-success margin-left-5" *ngIf="isCampaignPermissibleToEdit" >{{buttonName}}</button>
+                <button type="submit" [disabled]="brandName?.errors || invalidMaxLengthCampaignDescription" class="btn btn-success margin-left-5 mr30" *ngIf="isCampaignPermissibleToEdit" >{{buttonName}}</button>
             </div>
         </form>
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-popup [popupConfiguration]="formatChangePopupConfiguration" (confirmPopup)="handleConfirmationToSwitchToRichText($event)" [isVisible]="confirmationPopupAllowed"></at-popup>

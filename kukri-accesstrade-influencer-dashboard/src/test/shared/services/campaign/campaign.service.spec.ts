@@ -10,6 +10,10 @@ class MockApiService {
     postDataAndGetResponseStatus( path: string ): Observable<any> {
         return of( path );
     }
+
+    getPlainText( path: string ): Observable<any> {
+        return of( path );
+    }
 }
 
 describe( 'CampaignService Test', () => {
@@ -72,4 +76,18 @@ describe( 'CampaignService Test', () => {
             expect( value ).toBeTruthy();
         } );
     } );
+
+    it( 'Method getInfluencerCampaignDescription SHOULD return correct data WHEN called', () => {
+        // given
+        const campaignId: number = 10;
+        const expected = `/v1/campaigns/influencer-description/${campaignId}`;
+
+        // when
+        const actual = underTest.getInfluencerCampaignDescription(campaignId);
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).toBe( expected );
+        });
+    });
 } );
