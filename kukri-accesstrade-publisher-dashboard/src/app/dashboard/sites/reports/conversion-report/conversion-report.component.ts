@@ -195,17 +195,19 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     toggleConversion(campaignConversionSummary: CampaignSummary) {
-        if (campaignConversionSummary.expanded == false) {
+        if (campaignConversionSummary.expanded != true) {
             this.isLoading = true;
             this.conversionCampaignSummaries.forEach(conversion => conversion.expanded = false);
-        }
-        campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
-        this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
+            campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
+            this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
                     this.conditions, this.zoneId, campaignConversionSummary.campaignId,
                     campaignConversionSummary.customerType).subscribe((conversionReportDetails: ConversionReport[]) => {
             campaignConversionSummary.conversionReports = conversionReportDetails;
             this.isLoading = false;
-        })
+            })
+        } else {
+            campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
+        }
     }
 
     exportConversionReportDataToCSV() {
@@ -315,12 +317,14 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     pageChanged(event: any): void {
-        this.setPage(event.currentPage);
-        let pageSize = this.selectedPageSize.value as number;
-        this.showFrom = (this.currentPage - 1) * pageSize + 1;
-        this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
-        this.allComplete = false;
-        this.isChecked = false;
+        if(this.currentPage != event.currentPage){
+            this.setPage(event.currentPage);
+            let pageSize = this.selectedPageSize.value as number;
+            this.showFrom = (this.currentPage - 1) * pageSize + 1;
+            this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
+            this.allComplete = false;
+            this.isChecked = false;
+        }
     };
 
     getInvoiceNumberAndPaymentDate() {
