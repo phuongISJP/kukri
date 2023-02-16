@@ -16,4 +16,5 @@ export class ConversionReport {
     public parameters: Item<string>[] = [];
     public products: ConversionProduct[] = [];
     public customerType: string;
+    public brandName: string;
 }
