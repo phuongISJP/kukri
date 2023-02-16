@@ -1,0 +1,25 @@
+<div class="header">
+    <div class="left-content brand-img">
+        <img *ngIf="brands.has(creativeSummary.brandName)" [src]="brands.get(creativeSummary.brandName)" alt="">
+        <div *ngIf="!brands.has(creativeSummary.brandName)">{{creativeSummary.brandName}}</div>
+    </div>
+    <div class="right-content">
+        <a href="javascript:void(0)" (click)="openPanel()">{{'Get Affiliate Link' | translate}}</a> | <a href="javascript:void(0)">Details</a>
+    </div>
+</div>
+<div class="row mxm-2">
+    <div *ngFor="let creative of creativeSummary.creatives" class="list col-12 col-sm-12 mb-3">
+        <a class="card h-100 d-block" (click)="redirectCreative(creative.documentId)">
+            <div class="imgCont rounded mb-3"><img [src]="creative.imageUrl" alt="" class="card-img"></div>
+            <div class="card-body py-0">
+                <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
+            </div>
+        </a>
+    </div>
+</div>
+<div class="row mxm-2 text-center">
+    <div class="col-12 col-sm-12 mb-3">
+        <a (click)="redirectBrand(creativeSummary.brandName)" class="btn btn-block btn-primary rounded-circle">{{"Explore all" | translate}} <i class="fas fa-arrow-right ml-2"></i></a>
+    </div>
+</div>
+<affiliate-links-panel *ngIf="isShowPanel" [siteId]="siteId" [campaignId]="campaignId" (onClose)="closePanel($event)"></affiliate-links-panel>

@@ -25,6 +25,7 @@ testem.log
 /typings
 .editorconfig
 package-lock.json
+yarn.lock
 /.angular
 
 # e2e

@@ -1,8 +1,8 @@
 <div class="max-mob-size m-auto h-100">
-    <div class="navbar flex-center-display">
+    <div class="max-mob-size m-auto navbar flex-center-display fixed-top bg-white border-bottom-line">
             <img src="assets/images/accesstrade_logo.png" class="img-fluid logo" alt="">
     </div>
-    <div class="bg-medium-light h-100 p-3">
+    <div class="bg-medium-light p-3 mt-4rem">
         <h5 class="pb-3">{{titlePage | translate}}</h5>
         <router-outlet (activate)='onActivate($event)'></router-outlet>
     </div>

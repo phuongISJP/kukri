@@ -1,32 +1,34 @@
-<section class="card p-3">
-    <div class="d-flex align-items-center py-2">
-        <label class="form-check-label">
-            <input class="ml-auto" type="radio" name="totalFollowers"
-                value="{{affiliateMarketingKnowledgeLevel.BEGINNER}}" (change)="changeLevel($event)" checked>
-            <span>{{'No, it is new to me'| translate}}</span>
-            <div class="check"></div>
-        </label>
-    </div>
-    <div class="d-flex align-items-center py-2">
-        <label class="form-check-label">
-            <input class="ml-auto" type="radio" name="totalFollowers"
-                value="{{affiliateMarketingKnowledgeLevel.AMATEUR}}" (change)="changeLevel($event)">
-            <span>{{'Yes, I know it'| translate}}</span>
-            <div class="check"></div>
-        </label>
-    </div>
-    <div class="d-flex align-items-center py-2">
-        <label class="form-check-label">
-            <input class="ml-auto" type="radio" name="totalFollowers"
-                value="{{affiliateMarketingKnowledgeLevel.EXPERIENCED}}" (change)="changeLevel($event)">
-            <span>{{'Yes, I am experienced in it'| translate}}</span>
-            <div class="check"></div>
-        </label>
-    </div>
-</section>
-<div class="fixed-bottom">
-    <div class="share-cont max-mob-size p-3 mx-auto">
-        <a (click)="submit()" class="btn btn-block btn-primary rounded-circle">{{"Next" |
-            translate}}</a>
+<div class="vh-100">
+    <section class="card p-3">
+        <div class="d-flex align-items-center py-2">
+            <label class="form-check-label">
+                <input class="ml-auto" type="radio" name="totalFollowers"
+                    value="{{affiliateMarketingKnowledgeLevel.BEGINNER}}" (change)="changeLevel($event)" checked>
+                <span>{{'No, it is new to me'| translate}}</span>
+                <div class="check"></div>
+            </label>
+        </div>
+        <div class="d-flex align-items-center py-2">
+            <label class="form-check-label">
+                <input class="ml-auto" type="radio" name="totalFollowers"
+                    value="{{affiliateMarketingKnowledgeLevel.AMATEUR}}" (change)="changeLevel($event)">
+                <span>{{'Yes, I know it'| translate}}</span>
+                <div class="check"></div>
+            </label>
+        </div>
+        <div class="d-flex align-items-center py-2">
+            <label class="form-check-label">
+                <input class="ml-auto" type="radio" name="totalFollowers"
+                    value="{{affiliateMarketingKnowledgeLevel.EXPERIENCED}}" (change)="changeLevel($event)">
+                <span>{{'Yes, I am experienced in it'| translate}}</span>
+                <div class="check"></div>
+            </label>
+        </div>
+    </section>
+    <div class="fixed-bottom">
+        <div class="share-cont max-mob-size p-3 mx-auto">
+            <a (click)="submit()" class="btn btn-block btn-primary rounded-circle">{{"Next" |
+                translate}}</a>
+        </div>
     </div>
 </div>
