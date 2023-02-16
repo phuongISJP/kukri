@@ -15,7 +15,7 @@
             <thead>
               <tr>
                 <th class="date-column text-left">{{"Date" | translate}}</th>
-                <th class="text-left">{{"Transaction ID" |
+                <th class="text-left">{{"Brand Name" |
                   translate}}</th>
                 <th class="reward-column text-right">{{"Reward" | translate}}</th>
               </tr>
@@ -23,7 +23,7 @@
             <tbody>
               <tr *ngFor="let rewardReport of rewardReports" (click)="moveToDetailPage(rewardReport)">
                 <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
-                <td class="flex-grow-1 text-left">{{rewardReport.transactionId}}</td>
+                <td class="flex-grow-1 text-left">{{rewardReport.brandName}}</td>
                 <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe">
                   {{rewardReport.reward | price:countryCode}}<br>{{rewardReport.status | lowercase}}
                 </td>

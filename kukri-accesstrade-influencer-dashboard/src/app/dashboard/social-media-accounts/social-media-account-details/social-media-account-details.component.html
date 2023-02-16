@@ -6,12 +6,12 @@
             <h5 class="w-100 ellipsis" [ngClass]="page === 'add' || page ==='edit' ? 'text-center' : ''">
                 {{titlePage | translate}}
             </h5>
-            <a *ngIf="page === 'details'" (click)="delete()" class="ml-auto mr-3"
+            <a *ngIf="page === 'details' && isShowDeleteButton" (click)="delete()" class="ml-auto mr-3"
                 style="color:#EF6507; font-family: 'Lato';"> {{ "Delete" | translate }}</a>
         </div>
     </div>
 </nav>
-<div class="container max-mob-size bg-medium-light pt-3 h-100" style="height: calc(100vh - 4rem)!important;">
+<div class="container max-mob-size bg-medium-light pt-3" style="height: calc(100vh - 4rem)!important;">
     <section class="card bg-white pd-15">
         <div>
             <div class="text-muted font-14">{{"Social Media Account Name" | translate}}</div>

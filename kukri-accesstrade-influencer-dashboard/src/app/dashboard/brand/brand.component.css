@@ -30,3 +30,7 @@
 .dropdown-menu .inner::-webkit-scrollbar-track-piece {
     background-color: #e2e2e2 !important;
 }
+
+.right-content a {
+    font-family: 'Lato-regular', sans-serif;
+}

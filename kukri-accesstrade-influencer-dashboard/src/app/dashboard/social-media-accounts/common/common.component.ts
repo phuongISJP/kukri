@@ -10,7 +10,8 @@ import {
   siteTypes,
   SOCIAL_MEDIA_TYPE_URL,
   TotalFollowerLevel,
-  totalFollowerLevels
+  totalFollowerLevels,
+  validParternUrl
 } from 'src/app/shared';
 import { Location } from '@angular/common';
 import { socialMediaType } from 'src/app/shared';
@@ -32,6 +33,7 @@ export class CommonComponent implements OnInit {
   isChangedTotalFollowers: boolean = false;
   titlePage: string;
   @Input() isOnboardingQuestion = false;
+  validParternUrl = validParternUrl;
 
   constructor(protected siteService: SiteService,
     protected router: Router,

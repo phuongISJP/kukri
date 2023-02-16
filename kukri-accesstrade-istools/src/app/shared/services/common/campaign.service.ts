@@ -138,11 +138,17 @@ export class CampaignService {
      *          the given state
      * @param callToActionButtonName
      *          the given call-to-action button name
+     * @param format
+     *          campaign description format
+     * @param campaignDescription
+     *          description of campaign
      * @returns the number of updated count
      */
-    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number, callToActionButtonName: string ) : Observable<any> {
+    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number, callToActionButtonName: string,
+            format: string, campaignDescription: string ) : Observable<any> {
         return this.apiService.putDataAndExtractResult( updateInfluencersIntegrationSettingPath, 
-                { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName} );
+                { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName,
+                    format: format, campaignDescription: campaignDescription } );
     }
 
     /**
