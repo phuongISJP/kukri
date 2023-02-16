@@ -199,15 +199,15 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isLoading = true;
             this.conversionCampaignSummaries.forEach(conversion => conversion.expanded = false);
             campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
-        } else {
-            campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
-        }
-        this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
+            this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
                     this.conditions, this.zoneId, campaignConversionSummary.campaignId,
                     campaignConversionSummary.customerType).subscribe((conversionReportDetails: ConversionReport[]) => {
             campaignConversionSummary.conversionReports = conversionReportDetails;
             this.isLoading = false;
-        })
+            })
+        } else {
+            campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
+        }
     }
 
     exportConversionReportDataToCSV() {
