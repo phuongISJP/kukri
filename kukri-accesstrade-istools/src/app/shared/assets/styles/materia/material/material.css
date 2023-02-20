@@ -1,6 +1,13 @@
 /** General Styles
 ====================
 */
+:root {
+  --color-success: #4AAB4E;
+  --color-warning: #F9A825;
+  --color-danger: #E74C3C;
+  --color-disabled: #e0e0e0;
+}
+
 [tabindex='-1']:focus {
   outline: none;
 }
@@ -717,4 +724,67 @@ button.md-no-style {
   -webkit-transform: translate(0, 0);
   -ms-transform: translate(0, 0);
   opacity: .8;
+}
+
+.md-input-container.md-float-label .md-input:focus + label {
+  font-size: 11px;
+  transform: translate(0, 0);
+  -webkit-transform: translate(0, 0);
+  -ms-transform: translate(0, 0);
+  opacity: .8;
+}
+.mat-fab.mat-primary, .mat-flat-button.mat-primary, .mat-mini-fab.mat-primary, .mat-raised-button.mat-primary,
+.mat-radio-button.mat-accent .mat-radio-inner-circle,
+.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
+.mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
+  background-color: var(--color-success);
+}
+
+.mat-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border-color: var(--color-success);
+}
+
+.mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element, .mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element {
+  background: var(--color-success);
+}
+
+.mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element, .mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element {
+  background: var(--color-success);
+}
+
+.mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+  background-color: var(--color-success);
+}
+
+button.mat-flat-button.mat-button-base.mat-primary {
+  background-color: var(--color-success);
+}
+
+button.mat-flat-button.mat-button-base.mat-primary[disabled] {
+  background-color: var(--color-disabled);
+}
+.alert-danger.response-fail span,
+.alert-danger.tax-alert span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.mat-simple-snackbar {
+  flex-direction: column;
+}
+
+.mat-dialog-container {
+  padding: 15px !important;
+}
+
+.mat-dialog-container h3 {
+  margin: 0 !important;
+}
+
+label.mat-checkbox-layout, label.mat-radio-label {
+  margin-right: 8px;
+  font-weight: normal;
 }

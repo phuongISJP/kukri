@@ -1,0 +1,29 @@
+{
+  "bonusType": "Conversion",
+  "campaignId": 123,
+  "siteIds": [1, 2, 3],
+  "fromDate": "2022-01-01",
+  "toDate": "2022-01-31",
+  "paymentBy": "AT",
+  "bonusOn": "Publisher Reward (Approved)",
+  "budgetCap": 1000,
+  "calculationType": "FIXED",
+  "settings": [
+    {
+      "greaterThanEqual": 10,
+      "lessThan": 20,
+      "publisherBonus": 2,
+      "atBonus": 3,
+      "merchantAgentBonus": 1,
+      "publisherAgentBonus": 1
+    },
+    {
+      "greaterThanEqual": 20,
+      "lessThan": 30,
+      "publisherBonus": 5,
+      "atBonus": 6,
+      "merchantAgentBonus": 2,
+      "publisherAgentBonus": 3
+    }
+  ]
+}

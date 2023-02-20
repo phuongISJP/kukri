@@ -628,3 +628,24 @@ input.disabled-input[disabled] {
 .ui-checkbox label.ui-checkbox-inline{
   margin-bottom: 8px;
 }
+
+.dialog-header {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e5e5e5;
+    padding-bottom: 0.5em;
+}
+
+.dialog-header .close-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: #ea1c0d;
+}
+
+.dialog-header i.close-btn.ionicons.ion-android-close {
+    font-size: 18px!important;
+}
