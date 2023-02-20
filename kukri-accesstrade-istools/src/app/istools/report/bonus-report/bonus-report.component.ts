@@ -1,6 +1,5 @@
-import {Component} from '@angular/core';
+import {Component, ViewChild} from '@angular/core';
 import {FormBuilder, FormControl, FormGroup} from '@angular/forms';
-import {MatCheckboxChange} from '@angular/material';
 
 import {MatDialog} from '@angular/material/dialog';
 import {
@@ -28,15 +27,16 @@ import {
     MerchantAccountService,
     MomentService,
     periodBase,
+    Permissions,
     PermissionService,
     PublisherAccountService,
     PublisherAgencyService,
     ReportService,
     SharedFunctions,
-    SiteService,
-    Permissions
+    SiteService
 } from '../../../shared';
 import {DateBasedReportComponent} from '../date-based-report.component';
+import {BonusTableComponent} from "./bonus-table/bonus-table.component";
 
 @Component({
     selector: 'at-bonus-report',
@@ -44,6 +44,10 @@ import {DateBasedReportComponent} from '../date-based-report.component';
     styleUrls: ['./bonus-report.component.scss']
 })
 export class BonusReportComponent extends DateBasedReportComponent<BonusReportItem, BonusReportConditions> {
+    @ViewChild('bonusTable1', {static: false}) bonusTable1: BonusTableComponent;
+    @ViewChild('bonusTable2', {static: false}) bonusTable2: BonusTableComponent;
+    @ViewChild('bonusTable3', {static: false}) bonusTable3: BonusTableComponent;
+    @ViewChild('bonusTable4', {static: false}) bonusTable4: BonusTableComponent;
     isFixedBonus: boolean = false;
     isConversionBonus: boolean = false;
     isAllBonusType: boolean = true;
@@ -132,15 +136,14 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
 
     ngOnInit() {
         this.isLoading = true;
-        this.permissionService.hasPermission( Permissions.viewBonusReport ).subscribe(
+        this.permissionService.hasPermission(Permissions.viewBonusReport).subscribe(
             hasPermission => {
-                if ( hasPermission ) {
+                if (hasPermission) {
                     this.hasPermission = hasPermission;
                     this.initConditions();
-                    this.initDateRangePicker( this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays );
+                    this.initDateRangePicker(this.getConditions().fromDate, this.getConditions().toDate, dailyReportMaxDays);
                     this.getActiveCountriesAndSetDefaultSelectedCountryCode();
-                }
-                else {
+                } else {
                     this.isLoading = false;
                 }
             },
@@ -151,10 +154,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         );
     }
 
-    toggleBonusStatus(item, event: MatCheckboxChange): void {
-        item.value = event.checked;
-    };
-
     showFilterStatuses(): void {
         this.bonusProps.showFilterStatus = this.showFilterStatus;
     }
@@ -163,7 +162,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
         this.conditions.countryCode = this.selectedCountryCode;
         this.conditions.selectedCountryCode = this.selectedCountryCode;
         this.conditions.selectedBonusType = this.searchBonusConfig.value.bonusType;
-        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform(this.selectedStatuses);
+        this.conditions.selectedStatuses = this.checkboxFilterPipe.transform(this.searchBonusConfig.value.selectedStatuses);
         this.conditions.selectedPeriodBase = this.searchBonusConfig.value.periodBase;
         this.conditions.siteIds = this.searchBonusConfig.value.siteIds;
         this.conditions.campaignIds = this.searchBonusConfig.value.campaignId;
@@ -180,6 +179,7 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     handleSearch(): void {
+        this.isLoading = true;
         if (this.searchBonusConfig.valid) {
             this.prepareReportConditions();
             this.isConversionBonus = this.conditions.selectedBonusType === bonusType.conversion;
@@ -222,7 +222,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getFixedBonusReport(conditions: BonusReportConditions): void {
-        this.isLoading = true;
         this.zoneId = this.findZoneId();
         this.reportService.getBonusReport(conditions, this.zoneId).subscribe((response: BonusReportResponse) => {
                 this.fixedBonusItems = response.reports;
@@ -236,7 +235,6 @@ export class BonusReportComponent extends DateBasedReportComponent<BonusReportIt
     }
 
     getConversionBonusReport(conditions: BonusReportConditions): void {
-        this.isLoading = true;
         this.reportService.getBonusReport(conditions, this.findZoneId()).subscribe((response: BonusReportResponse) => {
                 this.conversionBonusItems = response.reports;
                 this.conversionBonusTotalCount = response.totalCount;
