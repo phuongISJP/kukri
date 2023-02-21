@@ -8,6 +8,8 @@
   "bonusOn": "Publisher Reward (Approved)",
   "budgetCap": 1000,
   "calculationType": "FIXED",
+  "bonusSettingId": 1,
+  "campaignName": "Campaign 1",
   "settings": [
     {
       "greaterThanEqual": 10,

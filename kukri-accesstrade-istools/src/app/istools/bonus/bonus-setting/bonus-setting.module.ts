@@ -4,7 +4,7 @@ import {TranslateModule} from "@ngx-translate/core";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {MatInputModule} from "@angular/material/input";
 import {
-    DateRangePickerModule,
+    DateRangePickerModule, LoaderModule,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PaginationModule
@@ -19,6 +19,7 @@ import {AddBonusSettingDetailsComponent} from "./add-bonus-setting-details/add-b
 import {MatDialogModule} from "@angular/material/dialog";
 import {MatIconModule} from "@angular/material/icon";
 import {AmountSettingComponent} from "./amount-setting/amount-setting.component";
+import {NgxLoadingModule} from "ngx-loading";
 
 @NgModule({
     imports: [
@@ -36,6 +37,8 @@ import {AmountSettingComponent} from "./amount-setting/amount-setting.component"
         PaginationModule,
         MatDialogModule,
         MatIconModule,
+        LoaderModule,
+        NgxLoadingModule,
     ],
     providers: [],
     entryComponents: [BonusDetailsComponent, AddBonusSettingDetailsComponent, CreateBonusSettingComponent],

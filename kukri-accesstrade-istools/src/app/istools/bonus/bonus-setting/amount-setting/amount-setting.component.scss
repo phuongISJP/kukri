@@ -22,3 +22,8 @@ td {
 th {
   background-color: #f2f2f2;
 }
+
+.disable {
+    pointer-events: none;
+    opacity: 0.5;
+}

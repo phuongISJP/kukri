@@ -14,4 +14,11 @@ export class BonusService {
         catchError(err => err)
     )
   }
+
+  getBonusSettingDetails(campaignId : number): Observable<any> {
+    return this.http.get('assets/mock-data/mockBonusSettingDetails.json').pipe(
+        map( response => response),
+        catchError(err => err)
+    )
+  }
 }

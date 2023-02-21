@@ -1,5 +1,6 @@
-import {Component, EventEmitter, Output} from "@angular/core";
-import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@angular/forms";
+import {Component, EventEmitter, Input, Output} from "@angular/core";
+import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {BonusSettingDetails} from "../../../../shared";
 
 @Component({
     selector: 'at-amount-setting',
@@ -8,42 +9,49 @@ import {AbstractControl, FormArray, FormBuilder, FormGroup, Validators} from "@a
 })
 
 export class AmountSettingComponent {
-    @Output() bonusSettingData = new EventEmitter<any>();
+    @Input() maxItems = 5;
+    @Input() bonusSettingId: number = 1;
+    @Input() bonusSettingDetails: BonusSettingDetails;
+    @Output() settingConfig = new EventEmitter<any>();
     bonusesForm: FormGroup;
     displayColumns = ['Amount Greater Than or Equal To', 'Amount Less Than', 'Publisher Bonus', 'AT Bonus', 'Merchant Agent Bonus', 'Publisher Agent Bonus', 'Actions']
     formControlNames = ['amountGreaterThanEqual', 'amountLessThan', 'publisherBonus', 'atBonus', 'merchantAgentBonus', 'publisherAgentBonus']
-    maxItems = 6;
     tempValues = [];
 
-    constructor(private fb: FormBuilder) {
+    constructor(
+        private fb: FormBuilder,
+    ) {
         this.initForm()
     }
 
     ngOnInit() {
-
+//append bonusSettingDetails to form
+        console.log('this.bonusSettingDetails', this.bonusSettingDetails)
+        if (this.bonusSettingDetails) this.addAmountLevel()
     }
 
-    get bonusesArray() {
-        return this.bonusesForm.get('bonusesArray') as FormArray;
+    get amountLevels() {
+        return this.bonusesForm.get('amountLevels') as FormArray;
     }
+
 
     initForm() {
         this.bonusesForm = this.fb.group({
-            bonusesArray: this.fb.array([
+            amountLevels: this.fb.array([
                 this.fb.group({
-                    amountGreaterThanEqual: ['', Validators.required],
-                    amountLessThan: [''],
-                    publisherBonus: ['', Validators.required],
-                    atBonus: ['', Validators.required],
-                    merchantAgentBonus: ['', Validators.required],
-                    publisherAgentBonus: ['', Validators.required]
+                    amountGreaterThanEqual: new FormControl(0, [Validators.required]),
+                    amountLessThan: new FormControl(0),
+                    publisherBonus: new FormControl(0, [Validators.required]),
+                    atBonus: new FormControl(0, [Validators.required]),
+                    merchantAgentBonus: new FormControl(0, [Validators.required]),
+                    publisherAgentBonus: new FormControl(0, [Validators.required]),
                 })
             ])
-        }, {validator: this.amountGreaterThanEqual.bind(this, this.bonusesForm)});
+        });
     }
 
     isValid(): boolean {
-        const currentControl = this.bonusesArray.controls[this.bonusesArray.length - 1];
+        const currentControl = this.amountLevels.controls[this.amountLevels.length - 1];
         const currentValues = currentControl.value;
         for (const key in currentValues) {
             if (currentValues.hasOwnProperty(key) && !currentValues[key]) {
@@ -55,34 +63,34 @@ export class AmountSettingComponent {
 
     addControl() {
         const isValid = this.isValid();
-        if (isValid && this.bonusesArray.length < this.maxItems) {
+        if (isValid && this.amountLevels.length <= this.maxItems) {
             const control = this.fb.group({
-                amountGreaterThanEqual: ['', Validators.required],
-                amountLessThan: [''],
-                publisherBonus: ['', Validators.required],
-                atBonus: ['', Validators.required],
-                merchantAgentBonus: ['', Validators.required],
-                publisherAgentBonus: ['', Validators.required]
+                amountGreaterThanEqual: new FormControl(0, [Validators.required]),
+                amountLessThan: new FormControl(0),
+                publisherBonus: new FormControl(0, [Validators.required]),
+                atBonus: new FormControl(0, [Validators.required]),
+                merchantAgentBonus: new FormControl(0, [Validators.required]),
+                publisherAgentBonus: new FormControl(0, [Validators.required])
             });
-            //assign value to tempValues if it is not empty
-            if (this.bonusesArray.length > 0) {
-                this.tempValues.push(this.bonusesArray.controls[this.bonusesArray.length - 1].value);
-                this.bonusSettingData.emit(this.tempValues);
+            if (this.amountLevels.length > 0) {
+                this.amountLevels.controls[this.amountLevels.length - 1].markAsPristine();
+                this.tempValues.push(this.amountLevels.controls[this.amountLevels.length - 1].value);
+                this.settingConfig.emit(this.tempValues);
             }
-            this.bonusSettingData.emit(this.tempValues);
-            this.bonusesArray.push(control);
+            this.settingConfig.emit(this.tempValues);
+            this.amountLevels.push(control);
         }
 
     }
 
     removeControl(index) {
-        this.bonusesArray.removeAt(index);
+        this.amountLevels.removeAt(index);
         this.tempValues.splice(index, 1);
-        this.bonusSettingData.emit(this.tempValues);
+        this.settingConfig.emit(this.tempValues);
     }
 
     onTab(event, index) {
-        if (event.keyCode === 9 && index === this.bonusesArray.length - 1) {
+        if (event.keyCode === 9 && index === this.amountLevels.length - 1) {
             this.addControl();
         }
     }
@@ -90,13 +98,12 @@ export class AmountSettingComponent {
     submitForm() {
 
         if (this.bonusesForm.valid) {
-            console.log(this.bonusesForm.value)
+            console.log('this.bonusesForm.value', this.bonusesForm.value)
         } else {
             console.log('Vui lòng nhập đầy đủ thông tin')
         }
         this.addControl();
     }
-
 
 
     amountGreaterThanEqual(control: AbstractControl): { [key: string]: any } | null {
@@ -109,6 +116,49 @@ export class AmountSettingComponent {
             return null;
         } else {
             return null;
+        }
+    }
+
+    onInputChange($event: Event, index: number) {
+        const formGroup = this.amountLevels.at(index);
+        formGroup.markAsDirty();
+    }
+
+    confirmChange(index: number) {
+        const formGroup = this.amountLevels.at(index);
+        const isValid = formGroup.valid;
+        if (isValid) {
+            this.tempValues[index] = this.amountLevels.controls[index].value;
+            console.log('new', this.tempValues[index])
+            this.settingConfig.emit(this.tempValues)
+            formGroup.markAsPristine();
+        } else {
+            console.log('Vui lòng nhập đầy đủ thông tin')
+        }
+    }
+
+    cancelChange(index: number) {
+        const formGroup = this.amountLevels.at(index);
+        this.amountLevels.controls[index].patchValue(this.tempValues[index]);
+        formGroup.markAsPristine();
+    }
+
+    private addAmountLevel() {
+        if (this.bonusSettingDetails.settings.length > 0) {
+            this.amountLevels.removeAt(0)
+            this.bonusSettingDetails.settings.forEach((item, index) => {
+                this.amountLevels.push(this.fb.group({
+                    amountGreaterThanEqual: new FormControl(item.greaterThanEqual, [Validators.required]),
+                    amountLessThan: new FormControl(item.lessThan),
+                    publisherBonus: new FormControl(item.publisherBonus, [Validators.required]),
+                    atBonus: new FormControl(item.atBonus, [Validators.required]),
+                    merchantAgentBonus: new FormControl(item.merchantAgentBonus, [Validators.required]),
+                    publisherAgentBonus: new FormControl(item.publisherAgentBonus, [Validators.required]),
+                }));
+            });
+            this.addControl();
+            this.tempValues = this.bonusSettingDetails.settings;
+            this.settingConfig.emit(this.tempValues);
         }
     }
 }

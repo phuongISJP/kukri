@@ -1,11 +1,75 @@
+<form [formGroup]="createBonusSettingForm" class="form-horizontal ng-pristine ng-valid ">
 <div class="dialog-header">
     <h3>Create Bonus Setting</h3>
     <i class="close-btn ionicons ion-android-close" (click)="closePopup()"></i>
 </div>
 <div class="dialog-container">
 
+        <div class="row">
+            <div class="form-group">
+                <label class="col-md-1 control-label">{{"Period" | translate}}</label>
+
+                <label class="col-md-1 control-label">{{"Status" | translate}}</label>
+<!--                <div class="col-md-3 ng-valid ng-dirty ng-valid-parse check-box-style text-left">-->
+<!--                    <mat-checkbox-->
+<!--                            class="bonus-checkbox"-->
+<!--                            formControlName="statuses"-->
+<!--                            *ngFor="let item of statuses"-->
+<!--                            [name]="item.value"-->
+<!--                            (change)="handleCheck($event)"-->
+<!--                    > {{item.name | translate}}-->
+<!--                    </mat-checkbox>-->
+<!--                </div>-->
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <label class="col-md-1 control-label">{{"Bonus Type" | translate}}</label>
+                <div class="col-md-3 ng-valid ng-dirty ng-valid-parse text-left">
+                    <mat-radio-group
+                            formControlName="bonus_type">
+                        <mat-radio-button class="bonus-radio-button"
+                                          *ngFor="let bonusType of bonusTypes"
+                                          [value]="bonusType.value">
+                            {{bonusType.name | translate}}
+                        </mat-radio-button>
+                    </mat-radio-group>
+                </div>
+                <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
+                <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator formControlName="campaign_ids"
+                                      [placeholder]="'Campaign ID' | translate"
+                                      class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"></textarea>
+
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group">
+                <label class="col-md-1 control-label">{{"Site IDs" | translate}}</label>
+                <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <textarea multilineNumberValidator name="siteIds"
+                                  class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"
+                                  [placeholder]="'Site IDs'| translate" formControlName="site_ids"></textarea>
+
+                </div>
+                <label class="col-md-1 control-label">{{"Bonus Setting ID" | translate}}</label>
+                <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator formControlName="bonus_setting_ids"
+                                      [placeholder]="'Bonus Setting ID' | translate"
+                                      class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"></textarea>
+
+                </div>
+            </div>
+        </div>
+
+
+    <at-amount-setting
+            (settingConfig)="getSettingConfig($event)">
+    </at-amount-setting>
 </div>
 <div class="dialog-footer flex justify-content-end">
     <button class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
     <button class="btn btn-success">Save</button>
 </div>
+</form>

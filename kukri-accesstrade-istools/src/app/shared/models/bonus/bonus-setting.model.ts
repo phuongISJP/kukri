@@ -23,3 +23,29 @@ export class BonusSettingData {
     ) {
     }
 }
+
+export interface BonusSettingDetails  {
+    bonusType: string;
+    campaignId: number;
+    siteIds?: (number)[] | null;
+    fromDate: string;
+    toDate: string;
+    paymentBy: string;
+    bonusOn: string;
+    budgetCap: number;
+    calculationType: string;
+    campaignName?: string | null;
+    rewardTargetTo?: string | null;
+    rewardTargetFrom?: string | null;
+    durationType?: string | null;
+    bonusSettingId?: number | null;
+    settings?: (Settings)[] | null;
+}
+export interface Settings {
+    greaterThanEqual: number;
+    lessThan: number;
+    publisherBonus: number;
+    atBonus: number;
+    merchantAgentBonus: number;
+    publisherAgentBonus: number;
+}
