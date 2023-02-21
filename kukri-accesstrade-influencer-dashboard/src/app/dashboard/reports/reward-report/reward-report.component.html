@@ -55,7 +55,7 @@
             <tbody>
             <tr *ngFor="let rewardReport of rewardReports" (click)="moveToDetailPage(rewardReport)">
               <td class="date-column text-left">{{rewardReport.conversionTime | monthDayFormat : zoneId}}</td>
-              <td class="text-left">{{rewardReport.brandName}}</td>
+              <td class="text-left">{{rewardReport.brandName | truncatePipe : 32}}</td>
               <td class="reward-column text-right" [ngClass]="rewardReport.status | rewardColorPipe" >
                 {{rewardReport.reward | price:countryCode}}<br>{{rewardReport.status | lowercase}}
               </td>
