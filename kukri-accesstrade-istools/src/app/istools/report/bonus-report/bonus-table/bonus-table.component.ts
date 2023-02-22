@@ -93,8 +93,6 @@ export class BonusTableComponent implements OnChanges, OnInit {
             let dataByStatus = this.bonusItems;
             if (this.selectedStatusLabels && this.selectedStatusLabels.length > 0) {
                 dataByStatus = this.bonusItems.filter(item => this.selectedStatusLabels.indexOf(item.status) >= 0);
-            } else {
-                dataByStatus = [];
             }
             this.totalItems = dataByStatus.length;
             this.currentPageData = dataByStatus;
@@ -146,16 +144,18 @@ export class BonusTableComponent implements OnChanges, OnInit {
     };
 
     pageChanged(event: any): void {
-        this.conditions = this.bonusProps.getConditions();
-        this.conditions.page = event.currentPage;
-        this.conditions.limit = this.currentPageSize;
-        event.itemsPerPage = this.currentPageSize;
-        this.setPage(event.currentPage);
-        this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
-        this.toItem = this.fromItem + event.itemsPerPage - 1;
-        this.setToItem();
-        this.resetSelectedItems();
-        this.updateData.emit(this.conditions);
+        if ( this.currentPage != event.currentPage ) {
+            this.conditions = this.bonusProps.getConditions();
+            this.conditions.page = event.currentPage;
+            this.conditions.limit = this.currentPageSize;
+            event.itemsPerPage = this.currentPageSize;
+            this.setPage(event.currentPage);
+            this.fromItem = (event.currentPage - 1) * event.itemsPerPage + 1;
+            this.toItem = this.fromItem + event.itemsPerPage - 1;
+            this.setToItem();
+            this.resetSelectedItems();
+            this.updateData.emit(this.conditions);
+        }
     };
 
     pageSizesChanged(event: MatSelectChange) {
