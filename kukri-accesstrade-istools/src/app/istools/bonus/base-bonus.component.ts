@@ -25,6 +25,7 @@ export class BaseBonusComponent<C> {
     emailCheckPopupConfiguration = new PopupConfiguration();
     totalItems: number = 0;
     currentPageSize: number = 0;
+    message: string = '';
 
     constructor(
         protected bonusService: BonusService,
@@ -37,6 +38,28 @@ export class BaseBonusComponent<C> {
         protected dateRangePickerService: DateRangePickerService,
     ) {
     }
+
+    bonusTypes: any[] = [
+        {name: "Conversion", value: 'CONVERSION'},
+        {name: "Fixed", value: 'FIXED'},
+    ];
+
+    paymentBy: any[] = [
+        {name: "AT", value: 'AT'},
+        {name: "Merchant", value: 'MERCHANT'},
+    ];
+
+    calculateTypes: any[] = [
+        {name: "Fixed", value: 'FIXED'},
+        {name: "Percentage", value: 'PERCENTAGE'},
+    ];
+
+    bonusOns: any[] = [
+        'Publisher Reward (Approved)',
+        'Conversion Count (Approved)',
+        '(GMV)Total transaction amount',
+        'Multiple conversion Publisher Reward (Approved)'
+    ];
 
     ngOnInit() {
     }

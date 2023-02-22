@@ -21,4 +21,11 @@ export class BonusService {
         catchError(err => err)
     )
   }
+
+  getSiteIds(): Observable<any> {
+    return this.http.get('assets/mock-data/siteIds.json').pipe(
+        map( response => response),
+        catchError(err => err)
+    )
+  }
 }

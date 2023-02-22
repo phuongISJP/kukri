@@ -49,3 +49,8 @@ export interface Settings {
     merchantAgentBonus: number;
     publisherAgentBonus: number;
 }
+
+export class CreateBonusSettingConditions {
+    rewardTargetMonthFrom: string;
+    rewardTargetMonthTo: string;
+}

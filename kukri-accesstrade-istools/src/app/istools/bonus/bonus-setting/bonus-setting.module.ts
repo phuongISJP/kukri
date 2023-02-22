@@ -4,7 +4,9 @@ import {TranslateModule} from "@ngx-translate/core";
 import {FormsModule, ReactiveFormsModule} from "@angular/forms";
 import {MatInputModule} from "@angular/material/input";
 import {
-    DateRangePickerModule, LoaderModule,
+    DateRangePickerModule,
+    LoaderModule,
+    MultilineNumberValidatorDirective,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
     PaginationModule
@@ -19,7 +21,11 @@ import {AddBonusSettingDetailsComponent} from "./add-bonus-setting-details/add-b
 import {MatDialogModule} from "@angular/material/dialog";
 import {MatIconModule} from "@angular/material/icon";
 import {AmountSettingComponent} from "./amount-setting/amount-setting.component";
-import {NgxLoadingModule} from "ngx-loading";
+import {MatSelectModule} from "@angular/material/select";
+import {MatListModule} from "@angular/material/list";
+import {AlertModule} from "../../../shared/modules/alert.module";
+import {RouterModule} from "@angular/router";
+import {SiteIdsComponent} from "./site-ids/site-ids.component";
 
 @NgModule({
     imports: [
@@ -38,11 +44,14 @@ import {NgxLoadingModule} from "ngx-loading";
         MatDialogModule,
         MatIconModule,
         LoaderModule,
-        NgxLoadingModule,
+        MatSelectModule,
+        MatListModule,
+        AlertModule,
+        RouterModule,
     ],
-    providers: [],
+    providers: [MultilineNumberValidatorDirective],
     entryComponents: [BonusDetailsComponent, AddBonusSettingDetailsComponent, CreateBonusSettingComponent],
-    declarations: [BonusSettingComponent, CreateBonusSettingComponent, BonusDetailsComponent, AddBonusSettingDetailsComponent, AmountSettingComponent],
+    declarations: [BonusSettingComponent, CreateBonusSettingComponent, BonusDetailsComponent, AddBonusSettingDetailsComponent, AmountSettingComponent, SiteIdsComponent],
     exports: [BonusSettingComponent],
 })
 export class BonusSettingModule {

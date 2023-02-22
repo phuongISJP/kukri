@@ -15,7 +15,7 @@ export class AmountSettingComponent {
     @Output() settingConfig = new EventEmitter<any>();
     bonusesForm: FormGroup;
     displayColumns = ['Amount Greater Than or Equal To', 'Amount Less Than', 'Publisher Bonus', 'AT Bonus', 'Merchant Agent Bonus', 'Publisher Agent Bonus', 'Actions']
-    formControlNames = ['amountGreaterThanEqual', 'amountLessThan', 'publisherBonus', 'atBonus', 'merchantAgentBonus', 'publisherAgentBonus']
+    formControlNames = ['greaterThanEqual', 'lessThan', 'publisherBonus', 'atBonus', 'merchantAgentBonus', 'publisherAgentBonus']
     tempValues = [];
 
     constructor(
@@ -25,8 +25,6 @@ export class AmountSettingComponent {
     }
 
     ngOnInit() {
-//append bonusSettingDetails to form
-        console.log('this.bonusSettingDetails', this.bonusSettingDetails)
         if (this.bonusSettingDetails) this.addAmountLevel()
     }
 
@@ -39,8 +37,8 @@ export class AmountSettingComponent {
         this.bonusesForm = this.fb.group({
             amountLevels: this.fb.array([
                 this.fb.group({
-                    amountGreaterThanEqual: new FormControl(0, [Validators.required]),
-                    amountLessThan: new FormControl(0),
+                    greaterThanEqual: new FormControl(0, [Validators.required]),
+                    lessThan: new FormControl(''),
                     publisherBonus: new FormControl(0, [Validators.required]),
                     atBonus: new FormControl(0, [Validators.required]),
                     merchantAgentBonus: new FormControl(0, [Validators.required]),
@@ -54,7 +52,7 @@ export class AmountSettingComponent {
         const currentControl = this.amountLevels.controls[this.amountLevels.length - 1];
         const currentValues = currentControl.value;
         for (const key in currentValues) {
-            if (currentValues.hasOwnProperty(key) && !currentValues[key]) {
+            if (currentValues.hasOwnProperty(key) && key !== 'lessThan' && (currentValues[key] === null || currentValues[key] === undefined || currentValues[key] === '')) {
                 return false;
             }
         }
@@ -65,8 +63,8 @@ export class AmountSettingComponent {
         const isValid = this.isValid();
         if (isValid && this.amountLevels.length <= this.maxItems) {
             const control = this.fb.group({
-                amountGreaterThanEqual: new FormControl(0, [Validators.required]),
-                amountLessThan: new FormControl(0),
+                greaterThanEqual: new FormControl(0, [Validators.required]),
+                lessThan: new FormControl(''),
                 publisherBonus: new FormControl(0, [Validators.required]),
                 atBonus: new FormControl(0, [Validators.required]),
                 merchantAgentBonus: new FormControl(0, [Validators.required]),
@@ -80,7 +78,6 @@ export class AmountSettingComponent {
             this.settingConfig.emit(this.tempValues);
             this.amountLevels.push(control);
         }
-
     }
 
     removeControl(index) {
@@ -96,19 +93,16 @@ export class AmountSettingComponent {
     }
 
     submitForm() {
-
         if (this.bonusesForm.valid) {
-            console.log('this.bonusesForm.value', this.bonusesForm.value)
-        } else {
-            console.log('Vui lòng nhập đầy đủ thông tin')
+            this.amountLevels.controls[this.amountLevels.length - 1].markAsPristine();
+            this.addControl();
         }
-        this.addControl();
     }
 
 
-    amountGreaterThanEqual(control: AbstractControl): { [key: string]: any } | null {
+    greaterThanEqual(control: AbstractControl): { [key: string]: any } | null {
         if (control instanceof FormGroup) {
-            const amountGreaterThanEqual = control.get('amountGreaterThanEqual').value;
+            const amountGreaterThanEqual = control.get('greaterThanEqual').value;
             const amountLessThan = control.get('amountLessThan').value;
             if (amountLessThan && amountLessThan <= amountGreaterThanEqual) {
                 return {'invalidAmounts': true};
@@ -129,11 +123,10 @@ export class AmountSettingComponent {
         const isValid = formGroup.valid;
         if (isValid) {
             this.tempValues[index] = this.amountLevels.controls[index].value;
-            console.log('new', this.tempValues[index])
             this.settingConfig.emit(this.tempValues)
             formGroup.markAsPristine();
         } else {
-            console.log('Vui lòng nhập đầy đủ thông tin')
+            return;
         }
     }
 
@@ -148,8 +141,8 @@ export class AmountSettingComponent {
             this.amountLevels.removeAt(0)
             this.bonusSettingDetails.settings.forEach((item, index) => {
                 this.amountLevels.push(this.fb.group({
-                    amountGreaterThanEqual: new FormControl(item.greaterThanEqual, [Validators.required]),
-                    amountLessThan: new FormControl(item.lessThan),
+                    greaterThanEqual: new FormControl(item.greaterThanEqual, [Validators.required]),
+                    lessThan: new FormControl(item.lessThan),
                     publisherBonus: new FormControl(item.publisherBonus, [Validators.required]),
                     atBonus: new FormControl(item.atBonus, [Validators.required]),
                     merchantAgentBonus: new FormControl(item.merchantAgentBonus, [Validators.required]),

@@ -1,0 +1,46 @@
+<div class="col-md-12 ">
+    <div class="panel background col-md-8 ">
+        <div class="panel-heading flex justify-content-between align-items-center">
+            <h4 class="left">Lazada Big Sale Promotion 11.11</h4>
+        </div>
+        <hr>
+        <div class="row pd20 flex flex-wrap justify-content-start align-items-center">
+            <h4 class="col-md-6 text-left">Site ID</h4>
+            <div class="col-md-6 flex justify-content-end">
+                <div class="contain w60">
+                    <mat-form-field>
+                        <mat-label>Search</mat-label>
+                        <i style="color: #363638C0" matPrefix class="mr5 fa fa-search"></i>
+                        <input matInput placeholder="Input ID" class="search-input" [(ngModel)]="value">
+                        <button *ngIf="value" matSuffix mat-icon-button aria-label="Clear" (click)="value=''">
+                            <i style="color: #CC181E" matPrefix class="ion ion-android-close"></i>
+                        </button>
+                    </mat-form-field>
+                </div>
+            </div>
+        </div>
+        <hr>
+        <div class="table-responsive pd20">
+            <table>
+                <tr *ngFor="let item of idsData" style="border-bottom: 1px solid #eee; height:32px">
+                    <ng-container *ngFor="let i of [0, 1, 2, 3, 4]">
+                        <td style="padding: 5px; width: 200px" class="text-left">{{item[i]}}</td>
+                    </ng-container>
+                </tr>
+            </table>
+        </div>
+        <div class="pagination-group pd20">
+            <div class="total-entries-text">Showing 1 to 100
+                of 1000 entries
+            </div>
+            <div>
+                <ng-pagination [totalItems]="1000"
+                               [maxSize]="10"
+                               (pageChanged)="pageChanged($event)"
+                               first-text="{{'First' | translate}}"
+                               last-text="{{'Last' | translate}}">
+                </ng-pagination>
+            </div>
+        </div>
+    </div>
+</div>

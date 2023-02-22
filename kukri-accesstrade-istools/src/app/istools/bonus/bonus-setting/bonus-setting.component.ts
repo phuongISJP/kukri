@@ -17,6 +17,7 @@ import {MatCheckboxChange} from "@angular/material/checkbox";
 import {MatDialog} from "@angular/material/dialog";
 import {AddBonusSettingDetailsComponent} from "./add-bonus-setting-details/add-bonus-setting-details.component";
 import {CreateBonusSettingComponent} from "./create/create-bonus-setting.component";
+import {BonusDetailsComponent} from "./bonus-details/bonus-details.component";
 
 @Component({
     selector: 'app-bonus-setting',
@@ -33,13 +34,6 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
     isFixedBonus: boolean = false;
 
     filterForm: FormGroup;
-
-
-    bonusTypes: any[] = [
-        {name: "Conversion Bonus", value: 'CONVERSION'},
-        {name: "Fixed Bonus", value: 'FIXED'},
-    ];
-
     bonusSettingData: BonusSettingData[] = [];
     randomDate: any;
 
@@ -99,10 +93,8 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
         this.bonusService.getBonusSettingData(this.conditions).subscribe({
             next: (response: any) => {
                 this.bonusSettingData = response.data;
-                console.log('bonusSettingData', this.bonusSettingData);
             },
             error: (error: any) => {
-                console.log('error', error);
             }
         })
     }
@@ -135,10 +127,19 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
 
     handleCreate() {
         this.dialog.open(CreateBonusSettingComponent, {
+            autoFocus: false,
             width: '920px',
             data: null,
             disableClose: true
         });
     }
 
+    openBonusSettingDetail(campaignId: number) {
+        this.dialog.open(BonusDetailsComponent, {
+            autoFocus: false,
+            width: '920px',
+            data: campaignId,
+            disableClose: true
+        })
+    }
 }

@@ -5,7 +5,7 @@
         </div>
         <div class="panel-body">
             <hr>
-            <form [formGroup]="filterForm" class="form-horizontal ng-pristine ng-valid">
+            <form [formGroup]="filterForm" class="form-horizontal ng-pristine ng-valid" (ngSubmit)="handleSearch()">
                 <div class="row">
                     <div class="form-group">
                         <label class="col-md-1 control-label">{{"Period" | translate}}</label>
@@ -44,9 +44,9 @@
                         </div>
                         <label class="col-md-1 control-label">{{"Campaign ID" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea multilineNumberValidator formControlName="campaign_ids"
+                            <input multilineNumberValidator formControlName="campaign_ids"
                                       [placeholder]="'Campaign ID' | translate"
-                                      class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"></textarea>
+                                      class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
                             <mat-error *ngIf="filterForm.get('campaign_ids').hasError('numericalInvalid')">
                                 {{'Not valid numbers' | translate}}
                             </mat-error>
@@ -55,6 +55,14 @@
                 </div>
                 <div class="row">
                     <div class="form-group">
+                        <label class="col-md-1 control-label">{{"Bonus Setting ID" | translate}}</label>
+                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <input multilineNumberValidator formControlName="bonus_setting_ids"
+                                   [placeholder]="'Bonus Setting ID' | translate"
+                                   class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
+                            <mat-error *ngIf="filterForm.get('bonus_setting_ids').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}</mat-error>
+                        </div>
                         <label class="col-md-1 control-label">{{"Site IDs" | translate}}</label>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <textarea multilineNumberValidator name="siteIds"
@@ -64,29 +72,22 @@
                                 {{'Not valid numbers' | translate}}
                             </mat-error>
                         </div>
-                        <label class="col-md-1 control-label">{{"Bonus Setting ID" | translate}}</label>
-                        <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
-                            <textarea multilineNumberValidator formControlName="bonus_setting_ids"
-                                      [placeholder]="'Bonus Setting ID' | translate"
-                                      class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"></textarea>
-                            <mat-error *ngIf="filterForm.get('bonus_setting_ids').hasError('numericalInvalid')">
-                                {{'Not valid numbers' | translate}}</mat-error>
-                        </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="form-group">
                         <div class="col-md-8 control-label action-buttons">
-                            <a mat-flat-button color="primary" [disabled]="filterForm.invalid"
-                               (click)="handleSearch()">{{"Search" | translate}}</a>
+                            <button mat-flat-button type="submit" color="primary" [disabled]="filterForm.invalid"
+                               >{{"Search" | translate}}</button>
                         </div>
                     </div>
                 </div>
             </form>
+            <hr>
             <div class="row mb20">
                 <div class="form-group">
                     <div class="col-md-8 control-label action-buttons">
-                        <a mat-flat-button color="primary" [disabled]="filterForm.invalid"
+                        <a mat-flat-button color="primary"
                            (click)="handleCreate()">{{"Create" | translate}}</a>
                     </div>
                 </div>
@@ -116,7 +117,7 @@
                             }">{{item.status}}</div>
                             </td>
                             <td class="text-left">{{item.campaignId}}</td>
-                            <td class="text-left">{{item.campaignName}}</td>
+                            <td class="text-left cursor-pointer"><a (click)="openBonusSettingDetail(item.campaignId)">{{item.campaignName}}</a></td>
                             <td class="text-left">{{item.rewardTargetFrom | date : 'yyyy/MM/dd'}}</td>
                             <td class="text-left">{{item.rewardTargetTo | date : 'yyyy/MM/dd'}}</td>
                             <td *ngIf="isFixedBonus" class="text-left">{{item.durationType}}</td>

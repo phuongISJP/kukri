@@ -1,6 +1,6 @@
 <div class="dialog-header">
     <h3>Add Bonus Setting</h3>
-    <i class="close-btn ionicons ion-android-close" (click)="closePopup()"></i>
+    <i class="close-btn fa fa-close" (click)="closePopup()"></i>
 </div>
 <ng-container *ngIf="bonusSettingDataDetails">
 <div class="dialog-container">
@@ -37,6 +37,5 @@
 </ng-container>
 <div class="dialog-footer flex justify-content-end">
     <button class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
-    <button class="btn btn-success">Save</button>
+    <button class="btn btn-success" (click)="handleSave()">Save</button>
 </div>
-<ngx-loading [show]="isLoading"></ngx-loading>

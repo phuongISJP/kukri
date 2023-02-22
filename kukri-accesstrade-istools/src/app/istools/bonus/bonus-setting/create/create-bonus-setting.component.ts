@@ -2,13 +2,15 @@ import {Component, Inject, OnInit} from "@angular/core";
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {FormControl, FormGroup} from "@angular/forms";
 import {
+    AlertService,
     BonusService,
     CountryService,
-    dailyReportMaxDays,
+    CreateBonusSettingConditions,
     DateRangePickerService,
     FileService,
     LocalizationService,
     MomentService,
+    MonthlyClosureService,
     PermissionService,
     StaffAccountService
 } from "../../../../shared";
@@ -19,8 +21,13 @@ import {BaseBonusComponent} from "../../base-bonus.component";
     templateUrl: './create-bonus-setting.component.html',
     styleUrls: ['../bonus-setting.component.scss']
 })
-export class CreateBonusSettingComponent extends BaseBonusComponent<any> implements OnInit {
+export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusSettingConditions> implements OnInit {
     createBonusSettingForm: FormGroup;
+    today: string;
+    readonly previousDateAvailable: number = 365;
+    readonly nextDateAvailable: number = -7;
+    slashDateFormat: string = this.momentService.slashDateFormat;
+    settingsConfig: any[] = [];
 
     constructor(
         protected bonusService: BonusService,
@@ -31,29 +38,36 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<any> impleme
         protected permissionService: PermissionService,
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
+        protected monthlyClosureService: MonthlyClosureService,
         public dialogRef: MatDialogRef<CreateBonusSettingComponent>,
+        protected alertService: AlertService,
         @Inject(MAT_DIALOG_DATA) public data: any
     ) {
         super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService);
     }
 
-    bonusTypes: any[] = [
-        {name: "Conversion Bonus", value: 'CONVERSION'},
-        {name: "Fixed Bonus", value: 'FIXED'},
-    ];
-
     ngOnInit(): void {
         this.initForm()
+        this.setSingleDatePicker();
     }
 
     initForm() {
         this.createBonusSettingForm = new FormGroup({
-            period: new FormControl(''),
-            bonus_type: new FormControl(0),
-            campaign_ids: new FormControl([]),
-            bonus_setting_ids: new FormControl([]),
+            bonus_type: new FormControl(this.bonusTypes[0].value),
+            campaign_id: new FormControl(''),
+            calculation_type: new FormControl(this.calculateTypes[0].value),
+            bonus_on: new FormControl(this.bonusOns[0]),
+            budget_cap: new FormControl([]),
             site_ids: new FormControl([]),
+            payment_by: new FormControl(this.paymentBy[0].value),
+            reward_target_month_from: new FormControl(''),
+            reward_target_month_to: new FormControl(''),
+            settings: new FormControl([]),
         })
+    }
+
+    get settings() {
+        return this.createBonusSettingForm.get('settings');
     }
 
     closePopup() {
@@ -61,11 +75,37 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<any> impleme
     }
 
     getSettingConfig($event: any) {
-        console.log($event)
+        this.settingsConfig = $event;
+        console.log(this.settingsConfig)
     }
 
-    onDateRangeSelected(momentRange: any): void {
-        this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
-        this.conditions.toDate = this.momentService.formatDate(momentRange.end);
+    onRewardTargetMonthFromSelected($event: any) {
+        console.log(this.momentService.formatDate($event.end, this.slashDateFormat));
+    }
+
+    onRewardTargetMonthToSelected($event: any) {
+        console.log(this.momentService.formatDate($event.end, this.slashDateFormat));
+    }
+
+    setSingleDatePicker() {
+        this.today = this.momentService.getDateToday();
+        this.dateRangePicker = this.dateRangePickerService.generateDateSinglePickerOptions(
+            this.today,
+            this.previousDateAvailable,
+            this.nextDateAvailable,
+            this.momentService.longDateFormat
+        );
+    }
+
+    onSubmit() {
+        this.settings.patchValue(this.settingsConfig);
+        console.log('POST METHOD', this.createBonusSettingForm.value)
+        this.openCreateSuccessPopup();
+    }
+
+    private openCreateSuccessPopup() {
+        this.dialogRef.close();
+        this.message = 'Create bonus setting successfully';
+        this.alertService.showSuccess(this.message);
     }
 }
