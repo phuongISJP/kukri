@@ -10,7 +10,6 @@ import {
     FileService,
     LocalizationService,
     MomentService,
-    MonthlyClosureService,
     PermissionService,
     StaffAccountService
 } from "../../../../shared";
@@ -38,7 +37,6 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
         protected permissionService: PermissionService,
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
-        protected monthlyClosureService: MonthlyClosureService,
         public dialogRef: MatDialogRef<CreateBonusSettingComponent>,
         protected alertService: AlertService,
         @Inject(MAT_DIALOG_DATA) public data: any
@@ -76,15 +74,6 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
 
     getSettingConfig($event: any) {
         this.settingsConfig = $event;
-        console.log(this.settingsConfig)
-    }
-
-    onRewardTargetMonthFromSelected($event: any) {
-        console.log(this.momentService.formatDate($event.end, this.slashDateFormat));
-    }
-
-    onRewardTargetMonthToSelected($event: any) {
-        console.log(this.momentService.formatDate($event.end, this.slashDateFormat));
     }
 
     setSingleDatePicker() {
