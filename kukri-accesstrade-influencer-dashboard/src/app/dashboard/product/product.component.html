@@ -4,7 +4,7 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <span class="h5 mb-0 w-100" *ngIf="productDetails">{{productDetails.name | unescape | truncatePipe : 10}}</span>
+            <span class="h5 mb-0 w-100 product-detail-name" *ngIf="productDetails">{{productDetails.name | unescape }}</span>
             <div class="w-100">
                 <social-media-selector (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
             </div>
@@ -12,8 +12,8 @@
     </div>
 </nav>
 <div class="main-content active height-100" role="main">
-    <div class="container max-mob-size bg-medium-light px-0 pb-5 height-100">
-        <section class="detail-cont bg-white py-5" *ngIf="productDetails">
+    <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5  height-100">
+        <section class="detail-cont bg-white pt-4em" *ngIf="productDetails">
             <div class="imgCont p-relative">
                 <div class="product-success-message" *ngIf="canShowSuccessMessage" (click)="closeSuccessMessage()" >
                     <i class="fas fa-check"></i>
@@ -31,6 +31,13 @@
                     </span>
                     <i class="fas fa-copy" [clip]="shortedUrl" (onClip)="copyLink($event)"></i>
                 </div>
+            </div>
+            <div class="brand-details d-flex align-items-center background-gray">
+                <div class="imgCont py-1 px-2 d-inline-block brand-details-img">
+                    <img class="brand-details-img" src="{{productDetails.campaignLogoUrl}}" alt="">
+                    <small class="text-transparent">... products</small>
+                </div>
+                <a routerLink="/dashboard/{{productDetails.campaignId}}/campaign-details"><span class="text-orangered">{{"Details" | translate}}</span></a>
             </div>
             <div class="detail-info p-3">
                 <h1 class="h4">{{productDetails.name | unescape}}</h1>

@@ -4,22 +4,22 @@
             <a class="back-btn mr-2" (click)="back()">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="!isBrandPage && !isCategoryPage">
-                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+            <div class="custom-search-cont align-items-center rounded-circle d-flex" *ngIf="!isBrandPage && !isCategoryPage">
+                <div class="search-side w-100 align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <span class="w-100 limit-text-1 text-secondary relative">{{searchedKeyword}}</span>
                         <i class="ico fas fa-search ml-auto"></i>
                 </div>
             </div>
-            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="isBrandPage">
-                <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
-                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button"
+            <div class="custom-search-cont align-items-center rounded-circle d-flex" *ngIf="isBrandPage">
+                <div class="cat-side input-group-prepend dropdown dropdown-masked px-3" >
+                    <span class="btnToggle relative" data-toggle="dropdown" id="cat-dropdown" role="button"
                         aria-haspopup="true" aria-expanded="false">{{selectedBrand}}</span>
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
                         <div class="inner over-hidden">
-                            <div class="inner-content" *ngFor="let brand of brands">
+                            <div class="inner-content" *ngFor="let brand of brands" (click)="switchBrand(brand)">
                                 <a class="dropdown-item active" *ngIf="(selectedBrand === brand) else loading"
-                                    (click)="switchBrand(brand)">{{brand}}</a>
+                                    >{{brand}}</a>
                                 <ng-template #loading>
                                     <a class="dropdown-item" (click)="switchBrand(brand)">{{brand}}</a>
                                 </ng-template>
@@ -27,17 +27,17 @@
                         </div>
                     </div>
                 </div>
-                <div class="search-side relative align-items-center px-3 d-flex">
-                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal" *ngIf="!keyword"
+                <div class="search-side w-100 align-items-center px-3 d-flex">
+                    <span class="search-input text-secondary w-100" data-toggle="modal" *ngIf="!keyword"
                         data-target="#searchModal">Search in {{selectedBrand}}</span>
-                    <span class="limit-text-1 text-secondary relative w-100" data-toggle="modal" *ngIf="keyword"
+                    <span class="search-input text-secondary w-100" data-toggle="modal" *ngIf="keyword"
                         data-target="#searchModal">{{searchedKeyword}}</span>
                     <i class="ico fas fa-search ml-auto"></i>
                 </div>
             </div>
-            <div class="custom-search-cont w-100 align-items-center rounded-circle d-flex" *ngIf="isCategoryPage">
+            <div class="custom-search-cont align-items-center rounded-circle d-flex" *ngIf="isCategoryPage">
                 <div class="cat-side input-group-prepend dropdown dropdown-masked px-3">
-                    <span class="btnToggle relative limit-text-1" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategory}}</span>
+                    <span class="btnToggle relative" data-toggle="dropdown" id="cat-dropdown" role="button" aria-haspopup="true" aria-expanded="false">{{selectedCampaignCategory}}</span>
                     <div class="overlay"></div>
                     <div class="dropdown-menu rounded-0 py-0 full-index-1" aria-labelledby="cat-dropdown">
                         <div class="inner over-hidden">
@@ -51,7 +51,7 @@
                         </div>
                     </div>
                 </div>
-                <div class="search-side relative align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
+                <div class="search-side w-100 align-items-center px-3 d-flex" data-toggle="modal" data-target="#searchModal">
                     <div class="limit-text-1 text-muted relative" *ngIf="!keyword">
                         {{"Search in  | translate" + selectedCampaignCategory}}
                     </div>
@@ -76,7 +76,7 @@
                     </span>
                     <form method="POST" name="" class="w-100">
                         <div class="custom-search-cont w-100 rounded-circle">
-                            <div class="search-side relative align-items-center px-3 d-flex active">
+                            <div class="search-side w-100 align-items-center px-3 d-flex active">
                                 <input name="query" type="text" class="form-control" [(ngModel)]="keyword" (keyup.enter)="clickButton.click()" class="form-control pl-0" autofocus>
                                 <i #clickButton class="clearTyping ico fas fa-search ml-auto" (click)="bindingSearchText(keyword)" data-dismiss="modal"></i>
                             </div>
@@ -92,7 +92,7 @@
 <div class="product-area" infiniteScroll [infiniteScrollDistance]="1" [infiniteScrollThrottle]="50"
     (scrolled)="onScrollDown()" [scrollWindow]="false">
     <div class="main-content" role="main">
-        <div class="container max-mob-size bg-medium-light px-0 pb-5">
+        <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5 ">
             <section class="filter-cont sticky-top sticky-offset1 mb-3">
                 <div class="inner bg-white relative flex-rows d-flex" *ngIf="!isSearching">
                     <div class="cat-side flex-fill input-group-prepend">
@@ -122,8 +122,8 @@
                                         <a [routerLink]="" (click)="redirectTo(creative.documentId)">
                                             <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                                     class="card-img"></div>
-                                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}
-                                            </h5>
+                                            <div class="mb-2"><img src="{{creative.brandLogoUrl}}" alt="" class="brand-logo-img"></div>
+                                            <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
                                         </a>
                                     </div>
                                 </div>
@@ -138,6 +138,7 @@
                                             <img src="{{product.imageUrl}}" alt="" class="card-img">
                                         </div>
                                         <div class="card-body">
+                                            <img src="{{product.brandLogoUrl}}" alt="" class="brand-logo-img mb-2">
                                             <h6 class="card-title limit-text-2">{{product.name | unescape | truncatePipe : 10}}</h6>
                                             <div class="price h6 my-1">
                                                 <span class="new-price" *ngIf="product.price && !product.discountedPrice">
@@ -170,6 +171,7 @@
                                     <div class="imgCont rounded mb-3"><img src="{{creative.imageUrl}}" alt=""
                                             class="card-img"></div>
                                     <div class="card-body py-0">
+                                        <div class="mb-2"><img src="{{creative.brandLogoUrl}}" alt="" class="brand-logo-img"></div>
                                         <h5 class="card-title limit-text-2 pr-2">{{creative.groupName}}</h5>
                                     </div>
                                 </a>

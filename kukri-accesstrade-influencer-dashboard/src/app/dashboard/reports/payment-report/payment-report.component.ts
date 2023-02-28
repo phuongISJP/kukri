@@ -17,8 +17,6 @@ import {
     selector: 'app-payment-report',
     styleUrls: ['./payment-report.component.css', '../reports.component.css'],
     templateUrl: './payment-report.component.html',
-    animations: [slideInOutAnimation],
-    host: { '[@slideInOutAnimation]': '', }
 })
 export class PaymentReportComponent extends BaseComponent {
 

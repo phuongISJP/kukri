@@ -14,7 +14,9 @@ import {
     localStorageName,
     CryptoService,
     CountryService,
-    Country, LocalizationService
+    Country,
+    LocalizationService,
+    LocalStorageService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
 import { async } from 'rxjs/internal/scheduler/async';
@@ -51,6 +53,15 @@ class MockJwtService {
 class MockActivatedRoute {
     queryParams = {
     }
+    snapshot = {
+        queryParams : {
+            'utm_source': 'test11',
+            'utm_medium': 'test12',
+            'utm_content': 'test13',
+            'utm_campaign': 'test14',
+            'utm_term': 'test15'
+        }
+    }
 }
 
 class MockCryptoService {
@@ -70,11 +81,17 @@ class MockLocalizationService {
         return;
     }
 }
+
 class MockDialog {
     open(): void {
         return;
     }
 }
+
+class MockLocalStorageService {
+    setBooleanItem( key: string, value: boolean ): void {}
+}
+
 describe( 'SignInComponent Test', () => {
     let underTest: SignInComponent;
     let mockRouter: MockRouter;
@@ -86,6 +103,7 @@ describe( 'SignInComponent Test', () => {
     const mockCountryService = new MockCountryService();
     const mockLocalizationService = new MockLocalizationService();
     const mockDialog: MockDialog = new MockDialog();
+    const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const defaultPhotoUrl = 'assets/images/welcome.png';
     const referralId = 15;
     const country1: Country = new Country( 'SG', 'Singapore' );
@@ -113,15 +131,16 @@ describe( 'SignInComponent Test', () => {
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalizationService, useValue: mockLocalizationService }
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService],
+    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService, LocalStorageService],
         ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
-            jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService ) => {
-            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService );
+            jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService, localStorageService: LocalStorageService ) => {
+            underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService, localStorageService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
@@ -146,12 +165,15 @@ describe( 'SignInComponent Test', () => {
         const photoUrl = 'photoUrl';
         socialUser.photoUrl = photoUrl;
         const influencerUser = new InfluencerUser();
+        const correlationId = 'correlationId';
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve( socialUser ) );
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'completeSignInAction' ).and.stub();
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn();
@@ -163,9 +185,10 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.completeSignInAction ).toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
@@ -178,6 +201,7 @@ describe( 'SignInComponent Test', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn();
@@ -193,18 +217,22 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
         expect( underTest.redirectWithQueryParams ).toHaveBeenCalled();
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     } ) );
 
     it( 'Method signIn SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
         // given
         const socialUser = new SocialUser();
         const influencerUser = new InfluencerUser();
+        const correlationId = 'correlationId';
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve( socialUser ) );
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
+        spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
+        spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
         underTest.signIn();
@@ -216,11 +244,12 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
-    } ) );
+        expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
+    }) );
 
     it( 'Method signOut SHOULD remove user and not call social network sign-out method WHEN social network user is not sign-in', () => {
         // given
@@ -478,6 +507,18 @@ describe( 'SignInComponent Test', () => {
 
         //then
         expect( underTest.selectedCountry.code ).toEqual( countryCodes.malaysia );
+    } );
+
+    it( 'Method getUtmParameters SHOULD get correct utm parameters WHEN called', () => {
+        // when
+        const actual = underTest.getUtmParameters();
+
+        // then
+        expect( actual.get( 'utm_source' )).toEqual( 'test11' );
+        expect( actual.get( 'utm_medium' )).toEqual( 'test12' );
+        expect( actual.get( 'utm_content' )).toEqual( 'test13' );
+        expect( actual.get( 'utm_campaign' )).toEqual( 'test14' );
+        expect( actual.get( 'utm_term' )).toEqual( 'test15' );
     } );
 
     afterEach(() => {

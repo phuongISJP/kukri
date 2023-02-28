@@ -34,7 +34,9 @@
               "src/app/shared/assets/styles/materia/styles.css",
               "src/app/shared/assets/styles/customized/styles.css",
               "src/app/shared/assets/styles/customized/multiselect.css",
-              "src/app/shared/assets/styles/customized/smart-phone-styles.css"
+              "src/app/shared/assets/styles/customized/smart-phone-styles.css",
+              "src/app/shared/assets/styles/animate.css",
+              "node_modules/ngx-toastr/toastr.css"
             ],
             "scripts": [
               "node_modules/jquery/dist/jquery.js",
@@ -234,6 +236,14 @@
                   "with": "src/environments/environment.dev.vn.ts"
                 }
               ]
+            },
+            "fedev.vn": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.fedev.vn.ts"
+                }
+              ]
             }
           }
         },
@@ -251,6 +261,9 @@
             },
             "dev.vn": {
               "browserTarget": "kukri-project:build:dev.vn"
+            },
+            "fedev.vn": {
+              "browserTarget": "kukri-project:build:fedev.vn"
             },
             "staging.id": {
               "browserTarget": "kukri-project:build:staging.id"

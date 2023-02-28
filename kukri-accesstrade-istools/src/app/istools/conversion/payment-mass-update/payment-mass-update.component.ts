@@ -28,7 +28,7 @@ import { Observable, forkJoin } from "rxjs";
 
 export class PaymentMassUpdateComponent extends BaseUpdateComponent {
 
-    readonly previousPaymentDateAvailable: number = 30;
+    readonly previousPaymentDateAvailable: number = 365;
     readonly nextPaymentDateAvailable: number = -7;
     readonly paymentStatus: string = 'Paid';
     conditions = new PaymentMassUpdateConditions();

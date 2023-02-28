@@ -1,7 +1,10 @@
+@import './devices-breakpoints';
+
 .bank-account-side-form {
   .dropdown .dropdown-menu {
     display: none;
   }
+
   .dropdown-menu.show {
     display: block;
   }
@@ -43,12 +46,13 @@
   color: #0E76A8;
 }
 
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
-  font-family: 'Lato-regular';
+.h1,.h2,.h3,.h4,.h5,.h6,h1,h2,h3,h4,h5,h6 {
+  font-family: 'Lato-regular', serif
 }
 
-button, input {
-  font-family: 'Lato-regular';
+button,
+input {
+  font-family: 'Lato-regular', serif;
 }
 
 .h-4 {
@@ -57,4 +61,154 @@ button, input {
 
 .gap-8 {
   gap: 8px;
+}
+
+.last-report {
+  .dropdown.dropdown-masked>.dropdown-menu .inner {
+    margin-left: 15px;
+    margin-right: 15px;
+    margin-top: 46px;
+  }
+
+  .custom-search-cont {
+    margin: 8px 15px;
+  }
+}
+
+.custom-search-cont {
+  position: relative;
+}
+
+.report-side-form.latest-report {
+  .header.w-100.align-items-center.d-flex {
+    border-bottom: 2px solid #dee2e6;
+    padding: 0.75em 0
+  }
+}
+
+.reward-report {
+  .header.w-100.align-items-center.d-flex {
+    padding: 0.75em
+  }
+}
+
+.form-control {
+
+  &[name="query"],
+  &[name="searchResult"],
+  &[name="searchResultBrand"] {
+    border: none;
+    position: absolute;
+    left: 0;
+    border-radius: 20px;
+    background: transparent;
+  }
+
+  padding-left: 0.75rem !important;
+}
+
+.reward-report {
+  .dropdown.dropdown-masked>.overlay {
+    background: #f6f6f9 !important;
+  }
+}
+
+th.text-left,
+th.text-right,
+h5.text-dark {
+  font-family: 'Roboto-bold', serif;
+}
+
+.ico.fas.fa-search.ml-auto,
+.btnToggle::after {
+  z-index: 999;
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+}
+
+.product-detail-name {
+  @include respond-to('xx-small') {
+    overflow: hidden;
+    max-width: 25ch;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+span#cat-dropdown {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @media screen and (min-device-width: 1px) and (max-device-width: 319px) {
+    max-width: 5ch
+  }
+
+  @include respond-to('xx-small') {
+    max-width: 10ch
+  }
+}
+
+.search-side {
+  span.search-input {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    @media screen and (min-device-width: 1px) and (max-device-width: 320px) {
+      max-width: 2ch
+    }
+
+    @media screen and (min-device-width: 321px) and (max-device-width: 480px) {
+      max-width: 5ch
+    }
+
+    @media screen and (min-device-width: 481px) and (max-device-width: 767px) {
+      max-width: 18ch
+    }
+
+    @include respond-to('small') {
+      max-width: 48ch
+    }
+  }
+}
+
+.home-other {
+  padding-bottom: 3.5rem;
+}
+
+.referral-link.form-control {
+  padding-left: 2em !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+//toast message global;
+@mixin toast-style($color, $bgColor, $borderColor) {
+  background-color: $bgColor;
+  border-color: $borderColor;
+  color: $color;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 235px;
+  height: 40px;
+  border-radius: 2px;
+  margin: 15px auto;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.5px;
+}
+.toast-success.alert-success {
+  @include toast-style(#066B54, #B9F1E4, #B0EFDB);
+}
+.toast-error.alert-danger {
+  @include toast-style(#721c24, #f8d7da, #FFC4C8);
+  background-image: none;
 }

@@ -27,4 +27,18 @@ export module env {
     export const inpageLink = "https://inpage.es/autologin.php?secret=";
 
     export const influencerDashboardUrl = "https://influencer.accesstrade.global";
+    export const allowAccessInpageLinks = {
+        'ID' : true,
+        'MY' : true,
+        'SG' : true,
+        'TH' : false,
+        'VN' : false
+    };
+    export const publisherDashboardUrls = {
+        ID : 'https://publisher.accesstrade.co.id',
+        MY : 'https://pub.accesstrade.global',
+        SG : 'https://pub.accesstrade.global',
+        TH : 'https://publisher.accesstrade.in.th',
+        VN : 'https://publisher.accesstrade.vn' // can not use vn due to vn have their own dashboard
+    };
 }

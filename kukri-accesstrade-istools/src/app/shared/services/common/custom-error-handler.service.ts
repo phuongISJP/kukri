@@ -24,15 +24,21 @@ export class CustomErrorHandlerService implements ErrorHandler {
         }
 
         let errorMessage: string = this.generateErrorMessage( error );
-
         setTimeout(() => this.generateLogApiResource(errorMessage).subscribe(() => { } ) );
     }
 
     generateErrorMessage( error: Error ): string {
         let messages: string[] = [];
 
+        let correlationId;
+        let errorStacks = error.stack != undefined ? error.stack.split(" :: ") : [""];
+        const stack = errorStacks[0];
+        if (errorStacks.length > 1) {
+            correlationId = errorStacks[1];
+        }
         messages.push( errorMessageField.title );
-        messages.push( error.stack );
+        messages.push( stack );
+        messages.push( `Correlation ID: ${correlationId}` );
         messages.push( `${errorMessageField.location}: ${window.location.href}` );
         messages.push( `${errorMessageField.localstorage}:` );
         for ( let i: number = 0; i < this.localStorageService.getLength(); i++ ) {

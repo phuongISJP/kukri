@@ -1,4 +1,4 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 const firstPageNumber: number = 1;
 const maxDisplayedPageCount: number = 10;
@@ -6,7 +6,7 @@ const maxDisplayedPageCount: number = 10;
     selector: 'ng-pagination',
     templateUrl: 'pagination.component.html'
 } )
-export class PaginationComponent implements OnInit {
+export class PaginationComponent {
     @Input( 'first-text' ) firstText: string;
     @Input( 'last-text' ) lastText: string;
     @Input( 'totalItems' ) set updateTotalItems( totalItems: number ) {
@@ -14,15 +14,19 @@ export class PaginationComponent implements OnInit {
         this.setCurrentPage( firstPageNumber );
     };
 
-    @Input( 'maxSize' )  set setPageSize( maxSize: number ) {
+    @Input( 'currentPage' )
+    set initCurrentPage( currentPage: number) {
+        this.setCurrentPage( currentPage );
+    }
+
+    @Input( 'maxSize' )
+    set setPageSize( maxSize: number ) {
         this.pageSize = maxSize;
         this.setCurrentPage( firstPageNumber );
+        this.setSelectedPage( firstPageNumber );
     };
 
     @Output( 'pageChanged' ) pageChanged = new EventEmitter();
-    @Input( 'selectedPageNumber' ) set updateSelectedPage( selectedPage: number ){
-        this.selectedPage = selectedPage;
-    }
     currentPage: number;
     pageList: Array<number> = [];
     private totalItems: number;
@@ -34,11 +38,6 @@ export class PaginationComponent implements OnInit {
     private previousItemValid: boolean;
 
     constructor() {
-    }
-
-    ngOnInit() {
-        this.currentPage = firstPageNumber;
-        this.doPaging();
     }
 
     doPaging() {

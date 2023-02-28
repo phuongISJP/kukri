@@ -1,6 +1,6 @@
 import { MatDialog } from '@angular/material/dialog';
 import { agencyIdParam } from './../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
 import { Router, ActivatedRoute } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
@@ -19,9 +19,11 @@ import {
     utmTerm
 } from '../shared/constants';
 import { InfluencerUser, Country } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService } from '../shared/services';
+import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService, LocalStorageService } from '../shared/services';
 import { take } from 'rxjs/operators';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
+import * as uuid from 'uuid';
+import { ResponseStatusCodes } from '../shared/constants/response';
 
 @Component( {
     selector: 'app-login',
@@ -31,7 +33,6 @@ import { CountrySelectorComponent } from './country-selector/country-selector.co
         '../../../node_modules/bootstrap-social/bootstrap-social.css',
         '../../../node_modules/bootstrap-social/assets/css/font-awesome.css'
     ],
-    encapsulation: ViewEncapsulation.None,
 } )
 
 export class SignInComponent extends BaseComponent implements OnInit {
@@ -42,6 +43,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
+    isNotActivated: boolean = false;
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
@@ -50,7 +52,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
         private cryptoService: CryptoService,
         private countryService: CountryService,
         private dialog: MatDialog,
-        private localizationService: LocalizationService ) {
+        private localizationService: LocalizationService,
+        private localStorageService: LocalStorageService) {
         super();
     }
 
@@ -88,19 +91,24 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     signIn() {
+        this.isNotActivated = false;
+        const correlationId = this.getCorrelationId();
         this.showLoader();
         this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then(( socialUser: SocialUser ) => {
             this.socialUser = socialUser;
             this.isLoggedIn = ( this.socialUser != null );
             if ( this.isLoggedIn ) {
-                this.accessTradeAuthService.authenticateOauth( this.createUser() ).subscribe(
+                this.accessTradeAuthService.authenticateOauth( this.createUser(), correlationId ).subscribe(
                     success => {
                         this.photoUrl = socialUser.photoUrl;
                         this.jwtService.loadAuthInfo();
                         this.saveSingleSignOn();
                         this.completeSignInAction ();
                     },
-                    error => {
+                    (error: Response) => {
+                        if (error.status == ResponseStatusCodes.badRequest) {
+                            this.isNotActivated = true;
+                        }
                         this.hideLoader();
                         this.isLoggedIn = false;
                         this.socialUser = null;
@@ -111,11 +119,15 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         } ).catch(
             error => {
-                console.log( 'Error occurs while logging in: ' + error );
+                console.log( `[${correlationId}] Error occurs while logging in: ${error}` );
                 this.hideLoader();
                 this.redirectWithQueryParams('/user-redirection');
             }
         );
+    }
+
+    signInWithAccesstrade() {
+        this.redirectWithQueryParams('/sign-in/accesstrade');
     }
 
     redirectWithQueryParams( targetPath: string ) {
@@ -124,6 +136,10 @@ export class SignInComponent extends BaseComponent implements OnInit {
             queryParams: this.activatedRoute.snapshot.queryParams,
             queryParamsHandling: 'merge',
         } );
+    }
+
+    getCorrelationId(): string {
+        return uuid.v4();
     }
 
     signOut() {
@@ -138,7 +154,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
             }
         } );
         this.accessTradeAuthService.signOut();
-        this.saveSingleSignOn();
     }
 
     createUser(): InfluencerUser {
@@ -265,6 +280,6 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     saveSingleSignOn() {
-        localStorage.setItem( localStorageName.isSingleSignOn, '' );
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }

@@ -5,8 +5,8 @@ import {LocalStorageService} from '../../shared/services';
 
 declare let $: any;
 
-export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
-    switchTutorial = true;
+export class TutorialContainingPageBaseComponent extends TutorialBaseComponent {
+    switchTutorial = 0;
     tutorialStep = tutorialStep;
 
     constructor(protected localStorageService: LocalStorageService) {
@@ -15,31 +15,29 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
 
     goToStep( step: string, event: {} = {} ): void {
         this.doSwitchTutorial();
-        if ( !this.isSubMenuExtended( event ) ) {
-            this.setCurrentStep( step );
-        }
+        this.setCurrentStep( step );
     }
 
     doSwitchTutorial(): void {
-        this.switchTutorial = !this.switchTutorial;
+        this.switchTutorial++;
     }
 
     startApplyCampaignTutorial(): void {
+        this.activateTutorial();
         if ( this.isSmartPhone() ) {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
         } else {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
         }
-        this.startCampaignTutorial();
     }
     
     startGetAffiliateLinkTutorial(): void {
+        this.activateTutorial();
         if ( this.isSmartPhone() ) {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapMenuIcon] );
         } else {
             this.setCurrentStep( this.tutorialStep[this.tutorialStep.tapCampaigns] );
         }
-        this.startCampaignTutorial();
     }
 
     isSmartPhone(): boolean {
@@ -47,10 +45,8 @@ export class TutorialContainingPageBaseComponent extends TutorialBaseComponent{
     }
 
     endApplyCampaignTutorial(): void {
-        this.endCampaignTutorial();
-    }
-
-    isSubMenuExtended( event ) {
-        return $( event.target ).closest( '.dropdown' ).hasClass( 'open' );
+        if ( this.getCurrentStep() != this.tutorialStep[this.tutorialStep.tapCopy] && this.getCurrentStep() != this.tutorialStep[this.tutorialStep.tapApply] ) {
+            this.endCampaignTutorial();
+        }
     }
 }

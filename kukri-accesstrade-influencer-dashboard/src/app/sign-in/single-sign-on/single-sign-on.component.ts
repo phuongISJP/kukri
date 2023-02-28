@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../../shared/components/base.component';
-import { localStorageName, socialNetworkType,} from '../../shared/constants';
+import { localStorageName, socialNetworkType, defaultLanguageByCountryCode} from '../../shared/constants';
 import { InfluencerUser } from '../../shared/models';
 import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
-    LocalStorageService
+    LocalStorageService,
+    LocalizationService
 } from '../../shared/services';
 
 @Component( {
@@ -16,10 +17,9 @@ import {
 
 export class SingleSignOnComponent {
 
+    countryCode: string = '';
     private aes256SingleSignOnKey: string = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     private aes256SingleSignOnIv: string = 'iv29V5ziYK3FlV1b';
-
-    countryCode: string = '';
 
     constructor(
         private activatedRoute: ActivatedRoute,
@@ -27,19 +27,25 @@ export class SingleSignOnComponent {
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private cryptoService: CryptoService,
-        private localStorageService: LocalStorageService ) {
+        private localStorageService: LocalStorageService,
+        private localizationService: LocalizationService) {
     }
 
     ngOnInit() {
         const token = this.activatedRoute.snapshot.queryParams[ 'token' ];
-        const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
-        this.countryCode = splitToken[1];
-        this.saveCountryCode();
-        this.accessTradeAuthService.authenticateOauth( this.createUser( splitToken[0] ) )
+        if(token){
+            const splitToken = this.cryptoService.decryptAES256( token, this.aes256SingleSignOnKey, this.aes256SingleSignOnIv ).split( ":" );
+            this.countryCode = splitToken[2];
+            this.saveCountryCode();
+            this.accessTradeAuthService.validateToken(token)
             .subscribe(
-                success => {
+                    response => {
+                    this.accessTradeAuthService.saveAuthInfo( response );
+                    this.countryCode = response.countryCode;
+                    this.saveCountryCode();
+                    this.setLanguageByCountryCode( this.countryCode.toLowerCase() );
                     this.jwtService.loadAuthInfo();
-                    this.saveSingleSignOn();
+                    this.saveSingleSignOn(response.isUserSingleSignIn);
                     this.router.navigate( ['/dashboard'] );
                 },
                 error => {
@@ -47,6 +53,7 @@ export class SingleSignOnComponent {
                     this.redirectWithQueryParams( '/user-redirection' );
                 }
         );
+        }
     }
 
     redirectWithQueryParams( targetPath: string ) {
@@ -57,20 +64,16 @@ export class SingleSignOnComponent {
         } );
     }
 
-    createUser( socialNetworkId: string ): InfluencerUser {
-        const influencerUser: InfluencerUser = new InfluencerUser();
-        influencerUser.countryCode = this.countryCode;
-        influencerUser.socialNetworkId = socialNetworkId;
-        influencerUser.socialNetworkType = socialNetworkType.google;
-        return influencerUser;
-    }
-
     saveCountryCode() {
         this.localStorageService.setItem( localStorageName.countryCode, this.countryCode );
         this.jwtService.setTimestampApiPath( this.countryCode );
     }
 
-    saveSingleSignOn() {
-        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, true );
+    saveSingleSignOn( isUserSingleSignIn: boolean ) {
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, isUserSingleSignIn );
+    }
+
+    setLanguageByCountryCode( countryCode: string ) {
+        this.localizationService.setLanguage( defaultLanguageByCountryCode.find( item => item.name === countryCode ).value );
     }
 }

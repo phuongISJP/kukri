@@ -1,5 +1,5 @@
 import { countryCodes } from './common';
-
+import { ItemGroup, Item} from '../models';
 /**
  *  Reward types
  */
@@ -12,7 +12,11 @@ export module rewardType {
 /**
  *  Campaign types
  */
-export const campaignTypes: string[] = ['CPC', 'CPL', 'CPA', 'CPS'];
+export const campaignTypes: ItemGroup[] =[
+    new ItemGroup('CPC', 'CPC'),
+    new ItemGroup('CPL', 'CPL'),
+    new ItemGroup('CPA', 'CPA'),
+    new ItemGroup('CPS', 'CPS') ];
 
 /**
  *  Affiliation statues
@@ -93,3 +97,60 @@ export module campaignStatus {
     export const terminated: string = 'TERMINATED';
     export const running: string = 'RUNNING';
 };
+
+export module campaignTabName {
+    export const recommended: string = 'Recommended';
+    export const available: string = 'Available';
+    export const applied: string = 'Applied';
+    export const affiliated: string = 'Affiliated';
+    export const rejected: string = 'Rejected';
+    export const paused: string = 'Paused';
+    export const terminated: string = 'Terminated';
+};
+
+export module campaignGroupName{
+    export const featureCampaign: string = 'Featured Campaigns of the Week';
+    export const fastestCampaign: string = 'Fastest Growing Campaigns';
+    export const TopCampaign: string = 'Top Campaigns';
+}
+
+export const campaignDateFormat: string = 'MMM DD';
+
+export module campaignTabDescription{
+    export const available: string = 'Select and apply the campaigns you are interested in'; 
+    export const applied: string = 'The campaigns which are waiting for approval';
+    export const affiliated: string = 'The campaigns which have been approved and ready for promotion now';
+    export const rejected: string = 'The campaigns which have been rejected';
+    export const paused: string = 'The campaigns which have been paused';
+    export const terminated: string = 'The campaigns which have been terminated';
+}
+
+/**
+ *  Status typed
+ */
+export module statusType {
+    export const approved: string = 'APPROVED';
+    export const rejected: string = 'REJECTED';
+};
+
+export module customCreativeTabName{
+    export const customCreative: string = 'Custom Creatives';
+    export const editCreative: string = 'Edit Creatives';
+}
+
+export module creativeType {
+    export const image: number = 1;
+    export const text: number = 2;
+    export const quickLink: number = 11;
+}
+
+export const campaignTargetDeviceTypes: Item[] = [
+    new Item( 'PC', 'REJECTED' ),
+    new Item( 'Android', 'REJECTED' ),
+    new Item( 'iPhone', 'REJECTED' ),
+    new Item( 'Android Tablet', 'REJECTED' ),
+    new Item( 'iPad', 'REJECTED' )
+];
+
+export const isSiteChange = 'isSiteChange';
+export const allowedImageExtensions: string[] = ['jpeg', 'jpg', 'png', 'svg', 'gif', 'bmp', 'eps'];

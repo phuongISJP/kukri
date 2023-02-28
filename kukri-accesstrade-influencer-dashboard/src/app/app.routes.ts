@@ -7,5 +7,5 @@ export const routes: Routes = [
     { path: '', redirectTo: 'dashboard', pathMatch: 'full' },
     ...DashboardRoutes,
     ...SignInRoutes,
-    ...UserRedirectionRoutes
+    ...UserRedirectionRoutes,
 ];

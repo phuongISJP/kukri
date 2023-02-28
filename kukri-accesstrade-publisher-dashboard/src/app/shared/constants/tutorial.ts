@@ -5,9 +5,9 @@ export enum tutorialStep {
     tapLogo,
     tapApply,
     tapYes,
-    tapEnd,
+    tapApplyCampaignEnd,
     tapAffiliated,
-    tapQuickLink,
+    tapAffiliatedCampaignLogo,
     tapCopy,
-    tapGetCode
+    tapGetAffiliationLinkEnd
 }

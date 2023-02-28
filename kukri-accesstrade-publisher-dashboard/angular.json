@@ -218,6 +218,14 @@
                 }
               ]
             },
+            "fedev.id": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.fedev.id.ts"
+                }
+              ]
+            },
             "dev.th": {
               "fileReplacements": [
                 {
@@ -244,6 +252,9 @@
           "configurations": {
             "dev.id": {
               "browserTarget": "kukri-accesstrade-publisher-dashboard:build:dev.id"
+            },
+            "fedev.id": {
+              "browserTarget": "kukri-accesstrade-publisher-dashboard:build:fedev.id"
             },
             "dev.th": {
               "browserTarget": "kukri-accesstrade-publisher-dashboard:build:dev.th"

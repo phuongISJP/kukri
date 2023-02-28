@@ -1,0 +1,30 @@
+<div *ngIf="!isLoading" class="creatives">
+  <div *ngFor="let creativeGroup of creativeGroups; let i = index" class="creative-group">
+    <a (click)="showDetails(creativeTypeImage, creativeGroup)" class="display-contents">
+      <div class="creative-group-image mb16 cursor-pointer" [class.creative-no-image]="!selectedCreatives[i].imageUrl  ">
+        <i *ngIf="!selectedCreatives[i].imageUrl" class="ion-image"></i>
+        <img *ngIf="selectedCreatives[i].imageUrl" src="{{selectedCreatives[i].imageUrl}}">
+      </div>
+      <div class="creative-group-contents mb16 txt-div-wrapper cursor-pointer">
+        <div>
+          <label class="creative-group-title ellipsis cursor-pointer">{{creativeGroup.name}}</label>
+        </div>
+        <div>
+          <label class="creative-group-description ellipsis cursor-pointer" [innerHtml]="creativeGroup.description"></label>
+        </div>
+        <div class="mt20 txt-div-wrapper cursor-pointer">
+          <div class="creative-group-sizes-title">
+            <label class="cursor-pointer">{{"Sizes" | translate}}</label>
+          </div>
+          <div class="creative-group-sizes txt-div-wrapper">
+            <label class="ellipsis">{{creativeGroupSizes[i]}}</label>
+          </div>
+        </div>
+      </div>
+      <div class="mb16 icon-area campaign-name-color" >
+        <i class="ion ion-chevron-right creative-link-icon" title="{{'Download' | translate}}"></i>
+      </div>
+    </a>
+  </div>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>
