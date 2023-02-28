@@ -16,7 +16,7 @@ export class CategoryRewardsPipe implements PipeTransform {
             return '';
         }
         const sortedRewards = rewards.map(( reward: Reward ) => {
-            let name = reward.name ? reward.name : "empty";
+            let name = reward.name ? reward.name : 'empty';
             return new Reward( reward.id, name, reward.reward,
                 reward.rewardByPublisherCurrency, reward.type, reward.customerType, reward.customerTypeName, reward.isAllSameRewardAmount );
         }).sort(( a, b ) => a.name.toLowerCase().localeCompare( b.name.toLowerCase() ) );
@@ -24,15 +24,15 @@ export class CategoryRewardsPipe implements PipeTransform {
             const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
             const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
             let name = reward.name;
-            if ( reward.type == rewardType.cpaSales ) {
-                return `${name}(${rewardAmount}%)`;
+            if ( reward.type === rewardType.cpaSales ) {
+                return `${name} (${rewardAmount}%)`;
             }
             if ( reward.rewardByPublisherCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );
                 const rewardByPublisherCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCurrency );
-                return `${name}(${rewardByPublisherCurrency} ${publisherCurrencyCode})`
+                return `${name} (${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
             }
-            return `${name}(${rewardAmount} ${merchantCountryCurrencyCode})`;
+            return `${name} (${rewardAmount} ${merchantCountryCurrencyCode})`;
         }).map(item => `<li>${item}</li>`).join('');
     }
 

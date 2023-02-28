@@ -180,7 +180,7 @@ export class DetailsTabComponent {
     }
 
     getMaxCategoryReward( reward: Reward, merchantCountryCurrencyCode: string,
-            publisherCurrencyCode: string, customerTypeLabel: string ): string {
+                          publisherCurrencyCode: string, customerTypeLabel: string ): string {
         const thousandsSeparatorPipe = new ThousandsSeparatorPipe();
         const rewardAmount = thousandsSeparatorPipe.transform( reward.reward );
         let name = `${customerTypeLabel}: Default`;
@@ -192,14 +192,14 @@ export class DetailsTabComponent {
         if ( reward.isAllSameRewardAmount ) {
             below = '';
         }
-        if ( reward.type == rewardType.cpaSales ) {
-            return `${name}(${below}${rewardAmount}%)`;
+        if ( reward.type === rewardType.cpaSales ) {
+            return `${name} (${below}${rewardAmount}%)`;
         }
         if ( reward.rewardByPublisherCurrency != null ) {
             const now = moment().format( 'MMM YYYY' );
             const rewardByPublisherCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCurrency );
-            return `${name}(${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`
+            return `${name} (${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
         }
-        return `${name}(${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
+        return `${name} (${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
     }
 }

@@ -16,7 +16,7 @@ export class RewardsPipe implements PipeTransform {
             return '';
         }
         const sortedRewards = rewards.map(( reward: Reward ) => {
-            let name = reward.name ? reward.name : "empty";
+            let name = reward.name ? reward.name : 'empty';
             if ( reward.customerTypeName ) {
                 name = `${reward.customerTypeName} - ${reward.name}`;
             }
@@ -34,15 +34,15 @@ export class RewardsPipe implements PipeTransform {
             if ( reward.isAllSameRewardAmount ) {
                 below = '';
             }
-            if ( reward.type == rewardType.cpaSales ) {
-                return `${name}(${below}${rewardAmount}%)`;
+            if ( reward.type === rewardType.cpaSales ) {
+                return `${name} (${below}${rewardAmount}%)`;
             }
             if ( reward.rewardByPublisherCurrency != null ) {
                 const now = moment().format( 'MMM YYYY' );
                 const rewardByPublisherCurrency = thousandsSeparatorPipe.transform( reward.rewardByPublisherCurrency );
-                return `${name}(${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`
+                return `${name} (${below}${rewardByPublisherCurrency} ${publisherCurrencyCode})`;
             }
-            return `${name}(${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
+            return `${name} (${below}${rewardAmount} ${merchantCountryCurrencyCode})`;
         }).map(item => `<li>${item}</li>`).join('');
     }
 
