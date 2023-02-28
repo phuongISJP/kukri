@@ -13,7 +13,7 @@ class MockRouter {
 class MockSiteService {
     getSite() : any { };
     deleteSite() : any { };
-    listSites() { };
+    listSites(): any { };
 };
 
 class MockActivatedRoute {
@@ -71,7 +71,7 @@ describe('SocialMediaAccountDetailsComponent', () => {
             "siteDecription", "siteTraffic", "siteLeadGeneration", "FACEBOOK", "LEVEL1");
         const sites = [ site2, site1 ];
         spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site1 ) );
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue(  Observable.of( sites ));
 
         // when
         underTest.findSite();

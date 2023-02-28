@@ -5,7 +5,7 @@ import {ActivatedRoute, Params, Router} from '@angular/router';
 import {Observable} from 'rxjs-compat/Observable';
 
 class MockRouter {
-    navigate(): void {
+    navigate(...param): void {
     }
 
     navigateByUrl(): void {

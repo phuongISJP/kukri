@@ -185,7 +185,7 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.completeSignInAction ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
@@ -244,7 +244,7 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );

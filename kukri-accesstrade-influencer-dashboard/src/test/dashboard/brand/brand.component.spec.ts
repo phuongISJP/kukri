@@ -30,8 +30,8 @@ class MockActivatedRoute {
 
 class MockCampaignService {
     getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
-    isAffiliated(): Observable<any> { return null; }
-    applyCampaigns(): Observable<any> { return null; }
+    isAffiliated(...params): Observable<any> { return null; }
+    applyCampaigns(...params): Observable<any> { return null; }
 }
 
 class MockCreativeService {

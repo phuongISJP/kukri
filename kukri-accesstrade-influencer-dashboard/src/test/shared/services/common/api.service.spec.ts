@@ -45,8 +45,8 @@ export class MockHttp {
 
 describe('ApiService Test', () => {
     let underTest: ApiService;
-    let mockJwtService: MockJwtService;
-    let errorLogService: MockErrorLogService;
+    let mockJwtService: JwtService;
+    let errorLogService: ErrorLogService;
     let http: HttpClient;
     let mockRouter = new MockRouter();
     const baseUrl = 'http://localhost:8338';
@@ -612,7 +612,7 @@ describe('ApiService Test', () => {
         underTest.handleError(response, correlationId );
 
         // then
-        expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('response message', correlationId );
+        expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('response message', correlationId);
     });
 
     it('Method handleError SHOULD throw response WHEN given error', () => {
@@ -632,7 +632,7 @@ describe('ApiService Test', () => {
             e => {
                 expect(e).toEqual(errorMock);
                 expect(mockRouter.navigate).not.toHaveBeenCalled();
-                expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('stack', correlationId );
+                expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('stack', correlationId);
             });
     });
 });
