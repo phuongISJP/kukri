@@ -17,6 +17,7 @@ export class MomentService {
     readonly dateRangeSeparator: string = ' ~ ';
     readonly slashDateEndWithYearFormat: string = 'DD/MM/YYYY';
     readonly defaultDateTimeFormat: string = 'YYYY-MM-DD HH:mm:ss';
+    readonly slashDateTimeFormat: string = 'YYYY/MM/DD HH:mm:ss';
 
     /**
      * Generate a number of unix time in seconds.

@@ -1,0 +1,7 @@
+<div ngClass="{{dragAreaClass}} drag-file-group {{class}}" >
+    <input #fileInput type="file" [multiple]="false" id="fileUpload"
+           (change)="onFileChange($event)" accept=".csv" style="display:none"/>
+    <button (click)="handleBrowseFile($event)">Choose File</button>
+    <p *ngIf="files.length<1">No file chosen</p>
+    <p *ngIf="files.length>0">{{clipText(files[0].name, 15, 8)}}</p>
+</div>
