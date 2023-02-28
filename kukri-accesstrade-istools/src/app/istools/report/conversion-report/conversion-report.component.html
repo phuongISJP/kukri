@@ -242,7 +242,7 @@
             <div *ngIf="!isFailed && currentPageData && currentPageData.length == 0">{{"No report data is available for these criteria at the moment." | translate}}</div>
             <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
             <div *ngIf="currentPageData && currentPageData.length > 0">
-               <div class="row ten-columns">
+               <div class="row ten-columns" class="conversion-total-result">
                   <div class="col-md-2 col-sm-6">
                     <div class="panel panel-default mb20 mini-box panel-hovered">
                         <div class="panel-body">
@@ -303,6 +303,18 @@
                           </div>
                       </div>
                   </div>
+                  <div class="col-md-2 col-sm-6">
+                      <div class="panel panel-default mb20 mini-box panel-hovered">
+                          <div class="panel-body">
+                              <div class="clearfix">
+                                  <div class="info left">
+                                      <h4 class="mt0 text-pink text-bold">{{summary.totalBonus | number: summaryReportDecimalFormat | currency: currencyCode}}</h4>
+                                      <h5 class="text-light mb0">{{"Total Bonus Reward" | translate}}</h5>
+                                  </div>
+                              </div>
+                          </div>
+                      </div>
+                  </div>
               </div>
               <div class="table-responsive">
                   <table class="table table-hover table-single-line">
@@ -317,6 +329,11 @@
                               <th class="text-left">{{"Transaction Amount" | translate}}</th>
                               <th class="text-left">{{"Discount Amount" | translate}}</th>
                               <th class="text-left">{{"Commission Type" | translate}}</th>
+                              <th class="text-left">{{"At Bonus" | translate}}</th>
+                              <th class="text-left">{{"Publisher Bonus" | translate}}</th>
+                              <th class="text-left">{{"Merchant Agent Bonus" | translate}}</th>
+                              <th class="text-left">{{"Publisher Agent Bonus" | translate}}</th>
+                              <th class="text-left">{{"Bonus Setting ID" | translate}}</th>
                               <th class="text-left">{{"Publisher Reward" | translate}}</th>
                               <th class="text-left">{{"AT Commission" | translate}}</th>
                               <th class="text-left">{{"Merchant Agent Commission" | translate}}</th>
@@ -361,6 +378,11 @@
                                   <td class="text-right">{{conversionReport.transactionAmount | thousandsSeparator}}</td>
                                   <td class="text-right">{{conversionReport.discountAmount | thousandsSeparator}}</td>
                                   <td class="text-left">{{conversionReport.rewardType}}</td>
+                                  <td class="text-left">{{conversionReport.atBonus}}</td>
+                                  <td class="text-left">{{conversionReport.publisherBonus}}</td>
+                                  <td class="text-left">{{conversionReport.merchantAgentBonus}}</td>
+                                  <td class="text-left">{{conversionReport.publisherAgentBonus}}</td>
+                                  <td class="text-left">{{conversionReport.bonusSettingId}}</td>
                                   <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
                                   <td class="text-right">{{conversionReport.atCommission | thousandsSeparator}}</td>
                                   <td class="text-right">{{conversionReport.merchantAgentCommission | thousandsSeparator}}</td>

@@ -19,6 +19,13 @@ export module deviceType {
 export module periodBase {
     export const conversionDate: string = 'CONVERSION_DATE';
     export const confirmationDate: string = 'CONFIRMATION_DATE';
+    export const occurrenceDate: string = 'OCCURRENCE_DATE';
+}
+
+export module bonusType {
+    export const fixed: string = 'FIXED';
+    export const conversion: string = 'CONVERSION';
+    export const all: string = 'ALL';
 }
 
 export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];

@@ -428,7 +428,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.downloadFailPopupConfiguration ).not.toBeNull();
         expect( underTest.downloadFailPopupConfiguration.title ).toEqual( popupTitle );
         expect( underTest.downloadFailPopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.downloadFailPopupConfiguration.message ).toEqual( popupMessage );
+        expect( underTest.downloadFailPopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 
     it( "Method setEmailUpdatePopupConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {
@@ -445,7 +445,7 @@ describe( 'CampaignReportComponent Test', () => {
         expect( underTest.emailUpdatePopupConfiguration ).not.toBeNull();
         expect( underTest.emailUpdatePopupConfiguration.title ).toEqual( popupTitle );
         expect( underTest.emailUpdatePopupConfiguration.actionConfirmationButtonName ).toEqual( "OK" );
-        expect( underTest.emailUpdatePopupConfiguration.message ).toEqual( popupMessage );
+        expect( underTest.emailUpdatePopupConfiguration.messageWithInnerHtml ).toEqual( popupMessage );
     });
 
     it( "Method setDownloadProcessInformationPopConfiguration SHOULD set correct popupConfiguration WHEN called ", () => {

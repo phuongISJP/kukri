@@ -13,4 +13,5 @@ export module Permissions {
     export const approvedToPendingOrRejected: string = "developer:approved_to_pending_or_rejected";
     export const rejectedToPendingOrApproved: string = "developer:rejected_to_pending_or_approved";
     export const pendingToApprovedOrRejected: string = "action_approval:mass_action_approve_csv";
+    export const viewBonusReport: string = "report:view_bonus_report";
 }

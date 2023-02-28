@@ -9,7 +9,7 @@ import {
     PopupConfiguration,
     Report,
     ReportConditions,
-    PendingForMerchantPaymentConfiguration
+    PendingForMerchantPaymentConfiguration, BonusReportConditions
 } from '../../shared/models';
 import {
     campaignElementId,
@@ -465,7 +465,21 @@ export class BaseReportComponent<M, C extends ReportConditions> {
                     this.setDownloadFailPopupConfiguration( error );
                 }
                 );
-        } else {
+        } else if ( isConfirmed && this.conditions instanceof BonusReportConditions) {
+            this.isShowDownloadConfirmationPopup = false;
+            this.reportService.requestBonusReportForAsyncExport( this.conditions,
+                this.findZoneId() ).subscribe(
+                success => {
+                    this.isLoading = false;
+                    this.setDownloadProcessInformationPopConfiguration();
+                },
+                error => {
+                    this.isLoading = false;
+                    this.setDownloadFailPopupConfiguration( error );
+                }
+                );
+        }
+        else {
             this.isLoading = false;
             this.isShowDownloadConfirmationPopup = false;
         }
@@ -482,7 +496,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     setDownloadFailPopupConfiguration( errorResponse: any ) {
         this.isShowDownloadFailPopup = true;
         this.downloadFailPopupConfiguration.title = "Sorry! Your request failed.";
-        this.downloadFailPopupConfiguration.message = "<span class='wrapped-err-msg'>"+ "Error code: " + errorResponse.status + "<br><br>" + "Error message: " + errorResponse.error.errorMessage +"</span>";
+        this.downloadFailPopupConfiguration.messageWithInnerHtml = "<span class='wrapped-err-msg'>"+ "Error code: " + errorResponse.status + "<br><br>" + "Error message: " + errorResponse.error.errorMessage +"</span>";
         this.downloadFailPopupConfiguration.actionConfirmationButtonName = "OK";
         this.downloadFailPopupConfiguration.actionConfirmationButtonClass = 'text-center';
     }
@@ -490,7 +504,7 @@ export class BaseReportComponent<M, C extends ReportConditions> {
     setEmailUpdatePopupConfiguration() {
         this.isShowEmailUpdatePopup = true;
         this.emailUpdatePopupConfiguration.title = "Download";
-        this.emailUpdatePopupConfiguration.message = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
+        this.emailUpdatePopupConfiguration.messageWithInnerHtml = "An available email address is required to download the report. Please " + `<a href=` + staffAccountSettingPage + ` target='_blank'>update your email address</a>`
             + " and try again.";
         this.emailUpdatePopupConfiguration.actionConfirmationButtonName = "OK";
         this.emailUpdatePopupConfiguration.actionConfirmationButtonClass = 'text-center';
