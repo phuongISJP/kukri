@@ -187,7 +187,7 @@ export class DetailsTabComponent {
         if ( reward.customerTypeName ) {
             name = `${customerTypeLabel}: ${reward.customerTypeName}`;
         }
-        name = `${name} - Sales `;
+        name = `${name} - Sales`;
         let below = '~';
         if ( reward.isAllSameRewardAmount ) {
             below = '';
