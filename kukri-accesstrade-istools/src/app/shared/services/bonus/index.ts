@@ -1,1 +1,1 @@
-export * from './bonus.service';
+export * from './bonus.service'

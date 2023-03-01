@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs-compat/observable/forkJoin';
 import { CategoryService, Item, ItemGroup, PublisherAccountService, SiteService, SocialMediaAccountProgresses } from 'src/app/shared';
@@ -10,12 +10,12 @@ import { Location } from '@angular/common';
   templateUrl: '../common/common.component.html',
   styleUrls: ['../social-media-accounts.component.css']
 })
-export class SocialMediaAccountEditorComponent extends CommonComponent {
+export class SocialMediaAccountEditorComponent extends CommonComponent implements AfterViewInit{
   @Input() submitButton = SocialMediaAccountProgresses.EDIT_ACCOUNT_SUBMIT_BUTTON_NAME;
   page = SocialMediaAccountProgresses.EDIT_ACCOUNT_PAGE_NAME;
   currentSiteId: number;
   isLoading: boolean = false;
-
+  @ViewChild('focus', {static: false}) inputFocus : ElementRef;
   constructor(
     protected siteService: SiteService,
     protected route: ActivatedRoute,
@@ -25,6 +25,10 @@ export class SocialMediaAccountEditorComponent extends CommonComponent {
     protected publisherAccountService: PublisherAccountService) {
     super(siteService, router, location, publisherAccountService);
     this.titlePage = SocialMediaAccountProgresses.EDIT_ACCOUNT_TITLE;
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => this.inputFocus.nativeElement.focus(), 600);
   }
 
   ngOnInit() {

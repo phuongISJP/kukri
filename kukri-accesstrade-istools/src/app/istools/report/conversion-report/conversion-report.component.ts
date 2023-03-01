@@ -37,7 +37,8 @@ import { CheckboxFilterPipe, ItemValuesPipe } from '../../../shared/pipes';
 
 @Component( {
     selector: 'app-conversion-report',
-    templateUrl: './conversion-report.component.html'
+    templateUrl: './conversion-report.component.html',
+    styleUrls: [ './conversion-report.component.css' ]
 })
 export class ConversionReportComponent extends DateBasedReportComponent<ConversionReportItem, ConversionReportConditions>{
 
@@ -99,7 +100,6 @@ export class ConversionReportComponent extends DateBasedReportComponent<Conversi
 
     showReport(): void {
         this.isFailed = false;
-
         this.prepareReportConditions();
         this.loadReportItems( this.reportService.getConversionReport( this.conditions, this.findZoneId() ), this.doNext );
     }

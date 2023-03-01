@@ -16,7 +16,8 @@ import {BonusSettingModule} from "./bonus-setting/bonus-setting.module";
 @NgModule({
     imports: [
         RouterModule,
-        BonusSettingModule
+        BonusSettingModule,
+        RouterModule,
     ],
     providers: [FileService, CountryService, MomentService, PermissionService, LocalizationService, StaffAccountService, BonusService],
     declarations: [BaseBonusComponent],

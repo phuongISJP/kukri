@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { CategoryService, ItemGroup, PublisherAccountService, Site, SiteService, SocialMediaAccountProgresses } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
@@ -8,12 +8,11 @@ import { Location } from '@angular/common';
   selector: 'add-social-account-selector',
   templateUrl: '../common/common.component.html',
   styleUrls: ['../social-media-accounts.component.css']
-
 })
-export class AddAccountComponent extends CommonComponent {
+export class AddAccountComponent extends CommonComponent implements AfterViewInit{
   @Input() submitButton = SocialMediaAccountProgresses.ADD_ACCOUNT_SUBMIT_BUTTON_NAME;
   page = SocialMediaAccountProgresses.ADD_ACCOUNT_PAGE_NAME;
-
+  @ViewChild('focus', {static: false}) inputFocus : ElementRef;
   constructor(protected siteService: SiteService,
     protected router: Router,
     protected categoryService: CategoryService,
@@ -21,6 +20,10 @@ export class AddAccountComponent extends CommonComponent {
     protected publisherAccountService: PublisherAccountService) {
     super(siteService, router, location, publisherAccountService);
     this.titlePage = SocialMediaAccountProgresses.ADD_ACCOUNT_TITLE;
+  }
+
+  ngAfterViewInit(): void {
+    setTimeout(() => this.inputFocus.nativeElement.focus(), 500);
   }
 
   ngOnInit() {

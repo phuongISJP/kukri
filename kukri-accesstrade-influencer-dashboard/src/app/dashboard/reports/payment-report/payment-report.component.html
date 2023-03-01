@@ -1,30 +1,34 @@
 <!-- header start -->
 <header class="max-mob-size m-auto">
   <page-title [title]="'Payments'"></page-title>
-  <div class="report-container report-line text-center report-head-line mt-4rem">
-    <div class="text-left w-25">
-      <a [class.d-none]="!hasPreviousTime()"
-        class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
-        (click)="changeYear(-1)">{{selectedYear - 1}}</a>
-    </div>
-    <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{selectedYear}}</a>
-    <div class="text-right w-25">
-      <a [class.d-none]="!hasNextTime()"
-        class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
-        (click)="changeYear(1)">{{selectedYear + 1}}</a>
+  <div class="background-gray-header">
+    <div class="background-white border-top-radius">
+      <div class="report-container report-line text-center report-head-line mt-4rem border-top-radius">
+        <div class="text-left w-25">
+          <a [class.d-none]="!hasPreviousTime()"
+             class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+             (click)="changeYear(-1)">{{selectedYear - 1}}</a>
+        </div>
+        <a class="text-secondary text-center font-size-24 font-weight-400 flex-grow-1">{{selectedYear}}</a>
+        <div class="text-right w-25">
+          <a [class.d-none]="!hasNextTime()"
+             class="text-secondary font-size-14 font-weight-400 line-height-36 text-decoration-underline"
+             (click)="changeYear(1)">{{selectedYear + 1}}</a>
+        </div>
+      </div>
+      <table class="table table-bordernone mb-0 text-center">
+        <thead>
+        <tr>
+          <th class="text-left">{{"Paid Month" | translate}}</th>
+          <th class="text-right">{{"Paid Amount" | translate}}</th>
+        </tr>
+        </thead>
+      </table>
     </div>
   </div>
-  <table class="table table-bordernone mb-0 text-center">
-    <thead>
-      <tr>
-        <th class="text-left">{{"Paid Month" | translate}}</th>
-        <th class="text-right">{{"Paid Amount" | translate}}</th>
-      </tr>
-    </thead>
-  </table>
 </header>
 <div class="max-mob-size m-auto report-side-form detail-report-pd">
-  <div *ngIf="payments && payments.length > 0" class="background-white payment-scroll">
+  <div *ngIf="payments && payments.length > 0" class="background-white payment-scroll padding-header">
     <div class="col-md-12 xl-100">
       <div class="card o-hidden widget-cards">
         <div class="card-body">

@@ -1,10 +1,12 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from "@angular/router";
 import { Observable, of } from "rxjs";
+import { SanitizeHtmlPipe } from 'src/app';
 import { EditComponent } from "../../../../../../app/istools/integration/influencers/";
 import {
     CampaignService,
     CreativeService,
+    ExternalFileReaderService,
     PermissionService,
     ProductFeedSynchronizationService
 } from "../../../../../../app/shared/services/";
@@ -27,6 +29,16 @@ class MockRouter {
 class MockProductFeedSynchronizationService {
 }
 
+class MockSanitizeHtmlPipe {
+    transform() {
+    }
+}
+
+class MockExternalFileReaderService {
+    read( path: string ) {
+    }
+}
+
 describe( 'Component: EditComponent test', () => {
     let underTest: EditComponent;
     const mockActivatedRoute = new MockActivatedRoute();
@@ -34,6 +46,8 @@ describe( 'Component: EditComponent test', () => {
     const mockPermissionService = new MockPermissionService();
     const mockRouter = new MockRouter();
     const mockProductFeedSynchronizationService = new MockProductFeedSynchronizationService();
+    const mockSanitizeHtmlPipe = new MockSanitizeHtmlPipe();
+    const mockExternalFileReaderService = new MockExternalFileReaderService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -42,7 +56,9 @@ describe( 'Component: EditComponent test', () => {
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: PermissionService, useValue: mockPermissionService },
                 { provide: Router, useValue: mockRouter },
-                { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService }
+                { provide: ProductFeedSynchronizationService, useValue: mockProductFeedSynchronizationService },
+                { provide: SanitizeHtmlPipe, useValue: mockSanitizeHtmlPipe },
+                { provide: ExternalFileReaderService, useValue: mockExternalFileReaderService }
             ]
         } );
     } );

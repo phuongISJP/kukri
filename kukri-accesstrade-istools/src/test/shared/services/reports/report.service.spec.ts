@@ -1,6 +1,12 @@
-import { inject, TestBed } from '@angular/core/testing';
+import { inject, TestBed } from "@angular/core/testing";
+import { Response, ResponseOptions } from "@angular/http";
+import * as moment from "moment";
+import * as momentTz from "moment-timezone";
+import { Observable, of } from "rxjs";
 import {
     ApiService,
+    BonusReportConditions,
+    BonusReportConditionsForDownload,
     CampaignReportConditions,
     CampaignReportConditionsForDownload,
     Checkbox,
@@ -14,15 +20,8 @@ import {
     ReportService,
     SiteReportConditions,
     SiteReportConditionsForDownload
-} from '../../../../app';
-import * as momentTz from 'moment-timezone';
-import { Observable, of } from 'rxjs';
-import {
-    Response,
-    ResponseOptions,
-} from '@angular/http'
-import { Assert } from '../../../assert';
-import * as moment from 'moment';
+} from "../../../../app";
+import { Assert } from "../../../assert";
 
 export class MockApiService {
     getData( path: string ): Observable<any> {
@@ -526,13 +525,13 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createSiteIds SHOULD create correct parameters WHEN given site IDs and selected sites', () => {
       // given
       const siteIds = '1\n2\n3';
       const selectedSites = '10|15';
       const expectedParameters: string[] = ['1', '2', '3', '10', '15'];
-      
+
       // when
       let actual = underTest.createSiteIds( siteIds, selectedSites );
 
@@ -594,7 +593,7 @@ describe('ReportService Test', () => {
       //
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createSiteIds SHOULD create correct parameters WHEN given site IDs and empty selected sites', () => {
       // given
       const siteIds = '1\n2\n3';
@@ -659,7 +658,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createVerificationIds SHOULD create correct parameters WHEN given verification IDs', () => {
       // given
       const verificationIds = '1\n2\n3';
@@ -710,7 +709,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createProductIds SHOULD create correct parameters WHEN given product IDs', () => {
       // given
       const productIds = '1\n2\n3';
@@ -762,7 +761,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createCreativeIds SHOULD create correct parameters WHEN given creative IDs', () => {
       // given
       const creativeIds = '1\n2\n3';
@@ -813,7 +812,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createResultIds SHOULD create correct paramters WHEN given result IDs', () => {
       // given
       const resultIds = '1\n2\n3';
@@ -864,7 +863,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createRanks SHOULD create correct parameters WHEN given ranks', () => {
       // given
       const ranks = '1\n2\n3';
@@ -904,7 +903,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createDeviceTypes SHOULD create correct parameters WHEN given selected device types', () => {
       // given
       const selectedDeviceTypes: Checkbox[] = [new Checkbox( 'Android', true ),
@@ -969,7 +968,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it('Method createSiteCategories SHOULD create correct paramters WHEN given selected site categories', () => {
       // given
       const selectedSiteCategories: string = '0|1';
@@ -1022,7 +1021,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it('Method createSelectedCampaignTypes SHOULD create correct parameters WHEN given selected campaign types', () => {
       // given
       const selectedCampaignTypes: Checkbox[] = [ new Checkbox( 'CPA', true ),
@@ -1221,7 +1220,7 @@ describe('ReportService Test', () => {
       // then
       expect( parameters ).toEqual( expectedParameters );
   });
-  
+
   it( 'Method createSelectedPublisherAgencyId SHOULD create correct parameters WHEN publisher agency ID is greater than zero', () => {
       // given
       const selectedPublisherAgencyID: number = 1;
@@ -1245,6 +1244,99 @@ describe('ReportService Test', () => {
       // then
       expect( actual ).toEqual( expectedParameters );
   });
+
+  it( "Method createBonusSettingIds SHOULD create correct parameters WHEN given Bonus Setting IDs", () => {
+      // given
+      const bonusSettingIds = "1\n2\n3";
+      const expectedParameters: string[] = ["1", "2", "3"];
+
+      // when
+      let actual = underTest.createBonusSettingIds( bonusSettingIds );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  } );
+
+  it('Method createBonusSettingIdsParameter SHOULD create correct parameters WHEN given Bonus Setting IDs', () => {
+      // given
+      const bonusSettingIds = '1\n2\n3';
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [ 'bonusSettingIds=1|2|3' ];
+
+      // when
+      underTest.createBonusSettingIdsParameter( bonusSettingIds, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedBonusStatuses SHOULD create correct parameters WHEN given selected bonus statuses', () => {
+      // given
+      const selectedBonusStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true ),
+          new Checkbox( 'PENDING', true ),
+          new Checkbox( 'REJECTED', false )];
+      const expectedParameters: string[] = ['APPROVED', 'PENDING', ''];
+
+      // when
+      let actual = underTest.createSelectedBonusStatuses( selectedBonusStatuses );
+
+      // then
+      expect( actual ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedBonusStatuses SHOULD create correct parameters WHEN given empty bonus statuses', () => {
+      // given
+      const selectedBonusStatuses: Checkbox[] = [];
+      const parameters: string[] = [];
+      const expectedParameters: string[] = [];
+
+      // when
+      underTest.createSelectedBonusStatuses( selectedBonusStatuses );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it( 'Method createSelectedBonusStatusesParameter SHOULD create correct parameters WHEN given selected bonus statuses', () => {
+      // given
+        const selectedBonusStatuses: Checkbox[] = [new Checkbox( 'APPROVED', true ),
+        new Checkbox( 'PENDING', true ),
+        new Checkbox( 'REJECTED', false )];
+        const parameters: string[] = [];
+        const expectedParameters: string[] = [ 'bonusStatuses=APPROVED|PENDING|' ];
+
+        // when
+        underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
+
+        // then
+        expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it('Method createSelectedBonusStatusesParameter SHOULD create correct parameters WHEN given empty bonus statuses', () => {
+        // given
+        const selectedBonusStatuses: Checkbox[] = [];
+        const parameters: string[] = [];
+        const expectedParameters: string[] = [];
+
+        // when
+        underTest.createSelectedBonusStatusesParameter( selectedBonusStatuses, parameters );
+
+        // then
+        expect( parameters ).toEqual( expectedParameters );
+  });
+
+  it( "Method createBonusTypeParameter SHOULD create correct parameters WHEN given selected bonus types", () => {
+      // given
+      const selectedBonusType: string = "FIXED";
+      const parameters: string[] = [];
+      const expectedParameters: string[] = ["bonusType=FIXED"];
+
+      // when
+      underTest.createBonusTypeParameter( selectedBonusType, parameters );
+
+      // then
+      expect( parameters ).toEqual( expectedParameters );
+  } );
 
   it('Method getConversionReport SHOULD return correct uri WHEN given date condition only and period base is CONVERSION_DATE', () => {
       // given
@@ -1767,7 +1859,7 @@ describe('ReportService Test', () => {
             'toDate=2018%2d08%2d01T00%3A00%3A00%2B07%3A00',
             'periodBase=CONFIRMATION_DATE'];
         const zoneId = 'Asia/Singapore';
-        
+
         spyOn( underTest, 'createSelectedStatusesParameter' ).and.stub();
         spyOn( underTest, 'createSiteTypesParameter' ).and.stub();
         spyOn( underTest, 'createSelectedCampaignTypesParameter' ).and.stub();
@@ -1851,6 +1943,71 @@ describe('ReportService Test', () => {
             Assert.assertSame( expected, value );
         } );
     });
+
+    it( 'Method getBonusReport SHOULD return correct response WHEN called', () => {
+        // given
+        const fromDate = '2018-07-01';
+        const toDate = '2018-07-31';
+        const conditions: BonusReportConditions =
+            new BonusReportConditions( fromDate, toDate );
+        conditions.selectedPeriodBase = 'CONFIRMATION_DATE';
+        conditions.selectedStatuses = [
+            new Checkbox('APPROVED', true),
+            new Checkbox('PENDING', true),
+            new Checkbox('REJECTED', true),
+        ];
+        conditions.selectedCountryCode = 'VN';
+        conditions.bonusTypes = 'ALL';
+        conditions.campaignIds = '';
+        conditions.selectedCampaigns = '';
+        conditions.siteIds = '';
+        conditions.selectedSites = '';
+        conditions.bonusSettingIds = '';
+        const expected = '/v1/staff/reports/bonus?fromDate=2018-07-01&toDate=2018-07-31&periodBase=CONFIRMATION_DATE&limit=10&page=1';
+        const parameters: string[] = [
+            'fromDate=2018-07-01',
+            'toDate=2018-07-31',
+            'periodBase=CONFIRMATION_DATE',
+            'limit=10',
+            'page=1',
+        ];
+        const zoneId = 'Asia/Vietnam';
+        spyOn( underTest, 'createSiteIdsParameter' ).and.stub();
+        spyOn( underTest, 'createCampaignIdsParameter' ).and.stub();
+        spyOn( underTest, 'createBonusSettingIdsParameter' ).and.stub();
+        spyOn( underTest, 'createBonusTypeParameter' ).and.returnValue( 'bonusType=FIXED' );
+        spyOn( underTest, 'createSelectedBonusStatusesParameter' ).and.returnValue( 'statuses=APPROVED|PENDING|REJECTED' );
+        spyOn( underTest, 'createCountryCodeParameter').and.returnValue( 'countryCode=VN' );
+
+        // when
+        const actual = underTest.getBonusReport( conditions, zoneId );
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+        expect( underTest.createSiteIdsParameter ).toHaveBeenCalledWith( conditions.siteIds, conditions.selectedSites, parameters );
+        expect( underTest.createCampaignIdsParameter ).toHaveBeenCalledWith( conditions.campaignIds, conditions.selectedCampaigns, parameters );
+        expect( underTest.createBonusTypeParameter ).toHaveBeenCalledWith( conditions.bonusTypes, parameters );
+        expect( underTest.createBonusSettingIdsParameter ).toHaveBeenCalledWith( conditions.bonusSettingIds, parameters );
+        expect( underTest.createSelectedBonusStatusesParameter ).toHaveBeenCalledWith( conditions.selectedStatuses, parameters );
+        expect( underTest.createCountryCodeParameter ).toHaveBeenCalledWith( conditions.selectedCountryCode, parameters );
+    } );
+
+    it( 'Method getBonusMappingDetails SHOULD return correct response WHEN called', () => {
+        // given
+        const bonusId = '1';
+        const expected = '/v1/staff/reports/bonus-mapping/' + bonusId;
+        spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+        // when
+        const actual = underTest.getBonusMappingDetails( bonusId );
+
+        // then
+        actual.subscribe( value => {
+            Assert.assertSame( expected, value );
+        } );
+    } );
 
     it( 'Method requestConversionReportForAsyncExport SHOULD return correct response WHEN called and period base is CONFIRMATION_DATE', () => {
         // given
@@ -2199,7 +2356,7 @@ describe('ReportService Test', () => {
 
         const zoneId = 'Asia/Singapore';
 
-        const apiUrl = '/v1/staff/reports/site/async-export'; 
+        const apiUrl = '/v1/staff/reports/site/async-export';
 
         let siteReportConditionsForDownload: SiteReportConditionsForDownload = new SiteReportConditionsForDownload( fromDateParameter, toDateParameter );
         siteReportConditionsForDownload.countryCode = countryCode;
@@ -2247,4 +2404,74 @@ describe('ReportService Test', () => {
         expect( underTest.createSelectedPublisherAgencyId ).toHaveBeenCalledWith( publisherAgencyId );
         expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( apiUrl, siteReportConditionsForDownload );
     });
+
+    it( "Method requestBonusReportForAsyncExport SHOULD return correct uri WHEN it called", () => {
+        // given
+        const fromDate = "2020-01-18";
+        const toDate = "2020-01-19";
+        const fromDateParameter = "2020-01-18T12:34:56+0000";
+        const toDateParameter = "2020-07-31T23:45:06+1000";
+        const countryCode = "VN";
+        const selectedBonusType = "FIXED";
+        const selectedBonusStatus= [];
+        const bonusSettingIds = "";
+        const siteIds = "";
+        const selectedSites = "";
+        const campaignIds = "";
+        const selectedCampaigns = "";
+        const selectedPeriodBase = "CONFIRMATION_DATE";
+
+        let conditions: BonusReportConditions = new BonusReportConditions( fromDate, toDate );
+        conditions.selectedCountryCode = countryCode;
+        conditions.selectedPeriodBase = selectedPeriodBase;
+        conditions.selectedBonusType = selectedBonusType;
+        conditions.selectedStatuses = selectedBonusStatus;
+        conditions.bonusSettingIds = bonusSettingIds;
+        conditions.siteIds = siteIds;
+        conditions.selectedSites = selectedSites;
+        conditions.campaignIds = campaignIds;
+        conditions.selectedCampaigns = selectedCampaigns;
+
+
+        const responseMock: Response = new Response( new ResponseOptions() );
+        const expectedParameters: string[] = [];
+        const apiUrl = "/v1/staff/reports/bonus/async-export";
+
+        spyOn( underTest, "changeDateFormatFor" ).and.callFake( function( arg ) {
+            if ( arg === fromDate ) {
+                return fromDateParameter;
+            } else if ( arg === toDate ) {
+                return toDateParameter;
+            }
+        } );
+
+        const zoneId = "Asia/Vietnam";
+
+        responseMock.status = 200;
+        spyOn( mockApiService, "putDataAndExtractResult" ).and.returnValue( of( responseMock ) );
+
+        let bonusReportConditionsForDownload: BonusReportConditionsForDownload = new BonusReportConditionsForDownload( fromDateParameter, toDateParameter );
+        bonusReportConditionsForDownload.periodBase = selectedPeriodBase;
+        bonusReportConditionsForDownload.bonusSettingIds = expectedParameters;
+        bonusReportConditionsForDownload.bonusType = selectedBonusType;
+        bonusReportConditionsForDownload.statuses = expectedParameters;
+        bonusReportConditionsForDownload.siteIds = expectedParameters;
+        bonusReportConditionsForDownload.campaignIds = expectedParameters;
+        bonusReportConditionsForDownload.countryCode = countryCode;
+
+        spyOn( underTest, "createSelectedBonusStatuses" ).and.returnValue( selectedBonusStatus );
+        spyOn( underTest, "createBonusSettingIds" ).and.returnValue( expectedParameters );
+        spyOn( underTest, 'createSiteIds' ).and.returnValue( expectedParameters );
+        spyOn( underTest, "createCampaignIds" ).and.returnValue( expectedParameters );
+
+        // when
+        underTest.requestBonusReportForAsyncExport( conditions, zoneId );
+
+        // then
+        expect( underTest.createSelectedBonusStatuses ).toHaveBeenCalledWith( selectedBonusStatus );
+        expect( underTest.createBonusSettingIds ).toHaveBeenCalledWith( bonusSettingIds );
+        expect( underTest.createSiteIds ).toHaveBeenCalledWith( siteIds, selectedSites );
+        expect( underTest.createCampaignIds ).toHaveBeenCalledWith( campaignIds, selectedCampaigns );
+        expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( apiUrl, bonusReportConditionsForDownload );
+    } );
 });

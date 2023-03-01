@@ -3,4 +3,5 @@ export class CreativeDetails {
     groupName: string;
     groupDescription: string;
     imageUrl: string;
+    brandLogoUrl: string;
 }

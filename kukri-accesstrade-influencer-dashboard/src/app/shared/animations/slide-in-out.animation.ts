@@ -1,4 +1,4 @@
-﻿﻿import { trigger, state, animate, transition, style } from '@angular/animations';
+﻿import { trigger, state, animate, transition, style } from '@angular/animations';
 
 export const slideInOutAnimation =
     trigger( 'slideInOutAnimation', [

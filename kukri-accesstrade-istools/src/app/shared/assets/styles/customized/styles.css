@@ -31,7 +31,7 @@
 
 .theme-zero .ui-toggle label > input + span,
 .theme-zero .ui-toggle label > input + i {
-    background-color: #4CAF50;
+    background-color: #4caf50;
 }
 
 .theme-zero .main-container .nav-wrap .site-nav .nav-list li.active a {
@@ -48,7 +48,6 @@
     border-color: #3f51b5;
     background: #3f51b5;
 }
-
 
 /*
   Basic styles.
@@ -73,7 +72,6 @@
 .panel.background {
     min-height: 600px;
 }
-
 
 /*
   Logo styles.
@@ -100,7 +98,6 @@
     height: 200px;
 }
 
-
 /*
   Checkbox styles
 */
@@ -117,7 +114,6 @@
 .ui-checkbox-center label > span:before {
     top: 0;
 }
-
 
 /*
   Icon styles.
@@ -153,17 +149,16 @@
 }
 
 .icon-success {
-    color: #4CAF50;
+    color: #4caf50;
 }
 
 .icon-info {
-    color: #2196F3;
+    color: #2196f3;
 }
 
 .icon-pink {
-    color: #E91E63;
+    color: #e91e63;
 }
-
 
 /*
   Modal styles.
@@ -180,7 +175,6 @@
     left: 32px;
     right: 32px;
 }
-
 
 /*
   Loader styles.
@@ -274,7 +268,6 @@
         transform: rotate(360deg);
     }
 }
-
 
 /*
   Drop menu styles.
@@ -412,14 +405,14 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
 .help-tip-icon {
     display: inline-block;
     text-align: center;
-    background-color: #BCDBEA;
+    background-color: #bcdbea;
     border-radius: 50%;
     width: 18px;
     height: 18px;
     font-size: 8px;
     line-height: 20px;
     font-weight: bold;
-    color: #FFF;
+    color: #fff;
 }
 
 .help-tip:hover span {
@@ -432,12 +425,12 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
 .help-tip span {
     display: none;
     text-align: left;
-    background-color: #1E2021;
+    background-color: #1e2021;
     padding: 20px;
     position: absolute;
     border-radius: 3px;
     box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.2);
-    color: #FFF;
+    color: #fff;
     font-size: 13px;
     line-height: 1.4;
     z-index: 1100;
@@ -446,7 +439,7 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
 .help-tip span:after {
     width: 100%;
     height: 40px;
-    content: '';
+    content: "";
     position: absolute;
     top: -40px;
     left: 0;
@@ -479,7 +472,13 @@ tr.google-visualization-table-tr-odd > td.google-visualization-table-td {
     font-weight: bold;
     font-family: arial, helvetica;
     font-size: 10pt;
-    background: #e4e9f4 linear-gradient(to bottom, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.7) 30%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0) 100%);
+    background: #e4e9f4 linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0.8) 0%,
+            rgba(255, 255, 255, 0.7) 30%,
+            rgba(255, 255, 255, 0.5) 60%,
+            rgba(255, 255, 255, 0) 100%
+    );
 }
 
 /**
@@ -545,7 +544,7 @@ table.table-fixed-header th {
 }
 
 table.table-fixed-header tr:after {
-    content: ' ';
+    content: " ";
     display: block;
     visibility: hidden;
     clear: both;
@@ -582,7 +581,8 @@ table.table-fixed-header thead.thead-sm th {
 }
 
 /*Make table row stays in single line*/
-.table-single-line th, .table-single-line tr {
+.table-single-line th,
+.table-single-line tr {
     white-space: nowrap;
 }
 
@@ -699,25 +699,25 @@ input.disabled-input[disabled] {
 }
 
 .global-toast-error {
-  background: #f7c1bd;
-  width: 420px;
-  text-align: center;
-  margin: 0 auto;
-  border-radius: 2px;
-  color: rgb(249, 53, 53);
-  padding: 10px 14px;
-  margin-top: 4px
+    background: #f7c1bd;
+    width: 420px;
+    text-align: center;
+    margin: 0 auto;
+    border-radius: 2px;
+    color: rgb(249, 53, 53);
+    padding: 10px 14px;
+    margin-top: 4px;
 }
 
 .global-toast-success {
-  background: #B9F1E4;
-  width: 420px;
-  text-align: center;
-  margin: 0 auto;
-  border-radius: 2px;
-  color: #066B54;
-  padding: 10px 14px;
-  margin-top: 4px
+    background: #b9f1e4;
+    width: 420px;
+    text-align: center;
+    margin: 0 auto;
+    border-radius: 2px;
+    color: #066b54;
+    padding: 10px 14px;
+    margin-top: 4px;
 }
 
 /*================== START - Hide left menu for kukri insight. ==================*/
@@ -742,7 +742,7 @@ input.disabled-input[disabled] {
     margin-left: 5px;
 }
 
-.form-control[name='dateRangePicker'][readonly] {
+.form-control[name="dateRangePicker"][readonly] {
     background: none;
     cursor: pointer;
 }
@@ -773,11 +773,14 @@ input.disabled-input[disabled] {
     font-size: 18px !important;
 }
 
-
 .required:after {
     content: "*";
     position: relative;
     font-size: inherit;
     color: #d91a0c;
     padding-left: 0.25rem;
+}
+
+.thead-gray {
+    background-color: #f5f5f5;
 }
