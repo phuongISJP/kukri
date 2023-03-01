@@ -3,10 +3,12 @@ import { ApiService, StringService, JwtService, FileService } from '../../../../
 import { Router } from '@angular/router';
 import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
+import { HttpCancelService } from 'src/app/shared/services/common/http-cancel.service';
 
 export class MockJwtService {
     generateRequestOptions(): Observable<any> { return null; };
     generateAuthorizationHeader(): Observable<any> { return null; };
+    generateOptionsDragDrop(options: any): Observable<any> { return null; };
 }
 export class MockRouter { }
 export class MockHttp {
@@ -28,6 +30,7 @@ describe( 'ApiService Test', () => {
     let underTest: ApiService;
     const mockJwtService = new MockJwtService();
     let stringService: StringService;
+    let httpCancelService: HttpCancelService 
     let fileService: FileService;
     let http: HttpClient;
     const mockRouter = new MockRouter();
@@ -35,25 +38,26 @@ describe( 'ApiService Test', () => {
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
-            providers: [ApiService, FileService,
+            providers: [ApiService, FileService, StringService, HttpCancelService,
                 { provide: HttpClient, useValue: new MockHttp() },
-                StringService,
                 { provide: JwtService, useValue: mockJwtService },
-                { provide: Router, useValue: mockRouter }]
+                { provide: Router, useValue: mockRouter },
+            ]
         });
     });
 
-    beforeEach( inject( [ApiService, FileService, HttpClient, StringService], (
+    beforeEach( inject( [ApiService, FileService, HttpClient, StringService, HttpCancelService], (
         apiService: ApiService,
         fileServiceInjection: FileService,
         httpInjection: HttpClient,
-        stringServiceInjection: StringService
+        stringServiceInjection: StringService,
+        httpCancelServiceInjection: HttpCancelService
     ) => {
         http = httpInjection;
         stringService = stringServiceInjection;
         fileService = fileServiceInjection;
         underTest = apiService;
-
+        httpCancelService = httpCancelServiceInjection;
         spyOn( underTest, 'getBaseApiUrl' ).and.returnValue( baseUrl );
     }) );
 
@@ -271,6 +275,7 @@ describe( 'ApiService Test', () => {
         expect( underTest.handleError ).toHaveBeenCalled();
     });
 
+
     it( 'Method postDataAndGetResponseStatus SHOULD return correct data WHEN no error occurs', () => {
         // given
         const path = '/path';
@@ -355,6 +360,29 @@ describe( 'ApiService Test', () => {
         // then
         expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', JSON.stringify( data ), requestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
+    });
+
+    it('Method putDataDragDrop SHOULD return correct data WHEN error occurs', () => {
+        // given
+        const path = '/path';
+        const formData = new FormData();
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        spyOn(mockJwtService, 'generateOptionsDragDrop').and.returnValue(of(requestOptions));
+        spyOn(http, 'put').and.returnValue(throwError(''));
+        spyOn(httpCancelService, 'onCancelPendingRequests' ).and.returnValue(of(''))
+        spyOn(underTest, 'handleError').and.returnValue(of('error'));
+
+        // when
+        const actual = underTest.putDataDragDrop( path, formData )
+        
+        // then
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( mockJwtService.generateOptionsDragDrop).toHaveBeenCalled();
+            expect( http.put ).toHaveBeenCalled();
+            expect( httpCancelService.onCancelPendingRequests).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
     });
 
     it( 'Method putDataAndExtractResult SHOULD return correct data WHEN no error occurs', () => {
@@ -524,11 +552,12 @@ describe( 'ApiService Test', () => {
 
     it( 'Method handleError SHOULD throw response WHEN given error', () => {
         // given
+        const correlationId = 'correlationId';
         const error = new Error();
         error.stack = 'stack';
 
         // when
-        const actual = underTest.handleError( error );
+        const actual = underTest.handleError( error, correlationId );
 
         // then
         actual.subscribe(

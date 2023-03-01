@@ -5,17 +5,15 @@
 /tmp
 
 # dependencies
-/node_modules
 /bower_components
 
 # IDEs and editors
 /.idea
-/.angular
 .project
 .classpath
 *.launch
 .settings/
-
+kukri-accesstrade-istools.iml
 # misc
 /.sass-cache
 /connect.lock
@@ -26,6 +24,8 @@ testem.log
 /typings
 .editorconfig
 package-lock.json
+yarn.lock
+/.angular
 
 # e2e
 /e2e/*.js
@@ -35,3 +35,4 @@ package-lock.json
 .DS_Store
 Thumbs.db
 RemoteSystemsTempFiles/
+/node_modules/

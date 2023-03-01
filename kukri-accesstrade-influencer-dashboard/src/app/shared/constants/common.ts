@@ -38,6 +38,7 @@ export const availableCurrencies: Item<string>[] = [
     new Item("TH", "฿"),
     new Item("VN", "₫")
 ];
+export const publisherDashboardForgetPasswordPage = '/#/sign-in/forgot-password';
 export const aes256Key: string = 'JntxFMlKDfoyrlDZN0myMrfziKle7lWv';
 export const aes256IV: string = 'RpyeNk0dcggJrA8f';
 
@@ -50,3 +51,4 @@ export const utmCampaign = 'utm_campaign';
 export const utmTerm = 'utm_term';
 
 export const chatWidgetScriptId = 'chatWidgetScriptTag';
+export const validParternUrl : string = '(https?://)([\\da-z.-]+)\\.([a-z.]{2,6})[%+=#?&@/\\w .-]*/?';

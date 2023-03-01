@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import {
-    HttpClient,
+    HttpClient, HttpHeaders,
 } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, throwError } from 'rxjs';
 import { map, catchError } from 'rxjs/operators';
 import { domainExtensionByCountryCode } from '../../constants';
 import { env } from '../../../../environments/environment';
+import * as uuid from 'uuid';
 
 @Injectable()
 export class ApiService {
@@ -22,21 +23,23 @@ export class ApiService {
      * @return {Observable<any>}
      */
     getData( path: string, countryCode: string ): Observable<any> {
+        const correlationId = uuid.v4();
         const apiUrl: string = this.getBaseApiUrl() + this.getDomainExtension( countryCode ) + path;
-        return this.http.get<any>( apiUrl ).pipe(
+        return this.http.get<any>( apiUrl, this.generateRequestOptions(correlationId) ).pipe(
             map( response => response ),
-            catchError( response => this.handleError( response ) )
+            catchError( response => this.handleError( response, correlationId ) )
         );
     }
 
     /**
      * Made public for testing.
      */
-    handleError( response: any ) {
+    handleError( response: any, correlationId: string ) {
         if ( response instanceof Error ) {
+            response.stack += " :: " + correlationId;
             return throwError( response );
         }
-        return throwError( new Error( response.message ) );
+        return throwError( new Error( response.message + " :: " + correlationId ) );
     }
 
     /**
@@ -64,4 +67,14 @@ export class ApiService {
     isDomainExtensionRequired(): boolean {
         return env.isDomainExtensionRequired;
     }
+
+    /**
+     * Made public for testing.
+     */
+    generateRequestOptions(correlationId: string): any {
+        return { headers : new HttpHeaders({
+            'X-Correlation-ID': correlationId
+        }) };
+    }
+
 }

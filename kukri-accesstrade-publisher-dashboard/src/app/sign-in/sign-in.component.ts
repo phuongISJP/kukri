@@ -10,6 +10,7 @@ import {
 } from '../shared/constants';
 import { SignIn, Site } from '../shared/models';
 import { Response } from "@angular/http";
+import * as uuid from 'uuid';
 
 @Component( {
     templateUrl: 'sign-in.component.html'
@@ -23,6 +24,7 @@ export class SignInComponent {
     isSystemError: boolean = false;
     isRemembered: boolean = false;
     systemErrorTime: string = '';
+    correlationId: string = '';
     langAvailable: {};
 
     constructor( private authService: AuthService,
@@ -56,12 +58,13 @@ export class SignInComponent {
         } else {
             localStorage.removeItem( localStorageName.accountName );
         }
-
-        this.authService.signIn( this.account.name, this.account.password ).subscribe(
+        this.correlationId = this.getCorrelationId();
+        this.authService.signIn( this.account.name, this.account.password, this.correlationId ).subscribe(
             success => {
                 this.isLoading = false;
                 this.jwtService.loadAuthInfo();
                 this.setCurrentSite();
+                this.saveSingleSignOn();
             },
             ( error: Response ) => {
                 if ( error.status == ResponseStatusCodes.unauthorized ) {
@@ -93,5 +96,13 @@ export class SignInComponent {
         const initialUrl: string = this.authService.getInitialUrl;
         this.authService.setInitialUrl = EMPTY;
         this.router.navigate( [initialUrl ? initialUrl : '/dashboard'] );
+    }
+
+    getCorrelationId(): string {
+        return uuid.v4();
+    }
+
+    saveSingleSignOn() {
+        this.localStorageService.setBooleanItem( localStorageName.isSingleSignOn, false );
     }
 }

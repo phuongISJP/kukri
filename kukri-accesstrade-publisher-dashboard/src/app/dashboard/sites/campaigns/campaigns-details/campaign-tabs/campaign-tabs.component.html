@@ -1,0 +1,50 @@
+<div *ngIf="!isLoading">
+  <mat-tab-group class="scroll" animationDuration="2ms" [(selectedIndex)]="selectedTab" dynamicHeight>
+   <mat-tab label="{{'Details' | translate}}">
+    <ng-template matTabContent>
+     <div class="col-md-12 col-xs-12 pd0">
+      <app-details-tab [campaign]="campaign"></app-details-tab>
+     </div>
+     </ng-template>
+   </mat-tab>
+   <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING'">
+    <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
+      <mat-tab label="{{'Affiliate Links' | translate}}">
+      <ng-template matTabContent>
+          <div>
+            <app-affiliate-link-tab [campaign]="campaign" [isCustomCreativeAvailable]="isCustomCreativeAvailable" (showCreativeDetails)="showDetails($event)"></app-affiliate-link-tab>
+          </div>
+       </ng-template>
+      </mat-tab>
+    </div>
+    <div *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
+      <mat-tab label="{{'Banners' | translate}}">
+        <ng-template matTabContent>
+          <div class="col-md-12 col-xs-12 pd0">
+            <app-creatives-tab [campaign]="campaign" [isCustomCreativeAvailable]="isCustomCreativeAvailable" (showCreativeDetails)="showDetails($event)"></app-creatives-tab>
+          </div>
+        </ng-template>
+      </mat-tab>
+    </div>
+    <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING'">
+      <mat-tab label="{{customCreativeTabName | translate}}">
+        <ng-template matTabContent>
+          <div class="col-md-12 col-xs-12 pd0">
+          <app-custom-creatives-tab [campaign]="campaign" [campaignTabAvailable]="isCustomCreativeAvailable"></app-custom-creatives-tab>
+          </div>
+       </ng-template>
+      </mat-tab>
+    </div>
+    <div *ngIf="isAffiliatedCampaign && isProductFeedAvailable && campaign.campaignStatus==='RUNNING'">
+      <mat-tab label="{{'Product Feed' | translate}}">
+        <ng-template matTabContent>
+          <div>
+            <app-product-feed-tab [campaign]="campaign"></app-product-feed-tab>
+          </div>
+        </ng-template>
+      </mat-tab>
+    </div>
+    </div>
+  </mat-tab-group>
+</div>
+<loader [isLoaderVisible]="isLoading"></loader>

@@ -7,4 +7,6 @@ import { Component, Input } from "@angular/core";
 
 export class LoaderComponent {
     @Input() isLoaderVisible: boolean;
+
+    @Input() relativePosition: boolean = false;
 }

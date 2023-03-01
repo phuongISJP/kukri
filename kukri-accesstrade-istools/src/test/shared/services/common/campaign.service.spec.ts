@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { CampaignService, ApiService } from '../../../../app';
+import { CampaignService, ApiService, EmailTemplateFormat } from '../../../../app';
 import { Observable, of } from 'rxjs';
 import { ResponseOptions } from "@angular/http";
 import {
@@ -7,6 +7,7 @@ import {
     CampaignBudget,
     CampaignBudgetCreationRequest,
     CityLocation,
+    Item,
     SettingsDetails
 } from "../../../../app/shared/models/";
 
@@ -187,7 +188,7 @@ describe('CampaignService Test', () => {
       // given
       const campaignId : number = 123;
       const url : string = '/v1/staff/campaign/influencers-integration-setting/123';
-      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName' );
+      const expected : SettingsDetails = new SettingsDetails( 'campaignName', '1', 'brandName', 'actionName', EmailTemplateFormat.html, 'campaignDescription' );
 
       spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
 
@@ -207,16 +208,17 @@ describe('CampaignService Test', () => {
       const brandName : string = 'brandName';
       const callToActionButtonName : string = 'actionName';
       const state : number = 0;
+      const campaignDescription : string = 'campaignDescription';
       const url : string = '/v1/staff/campaign/influencers-integration-setting/update';
       const expected : number = 1;
 
       spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( expected ) );
 
       // when
-      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName );
+      let actual = underTest.updateInfluencersIntegrationSetting( campaignId, brandName, state, callToActionButtonName, EmailTemplateFormat.html, campaignDescription );
 
       // then
-      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName } );
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( url, { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName, format: 'HTML', campaignDescription: campaignDescription } );
       actual.subscribe( value => {
           expect( value ).toBe( expected );
       } );
@@ -356,7 +358,37 @@ describe('CampaignService Test', () => {
     });
   });
 
+  it( 'Method getFeaturedCampaigns SHOULD send correct parameter and return correct data WHEN called', () => {
+    // given
+    const countryCode: string = "MY";
+    const expected: Item[] = [];
+    spyOn( mockApiService, 'getData' ).and.returnValue( of( expected ) );
+
+    // when
+    const actual = underTest.getFeaturedCampaigns( countryCode );
+
+    // then
+    expect( mockApiService.getData ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaigns?countryCode=MY' );
+    actual.subscribe( value => {
+        expect( value ).toBe( expected );
+    });
+  });
+  
+  it( 'Method upsertFeaturedCampaigns SHOULD send correct condition WHEN called', () => {
+      // given
+      const campaignIds: number[] = [];
+      const countryCode: string = "SG";
+      spyOn( mockApiService, 'putDataAndExtractResult' ).and.returnValue( of( true ) );
+
+      // when
+      const actual = underTest.upsertFeaturedCampaigns( campaignIds, countryCode );
+
+      // then
+      expect( mockApiService.putDataAndExtractResult ).toHaveBeenCalledWith( '/v1/staff/campaigns/featured-campaigns/upsert',
+              { campaignIds: campaignIds, countryCode: countryCode } );
+  });
+
   function createCampaignBudget(): CampaignBudget {
-    return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit, currencyCode );
+      return new CampaignBudget( budgetId, budgetName, month, type, cap, progress, status, emailSenderLimit, currencyCode );
   }
 });

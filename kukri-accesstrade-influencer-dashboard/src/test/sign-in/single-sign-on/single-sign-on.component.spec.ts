@@ -8,7 +8,8 @@ import {
     AuthService as AccessTradeAuthService,
     CryptoService,
     JwtService,
-    LocalStorageService
+    LocalStorageService,
+    LocalizationService
 } from '../../../app/shared/services';
 
 export class MockActivatedRoute {
@@ -19,8 +20,11 @@ export class MockRouter {
 }
 
 class MockAccessTradeAuthService {
-    authenticateOauth( influencerUser: InfluencerUser ): Observable<any> {
+    validateToken( token: string ): Observable<any> {
         return null;
+    }
+
+    saveAuthInfo( response: any ) {
     }
 }
 
@@ -41,6 +45,12 @@ export class MockLocalStorageService {
     setBooleanItem( key: string, value: boolean ): void { }
 }
 
+class MockLocalizationService {
+    setLanguage(): void {
+        return;
+    }
+}
+
 describe( 'SingleSignOnComponent Test', () => {
     let underTest: SingleSignOnComponent;
 
@@ -50,13 +60,13 @@ describe( 'SingleSignOnComponent Test', () => {
     const mockJwtService: MockJwtService = new MockJwtService();
     const mockCryptoService = new MockCryptoService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockLocalizationService = new MockLocalizationService();
 
     const aes256SingleSignOnKey = 'UryQp3bSYwEmK2XeB4Nw8BdUaGq56Ref';
     const aes256SingleSignOnIv = 'iv29V5ziYK3FlV1b';
 
     const token: string = 'bKcxJJ5oDIhgsITU%2BwDW8q1wy9nJt%2BlJKzTFGkuuorw%3D';
     const decryptToken: string = "1234567890:SG";
-    const socialNetworkId: string = '1234567890';
     const countryCode: string = 'SG';
     const influencerUser: InfluencerUser = new InfluencerUser();
 
@@ -81,6 +91,7 @@ describe( 'SingleSignOnComponent Test', () => {
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: CryptoService, useValue: mockCryptoService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: LocalizationService, useValue: mockLocalizationService }
             ]
         } );
     } );
@@ -92,7 +103,8 @@ describe( 'SingleSignOnComponent Test', () => {
             AccessTradeAuthService,
             JwtService,
             CryptoService,
-            LocalStorageService
+            LocalStorageService,
+            LocalizationService
         ],
         (
             route: ActivatedRoute,
@@ -100,28 +112,29 @@ describe( 'SingleSignOnComponent Test', () => {
             accessTradeAuthService: AccessTradeAuthService,
             jwtService: JwtService,
             cryptoService: CryptoService,
-            localStorageService: LocalStorageService) => {
-            underTest = new SingleSignOnComponent( route, router, accessTradeAuthService, jwtService, cryptoService, localStorageService );
+            localStorageService: LocalStorageService,
+            localizationService : LocalizationService) => {
+            underTest = new SingleSignOnComponent( route, router, accessTradeAuthService, jwtService, cryptoService, localStorageService, localizationService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN authenticate is success', () => {
+    it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN validateToken is success', () => {
         // given
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( decryptToken );
+        const decryptedToken="uid:secret:SG"
+        const response = { acountId: 1, userUid: 'userUid' , secretKey: 'secretKey', countryCode: 'SG' };
+        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( Observable.of( response ) );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
-        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
-        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue(decryptedToken);
+        spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.countryCode ).toBe( countryCode );
-        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
-        expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser );
+        expect( underTest.countryCode ).toBe( countryCode );
+        expect( mockAccessTradeAuthService.validateToken ).toHaveBeenCalledWith( token );
         expect( mockRouter.navigate ).toHaveBeenCalledWith( [ '/dashboard' ] );
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
@@ -129,39 +142,24 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method ngOnInit SHOULD set correct value and call correct methods WHEN an error occurred', () => {
         // given
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( decryptToken );
+        const decryptedToken="uid:secret:SG"
         spyOn( underTest, 'saveCountryCode' ).and.stub();
-        spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
-        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( Observable.throw( new Error ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue(decryptedToken);
 
         // when
         underTest.ngOnInit();
 
-        expect( underTest.countryCode ).toBe( countryCode );
-        expect( mockCryptoService.decryptAES256 ).toHaveBeenCalledWith( token, aes256SingleSignOnKey, aes256SingleSignOnIv );
+        expect( underTest.countryCode ).toBe( 'SG' );
         expect( underTest.saveCountryCode ).toHaveBeenCalled();
-        expect( underTest.createUser ).toHaveBeenCalledWith( socialNetworkId );
         expect( underTest.redirectWithQueryParams ).toHaveBeenCalledWith( '/user-redirection' );
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     } );
 
-    it( 'Method createUser SHOULD return correct data WHEN called', () => {
-        // given
-        underTest.countryCode = countryCode;
-
-        // when
-        const actual: InfluencerUser  = underTest.createUser( socialNetworkId );
-
-        // then
-        expect( actual.countryCode ).toBe( countryCode );
-        expect( actual.socialNetworkId ).toBe( socialNetworkId );
-        expect( actual.socialNetworkType ).toBe( socialNetworkType.google );
-    } );
-    
     it( 'Method saveCountryCode SHOULD call correct methods WHEN called', () => {
         // given
         underTest.countryCode = countryCode;
@@ -178,10 +176,11 @@ describe( 'SingleSignOnComponent Test', () => {
 
     it( 'Method saveSingleSignOn SHOULD call correct method WHEN called', () => {
         // given
+        const isUserSingleSignIn = true;
         spyOn( mockLocalStorageService, 'setBooleanItem' ).and.stub();
 
         // when
-        underTest.saveSingleSignOn();
+        underTest.saveSingleSignOn(isUserSingleSignIn);
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isSingleSignOn, true );

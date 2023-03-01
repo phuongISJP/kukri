@@ -13,3 +13,4 @@ export * from './country.service';
 export * from './file.service';
 export * from './cache.service';
 export * from './category.service';
+export * from './notification.service';

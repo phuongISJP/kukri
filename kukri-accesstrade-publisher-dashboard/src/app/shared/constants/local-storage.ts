@@ -29,4 +29,5 @@ export module localStorageName {
     export const apiTimestampKey: string = 'timestampApi';
 
     export const voucher: string = 'voucher';
+    export const isSingleSignOn: string = 'isSingleSignOn';
 };

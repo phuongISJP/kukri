@@ -5,7 +5,7 @@ import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { Observable, of, throwError } from 'rxjs';
 
 export class MockJwtService {
-    generateRequestOptions(): Observable<any> {
+    generateRequestOptions(correlationId: string): Observable<any> {
         return null;
     };
 
@@ -45,8 +45,8 @@ export class MockHttp {
 
 describe('ApiService Test', () => {
     let underTest: ApiService;
-    let mockJwtService: MockJwtService;
-    let errorLogService: MockErrorLogService;
+    let mockJwtService: JwtService;
+    let errorLogService: ErrorLogService;
     let http: HttpClient;
     let mockRouter = new MockRouter();
     const baseUrl = 'http://localhost:8338';
@@ -604,25 +604,27 @@ describe('ApiService Test', () => {
 
     it('Method handleError SHOULD return error WHEN received response status is not 200', () => {
         // given
+        const correlationId = 'correlationId';
         const response = { status: 40, message: 'response message' };
         spyOn(errorLogService, 'handleErrorLog');
 
         // when
-        underTest.handleError(response);
+        underTest.handleError(response, correlationId );
 
         // then
-        expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('response message');
+        expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('response message', correlationId);
     });
 
     it('Method handleError SHOULD throw response WHEN given error', () => {
         // given
+        const correlationId = 'correlationId';
         const errorMock: Error = new Error('Custom error');
         errorMock.stack = 'stack';
         spyOn(mockRouter, 'navigate');
         spyOn(errorLogService, 'handleErrorLog');
 
         // when
-        const actual = underTest.handleError(errorMock);
+        const actual = underTest.handleError(errorMock, correlationId );
 
         // then
         actual.subscribe(
@@ -630,7 +632,7 @@ describe('ApiService Test', () => {
             e => {
                 expect(e).toEqual(errorMock);
                 expect(mockRouter.navigate).not.toHaveBeenCalled();
-                expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('stack');
+                expect(errorLogService.handleErrorLog).toHaveBeenCalledWith('stack', correlationId);
             });
     });
 });

@@ -190,7 +190,7 @@ export class PaymentsComponent {
         this.isLoading = true;
         this.isChecked = false;
         this.isDownloadAllow = false;
-        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber).subscribe(data => {
+        this.paymentsService.getPayments(this.fromMonth, this.toMonth, this.invoiceNumber.trim()).subscribe(data => {
             this.payments = data;
             this.isLoading = false;
         },
@@ -370,6 +370,8 @@ export class PaymentsComponent {
         this.publisherAccountService.getEmail().subscribe(
           ( email: string ) => {
               this.email.email = email;
+          },
+          error => {
           }
         );
     }

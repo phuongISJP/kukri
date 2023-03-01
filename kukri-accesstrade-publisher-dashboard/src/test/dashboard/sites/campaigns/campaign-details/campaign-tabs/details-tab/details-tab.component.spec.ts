@@ -1,0 +1,399 @@
+import { TestBed, inject } from '@angular/core/testing';
+import { Observable } from 'rxjs/Observable';
+import { DetailsTabComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaign-tabs/details-tab';
+import { Campaign, CategoryReward, Item, ItemGroup, Reward } from 'src/app/shared/models';
+import { CampaignService, LocalStorageService, PublisherAccountService, LocalizationService } from 'src/app/shared/services';
+import { Assert } from 'src/test/assert';
+import { TranslateService } from '@ngx-translate/core';
+
+class MockCampaignService {
+    isBrandBiddingKeywordsAllowedBy( campaignId: number ): Observable<boolean> {
+        return null;
+    }
+}
+
+class MockSiteService {
+    getCurrentSiteId(): number {
+        return 0;
+    }
+}
+
+class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return '';
+    }
+}
+
+class MockCategoryService {
+}
+
+class MockPublisherAccountService {
+    getCurrency(): Observable<String> { return null }
+}
+
+class MockTranslateService {
+    onLangChange: Observable<any> = null;
+}
+
+class MockLocalizationService {
+    localize() {};
+    localizeWithParameters( message: string ): string {return null};
+}
+
+describe( 'DetailsTabComponent Test', () => {
+    let underTest: DetailsTabComponent;
+    const mockCampaignService = new MockCampaignService();
+    const mockLocalStorageService = new MockLocalStorageService();
+    const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockTranslateService = new MockTranslateService();
+    const mockLocalizationService = new MockLocalizationService();
+    const campaignId: number = 111;
+    const approved: string = 'APPROVED';
+    const rejected: string = 'REJECTED';
+    const campaign: Campaign = new Campaign( campaignId, '' );
+
+    beforeEach(() => {
+        TestBed.configureTestingModule( {
+            providers: [
+                { provide: CampaignService, useValue: mockCampaignService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: TranslateService, useValue: mockTranslateService }
+            ]
+        });
+    });
+
+    beforeEach( inject( [CampaignService, LocalStorageService, PublisherAccountService, LocalizationService, TranslateService],
+        ( campaignService: CampaignService,
+            localStorageService: LocalStorageService,
+            publisherAccountService: PublisherAccountService,
+            localizationService: LocalizationService,
+            translateService: TranslateService) => {
+            underTest = new DetailsTabComponent(
+                campaignService,
+                localStorageService,
+                publisherAccountService,
+                localizationService,
+                translateService);
+        }
+    )
+    );
+
+    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        spyOn( underTest, 'setValues' ).and.stub();
+        spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.isLoading ).toBeTruthy();
+        expect( underTest.isFailed ).toBeFalsy();
+        expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
+    });
+
+    it( 'Method setTrafficRestriction SHOULD should set correct values WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        underTest.campaign.selfConversion = 'NOT_ALLOWED';
+        underTest.campaign.pointBack = true;
+
+        // when
+        underTest.setTrafficRestriction();
+
+        // then
+        expect( underTest.trafficRestrictions.length ).toEqual( 2 );
+        assertValues( underTest.trafficRestrictions[0], 'Self Conversion', rejected );
+        assertValues( underTest.trafficRestrictions[1], 'Incentive Traffic', approved );
+    });
+
+    it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {
+        // given
+        underTest.campaign = campaign;
+        underTest.campaign.deviceTypes = ['Android', 'iPhone'];
+
+        // when
+        underTest.setTargetDevices();
+
+        // then
+        expect( underTest.targetDevices.length ).toEqual( 5 );
+        assertValues( underTest.targetDevices[0], 'PC', rejected );
+        assertValues( underTest.targetDevices[1], 'Android', approved );
+        assertValues( underTest.targetDevices[2], 'iPhone', approved );
+        assertValues( underTest.targetDevices[3], 'Android Tablet', rejected );
+        assertValues( underTest.targetDevices[4], 'iPad', rejected );
+    });
+
+    it( 'Method setCategories SHOULD should set correct values WHEN campaign has 1 main category', () => {
+        // given
+        underTest.campaign = campaign;
+        const items: Item[] = [new Item( 'itemName', 'itemValue' )];
+        underTest.campaign.categories = [new ItemGroup( 'name', 'vale', items, true )];
+
+        // when
+        underTest.setCategories();
+
+        // then
+        expect( underTest.subCategories ).toEqual( items );
+    });
+
+
+    it( 'Method setCategories SHOULD should set correct values WHEN campaign has more than 1 main category', () => {
+        // given
+        underTest.campaign = campaign;
+        const items: Item[] = [];
+        underTest.campaign.categories = [new ItemGroup( 'name', 'value', items, true ), new ItemGroup( 'name1', 'value', items, true )];
+
+        // when
+        underTest.setCategories();
+
+        // then
+        expect( underTest.subCategories ).toEqual( [] );
+    });
+
+    it( 'Method getDisplayLanguageValue SHOULD return description WHEN localLanguageCode is lowercase of localCountyrCode and both descriptions are not empty string', () => {
+        // given
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = 'This is a local description.';
+        const englishDescription = 'This is an english description.';
+
+        // when
+        const actual = underTest.getDisplayLanguageValue( description, englishDescription );
+
+        // then
+        Assert.assertSame( description, actual );
+    });
+
+    it( 'Method getDisplayLanguageValue SHOULD return english description WHEN localLanguageCode is lowercase of localCountyrCode and discription is empy string', () => {
+        // given
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = '';
+        const englishDescription = 'This is an english description.';
+
+        // when
+        const actual = underTest.getDisplayLanguageValue( description, englishDescription );
+
+        // then
+        Assert.assertSame( englishDescription, actual );
+    });
+
+    it( 'Method getDisplayLanguageValue SHOULD return empty string WHEN languageCode is lowercase of localCountyrCode and both descriptions are empty string', () => {
+        // given
+        const localLanguageCode = 'id';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = '';
+        const englishDescription = '';
+
+        // when
+        const actual = underTest.getDisplayLanguageValue( description, englishDescription );
+
+        // then
+        assertDefaultString( actual );
+    });
+
+    it( 'Method getDisplayLanguageValue SHOULD return english description WHEN languageCode is not lowercase of localCountyrCode and both descriptions are not empty string', () => {
+        // given
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = 'This is a local description.';
+        const englishDescription = 'This is an english description.';
+
+        // when
+        const actual = underTest.getDisplayLanguageValue( description, englishDescription );
+
+        // then
+        Assert.assertSame( englishDescription, actual );
+    });
+
+    it( 'Method getDisplayLanguageValue SHOULD return description WHEN languageCode is not lowercase of localCountyrCode and english description is empty string', () => {
+        // given
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = 'This is a description.';
+        const englishDescription = '';
+
+        // when
+        const actual = underTest.getDisplayLanguageValue( description, englishDescription );
+
+        // then
+        Assert.assertSame( description, actual );
+    });
+
+    it( 'Method getDisplayLanguageValue SHOULD return empty string WHEN languageCode is not lowercase of localCountyrCode and both descriptions are empty string', () => {
+        // given
+        const localLanguageCode = 'jp';
+        const localCountryCode = 'ID';
+        spyOn( underTest, 'getLocalCountryCode' ).and.returnValue( localCountryCode );
+        spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( localLanguageCode );
+
+        const description = '';
+        const englishDescription = '';
+
+        // when
+        const actual = underTest.getDisplayLanguageValue( description, englishDescription );
+
+        // then
+        assertDefaultString( actual );
+    });
+
+    it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
+        //given
+        const expectedCurrencyCode = "THB";
+        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+
+        // when
+        underTest.setCurrency();
+
+        // then
+        expect( mockPublisherAccountService.getCurrency ).toHaveBeenCalled();
+        expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
+    });
+
+    it( 'Method setBrandBiddingDetection SHOULD not call API WHEN campaign status is terminated', () => {
+        //given
+        underTest.campaign = campaign;
+        underTest.campaign.campaignStatus = 'TERMINATED';
+        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.stub();
+
+        // when
+        underTest.setBrandBiddingDetection();
+
+        // then
+        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).not.toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isShowBrandBiddingDetection ).toBeFalsy();
+    });
+
+    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated and is brand bidding keywords allowed', () => {
+        //given
+        underTest.campaign = campaign;
+        underTest.campaign.campaignStatus = 'RUNNING';
+        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.returnValue( Observable.of( true ) );
+
+        // when
+        underTest.setBrandBiddingDetection();
+
+        // then
+        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isShowBrandBiddingDetection ).toBeTruthy();
+        assertValues( underTest.brandBiddingDetection, 'Brand Bidding', rejected );
+    });
+
+    it( 'Method setBrandBiddingDetection SHOULD call API WHEN campaign status is not terminated and is not brand bidding keywords allowed', () => {
+        //given
+        underTest.campaign = campaign;
+        underTest.campaign.campaignStatus = 'RUNNING';
+        spyOn( mockCampaignService, 'isBrandBiddingKeywordsAllowedBy' ).and.returnValue( Observable.of( false ) );
+
+        // when
+        underTest.setBrandBiddingDetection();
+
+        // then
+        expect( mockCampaignService.isBrandBiddingKeywordsAllowedBy ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.isShowBrandBiddingDetection ).toBeFalsy();
+    });
+
+    it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {
+        //given
+        const conversionWindow ="";
+
+        // when
+       underTest.localizeConversionWindow(conversionWindow);
+
+        // then
+        expect( underTest.localizedConversionWindow ).toBe(' - ');
+    });
+
+    it( 'Method localizeConversionWindow SHOULD call and set correct localized value WHEN conversion window is not empty', () => {
+        // given
+        const conversionWindow = "12 day(s) after affiliation link clicked.";
+        const expected = "クリック発生後12日以内";
+        spyOn( mockLocalizationService, 'localize' ).and.returnValue( '日' );
+        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( expected ) );
+
+        // when
+        const actual = underTest.localizeConversionWindow( conversionWindow );
+
+        // then
+        expect( underTest.localizedConversionWindow ).toBe( "クリック発生後12日以内" );
+        expect( mockLocalizationService.localize ).toHaveBeenCalledWith('day(s)');
+        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalled();
+    });
+
+    it( 'Method countCategoryRewards SHOULD set correct category rewards count WHEN called', () => {
+        // given
+        const reward1: Reward = new Reward( 'c1', 'reward1', 11, 111, 'type', 'customerType1', 'customerTypeName1', true );
+        const reward2: Reward = new Reward( 'c2', 'reward2', 12, 112, 'type', 'customerType2', 'customerTypeName2', true );
+        const allCategoryRewards1: Reward[] = [ reward1, reward2 ];
+        const categoryReward1: CategoryReward = new CategoryReward( null, allCategoryRewards1 );
+
+        const reward3: Reward = new Reward( 'c3', 'reward1', 13, 113, 'type', 'customerType3', 'customerTypeName3', true );
+        const allCategoryRewards2: Reward[] = [ reward3 ];
+        const categoryReward2: CategoryReward = new CategoryReward( null, allCategoryRewards2 );
+
+        const categoryRewards: CategoryReward[] = [ categoryReward1, categoryReward2 ];
+        underTest.campaign = campaign;
+        underTest.campaign.categoryRewards = categoryRewards;
+
+        // when
+        underTest.countCategoryRewards();
+
+        // then
+        expect( underTest.allCategoryRewardsCount ).toBe( 5 );
+    });
+
+    it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is empty and isAllSameRewardAmount is true and rewardType is not cpaSales and rewardByPublisherCurrency is not null', () => {
+        // given
+        const reward: Reward = new Reward( 'c1', 'reward1', 11, 111, 'CPA_FIXED', '', '', true );
+
+        // when
+        const actual = underTest.getMaxCategoryReward ( reward, 'IDR', 'SGD', 'Customer Type' );
+
+        // then
+        expect( actual ).toBe( 'Customer Type: Default - Sales (111 SGD)' );
+    });
+
+    it( 'Method getMaxCategoryReward SHOULD set correct category reward count WHEN customerTypeName is not empty and isAllSameRewardAmount is false and rewardType is cpaSales and rewardByPublisherCurrency is null', () => {
+        // given
+        const reward: Reward = new Reward( 'c2', 'reward2', 2.2, 222, 'CPA_SALES', 'new', 'new', false );
+
+        // when
+        const actual = underTest.getMaxCategoryReward ( reward, 'IDR', 'SGD', 'Customer Type1' );
+
+        // then
+        expect( actual ).toBe( 'Customer Type1: new - Sales (~2.2%)' );
+    });
+
+    function assertValues( item: Item, name?: string, value?: number | string ) {
+        expect( item.name ).toEqual( name );
+        expect( item.value ).toEqual( value );
+    }
+
+    function assertDefaultString( actual: string ) {
+        expect( actual ).not.toBeNull();
+        expect( actual.length ).toBe( 3 );
+        expect( actual ).toEqual( ' - ' );
+    }
+});

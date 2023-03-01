@@ -1,0 +1,28 @@
+.payment-tax-box {
+    align-items: center;
+    .control-label {
+        &.title {
+            text-align: left;
+            padding-top: 0
+        }
+        &.example {
+            text-align: right;
+            padding-top: 0;
+            @media (max-width: 767px) {
+                text-align: left;
+                padding-top: 7px;
+            }
+        }
+    }
+}
+.payment-tax-btn-group {
+    margin-left: 0;
+    .control-label {
+        &.reg-button {
+            padding-top: 0;
+            @media (max-width: 767px) {
+                text-align: left;
+            }
+        }
+    }
+}

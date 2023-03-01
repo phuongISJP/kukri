@@ -13,7 +13,8 @@ import {
     updateInfluencersIntegrationSettingPath,
     upsertCampaignReferralSettingPath,
     brandBiddingDetectionSettingPath,
-    upsertBrandBiddingDetectionSettingPath
+    upsertBrandBiddingDetectionSettingPath,
+    upsertFeaturedCampaignsPath
 } from "../../constants/";
 import { HttpResponse } from '@angular/common/http';
 import { Observable, throwError } from "rxjs";
@@ -23,6 +24,7 @@ import {
     CampaignBudget,
     CampaignBudgetCreationRequest,
     CampaignNameAndCountryCode,
+    FeaturedCampaign,
     Item,
     ReferralCampaignSettingModel,
     SettingsDetails
@@ -136,11 +138,17 @@ export class CampaignService {
      *          the given state
      * @param callToActionButtonName
      *          the given call-to-action button name
+     * @param format
+     *          campaign description format
+     * @param campaignDescription
+     *          description of campaign
      * @returns the number of updated count
      */
-    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number, callToActionButtonName: string ) : Observable<any> {
+    updateInfluencersIntegrationSetting( campaignId: number, brandName: string, state: number, callToActionButtonName: string,
+            format: string, campaignDescription: string ) : Observable<any> {
         return this.apiService.putDataAndExtractResult( updateInfluencersIntegrationSettingPath, 
-                { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName} );
+                { campaignId: campaignId, brandName: brandName, state: state, callToActionButtonName: callToActionButtonName,
+                    format: format, campaignDescription: campaignDescription } );
     }
 
     /**
@@ -246,6 +254,25 @@ export class CampaignService {
         return encodeURIComponent( str ).replace( /[- _.!~*'()]/g, function( c ) {
             return '%' + c.charCodeAt( 0 ).toString( 16 );
         });
+    }
+
+    /**
+     * Gets the featured campaigns by country code from Gurkha API.
+     * @param countryCode
+     *          the given country code
+     * @return the featured campaigns by country code
+     */
+    getFeaturedCampaigns( countryCode: string ): Observable<Item[]> {
+        return this.apiService.getData( `/v1/staff/campaigns/featured-campaigns?countryCode=${countryCode}` );
+    }
+
+    /**
+     * Upserts the featured campaigns.
+     * @param campaignIds
+     *          the IDs of given campaign
+     */
+    upsertFeaturedCampaigns( campaignIds: number[], countryCode: string ): Observable<any> {
+        return this.apiService.putDataAndExtractResult( upsertFeaturedCampaignsPath, { campaignIds: campaignIds, countryCode: countryCode } );
     }
 
     private createErrorResponse( errorMessage: string ): HttpResponse<any> {

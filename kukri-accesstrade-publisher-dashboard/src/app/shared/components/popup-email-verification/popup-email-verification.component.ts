@@ -9,6 +9,7 @@ import { LocalStorageService } from "../../services";
 @Component( {
     selector: "at-popup-email-verification",
     templateUrl: "popup-email-verification.component.html",
+    styleUrls: ['popup-email-verification.component.scss']
 } )
 
 export class PopupEmailVerificationComponent {

@@ -1,0 +1,35 @@
+<div class="col-md-12">
+    <div class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Payment Tax Mass Update " | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form *ngIf="hasPermission" role="form" class="form-horizontal ng-pristine ng-valid">
+                <div class="form-group row align-items-center payment-tax-box">
+                    <label class="col-md-2 control-label title">Payment Tax CSV File</label>
+                    <div class="col-md-2 ng-valid ng-dirty ng-valid-parse">
+                        <input type="file" #fileInput id="fileUpload" (change)="onUploadFile($event)" accept=".csv" />
+                    </div>
+                    <div class="col-md-2 control-label example">
+                        <a href="assets/docs/PaymentTaxMassUpdateSample.csv">CSV file example</a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="form-group payment-tax-btn-group">
+                        <div class="col-md-6 control-label reg-button">
+                            <button class="btn btn-success" type="button" (click)="paymentTaxRegister()" [disabled]="files.length < 1 || invoiceCount == 0 || files[0].type !== 'text/csv'">Update</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <div *ngIf="!hasPermission || isFail">
+                <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"  [messages]="errorMessage"></alert>
+            </div>
+        </div>
+    </div>
+</div>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)" [isVisible]="isShowConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="emailCheckPopupConfiguration" (confirmPopup)="closeEmailCheckPopup()" [isVisible]="isShowEmailCheckPopup"></at-popup>
+<at-popup [popupConfiguration]="successPopupConfiguration" (confirmPopup)="closeSuccessPopup()" [isVisible]="isShowSuccessPopup"></at-popup>
+<loader [isLoaderVisible]="isLoading || isCampaignLoading"></loader>

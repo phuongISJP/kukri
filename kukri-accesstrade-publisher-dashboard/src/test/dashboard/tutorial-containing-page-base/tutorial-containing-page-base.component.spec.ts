@@ -29,7 +29,6 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         const step: string = 'tapYes';
         spyOn( underTest, 'doSwitchTutorial' ).and.stub();
         spyOn( underTest, 'setCurrentStep' ).and.stub();
-        spyOn( underTest, 'isSubMenuExtended' ).and.returnValue(false);
 
         // when
         underTest.goToStep( step );
@@ -41,27 +40,27 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
 
     it( 'Method doSwitchTutorial SHOULD change switchTutorial value WHEN called', () => {
         // given
-        underTest.switchTutorial = false;
+        underTest.switchTutorial = 0;
 
         // when
         underTest.doSwitchTutorial();
 
         // then
-        expect( underTest.switchTutorial ).toBe( true );
+        expect( underTest.switchTutorial ).toBe( 1 );
     } );
 
     it( 'Method startApplyCampaignTutorial SHOULD set tapMenuIcon step WHEN screen is smartphone', () => {
         // given
         const step: string = 'tapMenuIcon';
         spyOn( underTest, 'isSmartPhone' ).and.returnValue( true );
-        spyOn( underTest, 'startCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'activateTutorial' ).and.stub();
         spyOn( underTest, 'setCurrentStep' ).and.stub();
 
         // when
         underTest.startApplyCampaignTutorial();
 
         // then
-        expect( underTest.startCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.activateTutorial ).toHaveBeenCalled();
         expect( underTest.isSmartPhone ).toHaveBeenCalled();
         expect( underTest.setCurrentStep ).toHaveBeenCalledWith( step );
     } );
@@ -70,21 +69,34 @@ describe( "Test TutorialContainingPageBaseComponent: ", () => {
         // given
         const step: string = 'tapCampaigns';
         spyOn( underTest, 'isSmartPhone' ).and.returnValue( false );
-        spyOn( underTest, 'startCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'activateTutorial' ).and.stub();
         spyOn( underTest, 'setCurrentStep' ).and.stub();
 
         // when
         underTest.startApplyCampaignTutorial();
 
         // then
-        expect( underTest.startCampaignTutorial ).toHaveBeenCalled();
+        expect( underTest.activateTutorial ).toHaveBeenCalled();
         expect( underTest.isSmartPhone ).toHaveBeenCalled();
         expect( underTest.setCurrentStep ).toHaveBeenCalledWith( step );
     } );
 
-    it( 'Method endApplyCampaignTutorial SHOULD call endCampaignTutorial WHEN called', () => {
+    it( 'Method endApplyCampaignTutorial SHOULD not call endCampaignTutorial WHEN getCurrentStep is tapCopy', () => {
         // given
         spyOn( underTest, 'endCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'getCurrentStep' ).and.returnValue("tapCopy");
+
+        // when
+        underTest.endApplyCampaignTutorial();
+
+        // then
+        expect( underTest.endCampaignTutorial ).not.toHaveBeenCalled();
+    } );
+
+    it( 'Method endApplyCampaignTutorial SHOULD call endCampaignTutorial WHEN getCurrentStep is not tapCopy', () => {
+        // given
+        spyOn( underTest, 'endCampaignTutorial' ).and.stub();
+        spyOn( underTest, 'getCurrentStep' ).and.returnValue("tapAffiliatedCampaignLogo");
 
         // when
         underTest.endApplyCampaignTutorial();

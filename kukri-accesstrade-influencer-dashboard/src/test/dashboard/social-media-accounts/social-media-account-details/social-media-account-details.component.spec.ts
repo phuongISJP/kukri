@@ -13,6 +13,7 @@ class MockRouter {
 class MockSiteService {
     getSite() : any { };
     deleteSite() : any { };
+    listSites(): any { };
 };
 
 class MockActivatedRoute {
@@ -61,20 +62,44 @@ describe('SocialMediaAccountDetailsComponent', () => {
             underTest = new SocialMediaAccountDetailsComponent(router, siteService, route, localizationService);
         }));
 
-    it('Method findSite SHOULD set correct values WHEN called', () => {
+    it('Method findSite SHOULD set correct values WHEN getSite return correct site AND listSites return more than 1 site', () => {
         // given
         const categories: ItemGroup<string>[] = [new ItemGroup("itemName", "itemValue")];
-        let site: Site = new Site(1, "siteName", "siteUrl", "siteStatus", "siteType", categories,
+        let site1: Site = new Site(1, "siteName", "siteUrl", "siteStatus", "siteType", categories,
             "siteDecription", "siteTraffic", "siteLeadGeneration", "FACEBOOK", "LEVEL1");
-        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site ) );
+        let site2: Site = new Site(1, "siteName", "siteUrl", "siteStatus", "siteType", categories,
+            "siteDecription", "siteTraffic", "siteLeadGeneration", "FACEBOOK", "LEVEL1");
+        const sites = [ site2, site1 ];
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site1 ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue(  Observable.of( sites ));
 
         // when
         underTest.findSite();
 
         // then
-        expect(underTest.site).toEqual(site);
+        expect(underTest.site).toEqual(site1);
         expect(underTest.totalFollowers).toEqual('0 ~ 999');
         expect(underTest.titlePage).toEqual('siteName');
+        expect(underTest.isShowDeleteButton).toEqual(true);
+    });
+
+    it('Method findSite SHOULD set correct values WHEN getSite return correct site AND listSites return only 1 site', () => {
+        // given
+        const categories: ItemGroup<string>[] = [new ItemGroup("itemName", "itemValue")];
+        let site1: Site = new Site(1, "siteName", "siteUrl", "siteStatus", "siteType", categories,
+            "siteDecription", "siteTraffic", "siteLeadGeneration", "FACEBOOK", "LEVEL1");
+        const sites = [ site1 ];
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site1 ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+
+        // when
+        underTest.findSite();
+
+        // then
+        expect(underTest.site).toEqual(site1);
+        expect(underTest.totalFollowers).toEqual('0 ~ 999');
+        expect(underTest.titlePage).toEqual('siteName');
+        expect(underTest.isShowDeleteButton).toEqual(false);
     });
 
     it('Method getCurrentSiteIdFromPathParam SHOULD set correct currentSiteId WHEN called', () => {

@@ -26,4 +26,18 @@ export module env {
     export const superPointPageLink = "https://superpoint-staging.accesstrade.global/autologin.php?secret=";
     export const inpageLink = "https://inpage.es/autologin.php?secret=";
     export const influencerDashboardUrl = "https://localhost:5202";
+    export const allowAccessInpageLinks = {
+        'ID' : true,
+        'MY' : true,
+        'SG' : true,
+        'TH' : false,
+        'VN' : false
+    }
+    export const publisherDashboardUrls = {
+        ID : 'http://localhost:5200',
+        MY : 'http://localhost:5200',
+        SG : 'http://localhost:5200',
+        TH : 'http://localhost:5200',
+        VN : 'http://localhost:5200'
+    };
 }

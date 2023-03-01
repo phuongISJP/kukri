@@ -375,7 +375,7 @@ describe( 'ReferralCampaignComponent', () => {
         underTest.campaignDetails = new Campaign( 123, "name" );
         underTest.campaignDetails.description = "123456789";
         underTest.maxContentLengthNeedToShowMoreLess = 5;
-        let expected: string = "12345";
+        let expected: string = "12345...";
 
         //when
         underTest.setShowCaseContent();

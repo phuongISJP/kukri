@@ -6,7 +6,7 @@ export class TutorialBaseComponent {
     constructor( protected localStorageService: LocalStorageService ) {
     }
 
-    startCampaignTutorial(): void {
+    activateTutorial(): void {
         this.localStorageService.setBooleanItem( isTutorialActivated, true );
     }
 
@@ -16,7 +16,9 @@ export class TutorialBaseComponent {
     }
 
     setCurrentStep( step: string ): void {
-        this.localStorageService.setItem( tutorialStepName, step );
+        if ( this.isTutorialActivated() ) {
+            this.localStorageService.setItem( tutorialStepName, step );
+        }
     }
 
     isTutorialAvailable( step: string ): boolean {

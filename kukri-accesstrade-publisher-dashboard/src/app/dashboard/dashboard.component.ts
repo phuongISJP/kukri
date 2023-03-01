@@ -50,6 +50,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     isInfluencerPublisher: boolean = false;
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
+    isSingleSignOn: boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -81,6 +82,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         this.setReferralMenu();
         this.setSuperPointEnabled();
         this.setSmartLinkTagEnabled();
+        this.isSingleSignOn = this.localStorageService.getBooleanItem( localStorageName.isSingleSignOn );
         this.setInfluencerPublisher();
     }
 
@@ -134,13 +136,9 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     }
 
     ngDoCheck() {
-        if ( this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapMenuIcon] ) {
+        if ( this.isTutorialActivated() ) {
             this.doSwitchTutorial();
         }
-        else if ( !this.isSmartPhone() &&
-            this.getCurrentStep() == this.tutorialStep[this.tutorialStep.tapCampaigns] ) {
-            this.doSwitchTutorial();
-       }
     }
 
     nextStepTutorial(event: {} = {}) {
@@ -223,7 +221,7 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
                 const accountType: string = publisherAccount.accountType;
                 this.isInfluencerPublisher = ( accountTypes.INFLUENCER == accountTypes[ accountType ] );
                 if ( this.isInfluencerPublisher ) {
-                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl( publisherAccount.socialNetworkAccountId );
+                    this.influencerDashboardUrl = this.generateInfluencerLinkUrl();
                 }
             },
             error => {
@@ -233,18 +231,21 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
         );
     }
 
-    generateInfluencerLinkUrl( socialNetworkAccountId: string ): string {
-        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?token=${this.getEncryptSocialNetworkAccountToken(socialNetworkAccountId)}`;
+    generateInfluencerLinkUrl(): string {
+        return this.getInfluencerDashboardUrl() + `/#/sign-in/single-sign-on?token=${this.generateToken()}`;
     }
 
     getInfluencerDashboardUrl(): string {
         return env.influencerDashboardUrl;
     }
 
-    getEncryptSocialNetworkAccountToken( socialNetworkAccountId: string ): string {
-        return encodeURIComponent(this.cryptoService.encryptAES256(
-                `${socialNetworkAccountId}:${this.publisherCountryCode.toUpperCase()}`,
-                this.aes256SingleSignOnKey,
-                this.aes256SingleSignOnIV));
+    generateToken(): string {
+        const userUid = this.localStorageService.getStringItem( localStorageName.userUid ) || "";
+        const secretKey = this.localStorageService.getStringItem( localStorageName.secretKey ) || "";
+        const isUserSingleSignIn = true;
+        return encodeURIComponent( this.cryptoService.encryptAES256(
+            `${userUid}:${secretKey}:${this.publisherCountryCode.toUpperCase()}:${isUserSingleSignIn}`,
+            this.aes256SingleSignOnKey,
+            this.aes256SingleSignOnIV ) );
     }
 }

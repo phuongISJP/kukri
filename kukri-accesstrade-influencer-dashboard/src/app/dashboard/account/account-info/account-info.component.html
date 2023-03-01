@@ -5,7 +5,7 @@
       <div class="card">
         <div class="card-body">
           <div class="text-center">
-            <img alt="" class="img-fluid img-90 rounded-circle blur-up lazyloaded" src="{{account.profilePictureUrl}}">
+            <img alt="" class="img-fluid img-90 rounded-circle blur-up lazyloaded" src="{{account.profilePictureUrl || noImagePath }}">
           </div>
           <div class="col text-center">
             <div class="mt-2 mb-2">
@@ -48,7 +48,7 @@
           </div>
         </div>
       </div>
-      <div *ngIf="!isSingleSignOn" class="pt-10 pb-60">
+      <div class="pt-10" *ngIf="!isSingleSignOn">
         <div class="card tab2-card">
           <div class="card-body">
             <div class="tab-content">
@@ -94,6 +94,26 @@
             </div>
           </div>
         </div>
+        <div class="pt-10" *ngIf="!isSingleSignOn" >
+        <div class="card tab2-card">
+          <div class="card-body">
+            <div class="tab-content">
+              <div class="tab-pane active ng-star-inserted" >
+                <div class="tab-pane fade show active ng-star-inserted" >
+                  <a class="account-container" [href]="publisherDashboarUrl" target="_blank">
+                    <h5 class="font-weight-400 font-size-16 account-text sign-in-pro-dashboard">{{ 'Sign in to Publisher Pro Dashboard' | translate }}</h5>
+                    <ng-container>
+                      <div class="container-icon flex-grow-1">
+                      </div>
+                    </ng-container>
+                    <i class="font-weight-bold font-size-24 float-right fa fa-external-link"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
       <app-footer [selectedPage]="'bank'"></app-footer>
     </div>
   </div>

@@ -1,5 +1,6 @@
 {
   "compileOnSave": false,
+  "enableIvy": false,
   "compilerOptions": {
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
@@ -19,7 +20,10 @@
       "es6",
       "dom",
       "dom.iterable"
-    ]
+    ],
+    "paths": {
+      "tslib": ["node_modules/tslib"]
+    }
   },
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,

@@ -10,6 +10,7 @@ import { Account, BaseComponent, PublisherAccountService } from 'src/app/shared'
 export class AccountEditComponent extends BaseComponent implements OnInit {
   account: Account = new Account();
   currentAccount: Account = new Account();
+  readonly noImagePath = 'assets/images/no-image-camera-icon.png';
 
   constructor(private location: Location,
     private publisherAccountService: PublisherAccountService) {

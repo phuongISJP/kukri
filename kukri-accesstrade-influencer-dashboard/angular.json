@@ -43,9 +43,11 @@
               "src/assets/css/animate.min.css",
               "src/assets/css/bootstrap.min.css",
               "src/assets/css/font-awesome.min.css",
+              "node_modules/ionicons/scss/ionicons.scss",
               "src/assets/css/slick.min.css",
               "src/assets/css/lobibox.min.css",
               "src/assets/css/ion.rangeSlider.min.css",
+              "node_modules/ngx-toastr/toastr.css",
               "src/assets/css/main_style.css",
               "src/assets/css/customized_main_style.scss"
             ],
@@ -88,8 +90,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "25mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -105,7 +107,7 @@
                   "with": "src/environments/environment.staging.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "namedChunks": false,
@@ -114,8 +116,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "2mb",
-                  "maximumError": "5mb"
+                  "maximumWarning": "25mb",
+                  "maximumError": "25mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -125,6 +127,12 @@
               ]
             },
             "dev": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true,
               "fileReplacements": [
                 {
                   "replace": "src/environments/environment.ts",
@@ -170,7 +178,9 @@
               "src/assets"
             ],
             "styles": [
-              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css"
+              "./node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+              "node_modules/bootstrap/scss/bootstrap.scss",
+              "node_modules/bootstrap-icons/font/bootstrap-icons.css"
             ],
             "scripts": []
           }

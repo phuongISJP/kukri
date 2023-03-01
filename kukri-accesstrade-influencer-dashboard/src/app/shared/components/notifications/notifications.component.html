@@ -1,0 +1,17 @@
+<ng-template #content let-modal >
+
+    <div class="dialog-wrapper" [ngClass]="{'fade-up': modal.open}" >
+        <button  class="btn-close dialog-close" aria-label="Close" (click)="modal.close()">
+            <span aria-hidden="true">&times;</span>
+        </button>
+        <div class="modal-body" >
+            <ngb-carousel *ngIf="notifications.length > 0">
+                <ng-template ngbSlide *ngFor="let item of notifications">
+                    <div [innerHTML]="item.description | sanitizeHtml" class="picsum-img-wrapper">
+                    </div>
+                </ng-template>
+            </ngb-carousel>
+        </div>
+    </div>
+</ng-template>
+

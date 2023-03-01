@@ -14,3 +14,18 @@ thead, th {
 .payment-scroll {
   overflow: auto;
 }
+
+.border-top-radius {
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+}
+
+.padding-header {
+  border-left: 0.75rem solid var(--color-light-grey);
+  border-right: 0.75rem solid var(--color-light-grey);
+}
+
+.background-gray-header {
+  background-color: var(--color-light-grey);
+  padding: 0.75rem 0.75rem 0 0.75rem;
+}

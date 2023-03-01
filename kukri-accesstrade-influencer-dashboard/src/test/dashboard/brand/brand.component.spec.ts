@@ -13,6 +13,7 @@ import {
 import { Observable } from 'rxjs';
 import { PublisherAccountService, SiteService } from '../../../app/shared/services';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
+import { MatDialog } from '@angular/material/dialog';
 export class MockLocation {
     back(): void { }
 };
@@ -29,6 +30,8 @@ class MockActivatedRoute {
 
 class MockCampaignService {
     getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
+    isAffiliated(...params): Observable<any> { return null; }
+    applyCampaigns(...params): Observable<any> { return null; }
 }
 
 class MockCreativeService {
@@ -49,6 +52,10 @@ class MockPublisherAccountService {
     generateSingleSignOnKey(): Observable<string> { return null };
 };
 
+class MockDialog {
+    open(): void {};
+}
+
 describe('BrandComponent', () => {
     let underTest: BrandComponent;
     const mockLocation: MockLocation = new MockLocation();
@@ -59,6 +66,7 @@ describe('BrandComponent', () => {
     const mockSiteService = new MockSiteService();
     const mockCacheService = new MockCacheService();
     const mockPublisherAccountService = new MockPublisherAccountService();
+    const mockDialog = new MockDialog();
 
     beforeEach(() => {
         mockActivatedRoute = {
@@ -80,14 +88,14 @@ describe('BrandComponent', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: CampaignService, useValue: mockCampaignService },
                 { provide: CacheService, useValue: mockCacheService},
-                { provide: PublisherAccountService, useValue: mockPublisherAccountService}
+                { provide: PublisherAccountService, useValue: mockPublisherAccountService},
             ]
         });
     });
 
     beforeEach(inject([Location, Router, ActivatedRoute, SiteService, CreativeService, CampaignService, CacheService, PublisherAccountService],
         (location: Location, router: Router, route: ActivatedRoute, siteService: SiteService,
-            creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService, publisherAccountService: PublisherAccountService) => {
+            creativeService: CreativeService, campaignService: CampaignService, cacheService: CacheService, publisherAccountService: PublisherAccountService, dialog: MatDialog) => {
             underTest = new BrandComponent(location, router, route, siteService,
                 creativeService, campaignService, cacheService, publisherAccountService);
         }));
@@ -329,6 +337,48 @@ describe('BrandComponent', () => {
 
         // then
         expect(underTest.inpageLink).toEqual(expectedInPageLink);
+    });
+
+    it( 'Method generateAffiliation SHOULD not call create affiliation WHEN API call is successful and return affiliated', () => {
+        //given
+        const siteId = "1";
+        underTest.siteId = siteId;
+        underTest.currentBrandId = "10";
+        const isAffiliated = true;
+        const applyCampaignsResponse = true;
+
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( isAffiliated ) );
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( applyCampaignsResponse ) );
+        spyOn(underTest, 'hideLoader').and.stub();
+
+        // when
+        underTest.generateAffiliation();
+
+        // then
+        expect( mockCampaignService.isAffiliated ).toHaveBeenCalledWith( 10, 1 );
+        expect( mockCampaignService.applyCampaigns ).not.toHaveBeenCalled();
+        expect( underTest.hideLoader ).toHaveBeenCalled();
+    });
+
+    it( 'Method generateAffiliation SHOULD create affiliation WHEN API call is successful and return not affiliated', () => {
+        //given
+        const siteId = "1";
+        underTest.siteId = siteId;
+        underTest.currentBrandId = "10";
+        const isAffiliated = false;
+        const applyCampaignsResponse = true;
+
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( isAffiliated ) );
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( applyCampaignsResponse ) );
+        spyOn(underTest, 'hideLoader').and.stub();
+
+        // when
+        underTest.generateAffiliation();
+
+        // then
+        expect( mockCampaignService.isAffiliated ).toHaveBeenCalledWith( 10,  1 );
+        expect( mockCampaignService.applyCampaigns ).toHaveBeenCalledWith( siteId, [10] );
+        expect( underTest.hideLoader ).toHaveBeenCalled();
     });
 
     function initInPageLink(aes256Secret: string) {
