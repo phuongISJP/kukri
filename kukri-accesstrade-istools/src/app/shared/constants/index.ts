@@ -24,3 +24,4 @@ export * from './influencer-integration-setting';
 export * from './brand-bidding-detection-setting';
 export * from './world-city-details';
 export * from './campaign-budget';
+export * from './bonus';
