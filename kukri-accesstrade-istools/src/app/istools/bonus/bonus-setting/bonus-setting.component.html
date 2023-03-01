@@ -92,12 +92,15 @@
                     </div>
                 </div>
             </div>
-            <ng-container *ngIf="bonusSettingData.length">
+            <ng-container *ngIf="bonusSettingData.length === 0 && isFailed">
+                {{'No data is available for these criteria at the moment' | translate}}
+            </ng-container>
+            <ng-container *ngIf="bonusSettingData.length > 0">
                 <div class="table-responsive">
                     <table class="table table-hover table-single-line">
                         <thead>
                         <tr class="top-border-grey">
-                            <th class="text-left">{{"Status" | translate}}</th>
+                            <th class="text-left">{{"Bonus Setting ID" | translate}}</th>
                             <th class="text-left">{{"Campaign ID" | translate}}</th>
                             <th class="text-left">{{"Campaign Name" | translate}}</th>
                             <th class="text-left">{{"Reward Target Month From" | translate}}</th>
@@ -105,17 +108,13 @@
                             <th *ngIf="isFixedBonus" class="text-left">{{'Duration Type' | translate}}</th>
                             <th class="text-left">{{"Payment By" | translate}}</th>
                             <th class="text-left">{{"Budget Cap" | translate}}</th>
+                            <th class="text-left">{{"Status" | translate}}</th>
                             <th class="text-left">{{"Action" | translate}}</th>
                         </tr>
                         </thead>
                         <tbody style="overflow-y: auto;">
                         <tr *ngFor="let item of bonusSettingData; let index = index">
-                            <td class="text-left">
-                                <div class="badge" [ngClass]="{
-                            'status__active': item.status === 'active',
-                            'status__inactive': item.status === 'deactive'
-                            }">{{item.status}}</div>
-                            </td>
+                            <td class="text-left cursor-pointer"><a (click)="openBonusSettingDetail(item.campaignId)">{{item.bonusSettingId}}</a></td>
                             <td class="text-left">{{item.campaignId}}</td>
                             <td class="text-left cursor-pointer"><a (click)="openBonusSettingDetail(item.campaignId)">{{item.campaignName}}</a></td>
                             <td class="text-left">{{item.rewardTargetFrom | date : 'yyyy/MM/dd'}}</td>
@@ -123,6 +122,12 @@
                             <td *ngIf="isFixedBonus" class="text-left">{{item.durationType}}</td>
                             <td class="text-left">{{item.paymentBy}}</td>
                             <td class="text-left">{{item.budgetCap}}</td>
+                            <td class="text-left">
+                                <div class="badge" [ngClass]="{
+                            'status__active': item.status === ACTIVE,
+                            'status__deactive': item.status === DEACTIVE
+                            }">{{item.status}}</div>
+                            </td>
                             <td class="text-left">
                                 <a mat-flat-button color="primary" (click)="handleAddBonusSetting(item)"><i
                                         class="fa fa-plus"></i></a>

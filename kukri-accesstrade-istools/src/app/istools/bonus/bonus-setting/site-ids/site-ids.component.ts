@@ -29,12 +29,10 @@ export class SiteIdsComponent {
         this.bonusService.getSiteIds().pipe().subscribe({
             next: (response) => {
                 this.siteIds = response.map(item => item.siteId);
-                console.log('siteIds', this.siteIds)
                 for (let i = 0; i < this.siteIds.length; i += this.chunkSize) {
                     const chunk = this.siteIds.slice(i, i + this.chunkSize);
                     this.idsData.push({ ...chunk });
                 }
-                console.log('idsData', this.idsData)
             },
             error: (err) => {}
         })

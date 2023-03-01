@@ -2,168 +2,168 @@
   "data": [
     {
       "bonusSettingId": 1,
-      "campaignId": 1,
+      "campaignId": 43243,
       "campaignName": "Campaign 1",
       "rewardTargetFrom": "2023/01/21",
       "rewardTargetTo": "2023/02/25",
       "durationType": "DAILY",
       "paymentBy": "AT",
       "budgetCap": 100,
-      "status": "deactive"
+      "status": "DEACTIVE"
     },
     {
       "bonusSettingId": 2,
-      "campaignId": 1,
+      "campaignId": 13243,
       "campaignName": "Campaign 1",
       "rewardTargetFrom": "2023/02/01",
       "rewardTargetTo": "2023/02/28",
       "durationType": "MONTHLY",
       "paymentBy": "MERCHANT",
       "budgetCap": 200,
-      "status": "deactive"
+      "status": "DEACTIVE"
     },
     {
       "bonusSettingId": 3,
-      "campaignId": 2,
+      "campaignId": 34313,
       "campaignName": "Campaign 2",
       "rewardTargetFrom": "2023/03/01",
       "rewardTargetTo": "2023/03/31",
       "durationType": null,
       "paymentBy": "AT",
       "budgetCap": 150,
-      "status": "deactive"
+      "status": "DEACTIVE"
     },
     {
       "bonusSettingId": 4,
-      "campaignId": 2,
+      "campaignId": 11431,
       "campaignName": "Campaign 2",
       "rewardTargetFrom": "2023/04/01",
       "rewardTargetTo": "2023/04/30",
       "durationType": null,
       "paymentBy": "MERCHANT",
       "budgetCap": 300,
-      "status": "deactive"
+      "status": "DEACTIVE"
     },
     {
       "bonusSettingId": 5,
-      "campaignId": 3,
+      "campaignId": 34321,
       "campaignName": "Campaign 3",
       "rewardTargetFrom": "2023/05/01",
       "rewardTargetTo": "2023/05/31",
       "durationType": "DAILY",
       "paymentBy": "AT",
       "budgetCap": 250,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 6,
-      "campaignId": 3,
+      "campaignId": 13134,
       "campaignName": "Campaign 3",
       "rewardTargetFrom": "2023/06/01",
       "rewardTargetTo": "2023/06/30",
       "durationType": "MONTHLY",
       "paymentBy": "MERCHANT",
       "budgetCap": 400,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 7,
-      "campaignId": 4,
+      "campaignId": 54321,
       "campaignName": "Campaign 4",
       "rewardTargetFrom": "2023/07/01",
       "rewardTargetTo": "2023/07/31",
       "durationType": null,
       "paymentBy": "AT",
       "budgetCap": 300,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 8,
-      "campaignId": 4,
+      "campaignId": 22324,
       "campaignName": "Campaign 4",
       "rewardTargetFrom": "2023/08/01",
       "rewardTargetTo": "2023/08/31",
       "durationType": null,
       "paymentBy": "MERCHANT",
       "budgetCap": 500,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 1,
-      "campaignId": 1,
+      "campaignId": 45564,
       "campaignName": "Campaign 1",
       "rewardTargetFrom": "2023/01/21",
       "rewardTargetTo": "2023/02/25",
       "durationType": "DAILY",
       "paymentBy": "AT",
       "budgetCap": 100,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 2,
-      "campaignId": 1,
+      "campaignId": 98532,
       "campaignName": "Campaign 1",
       "rewardTargetFrom": "2023/02/01",
       "rewardTargetTo": "2023/02/28",
       "durationType": null,
       "paymentBy": "MERCHANT",
       "budgetCap": 200,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 3,
-      "campaignId": 2,
+      "campaignId": 13413,
       "campaignName": "Campaign 2",
       "rewardTargetFrom": "2023/03/01",
       "rewardTargetTo": "2023/03/31",
       "durationType": "MONTHLY",
       "paymentBy": "AT",
       "budgetCap": 150,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 4,
-      "campaignId": 2,
+      "campaignId": 23445,
       "campaignName": "Campaign 2",
       "rewardTargetFrom": "2023/04/01",
       "rewardTargetTo": "2023/04/30",
       "durationType": null,
       "paymentBy": "MERCHANT",
       "budgetCap": 300,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 5,
-      "campaignId": 3,
+      "campaignId": 31314,
       "campaignName": "Campaign 3",
       "rewardTargetFrom": "2023/05/01",
       "rewardTargetTo": "2023/05/31",
       "durationType": "DAILY",
       "paymentBy": "AT",
       "budgetCap": 50,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 6,
-      "campaignId": 3,
+      "campaignId": 39765,
       "campaignName": "Campaign 3",
       "rewardTargetFrom": "2023/06/01",
       "rewardTargetTo": "2023/06/30",
       "durationType": null,
       "paymentBy": "MERCHANT",
       "budgetCap": 250,
-      "status": "active"
+      "status": "ACTIVE"
     },
     {
       "bonusSettingId": 7,
-      "campaignId": 4,
+      "campaignId": 87453,
       "campaignName": "Campaign 4",
       "rewardTargetFrom": "2023/07/01",
       "rewardTargetTo": "2023/07/31",
       "durationType": "DAILY",
       "paymentBy": "AT",
       "budgetCap": 75,
-      "status": "active"
+      "status": "ACTIVE"
     }
   ],
     "meta": {

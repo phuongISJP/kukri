@@ -88,7 +88,6 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
 
     onSubmit() {
         this.settings.patchValue(this.settingsConfig);
-        console.log('POST METHOD', this.createBonusSettingForm.value)
         this.openCreateSuccessPopup();
     }
 

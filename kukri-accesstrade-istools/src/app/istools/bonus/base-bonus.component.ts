@@ -27,6 +27,14 @@ export class BaseBonusComponent<C> {
     currentPageSize: number = 0;
     message: string = '';
 
+    isShowRegisterConfirmPopup: boolean = false;
+    isShowRegisterFailPopup: boolean = false;
+    isShowRegisterSuccessPopup: boolean = false;
+    bonusCount: number = 0;
+    registerConfirmPopupConfiguration = new PopupConfiguration();
+    registerFailPopupConfiguration = new PopupConfiguration();
+    registerSuccessPopupConfiguration = new PopupConfiguration();
+
     constructor(
         protected bonusService: BonusService,
         protected fileService: FileService,

@@ -1,6 +1,10 @@
 import {Component, OnInit} from '@angular/core';
 import {
     BonusService,
+    BonusSettingConditions,
+    BonusSettingData,
+    bonusSettingStatus,
+    bonusType,
     CountryService,
     dailyReportMaxDays,
     DateRangePickerService,
@@ -12,7 +16,6 @@ import {
 } from "../../../shared";
 import {FormControl, FormGroup} from "@angular/forms";
 import {BaseBonusComponent} from "../base-bonus.component";
-import {BonusSettingConditions, BonusSettingData} from "../../../shared/models/bonus/bonus-setting.model";
 import {MatCheckboxChange} from "@angular/material/checkbox";
 import {MatDialog} from "@angular/material/dialog";
 import {AddBonusSettingDetailsComponent} from "./add-bonus-setting-details/add-bonus-setting-details.component";
@@ -26,8 +29,8 @@ import {BonusDetailsComponent} from "./bonus-details/bonus-details.component";
 })
 export class BonusSettingComponent extends BaseBonusComponent<BonusSettingConditions> implements OnInit {
     statuses: any[] = [
-        {name: "Active", value: 'ACTIVE', checked: true},
-        {name: "Inactive", value: 'INACTIVE', checked: true}
+        {name: bonusSettingStatus.activeText, value: bonusSettingStatus.active, checked: true},
+        {name: bonusSettingStatus.deactiveText, value: bonusSettingStatus.deactive, checked: true}
     ];
 
     selectedStatuses: string[] = [];
@@ -36,6 +39,9 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
     filterForm: FormGroup;
     bonusSettingData: BonusSettingData[] = [];
     randomDate: any;
+
+    ACTIVE = bonusSettingStatus.active;
+    DEACTIVE = bonusSettingStatus.deactive;
 
     constructor(
         protected bonusService: BonusService,
@@ -85,7 +91,7 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
 
     handleSearch() {
         this.conditions.statuses = this.selectedStatuses;
-        this.isFixedBonus = this.filterForm.value.bonus_type === 'FIXED';
+        this.isFixedBonus = this.filterForm.value.bonus_type === bonusType.fixed;
         this.getBonusSettingData();
     }
 
@@ -93,9 +99,9 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
         this.bonusService.getBonusSettingData(this.conditions).subscribe({
             next: (response: any) => {
                 this.bonusSettingData = response.data;
+                this.isFailed = false;
             },
-            error: (error: any) => {
-            }
+            error: (error: any) => { this.isFailed = true }
         })
     }
 

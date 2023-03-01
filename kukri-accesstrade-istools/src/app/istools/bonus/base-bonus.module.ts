@@ -11,6 +11,7 @@ import {
     StaffAccountService
 } from '../../shared';
 import {BonusSettingModule} from "./bonus-setting/bonus-setting.module";
+import {FixedBonusModule} from "./fixed-bonus/fixed-bonus.module";
 
 
 @NgModule({
@@ -18,6 +19,7 @@ import {BonusSettingModule} from "./bonus-setting/bonus-setting.module";
         RouterModule,
         BonusSettingModule,
         RouterModule,
+        FixedBonusModule
     ],
     providers: [FileService, CountryService, MomentService, PermissionService, LocalizationService, StaffAccountService, BonusService],
     declarations: [BaseBonusComponent],

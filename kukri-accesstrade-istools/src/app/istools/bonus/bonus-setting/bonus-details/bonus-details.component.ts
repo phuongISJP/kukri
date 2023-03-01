@@ -37,7 +37,6 @@ export class BonusDetailsComponent implements OnInit {
         this.bonusService.getBonusSettingDetails(bonusSettingId).subscribe({
             next: (response) => {
                 this.settingDetails = response.settings;
-                console.log('settingDetails', this.settingDetails)
             },
             error: (err) => {
             }
