@@ -41,6 +41,10 @@ export class FileService {
         aTag.remove();
     }
 
+    downloadExcelFile(data: any, fileName: string): void {
+        this.downloadFile(data, fileName, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    }
+
     /**
      * Visible for testing.
      */

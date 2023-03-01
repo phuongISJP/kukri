@@ -1,0 +1,171 @@
+::placeholder {
+  vertical-align: middle;
+}
+
+.column-left, .column-right {
+  display: flex;
+  flex-direction: column;
+
+  .element-group {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    min-height: 65px;
+
+    &.action-buttons {
+      justify-content: flex-end;
+      gap: 16px;
+      align-items: flex-end;
+
+      button {
+        min-width: 120px;
+      }
+    }
+
+    .entry-label {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+
+    .ui-radio, label {
+      padding-top: 7px;
+      margin-bottom: 0 !important;
+    }
+
+    .ng-valid, .bonus-type-radio-group, .date-type-radio-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
+
+      &.select-multiple {
+        display: block !important;
+      }
+
+      .ui-radio {
+        margin-bottom: 0;
+      }
+    }
+  }
+}
+
+.tab-group {
+  margin-top: 1em;
+}
+
+.pagination-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .total-entries-text {
+    font-size: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    .total-entries-text {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  height: 95px;
+  justify-content: space-between;
+
+  &.flex-end {
+    justify-content: flex-end;
+  }
+
+  &.multiupdate-status {
+    @media (max-width: 768px) {
+      flex-direction: column-reverse;
+      align-items: flex-end;
+      margin: 5px 22px;
+      .left-action-group {
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  button {
+    min-width: 120px;
+  }
+
+  .right-action-group,
+  .left-action-group {
+    width: 30%;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .right-action-group {
+    justify-content: flex-end;
+  }
+}
+
+.status-filter {
+  cursor: pointer;
+}
+
+.status {
+  @mixin _style($color) {
+    padding: 4px;
+    color: white;
+    display: flex;
+    width: 70px;
+    justify-content: center;
+    align-items: center;
+    background: $color;
+  }
+
+  &__approved {
+    @include _style(#5cb85c);
+  }
+
+  &__rejected {
+    @include _style(#f44336);
+  }
+
+  &__pending {
+    @include _style(#f0ad4e);
+  }
+}
+
+.mat-checkbox {
+  padding-right: 0 !important;
+}
+
+.page-limit-select {
+  width: 90px;
+  border: 1px solid #ccc8c8;
+  padding: 5px 10px;
+  border-radius: 5px
+}
+
+.mapping-table {
+  max-width: 60%;
+  @media screen and (max-width: 1024px) {
+    max-width: 100%;
+  }
+}
+
+.mapping.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  max-width: 60%;
+  margin-bottom: -30px;
+  @media screen and (max-width: 1024px) {
+    max-width: 100%;
+  }
+}
