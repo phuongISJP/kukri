@@ -9,10 +9,13 @@ import { IstoolsComponent } from './istools.component';
 import { IntegrationModule } from "./integration/integration.module";
 import { ReferralModule } from "./referral/referral.module";
 import { AffiliationMassRestrictionModule } from './affiliation-mass-restriction/affiliation-mass-restriction.module';
-import { BiddingDetectionModule } from "./brand-bidding-detection/bidding-detection.module";
+import { BiddingDetectionModule } from './brand-bidding-detection';
 import { ProductFeedModule } from "./product-feed/product-feed.module";
-import { CampaignBudgetModule } from "./campaign-budget/campaign-budget.module";
-import { FeaturedCampaignModule } from "./featured-campaign/featured-campaign.module";
+import { CampaignBudgetModule } from './campaign-budget';
+import { FeaturedCampaignModule } from './featured-campaign';
+import {PopupModule} from '../shared';
+import {TranslateModule} from '@ngx-translate/core';
+import {BaseBonusModule} from './bonus/base-bonus.module';
 
 @NgModule({
     imports: [
@@ -28,7 +31,10 @@ import { FeaturedCampaignModule } from "./featured-campaign/featured-campaign.mo
         ProductFeedModule,
         CampaignClosureModule,
         CampaignBudgetModule,
-        FeaturedCampaignModule
+        FeaturedCampaignModule,
+        PopupModule,
+        TranslateModule,
+        BaseBonusModule,
     ],
     providers: [],
     declarations: [IstoolsComponent],

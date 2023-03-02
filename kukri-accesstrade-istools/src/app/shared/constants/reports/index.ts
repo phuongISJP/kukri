@@ -6,3 +6,4 @@ export * from './campaign-report';
 export * from './daily-report';
 export * from './site-report';
 export * from './onboarding-email-report';
+export * from './bonus-report'

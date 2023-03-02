@@ -139,7 +139,7 @@
                   "with": "src/environments/environment.staging.id.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
@@ -166,7 +166,7 @@
                   "with": "src/environments/environment.staging.th.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
@@ -193,7 +193,7 @@
                   "with": "src/environments/environment.staging.vn.ts"
                 }
               ],
-              "optimization": true,
+              "optimization": false,
               "outputHashing": "all",
               "sourceMap": false,
               "extractCss": true,
