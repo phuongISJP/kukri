@@ -189,6 +189,10 @@ describe('DateRangePickerService Test', () => {
     const date = '2018-03-01';
     const expectedDate = '01/03/2018';
     const dateFormat = 'DD/MM/YYYY';
+    const today = '2018-04-01';
+    spyOn( momentService, 'getMoment' ).and.callFake( function() {
+        return moment( today );
+    } );
 
     // when
     const actual = underTest.generateDateSinglePickerCampaignClosureOptions(date, dateFormat);
