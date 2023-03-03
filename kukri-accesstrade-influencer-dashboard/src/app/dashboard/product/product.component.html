@@ -14,7 +14,7 @@
 <div class="main-content active height-100" role="main">
     <div class="container max-mob-size bg-medium-light px-0 h-100 pb-5  height-100">
         <section class="detail-cont bg-white pt-4em" *ngIf="productDetails">
-            <div class="imgCont w-placeholder p-relative">
+            <div class="imgCont p-relative">
                 <div class="product-success-message" *ngIf="canShowSuccessMessage" (click)="closeSuccessMessage()" >
                     <i class="fas fa-check"></i>
                         {{successMessage | translate}}
@@ -24,7 +24,7 @@
                     <i class="image-product-menu fas fa-download" (click)="downloadImage()"></i>
                 </div>
 
-                <img [src]="productDetails.imageUrl || noImage" alt="">
+                <img [src]="productDetails.imageUrl" onerror="this.src='/assets/images/none-img.jpeg'" alt="">
                 <div class="image-product-affiliation-link">
                     <span class="affiliation-link-shortened">
                         <strong>{{'Affiliate link' | translate}}: </strong> {{shortedUrl}}
