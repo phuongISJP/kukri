@@ -1,9 +1,11 @@
-import {Component, Inject, OnInit} from "@angular/core";
+import {ChangeDetectorRef, Component, Inject, OnInit} from "@angular/core";
 import {MAT_DIALOG_DATA, MatDialogRef} from "@angular/material/dialog";
 import {FormControl, FormGroup} from "@angular/forms";
 import {
     AlertService,
+    bonusOn,
     BonusService,
+    bonusType,
     CountryService,
     CreateBonusSettingConditions,
     DateRangePickerService,
@@ -25,7 +27,6 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
     today: string;
     readonly previousDateAvailable: number = 365;
     readonly nextDateAvailable: number = -7;
-    slashDateFormat: string = this.momentService.slashDateFormat;
     settingsConfig: any[] = [];
 
     constructor(
@@ -39,7 +40,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
         protected dateRangePickerService: DateRangePickerService,
         public dialogRef: MatDialogRef<CreateBonusSettingComponent>,
         protected alertService: AlertService,
-        @Inject(MAT_DIALOG_DATA) public data: any
+        @Inject(MAT_DIALOG_DATA) public data: any,
     ) {
         super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService);
     }
@@ -62,6 +63,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
             reward_target_month_to: new FormControl(''),
             settings: new FormControl([]),
         })
+       this.onBonusTypeChange(this.bonusTypes[0].value)
     }
 
     get settings() {
@@ -95,5 +97,25 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
         this.dialogRef.close();
         this.message = 'Create bonus setting successfully';
         this.alertService.showSuccess(this.message);
+    }
+
+    onRewardTargetMonthFromSelected($event: any) {
+
+    }
+
+    onRewardTargetMonthToSelected($event: any) {
+
+    }
+
+    onBonusTypeChange(value: string) {
+        if (value === bonusType.fixed) {
+            this.bonusOns = [bonusOn.publisherRewardApproved];
+        } else {
+            this.bonusOns = [
+                bonusOn.conversionCountApproved,
+                bonusOn.totalTransactionAmount,
+                bonusOn.multipleConversionPublisherRewardApproved
+            ];
+        }
     }
 }

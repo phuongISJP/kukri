@@ -7,6 +7,7 @@ import {
     conversionPopupActionsButtonName,
     conversionPopupTitleOptions,
     CountryService,
+    DateRangePickerService,
     defaultPopupActionsButtonName,
     FileService,
     LocalizationService,
@@ -48,6 +49,9 @@ class MockBonusService {
     }
 }
 
+class MockDateRangePickerService {
+}
+
 describe('RegisterCsvComponent', () => {
     let underTest: RegisterCsvComponent;
     const mockBonusService = new MockBonusService();
@@ -57,12 +61,13 @@ describe('RegisterCsvComponent', () => {
     const mockMomentService = new MockMomentService();
     const mockPermissionService = new MockPermissionService();
     const mockStaffAccountService = new MockStaffAccountService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const localizedString = 'localizedString';
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], {type: 'text/html'});
         blob['lastModifiedDate'] = '';
         blob['name'] = fileName;
-        return <File> blob;
+        return <File>blob;
     };
 
     beforeEach(() => {
@@ -76,6 +81,7 @@ describe('RegisterCsvComponent', () => {
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: PermissionService, useValue: mockPermissionService},
                 {provide: StaffAccountService, useValue: mockStaffAccountService},
+                {provide: DateRangePickerService, useValue: mockDateRangePickerService}
             ]
         });
     });
@@ -87,10 +93,11 @@ describe('RegisterCsvComponent', () => {
          momentService: MomentService,
          localizationService: LocalizationService,
          permissionService: PermissionService,
-         staffAccountService: StaffAccountService
+         staffAccountService: StaffAccountService,
+         dateRangePickerService: DateRangePickerService
         ) => {
             underTest = new RegisterCsvComponent(bonusService, fileService, countryService, localizationService, momentService,
-                permissionService, staffAccountService);
+                permissionService, staffAccountService, dateRangePickerService);
         }));
 
     it('Method confirmRegisterProcess SHOULD not call any methods WHEN isConfirmed is false', () => {

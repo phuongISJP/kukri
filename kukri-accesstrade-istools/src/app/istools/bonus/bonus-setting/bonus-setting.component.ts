@@ -101,7 +101,9 @@ export class BonusSettingComponent extends BaseBonusComponent<BonusSettingCondit
                 this.bonusSettingData = response.data;
                 this.isFailed = false;
             },
-            error: (error: any) => { this.isFailed = true }
+            error: (error: any) => {
+                this.isFailed = true
+            }
         })
     }
 

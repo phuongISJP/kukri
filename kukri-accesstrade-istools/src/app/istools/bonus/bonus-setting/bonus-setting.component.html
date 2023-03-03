@@ -121,7 +121,7 @@
                             <td class="text-left">{{item.rewardTargetTo | date : 'yyyy/MM/dd'}}</td>
                             <td *ngIf="isFixedBonus" class="text-left">{{item.durationType}}</td>
                             <td class="text-left">{{item.paymentBy}}</td>
-                            <td class="text-left">{{item.budgetCap}}</td>
+                            <td class="text-left">{{item.budgetCap | thousandsSeparator}}</td>
                             <td class="text-left">
                                 <div class="badge" [ngClass]="{
                             'status__active': item.status === ACTIVE,

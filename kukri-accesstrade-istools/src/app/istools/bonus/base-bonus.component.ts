@@ -1,10 +1,11 @@
 import {
-    BonusService,
+    bonusOn,
+    BonusService, bonusType, calculateType,
     CountryService,
     DateRangePickerService,
     FileService,
     LocalizationService,
-    MomentService,
+    MomentService, paymentBy,
     PermissionService,
     PopupConfiguration,
     StaffAccountService
@@ -48,25 +49,25 @@ export class BaseBonusComponent<C> {
     }
 
     bonusTypes: any[] = [
-        {name: "Conversion", value: 'CONVERSION'},
-        {name: "Fixed", value: 'FIXED'},
+        {name: bonusType.conversionBonusText, value: bonusType.conversion},
+        {name: bonusType.fixedBonusText, value: bonusType.fixed},
     ];
 
     paymentBy: any[] = [
-        {name: "AT", value: 'AT'},
-        {name: "Merchant", value: 'MERCHANT'},
+        {name: paymentBy.atText, value: paymentBy.at},
+        {name: paymentBy.merchantText, value: paymentBy.merchant},
     ];
 
     calculateTypes: any[] = [
-        {name: "Fixed", value: 'FIXED'},
-        {name: "Percentage", value: 'PERCENTAGE'},
+        {name: calculateType.fixedText, value: calculateType.fixed},
+        {name: calculateType.percentageText, value: calculateType.percentage},
     ];
 
     bonusOns: any[] = [
-        'Publisher Reward (Approved)',
-        'Conversion Count (Approved)',
-        '(GMV)Total transaction amount',
-        'Multiple conversion Publisher Reward (Approved)'
+        bonusOn.publisherRewardApproved,
+        bonusOn.conversionCountApproved,
+        bonusOn.totalTransactionAmount,
+        bonusOn.multipleConversionPublisherRewardApproved,
     ];
 
     ngOnInit() {

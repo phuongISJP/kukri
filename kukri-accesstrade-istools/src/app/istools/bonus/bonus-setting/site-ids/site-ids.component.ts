@@ -1,6 +1,5 @@
 import {Component} from "@angular/core";
 import {BonusService} from "../../../../shared";
-import {map} from "rxjs/operators";
 
 @Component({
     selector: 'app-site-ids',
@@ -12,6 +11,7 @@ export class SiteIdsComponent {
     siteIds: any;
     chunkSize = 5;
     idsData = [];
+
     constructor(
         private bonusService: BonusService,
     ) {
@@ -21,8 +21,9 @@ export class SiteIdsComponent {
     ngOnInit(): void {
         this.getSiteIds()
     }
+
     pageChanged($event: any) {
-        
+
     }
 
     getSiteIds() {
@@ -31,10 +32,11 @@ export class SiteIdsComponent {
                 this.siteIds = response.map(item => item.siteId);
                 for (let i = 0; i < this.siteIds.length; i += this.chunkSize) {
                     const chunk = this.siteIds.slice(i, i + this.chunkSize);
-                    this.idsData.push({ ...chunk });
+                    this.idsData.push(chunk);
                 }
             },
-            error: (err) => {}
+            error: (err) => {
+            }
         })
     }
 }

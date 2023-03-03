@@ -9,7 +9,7 @@ import {
     MultilineNumberValidatorDirective,
     MultilineNumberValidatorModule,
     MultiSelectorModule,
-    PaginationModule
+    PaginationModule, PipesModule
 } from "../../../shared";
 import {MatRadioModule} from "@angular/material/radio";
 import {CommonModule} from "@angular/common";
@@ -48,6 +48,7 @@ import {SiteIdsComponent} from "./site-ids/site-ids.component";
         MatListModule,
         AlertModule,
         RouterModule,
+        PipesModule,
     ],
     providers: [MultilineNumberValidatorDirective],
     entryComponents: [BonusDetailsComponent, AddBonusSettingDetailsComponent, CreateBonusSettingComponent],

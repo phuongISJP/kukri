@@ -30,7 +30,8 @@
         </div>
         <div class="row flex flex-wrap">
             <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Site ID" | translate}}</div>
-            <div class="col-md-3 col-sm-6 col-xs-12 text-left cursor-pointer"><a (click)="handleNavigate(data)">1000 entries</a></div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-left cursor-pointer"><a (click)="handleNavigate(data)">1000
+                entries</a></div>
         </div>
         <div class="table-responsive">
             <table style="width: 100%; margin-top: 15px">
@@ -44,12 +45,12 @@
                 </thead>
                 <tbody>
                 <tr *ngFor="let item of settingDetails">
-                        <td>{{item.greaterThanEqual}}</td>
-                        <td>{{item.lessThan}}</td>
-                        <td>{{item.publisherBonus}}</td>
-                        <td>{{item.atBonus}}</td>
-                        <td>{{item.merchantAgentBonus}}</td>
-                        <td>{{item.publisherBonus}}</td>
+                    <td>{{item.greaterThanEqual | thousandsSeparator}}</td>
+                    <td>{{item.lessThan | thousandsSeparator}}</td>
+                    <td>{{item.publisherBonus | thousandsSeparator}}</td>
+                    <td>{{item.atBonus | thousandsSeparator}}</td>
+                    <td>{{item.merchantAgentBonus | thousandsSeparator}}</td>
+                    <td>{{item.publisherBonus  | thousandsSeparator}}</td>
                 </tr>
                 </tbody>
             </table>
@@ -57,6 +58,6 @@
     </div>
 </ng-container>
 <div class="dialog-footer flex justify-content-center mt20">
-    <button class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
-    <button class="btn btn-default" (click)="handleCalculate()">Calculate</button>
+    <button class="btn btn-default mr10" (click)="closePopup()">{{'Copy' | translate}}</button>
+    <button class="btn btn-default" (click)="handleCalculate()">{{'Calculate' | translate}}</button>
 </div>

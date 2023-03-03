@@ -56,7 +56,6 @@ export class AddBonusSettingDetailsComponent implements OnInit {
             ...this.bonusSettingDataDetails,
             settings: this.settings
         }
-        console.log('PUT METHOD', data)
         this.message = 'Bonus Setting Details Updated Successfully';
         this.alertService.showSuccess(this.message);
     }

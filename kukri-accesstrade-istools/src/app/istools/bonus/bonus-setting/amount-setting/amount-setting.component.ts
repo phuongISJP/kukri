@@ -1,6 +1,7 @@
 import {Component, EventEmitter, Input, Output} from "@angular/core";
 import {AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
-import {BonusSettingDetails} from "../../../../shared";
+import {addBonusSettingTableHeader, BonusSettingDetails, bonusSettingFormControlName} from "../../../../shared";
+import {TAB} from "@angular/cdk/keycodes";
 
 @Component({
     selector: 'at-amount-setting',
@@ -14,9 +15,26 @@ export class AmountSettingComponent {
     @Input() bonusSettingDetails: BonusSettingDetails;
     @Output() settingConfig = new EventEmitter<any>();
     bonusesForm: FormGroup;
-    displayColumns = ['Amount Greater Than or Equal To', 'Amount Less Than', 'Publisher Bonus', 'AT Bonus', 'Merchant Agent Bonus', 'Publisher Agent Bonus', 'Actions']
-    formControlNames = ['greaterThanEqual', 'lessThan', 'publisherBonus', 'atBonus', 'merchantAgentBonus', 'publisherAgentBonus']
+    displayColumns = [
+        addBonusSettingTableHeader.amountGreaterThanEqualTo,
+        addBonusSettingTableHeader.amountLessThan,
+        addBonusSettingTableHeader.publisherBonus,
+        addBonusSettingTableHeader.atBonus,
+        addBonusSettingTableHeader.merchantAgentBonus,
+        addBonusSettingTableHeader.publisherAgentBonus,
+        addBonusSettingTableHeader.actions
+    ]
+    formControlNames = [
+        bonusSettingFormControlName.greaterThanEqual,
+        bonusSettingFormControlName.lessThan,
+        bonusSettingFormControlName.publisherBonus,
+        bonusSettingFormControlName.atBonus,
+        bonusSettingFormControlName.merchantAgentBonus,
+        bonusSettingFormControlName.publisherAgentBonus
+    ]
     tempValues = [];
+
+    AMOUNT_LEVELS: string = bonusSettingFormControlName.amountLevels;
 
     constructor(
         private fb: FormBuilder,
@@ -29,7 +47,7 @@ export class AmountSettingComponent {
     }
 
     get amountLevels() {
-        return this.bonusesForm.get('amountLevels') as FormArray;
+        return this.bonusesForm.get(this.AMOUNT_LEVELS) as FormArray;
     }
 
 
@@ -37,12 +55,12 @@ export class AmountSettingComponent {
         this.bonusesForm = this.fb.group({
             amountLevels: this.fb.array([
                 this.fb.group({
-                    greaterThanEqual: new FormControl(0, [Validators.required]),
-                    lessThan: new FormControl(''),
-                    publisherBonus: new FormControl(0, [Validators.required]),
-                    atBonus: new FormControl(0, [Validators.required]),
-                    merchantAgentBonus: new FormControl(0, [Validators.required]),
-                    publisherAgentBonus: new FormControl(0, [Validators.required]),
+                    [bonusSettingFormControlName.greaterThanEqual]: new FormControl(0, [Validators.required]),
+                    [bonusSettingFormControlName.lessThan]: new FormControl(''),
+                    [bonusSettingFormControlName.publisherBonus]: new FormControl(0, [Validators.required]),
+                    [bonusSettingFormControlName.atBonus]: new FormControl(0, [Validators.required]),
+                    [bonusSettingFormControlName.merchantAgentBonus]: new FormControl(0, [Validators.required]),
+                    [bonusSettingFormControlName.publisherAgentBonus]: new FormControl(0, [Validators.required]),
                 })
             ])
         });
@@ -52,7 +70,7 @@ export class AmountSettingComponent {
         const currentControl = this.amountLevels.controls[this.amountLevels.length - 1];
         const currentValues = currentControl.value;
         for (const key in currentValues) {
-            if (currentValues.hasOwnProperty(key) && key !== 'lessThan' && (currentValues[key] === null || currentValues[key] === undefined || currentValues[key] === '')) {
+            if (currentValues.hasOwnProperty(key) && key !== bonusSettingFormControlName.lessThan && (currentValues[key] === null || currentValues[key] === undefined || currentValues[key] === '')) {
                 return false;
             }
         }
@@ -63,12 +81,12 @@ export class AmountSettingComponent {
         const isValid = this.isValid();
         if (isValid && this.amountLevels.length <= this.maxItems) {
             const control = this.fb.group({
-                greaterThanEqual: new FormControl(0, [Validators.required]),
-                lessThan: new FormControl(''),
-                publisherBonus: new FormControl(0, [Validators.required]),
-                atBonus: new FormControl(0, [Validators.required]),
-                merchantAgentBonus: new FormControl(0, [Validators.required]),
-                publisherAgentBonus: new FormControl(0, [Validators.required])
+                [bonusSettingFormControlName.greaterThanEqual]: new FormControl(0, [Validators.required]),
+                [bonusSettingFormControlName.lessThan]: new FormControl(''),
+                [bonusSettingFormControlName.publisherBonus]: new FormControl(0, [Validators.required]),
+                [bonusSettingFormControlName.atBonus]: new FormControl(0, [Validators.required]),
+                [bonusSettingFormControlName.merchantAgentBonus]: new FormControl(0, [Validators.required]),
+                [bonusSettingFormControlName.publisherAgentBonus]: new FormControl(0, [Validators.required])
             });
             if (this.amountLevels.length > 0) {
                 this.amountLevels.controls[this.amountLevels.length - 1].markAsPristine();
@@ -87,7 +105,7 @@ export class AmountSettingComponent {
     }
 
     onTab(event, index) {
-        if (event.keyCode === 9 && index === this.amountLevels.length - 1) {
+        if (event.keyCode === TAB && index === this.amountLevels.length - 1) {
             this.addControl();
         }
     }
@@ -96,20 +114,6 @@ export class AmountSettingComponent {
         if (this.bonusesForm.valid) {
             this.amountLevels.controls[this.amountLevels.length - 1].markAsPristine();
             this.addControl();
-        }
-    }
-
-
-    greaterThanEqual(control: AbstractControl): { [key: string]: any } | null {
-        if (control instanceof FormGroup) {
-            const amountGreaterThanEqual = control.get('greaterThanEqual').value;
-            const amountLessThan = control.get('amountLessThan').value;
-            if (amountLessThan && amountLessThan <= amountGreaterThanEqual) {
-                return {'invalidAmounts': true};
-            }
-            return null;
-        } else {
-            return null;
         }
     }
 

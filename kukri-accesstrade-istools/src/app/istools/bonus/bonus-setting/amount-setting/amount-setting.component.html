@@ -9,7 +9,7 @@
                 </tr>
             </ng-container>
             </thead>
-            <tbody formArrayName="amountLevels">
+            <tbody [formArrayName]="AMOUNT_LEVELS">
             <ng-container *ngFor="let control of amountLevels.controls; let i = index">
                 <tr [formGroupName]="i">
                     <ng-container *ngFor="let field of formControlNames">

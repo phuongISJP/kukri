@@ -1,7 +1,7 @@
 <div class="col-md-12">
     <form [formGroup]="createBonusSettingForm" (ngSubmit)="onSubmit()" class="form-horizontal ng-pristine ng-valid ">
         <div class="dialog-header">
-            <h3>Create Bonus Setting</h3>
+            <h4>Create Bonus Setting</h4>
             <i class="close-btn fa fa-close" (click)="closePopup()"></i>
         </div>
         <div class="dialog-container">
@@ -29,7 +29,9 @@
                                 formControlName="bonus_type">
                             <mat-radio-button class="bonus-radio-button"
                                               *ngFor="let bonusType of bonusTypes"
-                                              [value]="bonusType.value">
+                                              [value]="bonusType.value"
+                                              (change)="onBonusTypeChange(bonusType.value)"
+                            >
                                 {{bonusType.name | translate}}
                             </mat-radio-button>
                         </mat-radio-group>
