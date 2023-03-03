@@ -326,3 +326,14 @@ span#cat-dropdown {
     max-width: 250px;
   }
 }
+
+.w-placeholder {
+  width: 390px;
+  height: 390px;
+  max-width: 100%;
+  object-fit: cover;
+  background-position: center;
+  background-image: url("../images/non-img.png");
+  background-repeat: no-repeat ;
+
+}
