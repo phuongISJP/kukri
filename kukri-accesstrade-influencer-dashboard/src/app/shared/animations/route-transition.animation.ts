@@ -17,87 +17,87 @@ const animationStyle = {
 };
 
 let toTheRight = [
-    query( ':enter, :leave', [
-        style( animationStyle )
-    ], optional ),
-    query( ':enter', [
-        style( transformXPositive100 )
-    ] ),
-    group( [
-        query( ':leave', [
-            animate( transitionTimeEffect, style( transformXNegative100 ) )
-        ], optional ),
-        query( ':enter', [
-            animate( transitionTimeEffect, style( transformX0 ) )
-        ] )
-    ] )
+    query(':enter, :leave', [
+        style(animationStyle)
+    ], optional),
+    query(':enter', [
+        style(transformXPositive100)
+    ], optional),
+    group([
+        query(':leave', [
+            animate(transitionTimeEffect, style(transformXNegative100))
+        ], optional),
+        query(':enter', [
+            animate(transitionTimeEffect, style(transformX0))
+        ], optional)
+    ])
 ];
 
 let toTheLeft = [
-    query( ':enter, :leave', [
-        style( animationStyle )
-    ], optional ),
-    query( ':enter', [
-        style( transformXNegative100 )
-    ] ),
-    group( [
-        query( ':leave', [
-            animate( transitionTimeEffect, style( transformXPositive100 ) )
-        ], optional ),
-        query( ':enter', [
-            animate( transitionTimeEffect, style( transformX0 ) )
-        ] )
-    ] )
+    query(':enter, :leave', [
+        style(animationStyle)
+    ], optional),
+    query(':enter', [
+        style(transformXNegative100)
+    ], optional),
+    group([
+        query(':leave', [
+            animate(transitionTimeEffect, style(transformXPositive100))
+        ], optional),
+        query(':enter', [
+            animate(transitionTimeEffect, style(transformX0))
+        ], optional)
+    ])
 ];
 
-let toUp = [query( ':enter, :leave', [
-    style( animationStyle )
-], optional ),
-    query( ':enter', [
-        style( transformYPositive100 )
-    ] ),
-    group( [
-        query( ':leave', [
-            animate( transitionTimeEffect, style( transformYNegative100 ) )
-        ], optional ),
-        query( ':enter', [
-            animate( transitionTimeEffect, style( transformY0 ) )
-        ] )
-    ] )
+let toUp = [query(':enter, :leave', [
+    style(animationStyle)
+], optional),
+    query(':enter', [
+        style(transformYPositive100)
+    ], optional),
+    group([
+        query(':leave', [
+            animate(transitionTimeEffect, style(transformYNegative100))
+        ], optional),
+        query(':enter', [
+            animate(transitionTimeEffect, style(transformY0))
+        ], optional)
+    ])
 ];
 
-let toDown = [query( ':enter, :leave', [
-    style( animationStyle )
-], optional ),
-    query( ':enter', [
-        style( transformYNegative100 )
-    ] ),
-    group( [
-        query( ':leave', [
-            animate( transitionTimeEffect, style( transformYPositive100 ) )
-        ], optional ),
-        query( ':enter', [
-            animate( transitionTimeEffect, style( transformY0 ) )
-        ] )
-    ] )
+let toDown = [query(':enter, :leave', [
+    style(animationStyle)
+], optional),
+    query(':enter', [
+        style(transformYNegative100)
+    ], optional),
+    group([
+        query(':leave', [
+            animate(transitionTimeEffect, style(transformYPositive100))
+        ], optional),
+        query(':enter', [
+            animate(transitionTimeEffect, style(transformY0))
+        ], optional)
+    ])
 ];
 
 export const slider =
-    trigger( 'routeTransitionAnimations', [
-        transition( 'SocialMediaAccountInfo => SocialMediaAccountDetails', toTheRight ),
-        transition( 'SocialMediaAccountDetails => SocialMediaAccountInfo', toTheLeft ),
-        transition( '* => referralCampaignState', toUp ),
-        transition( 'referralCampaignState => account', toDown ),
-        transition( 'account => *', toTheRight ),
-        transition( '* => account', toTheLeft ),
-        transition( '* => referralCampaignState', toTheRight ),
-        transition( 'editProfile => *', toDown ),
-        transition( '* => editProfile', toUp ),
-        transition( '* => AddSocialMediaAccount, * => EditSocialMediaAccount, * => EditBankAccount', toUp ),
-        transition( 'AddSocialMediaAccount => *, EditSocialMediaAccount => *, EditBankAccount => *', toDown ),
-        transition( 'LinkAdd => LinkInfo, LinkDetails => LinkInfo', toDown ),
-        transition( 'LinkInfo => LinkAdd, LinkInfo => LinkDetails', toUp ),
-        transition( 'Reports => *, RewardReport => RewardDetail', toTheRight ),
-        transition( 'RewardReport => Reports, RewardDetail => *', toTheLeft ),
-        transition( 'PaymentReport => Reports', toTheLeft ),
-    ] );
+    trigger('routeTransitionAnimations', [
+        transition('SocialMediaAccountInfo => SocialMediaAccountDetails', toTheRight),
+        transition('SocialMediaAccountDetails => SocialMediaAccountInfo', toTheLeft),
+        transition('* => referralCampaignState', toUp),
+        transition('referralCampaignState => account', toDown),
+        transition('account => *', toTheRight),
+        transition('* => account', toTheLeft),
+        transition('* => referralCampaignState', toTheRight),
+        transition('editProfile => *', toDown),
+        transition('* => editProfile', toUp),
+        transition('* => AddSocialMediaAccount, * => EditSocialMediaAccount, * => EditBankAccount', toUp),
+        transition('AddSocialMediaAccount => *, EditSocialMediaAccount => *, EditBankAccount => *', toDown),
+        transition('LinkAdd => LinkInfo, LinkDetails => LinkInfo', toDown),
+        transition('LinkInfo => LinkAdd, LinkInfo => LinkDetails', toUp),
+        transition('Reports => *, RewardReport => RewardDetail', toTheRight),
+        transition('RewardReport => Reports, RewardDetail => *', toTheLeft),
+        transition('PaymentReport => Reports', toTheLeft),
+    ]);

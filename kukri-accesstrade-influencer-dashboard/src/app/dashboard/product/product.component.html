@@ -4,7 +4,7 @@
             <a (click)="back()" class="back-btn mr-2">
                 <i class="fa fa-arrow-left"></i>
             </a>
-            <span class="h5 mb-0 w-100 product-detail-name" *ngIf="productDetails">{{productDetails.name | unescape }}</span>
+            <span class="h5 mb-0 w-100 product-detail-name text-mw-250" *ngIf="productDetails">{{productDetails.name | unescape }}</span>
             <div class="w-100">
                 <social-media-selector (onItemChanged)="onSocialMediaChanged($event)"></social-media-selector>
             </div>
