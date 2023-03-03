@@ -328,8 +328,8 @@ span#cat-dropdown {
 }
 
 .w-placeholder {
-  width: 390px;
-  height: 390px;
+  min-width: 200px;
+  min-height: 200px;
   max-width: 100%;
   object-fit: cover;
   background-position: center;
