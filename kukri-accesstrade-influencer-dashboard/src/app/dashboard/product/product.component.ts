@@ -20,6 +20,7 @@ import { selfConversion } from 'src/app/shared';
 })
 export class ProductComponent extends BaseComponent implements OnInit {
     productDetails: ProductDetails;
+    noImage: string = "assets/images/non-img.png";
     siteId: string = '';
     productId: string = '';
     canShare: boolean = false;

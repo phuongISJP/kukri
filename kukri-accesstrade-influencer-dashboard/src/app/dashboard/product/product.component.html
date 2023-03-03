@@ -24,7 +24,7 @@
                     <i class="image-product-menu fas fa-download" (click)="downloadImage()"></i>
                 </div>
 
-                <img [src]="productDetails.imageUrl" alt="Card image cap">
+                <img [src]="productDetails.imageUrl || noImage" alt="Card image cap">
                 <div class="image-product-affiliation-link">
                     <span class="affiliation-link-shortened">
                         <strong>{{'Affiliate link' | translate}}: </strong> {{shortedUrl}}
