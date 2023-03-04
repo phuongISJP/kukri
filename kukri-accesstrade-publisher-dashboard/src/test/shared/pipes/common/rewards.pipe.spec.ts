@@ -24,7 +24,7 @@ describe( 'RewardsPipe', () => {
     it( 'Method transform SHOULD return correct reward format WHEN rewardType is cpaSales and isAllSameRewardAmount is true', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, null, rewardType.cpaSales, null, null, true )];
-        const expected = '<li>name(10%)</li>';
+        const expected = '<li>name (10%)</li>';
 
         // when
         const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
@@ -36,7 +36,7 @@ describe( 'RewardsPipe', () => {
     it( 'Method transform SHOULD return correct reward format WHEN rewardType is cpaSales and isAllSameRewardAmount is false', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, null, rewardType.cpaSales, null, null, false )];
-        const expected = '<li>name(~10%)</li>';
+        const expected = '<li>name (~10%)</li>';
 
         // when
         const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
@@ -48,7 +48,7 @@ describe( 'RewardsPipe', () => {
     it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is true and rewardByPublisherCurrency is not null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, 20, rewardType.cpc, 'customerType', 'customerTypeName', true )];
-        const expected = '<li>type: customerTypeName - name(20 IDR)</li>';
+        const expected = '<li>type: customerTypeName - name (20 IDR)</li>';
 
         // when
         const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
@@ -60,7 +60,7 @@ describe( 'RewardsPipe', () => {
     it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is false and rewardByPublisherCurrency is not null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, 20, rewardType.cpaFixed, 'customerType', 'customerTypeName', false )];
-        const expected = '<li>type: customerTypeName - name(~20 IDR)</li>';
+        const expected = '<li>type: customerTypeName - name (~20 IDR)</li>';
 
         // when
         const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
@@ -72,7 +72,7 @@ describe( 'RewardsPipe', () => {
     it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is true and rewardByPublisherCurrency is null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, null, rewardType.cpc, 'customerType', 'customerTypeName', true )];
-        const expected = '<li>type: customerTypeName - name(10 USD)</li>';
+        const expected = '<li>type: customerTypeName - name (10 USD)</li>';
 
         // when
         const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
@@ -84,7 +84,7 @@ describe( 'RewardsPipe', () => {
     it( 'Method transform SHOULD return correct reward format WHEN rewardType is not cpaSales and isAllSameRewardAmount is false and rewardByPublisherCurrency is null', () => {
         // given 
         const rewards = [new Reward( 'id', 'name', 10, null, rewardType.cpaFixed, 'customerType', 'customerTypeName', false )];
-        const expected = '<li>type: customerTypeName - name(~10 USD)</li>';
+        const expected = '<li>type: customerTypeName - name (~10 USD)</li>';
 
         // when
         const actual = underTest.transform( rewards, merchantCurrencyCode, publisherCurrencyCode, customerTypeLabel );
