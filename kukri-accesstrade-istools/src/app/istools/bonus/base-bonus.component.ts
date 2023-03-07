@@ -1,21 +1,24 @@
 import {
     bonusOn,
-    BonusService, bonusType, calculateType,
+    BonusService,
+    bonusType,
+    calculateType,
     CountryService,
     DateRangePickerService,
     FileService,
     LocalizationService,
-    MomentService, paymentBy,
+    MomentService,
+    paymentBy,
     PermissionService,
     PopupConfiguration,
     StaffAccountService
 } from '../../shared';
-import {Component} from '@angular/core';
+import { Component } from '@angular/core';
 
-@Component({
+@Component( {
     selector: 'app-base-bonus',
     template: '<router-outlet></router-outlet>'
-})
+} )
 export class BaseBonusComponent<C> {
     dateRangePicker: any;
     conditions: C;
@@ -49,33 +52,31 @@ export class BaseBonusComponent<C> {
     }
 
     bonusTypes: any[] = [
-        {name: bonusType.conversionBonusText, value: bonusType.conversion},
-        {name: bonusType.fixedBonusText, value: bonusType.fixed},
+        { name: bonusType.conversionBonusText, value: bonusType.conversion },
+        { name: bonusType.fixedBonusText, value: bonusType.fixed },
     ];
 
     paymentBy: any[] = [
-        {name: paymentBy.atText, value: paymentBy.at},
-        {name: paymentBy.merchantText, value: paymentBy.merchant},
+        { name: paymentBy.atText, value: paymentBy.at },
+        { name: paymentBy.merchantText, value: paymentBy.merchant },
     ];
 
     calculateTypes: any[] = [
-        {name: calculateType.fixedText, value: calculateType.fixed},
-        {name: calculateType.percentageText, value: calculateType.percentage},
+        { name: calculateType.fixedText, value: calculateType.fixed },
+        { name: calculateType.percentageText, value: calculateType.percentage },
     ];
 
-    conversionBonusOns: any[] = [
-        bonusOn.conversionCountApproved,
+    conversionBonusOns: any[] = [bonusOn.publisherRewardApproved];
+
+    fixedBonusOns: any[] = [bonusOn.conversionCountApproved,
         bonusOn.totalTransactionAmount,
-        bonusOn.multipleConversionPublisherRewardApproved,
-    ];
-
-    fixedBonusOns: any[] = [bonusOn.publisherRewardApproved]
+        bonusOn.multipleConversionPublisherRewardApproved]
 
     ngOnInit() {
     }
 
-    initDateRangePicker(fromDate: string, toDate: string, dailyReportMaxDays: number): void {
-        this.dateRangePicker = this.dateRangePickerService.generateOptions(fromDate, toDate, dailyReportMaxDays);
+    initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
     }
 
     getConditions(): C {
