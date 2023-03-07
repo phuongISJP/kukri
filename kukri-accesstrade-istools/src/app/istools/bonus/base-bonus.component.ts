@@ -63,12 +63,13 @@ export class BaseBonusComponent<C> {
         {name: calculateType.percentageText, value: calculateType.percentage},
     ];
 
-    bonusOns: any[] = [
-        bonusOn.publisherRewardApproved,
+    conversionBonusOns: any[] = [
         bonusOn.conversionCountApproved,
         bonusOn.totalTransactionAmount,
         bonusOn.multipleConversionPublisherRewardApproved,
     ];
+
+    fixedBonusOns: any[] = [bonusOn.publisherRewardApproved]
 
     ngOnInit() {
     }

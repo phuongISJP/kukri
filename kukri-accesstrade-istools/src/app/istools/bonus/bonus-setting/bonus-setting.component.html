@@ -129,8 +129,8 @@
                             }">{{item.status}}</div>
                             </td>
                             <td class="text-left">
-                                <a mat-flat-button color="primary" (click)="handleAddBonusSetting(item)"><i
-                                        class="fa fa-plus"></i></a>
+                                <button type="button" [disabled]="item.status === DEACTIVE" mat-flat-button color="primary" (click)="handleAddBonusSetting(item)"><i
+                                        class="fa fa-plus"></i></button>
                             </td>
                         </tr>
                         </tbody>

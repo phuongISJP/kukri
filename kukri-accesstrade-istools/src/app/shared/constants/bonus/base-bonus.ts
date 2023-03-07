@@ -57,3 +57,10 @@ export module bonusOn {
     export const totalTransactionAmount : string = "(GMV)Total transaction amount";
     export const multipleConversionPublisherRewardApproved: string = "Multiple conversion Publisher Reward (Approved)";
 }
+
+export module bonusDuration {
+    export const daily: string = "DAILY";
+    export const monthly: string = "MONTHLY";
+    export const dailyText: string = "Daily";
+    export const monthlyText: string = "Monthly";
+}

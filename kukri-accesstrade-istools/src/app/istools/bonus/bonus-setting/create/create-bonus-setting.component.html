@@ -30,7 +30,6 @@
                             <mat-radio-button class="bonus-radio-button"
                                               *ngFor="let bonusType of bonusTypes"
                                               [value]="bonusType.value"
-                                              (change)="onBonusTypeChange(bonusType.value)"
                             >
                                 {{bonusType.name | translate}}
                             </mat-radio-button>
@@ -103,6 +102,19 @@
                                class="form-control resize-v overflow-auto ng-untouched ng-pristine ng-valid"/>
 
                     </div>
+                    <ng-container *ngIf="isShowDurations">
+                        <label class="col-md-2 control-label">{{"Duration" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse text-left">
+                            <mat-radio-group
+                                    formControlName="duration">
+                                <mat-radio-button class="bonus-radio-button"
+                                                  *ngFor="let duration of durations"
+                                                  [value]="duration.value">
+                                    {{duration.label | translate}}
+                                </mat-radio-button>
+                            </mat-radio-group>
+                        </div>
+                    </ng-container>
                 </div>
             </div>
             <at-amount-setting
