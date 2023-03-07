@@ -14,6 +14,7 @@ export class AmountSettingComponent {
     @Input() bonusSettingId: number = 1;
     @Input() bonusSettingDetails: BonusSettingDetails;
     @Output() settingConfig = new EventEmitter<any>();
+    @Output() scrollToBottom = new EventEmitter<any>();
     bonusesForm: FormGroup;
     displayColumns = [
         addBonusSettingTableHeader.amountGreaterThanEqualTo,
@@ -114,6 +115,7 @@ export class AmountSettingComponent {
         if (this.bonusesForm.valid) {
             this.amountLevels.controls[this.amountLevels.length - 1].markAsPristine();
             this.addControl();
+            this.scrollToBottom.emit();
         }
     }
 

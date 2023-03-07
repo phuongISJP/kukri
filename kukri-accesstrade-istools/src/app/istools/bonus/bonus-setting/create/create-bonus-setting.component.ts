@@ -1,4 +1,4 @@
-import { Component, Inject, OnInit } from "@angular/core";
+import { Component, ElementRef, Inject, OnInit, Renderer2, ViewChild } from "@angular/core";
 import { MAT_DIALOG_DATA, MatDialogRef } from "@angular/material/dialog";
 import { FormControl, FormGroup } from "@angular/forms";
 import {
@@ -23,6 +23,7 @@ import { BaseBonusComponent } from "../../base-bonus.component";
     styleUrls: ['../bonus-setting.component.scss']
 } )
 export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusSettingConditions> implements OnInit {
+    @ViewChild( 'dialogContent', { static: false } ) dialogContent: ElementRef;
     createBonusSettingForm: FormGroup;
     today: string;
     readonly previousDateAvailable: number = 365;
@@ -46,6 +47,7 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
         protected dateRangePickerService: DateRangePickerService,
         public dialogRef: MatDialogRef<CreateBonusSettingComponent>,
         protected alertService: AlertService,
+        public renderer: Renderer2,
         @Inject( MAT_DIALOG_DATA ) public data: any,
     ) {
         super( bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService );
@@ -127,5 +129,12 @@ export class CreateBonusSettingComponent extends BaseBonusComponent<CreateBonusS
             }
             this.createBonusSettingForm.get( 'bonus_on' ).setValue( this.bonusOns[0] );
         } )
+    }
+
+    scrollToBottom() {
+        try {
+            this.dialogContent.nativeElement.scrollTop = this.dialogContent.nativeElement.scrollHeight;
+        } catch ( err ) {
+        }
     }
 }

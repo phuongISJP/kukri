@@ -4,7 +4,7 @@
             <h4>Create Bonus Setting</h4>
             <i class="close-btn fa fa-close" (click)="closePopup()"></i>
         </div>
-        <div class="dialog-container">
+        <div class="dialog-container max-height-80" #dialogContent>
             <div class="row">
                 <div class="form-group flex align-items-center flex-wrap">
                     <label class="col-md-2 control-label required">{{"Reward Target Month From" | translate}}</label>
@@ -118,11 +118,13 @@
                 </div>
             </div>
             <at-amount-setting
-                    (settingConfig)="getSettingConfig($event)">
+                    (settingConfig)="getSettingConfig($event)"
+                    (scrollToBottom)="scrollToBottom()"
+            >
             </at-amount-setting>
         </div>
-        <div class="dialog-footer flex justify-content-end">
-            <button class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
+        <div class="dialog-footer flex justify-content-end mt20">
+            <button type="button" class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
             <button type="submit" class="btn btn-success">Save</button>
         </div>
     </form>
