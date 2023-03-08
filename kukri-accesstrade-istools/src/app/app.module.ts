@@ -16,6 +16,7 @@ import { AppComponent } from './app.component';
 import { MatDialogModule } from '@angular/material';
 import { ToastrModule } from 'ngx-toastr';
 import { HttpCancelService } from './shared/services/common/http-cancel.service';
+import {ngxLoadingAnimationTypes, NgxLoadingModule} from "ngx-loading";
 
 @NgModule({
   declarations: [AppComponent],
@@ -28,6 +29,14 @@ import { HttpCancelService } from './shared/services/common/http-cancel.service'
     IstoolsModule,
     MatDialogModule,
     RouterModule.forRoot(routes, { useHash: true }),
+    NgxLoadingModule.forRoot({
+      animationType: ngxLoadingAnimationTypes.threeBounce,
+      backdropBackgroundColour: "rgba(0,0,0,0.1)",
+      backdropBorderRadius: "4px",
+      primaryColour: "#ffffff",
+      secondaryColour: "#ffffff",
+      tertiaryColour: "#ffffff",
+    }),
     SignInModule,
     CommonModule,
     ToastrModule.forRoot({

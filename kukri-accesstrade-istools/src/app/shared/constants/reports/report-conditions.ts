@@ -26,6 +26,8 @@ export module bonusType {
     export const fixed: string = 'FIXED';
     export const conversion: string = 'CONVERSION';
     export const all: string = 'ALL';
+    export const fixedBonusText: string = 'Fixed';
+    export const conversionBonusText: string = 'Conversion';
 }
 
 export const conversionStatuses: string[] = [conversionStatus.approved, conversionStatus.pending, conversionStatus.rejected];

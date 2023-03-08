@@ -11,7 +11,7 @@ import {
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
     conversionUpdateMessages,
-    CountryService,
+    CountryService, DateRangePickerService,
     defaultPopupActionsButtonName,
     FileService,
     LocalizationService,
@@ -43,8 +43,9 @@ export class RegisterCsvComponent extends BaseBonusComponent<RegisterFixedBonusC
         public momentService: MomentService,
         public permissionService: PermissionService,
         public staffAccountService: StaffAccountService,
+        public dateRangePickerService: DateRangePickerService,
     ) {
-        super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService);
+        super(bonusService, fileService, countryService, localizationService, momentService, permissionService, staffAccountService, dateRangePickerService);
     }
 
     ngOnInit() {

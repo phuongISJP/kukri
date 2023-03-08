@@ -1,5 +1,4 @@
 import {NgModule} from '@angular/core';
-import {FixedBonusModule} from './fixed-bonus/fixed-bonus.module';
 import {BaseBonusComponent} from './base-bonus.component';
 import {RouterModule} from '@angular/router';
 import {
@@ -11,12 +10,16 @@ import {
     PermissionService,
     StaffAccountService
 } from '../../shared';
+import {BonusSettingModule} from "./bonus-setting/bonus-setting.module";
+import {FixedBonusModule} from "./fixed-bonus/fixed-bonus.module";
 
 
 @NgModule({
     imports: [
-        FixedBonusModule,
         RouterModule,
+        BonusSettingModule,
+        RouterModule,
+        FixedBonusModule
     ],
     providers: [FileService, CountryService, MomentService, PermissionService, LocalizationService, StaffAccountService, BonusService],
     declarations: [BaseBonusComponent],

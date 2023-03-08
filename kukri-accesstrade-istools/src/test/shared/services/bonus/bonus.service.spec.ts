@@ -4,6 +4,7 @@ import {
 } from '../../../../app';
 import {of, Observable} from 'rxjs';
 import {Assert} from 'src/test/assert';
+import {HttpClient} from "@angular/common/http";
 
 export class MockApiService {
     postFormDataAndExtractResult(path: string, data: any): Observable<any> {
@@ -14,6 +15,7 @@ export class MockApiService {
 describe('BonusService Test', () => {
     let underTest: BonusService;
     const mockApiService = new MockApiService();
+    const mockHttpClient = new HttpClient(null);
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], {type: 'text/html'});
         blob['lastModifiedDate'] = '';
@@ -24,7 +26,9 @@ describe('BonusService Test', () => {
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [BonusService,
-                {provide: ApiService, useValue: mockApiService}]
+                {provide: ApiService, useValue: mockApiService},
+                {provide: HttpClient, useValue: mockHttpClient}
+            ]
         });
     });
 

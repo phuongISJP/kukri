@@ -1,0 +1,44 @@
+<form [formGroup]="bonusesForm" (ngSubmit)="submitForm()">
+    <div style="max-width: 920px">
+        <table style="width: 100%; margin-top: 15px">
+            <thead>
+            <ng-container>
+                <tr class="top-border-grey">
+                    <th *ngFor="let header of displayColumns"
+                        style="width: 40px; padding: 10px">{{ header }}</th>
+                </tr>
+            </ng-container>
+            </thead>
+            <tbody [formArrayName]="AMOUNT_LEVELS">
+            <ng-container *ngFor="let control of amountLevels.controls; let i = index">
+                <tr [formGroupName]="i">
+                    <ng-container *ngFor="let field of formControlNames">
+                        <td *ngIf="i < maxItems">
+                            <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                   (input)="onInputChange($event, i)"
+                                   class="form-control ng-untouched ng-pristine ng-valid"/>
+                        </td>
+                    </ng-container>
+                    <td>
+                        <ng-container *ngIf="i > -1 && i !== amountLevels.controls.length-1">
+                            <i [ngClass]="{'disable' : control.invalid}" *ngIf="control.dirty"
+                               style="font-size: 18px; color: #59b75c; font-weight: lighter; margin-right: 5px"
+                               class="fa fa-check cursor-pointer" (click)="confirmChange(i)"></i>
+                            <i *ngIf="control.dirty"
+                               style="font-size: 18px; color: #CC181E; font-weight: lighter; margin-right: 10px"
+                               class="fa fa-undo cursor-pointer" (click)="cancelChange(i)"></i>
+                            <i style="font-size: 18px; color: #0b74c7; font-weight: lighter; margin-right: 5px"
+                               class="fa fa-trash cursor-pointer" *ngIf="i > -1 && i !== amountLevels.controls.length-1"
+                               (click)="removeControl(i)"></i>
+                        </ng-container>
+                        <button mat-stroked-button color="primary" type="submit"
+                                *ngIf="(i >= amountLevels.controls.length - 1) && i < maxItems "><i
+                                class="ion ion-plus"></i>
+                        </button>
+                    </td>
+                </tr>
+            </ng-container>
+            </tbody>
+        </table>
+    </div>
+</form>

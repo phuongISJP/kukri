@@ -2,13 +2,13 @@
 ====================
 */
 :root {
-    --color-success: #4AAB4E;
-    --color-warning: #F9A825;
-    --color-danger: #E74C3C;
+    --color-success: #4aab4e;
+    --color-warning: #f9a825;
+    --color-danger: #e74c3c;
     --color-disabled: #e0e0e0;
 }
 
-[tabindex='-1']:focus {
+[tabindex="-1"]:focus {
     outline: none;
 }
 
@@ -22,7 +22,7 @@
 }
 
 .check-box-style.text-left span {
-    font-weight: 400
+    font-weight: 400;
 }
 
 button.md-no-style {
@@ -67,23 +67,28 @@ button.md-no-style {
  * =========================
  */
 .md-whiteframe-z1 {
-    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
 }
 
 .md-whiteframe-z2 {
-    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
+    box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
+    0 1px 10px 0 rgba(0, 0, 0, 0.12);
 }
 
 .md-whiteframe-z3 {
-    box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2), 0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 3px 5px -1px rgba(0, 0, 0, 0.2),
+    0px 6px 10px 0px rgba(0, 0, 0, 0.14), 0px 1px 18px 0px rgba(0, 0, 0, 0.12);
 }
 
 .md-whiteframe-z4 {
-    box-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2), 0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 5px 5px -3px rgba(0, 0, 0, 0.2),
+    0px 8px 10px 1px rgba(0, 0, 0, 0.14), 0px 3px 14px 2px rgba(0, 0, 0, 0.12);
 }
 
 .md-whiteframe-z5 {
-    box-shadow: 0px 8px 10px -5px rgba(0, 0, 0, 0.2), 0px 16px 24px 2px rgba(0, 0, 0, 0.14), 0px 6px 30px 5px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 8px 10px -5px rgba(0, 0, 0, 0.2),
+    0px 16px 24px 2px rgba(0, 0, 0, 0.14), 0px 6px 30px 5px rgba(0, 0, 0, 0.12);
 }
 
 /**
@@ -118,7 +123,8 @@ button.md-no-style {
     text-decoration: none;
     cursor: pointer;
     overflow: hidden;
-    transition: box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition: box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+    background-color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
 
 /**
@@ -213,7 +219,7 @@ button.md-no-style {
     border-radius: 50%;
     background-clip: padding-box;
     overflow: hidden;
-    -webkit-mask-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC');
+    -webkit-mask-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA5JREFUeNpiYGBgAAgwAAAEAAGbA+oJAAAAAElFTkSuQmCC");
 }
 
 .md-button.md-fab md-icon {
@@ -251,7 +257,7 @@ button.md-no-style {
 }
 
 .md-button-group > .md-button:first-child {
-    border-radius: 2px 0px 0px 2px;
+    border-radius: 2px 0 0 2px;
 }
 
 .md-button-group > .md-button:last-child {
@@ -496,7 +502,7 @@ button.md-no-style {
 .md-radio label > input[readonly] + span,
 .md-radio label > input[disabled] + i,
 .md-radio label > input[readonly] + i {
-    opacity: .6;
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
@@ -518,8 +524,8 @@ button.md-no-style {
 .md-radio label > span:after,
 .md-radio label > i:after {
     position: absolute;
-    -webkit-transition: .25s;
-    transition: .25s;
+    -webkit-transition: 0.25s;
+    transition: 0.25s;
 }
 
 .md-checkbox label > span:before,
@@ -550,7 +556,7 @@ button.md-no-style {
 .md-radio label > input:checked + span:after,
 .md-radio label > input:checked + i:after {
     content: "\f383";
-    font-family: 'ionicons';
+    font-family: "ionicons";
     left: 5px;
     top: 1px;
     font-weight: bold;
@@ -661,7 +667,7 @@ button.md-no-style {
 .md-switch label > input[readonly] + span,
 .md-switch label > input[disabled] + i,
 .md-switch label > input[readonly] + i {
-    opacity: .6;
+    opacity: 0.6;
     cursor: not-allowed;
 }
 
@@ -696,11 +702,12 @@ button.md-no-style {
     width: 20px;
     height: 20px;
     background-color: #fff;
-    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2), 0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
+    box-shadow: 0px 3px 1px -2px rgba(0, 0, 0, 0.2),
+    0px 2px 2px 0px rgba(0, 0, 0, 0.14), 0px 1px 5px 0px rgba(0, 0, 0, 0.12);
     outline: none;
     border-radius: 50%;
-    transition: all .5s;
-    -webkit-transition: all .5s;
+    transition: all 0.5s;
+    -webkit-transition: all 0.5s;
     top: 1px;
     left: -3px;
 }
@@ -776,13 +783,13 @@ button.md-no-style {
     position: absolute;
     top: 0px;
     left: 2px;
-    opacity: .7;
+    opacity: 0.7;
     font-size: 11px;
 }
 
 .md-input-container .md-input:focus {
-    box-shadow: inset 0 -1px 0 0 #303F9F;
-    border-color: #303F9F;
+    box-shadow: inset 0 -1px 0 0 #303f9f;
+    border-color: #303f9f;
 }
 
 .md-input-container .md-input:focus + label {
@@ -802,8 +809,8 @@ button.md-no-style {
     line-height: 26px;
     -ms-flex-preferred-size: 26px;
     border-radius: 0;
-    transition: .25s;
-    -webkit-transition: .25s;
+    transition: 0.25s;
+    -webkit-transition: 0.25s;
     margin-top: 30px;
     border-color: #efefef;
 }
@@ -815,7 +822,7 @@ button.md-no-style {
 .md-input-container .md-input[disabled] {
     border-style: dotted;
     border-color: #999;
-    opacity: .5;
+    opacity: 0.5;
     cursor: not-allowed;
 }
 
@@ -845,9 +852,9 @@ button.md-no-style {
     transform: translate(0, 100%);
     -webkit-transform: translate(0, 100%);
     -ms-transform: translate(0, 100%);
-    opacity: .35;
-    transition: .25s;
-    -webkit-transition: .25s;
+    opacity: 0.35;
+    transition: 0.25s;
+    -webkit-transition: 0.25s;
 }
 
 .md-input-container.md-float-label .md-input:focus + label {
@@ -855,11 +862,25 @@ button.md-no-style {
     transform: translate(0, 0);
     -webkit-transform: translate(0, 0);
     -ms-transform: translate(0, 0);
-    opacity: .8;
+    opacity: 0.8;
 }
-.mat-fab.mat-primary, .mat-flat-button.mat-primary, .mat-mini-fab.mat-primary, .mat-raised-button.mat-primary,
+
+.md-input-container.md-float-label .md-input:focus + label {
+    font-size: 11px;
+    transform: translate(0, 0);
+    -webkit-transform: translate(0, 0);
+    -ms-transform: translate(0, 0);
+    opacity: 0.8;
+}
+
+.mat-fab.mat-primary,
+.mat-flat-button.mat-primary,
+.mat-mini-fab.mat-primary,
+.mat-raised-button.mat-primary,
 .mat-radio-button.mat-accent .mat-radio-inner-circle,
-.mat-radio-button.mat-accent .mat-radio-ripple .mat-ripple-element:not(.mat-radio-persistent-ripple),
+.mat-radio-button.mat-accent
+.mat-radio-ripple
+.mat-ripple-element:not(.mat-radio-persistent-ripple),
 .mat-radio-button.mat-accent.mat-radio-checked .mat-radio-persistent-ripple,
 .mat-radio-button.mat-accent:active .mat-radio-persistent-ripple {
     background-color: var(--color-success);
@@ -869,15 +890,22 @@ button.md-no-style {
     border-color: var(--color-success);
 }
 
-.mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element, .mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element {
+.mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent
+.mat-ripple-element,
+.mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent
+.mat-ripple-element {
     background: var(--color-success);
 }
 
-.mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element, .mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent .mat-ripple-element {
+.mat-checkbox-checked:not(.mat-checkbox-disabled).mat-accent
+.mat-ripple-element,
+.mat-checkbox:active:not(.mat-checkbox-disabled).mat-accent
+.mat-ripple-element {
     background: var(--color-success);
 }
 
-.mat-checkbox-checked.mat-accent .mat-checkbox-background, .mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
+.mat-checkbox-checked.mat-accent .mat-checkbox-background,
+.mat-checkbox-indeterminate.mat-accent .mat-checkbox-background {
     background-color: var(--color-success);
 }
 
@@ -888,13 +916,13 @@ button.mat-flat-button.mat-button-base.mat-primary {
 button.mat-flat-button.mat-button-base.mat-primary[disabled] {
     background-color: var(--color-disabled);
 }
+
 .alert-danger.response-fail span,
 .alert-danger.tax-alert span {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
 }
-
 
 .mat-simple-snackbar {
     flex-direction: column;
@@ -906,4 +934,10 @@ button.mat-flat-button.mat-button-base.mat-primary[disabled] {
 
 .mat-dialog-container h3 {
     margin: 0 !important;
+}
+
+label.mat-checkbox-layout,
+label.mat-radio-label {
+    margin-right: 8px;
+    font-weight: normal;
 }

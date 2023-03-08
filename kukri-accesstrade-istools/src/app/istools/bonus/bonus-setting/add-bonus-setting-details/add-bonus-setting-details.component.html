@@ -1,0 +1,41 @@
+<div class="dialog-header">
+    <h4>Add Bonus Setting</h4>
+    <i class="close-btn fa fa-close" (click)="closePopup()"></i>
+</div>
+<ng-container *ngIf="bonusSettingDataDetails">
+<div class="dialog-container">
+    <h4>{{bonusSettingDataDetails.campaignName}}</h4>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Reward Target Month From" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">2023/01/01</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{bonusSettingDataDetails.campaignId}}</div>
+    </div>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Reward Target Month To" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">2023/01/31</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Payment By" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{bonusSettingDataDetails.paymentBy}}</div>
+    </div>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Bonus Type" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{bonusSettingDataDetails.bonusType}}</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Budget Cap" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{bonusSettingDataDetails.budgetCap}}</div>
+    </div>
+    <div class="row flex flex-wrap">
+        <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Bonus On" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{bonusSettingDataDetails.bonusOn}}</div>
+        <div class="col-md-2 col-sm-6 col-xs-12 text-bold text-left">{{"Calculation Type" | translate}}</div>
+        <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{bonusSettingDataDetails.calculationType}}</div>
+    </div>
+    <at-amount-setting
+            [bonusSettingDetails]="bonusSettingDataDetails"
+            (settingConfig)="getSettingConfig($event)">
+    </at-amount-setting>
+</div>
+</ng-container>
+<div class="dialog-footer flex justify-content-end">
+    <button class="btn btn-default mr10" (click)="closePopup()">Cancel</button>
+    <button class="btn btn-success" (click)="handleSave()">Save</button>
+</div>

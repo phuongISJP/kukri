@@ -1,57 +1,85 @@
 import {
-    bonusLocalizationMessages, BonusService,
-    conversionLocalizationMessages,
-    conversionPopupActionsButtonClass,
-    conversionPopupActionsButtonName,
-    conversionPopupTitleOptions,
-    conversionUpdateConfirmParamNames,
-    conversionUpdateEmailParamNames,
-    conversionUpdateFailParamNames,
-    conversionUpdateMessages,
+    bonusOn,
+    BonusService,
+    bonusType,
+    calculateType,
     CountryService,
-    defaultPopupActionsButtonName,
+    DateRangePickerService,
     FileService,
     LocalizationService,
     MomentService,
+    paymentBy,
     PermissionService,
     PopupConfiguration,
     StaffAccountService
 } from '../../shared';
-import {Component} from '@angular/core';
-import {env} from '../../../environments/environment';
-import * as moment from 'moment';
+import { Component } from '@angular/core';
 
-@Component({
+@Component( {
     selector: 'app-base-bonus',
     template: '<router-outlet></router-outlet>'
-})
+} )
 export class BaseBonusComponent<C> {
+    dateRangePicker: any;
     conditions: C;
     email: string = '';
     isShowEmailCheckPopup: boolean = false;
+    files: File[] = [];
+    isFailed: boolean = false;
+    emailCheckPopupConfiguration = new PopupConfiguration();
+    totalItems: number = 0;
+    currentPageSize: number = 0;
+    message: string = '';
+
     isShowRegisterConfirmPopup: boolean = false;
     isShowRegisterFailPopup: boolean = false;
     isShowRegisterSuccessPopup: boolean = false;
-    files: File[] = [];
     bonusCount: number = 0;
-    isFailed: boolean = false;
-    emailCheckPopupConfiguration = new PopupConfiguration();
     registerConfirmPopupConfiguration = new PopupConfiguration();
     registerFailPopupConfiguration = new PopupConfiguration();
     registerSuccessPopupConfiguration = new PopupConfiguration();
 
     constructor(
-        public bonusService: BonusService,
-        public fileService: FileService,
-        public countryService: CountryService,
-        public localizationService: LocalizationService,
-        public momentService: MomentService,
-        public permissionService: PermissionService,
-        public staffAccountService: StaffAccountService,
-
+        protected bonusService: BonusService,
+        protected fileService: FileService,
+        protected countryService: CountryService,
+        protected localizationService: LocalizationService,
+        protected momentService: MomentService,
+        protected permissionService: PermissionService,
+        protected staffAccountService: StaffAccountService,
+        protected dateRangePickerService: DateRangePickerService,
     ) {
     }
 
+    bonusTypes: any[] = [
+        { name: bonusType.conversionBonusText, value: bonusType.conversion },
+        { name: bonusType.fixedBonusText, value: bonusType.fixed },
+    ];
+
+    paymentBy: any[] = [
+        { name: paymentBy.atText, value: paymentBy.at },
+        { name: paymentBy.merchantText, value: paymentBy.merchant },
+    ];
+
+    calculateTypes: any[] = [
+        { name: calculateType.fixedText, value: calculateType.fixed },
+        { name: calculateType.percentageText, value: calculateType.percentage },
+    ];
+
+    conversionBonusOns: any[] = [bonusOn.publisherRewardApproved];
+
+    fixedBonusOns: any[] = [bonusOn.conversionCountApproved,
+        bonusOn.totalTransactionAmount,
+        bonusOn.multipleConversionPublisherRewardApproved]
+
     ngOnInit() {
     }
+
+    initDateRangePicker( fromDate: string, toDate: string, dailyReportMaxDays: number ): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate, dailyReportMaxDays );
+    }
+
+    getConditions(): C {
+        return this.conditions;
+    };
 }
