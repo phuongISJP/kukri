@@ -22,14 +22,14 @@ let toTheRight = [
     ], optional ),
     query( ':enter', [
         style( transformXPositive100 )
-    ] ),
+    ], optional ),
     group( [
         query( ':leave', [
             animate( transitionTimeEffect, style( transformXNegative100 ) )
         ], optional ),
         query( ':enter', [
             animate( transitionTimeEffect, style( transformX0 ) )
-        ] )
+        ], optional )
     ] )
 ];
 
@@ -39,14 +39,14 @@ let toTheLeft = [
     ], optional ),
     query( ':enter', [
         style( transformXNegative100 )
-    ] ),
+    ], optional ),
     group( [
         query( ':leave', [
             animate( transitionTimeEffect, style( transformXPositive100 ) )
         ], optional ),
         query( ':enter', [
             animate( transitionTimeEffect, style( transformX0 ) )
-        ] )
+        ], optional )
     ] )
 ];
 
@@ -55,14 +55,14 @@ let toUp = [query( ':enter, :leave', [
 ], optional ),
     query( ':enter', [
         style( transformYPositive100 )
-    ] ),
+    ], optional ),
     group( [
         query( ':leave', [
             animate( transitionTimeEffect, style( transformYNegative100 ) )
         ], optional ),
         query( ':enter', [
             animate( transitionTimeEffect, style( transformY0 ) )
-        ] )
+        ], optional )
     ] )
 ];
 
@@ -71,14 +71,14 @@ let toDown = [query( ':enter, :leave', [
 ], optional ),
     query( ':enter', [
         style( transformYNegative100 )
-    ] ),
+    ], optional ),
     group( [
         query( ':leave', [
             animate( transitionTimeEffect, style( transformYPositive100 ) )
         ], optional ),
         query( ':enter', [
             animate( transitionTimeEffect, style( transformY0 ) )
-        ] )
+        ], optional )
     ] )
 ];
 

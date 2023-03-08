@@ -36,7 +36,7 @@ class MockCampaignService {
 };
 
 class MockSiteService {
-    getCurrentSiteId(): string { return null; };
+    getCurrentSiteId(): any { return null; };
 };
 
 class MockPublisherAccountService {
@@ -44,7 +44,7 @@ class MockPublisherAccountService {
 };
 
 class MockCountryService {
-    getCountryCode() {}
+    getCountryCode() : any {}
 }
 
 class MockTranslateService {
@@ -58,8 +58,8 @@ class MockLocalStorageService {
 }
 
 class MockLocalizationService {
-    localize() {};
-    localizeWithParameters( message: string ): string {return null};
+    localize(...param) : any {};
+    localizeWithParameters( message: string ): any {return null};
 }
 
 describe('CampaignDetailsComponent', () => {

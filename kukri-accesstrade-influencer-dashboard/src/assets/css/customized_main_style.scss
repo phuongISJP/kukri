@@ -1,8 +1,8 @@
-@import './devices-breakpoints';
-
 .bank-account-side-form {
-  .dropdown .dropdown-menu {
-    display: none;
+  .dropdown {
+    .dropdown-menu {
+      display: none;
+    }
   }
 
   .dropdown-menu.show {
@@ -11,7 +11,7 @@
 }
 
 .fa-facebook-square {
-  color: #4267B2;
+  color: #4267b2;
 }
 
 .fa-youtube {
@@ -19,7 +19,7 @@
 }
 
 .fa-line {
-  color: #00B900;
+  color: #00b900;
 }
 
 .fa-instagram-square {
@@ -27,7 +27,7 @@
 }
 
 .fa-twitter-square {
-  color: #1DA1F2;
+  color: #1da1f2;
 }
 
 .fa-tiktok {
@@ -35,22 +35,69 @@
 }
 
 .fa-pinterest-square {
-  color: #C8232C;
+  color: #c8232c;
 }
 
 .fa-twitch {
-  color: #6441A5;
+  color: #6441a5;
 }
 
 .fa-linkedin-square {
-  color: #0E76A8;
+  color: #0e76a8;
 }
 
-.h1,.h2,.h3,.h4,.h5,.h6,h1,h2,h3,h4,h5,h6 {
-  font-family: 'Lato-regular', serif
+.h1 {
+  font-family: 'Lato-regular', serif;
 }
 
-button,
+.h2 {
+  font-family: 'Lato-regular', serif;
+}
+
+.h3 {
+  font-family: 'Lato-regular', serif;
+}
+
+.h4 {
+  font-family: 'Lato-regular', serif;
+}
+
+.h5 {
+  font-family: 'Lato-regular', serif;
+}
+
+.h6 {
+  font-family: 'Lato-regular', serif;
+}
+
+h1 {
+  font-family: 'Lato-regular', serif;
+}
+
+h2 {
+  font-family: 'Lato-regular', serif;
+}
+
+h3 {
+  font-family: 'Lato-regular', serif;
+}
+
+h4 {
+  font-family: 'Lato-regular', serif;
+}
+
+h5 {
+  font-family: 'Lato-regular', serif;
+}
+
+h6 {
+  font-family: 'Lato-regular', serif;
+}
+
+button {
+  font-family: 'Lato-regular', serif;
+}
+
 input {
   font-family: 'Lato-regular', serif;
 }
@@ -64,10 +111,14 @@ input {
 }
 
 .last-report {
-  .dropdown.dropdown-masked>.dropdown-menu .inner {
-    margin-left: 15px;
-    margin-right: 15px;
-    margin-top: 46px;
+  .dropdown.dropdown-masked {
+    > .dropdown-menu {
+      .inner {
+        margin-left: 15px;
+        margin-right: 15px;
+        margin-top: 46px;
+      }
+    }
   }
 
   .custom-search-cont {
@@ -82,57 +133,75 @@ input {
 .report-side-form.latest-report {
   .header.w-100.align-items-center.d-flex {
     border-bottom: 2px solid #dee2e6;
-    padding: 0.75em 0
+    padding: 0.75em 0;
   }
 }
 
 .reward-report {
   .header.w-100.align-items-center.d-flex {
-    padding: 0.75em
+    padding: 0.75em;
+  }
+
+  .dropdown.dropdown-masked {
+    > .overlay {
+      background: #f6f6f9 !important;
+    }
   }
 }
 
 .form-control {
-
-  &[name="query"],
-  &[name="searchResult"],
-  &[name="searchResultBrand"] {
-    border: none;
-    position: absolute;
-    left: 0;
-    border-radius: 20px;
-    background: transparent;
-  }
-
   padding-left: 0.75rem !important;
 }
 
-.reward-report {
-  .dropdown.dropdown-masked>.overlay {
-    background: #f6f6f9 !important;
-  }
+.form-control[name="query"] {
+  border: none;
+  position: absolute;
+  left: 0;
+  border-radius: 20px;
+  background: transparent;
 }
 
-th.text-left,
-th.text-right,
+.form-control[name="searchResult"] {
+  border: none;
+  position: absolute;
+  left: 0;
+  border-radius: 20px;
+  background: transparent;
+}
+
+.form-control[name="searchResultBrand"] {
+  border: none;
+  position: absolute;
+  left: 0;
+  border-radius: 20px;
+  background: transparent;
+}
+
+th.text-left {
+  font-family: 'Roboto-bold', serif;
+}
+
+th.text-right {
+  font-family: 'Roboto-bold', serif;
+}
+
 h5.text-dark {
   font-family: 'Roboto-bold', serif;
 }
 
-.ico.fas.fa-search.ml-auto,
-.btnToggle::after {
+.ico.fas.fa-search.ml-auto {
   z-index: 999;
   cursor: pointer;
   position: absolute;
   right: 10px;
 }
 
-.product-detail-name {
-  @include respond-to('xx-small') {
-    overflow: hidden;
-    max-width: 25ch;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+.btnToggle {
+  &::after {
+    z-index: 999;
+    cursor: pointer;
+    position: absolute;
+    right: 10px;
   }
 }
 
@@ -140,14 +209,6 @@ span#cat-dropdown {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-
-  @media screen and (min-device-width: 1px) and (max-device-width: 319px) {
-    max-width: 5ch
-  }
-
-  @include respond-to('xx-small') {
-    max-width: 10ch
-  }
 }
 
 .search-side {
@@ -155,22 +216,6 @@ span#cat-dropdown {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-
-    @media screen and (min-device-width: 1px) and (max-device-width: 320px) {
-      max-width: 2ch
-    }
-
-    @media screen and (min-device-width: 321px) and (max-device-width: 480px) {
-      max-width: 5ch
-    }
-
-    @media screen and (min-device-width: 481px) and (max-device-width: 767px) {
-      max-width: 18ch
-    }
-
-    @include respond-to('small') {
-      max-width: 48ch
-    }
   }
 }
 
@@ -186,11 +231,10 @@ span#cat-dropdown {
   cursor: pointer;
 }
 
-//toast message global;
-@mixin toast-style($color, $bgColor, $borderColor) {
-  background-color: $bgColor;
-  border-color: $borderColor;
-  color: $color;
+.toast-success.alert-success {
+  background-color: #b9f1e4;
+  border-color: #b0efdb;
+  color: #066b54;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -205,10 +249,80 @@ span#cat-dropdown {
   line-height: 20px;
   letter-spacing: 0.5px;
 }
-.toast-success.alert-success {
-  @include toast-style(#066B54, #B9F1E4, #B0EFDB);
-}
+
 .toast-error.alert-danger {
-  @include toast-style(#721c24, #f8d7da, #FFC4C8);
+  background-color: #f8d7da;
+  border-color: #ffc4c8;
+  color: #721c24;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 235px;
+  height: 40px;
+  border-radius: 2px;
+  margin: 15px auto;
+  font-family: 'Roboto', sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.5px;
   background-image: none;
+}
+
+@media screen and (min-device-width: 1px) and (max-device-width: 319px) {
+  span#cat-dropdown {
+    max-width: 5ch;
+  }
+}
+
+@media (min-width: 320px) {
+  span#cat-dropdown {
+    max-width: 10ch;
+  }
+}
+
+@media screen and (min-device-width: 1px) and (max-device-width: 320px) {
+  .search-side {
+    span.search-input {
+      max-width: 2ch;
+    }
+  }
+}
+
+@media screen and (min-device-width: 321px) and (max-device-width: 480px) {
+  .search-side {
+    span.search-input {
+      max-width: 5ch;
+    }
+  }
+}
+
+@media screen and (min-device-width: 481px) and (max-device-width: 767px) {
+  .search-side {
+    span.search-input {
+      max-width: 18ch;
+    }
+  }
+}
+
+@media (min-width: 767px) {
+  .search-side {
+    span.search-input {
+      max-width: 48ch;
+    }
+  }
+}
+
+.h-120px {
+  height: 120px;
+}
+
+.text-mw-250 {
+  @media (max-width: 420px) {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 250px;
+  }
 }

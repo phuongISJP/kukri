@@ -19,7 +19,7 @@ export class MockReportService {
     getConversionGroupedByTransactionReport(): Observable<RewardReport[]> {
         return null;
     }
-    getPayments(): Observable<Payment> { return null }
+    getPayments(...params : any): Observable<any> { return null }
 }
 
 class MockMomentService {

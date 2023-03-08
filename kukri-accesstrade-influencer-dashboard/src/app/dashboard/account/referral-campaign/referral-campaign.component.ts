@@ -11,7 +11,7 @@ import {
 import { Location } from "@angular/common";
 import { Campaign } from "../../../shared/models";
 import { env } from "../../../../environments/environment";
-import { forkJoin } from "rxjs/index";
+import { forkJoin } from "rxjs";
 
 @Component( {
     selector: 'app-referral-campaign',

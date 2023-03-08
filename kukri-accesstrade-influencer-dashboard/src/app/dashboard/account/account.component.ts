@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { slider } from 'src/app/shared/animations';
-
 @Component({
   templateUrl: './account.component.html',
   animations: [slider]

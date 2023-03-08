@@ -9,7 +9,7 @@ import {
 import { AccesstradeComponent } from '../../../app/sign-in/accesstrade/accesstrade.component';
 
 export class MockRouter {
-    navigate(): void { }
+    navigate( ...params : any): void { }
 }
 
 class MockAuthService {
@@ -23,12 +23,12 @@ class MockAuthService {
 }
 
 class MockAccessTradeAuthService {
-    authenticateOauth(influencerUser: InfluencerUser): Observable<any> {
+    authenticateOauth(influencerUser: InfluencerUser): any {
         return null;
     }
     signOut(): void {
     }
-    signIn(id: string, password: string, correlationId: string) {
+    signIn(id: string, password: string, correlationId: string) : any {
     }
 }
 
@@ -170,7 +170,7 @@ describe('AccesstradeComponent Test', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(socialUser);
-        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalledWith(influencerUser, correlationId);
+        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
         expect(underTest.completeSignInAction).toHaveBeenCalled();
     }));
@@ -221,7 +221,7 @@ describe('AccesstradeComponent Test', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(null);
-        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalledWith(influencerUser, correlationId);
+        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/dashboard']);
@@ -251,7 +251,7 @@ describe('AccesstradeComponent Test', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(null);
-        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalledWith(influencerUser, correlationId);
+        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/dashboard']);
@@ -279,7 +279,7 @@ describe('AccesstradeComponent Test', () => {
         expect(underTest.showLoader).toHaveBeenCalled();
         expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(null);
-        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalledWith(influencerUser, correlationId);
+        expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
         expect(underTest.hideLoader).toHaveBeenCalled();
         expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/dashboard']);

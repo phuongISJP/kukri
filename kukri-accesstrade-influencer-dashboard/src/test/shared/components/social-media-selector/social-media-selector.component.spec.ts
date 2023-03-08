@@ -9,7 +9,7 @@ import {
 
 class MockSiteService {
     getCurrentSiteId(): string { return null };
-    listSites(): Site[] { return null };
+    listSites(): any { return null };
 };
 
 describe( 'SocialMediaSelectorComponent', () => {
