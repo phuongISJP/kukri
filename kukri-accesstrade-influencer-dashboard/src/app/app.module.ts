@@ -47,7 +47,7 @@ import { ToastrModule } from 'ngx-toastr';
         BrowserModule,
         HttpClientModule,
         BrowserAnimationsModule,
-        RouterModule.forRoot(routes, {useHash: true}),
+        RouterModule.forRoot(routes, {useHash: true, relativeLinkResolution: 'legacy' }),
         DashboardModule,
         SignInModule,
         UserRedirectionModule,

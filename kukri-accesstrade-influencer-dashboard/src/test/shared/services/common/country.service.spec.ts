@@ -4,13 +4,13 @@ import { ApiService } from "../../../../app/shared/services/common/api.service";
 import { of } from "rxjs";
 
 export class MockApiService {
-    getDataAndExtractDataWithoutJwt() {
+    getDataAndExtractDataWithoutJwt(): any {
     }
 
-    getPlainText() {
+    getPlainText(): any {
     }
 
-    getData() {
+    getData(...params : any): any {
     }
 }
 

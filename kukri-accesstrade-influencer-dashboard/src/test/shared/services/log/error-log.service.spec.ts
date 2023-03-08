@@ -148,7 +148,7 @@ Localstorage:
         const storageMessage: string = 'storage message';
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( storageMessage );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
-        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 'ok' ) );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 1 ) );
 
         // when
         underTest.commitAvailableErrorLog();
@@ -196,7 +196,7 @@ Localstorage:
         const errorMessage: string = 'error message';
         const combinedMessage: string = 'combined message';
         spyOn( underTest, 'combineErrorMessages' ).and.returnValue( combinedMessage );
-        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 'ok' ) );
+        spyOn( underTest, 'sendErrorLog' ).and.returnValue( Observable.of( 1 ) );
         spyOn( underTest, 'cleanBackupStorageErrorLog' ).and.stub();
         spyOn( underTest, 'backupErrorLogToStorage' ).and.stub();
 

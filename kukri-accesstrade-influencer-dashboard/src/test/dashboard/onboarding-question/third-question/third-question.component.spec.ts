@@ -8,7 +8,7 @@ import {
 import { FormBuilder } from '@angular/forms';
 
 class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 };
 
 class MockPublisherAccountService {

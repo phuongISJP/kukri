@@ -5,7 +5,6 @@
 /tmp
 
 # dependencies
-/node_modules
 /bower_components
 
 # IDEs and editors
@@ -36,3 +35,4 @@ yarn.lock
 .DS_Store
 Thumbs.db
 RemoteSystemsTempFiles/
+/node_modules/

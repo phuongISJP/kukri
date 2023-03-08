@@ -3,41 +3,30 @@ import {inject, TestBed} from "@angular/core/testing";
 import {Router} from '@angular/router';
 import {Observable} from "rxjs/Observable";
 import {DashboardComponent} from "../../app/dashboard/dashboard.component";
-import {
-    localStorageName,
-    notificationStyle,
-    notificationType,
-    OnboardingQuestionProgresses,
-    socialMediaType
-} from "../../app/shared/constants";
-import {Notification, Site} from "../../app/shared/models";
-import {
-    LocalStorageService,
-    NotificationService,
-    PublisherAccountService,
-    SiteService
-} from "../../app/shared/services";
-import {MatDialog} from '@angular/material/dialog';
+import {localStorageName, OnboardingQuestionProgresses, socialMediaType} from "../../app/shared/constants";
+import {Site} from "../../app/shared/models";
+import {LocalStorageService, PublisherAccountService, SiteService} from "../../app/shared/services";
 
 class MockRouter {
-    navigate(): void {
+    navigate(...params: any): void {
     };
 };
+
 
 class MockRenderer2 {
 };
 
 class MockSiteService {
-    listSites() {
+    listSites(): any {
     };
 
-    setCurrentSiteId(): void {
+    setCurrentSiteId(...params: any): void {
         return;
     }
 };
 
 class MockPublisherAccountService {
-    getOnboardingQuestionProgress() {
+    getOnboardingQuestionProgress(): any {
     };
 }
 
@@ -58,7 +47,7 @@ describe('Test DashboardComponent: ', () => {
     let mockRenderer2 = new MockRenderer2();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
-    
+
 
     beforeEach(() => {
         mockRouter = {
@@ -72,7 +61,7 @@ describe('Test DashboardComponent: ', () => {
                 {provide: Router, useValue: mockRouter},
                 {provide: SiteService, useValue: mockSiteService},
                 {provide: Renderer2, useValue: mockRenderer2},
-                
+
             ]
         });
     });

@@ -6,7 +6,7 @@ import {LinkInfoComponent} from '../../../../app/dashboard/links';
 import {throwError} from "rxjs";
 
 class MockRouter {
-    navigate(): void {
+    navigate(...params): void {
     }
 
     navigateByUrl(): void {

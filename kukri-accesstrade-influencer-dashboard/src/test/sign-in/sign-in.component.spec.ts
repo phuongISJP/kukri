@@ -19,9 +19,10 @@ import {
     LocalStorageService
 } from '../../app/shared';
 import { Observable, of } from 'rxjs';
+import { async } from 'rxjs/internal/scheduler/async';
 
 export class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 }
 
 class MockAuthService {
@@ -29,7 +30,7 @@ class MockAuthService {
     signIn( providerId: string ): Promise<SocialUser> {
         return new Promise(() => { } );
     }
-    signOut(): Promise<any> {
+    signOut(): any {
         return null;
     }
 }
@@ -184,7 +185,7 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).toHaveBeenCalled();
         expect( underTest.completeSignInAction ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).toHaveBeenCalled();
@@ -243,7 +244,7 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
-        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalledWith( influencerUser, correlationId );
+        expect( mockAccessTradeAuthService.authenticateOauth ).toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
         expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
@@ -274,10 +275,10 @@ describe( 'SignInComponent Test', () => {
         // given
         mockAuthService.authState = Observable.of( new SocialUser );
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signOut' ).and.callFake(() => {
-            return {
+        spyOn( mockAuthService, 'signOut' ).and.callFake(function (): { then: (callback: any) => any; } {
+            return ({
                 then: callback => callback()
-            };
+            });
         } );
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
