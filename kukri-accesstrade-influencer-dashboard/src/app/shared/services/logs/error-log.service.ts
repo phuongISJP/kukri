@@ -24,7 +24,7 @@ export class ErrorLogService {
      * @param {string} correlationId
      *          ID for tracking log
      */
-    public handleErrorLog( errorMessage: string, correlationId: string ): void {
+    public handleErrorLog( errorMessage: string, correlationId: string ): any {
         let generatedMessage = this.generateErrorMessage( errorMessage, correlationId );
         this.handleErrorMessages( generatedMessage );
     }

@@ -7,7 +7,7 @@ import {
 } from 'src/app/dashboard/creative/creative-search/creative-single-item/creative-single-item.component';
 
 class MockRouter {
-    navigateByUrl(): Promise<boolean> {
+    navigateByUrl(...params): Promise<boolean> {
         return Promise.resolve(true);
     }
 }

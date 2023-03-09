@@ -23,7 +23,7 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
     isNotInfluencer: boolean = false;
     isNotActivated: boolean = false;
     systemErrorTime: string = '';
-    correlationId: string = '';
+    correlationId: any = '';
     showPassword: boolean = false;
     langAvailable: {};
 

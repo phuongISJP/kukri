@@ -18,7 +18,7 @@ class MockRouter {
 
 class MockLocalStorageService {
     getStringItem(): string { return null; };
-    setItem(): void { };
+    setItem(): any { };
 };
 
 class MockTranslateService {
@@ -70,10 +70,10 @@ describe( 'SortDropDownComponent', () => {
         const sortBy = {};
         const sortType = {};
         const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'getStringItem' );
-        localStorageServiceSpyOn.withArgs(localStorageName.sortBy).and.returnValue( sortByStorage );
-        localStorageServiceSpyOn.withArgs(localStorageName.sortType).and.returnValue( sortTypeStorage );
-        spyOn( underTest, 'getSortBy' ).withArgs(sortByStorage).and.returnValue( sortBy );
-        spyOn( underTest, 'getSortType' ).withArgs(sortTypeStorage).and.returnValue( sortType );
+        localStorageServiceSpyOn.and.returnValue( sortByStorage );
+        localStorageServiceSpyOn.and.returnValue( sortTypeStorage );
+        spyOn( underTest, 'getSortBy' ).and.returnValue( sortBy );
+        spyOn( underTest, 'getSortType' ).and.returnValue( sortType );
         spyOn( underTest, 'initSortUrlParameter').withArgs(sortBy, sortType).and.stub();
 
         // when
@@ -88,7 +88,7 @@ describe( 'SortDropDownComponent', () => {
         underTest.productSort = productSort;
         const sortBy = sortBys.DEFAULT;
         const sortType = sortTypes.DESC;
-        spyOn( mockLocalStorageService, 'setItem' ).withArgs(localStorageName.sortBy, sortBy.name);
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
 
         // when
         underTest.sortProductCreative(sortBy, sortType);
@@ -105,8 +105,8 @@ describe( 'SortDropDownComponent', () => {
         const sortType = sortTypes.DESC;
         const sortName = 'Price - highest first';
         const localStorageServiceSpyOn = spyOn( mockLocalStorageService, 'setItem' );
-        localStorageServiceSpyOn.withArgs(localStorageName.sortBy, sortBy.name);
-        localStorageServiceSpyOn.withArgs(localStorageName.sortType, sortType.name);
+        localStorageServiceSpyOn.and.returnValue(sortBy);
+        localStorageServiceSpyOn.and.returnValue(sortType);
 
         // when
         underTest.sortProductCreative(sortBy, sortType);

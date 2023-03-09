@@ -17,12 +17,12 @@ class MockRouter {
 };
 
 class MockCategoryService {
-    getCategories() { };
+    getCategories() : any { };
 };
 
 class MockSiteService {
-    getSite() { };
-    getCurrentSiteId(): string { return null; };
+    getSite() : any { };
+    getCurrentSiteId(...params : any): string { return null; };
 };
 
 class MockLocation {

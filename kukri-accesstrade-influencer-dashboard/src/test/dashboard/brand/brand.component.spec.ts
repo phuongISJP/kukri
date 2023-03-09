@@ -19,7 +19,7 @@ export class MockLocation {
 };
 
 export class MockRouter {
-    navigate(): void { };
+    navigate(...params : any): void { };
     navigateByUrl(): void {};
 };
 
@@ -30,8 +30,8 @@ class MockActivatedRoute {
 
 class MockCampaignService {
     getCampaignsAvailableForInfluencer(): Observable<any> { return null; }
-    isAffiliated(): Observable<any> { return null; }
-    applyCampaigns(): Observable<any> { return null; }
+    isAffiliated(...params): Observable<any> { return null; }
+    applyCampaigns(...params): Observable<any> { return null; }
 }
 
 class MockCreativeService {
