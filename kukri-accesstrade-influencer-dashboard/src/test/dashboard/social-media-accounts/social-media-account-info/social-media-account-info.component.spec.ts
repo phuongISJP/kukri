@@ -13,8 +13,8 @@ class MockRouter {
 };
 
 class MockSiteService {
-    listSites() { };
-    setCurrentSiteId(): void {
+    listSites() : any { };
+    setCurrentSiteId(...params : any): void {
         return;
     }
 };

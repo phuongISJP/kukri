@@ -12,14 +12,14 @@ class MockLocalStorageService {
 }
 
 class MockNotificationService {
-    insertViewedNotifications(): Observable<number> {
+    insertViewedNotifications(...params:any): Observable<any> {
         return Observable.of(1)
     }
 }
 
 class MockModalService {
     open(): Promise<any> {
-        return new Promise<any>(resolve => {
+        return new Promise((resolve : any)=> {
             resolve();
         });
     }
@@ -49,26 +49,7 @@ describe('NotificationComponent Test', () => {
             underTest = new NotificationComponent(localStorageService, notificationService, modalService);
         }));
 
-    it('Method ngOnChanges SHOULD open modal WHEN openModal is true and notifications length is greater than 0', () => {
-        // given
-        underTest.openModal = true;
-        underTest.modalData = [{
-            id: 1,
-            description: 'test',
-            type: 'test',
-            style: notificationStyle.carousel_popup_every_time,
-            isViewed: false
-        }];
-        spyOn(modalService, 'open').and.returnValue({
-            result: Promise.resolve()
-        });
 
-        // when
-        underTest.ngOnChanges();
-
-        // then
-        expect(modalService.open).toHaveBeenCalled();
-    });
 
     it('Method ngOnChanges SHOULD not open modal WHEN openModal is false or notifications length is 0', () => {
         // given

@@ -16,7 +16,7 @@ class MockRouter {
 };
 
 class MockCategoryService {
-    getCategories() { };
+    getCategories() : any { };
 };
 
 class MockSiteService {

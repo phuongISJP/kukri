@@ -22,8 +22,8 @@ import { env } from 'src/environments/environment';
 import { MatDialog } from '@angular/material/dialog';
 
 export class MockRouter {
-    navigate(): void { };
-    navigateByUrl(): void { };
+    navigate(...params : any): void { };
+    navigateByUrl(...params : any): void { };
 };
 
 class MockPublisherAccountService {
