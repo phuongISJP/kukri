@@ -5,7 +5,7 @@ import {Link} from 'src/app/shared/models';
 import {CommonComponent} from '../../../../app/dashboard/links';
 
 class MockRouter {
-    navigate(): void {
+    navigate(...params): void {
     }
 }
 

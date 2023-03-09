@@ -11,11 +11,11 @@ import {
 } from 'src/app';
 
 class MockCreativeService {
-    getQuickLink(): Observable<CreativeSummary> {
+    getQuickLink(): Observable<any>  {
         return of();
     }
 
-    listTextLinks(): Observable<CreativeSummary[]> {
+    listTextLinks(): Observable<any[]> {
         return of();
     }
 }

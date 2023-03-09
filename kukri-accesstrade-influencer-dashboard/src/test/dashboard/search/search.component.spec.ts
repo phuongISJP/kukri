@@ -11,7 +11,7 @@ class MockActivatedRoute {
 };
 
 class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 };
 
 class MockLocation {
@@ -368,7 +368,6 @@ describe( 'SearchComponent', () => {
         // given
         const id = 'id';
         const scrollY = 150;
-        spyOn(underTest, 'getScrollElement').and.returnValue({'scrollTop':scrollY});
         const searchedKeyword = "keywrod";
         underTest.searchedKeyword = searchedKeyword;
         const products = [new ProductDetails()];
@@ -380,6 +379,7 @@ describe( 'SearchComponent', () => {
         const startIndex = 5;
         underTest.startIndex = startIndex;
         spyOn(mockCacheService, 'set').and.stub();
+        spyOn(underTest, 'getScrollElement').and.returnValue({'scrollTop':scrollY});
         const searchCacheData: SearchCacheData = new SearchCacheData(searchedKeyword, products, creatives, searchCount, startIndex);
         const scrollCacheData: ScrollCacheData = new ScrollCacheData(searchCacheData, scrollY);
 

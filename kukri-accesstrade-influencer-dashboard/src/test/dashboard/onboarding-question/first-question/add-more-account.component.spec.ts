@@ -7,12 +7,12 @@ import { socialMediaType } from 'src/app/shared/constants/social-media-type';
 import { Site } from 'src/app/shared/models/account-settings/site.model';
 
 class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 };
 
 class MockSiteService {
-    listSites() { };
-    setCurrentSiteId(): void {
+    listSites() : any { };
+    setCurrentSiteId(...params : any): void {
         return;
     }
 };

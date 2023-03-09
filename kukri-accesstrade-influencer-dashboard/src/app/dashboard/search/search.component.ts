@@ -245,7 +245,7 @@ export class SearchComponent extends BaseComponent implements OnInit {
         this.router.navigate(['/dashboard/details/', id]);
     }
 
-    getScrollElement() {
+    getScrollElement() : any {
         return document.getElementsByClassName('product-area')[0];
     }
 }

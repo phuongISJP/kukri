@@ -22,7 +22,7 @@ class MockLocation {
 };
 
 class MockRouter {
-    navigate(): void { }
+    navigate(...params : any): void { }
 };
 
 class MockProductService {
@@ -39,13 +39,13 @@ class MockActivatedRoute {
 };
 
 class MockSiteService {
-    getCurrentSiteId(): string { return null };
+    getCurrentSiteId(): number { return null };
     listSites(): Site[] { return null };
 };
 
 class MockNgNavigatorShareService {
     canShare(): boolean {return false};
-    share(): Promise<ProductDetails> {
+    share(...params : any): Promise<any> {
         return new Promise(() => {});
     }
 };

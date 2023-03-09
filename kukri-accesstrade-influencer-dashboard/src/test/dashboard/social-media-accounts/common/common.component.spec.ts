@@ -8,12 +8,12 @@ import { socialMediaType } from 'src/app/shared/constants';
 import { Location } from '@angular/common';
 
 class MockRouter {
-    navigate(): void { };
+    navigate(...params : any): void { };
     navigateByUrl(): void { };
 };
 
 class MockSiteService {
-    upsertSite() { };
+    upsertSite() : any { };
     getSite() { };
 };
 

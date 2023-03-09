@@ -27,7 +27,7 @@ class MockBankAccountService {
 };
 
 class MockCountryService {
-    getPublisherCountryCode() {}
+    getPublisherCountryCode() : any {}
 }
 
 class MockLocalStorageService {
@@ -114,8 +114,8 @@ describe('AccountInfoComponent', () => {
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockLocalStorageService, 'getBooleanItem' ).and.returnValue( true );
         spyOn( mockReferralService, 'isReferralAvailable' ).and.returnValue( of( true ) );
-        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( Observable.of( decryptedToken ) );
-        spyOn( underTest, 'generateToken' ).and.returnValue( Observable.of( newGeneratedToken ) );
+        spyOn( mockCryptoService, 'decryptAES256' ).and.returnValue( ssoToken );
+        spyOn( underTest, 'generateToken' ).and.returnValue( ssoToken );
 
         // when
         underTest.ngOnInit();

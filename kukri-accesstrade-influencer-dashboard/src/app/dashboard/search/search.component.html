@@ -135,7 +135,7 @@
                                     <a [routerLink]="" (click)="redirectTo(product.documentId)"
                                         class="card h-100 d-block">
                                         <div class="imgCont">
-                                            <img src="{{product.imageUrl}}" alt="" class="card-img">
+                                            <img src="{{product.imageUrl}}" onerror="this.src='/assets/images/none-img.jpeg'" alt="" class="card-img">
                                         </div>
                                         <div class="card-body">
                                             <img src="{{product.brandLogoUrl}}" alt="" class="brand-logo-img mb-2">
