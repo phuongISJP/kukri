@@ -43,7 +43,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
     countries: Country[] = [];
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
-    isNotActivated: boolean = false;
+    isNotInfluencer: boolean = false;
+
     constructor( private authService: AuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
@@ -91,7 +92,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
     }
 
     signIn() {
-        this.isNotActivated = false;
+        this.isNotInfluencer = false;
         const correlationId = this.getCorrelationId();
         this.showLoader();
         this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then(( socialUser: SocialUser ) => {
@@ -106,8 +107,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
                         this.completeSignInAction ();
                     },
                     (error: Response) => {
-                        if (error.status == ResponseStatusCodes.badRequest) {
-                            this.isNotActivated = true;
+                        if (error.status == ResponseStatusCodes.notAcceptable) {
+                            this.isNotInfluencer = true;
                         }
                         this.hideLoader();
                         this.isLoggedIn = false;
