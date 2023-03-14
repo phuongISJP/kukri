@@ -59,6 +59,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     influencerInvitationLinkUrl: string;
     isEnabledInfluencerReferral: boolean;
     referralLinkClassName:string = '';
+    heightForTwoUrls: string = '';
 
     applyingCampaignIds: number[] = [];
     alertCopiedLink: boolean;
@@ -157,6 +158,7 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                         this.influencerInvitationLinkUrl = this.generateInfluencerInvitationLinkUrl(
                                 data[0].toLowerCase(), encodeURIComponent( data[1] ) );
                         this.referralLinkClassName = 'referral-links';
+                        this.heightForTwoUrls = 'campaign-header-height-for-Urls';
                     }
                     this.isLoading = false;
                 }, error => {

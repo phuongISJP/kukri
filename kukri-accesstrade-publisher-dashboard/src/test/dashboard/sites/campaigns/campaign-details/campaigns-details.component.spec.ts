@@ -397,6 +397,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         // then
         expect(underTest.referralLinkClassName).toBe('');
+        expect(underTest.heightForTwoUrls).toBe('');
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.generatePublisherInvitationLinkUrl).not.toHaveBeenCalled();
         expect(underTest.generateInfluencerInvitationLinkUrl).not.toHaveBeenCalled();
@@ -416,6 +417,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         // then
         expect(underTest.referralLinkClassName).toBe('');
+        expect(underTest.heightForTwoUrls).toBe('');
         expect(underTest.publisherInvitationLinkUrl).toBe(publisherInvitationLinkUrl);
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.generateInfluencerInvitationLinkUrl).not.toHaveBeenCalled();
@@ -436,6 +438,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         // then
         expect(underTest.referralLinkClassName).toBe('referral-links');
+        expect(underTest.heightForTwoUrls).toBe('campaign-header-height-for-Urls');
         expect(underTest.publisherInvitationLinkUrl).toBe(publisherInvitationLinkUrl);
         expect(underTest.influencerInvitationLinkUrl).toBe(influencerInvitationLinkUrl);
         expect(underTest.isLoading).toBeFalsy();

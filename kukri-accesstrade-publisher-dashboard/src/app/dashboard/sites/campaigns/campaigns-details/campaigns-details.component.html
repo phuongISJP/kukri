@@ -18,7 +18,7 @@
 
 <div *ngIf="!isLoading && !isFailed" class="col-md-12 campaign-details">
   <div *ngIf="!isCreativeVisible" class="col-md-8 col-xs-12 pd0 pt10">
-    <div class="campaign-header">
+    <div class="campaign-header campaign-header-height {{heightForTwoUrls}}">
       <div class="campaign-logo">
         <a class="default-cursor" href="javascript:void(0)">
           <img src="{{campaign.imageUrl || noImagePath}}">
@@ -79,7 +79,7 @@
           <div class="mt3 ft7">{{"Influencer referral campaign" | translate}}</div>
           <div class="display-flex">
             <div class="affiliate-link-block">
-              <textarea class="affiliate-link-area">{{publisherInvitationLinkUrl}}</textarea>
+              <textarea class="affiliate-link-area">{{influencerInvitationLinkUrl}}</textarea>
             </div>
             <div class="align-right">
               <div class="pd6">
