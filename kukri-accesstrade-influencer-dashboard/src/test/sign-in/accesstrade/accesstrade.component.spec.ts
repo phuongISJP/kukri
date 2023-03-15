@@ -1,8 +1,8 @@
 import { fakeAsync, flush, flushMicrotasks, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AuthService, GoogleLoginProvider, SocialUser } from 'angularx-social-login';
+import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
 import { stringify } from 'querystring';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     AuthService as AccessTradeAuthService, CryptoService, InfluencerUser, JwtService, LocalStorageService
 } from '../../../app/shared';
@@ -14,9 +14,6 @@ export class MockRouter {
 
 class MockAuthService {
     authState: Observable<SocialUser> = null;
-    signIn(providerId: string): Promise<SocialUser> {
-        return new Promise(() => { });
-    }
     signOut(): Promise<any> {
         return null;
     }
@@ -78,7 +75,7 @@ describe('AccesstradeComponent Test', () => {
         };
         TestBed.configureTestingModule({
             providers: [
-                { provide: AuthService, useValue: mockAuthService },
+                { provide: SocialAuthService, useValue: mockAuthService },
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
@@ -89,8 +86,8 @@ describe('AccesstradeComponent Test', () => {
         });
     });
 
-    beforeEach(inject([AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, LocalStorageService, CryptoService],
-        (authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
+    beforeEach(inject([SocialAuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, LocalStorageService, CryptoService],
+        (authService: SocialAuthService, accessTradeAuthService: AccessTradeAuthService,
             jwtService: JwtService, router: Router, activatedRoute: ActivatedRoute, localStorageService: LocalStorageService, cryptoService: CryptoService) => {
             underTest = new AccesstradeComponent(authService, accessTradeAuthService, jwtService, router, activatedRoute, localStorageService, cryptoService);
         }));
@@ -155,48 +152,23 @@ describe('AccesstradeComponent Test', () => {
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(mockAuthService, 'signIn').and.returnValue(Promise.resolve(socialUser));
+        spyOn(underTest, 'hideLoader').and.stub();
         spyOn(underTest, 'createUser').and.returnValue(influencerUser);
-        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(Observable.of(''));
+        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(of(''));
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signInWithGoogle(socialUser);
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(socialUser);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).toHaveBeenCalled();
         expect(underTest.completeSignInAction).toHaveBeenCalled();
-    }));
-
-    it('Method signInWithGoogle SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
-        // given
-        underTest.socialUser = null;
-        spyOn(underTest, 'showLoader').and.stub();
-        spyOn(mockAuthService, 'signIn').and.returnValue(Promise.reject("failed"));
-        spyOn(underTest, 'createUser').and.stub();
-        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.stub();
-        spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockJwtService, 'loadAuthInfo').and.stub();
-
-        // when
-        underTest.signInWithGoogle();
-
-        // then
-        tick();
-        expect(underTest.showLoader).toHaveBeenCalled();
-        expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
-        expect(underTest.socialUser).toEqual(null);
-        expect(mockAccessTradeAuthService.authenticateOauth).not.toHaveBeenCalled();
-        expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
-        expect(underTest.hideLoader).toHaveBeenCalled();
-        expect(mockRouter.navigate).not.toHaveBeenCalledWith(['/dashboard']);
     }));
 
     it('Method signInWithGoogle SHOULD not move page in WHEN accesstrade singIn failed', fakeAsync(() => {
@@ -205,21 +177,19 @@ describe('AccesstradeComponent Test', () => {
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(mockAuthService, 'signIn').and.returnValue(Promise.resolve(socialUser));
         spyOn(underTest, 'createUser').and.returnValue(influencerUser);
-        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(Observable.throw(new Error('error')));
+        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(throwError(new Error('error')));
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue('time');
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signInWithGoogle(socialUser);
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(null);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
@@ -236,20 +206,18 @@ describe('AccesstradeComponent Test', () => {
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(mockAuthService, 'signIn').and.returnValue(Promise.resolve(socialUser));
         spyOn(underTest, 'createUser').and.returnValue(influencerUser);
-        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(Observable.throw({ status: 400 }));
+        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(throwError({ status: 400 }));
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signInWithGoogle(socialUser);
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(null);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
@@ -264,20 +232,18 @@ describe('AccesstradeComponent Test', () => {
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(mockAuthService, 'signIn').and.returnValue(Promise.resolve(socialUser));
         spyOn(underTest, 'createUser').and.returnValue(influencerUser);
-        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(Observable.throw({ status: 406 }));
+        spyOn(mockAccessTradeAuthService, 'authenticateOauth').and.returnValue(throwError({ status: 406 }));
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
         spyOn(underTest, 'getCorrelationId').and.returnValue(correlationId);
 
         // when
-        underTest.signInWithGoogle();
+        underTest.signInWithGoogle(socialUser);
 
         // then
         tick();
         expect(underTest.showLoader).toHaveBeenCalled();
-        expect(mockAuthService.signIn).toHaveBeenCalledWith(GoogleLoginProvider.PROVIDER_ID);
         expect(underTest.socialUser).toEqual(null);
         expect(mockAccessTradeAuthService.authenticateOauth).toHaveBeenCalled();
         expect(mockJwtService.loadAuthInfo).not.toHaveBeenCalled();
@@ -314,7 +280,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
-        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(Observable.of(''));
+        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(of(''));
 
         // when
         underTest.signInWithAccesstrade();
@@ -339,7 +305,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
-        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(Observable.throwError({ status: 400 }));
+        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(throwError({ status: 400 }));
 
         // when
         underTest.signInWithAccesstrade();
@@ -365,7 +331,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
-        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(Observable.throwError({ status: 401 }));
+        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(throwError({ status: 401 }));
 
         // when
         underTest.signInWithAccesstrade();
@@ -391,7 +357,7 @@ describe('AccesstradeComponent Test', () => {
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'completeSignInAction').and.stub();
         spyOn(mockJwtService, 'loadAuthInfo').and.stub();
-        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(Observable.throwError({ status: 500 }));
+        spyOn(mockAccessTradeAuthService, 'signIn').and.returnValue(throwError({ status: 500 }));
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue('time');
 
         // when

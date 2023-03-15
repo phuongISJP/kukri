@@ -2,7 +2,7 @@ import {inject, TestBed} from '@angular/core/testing';
 import {LinkAddComponent} from '../../../../app/dashboard/links';
 import {LinkService, SiteService} from '../../../../app';
 import {Router} from '@angular/router';
-import {Observable} from 'rxjs-compat/Observable';
+import {Observable, of, throwError} from 'rxjs';
 
 class MockRouter {
     navigate(...params): void {
@@ -52,7 +52,7 @@ describe('LinkAddComponent', () => {
     it('Method submitLink SHOULD redirect to links page WHEN added new link successfully', () => {
         // given
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
-        spyOn(mockLinkService, 'addLink').and.returnValue(Observable.of(200));
+        spyOn(mockLinkService, 'addLink').and.returnValue(of(200));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockRouter, 'navigate').and.stub();
@@ -71,7 +71,7 @@ describe('LinkAddComponent', () => {
         // given
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
         spyOn(underTest, 'showLoader').and.stub();
-        spyOn(mockLinkService, 'addLink').and.returnValue(Observable.throwError('error occurred'));
+        spyOn(mockLinkService, 'addLink').and.returnValue(throwError('error occurred'));
         spyOn(underTest, 'hideLoader').and.stub();
 
         // when

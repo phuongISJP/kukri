@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
     PublisherAccountService,
     CountryService,
@@ -36,16 +36,16 @@ class MockMomentService {
 
 class MockReportService {
     getMonthlyEngagementReport(zoneId: string): Observable<EngagementSummaryReport> {
-        return Observable.of(null);
+        return of(null);
     }
     getRewardsSummaryReport(zoneId: string): Observable<RewardSummaryReport> {
-        return Observable.of(null);
+        return of(null);
     }
 };
 
 class MockCountryService {
     getZoneId(): Observable<String> {
-        return Observable.of(null);
+        return of(null);
     }
 };
 
@@ -70,11 +70,11 @@ class MockSiteService {
 
 class MockNotificationService {
     listNotifications(): Observable<Notification[]> {
-        return Observable.of([]);
+        return of([]);
     }
 
     insertViewedNotifications(): Observable<number> {
-        return Observable.of(1)
+        return of(1)
     }
 }
 
@@ -150,7 +150,7 @@ describe('HomeComponent', () => {
         const expectedInPageLink = initInPageLink(expectedAes256Secret);
         const expectedAcademyData = initAcademyData(expectedAes256Secret);
         const expectedAcademmySeeMoreUrl = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=influencer-marketing-19`;
-        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
+        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(of(expectedAes256Secret));
         spyOn(underTest, 'getSummaryReport').and.stub();
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(countryCode);
@@ -190,9 +190,9 @@ describe('HomeComponent', () => {
         const zoneId = "Asia/Jakarta";
         const engagementSummaryReport = new EngagementSummaryReport();
         const rewardSummaryReport = new RewardSummaryReport();
-        spyOn(mockCountryService, "getZoneId").and.returnValue(Observable.of(zoneId));
-        spyOn(mockReportService, "getMonthlyEngagementReport").and.returnValue(Observable.of(engagementSummaryReport));
-        spyOn(mockReportService, "getRewardsSummaryReport").and.returnValue(Observable.of(rewardSummaryReport));
+        spyOn(mockCountryService, "getZoneId").and.returnValue(of(zoneId));
+        spyOn(mockReportService, "getMonthlyEngagementReport").and.returnValue(of(engagementSummaryReport));
+        spyOn(mockReportService, "getRewardsSummaryReport").and.returnValue(of(rewardSummaryReport));
         spyOn(underTest, 'hideLoader').and.stub();
 
         // when
@@ -216,7 +216,7 @@ describe('HomeComponent', () => {
         const othersBrands = [brand3];
         const brandMap = { 'E-Commerce': ecommerceBrands, 'Financial': financialBrands, 'Others': othersBrands };
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue('1');
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(brandMap));
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(of(brandMap));
         spyOn(underTest, 'initScript').and.stub();
 
         // when
@@ -260,7 +260,7 @@ describe('HomeComponent', () => {
         const notification2 = createNotification(1, notificationStyle.carousel_popup_onece, 'description', notificationType.event, false);
         const popupNotifications = [notification, notification2];
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(true);
-        spyOn(mockNotificationService, "listNotifications").and.returnValue(Observable.of(popupNotifications));
+        spyOn(mockNotificationService, "listNotifications").and.returnValue(of(popupNotifications));
 
         // given
         underTest.openNotificationDialog();

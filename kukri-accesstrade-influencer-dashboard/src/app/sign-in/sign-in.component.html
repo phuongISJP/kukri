@@ -45,14 +45,9 @@
                                            messages="{{'Please verify your account by clicking the activation link in the email we sent to your email address. We also recommend you to check your spam folder if the email can not be found in your inbox.' | translate}}"></alert>
                                 </ng-container>
                                 <div class="login-button">
-                                    <button type="button" (click)="signIn()"
-                                            *ngIf="!isLoggedIn"
-                                            class="btn btn-block btn-social btn-lg btn-sign-in">
-                                        <div class="child-btn-container">
-                                            <img src="assets/images/google-icon.svg" class="img-logo" alt="">
-                                            <span>{{'Sign in with' | translate}} Google</span>
-                                        </div>
-                                    </button>
+                                    <asl-google-signin-button size="large" type="standard"
+                                            width="330" shape="pill"
+                                            class="btn btn-block btn-social btn-lg btn-sign-in"></asl-google-signin-button>
                                     <button type="button" (click)="signInWithAccesstrade()"
                                             *ngIf="!isLoggedIn"
                                             class="btn btn-block btn-social btn-lg btn-sign-in">

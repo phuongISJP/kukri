@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from '@angular/router';
-import { Observable } from 'rxjs';
+import { throwError, of } from 'rxjs';
 import { PublisherAccountService } from 'src/app';
 
 import { SecondQuestionComponent } from 'src/app/dashboard/onboarding-question';
@@ -38,8 +38,8 @@ describe('SecondQuestionComponent', () => {
 
     it( 'Method submit SHOULD updateAccountInformation and updateQuestionProcess successfully WHEN called', () => {
         // given
-        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( of( true ) );
+        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -58,8 +58,8 @@ describe('SecondQuestionComponent', () => {
         // given
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
-        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( of( true ) );
+        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( throwError( new Error( 'error' ) ) );
 
         // when 
         underTest.submit();

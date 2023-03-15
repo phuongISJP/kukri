@@ -6,7 +6,7 @@ import {
     CountryService,
     Payment
 } from '../../../../app';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 class MockMomentService {
     getYear(): number {
@@ -71,7 +71,7 @@ describe( 'PaymentReportComponent', () => {
         const expectedReports = [payment5, payment1, payment2, payment3, payment4];
         const expectedLatestMonths = ['2020-01', '2020-02', '2020-03', '2020-04', '2020-05'];
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) )
+        spyOn( mockReportService, 'getPayments' ).and.returnValue( of( reports ) )
         spyOn( mockMomentService, 'getMonthsOfSelectedYear' ).and.returnValue( expectedLatestMonths )
         spyOn( underTest, 'hideLoader' ).and.stub();
         underTest.selectedYear = 2020

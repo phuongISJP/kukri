@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
     RewardReportComponent,
     RewardReport,
@@ -87,11 +87,11 @@ describe("RewardReportComponent", () => {
         const expectedTime: string = "2020-03-01";
         const expectedRewards = initRewardReport();
         spyOn( mockCountryService, 'getCountryCode').and.returnValue( expectedCountryCode );
-        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( of( expectedZonedId ) );
         spyOn( mockMomentService, 'getMomentStartDateOfLatestMonths' ).and.returnValue( expectedTime );
         spyOn( mockMomentService, 'getStartDateOfThisMonth' ).and.returnValue( expectedTime );
         spyOn( mockMomentService, 'addMonths' ).and.returnValue( expectedTime );
-        spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
+        spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( of( expectedRewards ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'getSiteIdParameter' ).and.returnValue( '10' );
@@ -118,7 +118,7 @@ describe("RewardReportComponent", () => {
         spyOn( underTest, 'initializeData' ).and.stub();
         spyOn( mockLocalStorageService, 'getStringItem' ).and.returnValue( expectedPageTime );
         spyOn( mockLocalStorageService, 'removeItem' ).and.stub();
-        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( of( expectedZonedId ) );
 
         // when
         underTest.loadReportData();
@@ -139,7 +139,7 @@ describe("RewardReportComponent", () => {
         spyOn( underTest, 'initializeData' ).and.stub();
         spyOn( mockLocalStorageService, 'getStringItem' ).and.stub();
         spyOn( mockMomentService, 'getStartDateOfThisMonth' ).and.returnValue( expectedTime );
-        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( of( expectedZonedId ) );
 
         // when
         underTest.loadReportData();
