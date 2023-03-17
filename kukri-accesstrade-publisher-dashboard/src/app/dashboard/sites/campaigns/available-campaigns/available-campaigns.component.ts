@@ -3,6 +3,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { CampaignsDetailsComponent } from '../campaigns-details/campaigns-details.component';
 import {
     CampaignService,
+    CountryService,
     CreativeService,
     LocalStorageService,
     SiteService,
@@ -19,10 +20,11 @@ import { NgNavigatorShareService } from 'ng-navigator-share';
 export class AvailableCampaignsComponent extends CampaignsDetailsComponent {
     isLoading: boolean = false;
 
-    constructor( protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
-                 protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
-                 protected router: Router, protected localStorageService: LocalStorageService, protected publisherAccountService: PublisherAccountService ) {
-        super( route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService, publisherAccountService );
+    constructor(protected route: ActivatedRoute, protected campaignService: CampaignService, protected siteService: SiteService,
+            protected creativeService: CreativeService, protected ngNavigatorShareService: NgNavigatorShareService,
+            protected router: Router, protected localStorageService: LocalStorageService, protected publisherAccountService: PublisherAccountService,
+            protected countryService: CountryService) {
+        super(route, campaignService, siteService, creativeService, ngNavigatorShareService, router, localStorageService, publisherAccountService, countryService);
     }
 
     ngOnInit() {
