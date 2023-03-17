@@ -47,6 +47,7 @@ export class Campaign {
     validationTermLocal: string;
     validationTermEnglish: string;
     conversionWindow: string;
+    isReferralCampaign: boolean;
 
     constructor( id: number, name: string ) {
         this.id = id;
