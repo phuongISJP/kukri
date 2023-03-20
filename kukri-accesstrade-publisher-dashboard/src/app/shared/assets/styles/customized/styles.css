@@ -837,6 +837,11 @@ p .pr5 {
     height: 52.5px;
 }
 
+.th-success-activated-banner {
+  width: 100%;
+  height: 370px;
+}
+
 .font-weight-700 {
   font-weight: 700;
 }
