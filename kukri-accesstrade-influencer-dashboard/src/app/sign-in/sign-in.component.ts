@@ -1,29 +1,37 @@
 import { MatDialog } from '@angular/material/dialog';
 import { agencyIdParam } from './../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { SocialAuthService, SocialUser, GoogleLoginProvider } from '@abacritt/angularx-social-login';
-import { Router, ActivatedRoute } from '@angular/router';
+import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
-    countryCodes,
-    termOfUseDomain,
-    localStorageName,
-    socialNetworkType,
     aes256IV,
     aes256Key,
+    countryCodes,
     defaultLanguageByCountryCode,
-    utmSource,
-    utmMedium,
-    utmContent,
+    localStorageName,
+    socialNetworkType,
+    termOfUseDomain,
     utmCampaign,
+    utmContent,
+    utmMedium,
+    utmSource,
     utmTerm
 } from '../shared/constants';
-import { InfluencerUser, Country } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService, LocalStorageService } from '../shared/services';
-import { take } from 'rxjs/operators';
+import { Country, InfluencerUser } from '../shared/models';
+import {
+    AuthService as AccessTradeAuthService,
+    CountryService,
+    CryptoService,
+    JwtService,
+    LocalizationService,
+    LocalStorageService
+} from '../shared/services';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import * as uuid from 'uuid';
 import { ResponseStatusCodes } from '../shared/constants/response';
+
+declare const $: any;
 
 @Component( {
     selector: 'app-login',
@@ -78,6 +86,10 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
         this.subscribeGoogleLogin = this.authService.authState.subscribe( ( user ) => {
             this.signIn( user );
         } );
+    }
+
+    ngDoCheck() {
+        $( "#credential_picker_container" ).hide();
     }
 
     ngOnDestroy() {
