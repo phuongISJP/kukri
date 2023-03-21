@@ -94,6 +94,7 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
 
     ngOnDestroy() {
         this.subscribeGoogleLogin?.unsubscribe();
+        this.dialog.closeAll();
     }
 
     isInApp(): boolean {
