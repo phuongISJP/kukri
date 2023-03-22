@@ -13,7 +13,7 @@ import {BaseComponent} from 'src/app/shared/components';
 import {CreativeDetails, QuickLink, TextLink} from 'src/app/shared/models/creative';
 import {Brand, BrandCacheData, ScrollCacheData} from 'src/app/shared/models';
 import {Location} from '@angular/common';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import {forkJoin} from 'rxjs';
 import {cacheName, localStorageName} from '../../shared/constants'
 import {env} from 'src/environments/environment';
 

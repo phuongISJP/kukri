@@ -28,7 +28,7 @@ describe( 'ShorterUrlService Test', () => {
         const originalUrl = 'originalUrl';
         const expected = 'shorterUrl';
         const campaignId = 1;
-        spyOn( mockApiService, 'getPlainText' ).and.returnValue( Observable.of(expected) );
+        spyOn( mockApiService, 'getPlainText' ).and.returnValue( of(expected) );
         spyOn( underTest, 'encodeURIComponent' ).and.returnValue( expected );
 
         // when

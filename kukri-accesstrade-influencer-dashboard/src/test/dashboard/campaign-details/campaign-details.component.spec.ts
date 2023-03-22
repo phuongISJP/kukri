@@ -12,7 +12,7 @@ import {
     CategoryReward,
     Reward
 } from '../../../app';
-import { Observable } from 'rxjs';
+import { Observable, from, of, throwError } from 'rxjs';
 import { CountryService, LocalizationService, LocalStorageService, PublisherAccountService, SiteService } from '../../../app/shared/services';
 import { TranslateService } from '@ngx-translate/core';
 import { Assert } from 'src/test/assert';
@@ -79,7 +79,7 @@ describe('CampaignDetailsComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from([{ 'campaignId': '1' }])
+            'params': from([{ 'campaignId': '1' }])
         };
 
         mockRouter = {
@@ -138,8 +138,8 @@ describe('CampaignDetailsComponent', () => {
             spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
             spyOn( underTest, 'hideLoader' ).and.stub();
             spyOn( underTest, 'countCategoryRewards' ).and.stub();
-            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
-            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of('') );
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( expectedCampaign ) );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( of('') );
 
             // when
             underTest.findCampaignDetails();
@@ -170,8 +170,8 @@ describe('CampaignDetailsComponent', () => {
             spyOn( underTest, 'countCategoryRewards' ).and.stub();
             spyOn( underTest, 'hideLoader' ).and.stub();
             spyOn( underTest, 'navigatePageNotFound' ).and.stub();
-            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
-            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of('') );
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( expectedCampaign ) );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( of('') );
 
             // when
             underTest.findCampaignDetails();
@@ -193,8 +193,8 @@ describe('CampaignDetailsComponent', () => {
 
         it( 'Method findCampaignDetails SHOULD call hideLoader and navigatePageNotFound WHEN getCampaignDetails failed', () => {
             // given
-            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.throwError("") );
-            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of('description') );
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( throwError("") );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( of('description') );
             spyOn( underTest, 'localizeConversionWindow' ).and.stub();
             spyOn( underTest, 'getDisplayLanguageValue' ).and.stub;
             spyOn( underTest, 'setCurrency' ).and.stub();
@@ -235,8 +235,8 @@ describe('CampaignDetailsComponent', () => {
             spyOn( underTest, 'countCategoryRewards' ).and.stub();
             spyOn( underTest, 'hideLoader' ).and.stub();
             spyOn( underTest, 'navigatePageNotFound' ).and.stub();
-            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( initCampaignDetail ) );
-            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of(expected) );
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( initCampaignDetail ) );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( of(expected) );
 
             // when
             underTest.findCampaignDetails();
@@ -264,8 +264,8 @@ describe('CampaignDetailsComponent', () => {
             spyOn( underTest, 'countCategoryRewards' ).and.stub();
             spyOn( underTest, 'hideLoader' ).and.stub();
             spyOn( underTest, 'navigatePageNotFound' ).and.stub();
-            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( initCampaignDetail ) );
-            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( Observable.of(expected) );
+            spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( initCampaignDetail ) );
+            spyOn( mockCampaignService, 'getInfluencerCampaignDescription' ).and.returnValue( of(expected) );
 
             // when
             underTest.findCampaignDetails();
@@ -405,7 +405,7 @@ describe('CampaignDetailsComponent', () => {
         it( 'Method setCurrency SHOULD set correct currency code WHEN API call is successful', () => {
             // given
             const expectedCurrencyCode = "THB";
-            spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+            spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( of( expectedCurrencyCode ) );
     
             // when
             underTest.setCurrency();
@@ -431,7 +431,7 @@ describe('CampaignDetailsComponent', () => {
             const conversionWindow = "12 day(s) after affiliation link clicked.";
             const expected = "クリック発生後12日以内";
             spyOn( mockLocalizationService, 'localize' ).and.returnValue( '日' );
-            spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( Observable.of( expected ) );
+            spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( expected ) );
     
             // when
             const actual = underTest.localizeConversionWindow( conversionWindow );

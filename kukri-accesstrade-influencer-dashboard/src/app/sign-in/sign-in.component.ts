@@ -1,29 +1,37 @@
 import { MatDialog } from '@angular/material/dialog';
 import { agencyIdParam } from './../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
-import { Component, OnInit } from '@angular/core';
-import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
-import { Router, ActivatedRoute } from '@angular/router';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
-    countryCodes,
-    termOfUseDomain,
-    localStorageName,
-    socialNetworkType,
     aes256IV,
     aes256Key,
+    countryCodes,
     defaultLanguageByCountryCode,
-    utmSource,
-    utmMedium,
-    utmContent,
+    localStorageName,
+    socialNetworkType,
+    termOfUseDomain,
     utmCampaign,
+    utmContent,
+    utmMedium,
+    utmSource,
     utmTerm
 } from '../shared/constants';
-import { InfluencerUser, Country } from '../shared/models';
-import { AuthService as AccessTradeAuthService, JwtService, CryptoService, CountryService, LocalizationService, LocalStorageService } from '../shared/services';
-import { take } from 'rxjs/operators';
+import { Country, InfluencerUser } from '../shared/models';
+import {
+    AuthService as AccessTradeAuthService,
+    CountryService,
+    CryptoService,
+    JwtService,
+    LocalizationService,
+    LocalStorageService
+} from '../shared/services';
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import * as uuid from 'uuid';
 import { ResponseStatusCodes } from '../shared/constants/response';
+
+declare const $: any;
 
 @Component( {
     selector: 'app-login',
@@ -35,7 +43,7 @@ import { ResponseStatusCodes } from '../shared/constants/response';
     ],
 } )
 
-export class SignInComponent extends BaseComponent implements OnInit {
+export class SignInComponent extends BaseComponent implements OnInit, OnDestroy {
     socialUser: SocialUser;
     isLoggedIn: boolean = false;
     countryCode: string = countryCodes.malaysia;
@@ -44,7 +52,8 @@ export class SignInComponent extends BaseComponent implements OnInit {
     selectedCountry: Country = new Country( '', '' );
     shouldShowCountrySelection = false;
     isNotActivated: boolean = false;
-    constructor( private authService: AuthService,
+    subscribeGoogleLogin;
+    constructor( private authService: SocialAuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
@@ -72,6 +81,22 @@ export class SignInComponent extends BaseComponent implements OnInit {
         }
     }
 
+    ngAfterViewInit() {
+        this.subscribeGoogleLogin?.unsubscribe();
+        this.subscribeGoogleLogin = this.authService.authState.subscribe( ( user ) => {
+            this.signIn( user );
+        } );
+    }
+
+    ngDoCheck() {
+        $( "#credential_picker_container" ).hide();
+    }
+
+    ngOnDestroy() {
+        this.subscribeGoogleLogin?.unsubscribe();
+        this.dialog.closeAll();
+    }
+
     isInApp(): boolean {
         const userAgent = window.navigator.userAgent;
         const rules = [
@@ -85,45 +110,37 @@ export class SignInComponent extends BaseComponent implements OnInit {
         return Boolean(userAgent.match(regex));
     }
 
+    signIn( user ) {
+        this.socialUser = user;
+        const correlationId = this.getCorrelationId();
+        this.isLoggedIn = ( this.socialUser != null );
+        if ( this.socialUser != null ) {
+            this.showLoader();
+            this.accessTradeAuthService.authenticateOauth( this.createUser(), correlationId ).subscribe(
+                success => {
+                    if ( this.socialUser != null ) {
+                        this.photoUrl = this.socialUser.photoUrl;
+                        this.jwtService.loadAuthInfo();
+                        this.saveSingleSignOn();
+                        this.completeSignInAction();
+                    }
+                    this.hideLoader();
+                },
+                ( error: Response ) => {
+                    if ( error.status == ResponseStatusCodes.badRequest ) {
+                        this.isNotActivated = true;
+                    }
+                    this.hideLoader();
+                    this.isLoggedIn = false;
+                    this.socialUser = null;
+                }
+            );
+        }
+    }
+
     saveCountryCode( selectedCountryCode: string ) {
         localStorage.setItem( localStorageName.countryCode, selectedCountryCode );
         this.jwtService.setTimestampApiPath( selectedCountryCode );
-    }
-
-    signIn() {
-        this.isNotActivated = false;
-        const correlationId = this.getCorrelationId();
-        this.showLoader();
-        this.authService.signIn( GoogleLoginProvider.PROVIDER_ID ).then(( socialUser: SocialUser ) => {
-            this.socialUser = socialUser;
-            this.isLoggedIn = ( this.socialUser != null );
-            if ( this.isLoggedIn ) {
-                this.accessTradeAuthService.authenticateOauth( this.createUser(), correlationId ).subscribe(
-                    success => {
-                        this.photoUrl = socialUser.photoUrl;
-                        this.jwtService.loadAuthInfo();
-                        this.saveSingleSignOn();
-                        this.completeSignInAction ();
-                    },
-                    (error: Response) => {
-                        if (error.status == ResponseStatusCodes.badRequest) {
-                            this.isNotActivated = true;
-                        }
-                        this.hideLoader();
-                        this.isLoggedIn = false;
-                        this.socialUser = null;
-                    }
-                );
-            } else {
-                this.hideLoader();
-            }
-        } ).catch(
-            error => {
-                console.log( `[${correlationId}] Error occurs while logging in: ${error}` );
-                this.hideLoader();
-                this.redirectWithQueryParams('/user-redirection');
-            }
-        );
     }
 
     signInWithAccesstrade() {
@@ -146,13 +163,7 @@ export class SignInComponent extends BaseComponent implements OnInit {
         this.showLoader();
         this.isLoggedIn = false;
         this.socialUser = new SocialUser;
-        this.authService.authState.pipe( take( 1 ) ).subscribe(( socialUser: SocialUser ) => {
-            if ( socialUser != null ) {
-                this.authService.signOut().then(() => this.hideLoader() );
-            } else {
-                this.hideLoader();
-            }
-        } );
+        this.authService.signOut().finally(() => this.hideLoader());
         this.accessTradeAuthService.signOut();
     }
 

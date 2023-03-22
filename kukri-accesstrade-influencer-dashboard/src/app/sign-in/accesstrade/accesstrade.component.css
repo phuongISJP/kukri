@@ -57,3 +57,7 @@ h5.text-dark {
     float: right;
     margin-top: -25px;
 }
+
+.inline-block {
+    display: inline-block;
+}

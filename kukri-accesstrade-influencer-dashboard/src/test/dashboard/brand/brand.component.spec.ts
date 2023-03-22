@@ -1,4 +1,4 @@
-import { TestBed, inject } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';of
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import {
@@ -10,7 +10,7 @@ import {
     ScrollCacheData,
     BrandCacheData
 } from '../../../app';
-import { Observable } from 'rxjs';
+import { Observable, of, from } from 'rxjs';
 import { PublisherAccountService, SiteService } from '../../../app/shared/services';
 import { BrandDetails, CreativeDetails } from 'src/app/shared/models/creative';
 import { MatDialog } from '@angular/material/dialog';
@@ -70,8 +70,8 @@ describe('BrandComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from([{ 'categoryName': 'e-commerce' }]),
-            'queryParams': Observable.from([{ 'brand': 'NaiinBooks', 'keyword': 'test' }])
+            'params': from([{ 'categoryName': 'e-commerce' }]),
+            'queryParams': from([{ 'brand': 'NaiinBooks', 'keyword': 'test' }])
         };
 
         mockRouter = {
@@ -112,8 +112,8 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
         underTest.currentCategoryName = 'e-commerce';
 
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(of(categoryDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'setBrandData').and.stub();
         const expectedBrands = brands;
@@ -141,8 +141,8 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
         underTest.currentCategoryName = 'financial';
 
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(of(categoryDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'setBrandData').and.stub();
         const expectedBrands = brands;
@@ -170,8 +170,8 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
         underTest.currentCategoryName = 'others';
 
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(of(categoryDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'setBrandData').and.stub();
         const expectedBrands = brands;
@@ -199,8 +199,8 @@ describe('BrandComponent', () => {
         const brandsDetails = [brandDetails];
         underTest.currentCategoryName = 'e-commerce';
 
-        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(Observable.of(categoryDetails));
-        spyOn(mockCreativeService, 'findCreatives').and.returnValue(Observable.of(brandsDetails));
+        spyOn(mockCampaignService, 'getCampaignsAvailableForInfluencer').and.returnValue(of(categoryDetails));
+        spyOn(mockCreativeService, 'findCreatives').and.returnValue(of(brandsDetails));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'setBrandData').and.stub();
         const expectedBrands = brands;
@@ -329,7 +329,7 @@ describe('BrandComponent', () => {
     it( 'Method getInPageLink SHOULD set inPage link WHEN called', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
-        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
+        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(of(expectedAes256Secret));
         const expectedInPageLink = initInPageLink(expectedAes256Secret);
 
         // when
@@ -347,8 +347,8 @@ describe('BrandComponent', () => {
         const isAffiliated = true;
         const applyCampaignsResponse = true;
 
-        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( isAffiliated ) );
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( applyCampaignsResponse ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( of( isAffiliated ) );
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( of( applyCampaignsResponse ) );
         spyOn(underTest, 'hideLoader').and.stub();
 
         // when
@@ -368,8 +368,8 @@ describe('BrandComponent', () => {
         const isAffiliated = false;
         const applyCampaignsResponse = true;
 
-        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( Observable.of( isAffiliated ) );
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( applyCampaignsResponse ) );
+        spyOn( mockCampaignService, 'isAffiliated' ).and.returnValue( of( isAffiliated ) );
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( of( applyCampaignsResponse ) );
         spyOn(underTest, 'hideLoader').and.stub();
 
         // when

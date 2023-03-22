@@ -4,7 +4,7 @@ import { Router } from "@angular/router";
 import { AddAccountComponent } from 'src/app/dashboard/social-media-accounts/add-account/add-account.component';
 import { CategoryService, PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { ItemGroup, Site } from 'src/app/shared/models';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 
 class MockLocation {
     back(): void { }
@@ -83,7 +83,7 @@ describe('AddAccountComponent', () => {
         site.traffic = "PAID_SEARCH";
         site.leadGeneration = "CASHBACK";
         site.categories = categories;
-        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( of( categories ) );
 
         // when
         underTest.findCategories();
