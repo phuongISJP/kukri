@@ -3,7 +3,7 @@ import {Link, LinkService, SiteService} from '../../../../app';
 import {Observable} from 'rxjs-compat/Observable';
 import {Router} from '@angular/router';
 import {LinkInfoComponent} from '../../../../app/dashboard/links';
-import {throwError} from "rxjs";
+import {throwError, of} from "rxjs";
 
 class MockRouter {
     navigate(...params): void {
@@ -69,7 +69,7 @@ describe('LinkInfoComponent', () => {
         const link3: Link = createLink(12, 'test3', 'linkUrl3', 'affiliateLinkUrl3');
         const link4: Link = createLink(68392, 'test4', 'linkUrl4', 'affiliateLinkUrl4');
         const links = [link1, link2, link3, link4];
-        spyOn(mockLinkService, 'listLinks').and.returnValue(Observable.of(links));
+        spyOn(mockLinkService, 'listLinks').and.returnValue(of(links));
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();

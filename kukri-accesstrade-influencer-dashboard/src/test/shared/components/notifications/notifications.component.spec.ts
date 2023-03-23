@@ -13,7 +13,7 @@ class MockLocalStorageService {
 
 class MockNotificationService {
     insertViewedNotifications(...params:any): Observable<any> {
-        return Observable.of(1)
+        return of(1)
     }
 }
 

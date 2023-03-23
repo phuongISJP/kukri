@@ -95,7 +95,7 @@ describe( 'FilterComponent', () => {
         const productCategoriesTags = [ALL];
         const productCategoriesSearched = productCategories;
         underTest.selectedCategories = [];
-        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( 'selectedBrand', 'undefined' ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( 'selectedBrand', 'undefined' ).and.returnValue(of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         spyOn( underTest, 'initScript' ).and.stub();
 
@@ -116,8 +116,8 @@ describe( 'FilterComponent', () => {
         const brands = ["name1", "name2"];
         const campaignCategories = {"E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(currentSiteId);
-        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( Observable.of( campaignCategories ) );
-        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, 'ECOMMERCE' ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue( of( campaignCategories ) );
+        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, 'ECOMMERCE' ).and.returnValue(of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         spyOn( underTest, 'initScript' ).and.stub();
 
@@ -137,8 +137,8 @@ describe( 'FilterComponent', () => {
         const brands = ["name1", "name2", "name3"];
         const campaignCategories = {"Others": [{id:3, name:"name3", imageUrl:"imageUrl3"}], "E-Commerce" : [{id:1, name:"name1", imageUrl:"imageUrl1"},{id:2, name:"name2", imageUrl:"imageUrl2"}]};
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
-        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(Observable.of(campaignCategories));
-        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, undefined ).and.returnValue(Observable.of(["Category1", "Category2"]));
+        spyOn( mockCampaignService, 'getCampaignsAvailableForInfluencer' ).withArgs(currentSiteId).and.returnValue(of(campaignCategories));
+        spyOn( mockCampaignService, 'getProductCategories' ).withArgs( ALL, undefined ).and.returnValue(of(["Category1", "Category2"]));
         spyOn( underTest, 'getProductCategoriesTags' ).and.stub();
         spyOn( underTest, 'initScript' ).and.stub();
 

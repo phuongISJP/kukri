@@ -1,7 +1,7 @@
 import {Renderer2} from "@angular/core";
 import {inject, TestBed} from "@angular/core/testing";
 import {Router} from '@angular/router';
-import {Observable} from "rxjs/Observable";
+import {of} from "rxjs";
 import {DashboardComponent} from "../../app/dashboard/dashboard.component";
 import {localStorageName, OnboardingQuestionProgresses, socialMediaType} from "../../app/shared/constants";
 import {Site} from "../../app/shared/models";
@@ -91,8 +91,8 @@ describe('Test DashboardComponent: ', () => {
         const sites = [site2, site1];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(of(OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT));
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(false);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
 
@@ -109,8 +109,8 @@ describe('Test DashboardComponent: ', () => {
     it('Method checkOnboardingQuestionProgress SHOULD navigate to first question add account page WHEN API onboardingQuestionProgress is SOCIAL_MEDIA_ACCOUNT and sites size is 0', () => {
         // given
         const sites = [];
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(of(OnboardingQuestionProgresses.SOCIAL_MEDIA_ACCOUNT));
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(false);
@@ -131,8 +131,8 @@ describe('Test DashboardComponent: ', () => {
         const sites = [];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(of(OnboardingQuestionProgresses.AFFILIATE_MARKETING_EXPERIENCE));
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(false);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
 
@@ -151,8 +151,8 @@ describe('Test DashboardComponent: ', () => {
         const sites = [];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.CONTACT_INFO));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(of(OnboardingQuestionProgresses.CONTACT_INFO));
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(false);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
 
@@ -172,8 +172,8 @@ describe('Test DashboardComponent: ', () => {
         const sites = [site];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.FINISH));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(of(OnboardingQuestionProgresses.FINISH));
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(false);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'setCurrentSite').and.stub();
@@ -194,8 +194,8 @@ describe('Test DashboardComponent: ', () => {
         const sites = [site];
         spyOn(underTest, 'showLoader').and.stub();
         spyOn(underTest, 'hideLoader').and.stub();
-        spyOn(mockSiteService, 'listSites').and.returnValue(Observable.of(sites));
-        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(Observable.of(OnboardingQuestionProgresses.CONTACT_INFO));
+        spyOn(mockSiteService, 'listSites').and.returnValue(of(sites));
+        spyOn(mockPublisherAccountService, 'getOnboardingQuestionProgress').and.returnValue(of(OnboardingQuestionProgresses.CONTACT_INFO));
         spyOn(mockLocalStorageService, 'getBooleanItem').and.returnValue(true);
         spyOn(underTest, 'saveSingleSignOn').and.stub();
         spyOn(underTest, 'setCurrentSite').and.stub();

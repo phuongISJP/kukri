@@ -2,7 +2,7 @@ import {inject, TestBed} from '@angular/core/testing';
 import {LinkDetailsComponent} from '../../../../app/dashboard/links';
 import {Link, LinkService, SiteService} from '../../../../app';
 import {ActivatedRoute, Params, Router} from '@angular/router';
-import {Observable} from 'rxjs-compat/Observable';
+import {Observable, of, from, throwError} from 'rxjs';
 
 class MockRouter {
     navigate(...param): void {
@@ -46,8 +46,8 @@ describe('LinkDetailsComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from([{'creativeId': 1}]),
-            'queryParams': Observable.from([{}])
+            'params': from([{'creativeId': 1}]),
+            'queryParams': from([{}])
         };
         TestBed.configureTestingModule({
             providers: [
@@ -87,7 +87,7 @@ describe('LinkDetailsComponent', () => {
         const name = 'test';
         const url = 'url';
         const link: Link = new Link(creativeId, name, url);
-        spyOn(mockLinkService, 'getLinkDetails').and.returnValue(Observable.of(link));
+        spyOn(mockLinkService, 'getLinkDetails').and.returnValue(of(link));
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
 
         // when
@@ -111,7 +111,7 @@ describe('LinkDetailsComponent', () => {
     it('Method submitLink SHOULD redirect to links page WHEN updated link successfully', () => {
         // given
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
-        spyOn(mockLinkService, 'updateLink').and.returnValue(Observable.of(200));
+        spyOn(mockLinkService, 'updateLink').and.returnValue(of(200));
         spyOn(mockRouter, 'navigate').and.stub();
         spyOn(mockLinkService, 'setMessage').and.stub();
 
@@ -126,7 +126,7 @@ describe('LinkDetailsComponent', () => {
     it('Method submitLink SHOULD show error message WHEN updated link failed', () => {
         // given
         spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
-        spyOn(mockLinkService, 'updateLink').and.returnValue(Observable.throwError('error occurred'));
+        spyOn(mockLinkService, 'updateLink').and.returnValue(throwError('error occurred'));
 
         // when
         underTest.submitLink();

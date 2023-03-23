@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { GoogleLoginProvider, SocialUser, AuthService } from 'angularx-social-login';
+import { SocialUser, SocialAuthService } from '@abacritt/angularx-social-login';
 import { aes256IV, aes256Key, AuthService as AccessTradeAuthService, BaseComponent, CryptoService, InfluencerUser, JwtService, localStorageName, LocalStorageService, publisherDashboardForgetPasswordPage, SiteService, socialNetworkType, utmCampaign, utmContent, utmMedium, utmSource, utmTerm } from 'src/app/shared';
 import { ResponseStatusCodes } from 'src/app/shared/constants/response';
 import { SignIn } from 'src/app/shared/models/sign-in/sign-in.model';
@@ -13,7 +13,7 @@ import { agencyIdParam } from '../../../../../kukri-accesstrade-publisher-dashbo
     templateUrl: './accesstrade.component.html',
     styleUrls: ['./accesstrade.component.css']
 })
-export class AccesstradeComponent extends BaseComponent implements OnInit {
+export class AccesstradeComponent extends BaseComponent implements OnInit, OnDestroy {
 
     socialUser: SocialUser;
     account: SignIn = new SignIn();
@@ -26,8 +26,9 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
     correlationId: any = '';
     showPassword: boolean = false;
     langAvailable: {};
+    subscribeGoogleLogin;
 
-    constructor(private authService: AuthService,
+    constructor(private authService: SocialAuthService,
         private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
@@ -39,6 +40,51 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
 
     ngOnInit() {
         this.accessTradeAuthService.signOut();
+    }
+
+    ngAfterViewInit() {
+        this.subscribeGoogleLogin?.unsubscribe();
+        this.subscribeGoogleLogin = this.authService.authState.subscribe( ( user ) => {
+            this.signInWithGoogle( user );
+        } );
+    }
+
+    ngOnDestroy() {
+        this.subscribeGoogleLogin?.unsubscribe();
+    }
+
+    signInWithGoogle( user ) {
+        this.socialUser = user;
+        if ( this.socialUser != null ) {
+            this.showLoader();
+            this.isAccountAuthFailed = false;
+            this.isSystemError = false;
+            this.isNotInfluencer = false;
+            this.isNotActivated = false;
+            this.correlationId = this.getCorrelationId();
+            this.accessTradeAuthService.authenticateOauth( this.createUser(), this.correlationId ).subscribe(
+                success => {
+                    if ( this.socialUser != null ) {
+                        this.jwtService.loadAuthInfo();
+                        this.saveSingleSignOn();
+                        this.completeSignInAction();
+                    }
+                    this.hideLoader();
+                },
+                ( error: Response ) => {
+                    if ( error.status == ResponseStatusCodes.badRequest ) {
+                        this.isNotActivated = true;
+                    } else if ( error.status == ResponseStatusCodes.notAcceptable ) {
+                        this.isNotInfluencer = true;
+                    } else {
+                        this.isSystemError = true;
+                        this.systemErrorTime = this.localStorageService.getStringItem( localStorageName.apiTimestampKey );
+                    }
+                    this.hideLoader();
+                    this.socialUser = null;
+                }
+            );
+        }
     }
 
     signInWithAccesstrade() {
@@ -71,48 +117,6 @@ export class AccesstradeComponent extends BaseComponent implements OnInit {
                     this.isSystemError = true;
                     this.systemErrorTime = this.localStorageService.getStringItem(localStorageName.apiTimestampKey);
                 }
-                this.hideLoader();
-            }
-        );
-    }
-
-    signInWithGoogle() {
-        this.isAccountAuthFailed = false;
-        this.isSystemError = false;
-        this.isNotInfluencer = false;
-        this.isNotActivated = false;
-        this.correlationId = '';
-
-        this.correlationId = this.getCorrelationId();
-        this.showLoader();
-        this.authService.signIn(GoogleLoginProvider.PROVIDER_ID).then((socialUser: SocialUser) => {
-            this.socialUser = socialUser;
-            if (this.socialUser != null) {
-                this.accessTradeAuthService.authenticateOauth(this.createUser(), this.correlationId).subscribe(
-                    success => {
-                        this.jwtService.loadAuthInfo();
-                        this.saveSingleSignOn();
-                        this.completeSignInAction();
-                    },
-                    (error: Response) => {
-                        if (error.status == ResponseStatusCodes.badRequest) {
-                            this.isNotActivated = true;
-                        } else if (error.status == ResponseStatusCodes.notAcceptable) {
-                            this.isNotInfluencer = true;
-                        } else {
-                            this.isSystemError = true;
-                            this.systemErrorTime = this.localStorageService.getStringItem(localStorageName.apiTimestampKey);
-                        }
-                        this.hideLoader();
-                        this.socialUser = null;
-                    }
-                );
-            } else {
-                this.hideLoader();
-            }
-        }).catch(
-            error => {
-                console.log(`[${this.correlationId}] Error occurs while logging in: ${error}`);
                 this.hideLoader();
             }
         );

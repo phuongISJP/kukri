@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
     CountryService,
     ReportService,
@@ -64,8 +64,8 @@ describe( "LatestReportComponent", () => {
         const expectedZonedId: string = "Asia/Kuala_Lumpur";
         const expectedRewards = initRewardReport();
         spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( expectedCountryCode );
-        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
-        spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( Observable.of( expectedRewards ) );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( of( expectedZonedId ) );
+        spyOn( mockReportService, 'getConversionGroupedByTransactionReport' ).and.returnValue( of( expectedRewards ) );
         spyOn( underTest, 'loadPayments' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -98,7 +98,7 @@ describe( "LatestReportComponent", () => {
         const reports = [payment1, payment2, payment3, payment4];
         const expectedToMonth = '2020-04';
         spyOn( mockMomentService, 'getMonthToday' ).and.returnValue( expectedToMonth );
-        spyOn( mockReportService, 'getPayments' ).and.returnValue( Observable.of( reports ) );
+        spyOn( mockReportService, 'getPayments' ).and.returnValue( of( reports ) );
 
         // when
         underTest.loadPayments();

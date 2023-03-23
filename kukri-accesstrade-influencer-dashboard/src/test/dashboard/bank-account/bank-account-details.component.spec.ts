@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable} from 'rxjs';
+import { Observable, of} from 'rxjs';
 import {
     BankAccountService,
     PublisherAccountService,
@@ -38,8 +38,8 @@ describe('BankAccountDetailsComponent', () => {
         // given
         const expectedAccount = initAccount();
         const expectedBankAccount = initBankAccount();
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( expectedAccount ) );
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
+        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( of( expectedAccount ) );
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( of( expectedBankAccount ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 

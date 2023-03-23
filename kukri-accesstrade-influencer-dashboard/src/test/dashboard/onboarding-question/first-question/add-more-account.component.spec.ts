@@ -1,7 +1,7 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { Router } from "@angular/router";
 import { SiteService } from 'src/app/shared/services';
-import { Observable } from 'rxjs';
+import { of } from 'rxjs';
 import { AddMoreAccountComponent } from 'src/app/dashboard/onboarding-question/first-question';
 import { socialMediaType } from 'src/app/shared/constants/social-media-type';
 import { Site } from 'src/app/shared/models/account-settings/site.model';
@@ -49,7 +49,7 @@ describe('AddMoreAccountComponent', () => {
             let site3: Site = createSite(12, "test3", "url3", socialMediaType.other);
             let site4: Site = createSite(68392, "test4", "url4", socialMediaType.youtube);
             const sites = [site1, site2, site3, site4];
-            spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+            spyOn( mockSiteService, 'listSites' ).and.returnValue( of( sites ) );
             spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
     
             // when
