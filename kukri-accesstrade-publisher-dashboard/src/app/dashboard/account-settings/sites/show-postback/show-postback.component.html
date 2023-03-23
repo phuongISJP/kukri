@@ -1,72 +1,77 @@
-<div class="col-md-12">
-  <div class="panel mb20 table-responsive">
+<div class="panel mb20 table-responsive">
     <div class="panel-heading">
-      <h4 class="mb5 left">{{"Postback Settings" | translate}} > {{"Details" | translate}}</h4>
+        <h4 class="mb5 left">{{"Postback Settings" | translate}} > {{"Details" | translate}}</h4>
     </div>
     <div class="panel-body">
-      <hr>
-      <form role="form" class="form-horizontal">
-        <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to show postback settings." | translate}} {{"Please try again." | translate}}</div>
-        <div class="row">
-          <div class="form-group display-only">
-            <label class="col-md-2 control-label">{{"URL" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postback.basePostbackUrl}}</code></pre>
+        <hr>
+        <form role="form" class="form-horizontal">
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to show postback settings." | translate}} {{"Please try again." | translate}}</div>
+            <div class="row">
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"URL" | translate}}</label>
+                    <div class="col-md-7 control-label text-left">
+                        <pre *ngIf="postback.basePostbackUrl"
+                             class="text-left"><code>{{postback.basePostbackUrl}}</code></pre>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group">
-            <label class="col-md-2 control-label">{{"Parameters" | translate}}</label>
-            <div class="col-md-7">
-              <ul *ngFor="let parameter of localizedPostbankParameters" class="text-left">
-                <li>{{ parameter.name }} = {{ parameter.value }} ({{ parameter.type }})</li>
-              </ul>
+            <div class="row">
+                <div class="form-group">
+                    <label class="col-md-2 control-label">{{"Parameters" | translate}}</label>
+                    <div class="col-md-7">
+                        <ul *ngFor="let parameter of localizedPostbankParameters" class="text-left">
+                            <li>{{ parameter.name }} = {{ parameter.value }} ({{ parameter.type }})</li>
+                        </ul>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group display-only">
-            <label class="col-md-2 control-label">{{"Optional" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <label class="left">
+            <div class="row">
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Optional" | translate}}</label>
+                    <div class="col-md-7 control-label text-left">
+                        <label class="left">
                 <span>
                   <i *ngIf="postback.postbackWhenConversionApproved" class="ion ion-checkmark"></i>
                   <i *ngIf="!postback.postbackWhenConversionApproved" class="ion ion-close"></i>
                   &nbsp;{{"Send postback again if conversion status or any other conversion data is updated." | translate}}
                 </span>
-              </label>
+                        </label>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group display-only">
-            <label class="col-md-2 control-label">{{"Postback" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <label class="left">
-                <span *ngIf="postback.postbackEnabled" class="badge badge-success">{{"Enabled" | translate}}</span>
-                <span *ngIf="!postback.postbackEnabled" class="badge badge-danger">{{"Disabled" | translate}}</span>
-              </label>
+            <div class="row">
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Postback" | translate}}</label>
+                    <div class="col-md-7 control-label text-left">
+                        <label class="left">
+                            <span *ngIf="postback.postbackEnabled"
+                                  class="badge badge-success">{{"Enabled" | translate}}</span>
+                            <span *ngIf="!postback.postbackEnabled"
+                                  class="badge badge-danger">{{"Disabled" | translate}}</span>
+                        </label>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group display-only">
-            <label class="col-md-2 control-label">{{"Preview" | translate}}</label>
-            <div class="col-md-7 control-label text-left">
-              <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
+            <div class="row">
+                <div class="form-group display-only">
+                    <label class="col-md-2 control-label">{{"Preview" | translate}}</label>
+                    <div class="col-md-7 control-label text-left">
+                        <pre *ngIf="postback.basePostbackUrl" class="text-left"><code>{{postbackUrl}}</code></pre>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-        <div class="row">
-          <div class="form-group display-only">
-            <div class="col-md-9 control-label">
-              <button class="btn btn-primary" routerLink="/dashboard/account-settings/sites/list" type="button">{{"Back" | translate}}</button>
-              <button class="btn btn-primary ml5" [routerLink]="['/dashboard/account-settings/sites/postback/edit', siteId]" type="button">{{"Edit" | translate}}</button>
+            <div class="row">
+                <div class="form-group display-only">
+                    <div class="col-md-9 control-label">
+                        <button class="btn btn-primary" routerLink="/dashboard/account-settings/sites/list"
+                                type="button">{{"Back" | translate}}</button>
+                        <button class="btn btn-primary ml5"
+                                [routerLink]="['/dashboard/account-settings/sites/postback/edit', siteId]"
+                                type="button">{{"Edit" | translate}}</button>
+                    </div>
+                </div>
             </div>
-          </div>
-        </div>
-      </form>
+        </form>
     </div>
-  </div>
 </div>

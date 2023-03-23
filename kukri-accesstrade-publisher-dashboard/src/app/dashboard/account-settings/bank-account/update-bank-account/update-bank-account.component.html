@@ -1,104 +1,124 @@
-<div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">{{"Bank Account" | translate}} > {{"Edit" | translate}}</h4>
-        </div>
-        <div class="panel-body">
-            <hr>
-            <form (ngSubmit)="update()" role="form" class="form-horizontal ng-pristine ng-valid">
-                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update the bank account." | translate}} {{"Please try again." | translate}}</div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
-                    <div class="col-md-4">
-                        <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank" [itemGroups]="banks" (onItemChanged)="onBankChanged($event)"></single-selector>
-                        <p *ngIf="!selectedBank.value" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+<div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+        <h4 class="mb5 left">{{"Bank Account" | translate}} > {{"Edit" | translate}}</h4>
+    </div>
+    <div class="panel-body">
+        <hr>
+        <form (ngSubmit)="update()" role="form" class="form-horizontal ng-pristine ng-valid">
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to update the bank account." | translate}} {{"Please try again." | translate}}</div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Bank Name" | translate}}</label>
+                <div class="col-md-4">
+                    <single-selector name="bank" [hasChildren]="hasBankChildren" [selectedItem]="selectedBank"
+                                     [itemGroups]="banks" (onItemChanged)="onBankChanged($event)"></single-selector>
+                    <p *ngIf="!selectedBank.value" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group" [hidden]="!isOtherBank">
+                <label class="col-md-2 control-label">{{"Your Bank Name" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" maxlength="256" name="bankName"
+                           [(ngModel)]="bankAccount.bankName" #bankName="ngModel" required>
+                    <p *ngIf="bankName.errors?.required"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="branchName" [(ngModel)]="bankAccount.branchName"
+                           #branchName="ngModel" required>
+                    <p *ngIf="branchName.errors?.required"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" maxlength="10" name="zipCode"
+                           [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required>
+                    <p *ngIf="zipCode.errors?.required"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Address" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" maxlength="512" name="address"
+                           [(ngModel)]="bankAccount.address" #address="ngModel" required>
+                    <p *ngIf="address.errors?.required"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"SWIFT/BIC Code" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" maxlength="16" name="swiftBicCode"
+                           [(ngModel)]="bankAccount.swiftBicCode">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"IFSC" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" maxlength="11" name="ifsc" [(ngModel)]="bankAccount.ifsc">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Account Type" | translate}}</label>
+                <div class="col-md-4">
+                    <single-selector name="bank" [hasChildren]="hasBankAccountTypeChildren"
+                                     [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypes"
+                                     (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Currency" | translate}}</label>
+                <div class="col-md-4">
+                    <single-selector name="currency" [selectedItem]="selectedCurrency" [itemGroups]="currencies"
+                                     (onItemChanged)="onCurrencyChanged($event)"></single-selector>
+                    <p *ngIf="!selectedCurrency.value"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Account Name" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="accountHolderName"
+                           [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel" required>
+                    <p *ngIf="accountHolderName.errors?.required"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="col-md-2 control-label">{{"Account Number" | translate}}</label>
+                <div class="col-md-4">
+                    <input type="text" class="form-control" name="accountNumber" [(ngModel)]="bankAccount.accountNumber"
+                           #accountNumber="ngModel" required>
+                    <p *ngIf="accountNumber.errors?.required"
+                       class="text-danger text-right xmedium">{{"Required" | translate}}</p>
+                </div>
+            </div>
+            <div class="form-group" *ngIf="env.isBankPassbookEnabled">
+                <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
+                <div class="col-md-3">
+                    <p class="text-left">{{bankAccount.bankPassbookImageName}}</p>
+                    <input type="file" (change)="uploadImage($event, bankPassbookImage)"
+                           accept=".jpg,.jpeg,.png,.gif,.bmp">
+                    <div *ngIf="bankPassbookImage?.imageEncodedData">
+                        <img src="{{bankPassbookImage.imageEncodedData}}" class="certificate-image">
                     </div>
                 </div>
-                <div class="form-group" [hidden]="!isOtherBank">
-                    <label class="col-md-2 control-label">{{"Your Bank Name" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="256" name="bankName" [(ngModel)]="bankAccount.bankName" #bankName="ngModel" required>
-                        <p *ngIf="bankName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-6 control-label">
+                    <button class="btn btn-default" type="button"
+                            [routerLink]="[accountTabPath.bankAccount]">{{"Cancel" | translate}}</button>
+                    <button class="btn btn-primary ml5" type="submit"
+                            [disabled]="!selectedBank.value || branchName.errors || accountHolderName.errors || accountNumber.errors || (isOtherBank && bankName.errors) || !selectedCurrency.value || zipCode.errors || address.errors">{{"Update" | translate}}</button>
                 </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Branch Name" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" name="branchName" [(ngModel)]="bankAccount.branchName" #branchName="ngModel" required>
-                        <p *ngIf="branchName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Zip Code" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="10" name="zipCode" [(ngModel)]="bankAccount.zipCode" #zipCode="ngModel" required>
-                        <p *ngIf="zipCode.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Address" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="512" name="address" [(ngModel)]="bankAccount.address" #address="ngModel" required>
-                        <p *ngIf="address.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"SWIFT/BIC Code" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="16" name="swiftBicCode" [(ngModel)]="bankAccount.swiftBicCode">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"IFSC" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" maxlength="11" name="ifsc" [(ngModel)]="bankAccount.ifsc">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Account Type" | translate}}</label>
-                    <div class="col-md-4">
-                        <single-selector name="bank" [hasChildren]="hasBankAccountTypeChildren" [selectedItem]="selectedBankAccountType" [itemGroups]="bankAccountTypes" (onItemChanged)="onBankAccountTypeChanged($event)"></single-selector>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Currency" | translate}}</label>
-                    <div class="col-md-4">
-                        <single-selector name="currency" [selectedItem]="selectedCurrency" [itemGroups]="currencies" (onItemChanged)="onCurrencyChanged($event)"></single-selector>
-                        <p *ngIf="!selectedCurrency.value" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Account Name" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" name="accountHolderName" [(ngModel)]="bankAccount.accountHolderName" #accountHolderName="ngModel" required>
-                        <p *ngIf="accountHolderName.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="col-md-2 control-label">{{"Account Number" | translate}}</label>
-                    <div class="col-md-4">
-                        <input type="text" class="form-control" name="accountNumber" [(ngModel)]="bankAccount.accountNumber" #accountNumber="ngModel" required>
-                        <p *ngIf="accountNumber.errors?.required" class="text-danger text-right xmedium">{{"Required" | translate}}</p>
-                    </div>
-                </div>
-                <div class="form-group" *ngIf="env.isBankPassbookEnabled">
-                    <label class="col-md-2 control-label">{{"Bank Passbook Photo" | translate}}</label>
-                    <div class="col-md-3">
-                        <p class="text-left">{{bankAccount.bankPassbookImageName}}</p>
-                        <input type="file" (change)="uploadImage($event, bankPassbookImage)" accept=".jpg,.jpeg,.png,.gif,.bmp">
-                        <div *ngIf="bankPassbookImage?.imageEncodedData" >
-                            <img src="{{bankPassbookImage.imageEncodedData}}" class="certificate-image">
-                        </div>
-                    </div>
-                </div>
-                <div class="form-group">
-                    <div class="col-md-6 control-label">
-                        <button class="btn btn-default" type="button" [routerLink]="[accountTabPath.bankAccount]">{{"Cancel" | translate}}</button>
-                        <button class="btn btn-primary ml5" type="submit" [disabled]="!selectedBank.value || branchName.errors || accountHolderName.errors || accountNumber.errors || (isOtherBank && bankName.errors) || !selectedCurrency.value || zipCode.errors || address.errors">{{"Update" | translate}}</button>
-                    </div>
-                </div>
-            </form>
-        </div>
+            </div>
+        </form>
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>

@@ -681,6 +681,22 @@ div.pre-wrapped {
   display: flex;
 }
 
+.justify-content-center {
+  justify-content: center;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.justify-content-start {
+  justify-content: flex-start;
+}
+
 .calendar.left {
   float: none;
 }
