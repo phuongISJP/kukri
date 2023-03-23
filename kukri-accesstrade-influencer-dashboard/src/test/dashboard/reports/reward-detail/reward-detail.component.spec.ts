@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Params, Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import {
     ConversionReport,
     CountryService,
@@ -66,7 +66,7 @@ describe( "RewardDetailComponent", () => {
         const expectedZonedId: string = 'Asia/Kuala_Lumpur';
 
         spyOn( mockCountryService, 'getCountryCode' ).and.returnValue( expectedCountryCode );
-        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( Observable.of( expectedZonedId ) );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( of( expectedZonedId ) );
         spyOn( underTest, 'loadRewardDetail' ).and.stub();
 
         // when
@@ -87,7 +87,7 @@ describe( "RewardDetailComponent", () => {
 
         spyOn( underTest, 'getParameter' ).and.returnValue( param );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( throwError( new Error( 'error' ) ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'navigatePageNotFound' ).and.stub();
@@ -114,7 +114,7 @@ describe( "RewardDetailComponent", () => {
 
         spyOn( underTest, 'getParameter' ).and.returnValue( param );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
-        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( Observable.of( expectedRewardDetail ) );
+        spyOn( mockReportService, 'getRewardDetail' ).and.returnValue( of( expectedRewardDetail ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 

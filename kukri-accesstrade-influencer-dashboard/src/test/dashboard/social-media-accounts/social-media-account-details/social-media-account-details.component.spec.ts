@@ -1,8 +1,8 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { ActivatedRoute, Params, Router } from "@angular/router";
+import { ActivatedRoute, Params, Router } from "@angular/router";from
 import { LocalizationService, SiteService } from 'src/app/shared/services';
 import { ItemGroup, Site } from 'src/app/shared/models';
-import { Observable } from 'rxjs';
+import { Observable, of, from } from 'rxjs';
 import { SocialMediaAccountDetailsComponent } from 'src/app/dashboard/social-media-accounts';
 
 class MockRouter {
@@ -34,8 +34,8 @@ describe('SocialMediaAccountDetailsComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from([{ 'accountId': 1 }]),
-            'queryParams': Observable.from([{}])
+            'params': from([{ 'accountId': 1 }]),
+            'queryParams': from([{}])
         };
 
         mockRouter = {
@@ -70,8 +70,8 @@ describe('SocialMediaAccountDetailsComponent', () => {
         let site2: Site = new Site(1, "siteName", "siteUrl", "siteStatus", "siteType", categories,
             "siteDecription", "siteTraffic", "siteLeadGeneration", "FACEBOOK", "LEVEL1");
         const sites = [ site2, site1 ];
-        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site1 ) );
-        spyOn( mockSiteService, 'listSites' ).and.returnValue(  Observable.of( sites ));
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( of( site1 ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue(  of( sites ));
 
         // when
         underTest.findSite();
@@ -89,8 +89,8 @@ describe('SocialMediaAccountDetailsComponent', () => {
         let site1: Site = new Site(1, "siteName", "siteUrl", "siteStatus", "siteType", categories,
             "siteDecription", "siteTraffic", "siteLeadGeneration", "FACEBOOK", "LEVEL1");
         const sites = [ site1 ];
-        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site1 ) );
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( of( site1 ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( of( sites ) );
 
         // when
         underTest.findSite();
@@ -135,7 +135,7 @@ describe('SocialMediaAccountDetailsComponent', () => {
     it( 'Method confirmDeleateAccount SHOULD redirect to social media accounts page WHEN isDeletionConfirmed and deleteSite successfully', () => {
         // given
         const isDeletionConfirmed = true;
-        spyOn( mockSiteService, 'deleteSite' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockSiteService, 'deleteSite' ).and.returnValue( of( true ) );
 
         // when
         underTest.confirmDeleateAccount(isDeletionConfirmed);

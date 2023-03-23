@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable, of, from } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import { SearchComponent } from '../../../app/dashboard/search/search.component';
@@ -25,16 +25,16 @@ class MockLocalStorageService {
 
 class MockProductService {
     findProductSummaries( siteId: string, pageSize: number, startIndex: number, nameKeyword: string, brand: string, campaignCategoryType: string ): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     };
     countProductCreative(includeProduct: boolean, includeCreative: boolean, siteId: string, keyword: string, brand: string, categories: string, campaignCategoryType: string, minPrice: number, maxPrice: number ): Observable<any> {
-        return Observable.of( null );
+        return of( null );
     };
 };
 
 class MockCreativeService {
     findCreatives(keyword: string, brand: string, campaignCategoryType: string, size: number) : Observable<any> {
-        return Observable.of( null );
+        return of( null );
     };
 };
 
@@ -79,7 +79,7 @@ describe( 'SearchComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam, 'sortBy': sortByParam, 'sortType': sortTypeParam }] )
+            'queryParams': from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam, 'sortBy': sortByParam, 'sortType': sortTypeParam }] )
         };
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -203,7 +203,7 @@ describe( 'SearchComponent', () => {
         const productSummary2: ProductSummary = new ProductSummary();
         const productSummary3: ProductSummary = new ProductSummary();
         const expectedProductSummarys = [productSummary1, productSummary2, productSummary3];
-        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( of( expectedProductSummarys ) );
 
         // when
         underTest.getProductSummaries();
@@ -218,7 +218,7 @@ describe( 'SearchComponent', () => {
         // given
         underTest.isShowProduct = true;
         const productSummary = [];
-        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( productSummary ) );
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( of( productSummary ) );
         const expected = [];
 
         // when
@@ -285,8 +285,8 @@ describe( 'SearchComponent', () => {
         const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
         spyOn( underTest, 'showLoader').and.stub();
         spyOn( underTest, 'hideLoader').and.stub();
-        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
-        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( of( expectedProductSummarys ) );
+        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub();
         spyOn( underTest, 'changeDefaultSortBy').and.stub();
 
@@ -313,8 +313,8 @@ describe( 'SearchComponent', () => {
         const expectedCreatives = [];
         spyOn( underTest, 'showLoader').and.stub();
         spyOn( underTest, 'hideLoader').and.stub();
-        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
-        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( of( expectedProductSummarys ) );
+        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub();
         spyOn( underTest, 'changeDefaultSortBy').and.stub();
 
@@ -344,8 +344,8 @@ describe( 'SearchComponent', () => {
         creativeSummary2.creatives = [creativeDetails3, creativeDetails4];
         const expectedCreativeSummarys = [creativeSummary1, creativeSummary2];
         const expectedCreatives = [creativeDetails1, creativeDetails2, creativeDetails3, creativeDetails4];
-        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( Observable.of( expectedProductSummarys ) );
-        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( Observable.of( expectedCreativeSummarys ) );
+        spyOn( mockProductService, 'findProductSummaries' ).and.returnValue( of( expectedProductSummarys ) );
+        spyOn( mockCreativeService, 'findCreatives' ).and.returnValue( of( expectedCreativeSummarys ) );
         spyOn( underTest, 'initScript').and.stub();
         spyOn( underTest, 'showLoader').and.stub();
         spyOn( underTest, 'hideLoader').and.stub();

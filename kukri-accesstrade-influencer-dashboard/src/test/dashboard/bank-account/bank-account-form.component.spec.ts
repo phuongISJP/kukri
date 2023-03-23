@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable} from 'rxjs';
+import { Observable, of} from 'rxjs';
 import {
     BankAccountService,
     BankAccount,
@@ -46,8 +46,8 @@ describe('BankAccountFormComponent', () => {
         // given
         const expectedBankAccount = initBankAccount();
         const expectedListBank = initBankSelector();
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
-        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( expectedListBank ) );
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( of( expectedBankAccount ) );
+        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( of( expectedListBank ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -65,8 +65,8 @@ describe('BankAccountFormComponent', () => {
         const expectBankSelector = initBankSelector();
         const expectedBank = new Item<string>(expectedBankAccount.bankName,expectedBankAccount.bankId+'');
         const expectedBankAccountType = new Item<string>('SAVINGS', '2');
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
-        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( Observable.of( expectBankSelector ) );
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( of( expectedBankAccount ) );
+        spyOn( mockBankAccountService, 'listBank' ).and.returnValue( of( expectBankSelector ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
 
@@ -108,7 +108,7 @@ describe('BankAccountFormComponent', () => {
     it( 'Method update SHOULD navigate to bank account details page and hide loader WHEN update API is success', () => {
         // given
         const expectedBankAccount = initBankAccount();
-        spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();
@@ -124,7 +124,7 @@ describe('BankAccountFormComponent', () => {
     it( 'Method update SHOULD not navigate to bank account details page and hide loader WHEN update API is not success', () => {
         // given
         const expectedBankAccount = initBankAccount();
-        spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( Observable.of( false ) );
+        spyOn( mockBankAccountService, 'updateBankAccount' ).and.returnValue( of( false ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockRouter, 'navigate' ).and.stub();

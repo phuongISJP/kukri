@@ -2,7 +2,7 @@ import { TestBed, inject } from '@angular/core/testing';
 import { Router } from "@angular/router";
 import { PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { Item, ItemGroup, Site } from 'src/app/shared/models';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { CommonComponent } from 'src/app/dashboard/social-media-accounts/common/common.component';
 import { socialMediaType } from 'src/app/shared/constants';
 import { Location } from '@angular/common';
@@ -67,9 +67,9 @@ describe('CommonComponent', () => {
         underTest.isNew = true;
         underTest.isOnboardingQuestion = true
         setUpData();
-        spyOn(mockSiteService, 'upsertSite').and.returnValue(Observable.of(site));
+        spyOn(mockSiteService, 'upsertSite').and.returnValue(of(site));
         spyOn(mockRouter, 'navigate').and.stub();
-        spyOn(mockPublisherAccountService, 'updateQuestionProcess').and.returnValue(Observable.of(true));
+        spyOn(mockPublisherAccountService, 'updateQuestionProcess').and.returnValue(of(true));
 
         // when
         underTest.submitSocialMediaAccountForm();
@@ -89,7 +89,7 @@ describe('CommonComponent', () => {
         underTest.site = site;
         underTest.isNew = true;
         setUpData();
-        spyOn(mockSiteService, 'upsertSite').and.returnValue(Observable.of(site));
+        spyOn(mockSiteService, 'upsertSite').and.returnValue(of(site));
         spyOn(mockLocation, 'back').and.stub();
 
         // when
@@ -108,7 +108,7 @@ describe('CommonComponent', () => {
         const site: Site = new Site();
         underTest.site = site;
         setUpData();
-        spyOn(mockSiteService, 'upsertSite').and.returnValue(Observable.of(site));
+        spyOn(mockSiteService, 'upsertSite').and.returnValue(of(site));
         spyOn(mockRouter, 'navigate').and.stub();
 
         // when
@@ -126,7 +126,7 @@ describe('CommonComponent', () => {
         underTest.site = site;
         underTest.isNew = false;
         setUpData();
-        spyOn(mockSiteService, 'upsertSite').and.returnValue(Observable.of(site));
+        spyOn(mockSiteService, 'upsertSite').and.returnValue(of(site));
         spyOn(mockRouter, 'navigate').and.stub();
 
         // when

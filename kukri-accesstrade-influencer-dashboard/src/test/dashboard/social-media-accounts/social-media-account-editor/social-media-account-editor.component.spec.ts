@@ -3,7 +3,7 @@ import { Location } from '@angular/common';
 import { ActivatedRoute, Params, Router } from "@angular/router";
 import { CategoryService, PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { Item, ItemGroup, Site } from 'src/app/shared/models';
-import { Observable } from 'rxjs';
+import { Observable, of, from } from 'rxjs';
 import { SocialMediaAccountEditorComponent } from 'src/app/dashboard/social-media-accounts';
 
 class MockActivatedRoute {
@@ -47,8 +47,8 @@ describe('SocialMediaAccountEditorComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from([{ 'accountId': 1 }]),
-            'queryParams': Observable.from([{}])
+            'params': from([{ 'accountId': 1 }]),
+            'queryParams': from([{}])
         };
 
         mockRouter = {
@@ -111,8 +111,8 @@ describe('SocialMediaAccountEditorComponent', () => {
         site.traffic = "PAID_SEARCH";
         site.leadGeneration = "CASHBACK";
         site.categories = categories;
-        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( Observable.of( categories ) );
-        spyOn( mockSiteService, 'getSite' ).and.returnValue( Observable.of( site ) );
+        spyOn( mockCategoryService, 'getCategories' ).and.returnValue( of( categories ) );
+        spyOn( mockSiteService, 'getSite' ).and.returnValue( of( site ) );
 
         // when
         underTest.initSiteData();

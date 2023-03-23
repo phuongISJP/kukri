@@ -2,14 +2,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
 import { SignInComponent } from '../../app/sign-in/sign-in.component';
 import { Router, ActivatedRoute, Params } from '@angular/router';
-import { AuthService, SocialUser, GoogleLoginProvider } from 'angularx-social-login';
+import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
 import {
     socialNetworkType,
     InfluencerUser,
     AuthService as AccessTradeAuthService,
     JwtService,
-    SiteService,
-    Site,
     countryCodes,
     localStorageName,
     CryptoService,
@@ -18,8 +16,7 @@ import {
     LocalizationService,
     LocalStorageService
 } from '../../app/shared';
-import { Observable, of } from 'rxjs';
-import { async } from 'rxjs/internal/scheduler/async';
+import { Observable, of, throwError } from 'rxjs';
 
 export class MockRouter {
     navigate(...params : any): void { }
@@ -27,9 +24,6 @@ export class MockRouter {
 
 class MockAuthService {
     authState: Observable<SocialUser> = null;
-    signIn( providerId: string ): Promise<SocialUser> {
-        return new Promise(() => { } );
-    }
     signOut(): any {
         return null;
     }
@@ -124,7 +118,7 @@ describe( 'SignInComponent Test', () => {
         };
         TestBed.configureTestingModule( {
             providers: [
-                { provide: AuthService, useValue: mockAuthService },
+                { provide: SocialAuthService, useValue: mockAuthService },
                 { provide: AccessTradeAuthService, useValue: mockAccessTradeAuthService },
                 { provide: JwtService, useValue: mockJwtService },
                 { provide: Router, useValue: mockRouter },
@@ -137,15 +131,15 @@ describe( 'SignInComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [AuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService, LocalStorageService],
-        ( authService: AuthService, accessTradeAuthService: AccessTradeAuthService,
+    beforeEach( inject( [SocialAuthService, AccessTradeAuthService, JwtService, Router, ActivatedRoute, CryptoService, CountryService, LocalizationService, LocalStorageService],
+        ( authService: SocialAuthService, accessTradeAuthService: AccessTradeAuthService,
             jwtService: JwtService, router: Router, route: ActivatedRoute, cryptoService: CryptoService, countryService: CountryService, dialog: MatDialog, localizationService: LocalizationService, localStorageService: LocalStorageService ) => {
             underTest = new SignInComponent( authService, accessTradeAuthService, jwtService, router, route, cryptoService, countryService, dialog, localizationService, localStorageService );
         } ) );
 
     it( 'Method ngOnInit SHOULD call signOut method WHEN called', () => {
         // given
-        const activeCountriesObservable: Observable<Country[]> = Observable.of( activeCountries );
+        const activeCountriesObservable: Observable<Country[]> = of( activeCountries );
         spyOn( underTest, 'signOut' ).and.stub();
         spyOn( mockCountryService, 'getActiveCountriesForInfluencer' ).and.returnValue( activeCountriesObservable );
         spyOn( underTest, 'setCountryCodeByParameter' ).and.stub();
@@ -167,21 +161,21 @@ describe( 'SignInComponent Test', () => {
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve( socialUser ) );
+        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
-        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.of( '' ) );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( of( '' ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'completeSignInAction' ).and.stub();
         spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
-        underTest.signIn();
+        underTest.signIn(socialUser);
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith( GoogleLoginProvider.PROVIDER_ID );
+        expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( underTest.socialUser ).toEqual( socialUser );
         expect( underTest.isLoggedIn ).toBeTruthy();
         expect( underTest.photoUrl ).toEqual( photoUrl );
@@ -193,30 +187,24 @@ describe( 'SignInComponent Test', () => {
 
     it( 'Method signIn SHOULD not call sign in WHEN google singIn failed', fakeAsync(() => {
         // given
-        underTest.socialUser = null;
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.reject("failed") );
         spyOn( underTest, 'createUser' ).and.stub();
         spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
-        underTest.signIn();
+        underTest.signIn(null);
 
         // then
         tick();
-        expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith( GoogleLoginProvider.PROVIDER_ID );
+        expect( underTest.showLoader ).not.toHaveBeenCalled();
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( mockAccessTradeAuthService.authenticateOauth ).not.toHaveBeenCalled();
         expect( mockJwtService.loadAuthInfo ).not.toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
         expect( mockRouter.navigate ).not.toHaveBeenCalledWith( ['/dashboard'] );
-        expect( underTest.redirectWithQueryParams ).toHaveBeenCalled();
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     } ) );
 
@@ -226,21 +214,19 @@ describe( 'SignInComponent Test', () => {
         const influencerUser = new InfluencerUser();
         const correlationId = 'correlationId';
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signIn' ).and.returnValue( Promise.resolve( socialUser ) );
         spyOn( underTest, 'createUser' ).and.returnValue( influencerUser );
-        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockAccessTradeAuthService, 'authenticateOauth' ).and.returnValue( throwError( new Error( 'error' ) ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'getCorrelationId' ).and.returnValue( correlationId );
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
 
         // when
-        underTest.signIn();
+        underTest.signIn(socialUser);
 
         // then
         tick();
         expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( mockAuthService.signIn ).toHaveBeenCalledWith( GoogleLoginProvider.PROVIDER_ID );
         expect( underTest.socialUser ).toEqual( null );
         expect( underTest.isLoggedIn ).toBeFalsy();
         expect( underTest.photoUrl ).toEqual( defaultPhotoUrl );
@@ -251,33 +237,12 @@ describe( 'SignInComponent Test', () => {
         expect( underTest.saveSingleSignOn ).not.toHaveBeenCalled();
     }) );
 
-    it( 'Method signOut SHOULD remove user and not call social network sign-out method WHEN social network user is not sign-in', () => {
+    it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN called', () => {
         // given
-        mockAuthService.authState = Observable.of( null );
         spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signOut' ).and.stub();
-        spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
-        spyOn( underTest, 'hideLoader' ).and.stub();
-
-        // when
-        underTest.signOut();
-
-        // then
-        expect( underTest.isLoggedIn ).toBeFalsy();
-        expect( underTest.socialUser ).toEqual( new SocialUser );
-        expect( mockAuthService.signOut ).not.toHaveBeenCalled();
-        expect( mockAccessTradeAuthService.signOut ).toHaveBeenCalled();
-        expect( underTest.showLoader ).toHaveBeenCalled();
-        expect( underTest.hideLoader ).toHaveBeenCalled();
-    } );
-
-    it( 'Method signOut SHOULD remove user and call social network sign-out method WHEN social network user is sign-in', () => {
-        // given
-        mockAuthService.authState = Observable.of( new SocialUser );
-        spyOn( underTest, 'showLoader' ).and.stub();
-        spyOn( mockAuthService, 'signOut' ).and.callFake(function (): { then: (callback: any) => any; } {
+        spyOn( mockAuthService, 'signOut' ).and.callFake(function (): { finally: (callback: any) => any; } {
             return ({
-                then: callback => callback()
+                finally: callback => callback()
             });
         } );
         spyOn( mockAccessTradeAuthService, 'signOut' ).and.stub();
@@ -458,7 +423,7 @@ describe( 'SignInComponent Test', () => {
         const countryCodeParameter = 'SG';
         underTest.countries = activeCountries;
         underTest.selectedCountry.code = '';
-        mockActivatedRoute.queryParams = Observable.of( { country: countryCodeParameter } );
+        mockActivatedRoute.queryParams = of( { country: countryCodeParameter } );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
         spyOn( underTest, 'setLanguageByCountryCode' ).and.stub();
 

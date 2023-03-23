@@ -1,5 +1,5 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import {
     Site,
     SiteService,
@@ -32,7 +32,7 @@ describe( 'SocialMediaSelectorComponent', () => {
         // given
         const expectedSites = [ new Site() ];
         spyOn( underTest, 'setSite' ).and.stub();
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( expectedSites ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( of( expectedSites ) );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( '10' );
 
         // when
@@ -48,7 +48,7 @@ describe( 'SocialMediaSelectorComponent', () => {
         // given
         const expectedSites = [ new Site() ];
         spyOn( underTest, 'setSite' ).and.stub();
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( expectedSites ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( of( expectedSites ) );
         underTest.defaultSiteId = '15';
 
         // when

@@ -4,7 +4,7 @@ import { SocialMediaAccountInfoComponent } from 'src/app/dashboard/social-media-
 import { PublisherAccountService, SiteService } from 'src/app/shared/services';
 import { Site } from 'src/app/shared/models';
 import { socialMediaType } from 'src/app/shared/constants';
-import { Observable } from 'rxjs-compat/Observable';
+import { Observable, of } from 'rxjs';
 import { Location } from '@angular/common';
 
 class MockRouter {
@@ -62,7 +62,7 @@ describe('SocialMediaAccountInfoComponent', () => {
         let site3: Site = createSite(12, "test3", "url3", socialMediaType.other);
         let site4: Site = createSite(68392, "test4", "url4", socialMediaType.youtube);
         const sites = [site1, site2, site3, site4];
-        spyOn( mockSiteService, 'listSites' ).and.returnValue( Observable.of( sites ) );
+        spyOn( mockSiteService, 'listSites' ).and.returnValue( of( sites ) );
         spyOn( mockSiteService, 'setCurrentSiteId' ).and.stub();
 
         // when

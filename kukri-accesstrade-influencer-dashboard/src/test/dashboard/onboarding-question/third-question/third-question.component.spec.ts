@@ -1,5 +1,5 @@
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { Router } from '@angular/router';
 import {
     ThirdQuestionComponent,
@@ -54,8 +54,8 @@ describe( 'ThirdQuestionComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'getAccountInfo' ).and.stub();
-        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( of( true ) );
+        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( of( true ) );
 
         // when 
         underTest.update();
@@ -71,8 +71,8 @@ describe( 'ThirdQuestionComponent', () => {
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'getAccountInfo' ).and.stub();
-        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( Observable.of( true ) );
-        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockPublisherAccountService, 'updateAccountInformation' ).and.returnValue( of( true ) );
+        spyOn( mockPublisherAccountService, 'updateQuestionProcess' ).and.returnValue( throwError( new Error( 'error' ) ) );
 
         // when 
         underTest.update();

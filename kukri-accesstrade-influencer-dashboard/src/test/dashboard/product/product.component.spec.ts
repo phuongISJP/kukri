@@ -1,5 +1,5 @@
 import { TestBed, inject, fakeAsync, tick } from '@angular/core/testing';
-import { Observable } from 'rxjs';
+import { Observable, of, from, throwError } from 'rxjs';
 import { ActivatedRoute, Router, Params } from '@angular/router';
 import { Location } from '@angular/common';
 import {
@@ -71,7 +71,7 @@ describe( 'ProductComponent', () => {
     const mockFileService = new MockFileService();
     beforeEach(() => {
         mockActivatedRoute = {
-            'params': Observable.from( [{ 'productId': '1' }] )
+            'params': from( [{ 'productId': '1' }] )
         };
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),
@@ -146,7 +146,7 @@ describe( 'ProductComponent', () => {
         // given
         const productDetails = initProductDetails();
         underTest.productDetails = productDetails;
-        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( Observable.of( true ) );
+        spyOn( mockCampaignService, 'applyCampaigns' ).and.returnValue( of( true ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( window, 'open' );
@@ -193,7 +193,7 @@ describe( 'ProductComponent', () => {
         // given
         underTest.productDetails = initProductDetails();
         const expectedUrl: string = underTest.productDetails.landingUrl;
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of(expectedUrl) );
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( of(expectedUrl) );
         spyOn( underTest, 'share' ).and.stub();
         spyOn( underTest, 'isCreative' ).and.returnValue( true );
 
@@ -321,11 +321,11 @@ describe( 'ProductComponent', () => {
         const expectedProductDetails = initProductDetails();
         expectedProductDetails.isAffiliated = true;
         const expectedCampaign = initCampaignDetails();
-        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( of( expectedProductDetails ) );
         spyOn( underTest, 'isECommerce' ).and.stub();
         spyOn( underTest, 'setShortedUrl' ).and.stub();
         spyOn( underTest, 'applyCampaign' ).and.stub();
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( expectedCampaign ) );
         
         // when
         underTest.findProducts('10');
@@ -343,11 +343,11 @@ describe( 'ProductComponent', () => {
         const expectedProductDetails = initProductDetails();
         const expectedCampaign = initCampaignDetails();
         expectedCampaign.selfConversion = selfConversion.NG;
-        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( Observable.of( expectedProductDetails ) );
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue( of( expectedProductDetails ) );
         spyOn( underTest, 'isECommerce' ).and.stub();
         spyOn( underTest, 'applyCampaign' ).and.stub();
         spyOn( underTest, 'setShortedUrl' ).and.stub();
-        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( Observable.of( expectedCampaign ) );
+        spyOn( mockCampaignService, 'getCampaignDetails' ).and.returnValue( of( expectedCampaign ) );
         
         // when
         underTest.findProducts('10');
@@ -361,7 +361,7 @@ describe( 'ProductComponent', () => {
 
     it( 'Method findProducts SHOULD call navigatePageNotFound WHEN exception occurred', () => {
         // given
-        spyOn( mockProductService, 'findProductDetails' ).and.returnValue(  Observable.throw( new Error( 'error' ) ) );
+        spyOn( mockProductService, 'findProductDetails' ).and.returnValue(  throwError( new Error( 'error' ) ) );
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
         spyOn( underTest, 'navigatePageNotFound' ).and.stub();
@@ -379,7 +379,7 @@ describe( 'ProductComponent', () => {
         // given
         underTest.productDetails = initProductDetails();
         const expectedShortedUrl = "shortedUrl";
-        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( Observable.of( expectedShortedUrl ) );
+        spyOn( mockShorterUrlService, 'findShorterUrl' ).and.returnValue( of( expectedShortedUrl ) );
         spyOn( underTest, 'hideLoader' ).and.stub();
         
         // when
