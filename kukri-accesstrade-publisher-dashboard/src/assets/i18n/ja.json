@@ -184,6 +184,9 @@
   "Update": "更新",
   "Bank Passbook Photo": "通帳の画像",
   "Identity Card Photo": "Identity Cardの写真",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "パスワード変更",

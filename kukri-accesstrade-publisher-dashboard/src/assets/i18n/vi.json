@@ -184,6 +184,9 @@
   "Update": "Cập nhật",
   "Bank Passbook Photo": "Ảnh sổ ngân hàng",
   "Identity Card Photo": "Ảnh thẻ ID",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Thay đổi mật khẩu",

@@ -3,7 +3,7 @@
         <div class="panel-body">
             <div *ngIf="isFailed"
                  class="alert alert-danger">{{"Failed to update the account." | translate}} {{"Please try again." | translate}}</div>
-            <form (ngSubmit)="individualSubmit()" class="form-horizontal ng-pristine ng-valid">
+            <form (ngSubmit)="individualSubmit()" class="form-horizontal ng-pristine ng-valid" #individualForm="ngForm">
                 <div class="row update-account-details">
                     <div class="column-1 col-sm-3" *ngIf="env.isIdCardEnabled">
                         <div class="form-group">
@@ -91,8 +91,8 @@
                 </div>
                 <div class="row-item row">
                     <div class="form-group col-sm-12 control-label">
-                        <button type="button" class="btn btn-default ml5"
-                                [routerLink]="[accountTabPath.profile]">{{"Cancel" | translate}}</button>
+                        <button type="button" class="btn btn-default mr10"
+                                (click)="handleCancelUpdate()">{{"Cancel" | translate}}</button>
                         <button type="submit" class="btn btn-primary">{{"Update" | translate}}</button>
                     </div>
                 </div>
@@ -257,8 +257,8 @@
                         </div>
                         <div class="row-item row">
                             <div class="form-group col-sm-12 control-label">
-                                <button type="button" class="btn btn-default ml5"
-                                        [routerLink]="['/dashboard/account-settings/publisher-account/show']">{{"Cancel" | translate}}</button>
+                                <button type="button" class="btn btn-default mr10"
+                                        (click)="handleCompanyCancelUpdate()">{{"Cancel" | translate}}</button>
                                 <button type="submit" class="btn btn-primary"
                                         [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
                             </div>
@@ -270,3 +270,4 @@
     </div>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
+<at-popup [popupConfiguration]="cancelPopupConfiguration" (confirmPopup)="confirmCancel($event)" [isVisible]="isShowCancelConfirmationPopup"></at-popup>
