@@ -1,8 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BaseComponent } from '../../shared/components/base.component';
-import { localStorageName, socialNetworkType, defaultLanguageByCountryCode} from '../../shared/constants';
-import { InfluencerUser } from '../../shared/models';
+import { localStorageName, defaultLanguageByCountryCode} from '../../shared/constants';
 import {
     AuthService as AccessTradeAuthService,
     CryptoService,

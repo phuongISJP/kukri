@@ -23,7 +23,8 @@
     ],
     "paths": {
       "tslib": ["node_modules/tslib"]
-    }
+    },
+    "skipLibCheck": true
   },
   "angularCompilerOptions": {
     "fullTemplateTypeCheck": true,

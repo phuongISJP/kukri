@@ -106,9 +106,9 @@ describe('AccountInfoComponent', () => {
         const ssoToken = 'token';
         const decryptedToken = 'email:authorization:false';
         const newGeneratedToken = 'newGeneratedToken';
-        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( Observable.of( expectedAccount ) );
-        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( Observable.of( expectedBankAccount ) );
-        spyOn( mockPublisherAccountService, 'getSsoToken' ).and.returnValue( Observable.of( ssoToken ) );
+        spyOn( mockPublisherAccountService, 'getAccount' ).and.returnValue( of( expectedAccount ) );
+        spyOn( mockBankAccountService, 'getBankAccount' ).and.returnValue( of( expectedBankAccount ) );
+        spyOn( mockPublisherAccountService, 'getSsoToken' ).and.returnValue( of( ssoToken ) );
         spyOn( underTest, 'generateSuperLoginLinks' ).and.stub();
         spyOn( underTest, 'showLoader' ).and.stub();
         spyOn( underTest, 'hideLoader' ).and.stub();
@@ -138,8 +138,8 @@ describe('AccountInfoComponent', () => {
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
         const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&country=sg`;
-        spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
-        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( 'SG' ) );
+        spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( of( expectedAes256Secret ) );
+        spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( of( 'SG' ) );
         spyOn( underTest, 'getSuperPointPageLink' ).and.returnValue( 'https://superpoint.accesstrade.global/autologin.php?secret=' );
 
         // when

@@ -2,13 +2,13 @@ import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 
-import { AuthServiceConfig, SocialLoginModule, } from 'angularx-social-login';
 import { CarouselModule } from 'ngx-owl-carousel-o';
 
 import { AccesstradeComponent } from './accesstrade.component';
 import { AlertModule, BaseModule } from '../../shared/modules';
 import { provideConfig } from '../../shared/constants';
 import { FormsModule } from '@angular/forms';
+import { SocialLoginModule } from '@abacritt/angularx-social-login';
 
 @NgModule( {
     imports: [
@@ -17,12 +17,13 @@ import { FormsModule } from '@angular/forms';
         CarouselModule,
         NgbModule,
         RouterModule,
-        AlertModule
+        AlertModule,
+        SocialLoginModule
     ],
     providers: [
         {
-            provide: AuthServiceConfig,
-            useFactory: provideConfig
+            provide: 'SocialAuthServiceConfig',
+            useValue: provideConfig()
         }
     ],
     declarations: [ AccesstradeComponent ],

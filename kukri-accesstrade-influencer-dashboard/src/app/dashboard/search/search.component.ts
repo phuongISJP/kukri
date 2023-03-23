@@ -7,7 +7,7 @@ import { ProductSummary } from '../../shared/models/product-result';
 import { CampaignService, CreativeService, LocalStorageService, ProductService, SiteService, CacheService } from '../../shared/services';
 import { localStorageName, mainCategoryType, MAIN_CATEGORY_TYPES, sortBys, cacheName } from '../../shared/constants';
 import { initialize as initializeScript } from './search-initial-script';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 import { BaseComponent } from "src/app/shared";
 import { CreativeSummary, CreativeDetails, ProductSort } from '../../shared/models';
 import { ScrollCacheData } from 'src/app/shared/models/cache/scroll-cache-data.model';

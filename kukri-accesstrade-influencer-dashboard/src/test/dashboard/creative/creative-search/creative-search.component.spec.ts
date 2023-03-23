@@ -91,7 +91,7 @@ describe( 'CreativeSearchComponent', () => {
     it( 'Method getInPageLink SHOULD set inPage link WHEN called', () => {
         // given
         const expectedAes256Secret = 'elaPvlF8F5UGvsg+xeJXX3WTrOmJ+IZYwwg0rg8fePN8KgkyBSUnG90/dRHat7IckJnD1Uk+uYppgIW/3ZmrTflUT/+W3OpkiMJ5EorK418=';
-        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(Observable.of(expectedAes256Secret));
+        spyOn(mockPublisherAccountService, 'generateSingleSignOnKey').and.returnValue(of(expectedAes256Secret));
         const expectedInPageLink = initInPageLink(expectedAes256Secret);
 
         // when

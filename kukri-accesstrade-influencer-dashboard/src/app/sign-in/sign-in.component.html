@@ -45,14 +45,9 @@
                                         messages="{{'The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.' | translate}}"></alert>
                                 </ng-container>
                                 <div class="login-button">
-                                    <button type="button" (click)="signIn()"
-                                            *ngIf="!isLoggedIn"
-                                            class="btn btn-block btn-social btn-lg btn-sign-in">
-                                        <div class="child-btn-container">
-                                            <img src="assets/images/google-icon.svg" class="img-logo" alt="">
-                                            <span>{{'Sign in with' | translate}} Google</span>
-                                        </div>
-                                    </button>
+                                    <asl-google-signin-button size="large" type="standard"
+                                            width="330" shape="pill"
+                                            class="btn btn-block btn-social btn-lg btn-sign-in"></asl-google-signin-button>
                                     <button type="button" (click)="signInWithAccesstrade()"
                                             *ngIf="!isLoggedIn"
                                             class="btn btn-block btn-social btn-lg btn-sign-in">

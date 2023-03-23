@@ -1,6 +1,5 @@
 import { Location } from "@angular/common";
-import { Observable } from "rxjs/Rx";
-import { of } from "rxjs/index";
+import { Observable, of, throwError } from "rxjs";
 import { inject, TestBed } from '@angular/core/testing';
 import {
     Campaign,
@@ -70,7 +69,7 @@ class MockLocation {
 
 describe( 'ReferralCampaignComponent', () => {
     let underTest: ReferralCampaignComponent;
-    const threwError = Observable.throwError( "error occurred" );
+    const threwError = throwError( "error occurred" );
     const mockSiteService: MockSiteService = new MockSiteService();
     const mockPublisherAccountService: MockPublisherAccountService = new MockPublisherAccountService();
     const mockCountryService: MockCountryService = new MockCountryService();
@@ -167,7 +166,7 @@ describe( 'ReferralCampaignComponent', () => {
     it( "Method initializeReferralCampaign SHOULD not call generateAffiliation WHEN findReferralCampaignId throws and error", () => {
         // given
         spyOn( underTest, 'generateAffiliation' ).and.stub();
-        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValues( Observable.throwError( "error occurred" ) );
+        spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValues( throwError( "error occurred" ) );
 
         // when
         underTest.initializeReferralCampaign();
