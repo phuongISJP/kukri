@@ -20,7 +20,7 @@ import {Router} from '@angular/router';
 import {
     localStorageName, notificationStyle, notificationType
 } from '../../shared/constants';
-import {forkJoin} from 'rxjs/observable/forkJoin';
+import {forkJoin} from 'rxjs';
 import {initialize as initializeScript} from './home-initial-script';
 import {env} from 'src/environments/environment';
 import { MatDialog } from '@angular/material/dialog';

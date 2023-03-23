@@ -1,6 +1,6 @@
 import { TestBed, inject } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Observable, of } from 'rxjs';
+import { Observable, of, throwError } from 'rxjs';
 import { SingleSignOnComponent } from '../../../app/sign-in/single-sign-on/single-sign-on.component';
 import { localStorageName, socialNetworkType } from '../../../app/shared/constants';
 import { InfluencerUser } from '../../../app/shared/models';
@@ -121,7 +121,7 @@ describe( 'SingleSignOnComponent Test', () => {
         // given
         const decryptedToken="uid:secret:SG"
         const response = { acountId: 1, userUid: 'userUid' , secretKey: 'secretKey', countryCode: 'SG' };
-        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( Observable.of( response ) );
+        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( of( response ) );
         spyOn( underTest, 'saveCountryCode' ).and.stub();
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
@@ -144,7 +144,7 @@ describe( 'SingleSignOnComponent Test', () => {
         // given
         const decryptedToken="uid:secret:SG"
         spyOn( underTest, 'saveCountryCode' ).and.stub();
-        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( Observable.throw( new Error ) );
+        spyOn( mockAccessTradeAuthService, 'validateToken' ).and.returnValue( throwError( new Error ) );
         spyOn( mockJwtService, 'loadAuthInfo' ).and.stub();
         spyOn( underTest, 'saveSingleSignOn' ).and.stub();
         spyOn( underTest, 'redirectWithQueryParams' ).and.stub();

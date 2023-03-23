@@ -1,6 +1,6 @@
 import { DOCUMENT } from '@angular/common';
 import { TestBed, inject } from '@angular/core/testing';
-import { Observable, of } from 'rxjs';
+import { Observable, of, from } from 'rxjs';
 import { SortDropDownComponent, } from '../../../../app';
 import {ActivatedRoute, Router, Params } from '@angular/router';
 import { LocalStorageService } from '../../../../app/shared/services';
@@ -42,7 +42,7 @@ describe( 'SortDropDownComponent', () => {
 
     beforeEach(() => {
         mockActivatedRoute = {
-            'queryParams': Observable.from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam, 'sortBy': sortByParam, 'sortType': sortTypeParam }] )
+            'queryParams': from( [{ 'keyword': keywordParam, 'brand': brandParam, 'campaignCategoryType': campaignCategoryTypeParam, 'sortBy': sortByParam, 'sortType': sortTypeParam }] )
         };
         mockRouter = {
             navigate: jasmine.createSpy( 'navigate' ),

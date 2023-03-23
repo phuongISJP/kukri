@@ -1,6 +1,6 @@
 import { AfterViewInit, Component, ElementRef, Input, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { forkJoin } from 'rxjs-compat/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 import { CategoryService, Item, ItemGroup, PublisherAccountService, SiteService, SocialMediaAccountProgresses } from 'src/app/shared';
 import { CommonComponent } from '../common/common.component';
 import { Location } from '@angular/common';

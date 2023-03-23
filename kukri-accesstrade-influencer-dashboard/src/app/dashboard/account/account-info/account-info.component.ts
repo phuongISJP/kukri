@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { forkJoin } from 'rxjs/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 import { env } from 'src/environments/environment';
 import { BaseComponent } from '../../../shared/components';
 import { localStorageName } from '../../../shared/constants';
