@@ -90,9 +90,9 @@
             </div>
             <div class="row-item row">
                 <div class="form-group col-sm-12 d-flex justify-content-end control-label">
-                    <button type="button" class="btn col-xs-6 col-sm-2 btn-default mr10"
+                    <button type="button" class="btn col-xs-6 col-sm-1 btn-default mr10"
                             (click)="handleCancelUpdate()">{{"Cancel" | translate}}</button>
-                    <button type="submit" class="btn col-xs-6 col-sm-2 btn-primary">{{"Update" | translate}}</button>
+                    <button type="submit" class="btn col-xs-6 col-sm-1 btn-primary">{{"Update" | translate}}</button>
                 </div>
             </div>
         </form>
@@ -255,10 +255,10 @@
                         </div>
                     </div>
                     <div class="row-item row">
-                        <div class="form-group d-flex col-sm-12 control-label gap-5">
-                            <button type="button" class="btn col-xs-6 btn-default "
+                        <div class="form-group d-flex justify-content-end col-sm-12 control-label gap-5">
+                            <button type="button" class="btn col-xs-6 col-sm-1 mr10 btn-default "
                                     (click)="handleCompanyCancelUpdate()">{{"Cancel" | translate}}</button>
-                            <button type="submit" class="btn col-xs-6 btn-primary"
+                            <button type="submit" class="btn col-xs-6 col-sm-1 btn-primary"
                                     [disabled]="!corporateForm.form.valid">{{"Update" | translate}}</button>
                         </div>
                     </div>
