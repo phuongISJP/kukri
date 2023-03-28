@@ -1,0 +1,46 @@
+<div class="panel col-xs-12 rm-px">
+    <div class="d-flex align-center justify-content-between">
+        <div *ngIf="groupedCustomCreativesSize > 0"
+             class="custom-list-label">{{"Your Custom List" | translate}}</div>
+        <div class="col-xs-1 display-mobile-only mt5">
+            <a (click)="showHideSearchCondition()" class="icon-font24 ion"
+               [class.ion-search]="!isSearchingConditionExpanded"
+               [class.ion-android-close]="isSearchingConditionExpanded"></a>
+        </div>
+    </div>
+
+    <div *ngIf="isSearchingConditionExpanded">
+        <form role="form"
+              class="form-horizontal ng-pristine ng-valid col-md-12 col-xs-12">
+            <div class="row form-group">
+                <div class="col-md-12 col-xs-12 p0-xs rm-px">
+                    <div class="col-md-4 col-xs-12 p0-xs"></div>
+                    <div class="col-md-8 col-xs-12 p0-xs d-flex-item d-flex-item-xs">
+                        <div class="col-md-5 col-xs-12 mt-20-xs">
+                            <input type="text" name="keyword" [(ngModel)]="keyword"
+                                   placeholder="{{'Keyword' | translate}}"
+                                   class="rm-px ui-select-search form-control ng-untouched ng-pristine ng-valid">
+                        </div>
+                        <div class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs">
+                            <input daterangepicker name="dateRangePicker"
+                                   class="form-control rm-px"
+                                   [options]="dateRangePicker.options"
+                                   [ngModel]="dateRangePicker.range"
+                                   (selected)="onDateRangeSelected($event)"
+                                   (blur)="refreshPickerRangeValue()"
+                                   readonly="readonly"/>
+
+                        </div>
+                        <div class="mt20-xs col-md-2 col-xs-12 mt-20-xs">
+                            <button class="btn btn-block btn-success btn-generate btn-overflow ng-star-inserted ml5 rm-px rm-mx"
+                                    type="button"
+                                    (click)="search()">{{"Search" | translate}}</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <hr>
+</div>
