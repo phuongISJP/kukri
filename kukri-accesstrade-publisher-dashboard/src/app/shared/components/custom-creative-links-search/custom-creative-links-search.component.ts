@@ -61,7 +61,12 @@ export class CustomCreativeLinksSearchComponent extends DateBasedReportComponent
     }
 
     initConditions() {
-        const fromDate: string = this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd');
+        let fromDate: string;
+        if (this.conditions.fromDate) {
+            fromDate = this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd');
+        } else {
+            fromDate = this.momentService.getMoment();
+        }
         const toDate: string = this.momentService.getMoment();
         this.conditions = new CustomCreativeLinksSearchCondition (this.keyword, fromDate, toDate);
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();

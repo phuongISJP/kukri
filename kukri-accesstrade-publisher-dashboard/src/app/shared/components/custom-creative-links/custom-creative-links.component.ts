@@ -77,7 +77,7 @@ export class CustomCreativeLinksComponent {
     creativeBoxWidth: number;
 
     allowedCreativeGroupPerPage: number;
-    isDisplayPagination: boolean = true;
+    isDisplayPagination: boolean = false;
     creativeStartIndex: number = 1;
     creativeEndIndex: number;
     totalCreativeCount: number;
@@ -90,7 +90,7 @@ export class CustomCreativeLinksComponent {
     paginationMessage = 'PaginationMessage {}';
     localizedPaginationMessage = '';
     itemPerGroup: number;
-    isNoData = false;
+    isNoData = true;
 
     constructor(
         private creativeService: CreativeService,
@@ -275,6 +275,7 @@ export class CustomCreativeLinksComponent {
                 if ( response.isStatusOk ) {
                     this.customCreatives.push( this.createdCustomCreative );
                     this.totalCreativeCount = this.customCreatives.length;
+                    this.isNoData = this.totalCreativeCount === 0;
                     this.newCustomCreative = new CustomCreative();
                     this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
                 }
