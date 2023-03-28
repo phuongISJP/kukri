@@ -214,6 +214,8 @@ export class UpdateAccountDetailsComponent {
 
     preparePopupConfiguration() {
         this.isShowCancelConfirmationPopup = true;
+        this.cancelPopupConfiguration.isActionConfirmationButtonLeft = false;
+        this.cancelPopupConfiguration.actionConfirmationButtonClass = 'text-center'
         this.cancelPopupConfiguration.title = this.localizationService.localize( cancelUpdatePopupConfig.title );
         this.cancelPopupConfiguration.message = this.localizationService.localize( cancelUpdatePopupConfig.message );
         this.cancelPopupConfiguration.actionCancellationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.cancelButtonText );
