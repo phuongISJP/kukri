@@ -22,6 +22,10 @@
                           <button type="button" class="btn btn-success" routerLink="/dashboard">{{"Sign in now" | translate}}</button>
                         </div>
                       </div>
+                      <div *ngIf="countryCode === 'TH'">
+                        <img class="th-success-activated-banner"
+                        src="assets/images/account-activation/TH-success-activated-banner.png">
+                      </div>
                     </form>
                 </div>
             </div>
