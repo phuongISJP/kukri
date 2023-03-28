@@ -641,7 +641,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.convertStringToDateWithFormatted).toHaveBeenCalledWith(createdOn);
         expect(underTest.customCreativesFilter).toEqual(expected);
         expect(underTest.isNoData).toBeFalsy();
-        expect(underTest.isDisplayPagination).toBeTruthy();
+        expect(underTest.isDisplayPagination).toBeFalsy();
     });
 
     it('Method onSearch SHOULD work correctly data WHEN keyword is not null or empty ', () => {
@@ -673,7 +673,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.convertStringToDateWithFormatted).toHaveBeenCalledWith(createdOn2);
         expect(underTest.customCreativesFilter).toEqual(expected);
         expect(underTest.isNoData).toBeFalsy();
-        expect(underTest.isDisplayPagination).toBeTruthy();
+        expect(underTest.isDisplayPagination).toBeFalsy();
     });
 
     function initSubIds(): Array<SubId> {
