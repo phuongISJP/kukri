@@ -122,7 +122,6 @@ export class UpdateAccountDetailsComponent {
                 imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             };
             reader.readAsDataURL( event.target.files[0] );
-            this.defaultImage = imageFile.imageEncodedData;
         }
     }
 
@@ -181,11 +180,13 @@ export class UpdateAccountDetailsComponent {
     }
 
     handleNpwpImageChange() {
+        event.preventDefault();
         this.uploadNpwpImage.nativeElement.value = '';
         this.uploadNpwpImage.nativeElement.click();
     }
 
     handlePkpImageChange() {
+        event.preventDefault();
         this.uploadPkpImage.nativeElement.value = '';
         this.uploadPkpImage.nativeElement.click();
     }

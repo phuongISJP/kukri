@@ -55,6 +55,18 @@
                     </div>
                     <div class="row-item row">
                         <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Phone Number" | translate}}</label>
+                            <input type="text" class="form-control" name="phoneNumber"
+                                   [(ngModel)]="individual.phoneNumber">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Email" | translate}}</label>
+                            <input type="email" class="form-control" name="email" [(ngModel)]="individual.email"
+                                   readonly>
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
                             <label class="control-label">{{"Address" | translate}}</label>
                             <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
                         </div>
@@ -72,18 +84,6 @@
                         <div class="form-group col-sm-6">
                             <label class="control-label">{{"Zip Code" | translate}}</label>
                             <input type="text" class="form-control" name="zipCode" [(ngModel)]="individual.zipCode">
-                        </div>
-                    </div>
-                    <div class="row-item row">
-                        <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Email" | translate}}</label>
-                            <input type="email" class="form-control" name="email" [(ngModel)]="individual.email"
-                                   readonly>
-                        </div>
-                        <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Phone Number" | translate}}</label>
-                            <input type="text" class="form-control" name="phoneNumber"
-                                   [(ngModel)]="individual.phoneNumber">
                         </div>
                     </div>
                 </div>
@@ -122,23 +122,23 @@
                     </div>
                     <div class="row-item row">
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Zip Code" | translate}}</label>
-                            <input type="text" class="form-control" name="zipCode" [(ngModel)]="corporate.zipCode">
+                            <label class="control-label">{{"Address" | translate}}</label>
+                            <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
                         </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"City" | translate}}</label>
+                            <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
+                        </div>
+                    </div>
+                    <div class="row-item row">
                         <div class="form-group col-sm-6">
                             <label class="control-label">{{"Province" | translate}}</label>
                             <input type="text" class="form-control" name="province"
                                    [(ngModel)]="corporate.province">
                         </div>
-                    </div>
-                    <div class="row-item row">
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"City" | translate}}</label>
-                            <input type="text" class="form-control" name="city" [(ngModel)]="corporate.city">
-                        </div>
-                        <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Address" | translate}}</label>
-                            <input type="text" class="form-control" name="address" [(ngModel)]="corporate.address">
+                            <label class="control-label">{{"Zip Code" | translate}}</label>
+                            <input type="text" class="form-control" name="zipCode" [(ngModel)]="corporate.zipCode">
                         </div>
                     </div>
                     <div class="row-item row">
@@ -175,7 +175,7 @@
                                     <img (click)="handleNpwpImageChange()"
                                          class="certificate-image"
                                          src="{{npwpImage.imageEncodedData || corporate.npwpImageUrl || defaultImage}}"
-                                         style="cursor: pointer">
+                                         style="cursor: pointer" alt="">
                                 </div>
                             </div>
                         </div>
@@ -198,7 +198,7 @@
                                     <img (click)="handlePkpImageChange()"
                                          class="certificate-image"
                                          src="{{pkpImage.imageEncodedData || corporate.pkpImageUrl || defaultImage}}"
-                                         style="cursor: pointer">
+                                         style="cursor: pointer" alt="">
                                 </div>
                             </div>
                         </div>
@@ -243,15 +243,15 @@
                     </div>
                     <div class="row-item row">
                         <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Phone Number" | translate}}</label>
+                            <input type="text" class="form-control" name="contactPhoneNumber"
+                                   [(ngModel)]="corporate.contactPhoneNumber">
+                        </div>
+                        <div class="form-group col-sm-6">
                             <label class="control-label">{{"Email" | translate}}</label>
                             <input type="text" class="form-control" name="contactEmail"
                                    [(ngModel)]="corporate.contactEmail"
                                    readonly>
-                        </div>
-                        <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Phone Number" | translate}}</label>
-                            <input type="text" class="form-control" name="contactPhoneNumber"
-                                   [(ngModel)]="corporate.contactPhoneNumber">
                         </div>
                     </div>
                     <div class="row-item row">
