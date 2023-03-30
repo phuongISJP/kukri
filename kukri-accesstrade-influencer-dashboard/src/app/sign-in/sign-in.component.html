@@ -43,6 +43,8 @@
                                 <ng-container>
                                     <alert *ngIf="isNotInfluencer" [alertClassName]="'alert-danger border-radius-5 mb-0'"
                                         messages="{{'The type of inputted account is not influencer type. This account is not allowed to sign in to influencer dashboard.' | translate}}"></alert>
+                                    <alert *ngIf="isDeniedInfluencer" [alertClassName]="'alert-danger border-radius-5 mb-0'"
+                                        messages="{{'No account was found for this email address.' | translate}}"></alert>
                                 </ng-container>
                                 <div class="login-button">
                                     <asl-google-signin-button size="large" type="standard"
