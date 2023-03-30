@@ -91,6 +91,7 @@ export class CustomCreativeLinksComponent {
     localizedPaginationMessage = '';
     itemPerGroup: number;
     isNoData = true;
+    isShowingSearch = false;
 
     constructor(
         private creativeService: CreativeService,
@@ -129,6 +130,7 @@ export class CustomCreativeLinksComponent {
                 this.conditions.fromDate = this.customCreatives[0].createdOn;
                 this.totalCreativeCount = this.customCreatives.length;
                 this.isNoData = this.totalCreativeCount === 0;
+                this.isShowingSearch = !this.isNoData;
                 this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
                 return this.creativeService.getCustomCreativeAcceptedUrls( this.siteId, this.campaignId );
             } ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
@@ -276,6 +278,7 @@ export class CustomCreativeLinksComponent {
                     this.customCreatives.push( this.createdCustomCreative );
                     this.totalCreativeCount = this.customCreatives.length;
                     this.isNoData = this.totalCreativeCount === 0;
+                    this.isShowingSearch = true;
                     this.newCustomCreative = new CustomCreative();
                     this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
                 }
@@ -473,6 +476,7 @@ export class CustomCreativeLinksComponent {
                 });
             }
             this.isNoData = this.customCreativesFilter.length === 0;
+            this.isShowingSearch = true;
             this.setGroupedCustomCreatives(this.customCreativesFilter, 15, 10);
             if (this.isNoData) {
                 this.isDisplayPagination = false;

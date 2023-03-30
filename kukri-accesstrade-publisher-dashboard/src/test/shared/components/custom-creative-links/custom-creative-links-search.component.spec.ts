@@ -89,6 +89,7 @@ describe('CustomCreativeLinksSearchComponent Test', () => {
 
     it('Method initConditions SHOULD work correctly WHEN called', () => {
         // given
+        underTest.isShowing = true;
         const currentDate = new Date().toISOString();
         const fromDate = '2023-03-01';
         underTest.conditions =

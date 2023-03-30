@@ -164,7 +164,8 @@
   </div>
   <div>
     <div *ngIf="!isLoading" class="mt10 control-label">
-      <app-custom-creative-links-search [groupedCustomCreativesSize]="groupedCustomCreatives.length" [conditions]="conditions" (searchEvent)="onSearch($event)"></app-custom-creative-links-search>
+      <app-custom-creative-links-search [isShowing]="isShowingSearch"
+              [groupedCustomCreativesSize]="groupedCustomCreatives.length" [conditions]="conditions" (searchEvent)="onSearch($event)"></app-custom-creative-links-search>
       <hr>
       <div [class.group-creative]="!isNoData">
       <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">

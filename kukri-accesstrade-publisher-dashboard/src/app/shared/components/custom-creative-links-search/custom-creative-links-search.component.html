@@ -1,4 +1,4 @@
-<div class="panel col-xs-12 rm-px">
+<div *ngIf="isShowing" class="panel col-xs-12 rm-px">
     <div class="d-flex align-center justify-content-between">
         <div *ngIf="groupedCustomCreativesSize > 0"
              class="custom-list-label">{{"Your Custom List" | translate}}</div>

@@ -28,6 +28,7 @@ import {DatePipe} from '@angular/common';
 export class CustomCreativeLinksSearchComponent extends DateBasedReportComponent {
 
     @Output() isExpanded = new EventEmitter<boolean>();
+    @Input() isShowing: boolean;
     @Input() groupedCustomCreativesSize: number;
     @Input() conditions: CustomCreativeLinksSearchCondition;
     @Output() searchEvent = new EventEmitter<CustomCreativeLinksSearchCondition>();
@@ -61,15 +62,17 @@ export class CustomCreativeLinksSearchComponent extends DateBasedReportComponent
     }
 
     initConditions() {
-        let fromDate: string;
-        if (this.conditions.fromDate) {
-            fromDate = this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd');
-        } else {
-            fromDate = this.momentService.getMoment();
+        if (this.isShowing) {
+            let fromDate: string;
+            if (this.conditions.fromDate) {
+                fromDate = this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd');
+            } else {
+                fromDate = this.momentService.getMoment();
+            }
+            const toDate: string = this.momentService.getMoment();
+            this.conditions = new CustomCreativeLinksSearchCondition (this.keyword, fromDate, toDate);
+            this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         }
-        const toDate: string = this.momentService.getMoment();
-        this.conditions = new CustomCreativeLinksSearchCondition (this.keyword, fromDate, toDate);
-        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     search() {
