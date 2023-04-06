@@ -126,4 +126,43 @@
         display: inline-block;
         width: 100%;
     }
+
+    .d-flex-item-xs {
+        display: block;
+    }
+
+    .mt-20-xs {
+        margin-top: 20px;
+    }
+
+    .rm-px {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .rm-mx {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
+.ion-android-close {
+    right: 6px;
+    font-size: 18px;
+    color: #464646;
+    margin-top: 10.5px;
+    cursor: pointer;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    -ms-flex-pack: justify;
+    justify-content: space-between
+}
+
+.d-flex-item {
+    display: flex;
 }

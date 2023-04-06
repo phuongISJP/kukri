@@ -17,7 +17,6 @@ export class DateBasedReportComponent extends BaseReportComponent {
     dateRangePicker: any;
     compareDateRangePicker: any;
     isInDateRangeComparison: boolean;
-    customCreativeStartDate: string;
 
     constructor(
         creativeService: CreativeService,

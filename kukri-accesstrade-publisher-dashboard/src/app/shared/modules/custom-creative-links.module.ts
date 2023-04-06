@@ -10,7 +10,7 @@ import { PopupModule } from './popup.module';
 import { SingleSelectorModule } from './single-selector.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { CustomCreativeLinksComponent } from '../components';
-import {BaseModule } from '../modules';
+import {BaseModule, DateRangePickerModule} from '../modules';
 import { CustomFormsModule } from 'ng2-validation';
 
 @NgModule( {
@@ -29,7 +29,8 @@ import { CustomFormsModule } from 'ng2-validation';
         PopupModule,
         ReactiveFormsModule,
         SingleSelectorModule,
-        CustomFormsModule
+        CustomFormsModule,
+        DateRangePickerModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],

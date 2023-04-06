@@ -1,10 +1,10 @@
-import {Component, Input} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
     defaultAcceptedLandingUrlsPattern,
     siteSubIdLimit,
     ADDITIONAL_SUB_ID,
-    TAB_VALUE
+    TAB_VALUE, reportColumnType
 } from '../../constants';
 import {
     AcceptedUrl,
@@ -18,12 +18,18 @@ import {
 } from '../../models';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import {
-    CreativeService,
+    CampaignService, CountryService,
+    CreativeService, DateRangePickerService, FileService,
     GoogleChartsService,
-    LocalizationService,
+    LocalizationService, MomentService, PublisherAccountService, ReportService,
     SiteService
 } from '../../services';
 import {DatePipe} from '@angular/common';
+import {
+    DateBasedReportComponent
+} from '../../../dashboard/sites/reports/date-based-report.component';
+import {forkJoin} from "rxjs/observable/forkJoin";
+import string = reportColumnType.string;
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -31,17 +37,23 @@ import {DatePipe} from '@angular/common';
     styleUrls: ['./custom-creative-links.component.css']
 } )
 
-export class CustomCreativeLinksComponent {
+export class CustomCreativeLinksComponent extends DateBasedReportComponent {
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
-    @Input() keyword: string;
 
     isLoading: boolean = false;
     siteId: number;
     isCustomCreativeAvailable: boolean;
     showSubIds: boolean = false;
+
+    isSearchingConditionExpanded: boolean;
+    pickerRangeSwitch = false;
+    refreshPickerRangeCharacter = ' ';
+    isExpanded = new EventEmitter<boolean>();
+    pages: Array<number> = [15, 30, 60];
+    mobilePages: Array<number> = [10, 20, 40];
 
     originalCreatives: ItemGroup[] = [];
     selectedOriginalCreative: Item = new ItemGroup( "", undefined );
@@ -94,13 +106,24 @@ export class CustomCreativeLinksComponent {
     isShowingSearch = false;
 
     constructor(
-        private creativeService: CreativeService,
-        private googleChartsService: GoogleChartsService,
-        private localizationService: LocalizationService,
-        private siteService: SiteService,
+        protected creativeService: CreativeService,
+        protected googleChartsService: GoogleChartsService,
+        protected localizationService: LocalizationService,
+        protected siteService: SiteService,
         private translate: TranslateService,
-        private datePipe: DatePipe
-    ) { }
+        private datePipe: DatePipe,
+        campaignService: CampaignService,
+        dateRangePickerService: DateRangePickerService,
+        momentService: MomentService,
+        reportService: ReportService,
+        fileService: FileService,
+        countryService: CountryService,
+        publisherAccountService: PublisherAccountService
+    ) {
+        super(creativeService, siteService, campaignService, dateRangePickerService,
+            momentService, googleChartsService, reportService, localizationService,
+            fileService, countryService, publisherAccountService);
+    }
 
     ngOnInit() {
         this.isLoading = true;
@@ -158,15 +181,16 @@ export class CustomCreativeLinksComponent {
                         this.subIds.push( new SubId() );
                     }
                 }
+                this.initConditions();
+                this.setRangePicker();
                 this.setDefaultLabelCustomSubIds();
                 this.updateOnLanguageChange();
                 this.isLoading = false;
             },
             error => {
                 this.isLoading = false;
-            } );
+            });
         this.generateSubIdAdditional();
-
     }
 
     setGroupedCustomCreatives(customCreatives: CustomCreative[],
@@ -457,17 +481,38 @@ export class CustomCreativeLinksComponent {
         this.localizePaginationMessage();
     }
 
-    onSearch(conditions: CustomCreativeLinksSearchCondition) {
-        if (conditions) {
+    convertStringToDateWithFormatted(date: string): Date {
+        return new Date(this.datePipe.transform(date, 'yyyy-MM-dd'));
+    }
+
+    resetIndex() {
+        if (this.pageIndex !== 1) {
+            this.pageIndex = 1;
+            this.creativeStartIndex = 1;
+        }
+    }
+
+    initConditions() {
+        if (this.isShowingSearch) {
+            const toDate: string = this.momentService.getMoment();
+            this.conditions.fromDate = this.conditions.fromDate ?
+                this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd') : toDate;
+            this.conditions.toDate = toDate;
+            this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
+        }
+    }
+
+    search() {
+        if (this.conditions) {
             this.closeAllCreatives();
             this.resetIndex();
-            const fromDate = new Date(conditions.fromDate);
-            const toDate = new Date(conditions.toDate);
-            if (conditions.keyword) {
+            const fromDate = new Date(this.conditions.fromDate);
+            const toDate = new Date(this.conditions.toDate);
+            if (this.conditions.keyword) {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
                     const createdOn = this.convertStringToDateWithFormatted(item.createdOn);
-                    return item.name.includes(conditions.keyword) &&
-                    (createdOn >= fromDate && createdOn <= toDate);
+                    return item.name.includes(this.conditions.keyword) &&
+                        (createdOn >= fromDate && createdOn <= toDate);
                 });
             } else {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
@@ -484,14 +529,28 @@ export class CustomCreativeLinksComponent {
         }
     }
 
-    convertStringToDateWithFormatted(date: string): Date {
-        return new Date(this.datePipe.transform(date, 'yyyy-MM-dd'));
+    showHideSearchCondition() {
+        this.isSearchingConditionExpanded = !this.isSearchingConditionExpanded;
+        this.isExpanded.emit(this.isSearchingConditionExpanded);
     }
 
-    resetIndex() {
-        if (this.pageIndex !== 1) {
-            this.pageIndex = 1;
-            this.creativeStartIndex = 1;
+    onDateRangeSelected( momentRange: any ) {
+        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
+        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
+        this.setRangePicker();
+    }
+
+    setRangePicker() {
+        this.initDateRangePickerWithoutShowCalendar(this.conditions.fromDate, this.conditions.toDate);
+    }
+
+    refreshPickerRangeValue() {
+        this.dateRangePicker.range = this.dateRangePicker.range.replace( '-', '~' ).trim();
+        if ( this.pickerRangeSwitch ) {
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter + this.refreshPickerRangeCharacter;
+        } else {
+            this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
         }
+        this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 }

@@ -11,7 +11,6 @@ import { TutorialOverlayModule } from './tutorial-overlay.module';
 import { TutorialTooltipModule } from './tutorial-tooltip.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { PopupEmailVerificationModule } from './popup-email-verification.module';
-import {CustomCreativeLinksSearchModule} from './custom-creative-links-search.module';
 
 @NgModule({
     exports: [
@@ -26,8 +25,7 @@ import {CustomCreativeLinksSearchModule} from './custom-creative-links-search.mo
         TutorialOverlayModule,
         TutorialTooltipModule,
         CreativeLinksModule,
-        PopupEmailVerificationModule,
-        CustomCreativeLinksSearchModule
+        PopupEmailVerificationModule
     ]
 })
 
