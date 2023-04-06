@@ -1237,8 +1237,8 @@ p .pr5 {
     margin-left: -20px;
 }
 .row-item {
-    margin-left: -20px!important;
-    margin-right: -20px!important;
+    margin-left: -10px!important;
+    margin-right: -10px!important;
 }
 
 .update-account-details .row-item .form-group {

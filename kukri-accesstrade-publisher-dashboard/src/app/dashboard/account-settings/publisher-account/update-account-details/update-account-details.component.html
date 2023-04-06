@@ -6,7 +6,7 @@
             <div class="row update-account-details">
                 <div class="column-1 col-sm-3" *ngIf="env.isIdCardEnabled">
                     <div class="form-group">
-                        <label class="control-label mb15">{{"Identity Card Photo" | translate}}</label>
+                        <label class="control-label" style="margin-bottom: 15px">{{"Identity Card Photo" | translate}}</label>
                         <div class="upload-image-group">
                             <input #idCardImageInput type="file" (change)="uploadImage($event, idCardImage)"
                                    accept=".jpg,.jpeg,.png,.gif,.bmp" style="display: none">
@@ -16,9 +16,11 @@
                         </div>
                     </div>
                     <div class="form-group" *ngIf="env.isIdCardEnabled">
-                        <label class="control-label mb15">{{"Identity Card Number" | translate}}</label>
-                        <input type="text" class="form-control" name="idCardNumber"
-                               [(ngModel)]="individual.idCardNumber">
+                        <label class="control-label">{{"Identity Card Number" | translate}}</label>
+                        <div style="padding-right: 10px">
+                            <input type="text" class="form-control" name="idCardNumber"
+                                   [(ngModel)]="individual.idCardNumber">
+                        </div>
                     </div>
                 </div>
                 <div class="column-2 {{env.isIdCardEnabled ? 'left-border col-sm-9' : 'col-sm-12'}}">
@@ -55,18 +57,6 @@
                     </div>
                     <div class="row-item row">
                         <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Phone Number" | translate}}</label>
-                            <input type="text" class="form-control" name="phoneNumber"
-                                   [(ngModel)]="individual.phoneNumber">
-                        </div>
-                        <div class="form-group col-sm-6">
-                            <label class="control-label">{{"Email" | translate}}</label>
-                            <input type="email" class="form-control" name="email" [(ngModel)]="individual.email"
-                                   readonly>
-                        </div>
-                    </div>
-                    <div class="row-item row">
-                        <div class="form-group col-sm-6">
                             <label class="control-label">{{"Address" | translate}}</label>
                             <input type="text" class="form-control" name="address" [(ngModel)]="individual.address">
                         </div>
@@ -84,6 +74,18 @@
                         <div class="form-group col-sm-6">
                             <label class="control-label">{{"Zip Code" | translate}}</label>
                             <input type="text" class="form-control" name="zipCode" [(ngModel)]="individual.zipCode">
+                        </div>
+                    </div>
+                    <div class="row-item row">
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Phone Number" | translate}}</label>
+                            <input type="text" class="form-control" name="phoneNumber"
+                                   [(ngModel)]="individual.phoneNumber">
+                        </div>
+                        <div class="form-group col-sm-6">
+                            <label class="control-label">{{"Email" | translate}}</label>
+                            <input type="email" class="form-control" name="email" [(ngModel)]="individual.email"
+                                   readonly>
                         </div>
                     </div>
                 </div>
