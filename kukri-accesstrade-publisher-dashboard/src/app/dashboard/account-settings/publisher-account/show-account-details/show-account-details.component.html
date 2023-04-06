@@ -142,8 +142,10 @@
                                 <span *ngIf="corporate.npwpStatus!==certificateApprovalStatus.approved"
                                       class="{{corporate.npwpStatus}}-label">{{corporate.npwpStatus}}</span>
                                 <div class="mb15">
-                                    <img src="{{corporate.npwpImageUrl || defaultImage}}"
-                                         class="certificate-image"/>
+                                    <img *ngIf="!isPdfFile(corporate.npwpImageUrl)" src="{{corporate.npwpImageUrl || defaultImage}}"
+                                         class="certificate-image" alt=""/>
+                                    <img *ngIf="isPdfFile(corporate.npwpImageUrl)" src="{{pdfImage}}"
+                                         class="certificate-image" alt=""/>
                                 </div>
                                 <alert [alertSwitch]="false" alertClassName="alert-warning" class="mt-3" messages="{{'The ID is different from the picture' | translate}}"></alert>
                                 <span *ngIf="corporate.npwpRejectionMessage && corporate.npwpStatus == certificateApprovalStatus.rejected"
@@ -162,8 +164,10 @@
                                 <span *ngIf="corporate.pkpStatus!==certificateApprovalStatus.approved"
                                       class="{{corporate.pkpStatus}}-label">{{corporate.pkpStatus}}</span>
                                 <div>
-                                    <img src="{{corporate.pkpImageUrl || defaultImage}}"
+                                    <img *ngIf="!isPdfFile(corporate.pkpImageUrl)" src="{{corporate.pkpImageUrl || defaultImage}}" alt=""
                                          class="certificate-image"/>
+                                    <img *ngIf="isPdfFile(corporate.pkpImageUrl)" src="{{pdfImage}}" alt="" class="certificate-image"/>
+
                                 </div>
                             </div>
                         </div>

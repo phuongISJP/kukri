@@ -1,4 +1,4 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import {
     AccountTabPath,
@@ -41,6 +41,9 @@ export class UpdateAccountDetailsComponent {
     pkpImage: ImageFileModel;
     npwpImage: ImageFileModel;
     idCardImage: ImageFileModel;
+    npwpIsPdf: boolean = false;
+    pkpIsPdf: boolean = false;
+
 
     genderTypes4Selector: ItemGroup[] = genderTypes;
     selectedGenderType: ItemGroup = new ItemGroup();
@@ -51,18 +54,20 @@ export class UpdateAccountDetailsComponent {
     birthday: string;
     datePicker: any;
     defaultImage: string = "../../assets/images/default-img.svg";
+    pdfImage: string = "../../assets/images/pdf.svg";
     cancelPopupConfiguration = new PopupConfiguration();
     isShowCancelConfirmationPopup: boolean = false;
     accountTabPath = AccountTabPath;
+    acceptedFileTypes = ".jpg,.jpeg,.png,.gif,.bmp, application/pdf";
 
     constructor( private router: Router,
                  private publisherAccountService: PublisherAccountService,
                  private countryService: CountryService,
                  private momentService: MomentService,
                  private dateRangePickerService: DateRangePickerService,
-                 private localizationService: LocalizationService
-    ) {
-    }
+                 private localizationService: LocalizationService,
+                 private cdr: ChangeDetectorRef
+    ) {}
 
     ngOnInit() {
         this.isLoading = true;
@@ -118,6 +123,8 @@ export class UpdateAccountDetailsComponent {
             let reader = new FileReader();
             imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             imageFile.fileDetail = event.target.files[0];
+            const fileExtension = imageFile.fileDetail.name.split( '.' ).pop().toLowerCase();
+            imageFile.isPdf = fileExtension === 'pdf';
             reader.onload = ( event ) => {
                 imageFile.imageEncodedData = (<FileReader>event.target).result as string;
             };
@@ -206,7 +213,7 @@ export class UpdateAccountDetailsComponent {
 
     handleCompanyCancelUpdate() {
         if ( this.corporateForm.form.dirty ) this.preparePopupConfiguration();
-         else this.router.navigate( [AccountTabPath.profile] );
+        else this.router.navigate( [AccountTabPath.profile] );
     }
 
     cancel() {
@@ -221,5 +228,9 @@ export class UpdateAccountDetailsComponent {
         this.cancelPopupConfiguration.message = this.localizationService.localize( cancelUpdatePopupConfig.message );
         this.cancelPopupConfiguration.actionCancellationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.cancelButtonText );
         this.cancelPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize( cancelUpdatePopupConfig.confirmButtonText );
+    }
+
+    checkFilePdf( link: string ) {
+        return link.split( '.' ).pop().toLowerCase() === 'pdf';
     }
 }

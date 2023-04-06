@@ -168,13 +168,19 @@
                             <div class="form-group">
                                 <label class="control-label mb15">{{"NPWP Photo" | translate}}</label>
                                 <div class="w100">
-                                    <input #npwpImageInput (change)="uploadImage($event, npwpImage)"
-                                           accept=".jpg,.jpeg,.png,.gif,.bmp"
+                                    <input #npwpImageInput (change)="uploadImage($event, npwpImage) ; corporate.npwpImageUrl = ''"
+                                           [accept]="acceptedFileTypes"
                                            placeholder="Upload file"
                                            style="display: none" type="file">
-                                    <img (click)="handleNpwpImageChange()"
+                                    <img *ngIf="!npwpImage.isPdf && !checkFilePdf(corporate.npwpImageUrl)"
+                                         (click)="handleNpwpImageChange()"
                                          class="certificate-image"
                                          src="{{npwpImage.imageEncodedData || corporate.npwpImageUrl || defaultImage}}"
+                                         style="cursor: pointer" alt="">
+                                    <img *ngIf="npwpImage.isPdf || checkFilePdf(corporate.npwpImageUrl)"
+                                         (click)="handleNpwpImageChange()"
+                                         class="certificate-image"
+                                         src="{{pdfImage}}"
                                          style="cursor: pointer" alt="">
                                 </div>
                             </div>
@@ -191,13 +197,19 @@
                             <div class="form-group">
                                 <label class="control-label mb15">{{"PKP Photo" | translate}}</label>
                                 <div class="w100">
-                                    <input #pkpImageInput (change)="uploadImage($event, pkpImage)"
-                                           accept=".jpg,.jpeg,.png,.gif,.bmp"
+                                    <input #pkpImageInput (change)="uploadImage($event, pkpImage); corporate.pkpImageUrl = ''"
+                                           [accept]="acceptedFileTypes"
                                            placeholder="Upload file"
                                            style="display: none" type="file">
-                                    <img (click)="handlePkpImageChange()"
+                                    <img *ngIf="!pkpImage.isPdf && !checkFilePdf(corporate.pkpImageUrl)"
+                                         (click)="handlePkpImageChange()"
                                          class="certificate-image"
                                          src="{{pkpImage.imageEncodedData || corporate.pkpImageUrl || defaultImage}}"
+                                         style="cursor: pointer" alt="">
+                                    <img *ngIf="pkpImage.isPdf || checkFilePdf(corporate.pkpImageUrl)"
+                                         (click)="handlePkpImageChange()"
+                                         class="certificate-image"
+                                         src="{{pdfImage}}"
                                          style="cursor: pointer" alt="">
                                 </div>
                             </div>
@@ -268,5 +280,6 @@
     </form>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
-<at-popup popupWidthClass="modal-md" [popupConfiguration]="cancelPopupConfiguration" (confirmPopup)="confirmCancel($event)"
+<at-popup popupWidthClass="modal-md" [popupConfiguration]="cancelPopupConfiguration"
+          (confirmPopup)="confirmCancel($event)"
           [isVisible]="isShowCancelConfirmationPopup"></at-popup>
