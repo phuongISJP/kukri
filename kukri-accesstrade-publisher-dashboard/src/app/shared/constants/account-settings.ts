@@ -176,3 +176,10 @@ export const PROPERTIES_TAB_INDEX: number = 3
 
 
 export const customSubIdMessage: string = 'All Custom Sub IDs will be sent to you by postback automatically with the same name and value. There is no additional postback setting which is necessary for Custom Sub IDs.'
+
+export module cancelUpdatePopupConfig {
+    export const title: string = 'Do you want leave this page?';
+    export const message: string = 'Data you have entered will not be saved';
+    export const confirmButtonText: string = 'Leave';
+    export const cancelButtonText: string = 'Cancel';
+}

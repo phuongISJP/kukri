@@ -681,6 +681,22 @@ div.pre-wrapped {
   display: flex;
 }
 
+.justify-content-center {
+  justify-content: center;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.justify-content-end {
+  justify-content: flex-end;
+}
+
+.justify-content-start {
+  justify-content: flex-start;
+}
+
 .calendar.left {
   float: none;
 }
@@ -1221,8 +1237,8 @@ p .pr5 {
     margin-left: -20px;
 }
 .row-item {
-    margin-left: -20px!important;
-    margin-right: -20px!important;
+    margin-left: -10px!important;
+    margin-right: -10px!important;
 }
 
 .update-account-details .row-item .form-group {

@@ -94,6 +94,10 @@
     padding-top: 20px;
 }
 
+.pr-10 {
+    padding-right: 10px!important;
+}
+
 .pl-10 {
     padding-left: 10px;
 }

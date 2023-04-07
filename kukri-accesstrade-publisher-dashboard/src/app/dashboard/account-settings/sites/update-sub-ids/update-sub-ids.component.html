@@ -1,39 +1,45 @@
-<div class="col-md-12">
-    <div class="panel mb20 table-responsive">
-        <div class="panel-heading">
-            <h4 class="mb5 left">{{"Sub ID Settings" | translate}} > {{"Edit" | translate}}</h4>
-        </div>
-        <div class="panel-body">
-            <hr>
-            <form role="form" class="form-horizontal">
-                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update Sub IDs." | translate}} {{"Please try again." | translate}}</div>
-                <div class="form-group" *ngFor="let subId of subIdGroup.subIds; let i = index;">
-                    <label class="col-md-2 control-label">{{i == 0 ? ("Sub IDs" | translate) : ''}}</label>
-                    <div class="col-md-2">
-                        <input type="text" placeholder="name" class="form-control"  [name]="'name' + i" [(ngModel)]="subIdGroup.subIds[i].name">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="text" placeholder="value" class="form-control"  [name]="'value' + i" [(ngModel)]="subIdGroup.subIds[i].value">
-                    </div>
-                    <div class="col-md-2">
-                        <span *ngIf="subIdGroup.subIds[i].name && !subIdGroup.subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span><span *ngIf="!subIdGroup.subIds[i].name && subIdGroup.subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
-                    </div>
+<div class="panel mb20 table-responsive">
+    <div class="panel-heading">
+        <h4 class="mb5 left">{{"Sub ID Settings" | translate}} > {{"Edit" | translate}}</h4>
+    </div>
+    <div class="panel-body">
+        <hr>
+        <form role="form" class="form-horizontal">
+            <div *ngIf="isFailed"
+                 class="alert alert-danger">{{"Failed to update Sub IDs." | translate}} {{"Please try again." | translate}}</div>
+            <div class="form-group" *ngFor="let subId of subIdGroup.subIds; let i = index;">
+                <label class="col-md-2 control-label">{{i == 0 ? ("Sub IDs" | translate) : ''}}</label>
+                <div class="col-md-2">
+                    <input type="text" placeholder="name" class="form-control" [name]="'name' + i"
+                           [(ngModel)]="subIdGroup.subIds[i].name">
                 </div>
-                <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">{{"Affiliate Link Preview" | translate}}</label>
-                        <div class="col-md-5 control-label text-left">
-                            <pre class="text-left"><code>{{trackingUrl}}</code></pre>
-                        </div>
-                    </div>
+                <div class="col-md-2">
+                    <input type="text" placeholder="value" class="form-control" [name]="'value' + i"
+                           [(ngModel)]="subIdGroup.subIds[i].value">
                 </div>
+                <div class="col-md-2">
+                    <span *ngIf="subIdGroup.subIds[i].name && !subIdGroup.subIds[i].value"
+                          class="text-danger medium">{{"Value is required" | translate}}</span><span
+                        *ngIf="!subIdGroup.subIds[i].name && subIdGroup.subIds[i].value"
+                        class="text-danger medium">{{"Name is required" | translate}}</span>
+                </div>
+            </div>
+            <div class="row">
                 <div class="form-group">
-                    <div class="col-md-7 control-label">
-                        <button type="button" class="btn btn-default" [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]" >{{"Cancel" | translate}}</button>
-                        <button type="button" class="btn btn-primary ml5" [disabled]="hasInvalidSubId" (click)="update()" >{{"Update" | translate}}</button>
+                    <label class="col-md-2 control-label">{{"Affiliate Link Preview" | translate}}</label>
+                    <div class="col-md-5 control-label text-left">
+                        <pre class="text-left"><code>{{trackingUrl}}</code></pre>
                     </div>
                 </div>
-            </form>
-        </div>
+            </div>
+            <div class="form-group">
+                <div class="col-md-7 control-label">
+                    <button type="button" class="btn btn-default"
+                            [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]">{{"Cancel" | translate}}</button>
+                    <button type="button" class="btn btn-primary ml5" [disabled]="hasInvalidSubId"
+                            (click)="update()">{{"Update" | translate}}</button>
+                </div>
+            </div>
+        </form>
     </div>
 </div>

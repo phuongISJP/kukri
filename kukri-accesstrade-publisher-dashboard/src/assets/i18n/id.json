@@ -184,6 +184,9 @@
   "Update": "Update",
   "Bank Passbook Photo": "Foto buku rekening bank",
   "Identity Card Photo": "Foto KTP",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "Ubah Password",

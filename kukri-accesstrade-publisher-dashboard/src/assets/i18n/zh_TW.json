@@ -184,6 +184,9 @@
   "Update": "更新",
   "Bank Passbook Photo": "銀行帳本圖片",
   "Identity Card Photo": "身份證圖片",
+  "Do you want leave this page?": "Do you want leave this page?",
+  "Data you entered will be not saved": "Data you entered will be not saved",
+  "Leave": "Leave",
 
   "__UPDATE PASSWORD__": "update-password.component.html",
   "Change Password": "修改密碼",

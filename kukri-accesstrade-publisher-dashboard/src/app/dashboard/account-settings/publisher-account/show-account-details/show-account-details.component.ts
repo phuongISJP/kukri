@@ -27,8 +27,8 @@ export class ShowAccountDetailsComponent {
     env = env;
     certificateApprovalStatus = CertificateApprovalStatus;
     defaultImage : string = "../../assets/images/default-img.svg";
+    pdfImage : string = "../../assets/images/pdf.svg";
     accountTabPath = AccountTabPath;
-
     constructor( private publisherAccountService: PublisherAccountService, private countryService: CountryService ) {}
 
     ngOnInit() {
@@ -36,7 +36,7 @@ export class ShowAccountDetailsComponent {
         this.publisherAccountService.getAccount().subscribe(
             account => {
                 this.isFailed = false;
-                this.accountType = account.accountType; 
+                this.accountType = account.accountType;
                 if (accountTypes.INDIVIDUAL == accountTypes[this.accountType]
                     || accountTypes.OVERSEAS_INDIVIDUAL == accountTypes[this.accountType]) {
                     this.individual = account;
@@ -57,5 +57,8 @@ export class ShowAccountDetailsComponent {
                 this.isLoading = false;
             }
         );
+    }
+    isPdfFile( link: string ) {
+        return link && link.toLowerCase().endsWith( ".pdf" );
     }
 }

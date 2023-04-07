@@ -62,3 +62,15 @@
   padding: 1px 4px;
   margin-left: 4px;
 }
+
+.btn-edit {
+  width: 20%;
+  // mobile view
+  @media screen and (max-width: 767px) {
+    width: 100%;
+  }
+}
+
+.text-wrap {
+  white-space: normal;
+}
