@@ -4,6 +4,7 @@ import { AuthService, CampaignService } from '../../shared/services';
 import { ActivatedAccount, TrackingDetails } from '../../shared/models';
 import { publisherRegistrationCampaign } from '../../shared/constants';
 import { ActivatedRoute, Params } from '@angular/router';
+import { env } from 'src/environments/environment';
 
 @Component( {
     templateUrl: 'activate-account.component.html'
@@ -11,6 +12,7 @@ import { ActivatedRoute, Params } from '@angular/router';
 export class ActivateAccountComponent {
     isLoading: boolean = false;
     isActivated: boolean = false;
+    countryCode: string = env.countryCode;
 
     constructor( private authService: AuthService, private campaignService: CampaignService, private route: ActivatedRoute ) {}
 
