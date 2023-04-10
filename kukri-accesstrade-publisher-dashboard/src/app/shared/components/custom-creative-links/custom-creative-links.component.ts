@@ -299,7 +299,9 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
                 if ( response.isStatusOk ) {
+                    this.createdCustomCreative.createdOn = this.momentService.getMoment();
                     this.customCreatives.push( this.createdCustomCreative );
+                    this.customCreativesFilter = [];
                     this.totalCreativeCount = this.customCreatives.length;
                     this.isNoData = this.totalCreativeCount === 0;
                     this.isShowingSearch = true;
