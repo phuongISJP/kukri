@@ -1,16 +1,18 @@
 import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
-    defaultAcceptedLandingUrlsPattern,
-    siteSubIdLimit,
     ADDITIONAL_SUB_ID,
-    TAB_VALUE, reportColumnType
+    defaultAcceptedLandingUrlsPattern,
+    reportColumnType,
+    siteSubIdLimit,
+    TAB_VALUE
 } from '../../constants';
 import {
     AcceptedUrl,
     AcceptedUrls,
     AdditionalSubId,
-    CustomCreative, CustomCreativeLinksSearchCondition,
+    CustomCreative, 
+    CustomCreativeLinksSearchCondition,
     Item,
     ItemGroup,
     SubId,
@@ -18,10 +20,16 @@ import {
 } from '../../models';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import {
-    CampaignService, CountryService,
-    CreativeService, DateRangePickerService, FileService,
+    CampaignService,
+    CountryService,
+    CreativeService,
+    DateRangePickerService,
+    FileService,
     GoogleChartsService,
-    LocalizationService, MomentService, PublisherAccountService, ReportService,
+    LocalizationService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
     SiteService
 } from '../../services';
 import {DatePipe} from '@angular/common';
