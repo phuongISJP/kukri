@@ -716,7 +716,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.isDisplayPagination).toBeFalsy();
     });
 
-    it('Method initConditions SHOULD work correctly WHEN fromDate condition is not null or empty', () => {
+    it('Method initConditions SHOULD work correctly WHEN isShowingSearch is true and fromDate condition is not null or empty', () => {
         // given
         underTest.isShowingSearch = true;
         const currentDate = new Date().toISOString();
@@ -736,7 +736,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.isSearchingConditionExpanded).toBeFalsy();
     });
 
-    it('Method initConditions SHOULD work correctly WHEN fromDate condition is null or empty', () => {
+    it('Method initConditions SHOULD work correctly WHEN isShowingSearch is true and fromDate condition is null or empty', () => {
         // given
         underTest.isShowingSearch = true;
         const currentDate = new Date().toISOString();
@@ -752,6 +752,19 @@ describe('CustomCreativeLinksComponent Test', () => {
 
         // then
         expect(underTest.conditions).toEqual(expected);
+        expect(underTest.isSearchingConditionExpanded).toBeFalsy();
+    });
+
+    it('Method initConditions SHOULD do nothing WHEN isShowingSearch is false', () => {
+        // given
+        underTest.isShowingSearch = false;
+
+        // when
+        underTest.initConditions();
+
+        // then
+        expect(underTest.conditions.fromDate).toBe('');
+        expect(underTest.conditions.toDate).toBe('');
         expect(underTest.isSearchingConditionExpanded).toBeFalsy();
     });
 

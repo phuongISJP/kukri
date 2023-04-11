@@ -135,11 +135,6 @@
         margin-top: 20px;
     }
 
-    .rm-px {
-        padding-left: 0;
-        padding-right: 0;
-    }
-
     .rm-mx {
         margin-left: 0;
         margin-right: 0;
@@ -161,8 +156,4 @@
 .justify-content-between {
     -ms-flex-pack: justify;
     justify-content: space-between
-}
-
-.d-flex-item {
-    display: flex;
 }
