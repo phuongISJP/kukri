@@ -13,7 +13,7 @@ export class AutoUpdateRankSettingComponent {
   ) {
   }
 
-  update() {
+  calculate() {
     this.conversionService.updateRankSetting().pipe( take( 1 ) ).subscribe(
       response => {
         // do nothing.

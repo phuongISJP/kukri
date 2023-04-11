@@ -28,12 +28,12 @@ describe( 'AutoUpdateRankSettingComponent Test', () => {
             underTest = new AutoUpdateRankSettingComponent( conversionService );
         } ) );
 
-    it( 'Method update SHOULD call correct data WHEN called', () => {
+    it( 'Method calculate SHOULD call correct data WHEN called', () => {
         // given
         spyOn( mockConversionService, 'updateRankSetting' ).and.returnValue( of( true ) );
 
         // when
-        underTest.update();
+        underTest.calculate();
 
         // then
         expect( mockConversionService.updateRankSetting ).toHaveBeenCalled();
