@@ -47,10 +47,6 @@ class MockCreativeService {
     listOriginalCreatives(siteId: number, campaignId: number): Observable<any> {
         return null;
     }
-
-    getCreatedOnOfCreative(siteId: number, campaignId: number): Observable<string> {
-        return null;
-    }
 }
 
 class MockMomentService {
@@ -59,6 +55,10 @@ class MockMomentService {
     }
 
     formatDate(momentDate: any, dateFormat: string): string {
+        return null;
+    }
+
+    convertDateTimeWithTimezone(): any {
         return null;
     }
 }
@@ -94,6 +94,12 @@ class MockDatePipe {
     }
 }
 
+class MockCountryService {
+    getZoneId(): Observable<string> {
+        return null;
+    }
+}
+
 describe('CustomCreativeLinksComponent Test', () => {
     let underTest: CustomCreativeLinksComponent;
     const mockCreativeService = new MockCreativeService();
@@ -103,6 +109,7 @@ describe('CustomCreativeLinksComponent Test', () => {
     const mockTranslateService = new MockTranslateService();
     const mockDatePipe = new MockDatePipe();
     const mockMomentService = new MockMomentService();
+    const mockCountryService = new MockCountryService();
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -118,7 +125,7 @@ describe('CustomCreativeLinksComponent Test', () => {
                 {provide: MomentService, useValue: mockMomentService},
                 {provide: ReportService},
                 {provide: FileService},
-                {provide: CountryService},
+                {provide: CountryService, useValue: mockCountryService},
                 {provide: PublisherAccountService}
             ]
         });
@@ -152,12 +159,12 @@ describe('CustomCreativeLinksComponent Test', () => {
             "landingUrls": landingUrls,
             "imageUrls": imageUrls
         };
+        const zoneId = 'Asia/Jakarta';
         const siteId: number = 100;
         const subIdGroups: SubIdGroup = new SubIdGroup();
         underTest.campaignTabAvailable = true;
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'listCustomCreatives').and.returnValue(Observable.of(customCreatives));
-        spyOn(mockCreativeService, 'getCreatedOnOfCreative').and.returnValue(Observable.of(customCreatives));
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
         spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
@@ -167,6 +174,8 @@ describe('CustomCreativeLinksComponent Test', () => {
         spyOn(underTest, 'updateOnLanguageChange').and.stub();
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'setRangePicker').and.stub();
+        spyOn(mockCountryService, 'getZoneId').and.returnValue(Observable.of(zoneId));
+        spyOn(mockMomentService, 'convertDateTimeWithTimezone').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -716,13 +725,12 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.isDisplayPagination).toBeFalsy();
     });
 
-    it('Method initConditions SHOULD work correctly WHEN isShowingSearch is true and fromDate condition is not null or empty', () => {
+    it('Method initConditions SHOULD work correctly WHEN isShowingSearch is true and createdOnWithZoneTime is not null or empty', () => {
         // given
         underTest.isShowingSearch = true;
         const currentDate = new Date().toISOString();
         const fromDate = '2023-03-01';
-        underTest.conditions =
-            new CustomCreativeLinksSearchCondition('', fromDate, '');
+        underTest.createdOnWithZoneTime = fromDate;
         spyOn(mockMomentService, 'getMoment').and.returnValue(currentDate);
         spyOn(mockDatePipe, 'transform').and.returnValue(fromDate);
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(true);
@@ -736,12 +744,11 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.isSearchingConditionExpanded).toBeFalsy();
     });
 
-    it('Method initConditions SHOULD work correctly WHEN isShowingSearch is true and fromDate condition is null or empty', () => {
+    it('Method initConditions SHOULD work correctly WHEN isShowingSearch is true and createdOnWithZoneTime is null or empty', () => {
         // given
         underTest.isShowingSearch = true;
         const currentDate = new Date().toISOString();
-        underTest.conditions =
-            new CustomCreativeLinksSearchCondition();
+        underTest.createdOnWithZoneTime = '';
         spyOn(mockMomentService, 'getMoment').and.returnValue(currentDate);
         spyOn(mockDatePipe, 'transform').and.returnValue(currentDate);
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(true);

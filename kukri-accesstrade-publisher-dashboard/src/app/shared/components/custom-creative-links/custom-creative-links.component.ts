@@ -112,6 +112,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     itemPerGroup: number;
     isNoData = true;
     isShowingSearch = false;
+    createdOnWithZoneTime = '';
 
     constructor(
         protected creativeService: CreativeService,
@@ -158,7 +159,13 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
-                this.conditions.fromDate = this.customCreatives[0].createdOn;
+                this.countryService.getZoneId().subscribe(
+                    (zoneId: string) => {
+                        this.zoneId = zoneId;
+                        this.createdOnWithZoneTime = this.momentService.convertDateTimeWithTimezone(
+                            this.customCreatives[0].createdOn, zoneId);
+                    }
+                );
                 this.totalCreativeCount = this.customCreatives.length;
                 this.isNoData = this.totalCreativeCount === 0;
                 this.isShowingSearch = !this.isNoData;
@@ -505,8 +512,8 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     initConditions() {
         if (this.isShowingSearch) {
             const toDate: string = this.momentService.getMoment();
-            this.conditions.fromDate = this.conditions.fromDate ?
-                this.datePipe.transform(this.conditions.fromDate, 'yyyy-MM-dd') : toDate;
+            this.conditions.fromDate = this.createdOnWithZoneTime ?
+                this.datePipe.transform(this.createdOnWithZoneTime, 'yyyy-MM-dd') : toDate;
             this.conditions.toDate = toDate;
             this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
         }
@@ -516,7 +523,8 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         if (this.conditions) {
             this.closeAllCreatives();
             this.resetIndex();
-            const fromDate = new Date(this.conditions.fromDate);
+            const fromDate = this.conditions.fromDate === this.createdOnWithZoneTime
+                ? this.customCreatives[0].createdOn : new Date(this.conditions.fromDate);
             const toDate = new Date(this.conditions.toDate);
             if (this.conditions.keyword) {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
