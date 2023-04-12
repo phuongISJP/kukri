@@ -381,14 +381,4 @@ export class MomentService {
     getDateTimeInMinute(): string {
         return this.formatDate( this.getMoment(), this.dateTimeInMinuteFormat );
     }
-
-    /**
-     * Get the date with the given zone ID.
-     * @param {string} date to convert.
-     * @param {string} zoneId of publisher's country.
-     * @return Date with the given zone ID
-     */
-    convertDateTimeWithTimezone(date: string, zoneId: string ): any {
-        return moment(date).tz(zoneId);
-    }
 }
