@@ -143,7 +143,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         const landingUrls: AcceptedUrl[] = [{"displayValue": '', "validationValue": ''}];
         const imageUrls: AcceptedUrl[] = [{"displayValue": '', "validationValue": ''}];
         const customCreatives: CustomCreative[] = [new CustomCreative()];
-        customCreatives[0].createdOn = '2023-03-22';
+        const createdOns = [new Date('2023-03-20 10:06:12'), new Date('2023-04-12 14:01:17')];
         const acceptedUrls: AcceptedUrls = {
             "landingUrls": landingUrls,
             "imageUrls": imageUrls
@@ -162,6 +162,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         spyOn(underTest, 'updateOnLanguageChange').and.stub();
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'setRangePicker').and.stub();
+        spyOn(underTest, 'getSortedDates').and.returnValue(createdOns);
 
         // when
         underTest.ngOnInit();
@@ -203,6 +204,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(false);
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'setRangePicker').and.stub();
+        spyOn(underTest, 'getSortedDates').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -845,6 +847,23 @@ describe('CustomCreativeLinksComponent Test', () => {
         expect(underTest.conditions.fromDate).toBe(expectedFromDate);
         expect(underTest.conditions.toDate).toBe(expectedToDate);
         expect(mockMomentService.formatDate).toHaveBeenCalledTimes(2);
+    });
+
+    it('Method getSortedDates SHOULD return correct array when called', () => {
+        // given
+        const customCreative1 = new CustomCreative();
+        customCreative1.createdOn = '2023-04-12 14:01:17';
+        const customCreative2 = new CustomCreative();
+        customCreative2.createdOn = '2023-03-20 10:06:12';
+        const customCreatives: CustomCreative[] = [customCreative1, customCreative2];
+        spyOn(mockDatePipe, 'transform').and.stub();
+        const expected = [new Date('2023-03-20 10:06:12'), new Date('2023-04-12 14:01:17')];
+
+        // when
+        const actual = underTest.getSortedDates(customCreatives);
+
+        // then
+        expect(actual).toEqual(expected);
     });
 
     function initSubIds(): Array<SubId> {

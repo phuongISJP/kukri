@@ -11,7 +11,7 @@ import {
     AcceptedUrl,
     AcceptedUrls,
     AdditionalSubId,
-    CustomCreative, 
+    CustomCreative,
     CustomCreativeLinksSearchCondition,
     Item,
     ItemGroup,
@@ -36,8 +36,6 @@ import {DatePipe} from '@angular/common';
 import {
     DateBasedReportComponent
 } from '../../../dashboard/sites/reports/date-based-report.component';
-import {forkJoin} from "rxjs/observable/forkJoin";
-import string = reportColumnType.string;
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -158,7 +156,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .flatMap( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
-                this.conditions.fromDate = this.customCreatives[0].createdOn;
+                this.conditions.fromDate = this.getSortedDates(this.customCreatives)[0];
                 this.totalCreativeCount = this.customCreatives.length;
                 this.isNoData = this.totalCreativeCount === 0;
                 this.isShowingSearch = !this.isNoData;
@@ -562,5 +560,11 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
             this.dateRangePicker.range = this.dateRangePicker.range + this.refreshPickerRangeCharacter;
         }
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
+    }
+
+    getSortedDates(customCreatives: any) {
+        const createdOns = customCreatives.map((customCreative) => new Date(customCreative.createdOn));
+        createdOns.sort((firstElement, secondElement) => firstElement - secondElement);
+        return createdOns;
     }
 }
