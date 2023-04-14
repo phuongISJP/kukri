@@ -131,6 +131,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.initConversionStatus();
         this.checkAccountActivated();
         this.setEmail();
+        this.firstLoad();
     }
 
     checkAccountActivated() {
@@ -326,6 +327,13 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             this.isChecked = false;
         }
     };
+
+    firstLoad(): void {
+      this.currentPage = 1;
+      let pageSize = this.selectedPageSize.value as number;
+      this.showFrom = (this.currentPage - 1) * pageSize + 1;
+      this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
+    }
 
     getInvoiceNumberAndPaymentDate() {
         this.route.params.subscribe(params => {
