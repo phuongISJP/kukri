@@ -85,6 +85,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     allItemsCount: number;
     campaignPlaceHolder = campaignPlaceHolder;
     isChecked: boolean = false;
+    isFirstLoad: boolean = true;
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup(periodBase.conversionDate),
         new ItemGroup(periodBase.confirmationDate),
@@ -191,6 +192,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isDefaultResult = false;
         this.allComplete = false;
         this.isChecked = false;
+        this.isFirstLoad = true;
         this.setPage(1);
     }
 
@@ -300,7 +302,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.allItemsCount = conversionReportDetails.campaignCount;
                 this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
                 this.isLoading = false;
-                this.firstLoadShowEntries(this.allItemsCount);
+                if(this.isFirstLoad){
+                    this.isFirstLoad = false;
+                    this.firstLoadShowEntries(this.allItemsCount);
+                }
             },
             error => {
                 this.isFailed = true;
