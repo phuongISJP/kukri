@@ -314,10 +314,8 @@ describe( 'Test ConversionReportComponent: ', () => {
 
     it( 'Method setPagination SHOULD set correct data WHEN called', () => { 
         //given
-        underTest.currentPage = 1
+        underTest.currentPage = 1;
         underTest.allItemsCount = 12;
-
-        spyOn(underTest, 'showFrom').and.stub();
 
         // when
         underTest.setPagination();
