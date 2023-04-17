@@ -325,7 +325,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     setPagination() {
         let pageSize = this.selectedPageSize.value as number;
-        this.showFrom = (this.currentPage - 1) * this.currentPageSize + 1;
+        this.showFrom = (this.currentPage - 1) * pageSize + 1;
         this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
         this.allComplete = false;
         this.isChecked = false;
