@@ -310,6 +310,30 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
+    it( 'Method setCurrentPageData SHOULD call method setPagination WHEN get conversions report successfully', () => { 
+        //given
+        const conversion1: CampaignSummary = createConversionCampaignSummary( 123 );
+        const conversion2: CampaignSummary = createConversionCampaignSummary( 412 );
+        const conversionReportItems: CampaignSummary[] = [conversion1, conversion2];
+        const totalReward: number = 535;
+        const totalConversionsCount: number = 250;
+        const isPostbackEnabled: boolean = false;
+        const campaignCount: number = 2;
+        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, totalReward, totalConversionsCount, false, 2,'USD');
+
+        const response: Observable<ConversionReportDetails> = Observable.of( expected );
+        spyOn( mockReportService, 'getConversionCampaignSummaryReport' ).and.returnValue( response );
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.stub();
+        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        spyOn( underTest, 'setPagination' ).and.stub();
+
+        // when
+        underTest.setCurrentPageData();
+
+        // then
+        expect( underTest.setPagination ).toHaveBeenCalled();
+    } );
+
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
         // given
         underTest.conditions = new ConversionReportConditions( '', '' );

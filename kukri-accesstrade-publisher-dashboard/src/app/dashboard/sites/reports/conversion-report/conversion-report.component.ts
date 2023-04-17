@@ -299,7 +299,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.totalConversionsCount = conversionReportDetails.conversionCount;
                 this.allItemsCount = conversionReportDetails.campaignCount;
                 this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
-                this.setPagination(this.selectedPageSize.value as number);
+                this.setPagination();
                 this.isLoading = false;
             },
             error => {
@@ -323,8 +323,9 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
     };
 
-    setPagination(pageSize: number) {
-        this.showFrom = (this.currentPage - 1) * pageSize + 1;
+    setPagination() {
+        let pageSize = this.selectedPageSize.value as number;
+        this.showFrom = (this.currentPage - 1) * this.currentPageSize + 1;
         this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
         this.allComplete = false;
         this.isChecked = false;
@@ -446,7 +447,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.selectedPageSize = selectedPageSize;
         let pageSize = this.selectedPageSize.value as number;
         this.setTablePageSize(pageSize);
-        this.setPagination(pageSize);
     }
 
     someComplete() {
