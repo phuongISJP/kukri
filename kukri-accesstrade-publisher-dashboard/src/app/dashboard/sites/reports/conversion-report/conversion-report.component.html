@@ -124,7 +124,7 @@
                         </ng-container>
                     </ng-container>
                     </tbody>
-                    <tr class="report-bottom">
+                    <tr class="report-bottom" *ngIf="!isLoading">
                         <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
                         <td colspan="6">
                             <div class="pagination">
