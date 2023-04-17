@@ -131,7 +131,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.initConversionStatus();
         this.checkAccountActivated();
         this.setEmail();
-        this.firstLoad();
     }
 
     checkAccountActivated() {
@@ -301,6 +300,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.allItemsCount = conversionReportDetails.campaignCount;
                 this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
                 this.isLoading = false;
+                this.firstLoadShowEntries(this.allItemsCount);
             },
             error => {
                 this.isFailed = true;
@@ -328,11 +328,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         }
     };
 
-    firstLoad(): void {
+    firstLoadShowEntries (allItemsCount : number): void {
       this.currentPage = 1;
       let pageSize = this.selectedPageSize.value as number;
       this.showFrom = (this.currentPage - 1) * pageSize + 1;
-      this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
+      this.showTo = (this.showFrom + pageSize - 1) > allItemsCount ? allItemsCount : (this.showFrom + pageSize - 1);
     }
 
     getInvoiceNumberAndPaymentDate() {
