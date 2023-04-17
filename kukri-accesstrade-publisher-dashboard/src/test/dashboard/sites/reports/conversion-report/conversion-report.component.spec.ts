@@ -281,7 +281,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.isLoading ).toBeFalsy();
     } );
 
-    it( 'Method setCurrentPageData SHOULD set correct conversion campaign summary reports WHEN get conversions report successfully', () => {
+    it( 'Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination WHEN get conversions report successfully', () => {
         // given
         const conversion1: CampaignSummary = createConversionCampaignSummary( 123 );
         const conversion2: CampaignSummary = createConversionCampaignSummary( 412 );
@@ -296,6 +296,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( mockReportService, 'getConversionCampaignSummaryReport' ).and.returnValue( response );
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.stub();
         spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        spyOn( underTest, 'setPagination' ).and.stub();
 
         // when
         underTest.setCurrentPageData();
@@ -308,6 +309,22 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.allItemsCount ).toBe( campaignCount );
         expect( underTest.isPostbackEnabled ).toBe( isPostbackEnabled );
         expect( underTest.isLoading ).toBeFalsy();
+        expect( underTest.setPagination ).toHaveBeenCalled();
+    } );
+
+    it( 'Method setPagination SHOULD set correct data WHEN called', () => { 
+        //given
+        underTest.currentPage = 1;
+        underTest.allItemsCount = 12;
+
+        // when
+        underTest.setPagination();
+
+        // then
+        expect(underTest.showFrom).toEqual(1);
+        expect(underTest.showTo).toEqual(10);
+        expect(underTest.allComplete).toBeFalsy;
+        expect(underTest.isChecked).toBeFalsy;
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
