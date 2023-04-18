@@ -281,7 +281,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     setTablePageSize(size: number): void {
         this.currentPageSize = size;
-        this.setPage(1);
     }
 
     setPage(pageNo: number): void {
