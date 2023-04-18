@@ -44,6 +44,16 @@ export class EditComponent extends BaseOnboardingEmailComponent {
         this.initializeFormatChangePopupConfiguration();
     }
 
+    ngOnInit() {
+        if(!this.isPermittedToEdit){
+            this.redirectToDetailPage();
+        }
+    }
+
+    redirectToDetailPage(): void {
+        this.router.navigate( ['../details'], { relativeTo: this.route } )
+    }
+
     submitEmailTemplate() {
         this.isLoading = true;
         if ( this.format == this.emailTemplateFormat.html ) {

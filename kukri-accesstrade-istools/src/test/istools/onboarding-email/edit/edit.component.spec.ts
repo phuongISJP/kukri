@@ -75,6 +75,18 @@ describe( 'EditComponent test', () => {
             underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe, externalFileReaderService );
         } ) );
 
+    it( 'Method ngOnInit SHOULD call redirectToDetailPage method and set isPermittedToEdit false WHEN staff does not has permission', () => {
+        // given
+        underTest.isPermittedToEdit = false;
+        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
+    } );
+
     it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForHtml method WHEN format is Html', () => {
         // given
         underTest.format = EmailTemplateFormat.html;
