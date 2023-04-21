@@ -25,6 +25,9 @@ class MockEmailTemplateService {
 }
 
 class MockPermissionService {
+    hasPermission(): Observable<any> {
+        return of( null );
+    }
 }
 
 class MockRouter {
@@ -75,15 +78,16 @@ describe( 'EditComponent test', () => {
             underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe, externalFileReaderService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD call redirectToDetailPage method and set isPermittedToEdit false WHEN staff does not has permission', () => {
+    it( 'Method ngOnInit SHOULD call redirectToDetailPage method false WHEN staff does not has permission edit', () => {
         // given
-        underTest.isPermittedToEdit = false;
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
         spyOn( underTest, 'redirectToDetailPage' ).and.stub();
-
+        
         // when
         underTest.ngOnInit();
 
         // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
     } );
 

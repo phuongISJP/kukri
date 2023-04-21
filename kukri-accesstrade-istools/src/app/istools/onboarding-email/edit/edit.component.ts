@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { BaseOnboardingEmailComponent } from "../base-onboarding-email.component";
 import {
@@ -9,6 +9,7 @@ import {
     maxBodyLength as MAX_BODY_LENGTH,
     maxSubjectLength as MAX_SUBJECT_LENGTH,
     parentSpecificEditorClassNames,
+    Permissions
 } from "../../../shared/constants";
 import {
     CountryService,
@@ -17,7 +18,7 @@ import {
     PermissionService
 } from "../../../shared/services";
 import { EmailTemplateError, PopupConfiguration } from "../../../shared/models";
-import { forkJoin } from "rxjs";
+import { Observable, forkJoin } from "rxjs";
 import { SanitizeHtmlPipe } from "../../../shared/pipes";
 
 @Component( {
@@ -45,13 +46,19 @@ export class EditComponent extends BaseOnboardingEmailComponent {
     }
 
     ngOnInit() {
-        if(!this.isPermittedToEdit){
-            this.redirectToDetailPage();
-        }
-    }
-
-    redirectToDetailPage(): void {
-        this.router.navigate( ['../details'], { relativeTo: this.route } )
+        this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit ).subscribe(
+            hasPermission => {
+                this.isPermittedToEdit = hasPermission;
+                if(!this.isPermittedToEdit){
+                    this.redirectToDetailPage();
+                }else{
+                    this.setContents();
+                }
+            },
+            error => {
+                    this.redirectToDetailPage();
+            }
+        );
     }
 
     submitEmailTemplate() {

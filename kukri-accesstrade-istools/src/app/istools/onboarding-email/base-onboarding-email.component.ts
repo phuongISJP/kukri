@@ -15,7 +15,6 @@ import { SanitizeHtmlPipe } from "../../shared/pipes";
 import { parentSpecificEditorClassNames } from "../../shared/constants/email-template/common";
 
 export class BaseOnboardingEmailComponent {
-
     errorAlertSwitch: boolean = false;
     successAlertSwitch: boolean = false;
     parentErrorAlertSwitch: boolean = false;
