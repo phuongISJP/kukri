@@ -1,5 +1,5 @@
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="errorAlertSwitch" [messages]="errorMessage"></alert>
-<form #emailTemplateForm="ngForm" (submit)="submitEmailTemplate()">
+<form *ngIf="isPermittedToEdit" #emailTemplateForm="ngForm" (submit)="submitEmailTemplate()">
   <div class="form-horizontal ng-pristine ng-valid">
     <div class="form-group">
       <label class="col-md-1 control-label">Format</label>
@@ -57,6 +57,10 @@
     </div>
   </div>
 </form>
+<div *ngIf="!isPermittedToEdit">
+  <alert class="" [autoHide]="false" [alertClassName]="'alert-danger'"
+        [messages]="noPermissionMessage"></alert>
+</div>
 
 <loader [isLoaderVisible]="isLoading"></loader>
 <at-popup [popupConfiguration]="formatChangePopupConfiguration" (confirmPopup)="handleConfirmationToSwitchToRichText($event)" [isVisible]="confirmationPopupAllowed"></at-popup>

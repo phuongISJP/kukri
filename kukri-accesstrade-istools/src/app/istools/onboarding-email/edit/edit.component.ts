@@ -26,13 +26,13 @@ import { SanitizeHtmlPipe } from "../../../shared/pipes";
 } )
 
 export class EditComponent extends BaseOnboardingEmailComponent {
-
     maxSubjectLength: number = MAX_SUBJECT_LENGTH;
     maxBodyLength: number = MAX_BODY_LENGTH;
     emailTemplateError: any = EmailTemplateError;
     confirmationPopupAllowed: boolean;
     formatChangePopupConfiguration: PopupConfiguration = new PopupConfiguration();
     valueHolder: string =  '';
+    readonly noPermissionMessage: string = "You do not have permission.";
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -48,11 +48,12 @@ export class EditComponent extends BaseOnboardingEmailComponent {
     ngOnInit() {
         this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit ).subscribe(
             hasPermission => {
-                this.isPermittedToEdit = hasPermission;
-                if(!this.isPermittedToEdit){
-                    this.redirectToDetailPage();
-                }else{
+                if (hasPermission) {
+                    this.isPermittedToEdit = hasPermission;
+
                     this.setContents();
+                } else {
+                    this.isLoading = false;
                 }
             },
             error => {

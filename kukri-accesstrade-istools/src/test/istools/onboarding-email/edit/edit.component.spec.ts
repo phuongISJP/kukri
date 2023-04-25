@@ -81,14 +81,12 @@ describe( 'EditComponent test', () => {
     it( 'Method ngOnInit SHOULD call redirectToDetailPage method false WHEN staff does not has permission edit', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
-        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
         
         // when
         underTest.ngOnInit();
 
         // then
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-        expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
     } );
 
     it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForHtml method WHEN format is Html', () => {
