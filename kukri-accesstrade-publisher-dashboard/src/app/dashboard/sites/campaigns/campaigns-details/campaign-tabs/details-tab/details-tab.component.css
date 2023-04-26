@@ -245,10 +245,6 @@ u {
     height: 80px;
 }
 
-.show-more-distance-top {
-    padding-top: 10px;
-}
-
 .expand {
   overflow: visible;
   height: auto;
@@ -267,6 +263,10 @@ u {
     white-space: -pre-wrap;
     white-space: -o-pre-wrap;
     white-space: pre-wrap;
+}
+
+.pt-10 {
+    padding-top: 10px;
 }
 
 @media screen and (max-width: 768px) {
