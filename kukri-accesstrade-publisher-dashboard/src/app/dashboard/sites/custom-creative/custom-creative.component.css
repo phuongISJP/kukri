@@ -1,0 +1,10 @@
+.campaign-custom-creatives {
+    align-items: flex-start;
+    align-self: stretch;
+    background: #FFFFFF;
+    padding: 16px;
+    display: block;
+    flex-direction: column;
+    flex: none;
+    text-overflow: ellipsis;
+}

@@ -14,3 +14,4 @@ export * from './custom-creative-links';
 export * from './accepted-url-format/accepted-url-format.component';
 export * from './popup-email-verification/popup-email-verification.component';
 export * from './affiliation-link-urls/affiliation-link-urls.component';
+export * from './advance-custom-creative/advance-custom-creative.component';
