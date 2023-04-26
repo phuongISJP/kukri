@@ -18,6 +18,8 @@ import { HttpResponse } from '@angular/common/http';
 export class DetailsComponent extends BaseOnboardingEmailComponent {
 
     isDetailsPage: boolean = true;
+    isPermittedToShow: boolean = false;
+    readonly noPermissionMessage: string = "You do not have permission.";
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -26,6 +28,16 @@ export class DetailsComponent extends BaseOnboardingEmailComponent {
                  protected route: ActivatedRoute,
                 protected sanitizeHtmlPipe: SanitizeHtmlPipe) {
         super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+    }
+
+    ngOnInit() {
+        this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
+                hasPermission => {
+                    if ( hasPermission ) {
+                        this.isPermittedToShow = hasPermission;
+                    }
+                }
+            );
     }
 
     updateDelivery( event: any ) {

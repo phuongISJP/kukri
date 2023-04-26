@@ -21,6 +21,9 @@ class MockEmailTemplateService {
 };
 
 class MockPermissionService {
+    hasPermission(): Observable<any> {
+        return of( null );
+    }
 };
 
 class MockRouter {
@@ -184,4 +187,15 @@ describe( 'DetailsComponent test', () => {
         expect( underTest.setSuccessMessage ).toHaveBeenCalledWith( successMessage );
         expect( underTest.setErrorMessage ).not.toHaveBeenCalled();
     });
+
+    it( 'Method ngOnInit SHOULD call redirectToDetailPage method false WHEN staff does not has permission show', () => {
+        // given
+        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
+        
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
+    } );
 });
