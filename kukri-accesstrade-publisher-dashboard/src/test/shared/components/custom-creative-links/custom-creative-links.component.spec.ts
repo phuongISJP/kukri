@@ -684,11 +684,11 @@ describe('CustomCreativeLinksComponent Test', () => {
     it('Method search SHOULD work correctly data WHEN keyword is not null or empty ', () => {
         // given
         underTest.conditions =
-            new CustomCreativeLinksSearchCondition('emma', '2023-03-01', '2023-03-31');
+            new CustomCreativeLinksSearchCondition('JOHnnY', '2023-03-01', '2023-03-31');
         const createdOn1 = '2023-03-15';
         const createdOn2 = '2023-03-18';
         const customCreative1: CustomCreative = new CustomCreative('test', 'test1', 'test2',
-            null, true, true, true, createdOn1, 'emma');
+            null, true, true, true, createdOn1, 'johnny');
         const customCreative2: CustomCreative = new CustomCreative('test1', 'test2', 'test3',
             null, true, true, true, createdOn2, 'test123');
         const expected: CustomCreative[] = [customCreative1];
