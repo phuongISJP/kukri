@@ -519,7 +519,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
             if (this.conditions.keyword) {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
                     const createdOn = this.convertStringToDateWithFormatted(item.createdOn);
-                    return item.name.includes(this.conditions.keyword) &&
+                    return item.name.toLowerCase().includes(this.conditions.keyword.toLowerCase()) &&
                         (createdOn >= fromDate && createdOn <= toDate);
                 });
             } else {

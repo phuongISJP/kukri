@@ -139,6 +139,24 @@
         margin-left: 0;
         margin-right: 0;
     }
+
+    .pl-0-desktop,  pr-0-desktop, px-0-desktop{
+        padding-right: initial;
+        padding-left: initial;
+    }
+}
+
+.pl-0-desktop {
+    padding-left: 0;
+}
+
+.px-0-desktop {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.pr-0-desktop {
+    padding-right: 0;
 }
 
 .ion-android-close {
