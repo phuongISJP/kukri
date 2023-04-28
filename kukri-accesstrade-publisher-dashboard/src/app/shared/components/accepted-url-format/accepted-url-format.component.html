@@ -27,6 +27,18 @@
                 (onClip)="onCopy($event, landingUrl.displayValue)"></i>
             </div>
           </div>
+          <ng-template [ngIf]="invalidLandingUrls?.length > 0">
+            <h4>{{"Landing URL is not in accepted URL formats" | translate}}</h4>
+            <div *ngFor="let invalidLandingUrl of invalidLandingUrls " class="row form-group">
+              <div class="col-md-11 col-xs-11">
+                <pre class="text-left copy-link text-no-wrap"><code tabindex="0">{{invalidLandingUrl.displayValue}}</code></pre>
+              </div>
+              <div class="col-md-1 col-xs-1 link-copy-icon">
+                <i class="ion ion-ios-copy copy-icon" title="{{'Copy link' | translate}}" [clip]="invalidLandingUrl.displayValue"
+                  (onClip)="onCopy($event, invalidLandingUrl.displayValue)"></i>
+              </div>
+            </div>
+          </ng-template>
         </div>
       </div>
     </div>

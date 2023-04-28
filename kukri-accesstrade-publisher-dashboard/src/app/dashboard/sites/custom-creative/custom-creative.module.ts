@@ -1,11 +1,19 @@
 import { NgModule } from '@angular/core';
-import { AdvanceCustomCreativeModule, BaseModule } from 'src/app/shared/modules';
+import {
+    BaseModule,
+    CustomCreativeFormModule
+} from 'src/app/shared/modules';
 import { CustomCreativeComponent } from './custom-creative.component';
+import { MatProgressBarModule } from '@angular/material';
+import { AlertModule } from 'src/app/shared/modules/alert.module';
+
 
 @NgModule({
     imports: [
         BaseModule,
-        // AdvanceCustomCreativeModule,
+        CustomCreativeFormModule,
+        MatProgressBarModule,
+        AlertModule
     ],
     declarations: [CustomCreativeComponent],
     exports: [CustomCreativeComponent],

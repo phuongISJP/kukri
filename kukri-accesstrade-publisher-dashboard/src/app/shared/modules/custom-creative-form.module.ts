@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common'
 import { FormsModule } from '@angular/forms'
 import { MatTabsModule } from "@angular/material";
 import { TranslateModule } from "@ngx-translate/core";;
-import { AdvanceCustomCreativeComponent } from "../components";
+import { CustomCreativeFormComponent } from "../components";
 import { SingleSelectorModule } from "./single-selector.module";
 import { AcceptedUrlFormatModule } from "./accepted-url-format.module";
 import { AlertModule } from "./alert.module";
@@ -20,8 +20,8 @@ import { SingleAutocompleteModule } from "./single-autocomplete.module";
         AlertModule,
         SingleAutocompleteModule
     ],
-    declarations: [ AdvanceCustomCreativeComponent ],
-    exports: [ AdvanceCustomCreativeComponent ],
+    declarations: [ CustomCreativeFormComponent ],
+    exports: [ CustomCreativeFormComponent ],
 } )
-export class AdvanceCustomCreativeModule {
+export class CustomCreativeFormModule {
 }

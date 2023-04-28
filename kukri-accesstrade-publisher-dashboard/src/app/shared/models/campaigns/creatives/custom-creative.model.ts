@@ -19,6 +19,7 @@ export class CustomCreative {
     isDisplayCreativeLinks: boolean;
     campaignName: string;
     campaignId: number;
+    landingUrls: string[];
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
         selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLink: boolean = false, isDisplayCreativeLinks: boolean = false) {

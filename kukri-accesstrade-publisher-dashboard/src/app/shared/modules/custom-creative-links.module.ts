@@ -5,9 +5,10 @@ import { ClipModule } from 'ng2-clip';
 import { AlertModule } from './alert.module';
 import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
+import { CustomCreativeFormModule } from './custom-creative-form.module';
 import { CreativeLinksModule } from './creative-links.module';
 import { CustomCreativeLinksComponent } from "../components";
-import { AdvanceCustomCreativeModule, BaseModule } from '../modules';
+import { BaseModule } from '../modules';
 
 @NgModule( {
     imports: [
@@ -21,7 +22,7 @@ import { AdvanceCustomCreativeModule, BaseModule } from '../modules';
         MatStepperModule,
         MatTabsModule,
         PopupModule,
-        AdvanceCustomCreativeModule
+        CustomCreativeFormModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],

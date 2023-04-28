@@ -104,10 +104,8 @@ describe( "CustomCreativeLinksComponent Test", () => {
         Assert.assertSame( underTest.siteId, siteId );
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.customCreatives ).not.toBeNull();
-        expect( underTest.subIds ).not.toBeNull();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith(siteId, underTest.campaignId );
-        expect( mockSiteService.listSubIds ).toHaveBeenCalledWith( siteId );
         expect( underTest.isMobileView ).toBeFalsy();
         expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
     });

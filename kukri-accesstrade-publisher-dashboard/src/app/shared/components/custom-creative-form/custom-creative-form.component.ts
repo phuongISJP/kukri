@@ -1,18 +1,19 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
 import { AcceptedUrl, AcceptedUrls, AdditionalSubId, CustomCreative, Item, ItemGroup, SubId, SubIdGroup } from '../../models';
-import { ADDITIONAL_SUB_ID, TAB_VALUE, defaultAcceptedLandingUrlsPattern, siteSubIdLimit } from '../../constants';
+import { ADDITIONAL_SUB_ID, TAB_VALUE, apiParamValueSeparator, defaultAcceptedLandingUrlsPattern, siteSubIdLimit } from '../../constants';
 import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
+import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
 
 @Component( {
-    selector: 'advance-custom-creative',
-    templateUrl: './advance-custom-creative.component.html',
-    styleUrls: ['./advance-custom-creative.component.scss']
+    selector: 'custom-creative-form',
+    templateUrl: './custom-creative-form.component.html',
+    styleUrls: ['./custom-creative-form.component.scss']
 } )
 
-export class AdvanceCustomCreativeComponent implements OnInit{
-    @Input() isCustomCreativeAvailable: boolean;
-    @Input() isMultipleCustomCreative: boolean;
+export class CustomCreativeFormComponent implements OnInit{
+    @Input() isCustomCreativeAvailable: boolean = false;
+    @Input() isMultipleCustomCreative: boolean = false;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
     @Input() campaignId: number;
     @Output() onGenerate = new EventEmitter<CustomCreative>();
@@ -34,22 +35,28 @@ export class AdvanceCustomCreativeComponent implements OnInit{
     customTabLabel = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
     selectedOriginalCreative: Item = new ItemGroup( "", undefined );
     acceptedUrls: AcceptedUrls;
-    acceptedLandingUrlsPattern: string;
+    acceptedLandingUrlsPattern: string = "http(s)?://.*";
     acceptedImageUrlsPattern: string;
     landingUrls: AcceptedUrl[]=[];
     landingUrlsPlaceHolder : string = '';
     imageUrlsPlaceHolder : string = '';
     originalCreatives: ItemGroup[] = [];
-    showSubIds: boolean = false;
+    showOptions: boolean = false;
     campaignsForSelector: ItemGroup[];
     selectedCampaign: Item = null;
+    urls: string ='';
+    siteId: number;
+    invalidLandingUrls: AcceptedUrl[]=[];
+    alertAcceptedUrlFormat: boolean = false;
+    isNotAcceptedlandingUrlsFormat: boolean;
+    campaignAcceptLinkRules: CampaignAcceptLinkRule[];
 
     constructor(private siteService: SiteService, private creativeService: CreativeService) { }
 
     ngOnInit(){
-        const siteId = this.siteService.getCurrentSiteId();
-        if (!this.isCustomCreativeAvailable) {
-            this.creativeService.listOriginalCreatives(siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
+        this.siteId = this.siteService.getCurrentSiteId();
+        if (!this.isCustomCreativeAvailable && !this.isMultipleCustomCreative) {
+            this.creativeService.listOriginalCreatives(this.siteId, this.campaignId).subscribe((originalCreatives: OriginalCreativeDetails[]) => {
                 this.originalCreatives = originalCreatives.map(originalCreative => new ItemGroup(originalCreative.name, originalCreative.landingUrl));
                 if(this.newCustomCreative.isQuickLink){
                     this.selectedOriginalCreative = this.originalCreatives[0];
@@ -63,39 +70,48 @@ export class AdvanceCustomCreativeComponent implements OnInit{
         }
 
         if (this.isMultipleCustomCreative) {
-            this.campaignsForSelector = [new ItemGroup('1-abc', 1, null, false), new ItemGroup('2-sddd', 2, null, false)];
+            this.campaignsForSelector = [new ItemGroup('2836-Linh Create Camp', 2836, null, false), new ItemGroup('246-campaign invalid', 246, null, false)];
+            this.campaignAcceptLinkRules = [new CampaignAcceptLinkRule(2836, '2836-Linh Create Camp', 'LANDING_AND_IMAGE_URL', ['http://landing.page.com/','http://facebook.com/'])]
         }
-        this.creativeService.getCustomCreativeAcceptedUrls( siteId, this.campaignId ).flatMap( ( acceptedUrls: AcceptedUrls ) => {
-            this.acceptedUrls = acceptedUrls;
-            let acceptedLandingUrlsPatterns: string[] = [];
-            let acceptedImageUrlsPatterns: string[] = [];
-            this.acceptedUrls.landingUrls.forEach(item => acceptedLandingUrlsPatterns.push(item.validationValue));
-            this.acceptedUrls.imageUrls.forEach(item => acceptedImageUrlsPatterns.push(item.validationValue));
-            this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map(item => item.displayValue).join(', ');
-            this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map(item => item.displayValue).join(', ');
-            this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
-            this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
-            if ( !this.acceptedLandingUrlsPattern.trim() ) {
-                this.acceptedLandingUrlsPattern = defaultAcceptedLandingUrlsPattern;
-            }
-            if ( !this.acceptedImageUrlsPattern.trim() ) {
-                this.acceptedImageUrlsPattern = defaultAcceptedLandingUrlsPattern;
-            }
-            return this.siteService.listSubIds( siteId )} ).subscribe( ( subIdGroup: SubIdGroup ) => {
-        for ( let i: number = 0; i < siteSubIdLimit; i++ ) {
-            if ( subIdGroup.subIds[i] ) {
-                this.subIds.push( subIdGroup.subIds[i] );
-            } else {
-                this.subIds.push( new SubId() );
-            }
+
+        if (!this.isMultipleCustomCreative) {
+            this.getCustomCreativeAcceptedUrls();
         }
-        this.setDefaultLabelCustomSubIds();
-    },
-        error => {
-        } );
+
+        this.siteService.listSubIds(this.siteId).subscribe((subIdGroup: SubIdGroup) => {
+            for (let i: number = 0; i < siteSubIdLimit; i++) {
+                if (subIdGroup.subIds[i]) {
+                    this.subIds.push(subIdGroup.subIds[i]);
+                } else {
+                    this.subIds.push(new SubId());
+                }
+            }
+            this.setDefaultLabelCustomSubIds();
+        });
         this.generateSubIdAdditional();
     }
 
+    landingUrlsChanged(){
+        const landingUrls = this.urls.replace(/\n/gi, apiParamValueSeparator).split(apiParamValueSeparator).filter(item => item).map(item => item.trim());
+        const campaignAcceptLinkRule = this.campaignAcceptLinkRules[0];
+        this.invalidLandingUrls  = landingUrls.filter( url =>  !campaignAcceptLinkRule.shouldStartWithDomain[0].startsWith(url)).map(item => new AcceptedUrl(item));
+        this.selectedCampaign = new Item (campaignAcceptLinkRule.campaignName, campaignAcceptLinkRule.campaignId);
+        this.landingUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
+        if(campaignAcceptLinkRule.ruleType == 'LANDING_AND_IMAGE_URL'){
+            this.acceptedUrls = new AcceptedUrls();
+            this.acceptedUrls.imageUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
+        }
+        if( this.invalidLandingUrls.length > 0 && this.selectedCampaign){
+            this.alertAcceptedUrlFormat = true;
+            this.isNotAcceptedlandingUrlsFormat = false;
+        }else if(!this.selectedCampaign && landingUrls.length > 0){
+            this.isNotAcceptedlandingUrlsFormat = true;
+            this.alertAcceptedUrlFormat = false;
+        }else if(landingUrls.length == 0){
+            this.isNotAcceptedlandingUrlsFormat = false;
+            this.alertAcceptedUrlFormat = false;
+        }
+    }
 
     setDefaultLabelCustomSubIds(): void {
         this.subIds.forEach( ( item, index ) => {
@@ -121,17 +137,14 @@ export class AdvanceCustomCreativeComponent implements OnInit{
 
     validateUtmSubIds() {
         this.isUtmSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.utms );
-        console.log ('isUtmSubIdTabValid', this.isUtmSubIdTabValid);
     }
 
     validateTargetSubIds() {
         this.isTargetSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.targets );
-        console.log ('isTargetSubIdTabValid', this.isTargetSubIdTabValid);
     }
 
     validateOptSubIds() {
         this.isOptSubIdTabValid = this.validatorAllAdditionalSubIdsBy( this.opts );
-        console.log ('isOptSubIdTabValid', this.isOptSubIdTabValid);
     }
 
     validateCustomSubIds() {
@@ -214,8 +227,11 @@ export class AdvanceCustomCreativeComponent implements OnInit{
         }
     }
 
-    validateDefaultFields(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any ): boolean {
-        return this.validatorDefaultField( landingUrlValidation ) && this.validatorDefaultField( creativeNameValidation ) && this.validatorDefaultField( imageUrlValidation );
+    validateMultipleDefaultFields(landingUrlsValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
+        return this.selectedCampaign && this.validatorLandingUrlsField(landingUrlsValidation) && this.validatorDefaultField(creativeNameValidation) && this.validatorDefaultField(imageUrlValidation);
+    }
+    validateDefaultFields(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
+        return this.validatorDefaultField(landingUrlValidation) && this.validatorDefaultField(creativeNameValidation) && this.validatorDefaultField(imageUrlValidation);
     }
 
     validateOriginalCreative( creativeNameValidation: any ) {
@@ -230,8 +246,16 @@ export class AdvanceCustomCreativeComponent implements OnInit{
         } return true
     }
 
+    validatorLandingUrlsField( landingUrlsValidation: any ): boolean {
+        if ( landingUrlsValidation ) {
+            if ( landingUrlsValidation.required || this.isNotAcceptedlandingUrlsFormat ) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     generateByOriginalCreative() {
-        console.log('generateByOriginalCreative');
         this.setOriginalCreative();
         this.generate();
     }
@@ -246,8 +270,12 @@ export class AdvanceCustomCreativeComponent implements OnInit{
                 this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
             }
         }
+        this.newCustomCreative.landingUrls = this.urls.replace(/\n/gi, apiParamValueSeparator).split(apiParamValueSeparator);
         this.onGenerate.emit(this.newCustomCreative);
-        this.showSubIds = false;
+        this.showOptions = false;
+        this.newCustomCreative = new CustomCreative();
+        this.urls = '';
+        this.selectedCampaign = null;
     }
 
     setOriginalCreative() {
@@ -282,10 +310,48 @@ export class AdvanceCustomCreativeComponent implements OnInit{
             this.selectedCampaign = selectedCampaign;
             this.newCustomCreative.campaignName = selectedCampaign.name;
             this.newCustomCreative.campaignId = Number( selectedCampaign.value );
+            this.campaignId = Number( selectedCampaign.value );
+            this.getCustomCreativeAcceptedUrls();
         } else {
             this.selectedCampaign = null;
             this.newCustomCreative.campaignName = null;
             this.newCustomCreative.campaignId = null;
+            this.showOptions = false;
+            this.alertAcceptedUrlFormat = false;
         }
+    }
+
+    showHideOptions() {
+        if ((!this.showOptions && this.selectedCampaign && this.isMultipleCustomCreative) || (!this.showOptions && !this.isMultipleCustomCreative)) {
+            this.showOptions = !this.showOptions
+        } else if (this.showOptions) {
+            this.showOptions = !this.showOptions
+        }
+    }
+
+    getCustomCreativeAcceptedUrls() {
+        this.creativeService.getCustomCreativeAcceptedUrls(this.siteId, this.campaignId).subscribe((acceptedUrls: AcceptedUrls) => {
+            this.acceptedUrls = acceptedUrls;
+            let acceptedLandingUrlsPatterns: string[] = [];
+            let acceptedImageUrlsPatterns: string[] = [];
+            this.acceptedUrls.landingUrls.forEach(item => acceptedLandingUrlsPatterns.push(item.validationValue));
+            this.acceptedUrls.imageUrls.forEach(item => acceptedImageUrlsPatterns.push(item.validationValue));
+            this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map(item => item.displayValue).join(', ');
+            this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map(item => item.displayValue).join(', ');
+            this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join('|');
+            this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join('|');
+            if (!this.acceptedLandingUrlsPattern.trim()) {
+                this.acceptedLandingUrlsPattern = defaultAcceptedLandingUrlsPattern;
+            }
+            if (!this.acceptedImageUrlsPattern.trim()) {
+                this.acceptedImageUrlsPattern = defaultAcceptedLandingUrlsPattern;
+            }
+        },
+        error => {
+        });
+    }
+
+    openFormatIsNotAcceptedUrl(){
+        this.isVisibleAcceptedUrlFormat = true;
     }
 }

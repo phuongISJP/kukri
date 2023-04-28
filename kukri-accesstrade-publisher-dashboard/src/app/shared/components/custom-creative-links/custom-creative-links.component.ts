@@ -65,7 +65,6 @@ export class CustomCreativeLinksComponent {
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
-        console.log('isCustomCreativeAvailable', this.isCustomCreativeAvailable);
         this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .subscribe( ( customCreatives: CustomCreative[] ) => {
                 this.customCreatives = customCreatives;
@@ -99,13 +98,11 @@ export class CustomCreativeLinksComponent {
     }
 
     generate(data: CustomCreative) {
-        console.log('generate data', data);
         this.isLoading = true;
         this.creativeService.generateCustomCreative( this.siteId, this.campaignId, data )
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
                 if ( response.isStatusOk ) {
-                    console.log('createdCustomCreative',this.createdCustomCreative);
                     this.customCreatives.push( this.createdCustomCreative );
                     this.totalCreativeCount = this.customCreatives.length;
                     this.newCustomCreative = new CustomCreative();
