@@ -8,11 +8,15 @@ import { SingleSelectorModule } from "./single-selector.module";
 import { AcceptedUrlFormatModule } from "./accepted-url-format.module";
 import { AlertModule } from "./alert.module";
 import { SingleAutocompleteModule } from "./single-autocomplete.module";
+import { BaseModule } from "./base.module";
+import { CustomFormsModule } from "ng2-validation";
 
 @NgModule( {
     imports: [
+        BaseModule,
         CommonModule,
         FormsModule,
+        CustomFormsModule,
         MatTabsModule,
         TranslateModule.forRoot(),
         SingleSelectorModule,

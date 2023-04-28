@@ -35,7 +35,7 @@ export class CustomCreativeFormComponent implements OnInit{
     customTabLabel = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_LABEL;
     selectedOriginalCreative: Item = new ItemGroup( "", undefined );
     acceptedUrls: AcceptedUrls;
-    acceptedLandingUrlsPattern: string = "http(s)?://.*";
+    acceptedLandingUrlsPattern: string;
     acceptedImageUrlsPattern: string;
     landingUrls: AcceptedUrl[]=[];
     landingUrlsPlaceHolder : string = '';
@@ -94,6 +94,7 @@ export class CustomCreativeFormComponent implements OnInit{
     landingUrlsChanged(){
         const landingUrls = this.urls.replace(/\n/gi, apiParamValueSeparator).split(apiParamValueSeparator).filter(item => item).map(item => item.trim());
         const campaignAcceptLinkRule = this.campaignAcceptLinkRules[0];
+        this.newCustomCreative.landingUrls = landingUrls;
         this.invalidLandingUrls  = landingUrls.filter( url =>  !campaignAcceptLinkRule.shouldStartWithDomain[0].startsWith(url)).map(item => new AcceptedUrl(item));
         this.selectedCampaign = new Item (campaignAcceptLinkRule.campaignName, campaignAcceptLinkRule.campaignId);
         this.landingUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
@@ -227,40 +228,8 @@ export class CustomCreativeFormComponent implements OnInit{
         }
     }
 
-    validateMultipleDefaultFields(landingUrlsValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
-        return this.selectedCampaign && this.validatorLandingUrlsField(landingUrlsValidation) && this.validatorDefaultField(creativeNameValidation) && this.validatorDefaultField(imageUrlValidation);
-    }
-    validateDefaultFields(landingUrlValidation: any, creativeNameValidation: any, imageUrlValidation: any): boolean {
-        return this.validatorDefaultField(landingUrlValidation) && this.validatorDefaultField(creativeNameValidation) && this.validatorDefaultField(imageUrlValidation);
-    }
-
-    validateOriginalCreative( creativeNameValidation: any ) {
-        return this.validatorDefaultField( creativeNameValidation );
-    }
-
-    validatorDefaultField( creativeValidation: any ): boolean {
-        if ( creativeValidation ) {
-            if ( creativeValidation.required || creativeValidation.url || creativeValidation.pattern ) {
-                return false;
-            }
-        } return true
-    }
-
-    validatorLandingUrlsField( landingUrlsValidation: any ): boolean {
-        if ( landingUrlsValidation ) {
-            if ( landingUrlsValidation.required || this.isNotAcceptedlandingUrlsFormat ) {
-                return false;
-            }
-        }
-        return true;
-    }
-
-    generateByOriginalCreative() {
-        this.setOriginalCreative();
-        this.generate();
-    }
-
     generate(){
+        this.setOriginalCreative();
         this.newCustomCreative.subIds = [];
         this.setAdditionalSubIdsItem( this.utms );
         this.setAdditionalSubIdsItem( this.targets );
@@ -270,7 +239,6 @@ export class CustomCreativeFormComponent implements OnInit{
                 this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
             }
         }
-        this.newCustomCreative.landingUrls = this.urls.replace(/\n/gi, apiParamValueSeparator).split(apiParamValueSeparator);
         this.onGenerate.emit(this.newCustomCreative);
         this.showOptions = false;
         this.newCustomCreative = new CustomCreative();
@@ -279,7 +247,7 @@ export class CustomCreativeFormComponent implements OnInit{
     }
 
     setOriginalCreative() {
-        if ( !this.isCustomCreativeAvailable ) {
+        if ( !this.isCustomCreativeAvailable  && !this.isMultipleCustomCreative) {
             if ( this.selectedOriginalCreative ) {
                 this.newCustomCreative.landingUrl = this.selectedOriginalCreative.value.toString();
             }
@@ -353,5 +321,18 @@ export class CustomCreativeFormComponent implements OnInit{
 
     openFormatIsNotAcceptedUrl(){
         this.isVisibleAcceptedUrlFormat = true;
+    }
+
+    validFields(inValidCreativeName: any, invalidLandingUrl: any, invalidImageUrl: any): boolean {
+        if (this.isUtmSubIdTabValid && this.isTargetSubIdTabValid && this.isOptSubIdTabValid && this.isCustomSubIdTabValid && !inValidCreativeName) {
+            if (this.isMultipleCustomCreative && !this.isNotAcceptedlandingUrlsFormat && !this.alertAcceptedUrlFormat && !invalidImageUrl) {
+                return true;
+            } else if (this.isCustomCreativeAvailable && !invalidLandingUrl && !invalidImageUrl) {
+                return true;
+            } else if (!this.isCustomCreativeAvailable && !this.isMultipleCustomCreative && this.selectedOriginalCreative) {
+                return true;
+            }
+        }
+        return false;
     }
 }
