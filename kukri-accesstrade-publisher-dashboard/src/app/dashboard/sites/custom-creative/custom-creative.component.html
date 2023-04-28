@@ -18,6 +18,9 @@
                 </div>
             </div>
             <div class="modal-body">
+                <div *ngIf="isGenerateFailed" class="format-danger w100 mt10 text-left">
+                    {{'Failed to generate affiliate link'| translate}}
+                </div>
                 <div class="progress-box">
                     <img class="file-icon" src="/assets/images/file.svg" alt="" />
                     <div class="progress-info">
@@ -25,14 +28,11 @@
                         <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
                     </div>
                     <span *ngIf="uploading" class="percent">{{progress}}%</span>
-                    <span *ngIf="progress == 100 && !isGenerateFailed" class="upload-done">Done!</span>
                 </div>
                 <div class="button-download">
-                    <button type="button" class="btn btn-primary download-csv" [disabled]="progress < 100 || isGenerateFailed"
+                    <button *ngIf="progress == 100 && !isGenerateFailed" type="button" class="btn btn-primary download-csv"
                         (click)="download()">{{"Download" | translate}}</button>
                 </div>
-                <alert messages="{{'Failed to generate affiliate link'| translate}}" [alertSwitch]="isGenerateFailed"
-                    [alertClassName]="'alert-danger w100 mt10 text-left'"></alert>
             </div>
         </div>
     </div>

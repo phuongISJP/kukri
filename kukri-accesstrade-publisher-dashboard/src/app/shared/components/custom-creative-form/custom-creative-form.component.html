@@ -5,16 +5,15 @@
   </ng-template>
   <div class="form-group pd10">
     <div *ngIf="isMultipleCustomCreative">
-      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i
-          class="text-danger">*</i></label>
-      <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign"
+      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
+      <single-autocomplete name="campaign" [hasChildren]="false" [selectedItem]="selectedCampaign" [placeHolder]="'Campaign Name' | translate"
         [itemGroups]="campaignsForSelector" (onItemChanged)="onCampaignChanged($event)"></single-autocomplete>
         <p *ngIf="!selectedCampaign"></p>
     </div>
     <div *ngIf="isMultipleCustomCreative">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
-      <textarea type="url" class="col-md-12 col-xs-12 form-control" name="urls"
-        placeholder="{{'You can input multiple link here' | translate}}" [(ngModel)]="urls"
+      <textarea type="url" class="col-md-12 col-xs-12 form-control height-urls" name="urls"
+        placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls"
         #landingUrlsValidation="ngModel"
         [class.has-error]="isNotAcceptedlandingUrlsFormat"
         (change)="landingUrlsChanged()" required></textarea>

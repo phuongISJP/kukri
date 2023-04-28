@@ -1,6 +1,27 @@
-import { Component, Input, Output, EventEmitter, OnInit, OnChanges, SimpleChanges, ViewChild, ElementRef } from '@angular/core';
-import { AcceptedUrl, AcceptedUrls, AdditionalSubId, CustomCreative, Item, ItemGroup, SubId, SubIdGroup } from '../../models';
-import { ADDITIONAL_SUB_ID, TAB_VALUE, apiParamValueSeparator, defaultAcceptedLandingUrlsPattern, siteSubIdLimit } from '../../constants';
+import {
+    Component,
+    Input,
+    Output,
+    EventEmitter,
+    OnInit
+} from '@angular/core';
+import {
+    AcceptedUrl,
+    AcceptedUrls,
+    AdditionalSubId,
+    CustomCreative,
+    Item,
+    ItemGroup,
+    SubId,
+    SubIdGroup
+} from '../../models';
+import {
+    ADDITIONAL_SUB_ID,
+    TAB_VALUE,
+    apiParamValueSeparator,
+    defaultAcceptedLandingUrlsPattern,
+    siteSubIdLimit
+} from '../../constants';
 import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
@@ -50,7 +71,7 @@ export class CustomCreativeFormComponent implements OnInit{
     alertAcceptedUrlFormat: boolean = false;
     isNotAcceptedlandingUrlsFormat: boolean;
     campaignAcceptLinkRules: CampaignAcceptLinkRule[];
-
+    placeHolder: string;
     constructor(private siteService: SiteService, private creativeService: CreativeService) { }
 
     ngOnInit(){
