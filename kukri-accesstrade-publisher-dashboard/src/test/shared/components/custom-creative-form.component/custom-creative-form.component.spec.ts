@@ -20,10 +20,6 @@ import { Assert } from '../../../assert';
 import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
 
 class MockCreativeService {
-    listCustomCreatives(siteId: number, campaignId: number): Observable<any> {
-        return null;
-    }
-
     getCustomCreativeAcceptedUrls(siteId: number, campaignId: number): Observable<any> {
         return null;
     }
@@ -62,7 +58,7 @@ describe("CustomCreativeFormComponent Test", () => {
     });
 
     beforeEach(
-        inject([CreativeService, GoogleChartsService, LocalizationService, SiteService, TranslateService],
+        inject([CreativeService, SiteService],
             (creativeService: CreativeService,
                 siteService: SiteService) => {
                 underTest = new CustomCreativeFormComponent(
@@ -80,6 +76,8 @@ describe("CustomCreativeFormComponent Test", () => {
         const acceptedUrls: AcceptedUrls = { "landingUrls": landingUrls, "imageUrls": imageUrls };
         const siteId: number = 100;
         const subIdGroups: SubIdGroup = new SubIdGroup();
+        underTest.isCustomCreativeAvailable = true;
+        underTest.isMultipleCustomCreative = false;
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
@@ -92,39 +90,9 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).not.toBeNull();
         expect(underTest.subIds).not.toBeNull();
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
-        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockSiteService.listSubIds).toHaveBeenCalledWith(siteId);
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
-    });
-
-    it('Method ngOnInit SHOULD set no list custom creative link and set isLoading false WHEN occurred error', () => {
-        // given
-        const siteId = 101;
-        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
-        const error = new Error();
-        const originalCreative = new OriginalCreativeDetails();
-        originalCreative.name = "name";
-        originalCreative.landingUrl = "landingUrl";
-        const originalCreatives: OriginalCreativeDetails[] = [originalCreative];
-        const htmlElement: HTMLElement = document.createElement('new-creative');
-        spyOn(document, 'getElementById').and.returnValue(htmlElement);
-        spyOn(mockCreativeService, 'listOriginalCreatives').and.returnValue(Observable.of(originalCreatives));
-        spyOn(mockCreativeService, 'listCustomCreatives').and.returnValue(Observable.throw(error));
-        spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
-        spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.stub();
-        spyOn(mockSiteService, 'listSubIds').and.stub();
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect(underTest.originalCreatives.length).toBe(1);
-        expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
-        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(siteId, underTest.campaignId);
-        expect(mockCreativeService.getCustomCreativeAcceptedUrls).not.toHaveBeenCalled();
-        expect(mockSiteService.listSubIds).not.toHaveBeenCalled();
-        expect(underTest.setDefaultLabelCustomSubIds).not.toHaveBeenCalled();
     });
 
     it('Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
@@ -140,17 +108,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.subIds[1].label).toEqual('Custom Sub ID 2');
     });
 
-    it('Method validatorDefaultField SHOULD return true when creativeValidation is null', () => {
-        // given
-        var creativeValidation = null
-
-        // when
-        var actual = underTest.validatorDefaultField(creativeValidation);
-
-        // then
-        expect(actual).toBeTruthy();
-    });
-
     it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
         // given
         underTest.utms = [];
@@ -160,6 +117,7 @@ describe("CustomCreativeFormComponent Test", () => {
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.utms).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.targets).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.opts).and.stub();
+        spyOn(underTest, 'setOriginalCreative').and.stub();
 
         // when
         underTest.generate();
@@ -168,11 +126,13 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.utms);
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.targets);
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.opts);
+        expect(underTest.showOptions).toBeFalsy();
+        expect(underTest.selectedCampaign).toBeNull();
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        let utms = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
+        const utms = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
             { "label": "label2", "placeHolder": "placeHolder2", "value": "value2" });
         spyOn(underTest, 'initAdditionalSubId').withArgs(ADDITIONAL_SUB_ID.UTMS).and.returnValue(utms);
         underTest.isUtmSubIdTabValid = false;
@@ -190,7 +150,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method cleanUpSubIdFields SHOULD set default value for targets tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        let targets = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
+        const targets = Array({ "label": "label1", "placeHolder": "placeHolder1", "value": "value1" },
             { "label": "label2", "placeHolder": "placeHolder2", "value": "value2" });
         spyOn(underTest, 'initAdditionalSubId').withArgs(ADDITIONAL_SUB_ID.TARGETS).and.returnValue(targets);
         underTest.isTargetSubIdTabValid = false;
@@ -208,7 +168,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method cleanUpSubIdFields SHOULD set default value for opts tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        let opts = Array({ "label": "label1", "placeHolder": "", "value": "value1" },
+        const opts = Array({ "label": "label1", "placeHolder": "", "value": "value1" },
             { "label": "label2", "placeHolder": "", "value": "value2" });
         spyOn(underTest, 'initAdditionalSubId').withArgs(ADDITIONAL_SUB_ID.OPTS).and.returnValue(opts);
         underTest.isOptSubIdTabValid = false;
@@ -259,10 +219,11 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.newCustomCreative.landingUrl).toBe(landingUrl);
     });
 
-    it('Method setOriginalCreative SHOULD not set landing url WHEN isCustomCreativeAvailable is false and selectedOriginalCreative is null', () => {
+    it('Method setOriginalCreative SHOULD not set landing url WHEN isCustomCreativeAvailable and isMultipleCustomCreative are false and selectedOriginalCreative is null', () => {
         // given
         underTest.newCustomCreative.landingUrl = '';
         underTest.isCustomCreativeAvailable = false;
+        underTest.isMultipleCustomCreative = false;
         underTest.selectedOriginalCreative = null;
 
         // when
@@ -289,10 +250,10 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method validatorCharacterOfSubId SHOULD return false WHEN the input has the character is allowed by the regex partern ', () => {
         // given
-        let input = '{}_++_{}-[]()[]()'
+        const input = '{}_++_{}-[]()[]()'
 
         // when
-        let actual = underTest.validatorCharacterOfSubId(input);
+        const actual = underTest.validatorCharacterOfSubId(input);
 
         // then
         expect(actual).toBeFalsy();
@@ -300,10 +261,10 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method validatorCharacterOfSubId SHOULD return true WHEN the input has the character is not allowed by the regex partern ', () => {
         // given
-        let input = 'ký tự không phải english'
+        const input = 'ký tự không phải english';
 
         // when
-        let actual = underTest.validatorCharacterOfSubId(input);
+        const actual = underTest.validatorCharacterOfSubId(input);
 
         // then
         expect(actual).toBeTruthy();
@@ -333,19 +294,6 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.hasDuplicates).toBeTruthy();
-    });
-
-    it('Method generateByOriginalCreative SHOULD call generate WHEN called', () => {
-        // given
-        spyOn(underTest, 'setOriginalCreative').and.stub();
-        spyOn(underTest, 'generate').and.stub();
-
-        // when
-        underTest.generateByOriginalCreative();
-
-        // then
-        expect(underTest.setOriginalCreative).toHaveBeenCalled();
-        expect(underTest.generate).toHaveBeenCalled();
     });
 
     function initSubIds(): Array<SubId> {

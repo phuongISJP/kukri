@@ -1,7 +1,5 @@
 
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { LocalStorageService } from "../../services/";
 import { AcceptedUrl } from '../../models';
 
 @Component( {

@@ -1,7 +1,18 @@
-import { HttpErrorResponse, HttpEvent, HttpEventType } from "@angular/common/http";
-import { Component, OnInit } from '@angular/core';
+import {
+  HttpErrorResponse,
+  HttpEvent,
+  HttpEventType
+} from '@angular/common/http';
+import {
+  Component,
+  OnInit
+} from '@angular/core';
 import * as moment from "moment";
-import { CreativeService, CustomCreative, Item, SiteService } from 'src/app/shared';
+import {
+  CreativeService,
+  CustomCreative,
+  SiteService
+} from 'src/app/shared';
 
 @Component({
   selector: 'app-custom-creative',
@@ -14,7 +25,7 @@ export class CustomCreativeComponent implements OnInit {
   siteId: number;
   progress: number;
   isGenerateFailed: boolean;
-  uploading: boolean = false;
+  isUploading: boolean = false;
   fileName: string = '';
   customCreatives: CustomCreative[];
   isVisibleGenerator: boolean;
@@ -36,7 +47,7 @@ export class CustomCreativeComponent implements OnInit {
             break;
           case HttpEventType.UploadProgress:
             this.progress = Math.round((event.loaded / event.total) * 100);
-            this.uploading = !!(this.progress > 0 && this.progress < 100);
+            this.isUploading = !!(this.progress > 0 && this.progress < 100);
             break;
           case HttpEventType.Response:
             this.customCreatives = event.body;

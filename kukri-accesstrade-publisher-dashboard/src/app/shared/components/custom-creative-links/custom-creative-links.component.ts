@@ -31,10 +31,6 @@ export class CustomCreativeLinksComponent {
     customCreatives: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
 
-    subIds: SubId[] = [];
-    maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
-    characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
-
     createdCustomCreative: CustomCreative = new CustomCreative();
     isDisplayCreatedCreative: boolean = false;
     isMobileView: boolean;
