@@ -463,7 +463,7 @@ describe( "MomentService Test", () => {
         Assert.assertSame( expectedDateTime.format(), actual.format() );
     });
 
-    it( 'Method compareIsBetweenTwoDates SHOULD return true WHEN targetDate is between fromDate and toDate()', () => {
+    it( 'Method compareIsBetweenTwoDates SHOULD return true WHEN targetDate is between fromDate and toDate', () => {
         // given
         const targetDate = '2023-04-03';
         const fromDate = '2018-08-25';
@@ -476,7 +476,7 @@ describe( "MomentService Test", () => {
         expect(actual).toBeTruthy();
     });
 
-    it( 'Method compareIsBetweenTwoDates SHOULD return false WHEN targetDate is not between fromDate and toDate()', () => {
+    it( 'Method compareIsBetweenTwoDates SHOULD return false WHEN targetDate is not between fromDate and toDate', () => {
         // given
         const targetDate = '2023-04-05';
         const fromDate = '2018-08-25';
@@ -487,5 +487,18 @@ describe( "MomentService Test", () => {
 
         // then
         expect(actual).toBeFalsy();
+    });
+
+    it( 'Method compareIsBetweenTwoDates SHOULD return true WHEN targetDate is same as fromDate and toDate', () => {
+        // given
+        const targetDate = '2023-04-05';
+        const fromDate = '2023-04-05';
+        const toDate = '2023-04-05';
+
+        // when
+        const actual = underTest.compareIsBetweenTwoDates(targetDate, fromDate, toDate);
+
+        // then
+        expect(actual).toBeTruthy();
     });
 });

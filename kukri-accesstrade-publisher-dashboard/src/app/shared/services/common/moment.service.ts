@@ -393,6 +393,7 @@ export class MomentService {
         const momentTargetDate = this.getMomentDate(targetDate);
         const momentFromDate = this.getMomentDate(fromDate);
         const momentToDate = this.getMomentDate(toDate);
-        return momentTargetDate.isBetween(momentFromDate, momentToDate, null, '[]');
+        return momentTargetDate.isSameOrAfter(momentFromDate, 'day') &&
+            momentTargetDate.isSameOrBefore(momentToDate, 'day');
     }
 }
