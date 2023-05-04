@@ -30,6 +30,7 @@ import {
     OriginalCreativeDetails
 } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
 import {DatePipe} from '@angular/common';
+import * as moment from "moment";
 
 class MockCreativeService {
     listCustomCreatives(siteId: number, campaignId: number): Observable<any> {
@@ -56,6 +57,10 @@ class MockMomentService {
 
     formatDate(momentDate: any, dateFormat: string): string {
         return null;
+    }
+
+    compareIsBetweenTwoDates(targetDate: any, fromMomentDate: any, toMomentDate: any): boolean {
+        return false;
     }
 }
 
@@ -655,18 +660,15 @@ describe('CustomCreativeLinksComponent Test', () => {
         // given
         underTest.conditions =
             new CustomCreativeLinksSearchCondition('', '2023-03-01', '2023-03-31');
-        const createdOn = '2023-03-15 14:20:10';
         const customCreative1: CustomCreative = new CustomCreative('test', 'test1', 'test2',
-            null, true, true, true, createdOn);
+            null, true, true, true, '2023-03-15');
         const customCreative2: CustomCreative = new CustomCreative('test1', 'test2', 'test3',
-            null, true, true, true, '2023-02-18');
-        const expected: CustomCreative[] = [customCreative1];
+            null, true, true, true, '2023-03-28');
+        const expected: CustomCreative[] = [customCreative1, customCreative2];
         underTest.customCreatives = [customCreative1, customCreative2];
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'closeAllCreatives').and.stub();
-        spyOn(underTest, 'convertStringToDateWithFormatted').and.callFake((createdOnField: string) => {
-            return new Date(createdOnField);
-        });
+        spyOn(mockMomentService, 'compareIsBetweenTwoDates').and.returnValue(true);
         spyOn(underTest, 'setGroupedCustomCreatives').and.stub();
 
         // when
@@ -675,7 +677,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();
         expect(underTest.closeAllCreatives).toHaveBeenCalled();
-        expect(underTest.convertStringToDateWithFormatted).toHaveBeenCalledWith(createdOn);
+        expect(mockMomentService.compareIsBetweenTwoDates).toHaveBeenCalled();
         expect(underTest.customCreativesFilter).toEqual(expected);
         expect(underTest.isNoData).toBeFalsy();
         expect(underTest.isDisplayPagination).toBeFalsy();
@@ -685,19 +687,15 @@ describe('CustomCreativeLinksComponent Test', () => {
         // given
         underTest.conditions =
             new CustomCreativeLinksSearchCondition('JOHnnY', '2023-03-01', '2023-03-31');
-        const createdOn1 = '2023-03-15';
-        const createdOn2 = '2023-03-18';
         const customCreative1: CustomCreative = new CustomCreative('test', 'test1', 'test2',
-            null, true, true, true, createdOn1, 'johnny');
+            null, true, true, true, '2023-03-15', 'johnny');
         const customCreative2: CustomCreative = new CustomCreative('test1', 'test2', 'test3',
-            null, true, true, true, createdOn2, 'test123');
+            null, true, true, true, '2023-03-18', 'test123');
         const expected: CustomCreative[] = [customCreative1];
         underTest.customCreatives = [customCreative1, customCreative2];
         spyOn(underTest, 'resetIndex').and.stub();
         spyOn(underTest, 'closeAllCreatives').and.stub();
-        spyOn(underTest, 'convertStringToDateWithFormatted').and.callFake((createdOn: string) => {
-            return new Date(createdOn);
-        });
+        spyOn(mockMomentService, 'compareIsBetweenTwoDates').and.returnValue(true);
         spyOn(underTest, 'setGroupedCustomCreatives').and.stub();
 
         // when
@@ -706,8 +704,7 @@ describe('CustomCreativeLinksComponent Test', () => {
         // then
         expect(underTest.resetIndex).toHaveBeenCalled();
         expect(underTest.closeAllCreatives).toHaveBeenCalled();
-        expect(underTest.convertStringToDateWithFormatted).toHaveBeenCalledWith(createdOn1);
-        expect(underTest.convertStringToDateWithFormatted).toHaveBeenCalledWith(createdOn2);
+        expect(mockMomentService.compareIsBetweenTwoDates).toHaveBeenCalled();
         expect(underTest.customCreativesFilter).toEqual(expected);
         expect(underTest.isNoData).toBeFalsy();
         expect(underTest.isDisplayPagination).toBeFalsy();

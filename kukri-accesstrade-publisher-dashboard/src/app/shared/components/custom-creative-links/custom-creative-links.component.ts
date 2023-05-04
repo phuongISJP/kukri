@@ -489,10 +489,6 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         this.localizePaginationMessage();
     }
 
-    convertStringToDateWithFormatted(date: string): Date {
-        return new Date(this.datePipe.transform(date, 'yyyy-MM-dd'));
-    }
-
     resetIndex() {
         if (this.pageIndex !== 1) {
             this.pageIndex = 1;
@@ -514,18 +510,16 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         if (this.conditions) {
             this.closeAllCreatives();
             this.resetIndex();
-            const fromDate = new Date(this.conditions.fromDate);
-            const toDate = new Date(this.conditions.toDate);
+            const fromDate = this.conditions.fromDate;
+            const toDate = this.conditions.toDate;
             if (this.conditions.keyword) {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
-                    const createdOn = this.convertStringToDateWithFormatted(item.createdOn);
                     return item.name.toLowerCase().includes(this.conditions.keyword.toLowerCase()) &&
-                        (createdOn >= fromDate && createdOn <= toDate);
+                        this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
                 });
             } else {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
-                    const createdOn = this.convertStringToDateWithFormatted(item.createdOn);
-                    return (createdOn >= fromDate && createdOn <= toDate);
+                    return this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
                 });
             }
             this.isNoData = this.customCreativesFilter.length === 0;
