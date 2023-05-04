@@ -313,6 +313,8 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
                     this.isShowingSearch = true;
                     this.newCustomCreative = new CustomCreative();
                     this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
+                    this.initConditions();
+                    this.setRangePicker();
                 }
                 this.showSubIds = false;
                 this.localizePaginationMessage();

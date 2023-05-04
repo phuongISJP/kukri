@@ -296,6 +296,8 @@ describe('CustomCreativeLinksComponent Test', () => {
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.opts).and.stub();
         spyOn(underTest, 'setGroupedCustomCreatives').and.stub();
         spyOn(underTest, 'localizePaginationMessage').and.stub();
+        spyOn(underTest, 'initConditions').and.stub();
+        spyOn(underTest, 'setRangePicker').and.stub();
 
         // when
         underTest.generate();
