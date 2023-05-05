@@ -1,6 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
-import { Observable, of } from 'rxjs';
+import { Observable } from 'rxjs';
 import {
     AcceptedUrl,
     AcceptedUrls,
@@ -8,16 +7,13 @@ import {
     AdditionalSubId,
     CreativeService,
     CustomCreative,
-    GoogleChartsService,
     ItemGroup,
     SiteService,
     SubId,
     SubIdGroup,
-    LocalizationService,
     CustomCreativeFormComponent
-} from "../../../../app";
+} from '../../../../app';
 import { Assert } from '../../../assert';
-import { OriginalCreativeDetails } from 'src/app/shared/models/campaigns/creatives/original-creative-details.model';
 
 class MockCreativeService {
     getCustomCreativeAcceptedUrls(siteId: number, campaignId: number): Observable<any> {

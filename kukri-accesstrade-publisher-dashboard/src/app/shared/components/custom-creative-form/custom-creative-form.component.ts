@@ -17,6 +17,8 @@ import {
 } from '../../models';
 import {
     ADDITIONAL_SUB_ID,
+    INPUT_MAX_URL,
+    MAX_URL_LENGTH_ERROR_MESSAGE,
     TAB_VALUE,
     apiParamValueSeparator,
     defaultAcceptedLandingUrlsPattern,
@@ -73,6 +75,7 @@ export class CustomCreativeFormComponent implements OnInit {
     campaignAcceptLinkRules: CampaignAcceptLinkRule[];
     maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
+    maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
     constructor(private siteService: SiteService, private creativeService: CreativeService) { }
 
     ngOnInit() {
@@ -114,25 +117,27 @@ export class CustomCreativeFormComponent implements OnInit {
     }
 
     landingUrlsChanged() {
-        const landingUrls = this.urls.replace(/\n/gi, apiParamValueSeparator).split(apiParamValueSeparator).filter(item => item).map(item => item.trim());
-        const campaignAcceptLinkRule = this.campaignAcceptLinkRules[0];
-        this.newCustomCreative.landingUrls = landingUrls;
-        this.invalidLandingUrls  = landingUrls.filter( url =>  !campaignAcceptLinkRule.shouldStartWithDomain[0].startsWith(url)).map(item => new AcceptedUrl(item));
-        this.selectedCampaign = new Item (campaignAcceptLinkRule.campaignName, campaignAcceptLinkRule.campaignId);
-        this.landingUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
-        if(campaignAcceptLinkRule.ruleType === 'LANDING_AND_IMAGE_URL'){
-            this.acceptedUrls = new AcceptedUrls();
-            this.acceptedUrls.imageUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
-        }
-        if( this.invalidLandingUrls.length > 0 && this.selectedCampaign){
-            this.alertAcceptedUrlFormat = true;
-            this.isNotAcceptedlandingUrlsFormat = false;
-        }else if(!this.selectedCampaign && landingUrls.length > 0){
-            this.isNotAcceptedlandingUrlsFormat = true;
-            this.alertAcceptedUrlFormat = false;
-        }else if(landingUrls.length == 0){
-            this.isNotAcceptedlandingUrlsFormat = false;
-            this.alertAcceptedUrlFormat = false;
+        if(!this.validatorMaximumUrls()){
+            const landingUrls = this.textSeparator(this.urls);
+            const campaignAcceptLinkRule = this.campaignAcceptLinkRules[0];
+            this.newCustomCreative.landingUrls = landingUrls;
+            this.invalidLandingUrls  = landingUrls.filter( url =>  !campaignAcceptLinkRule.shouldStartWithDomain[0].startsWith(url)).map(item => new AcceptedUrl(item));
+            this.selectedCampaign = new Item (campaignAcceptLinkRule.campaignName, campaignAcceptLinkRule.campaignId);
+            this.landingUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
+            if(campaignAcceptLinkRule.ruleType === 'LANDING_AND_IMAGE_URL'){
+                this.acceptedUrls = new AcceptedUrls();
+                this.acceptedUrls.imageUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
+            }
+            if( this.invalidLandingUrls.length > 0 && this.selectedCampaign){
+                this.alertAcceptedUrlFormat = true;
+                this.isNotAcceptedlandingUrlsFormat = false;
+            }else if(!this.selectedCampaign && landingUrls.length > 0){
+                this.isNotAcceptedlandingUrlsFormat = true;
+                this.alertAcceptedUrlFormat = false;
+            }else if(landingUrls.length == 0){
+                this.isNotAcceptedlandingUrlsFormat = false;
+                this.alertAcceptedUrlFormat = false;
+            }
         }
     }
 
@@ -357,5 +362,14 @@ export class CustomCreativeFormComponent implements OnInit {
             }
         }
         return false;
+    }
+
+    validatorMaximumUrls(): boolean {
+        const urls = this.textSeparator(this.urls);
+        return urls.length > INPUT_MAX_URL;
+    }
+
+    textSeparator(text: string): string[]{
+        return text.replace(/\n/gi, apiParamValueSeparator).split(apiParamValueSeparator).filter(item => item).map(item => item.trim());
     }
 }

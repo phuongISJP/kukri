@@ -12,13 +12,14 @@
     </div>
     <div *ngIf="isMultipleCustomCreative">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
-      <textarea type="url" class="col-md-12 col-xs-12 form-control height-urls" name="urls"
+      <textarea type="url" rows="4" class="col-md-12 col-xs-12 form-control height-urls" name="urls"
         placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls"
         #landingUrlsValidation="ngModel"
-        [class.has-error]="isNotAcceptedlandingUrlsFormat"
+        [class.has-error]=" validatorMaximumUrls() || isNotAcceptedlandingUrlsFormat"
         (change)="landingUrlsChanged()" required></textarea>
-        <p *ngIf="landingUrlsValidation.errors?.required"></p>
+      <p *ngIf="landingUrlsValidation.errors?.required"></p>
       <p *ngIf="isNotAcceptedlandingUrlsFormat" class="text-danger text-right xmedium">{{"URL is not correct" | translate}}</p>
+      <p *ngIf="validatorMaximumUrls()" class="text-danger text-right medium">{{maximumUrlsErrorMessage | translate}}</p>
     </div>
     <div [hidden]="!isCustomCreativeAvailable">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label
