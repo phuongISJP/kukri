@@ -121,7 +121,7 @@ export class CustomCreativeFormComponent implements OnInit {
             const landingUrls = this.textSeparator(this.urls);
             const campaignAcceptLinkRule = this.campaignAcceptLinkRules[0];
             this.newCustomCreative.landingUrls = landingUrls;
-            this.invalidLandingUrls  = landingUrls.filter( url =>  !campaignAcceptLinkRule.shouldStartWithDomain[0].startsWith(url)).map(item => new AcceptedUrl(item));
+            this.invalidLandingUrls  = landingUrls.filter( url =>  !url.startsWith(campaignAcceptLinkRule.shouldStartWithDomain[0])).map(item => new AcceptedUrl(item));
             this.selectedCampaign = new Item (campaignAcceptLinkRule.campaignName, campaignAcceptLinkRule.campaignId);
             this.landingUrls = campaignAcceptLinkRule.shouldStartWithDomain.map(item => new AcceptedUrl(item));
             if(campaignAcceptLinkRule.ruleType === 'LANDING_AND_IMAGE_URL'){
