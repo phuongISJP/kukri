@@ -1,0 +1,40 @@
+<div class="col-md-8 col-xs-12">
+    <div class="panel pd10 mb20">
+        <h4>{{"Custom Creative Generator" | translate | uppercase}}</h4>
+    </div>
+    <custom-creative-form [isMultipleCustomCreative]="isMultipleCustomCreative"
+        [newCustomCreative]="newCustomCreative" (onGenerate)="generate($event)"></custom-creative-form>
+</div>
+
+<div *ngIf="isVisibleGenerator" tabindex="-1" role="dialog" class="modal" [class.center-block]="isVisibleGenerator">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-style">
+                <div class="modal-header clearfix">
+                    <div class="right">
+                        <i class="fa fa-close label-clickable" (click)="confirmDialog()"></i>
+                    </div>
+                    <h4 class="modal-title">{{"Custom Creative Generator" | translate}}</h4>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div *ngIf="isGenerateFailed" class="format-danger w100 mt10 text-left">
+                    {{'Failed to generate affiliate link'| translate}}
+                </div>
+                <div class="progress-box">
+                    <img class="file-icon" src="/assets/images/file.svg" alt="" />
+                    <div class="progress-info">
+                        <div class="file-name">{{fileName}}</div>
+                        <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
+                    </div>
+                    <span *ngIf="isUploading" class="percent">{{progress}}%</span>
+                </div>
+                <div class="button-download">
+                    <button *ngIf="progress == 100 && !isGenerateFailed" type="button" class="btn btn-primary download-csv"
+                        (click)="download()">{{"Download" | translate}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal-backdrop in" [hidden]="!isVisibleGenerator"></div>
