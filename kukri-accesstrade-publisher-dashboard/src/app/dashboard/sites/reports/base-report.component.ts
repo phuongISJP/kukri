@@ -86,6 +86,12 @@ export class BaseReportComponent {
             this.selectedCampaign = new Item( this.conditions.selectedCampaignName, this.conditions.selectedCampaignId );
         }
 
+        if ( this.conditions.selectedCampaignIds && this.conditions.selectedCampaignNames.length > 0 ) { 
+            const campaignIds = this.conditions.selectedCampaignIds.split('&');
+            const campaignNames = this.conditions.selectedCampaignNames;
+            this.selectedCampaigns = [new ItemGroup(campaignNames[0], campaignIds[0])];
+        }
+
         if ( this.conditions.selectedCreativeId && Number( this.conditions.selectedCreativeId ) != 0 ) {
             this.selectedCreative = new Item( this.conditions.selectedCreativeName, this.conditions.selectedCreativeId );
         }
