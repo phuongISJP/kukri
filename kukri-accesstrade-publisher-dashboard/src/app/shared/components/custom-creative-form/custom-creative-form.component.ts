@@ -134,7 +134,7 @@ export class CustomCreativeFormComponent implements OnInit {
             }else if(!this.selectedCampaign && landingUrls.length > 0){
                 this.isNotAcceptedlandingUrlsFormat = true;
                 this.alertAcceptedUrlFormat = false;
-            }else if(landingUrls.length == 0){
+            }else {
                 this.isNotAcceptedlandingUrlsFormat = false;
                 this.alertAcceptedUrlFormat = false;
             }
