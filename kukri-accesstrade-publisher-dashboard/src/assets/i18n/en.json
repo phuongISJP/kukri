@@ -912,7 +912,7 @@
   "Brand Bidding": "Brand Bidding",
   "Incentive Traffic": "Incentive Traffic",
 
-  "PaginationMessage {}": "Showing {{creativeStartIndex}} to {{creativeEndIndex}} of {{totalCreativeCount}} entries.",
+  "PaginationMessage {}": " {{creativeStartIndex}} - {{creativeEndIndex}} of {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Do you accept all terms and conditions for the promotion of selected campaigns?",
   "Yes, I accept": "Yes, I accept",
   "No more campaign to load!" : "No more campaign to load!",

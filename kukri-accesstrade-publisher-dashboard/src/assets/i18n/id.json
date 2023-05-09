@@ -909,7 +909,7 @@
   "Brand Bidding": "Brand Bidding",
   "Incentive Traffic": "Traffic Insentif",
 
-  "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri",
+  "PaginationMessage {}": " {{creativeStartIndex}} - {{creativeEndIndex}} dari {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Apakah anda setuju dengan semua syarat dan ketentuan untuk promosi campaign berikut ini?",
   "Yes, I accept": "Iya, saya setuju",
   "No more campaign to load!" : "Tidak ada lagi kampanye untuk ditampilkan",

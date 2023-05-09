@@ -68,7 +68,6 @@
 
 .pagination-message {
     margin: 0px 16px 0px 16px;
-    width: 216px;
 }
 
 .enable-arrow-color {
@@ -109,4 +108,70 @@
 
 .pd0 {
     padding: 0;
+}
+
+@media screen and (max-width: 768px) {
+    .rm-px {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .rm-pr {
+        padding-right: 0;
+    }
+
+    .group-creative {
+        height: 300px;
+        overflow-y: auto;
+        display: inline-block;
+        width: 100%;
+    }
+
+    .d-flex-item-xs {
+        display: block;
+    }
+
+    .mt-20-xs {
+        margin-top: 20px;
+    }
+
+    .rm-mx {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .pl-0-desktop,  pr-0-desktop, px-0-desktop{
+        padding-right: initial;
+        padding-left: initial;
+    }
+}
+
+.pl-0-desktop {
+    padding-left: 0;
+}
+
+.px-0-desktop {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.pr-0-desktop {
+    padding-right: 0;
+}
+
+.ion-android-close {
+    right: 6px;
+    font-size: 18px;
+    color: #464646;
+    margin-top: 10.5px;
+    cursor: pointer;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    -ms-flex-pack: justify;
+    justify-content: space-between
 }
