@@ -10,6 +10,7 @@ import { AlertModule } from "./alert.module";
 import { SingleAutocompleteModule } from "./single-autocomplete.module";
 import { BaseModule } from "./base.module";
 import { CustomFormsModule } from "ng2-validation";
+import { MultiSelectorModule } from "./multi-selector.module";
 
 @NgModule( {
     imports: [
@@ -22,7 +23,8 @@ import { CustomFormsModule } from "ng2-validation";
         SingleSelectorModule,
         AcceptedUrlFormatModule,
         AlertModule,
-        SingleAutocompleteModule
+        SingleAutocompleteModule,
+        MultiSelectorModule
     ],
     declarations: [ CustomCreativeFormComponent ],
     exports: [ CustomCreativeFormComponent ],

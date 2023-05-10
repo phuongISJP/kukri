@@ -1,17 +1,17 @@
 import {
-  HttpErrorResponse,
-  HttpEvent,
-  HttpEventType
+    HttpErrorResponse,
+    HttpEvent,
+    HttpEventType
 } from '@angular/common/http';
 import {
-  Component,
-  OnInit
+    Component,
+    OnInit
 } from '@angular/core';
-import * as moment from "moment";
+import * as moment from 'moment';
 import {
-  CreativeService,
-  CustomCreative,
-  SiteService
+    CreativeService,
+    CustomCreative,
+    SiteService
 } from 'src/app/shared';
 
 @Component({
@@ -64,7 +64,26 @@ export class CustomCreativeComponent implements OnInit {
     this.isVisibleGenerator = false;
   }
 
-  download() {
-    this.isVisibleGenerator = false;
-  }
+    download() {
+        this.isVisibleGenerator = false;
+        if ( this.customCreatives.length > 0 ) {
+            const header = Object.keys( this.customCreatives[0] ).join( ',' );
+            let csvHeader = `${ header }\n`;
+            this.customCreatives.forEach( ( creative ) => {
+                const row = Object.values( creative ).slice( 0, -1 ).join( ',' );
+                const subIdsRow = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
+                    return subId.name + '=' + subId.value;
+                } ).join( ',' ) : '';
+                csvHeader += `${ row },${ subIdsRow }\n`;
+            } );
+            const blob = new Blob( [csvHeader], { type: 'text/csv' } );
+            const url = window.URL.createObjectURL( blob );
+            const a = document.createElement( 'a' );
+            a.href = url;
+            a.download = this.fileName + '.csv';
+            a.click();
+            window.URL.revokeObjectURL( url );
+            a.remove();
+        }
+    }
 }

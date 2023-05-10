@@ -3,6 +3,9 @@
     <div class="format-danger">{{"Landing URL is not in accepted URL format" | translate}}. <a href="javascript:;"
         (click)="openFormatIsNotAcceptedUrl();"> {{ "Details" | translate}}</a></div>
   </ng-template>
+  <ng-template [ngIf]="campaignAcceptLinkRules && campaignAcceptLinkRules.length === 0">
+    <div class="format-danger">{{"No Campaign Available" | translate}}</div>
+  </ng-template>
   <div class="form-group pd10">
     <div *ngIf="isMultipleCustomCreative">
       <label class="col-md-12 col-xs-12 custom-creative-label">{{"Campaign" | translate}}<i class="text-danger">*</i></label>
