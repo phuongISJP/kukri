@@ -1,6 +1,6 @@
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="errorAlertSwitch" [messages]="errorMessage"></alert>
-<form *ngIf="isPermittedToEdit" #emailTemplateForm="ngForm" (submit)="submitEmailTemplate()">
-  <div class="form-horizontal ng-pristine ng-valid">
+<form #emailTemplateForm="ngForm" (submit)="submitEmailTemplate()">
+  <div *ngIf="hasPermission" class="form-horizontal ng-pristine ng-valid">
     <div class="form-group">
       <label class="col-md-1 control-label">Format</label>
       <div class="col-md-3 control-label">
@@ -57,8 +57,8 @@
     </div>
   </div>
 </form>
-<div *ngIf="!isPermittedToEdit">
-  <alert class="" [autoHide]="false" [alertClassName]="'alert-danger'"
+<div *ngIf="!hasPermission && !isLoading">
+  <alert [autoHide]="false" [alertClassName]="'alert-danger'"
         [messages]="noPermissionMessage"></alert>
 </div>
 

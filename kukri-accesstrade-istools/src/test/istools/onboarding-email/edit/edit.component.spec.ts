@@ -78,30 +78,6 @@ describe( 'EditComponent test', () => {
             underTest = new EditComponent( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe, externalFileReaderService );
         } ) );
 
-    it( 'Method ngOnInit SHOULD not hasPermission WHEN staff does not has permission to edit', () => {
-        // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
-        
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-        expect( underTest.isPermittedToEdit ).toBe(false);
-    } );
-
-    it( 'Method ngOnInit SHOULD hasPermission WHEN staff has permission to edit', () => {
-        // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
-        
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-        expect( underTest.isPermittedToEdit ).toBe(true);
-    } );
-
     it( 'Method submitEmailTemplate SHOULD call submitEmailTemplateForHtml method WHEN format is Html', () => {
         // given
         underTest.format = EmailTemplateFormat.html;

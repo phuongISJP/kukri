@@ -32,7 +32,6 @@ export class EditComponent extends BaseOnboardingEmailComponent {
     confirmationPopupAllowed: boolean;
     formatChangePopupConfiguration: PopupConfiguration = new PopupConfiguration();
     valueHolder: string =  '';
-    readonly noPermissionMessage: string = "You do not have permission.";
 
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
@@ -42,24 +41,8 @@ export class EditComponent extends BaseOnboardingEmailComponent {
                  protected sanitizeHtmlPipe: SanitizeHtmlPipe,
                  private externalFileReaderService: ExternalFileReaderService ) {
         super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+        super.isDetailsPage = false;
         this.initializeFormatChangePopupConfiguration();
-    }
-
-    ngOnInit() {
-        this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit ).subscribe(
-            hasPermission => {
-                if (hasPermission) {
-                    this.isPermittedToEdit = hasPermission;
-
-                    this.setContents();
-                } else {
-                    this.isLoading = false;
-                }
-            },
-            error => {
-                    this.redirectToDetailPage();
-            }
-        );
     }
 
     submitEmailTemplate() {

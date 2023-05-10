@@ -17,7 +17,7 @@
         <div class="tab-content">
         <alert [alertClassName]="'alert-danger'" [alertSwitch]="getErrorAlertSwitch" [messages]="errorMessage"></alert>
           <div class="tab-pane active" id="tab-vertical-individual">
-            <ul class="list-unstyled form-wizard-tabs mb20">
+            <ul *ngIf="getPermission" class="list-unstyled form-wizard-tabs mb20">
               <li *ngFor="let type of types; let last = last;" [class.active]="getSelectedOnboardingType == emailType[type]">
                 <span class="text" [class.cursor-pointer]="isDetailsPage"
                         [class.cursor-default]="!isDetailsPage"

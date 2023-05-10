@@ -38,6 +38,9 @@ export class BaseOnboardingEmailComponent {
     isLoading: boolean;
     userType: string;
 
+    hasPermission: boolean = false;
+    readonly noPermissionMessage: string = "You do not have permission.";
+
     constructor( protected countryService: CountryService,
                  protected emailTemplateService: EmailTemplateService,
                  protected permissionService: PermissionService,
@@ -48,17 +51,38 @@ export class BaseOnboardingEmailComponent {
     }
 
     ngOnInit() {
+        this.isLoading = true;
+        this.permissionService.hasPermission( this.getPermissionToCheck() ).subscribe(
+            hasPermission => {
+                if(hasPermission) {
+                    this.setContents();
+                }
+                this.hasPermission = hasPermission;
+                this.isLoading = false;
+            },
+            error => {
+                this.isLoading = false;
+            }
+        );
+    }
+
+    getPermissionToCheck() : string {
+        if ( this.isDetailsPage ) {
+            this.getPermissionEdit();
+            return this.isPublisher ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow;
+        } else {
+            return this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit;
+        }
+    }
+
+    getPermissionEdit() {
         this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit ).subscribe(
             hasPermission => {
                 this.isPermittedToEdit = hasPermission;
-                this.setContents();
+                this.isLoading = false;
             },
             error => {
-                if ( this.isDetailsPage ) {
-                    this.setContents();
-                } else {
-                    this.redirectToDetailPage();
-                }
+                this.isLoading = false;
             }
         );
     }

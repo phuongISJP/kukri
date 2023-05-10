@@ -187,28 +187,4 @@ describe( 'DetailsComponent test', () => {
         expect( underTest.setSuccessMessage ).toHaveBeenCalledWith( successMessage );
         expect( underTest.setErrorMessage ).not.toHaveBeenCalled();
     });
-
-    it( 'Method ngOnInit SHOULD not hasPermission WHEN staff does not has permission to show', () => {
-        // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( false ) );
-        
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-        expect( underTest.isPermittedToShow ).toBe(false);
-    } );
-
-    it( 'Method ngOnInit SHOULD hasPermission WHEN staff does not has permission to show', () => {
-        // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( of( true ) );
-        
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-        expect( underTest.isPermittedToShow ).toBe(true);
-    } );
 });

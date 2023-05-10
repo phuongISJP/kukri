@@ -128,4 +128,8 @@ export class OnboardingEmailComponent {
     get getErrorAlertSwitch() {
         return this.componentRef && this.componentRef.parentErrorAlertSwitch;
     }
+
+    get getPermission() {
+        return this.componentRef.hasPermission;
+    }
 }
