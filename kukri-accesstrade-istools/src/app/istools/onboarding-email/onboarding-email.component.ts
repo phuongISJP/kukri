@@ -43,7 +43,9 @@ export class OnboardingEmailComponent {
         this.permissionService.hasPermission( this.isPublisher() ? Permissions.publisherOnboardingEmailShow : Permissions.influencerOnboardingEmailShow ).subscribe(
                 hasPermission => {
                     if ( hasPermission ) {
+                        console.log("OnboardingEmailComponent check setSelectedOnboardingType before-> ", this.selectedOnboardingType);
                         this.setSelectedOnboardingType();
+                        console.log("OnboardingEmailComponent check setSelectedOnboardingType after-> ", this.selectedOnboardingType);
                         this.setTypes();
                         this.getPermittedCountries();
                     }
@@ -121,7 +123,7 @@ export class OnboardingEmailComponent {
         } else {
             this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
         }
-
+        console.log("OnboardingEmailComponent check getSelectedOnboardingType -> ", this.selectedOnboardingType);
         return this.selectedOnboardingType;
     }
 
@@ -130,6 +132,7 @@ export class OnboardingEmailComponent {
     }
 
     get getPermission() {
+        console.log("getPermission => ", this.componentRef.hasPermission);
         return this.componentRef.hasPermission;
     }
 }
