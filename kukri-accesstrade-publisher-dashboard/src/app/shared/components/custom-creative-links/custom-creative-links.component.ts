@@ -2,7 +2,7 @@ import {Component, EventEmitter, Input} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
     CustomCreative,
-    CustomCreativeLinksSearchCondition,
+    CustomCreativeLinksSearchCondition, DownloadCreative,
 } from '../../models';
 import { CreativeService, GoogleChartsService, LocalizationService, SiteService } from '../../services';
 import {
@@ -18,6 +18,9 @@ import {DatePipe} from '@angular/common';
 import {
     DateBasedReportComponent
 } from '../../../dashboard/sites/reports/date-based-report.component';
+import { EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import * as moment from 'moment';
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -299,5 +302,53 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         const createdOns = customCreatives.map((customCreative) => new Date(customCreative.createdOn));
         createdOns.sort((firstElement, secondElement) => firstElement - secondElement);
         return createdOns;
+    }
+
+    download() {
+        if ( this.customCreatives.length === 0 ) {
+            return;
+        }
+        const customCreatives = this.groupedCustomCreatives.reduce( ( acc, val ) => acc.concat( val ), [] );
+        const fromDate = this.datePipe.transform( this.conditions.fromDate, 'yyyy-MM-dd' );
+        const toDate = this.datePipe.transform( this.conditions.toDate, 'yyyy-MM-dd' );
+        const fileName = 'CustomCreatives_' + fromDate + '_' + toDate + '.csv';
+        const csv = customCreatives.map( ( creative ) => {
+            const subIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
+                return subId.name + '=' + subId.value;
+            } ).join( ',' ) : EMPTY_CELL;
+
+            return new DownloadCreative(
+                creative.siteId,
+                creative.campaignName || EMPTY_CELL,
+                creative.name || EMPTY_CELL,
+                creative.affiliateLink || EMPTY_CELL,
+                creative.landingUrl || EMPTY_CELL,
+                creative.imageUrl || EMPTY_CELL,
+                creative.imageLink || EMPTY_CELL,
+                creative.anchorText || EMPTY_CELL,
+                creative.trackingTemplate || EMPTY_CELL,
+                creative.finalUrl || EMPTY_CELL,
+                subIds
+            );
+        } );
+
+        const headers = Object.keys( csv[0] ).join( ',' );
+        const localizeHeader = headers.split( ',' ).map( ( item ) => {
+            return this.localizationService.localize( item );
+        } );
+
+        const options = {
+            fieldSeparator: ',',
+            quoteStrings: '"',
+            decimalseparator: '.',
+            showLabels: true,
+            showTitle: false,
+            useBom: true,
+            noDownload: false,
+            headers: localizeHeader
+        };
+
+        new Angular5Csv( csv, fileName, options );
+
     }
 }

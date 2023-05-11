@@ -6,7 +6,7 @@
   <div>
     <div *ngIf="!isLoading" class="mt10 control-label">
      <div *ngIf="isShowingSearch" class="panel col-xs-12 rm-px">
-        <div class="d-flex align-center justify-content-between">
+        <div class="d-flex align-center justify-content-between mb10">
           <div *ngIf="groupedCustomCreatives.length > 0"
                class="custom-list-label">{{"Your Custom List" | translate}}</div>
           <div class="col-xs-1 display-mobile-only mt5">
@@ -21,7 +21,9 @@
                 class="form-horizontal ng-pristine ng-valid col-md-12 col-xs-12">
             <div class="row form-group">
               <div class="col-md-12 col-xs-12 p0-xs rm-px">
-                <div class="col-md-4 col-xs-12 p0-xs"></div>
+                <div class="col-md-4 col-xs-12 p0-xs">
+                    <button [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button" (click)="download()"><i class="fa fa-download"></i>{{"Download" | translate}}</button>
+                </div>
                 <div class="col-md-8 col-xs-12 p0-xs d-flex-item-xs">
                   <div class="col-md-5 col-xs-12 mt-20-xs">
                     <input type="text" name="keyword" [(ngModel)]="conditions.keyword"

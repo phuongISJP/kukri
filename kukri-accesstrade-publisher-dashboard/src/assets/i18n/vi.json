@@ -927,5 +927,16 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Kích cỡ",
-  "Download Image":"Tải hình ảnh"
+  "Download Image":"Tải hình ảnh",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "Property",
+  "affiliateLink": "Affiliate Link",
+  "landingUrl": "Landing Url",
+  "imageUrl": "Image Url",
+  "bannerLinkCode": "Banner Link Code",
+  "anchorText": "Anchor Text",
+  "trackingTemplate": "Tracking Template",
+  "finalUrl": "Final Url",
+  "subIds": "Sub Ids"
 }

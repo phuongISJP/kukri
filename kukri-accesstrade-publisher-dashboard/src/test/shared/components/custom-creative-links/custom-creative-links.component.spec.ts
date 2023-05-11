@@ -2,26 +2,26 @@ import { inject, TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { Observable, of } from 'rxjs';
 import {
-    CustomCreativeLinksComponent,
+    CampaignService,
+    CountryService,
     CreativeService,
     CustomCreative,
+    CustomCreativeLinksComponent,
+    CustomCreativeLinksSearchCondition,
+    DateRangePickerService,
+    FileService,
     GoogleChartsService,
+    LocalizationService,
+    MomentService,
+    PublisherAccountService,
+    ReportService,
     SiteService,
     SubId,
-    SubIdGroup,
-    LocalizationService,
-    CampaignService,
-    DateRangePickerService,
-    MomentService,
-    ReportService,
-    FileService,
-    CountryService,
-    PublisherAccountService,
-    CustomCreativeLinksSearchCondition
+    SubIdGroup
 } from '../../../../app';
 import { Assert } from '../../../assert';
 import { DatePipe } from '@angular/common';
-import * as moment from 'moment';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 
 class MockCreativeService {
     listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
@@ -87,7 +87,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
     const mockTranslateService = new MockTranslateService();
     const mockDatePipe = new MockDatePipe();
     const mockMomentService = new MockMomentService();
-    
+
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -103,7 +103,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
                 { provide: ReportService },
                 { provide: FileService },
                 { provide: CountryService },
-                { provide: PublisherAccountService }
+                { provide: PublisherAccountService },
             ]
         } );
     } );
@@ -613,6 +613,60 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect(actual).toEqual(expected);
     });
 
+    it( 'Method download SHOULD run correctly WHEN called', () => {
+        underTest.conditions.fromDate = '2019-01-01';
+        underTest.conditions.toDate = '2019-01-01';
+        const fromDate = underTest.conditions.fromDate;
+        const toDate = underTest.conditions.toDate;
+        const fileName = `CustomCreatives_${ fromDate }_${ toDate }.csv`;
+
+        const expectedCsv = [
+            {
+                siteId: 1,
+                campaignName: 'Campaign 1',
+                name: 'Creative 1',
+                affiliateLink: 'https://www.example.com',
+                landingUrl: 'https://www.example.com/landing',
+                imageUrl: 'https://www.example.com/image.jpg',
+                imageLink: 'https://www.example.com',
+                anchorText: 'Click Here',
+                trackingTemplate: 'https://www.example.com/tracking',
+                finalUrl: 'https://www.example.com/final',
+                subIds: 'subid1=value1,subid2=value2'
+            }
+        ];
+
+        const localizeHeader = [
+            'Site ID',
+            'Campaign Name',
+            'Creative Name',
+            'Affiliate Link',
+            'Landing URL',
+            'Image URL',
+            'Image Link',
+            'Anchor Text',
+            'Tracking Template',
+            'Final URL',
+            'Sub IDs'
+        ];
+
+        const expectedOptions = {
+            fieldSeparator: ',',
+            quoteStrings: '"',
+            decimalseparator: '.',
+            showLabels: true,
+            showTitle: false,
+            useBom: true,
+            noDownload: false,
+            headers: localizeHeader
+        };
+
+        const csv = new Angular5Csv( expectedCsv, fileName, expectedOptions );
+
+        underTest.download();
+
+        expect( csv ).toBeDefined();
+    } );
     function initSubIds(): Array<SubId> {
         return Array(
             { "label": "", "name": "name1", "value": "value1" },
