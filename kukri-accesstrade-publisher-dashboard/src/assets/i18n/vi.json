@@ -916,7 +916,7 @@
   "Brand Bidding": "Đặt giá thầu thương hiệu",
   "Incentive Traffic": "Lưu lượng truy cập khuyến khích",
 
-  "PaginationMessage {}": "Hiển thị {{creativeStartIndex}} đến {{creativeEndIndex}} trong {{totalCreativeCount}} mục",
+  "PaginationMessage {}": " {{creativeStartIndex}} - {{creativeEndIndex}} trong {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Bạn có chấp nhận tất cả các điều khoản và điều kiện để quảng cáo các chiến dịch đã chọn?",
   "Yes, I accept": "Vâng, tôi đồng ý",
   "No more campaign to load!" : "Không còn camaign để show thêm nữa!",

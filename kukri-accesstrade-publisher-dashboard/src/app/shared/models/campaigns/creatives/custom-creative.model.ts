@@ -20,9 +20,12 @@ export class CustomCreative {
     campaignName: string;
     campaignId: number;
     landingUrls: string[];
+    createdOn: string;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
-        selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLink: boolean = false, isDisplayCreativeLinks: boolean = false) {
+                 selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,
+                 isQuickLink: boolean = false, isDisplayCreativeLinks: boolean = false,
+                 createdOn: string = '', name: string = '') {
         this.landingUrl = landingUrl;
         this.imageUrl = imageUrl;
         this.anchorText = anchorText;
@@ -30,5 +33,7 @@ export class CustomCreative {
         this.selectedOriginalCreative = selectedOriginalCreative;
         this.isQuickLink = isQuickLink;
         this.isDisplayCreativeLinks = isDisplayCreativeLinks;
+        this.createdOn = createdOn;
+        this.name = name;
     }
 }
