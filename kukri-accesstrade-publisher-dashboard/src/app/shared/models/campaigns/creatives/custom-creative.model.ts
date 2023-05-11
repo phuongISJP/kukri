@@ -20,6 +20,7 @@ export class CustomCreative {
     campaignName: string;
     campaignId: number;
     landingUrls: string[];
+    siteId: number;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
         selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false, isQuickLink: boolean = false, isDisplayCreativeLinks: boolean = false) {
@@ -30,5 +31,22 @@ export class CustomCreative {
         this.selectedOriginalCreative = selectedOriginalCreative;
         this.isQuickLink = isQuickLink;
         this.isDisplayCreativeLinks = isDisplayCreativeLinks;
+    }
+}
+
+export class DownloadCreative {
+    constructor(
+        public property: number,
+        public campaignName: string,
+        public creativeName: string,
+        public affiliateLink: string,
+        public landingUrl: string,
+        public imageUrl: string,
+        public bannerLinkCode: string,
+        public anchorText: string,
+        public trackingTemplate: string,
+        public finalUrl: string,
+        public subIds: Item[],
+    ) {
     }
 }

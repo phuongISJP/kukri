@@ -1,18 +1,9 @@
-import {
-    HttpErrorResponse,
-    HttpEvent,
-    HttpEventType
-} from '@angular/common/http';
-import {
-    Component,
-    OnInit
-} from '@angular/core';
+import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
-import {
-    CreativeService,
-    CustomCreative,
-    SiteService
-} from 'src/app/shared';
+import { CreativeService, CustomCreative, LocalizationService, SiteService } from 'src/app/shared';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
 
 @Component({
   selector: 'app-custom-creative',
@@ -25,12 +16,17 @@ export class CustomCreativeComponent implements OnInit {
   siteId: number;
   progress: number;
   isGenerateFailed: boolean;
-  isUploading: boolean = false;
-  fileName: string = '';
+  isUploading = false;
+  fileName = '';
   customCreatives: CustomCreative[];
   isVisibleGenerator: boolean;
 
-  constructor(private siteService: SiteService, private creativeService: CreativeService) { }
+    constructor(
+        private siteService: SiteService,
+        private creativeService: CreativeService,
+        private localizationService: LocalizationService
+    ) {
+    }
 
   ngOnInit() {
     this.isMultipleCustomCreative = true;
@@ -61,29 +57,51 @@ export class CustomCreativeComponent implements OnInit {
   }
 
   confirmDialog() {
-    this.isVisibleGenerator = false;
-  }
-
-    download() {
         this.isVisibleGenerator = false;
-        if ( this.customCreatives.length > 0 ) {
-            const header = Object.keys( this.customCreatives[0] ).join( ',' );
-            let csvHeader = `${ header }\n`;
-            this.customCreatives.forEach( ( creative ) => {
-                const row = Object.values( creative ).slice( 0, -1 ).join( ',' );
-                const subIdsRow = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
-                    return subId.name + '=' + subId.value;
-                } ).join( ',' ) : '';
-                csvHeader += `${ row },${ subIdsRow }\n`;
-            } );
-            const blob = new Blob( [csvHeader], { type: 'text/csv' } );
-            const url = window.URL.createObjectURL( blob );
-            const a = document.createElement( 'a' );
-            a.href = url;
-            a.download = this.fileName + '.csv';
-            a.click();
-            window.URL.revokeObjectURL( url );
-            a.remove();
+    }
+  download() {
+        this.isVisibleGenerator = false;
+
+        if ( this.customCreatives.length === 0 ) {
+            return;
         }
+
+        const csv = this.customCreatives.map( ( creative ) => {
+            const subIds = creative.subIds.map( ( subId ) => {
+                return subId.name + '=' + subId.value;
+            } ).join( '\n' );
+
+            return {
+                siteId: creative.siteId,
+                campaignName: creative.campaignName || EMPTY_CELL,
+                name: creative.name || EMPTY_CELL,
+                affiliateLink: creative.affiliateLink || EMPTY_CELL,
+                landingUrl: creative.landingUrl || EMPTY_CELL,
+                imageUrl: creative.imageUrl || EMPTY_CELL,
+                imageLink: creative.imageLink || EMPTY_CELL,
+                anchorText: creative.anchorText || EMPTY_CELL,
+                trackingTemplate: creative.trackingTemplate || EMPTY_CELL,
+                finalUrl: creative.finalUrl || EMPTY_CELL,
+                subIds
+            };
+        } );
+
+        const headers = Object.keys( csv[0] ).join( ',' );
+        const localizeHeader = headers.split( ',' ).map( ( item ) => {
+            return this.localizationService.localize( item );
+        } );
+
+        const options = {
+            fieldSeparator: ',',
+            quoteStrings: '"',
+            decimalseparator: '.',
+            showLabels: true,
+            showTitle: false,
+            useBom: true,
+            noDownload: false,
+            headers: localizeHeader
+        };
+
+        new Angular5Csv( csv, this.fileName, options );
     }
 }

@@ -200,10 +200,15 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.targets = [];
         underTest.opts = [];
         const setAdditionalSubIdsItemSpyOn = spyOn(underTest, 'setAdditionalSubIdsItem');
+        const cleanUpSubIdFieldsSpyOn = spyOn(underTest, 'cleanUpSubIdFields');
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.utms).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.targets).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.opts).and.stub();
         spyOn(underTest, 'setOriginalCreative').and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(0).and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(1).and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(2).and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(3).and.stub();
 
         // when
         underTest.generate();
@@ -214,6 +219,11 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.opts);
         expect(underTest.showOptions).toBeFalsy();
         expect(underTest.selectedCampaign).toBeNull();
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(0);
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(1);
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(2);
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(3);
+        expect(underTest.subIdTabSelected).toEqual(0);
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear Sub IDs button is clicked', () => {

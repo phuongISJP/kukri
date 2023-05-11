@@ -21,6 +21,7 @@ import {
 import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
+import { LANDING_AND_IMAGE_URL } from '../../constants/custom-creative/custom-creative';
 
 @Component( {
     selector: 'custom-creative-form',
@@ -127,6 +128,7 @@ export class CustomCreativeFormComponent implements OnInit {
             }
         } );
     }
+
     landingUrlsChanged() {
         if ( !this.validatorMaximumUrls() ) {
             const landingUrls = this.textSeparator( this.urls );
@@ -136,10 +138,11 @@ export class CustomCreativeFormComponent implements OnInit {
                 if ( this.campaignAcceptLinkRules && this.campaignAcceptLinkRules.length > 0 ) {
                     const shouldStartWithDomainsFlat = this.campaignAcceptLinkRules
                         .reduce( ( acc, cur ) => acc.concat( cur.shouldStartWithDomain ), [] );
-                    const invalidUrls = landingUrls
+                    this.invalidLandingUrls = [...new Set( landingUrls
                         .filter( item => !shouldStartWithDomainsFlat
-                            .some( domain => item.startsWith( domain ) ) );
-                    this.invalidLandingUrls = invalidUrls.map( item => new AcceptedUrl( item ) );
+                            .some( domain => item
+                                .startsWith( domain ))))]
+                        .map( item => new AcceptedUrl( item ) );
                     const selectedCampaign = this.campaignAcceptLinkRules
                         .find( item => item.shouldStartWithDomain
                             .some( domain => landingUrls[0]
@@ -149,7 +152,7 @@ export class CustomCreativeFormComponent implements OnInit {
                         this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                     }
                     this.landingUrls = shouldStartWithDomainsFlat.map( item => new AcceptedUrl( item ) );
-                    if ( selectedCampaign && selectedCampaign.ruleType === 'LANDING_AND_IMAGE_URL' ) {
+                    if ( selectedCampaign && selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
                         this.acceptedUrls = new AcceptedUrls();
                         this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                     }
@@ -167,6 +170,7 @@ export class CustomCreativeFormComponent implements OnInit {
             }
         }
     }
+
 
     setDefaultLabelCustomSubIds(): void {
         this.subIds.forEach( ( item, index ) => {
@@ -303,13 +307,16 @@ export class CustomCreativeFormComponent implements OnInit {
                 this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
             }
         }
-        this.newCustomCreative.campaignId = this.selectedCampaign ? +this.selectedCampaign.value : null;
+        this.newCustomCreative.campaignId = this.selectedCampaign ? Number( this.selectedCampaign.value ) : null;
         this.newCustomCreative.campaignName = this.selectedCampaign ? this.selectedCampaign.name : null;
+        this.newCustomCreative.landingUrls = [...new Set( this.urls.split( '\n' ) )];
         this.onGenerate.emit( this.newCustomCreative );
         this.showOptions = false;
         this.newCustomCreative = new CustomCreative();
         this.urls = '';
         this.selectedCampaign = null;
+        [...Array(4).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        this.subIdTabSelected = 0;
     }
 
     setOriginalCreative() {

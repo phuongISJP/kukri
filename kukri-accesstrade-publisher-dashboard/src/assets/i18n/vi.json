@@ -441,7 +441,7 @@
   "Image URL": "URL hình ảnh",
   "Creative Name": "Tên Creative",
   "Generate": "Tạo ra",
-  "Maximum 100 URLs": "Maximum 100 URLs",
+  "Maximum 100 URLs": "Tối đa 100 URL",
   "My Custom Creatives": "Tùy chỉnh Creatives của tôi",
   "You don't have any custom creatives at the moment.": "Hiện tại bạn không có tùy chỉnh Creatives nào",
   "The creatives below will be available in 3 minutes.": "Những Creatives dưới đây sẽ sử dụng được trong vòng 3 phút nữa",
@@ -927,5 +927,16 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Kích cỡ",
-  "Download Image":"Tải hình ảnh"
+  "Download Image":"Tải hình ảnh",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "Property",
+  "affiliateLink": "Affiliate Link",
+  "landingUrl": "Landing Url",
+  "imageUrl": "Image Url",
+  "bannerLinkCode": "Banner Link Code",
+  "anchorText": "Anchor Text",
+  "trackingTemplate": "Tracking Template",
+  "finalUrl": "Final Url",
+  "subIds": "Sub Ids"
 }

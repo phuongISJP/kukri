@@ -1,4 +1,4 @@
-import { CreativeService, CustomCreative, SiteService } from '../../../../app';
+import { CreativeService, CustomCreative, LocalizationService, SiteService } from '../../../../app';
 import { CustomCreativeComponent } from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
 import { inject, TestBed } from '@angular/core/testing';
 import { HttpEventType } from '@angular/common/http';
@@ -14,17 +14,22 @@ class MockCreativeService {
     }
 }
 
+class MockLocalizationService {
+}
+
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
     const mockCreativeService = new MockCreativeService();
     const customCreatives = Array( new CustomCreative() );
+    const mockLocalizationService =  new MockLocalizationService()
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
+                { provide: LocalizationService, useValue: mockLocalizationService },
             ]
         } );
     } );
@@ -33,8 +38,9 @@ describe( 'CustomCreativeComponent Test', () => {
         (
             siteService: SiteService,
             creativeService: CreativeService,
+            localizationService: LocalizationService,
         ) => {
-            underTest = new CustomCreativeComponent( siteService, creativeService );
+            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService );
         } ) );
 
     it( 'Method download SHOULD run correctly WHEN called', () => {

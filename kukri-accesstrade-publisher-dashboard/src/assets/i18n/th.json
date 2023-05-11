@@ -435,13 +435,13 @@
   "Anchor Text": "Anchor Text",
   "Advanced": "ขั้นสูง",
   "Hide": "ซ่อน",
-  "Failed to generate affiliate link": "Failed to generate affiliate link",
+  "Failed to generate affiliate link": "ไม่สามารถสร้าง affiliate link ได้",
   "Custom Creative Generator": "สร้างโฆษณาที่กำหนดเอง",
   "You can input multiple links here": "คุณสามารถใส่ลิงก์ได้ที่นี่\nhttps://doubleapaper.com/\nhttps://*.doubleapaper.com/",
   "Image URL": "URL รูปภาพ",
   "Creative Name": "ชื่อ Creative",
   "Generate": "Generate",
-  "Maximum 100 URLs": "Maximum 100 URLs",
+  "Maximum 100 URLs": "สูงสุด 100 URLs",
   "My Custom Creatives": "Custom Creatives ของฉัน",
   "The creatives below will be available in 3 minutes.": "ครีเอทีฟข้างล่างจะพน้อมใช้ภายใน 3 นาที",
   "Failed to copy.": "การคัดลอกลิงค์ล้มเหลว",
@@ -926,5 +926,16 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "ขนาด",
-  "Download Image":"ดาวน์โหลดรูปภาพ"
+  "Download Image":"ดาวน์โหลดรูปภาพ",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "Property",
+  "affiliateLink": "Affiliate Link",
+  "landingUrl": "Landing Url",
+  "imageUrl": "Image Url",
+  "bannerLinkCode": "Banner Link Code",
+  "anchorText": "Anchor Text",
+  "trackingTemplate": "Tracking Template",
+  "finalUrl": "Final Url",
+  "subIds": "Sub Ids"
 }

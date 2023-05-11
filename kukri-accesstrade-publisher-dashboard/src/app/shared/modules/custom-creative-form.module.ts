@@ -24,7 +24,6 @@ import { MultiSelectorModule } from "./multi-selector.module";
         AcceptedUrlFormatModule,
         AlertModule,
         SingleAutocompleteModule,
-        MultiSelectorModule
     ],
     declarations: [ CustomCreativeFormComponent ],
     exports: [ CustomCreativeFormComponent ],
