@@ -1,7 +1,7 @@
 import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
-import { CreativeService, CustomCreative, LocalizationService, SiteService } from 'src/app/shared';
+import { CreativeService, CustomCreative, DownloadCreative, LocalizationService, SiteService } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
 
@@ -55,7 +55,6 @@ export class CustomCreativeComponent implements OnInit {
       }
     );
   }
-
   confirmDialog() {
         this.isVisibleGenerator = false;
     }
@@ -71,19 +70,19 @@ export class CustomCreativeComponent implements OnInit {
                 return subId.name + '=' + subId.value;
             } ).join( '\n' );
 
-            return {
-                siteId: creative.siteId,
-                campaignName: creative.campaignName || EMPTY_CELL,
-                name: creative.name || EMPTY_CELL,
-                affiliateLink: creative.affiliateLink || EMPTY_CELL,
-                landingUrl: creative.landingUrl || EMPTY_CELL,
-                imageUrl: creative.imageUrl || EMPTY_CELL,
-                imageLink: creative.imageLink || EMPTY_CELL,
-                anchorText: creative.anchorText || EMPTY_CELL,
-                trackingTemplate: creative.trackingTemplate || EMPTY_CELL,
-                finalUrl: creative.finalUrl || EMPTY_CELL,
+            return new DownloadCreative(
+                creative.siteId,
+                creative.campaignName || EMPTY_CELL,
+                creative.name || EMPTY_CELL,
+                creative.affiliateLink || EMPTY_CELL,
+                creative.landingUrl || EMPTY_CELL,
+                creative.imageUrl || EMPTY_CELL,
+                creative.imageLink || EMPTY_CELL,
+                creative.anchorText || EMPTY_CELL,
+                creative.trackingTemplate || EMPTY_CELL,
+                creative.finalUrl || EMPTY_CELL,
                 subIds
-            };
+            );
         } );
 
         const headers = Object.keys( csv[0] ).join( ',' );

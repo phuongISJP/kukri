@@ -36,17 +36,17 @@ export class CustomCreative {
 
 export class DownloadCreative {
     constructor(
-        public property: number,
-        public campaignName: string,
-        public creativeName: string,
-        public affiliateLink: string,
-        public landingUrl: string,
-        public imageUrl: string,
-        public bannerLinkCode: string,
-        public anchorText: string,
-        public trackingTemplate: string,
-        public finalUrl: string,
-        public subIds: Item[],
+        public property?: number,
+        public campaignName?: string,
+        public creativeName?: string,
+        public affiliateLink?: string,
+        public landingUrl?: string,
+        public imageUrl?: string,
+        public bannerLinkCode?: string,
+        public anchorText?: string,
+        public trackingTemplate?: string,
+        public finalUrl?: string,
+        public subIds?: string,
     ) {
     }
 }
