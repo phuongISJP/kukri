@@ -5,13 +5,15 @@ import { ClipModule } from 'ng2-clip';
 import { AlertModule } from './alert.module';
 import { LoaderModule } from './loader.module';
 import { PopupModule } from './popup.module';
+import { CustomCreativeLinksComponent } from '../components';
 import { CustomCreativeFormModule } from './custom-creative-form.module';
-import { CreativeLinksModule } from './creative-links.module';
-import { CustomCreativeLinksComponent } from "../components";
-import { BaseModule } from '../modules';
+import {BaseModule, CreativeLinksModule, DateRangePickerModule} from '../modules';
+import { FormsModule } from "@angular/forms";
+
 
 @NgModule( {
     imports: [
+        FormsModule,
         AlertModule,
         BaseModule,
         ClipModule,
@@ -22,7 +24,8 @@ import { BaseModule } from '../modules';
         MatStepperModule,
         MatTabsModule,
         PopupModule,
-        CustomCreativeFormModule
+        CustomCreativeFormModule,
+        DateRangePickerModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],
