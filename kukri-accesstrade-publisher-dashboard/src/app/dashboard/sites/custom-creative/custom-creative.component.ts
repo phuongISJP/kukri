@@ -68,7 +68,7 @@ export class CustomCreativeComponent implements OnInit {
         const csv = this.customCreatives.map( ( creative ) => {
             const subIds = creative.subIds.map( ( subId ) => {
                 return subId.name + '=' + subId.value;
-            } ).join( '\n' );
+            } ).join( ',' );
 
             return new DownloadCreative(
                 creative.siteId,
