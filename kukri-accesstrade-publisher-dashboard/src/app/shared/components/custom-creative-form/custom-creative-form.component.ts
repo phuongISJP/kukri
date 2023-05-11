@@ -309,7 +309,8 @@ export class CustomCreativeFormComponent implements OnInit {
         }
         this.newCustomCreative.campaignId = this.selectedCampaign ? Number( this.selectedCampaign.value ) : null;
         this.newCustomCreative.campaignName = this.selectedCampaign ? this.selectedCampaign.name : null;
-        this.newCustomCreative.landingUrls = [...new Set( this.urls.split( '\n' ) )];
+        const urls = this.newCustomCreative.landingUrls;
+        this.newCustomCreative.landingUrls = [...new Set( urls )].filter( url => url );
         this.onGenerate.emit( this.newCustomCreative );
         this.showOptions = false;
         this.newCustomCreative = new CustomCreative();
