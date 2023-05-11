@@ -568,6 +568,9 @@
   "Postback Error Count": "ポストバック送信エラー数",
   "Postback Time": "ポストバック送信時間",
   "Postback URL": "ポストバック送信URL",
+  "entries": "アイテム",
+  "All Status": "すべてのステータス",
+  "Showing {} to {} of {} entries": "全{{allItemsCount}}件中　{{showFrom}}件から{{showTo}}件までを表示",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "クリエイティブレポート",

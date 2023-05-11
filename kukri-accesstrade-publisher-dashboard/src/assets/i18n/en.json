@@ -569,6 +569,9 @@
   "Postback Error Count": "Postback Error Count",
   "Postback Time": "Postback Time",
   "Postback URL": "Postback URL",
+  "entries": "entries",
+  "All Status": "All Status",
+  "Showing {} to {} of {} entries": "Showing {{showFrom}} to {{showTo}} of {{allItemsCount}} entries",
 
 
   "__CREATIVE REPORT__": "creative-report.component.html",
