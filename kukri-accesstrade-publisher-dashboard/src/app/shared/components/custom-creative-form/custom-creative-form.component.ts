@@ -11,7 +11,7 @@ import {
 } from '../../models';
 import {
     ADDITIONAL_SUB_ID,
-    apiParamValueSeparator,
+    commaSeparator,
     defaultAcceptedLandingUrlsPattern,
     INPUT_MAX_URL,
     MAX_URL_LENGTH_ERROR_MESSAGE,
@@ -65,7 +65,7 @@ export class CustomCreativeFormComponent implements OnInit {
     invalidLandingUrls: AcceptedUrl[] = [];
     alertAcceptedUrlFormat = false;
     isNotAcceptedlandingUrlsFormat: boolean;
-    campaignAcceptLinkRules: CampaignAcceptLinkRule[];
+    campaignAcceptLinkRules: CampaignAcceptLinkRule[] = [];
     maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
@@ -130,47 +130,41 @@ export class CustomCreativeFormComponent implements OnInit {
     }
 
     landingUrlsChanged() {
-        if ( !this.validatorMaximumUrls() ) {
-            const landingUrls = this.textSeparator( this.urls );
-            if ( landingUrls.length > 0 ) {
-                landingUrls.filter( ( item, index ) => landingUrls.indexOf( item ) === index );
-                this.newCustomCreative.landingUrls = landingUrls;
-                if ( this.campaignAcceptLinkRules && this.campaignAcceptLinkRules.length > 0 ) {
-                    const shouldStartWithDomainsFlat = this.campaignAcceptLinkRules
-                        .reduce( ( acc, cur ) => acc.concat( cur.shouldStartWithDomain ), [] );
-                    this.invalidLandingUrls = [...new Set( landingUrls
-                        .filter( item => !shouldStartWithDomainsFlat
-                            .some( domain => item
-                                .startsWith( domain ))))]
-                        .map( item => new AcceptedUrl( item ) );
-                    const selectedCampaign = this.campaignAcceptLinkRules
-                        .find( item => item.shouldStartWithDomain
-                            .some( domain => landingUrls[0]
-                                .startsWith( domain ) ) );
-
-                    if ( selectedCampaign ) {
-                        this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
-                    }
-                    this.landingUrls = shouldStartWithDomainsFlat.map( item => new AcceptedUrl( item ) );
-                    if ( selectedCampaign && selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
-                        this.acceptedUrls = new AcceptedUrls();
-                        this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
-                    }
+        if ( this.validatorMaximumUrls() ) {
+            return;
+        }
+        const landingUrls = this.textSeparator(this.urls).filter((item, index, self) => self.indexOf(item) === index);
+        this.newCustomCreative.landingUrls = landingUrls;
+        if (this.campaignAcceptLinkRules.length > 0) {
+            const shouldStartWithDomainsFlat = this.campaignAcceptLinkRules.reduce((acc, cur) => acc.concat(cur.shouldStartWithDomain), []);
+            const selectedCampaign = this.selectedCampaign ? this.campaignAcceptLinkRules
+                .find( item => item.campaignId === this.selectedCampaign.value ) : this.campaignAcceptLinkRules
+                .find( item => item.shouldStartWithDomain
+                    .some( domain => landingUrls[0]
+                        .startsWith( domain ) ) );
+            if (selectedCampaign) {
+                this.selectedCampaign = new Item(selectedCampaign.campaignName, selectedCampaign.campaignId);
+                this.landingUrls = selectedCampaign.shouldStartWithDomain.map(item => new AcceptedUrl(item));
+                if (selectedCampaign.ruleType === LANDING_AND_IMAGE_URL) {
+                    this.acceptedUrls = new AcceptedUrls();
+                    this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map(item => new AcceptedUrl(item));
                 }
-            }
-            if ( this.invalidLandingUrls.length > 0 && this.selectedCampaign ) {
-                this.alertAcceptedUrlFormat = true;
-                this.isNotAcceptedlandingUrlsFormat = false;
-            } else if ( !this.selectedCampaign && landingUrls.length > 0 ) {
-                this.isNotAcceptedlandingUrlsFormat = true;
-                this.alertAcceptedUrlFormat = false;
             } else {
-                this.isNotAcceptedlandingUrlsFormat = false;
-                this.alertAcceptedUrlFormat = false;
+                this.landingUrls = shouldStartWithDomainsFlat.map(item => new AcceptedUrl(item));
+                this.acceptedUrls = new AcceptedUrls();
             }
+
+            this.invalidLandingUrls = landingUrls.filter( item => !shouldStartWithDomainsFlat
+                .some( domain => item.startsWith( domain ) ) ).map( item => new AcceptedUrl( item ) );
+            this.alertAcceptedUrlFormat = !!(this.invalidLandingUrls.length > 0 && this.selectedCampaign);
+            this.isNotAcceptedlandingUrlsFormat = !this.selectedCampaign && landingUrls.length > 0;
+        } else {
+            this.landingUrls = [];
+            this.invalidLandingUrls = [];
+            this.isNotAcceptedlandingUrlsFormat = false;
+            this.alertAcceptedUrlFormat = false;
         }
     }
-
 
     setDefaultLabelCustomSubIds(): void {
         this.subIds.forEach( ( item, index ) => {
@@ -316,7 +310,7 @@ export class CustomCreativeFormComponent implements OnInit {
         this.newCustomCreative = new CustomCreative();
         this.urls = '';
         this.selectedCampaign = null;
-        [...Array(4).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
+        [...Array( 4 ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
         this.subIdTabSelected = 0;
     }
 
@@ -437,8 +431,8 @@ export class CustomCreativeFormComponent implements OnInit {
     }
 
     textSeparator( text: string ): string[] {
-        return text.replace( /\n/gi, apiParamValueSeparator )
-            .split( apiParamValueSeparator )
+        return text.replace( /\n/gi, commaSeparator )
+            .split( commaSeparator )
             .filter( item => item )
             .map( item => item.trim() );
     }
