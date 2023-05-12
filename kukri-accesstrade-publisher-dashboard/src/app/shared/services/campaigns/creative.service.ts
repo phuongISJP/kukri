@@ -77,4 +77,8 @@ export class CreativeService {
     getImageOfCreative( creativeId: number): Observable<any> {
         return this.apiService.getPlainText( `/v1/publishers/me/sites/campaigns/creatives/image?creativeId=${creativeId}` );
     }
+
+    getCustomCreativeEnabledCampaigns( siteId: number): Observable<any> {
+        return this.apiService.getData( `/v1/publishers/me/sites/${siteId}/affiliated/custom-creative-enabled-campaigns` );
+    }
 }

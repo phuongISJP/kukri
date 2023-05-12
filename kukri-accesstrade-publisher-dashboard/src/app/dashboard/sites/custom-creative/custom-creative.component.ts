@@ -1,18 +1,9 @@
-import {
-  HttpErrorResponse,
-  HttpEvent,
-  HttpEventType
-} from '@angular/common/http';
-import {
-  Component,
-  OnInit
-} from '@angular/core';
-import * as moment from "moment";
-import {
-  CreativeService,
-  CustomCreative,
-  SiteService
-} from 'src/app/shared';
+import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import * as moment from 'moment';
+import { CreativeService, CustomCreative, DownloadCreative, LocalizationService, SiteService } from 'src/app/shared';
+import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
 
 @Component({
   selector: 'app-custom-creative',
@@ -25,12 +16,17 @@ export class CustomCreativeComponent implements OnInit {
   siteId: number;
   progress: number;
   isGenerateFailed: boolean;
-  isUploading: boolean = false;
-  fileName: string = '';
+  isUploading = false;
+  fileName = '';
   customCreatives: CustomCreative[];
   isVisibleGenerator: boolean;
 
-  constructor(private siteService: SiteService, private creativeService: CreativeService) { }
+    constructor(
+        private siteService: SiteService,
+        private creativeService: CreativeService,
+        private localizationService: LocalizationService
+    ) {
+    }
 
   ngOnInit() {
     this.isMultipleCustomCreative = true;
@@ -59,12 +55,52 @@ export class CustomCreativeComponent implements OnInit {
       }
     );
   }
-
   confirmDialog() {
-    this.isVisibleGenerator = false;
-  }
-
+        this.isVisibleGenerator = false;
+    }
   download() {
-    this.isVisibleGenerator = false;
-  }
+        this.isVisibleGenerator = false;
+
+        if ( this.customCreatives.length === 0 ) {
+            return;
+        }
+
+        const csv = this.customCreatives.map( ( creative ) => {
+            const subIds = creative.subIds.map( ( subId ) => {
+                return subId.name + '=' + subId.value;
+            } ).join( ',' );
+
+            return new DownloadCreative(
+                creative.siteId,
+                creative.campaignName || EMPTY_CELL,
+                creative.name || EMPTY_CELL,
+                creative.affiliateLink || EMPTY_CELL,
+                creative.landingUrl || EMPTY_CELL,
+                creative.imageUrl || EMPTY_CELL,
+                creative.imageLink || EMPTY_CELL,
+                creative.anchorText || EMPTY_CELL,
+                creative.trackingTemplate || EMPTY_CELL,
+                creative.finalUrl || EMPTY_CELL,
+                subIds
+            );
+        } );
+
+        const headers = Object.keys( csv[0] ).join( ',' );
+        const localizeHeader = headers.split( ',' ).map( ( item ) => {
+            return this.localizationService.localize( item );
+        } );
+
+        const options = {
+            fieldSeparator: ',',
+            quoteStrings: '"',
+            decimalseparator: '.',
+            showLabels: true,
+            showTitle: false,
+            useBom: true,
+            noDownload: false,
+            headers: localizeHeader
+        };
+
+        new Angular5Csv( csv, this.fileName, options );
+    }
 }

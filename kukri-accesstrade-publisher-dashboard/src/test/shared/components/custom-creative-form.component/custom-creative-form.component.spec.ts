@@ -7,13 +7,15 @@ import {
     AdditionalSubId,
     CreativeService,
     CustomCreative,
+    CustomCreativeFormComponent,
+    Item,
     ItemGroup,
     SiteService,
     SubId,
-    SubIdGroup,
-    CustomCreativeFormComponent
+    SubIdGroup
 } from '../../../../app';
 import { Assert } from '../../../assert';
+import { CampaignAcceptLinkRule } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
 
 class MockCreativeService {
     getCustomCreativeAcceptedUrls(siteId: number, campaignId: number): Observable<any> {
@@ -25,6 +27,10 @@ class MockCreativeService {
     }
 
     listOriginalCreatives(siteId: number, campaignId: number): Observable<any> {
+        return null;
+    }
+
+    getCustomCreativeEnabledCampaigns( siteId: number ): Observable<any> {
         return null;
     }
 }
@@ -76,6 +82,7 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.isMultipleCustomCreative = false;
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
+        spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(Observable.of([]));
         spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
         spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
 
@@ -87,9 +94,92 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.subIds).not.toBeNull();
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
+        expect(mockCreativeService.getCustomCreativeEnabledCampaigns).not.toHaveBeenCalledWith(siteId);
         expect(mockSiteService.listSubIds).toHaveBeenCalledWith(siteId);
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
     });
+
+    it( 'Method getCustomCreativeEnabledCampaigns SHOULD work correctly WHEN not occurred error', () => {
+        // given
+        const campaigns = [
+            {
+                campaignId: 100,
+                campaignName: 'test campaign',
+                ruleType: 'test',
+                shouldStartWithDomain: [
+                    'https://google.com',
+                    'http://perfectbeauty.id'
+                ]
+            }
+        ];
+        const siteId = 100;
+        const expectCampaignsForSelector = Array( new ItemGroup( 'test campaign', 100 ) );
+        const expectCampaignAcceptLinkRules = Array(
+            new CampaignAcceptLinkRule(
+                100,
+                'test campaign',
+                'test',
+                ['https://google.com', 'http://perfectbeauty.id'] )
+        );
+        underTest.campaignsForSelector = expectCampaignsForSelector;
+        underTest.campaignAcceptLinkRules = expectCampaignAcceptLinkRules;
+        spyOn( mockCreativeService, 'getCustomCreativeEnabledCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+
+        // when
+        underTest.getCustomCreativeEnabledCampaigns( siteId );
+
+        // then
+        expect( mockCreativeService.getCustomCreativeEnabledCampaigns ).toHaveBeenCalledWith( siteId );
+        expect( underTest.campaignsForSelector ).toEqual( expectCampaignsForSelector );
+        expect( underTest.campaignAcceptLinkRules ).toEqual( expectCampaignAcceptLinkRules );
+    } );
+
+    it( 'Method getCustomCreativeEnabledCampaigns SHOULD work correctly WHEN not occurred error and not have campaigns', () => {
+        // given
+        const campaigns = [];
+        const siteId = 10;
+        underTest.campaignsForSelector = [];
+        underTest.campaignAcceptLinkRules = [];
+        spyOn( mockCreativeService, 'getCustomCreativeEnabledCampaigns' ).and.returnValue( Observable.of( campaigns ) );
+
+        // when
+        underTest.getCustomCreativeEnabledCampaigns( siteId );
+
+        // then
+        expect( mockCreativeService.getCustomCreativeEnabledCampaigns ).toHaveBeenCalledWith( siteId );
+        expect( underTest.campaignsForSelector ).toEqual( [] );
+        expect( underTest.campaignAcceptLinkRules ).toEqual( [] );
+    } );
+
+    it( 'Method landingUrlsChanged SHOULD work correctly WHEN not occurred error', () => {
+        // given
+        underTest.urls = 'https://facebook.com/ \n https://shopee.vn/';
+        underTest.campaignAcceptLinkRules = [
+            {
+                campaignName: 'Campaign A',
+                campaignId: 123,
+                shouldStartWithDomain: ['https://facebook.com/'],
+                ruleType: 'LANDING_AND_IMAGE_URL'
+            },
+        ];
+        underTest.selectedCampaign = new Item( 'Campaign A', 123 );
+        underTest.invalidLandingUrls = Array( new AcceptedUrl( 'https://shopee.vn/' ) );
+
+        // when
+        underTest.landingUrlsChanged();
+
+        // then
+        expect( underTest.newCustomCreative.landingUrls ).toEqual( ['https://facebook.com/', 'https://shopee.vn/'] );
+        expect( underTest.invalidLandingUrls ).toEqual( [new AcceptedUrl('https://shopee.vn/')] );
+        expect( underTest.selectedCampaign ).toEqual( new Item( 'Campaign A', 123 ) );
+        expect( underTest.landingUrls ).toEqual( [
+            new AcceptedUrl( 'https://facebook.com/' ),
+        ] );
+        expect( underTest.acceptedUrls.imageUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
+        expect( underTest.alertAcceptedUrlFormat ).toBe( true );
+        expect( underTest.isNotAcceptedlandingUrlsFormat ).toBe( false );
+
+    } );
 
     it('Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
@@ -110,10 +200,15 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.targets = [];
         underTest.opts = [];
         const setAdditionalSubIdsItemSpyOn = spyOn(underTest, 'setAdditionalSubIdsItem');
+        const cleanUpSubIdFieldsSpyOn = spyOn(underTest, 'cleanUpSubIdFields');
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.utms).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.targets).and.stub();
         setAdditionalSubIdsItemSpyOn.withArgs(underTest.opts).and.stub();
         spyOn(underTest, 'setOriginalCreative').and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(0).and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(1).and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(2).and.stub();
+        cleanUpSubIdFieldsSpyOn.withArgs(3).and.stub();
 
         // when
         underTest.generate();
@@ -124,6 +219,11 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.setAdditionalSubIdsItem).toHaveBeenCalledWith(underTest.opts);
         expect(underTest.showOptions).toBeFalsy();
         expect(underTest.selectedCampaign).toBeNull();
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(0);
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(1);
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(2);
+        expect(underTest.cleanUpSubIdFields).toHaveBeenCalledWith(3);
+        expect(underTest.subIdTabSelected).toEqual(0);
     });
 
     it('Method cleanUpSubIdFields SHOULD set default value for utms tab WHEN Clear Sub IDs button is clicked', () => {
