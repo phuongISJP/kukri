@@ -52,6 +52,11 @@ code:focus {
     min-height: 100vh;
 }
 
+.modal-body {
+    max-height: 80vh;
+    overflow: auto;
+}
+
 @keyframes select {to { -webkit-user-select:text;
     user-select: text;
 }

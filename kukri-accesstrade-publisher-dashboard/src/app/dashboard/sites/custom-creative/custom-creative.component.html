@@ -30,7 +30,7 @@
                     <span *ngIf="isUploading" class="percent">{{progress}}%</span>
                 </div>
                 <div class="button-download">
-                    <button *ngIf="progress == 100 && !isGenerateFailed" type="button" class="btn btn-primary download-csv"
+                    <button *ngIf="progress == 100 && !isGenerateFailed && customCreatives?.length > 0" type="button" class="btn btn-primary download-csv"
                         (click)="download()">{{"Download" | translate}}</button>
                 </div>
             </div>
