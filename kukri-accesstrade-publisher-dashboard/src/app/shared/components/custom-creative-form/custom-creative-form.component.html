@@ -1,10 +1,10 @@
 <form *ngIf="newCustomCreative" role="form" class="col-xs-12 form-horizontal ng-pristine ng-valid bg-white">
   <ng-template [ngIf]="alertAcceptedUrlFormat">
-    <div class="format-danger">{{"Landing URL is not in accepted URL format" | translate}}. <a href="javascript:;"
+    <div class="format-danger">{{"Landing URL is not in accepted URL formats" | translate}}. <a href="javascript:;"
         (click)="openFormatIsNotAcceptedUrl();"> {{ "Details" | translate}}</a></div>
   </ng-template>
   <ng-template [ngIf]="campaignAcceptLinkRules && campaignAcceptLinkRules.length === 0">
-    <div class="format-danger">{{"No Campaign Available" | translate}}</div>
+    <div class="format-danger">{{"No campaigns found at the moment." | translate}}</div>
   </ng-template>
   <div class="form-group pd10">
     <div *ngIf="isMultipleCustomCreative">
@@ -25,11 +25,12 @@
       <p *ngIf="validatorMaximumUrls()" class="text-danger text-right medium">{{maximumUrlsErrorMessage | translate}}</p>
     </div>
     <div [hidden]="!isCustomCreativeAvailable">
-      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<label
-          *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="dash">-</label><a
-          *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" routerLink="."
+      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}
+        <label *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="dash">-</label>
+        <a *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" routerLink="."
           (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i
-          class="text-danger"> * </i></label>
+          class="text-danger"> * </i>
+      </label>
       <input type="url" class="col-md-12 col-xs-12 form-control" name="landingUrl"
         placeholder="{{landingUrlsPlaceHolder ? ('Accepted URL Formats' | translate) + ': ' + landingUrlsPlaceHolder : ''}}"
         [(ngModel)]="newCustomCreative.landingUrl" #landingUrlValidation="ngModel" url required

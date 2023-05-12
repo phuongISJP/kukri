@@ -931,13 +931,13 @@
 
   "...CUSTOM_CREATIVE__": "custom-creative.component.html",
   "property": "Property",
-  "affiliateLink": "Affiliate Link",
-  "landingUrl": "Landing Url",
-  "imageUrl": "Image Url",
-  "bannerLinkCode": "Banner Link Code",
+  "affiliateLink": "Link Afiliasi",
+  "landingUrl": "URL Tujuan",
+  "imageUrl": "URL gambar",
+  "bannerLinkCode": "Kode link banner",
   "anchorText": "Anchor Text",
-  "trackingTemplate": "Tracking Template",
-  "finalUrl": "Final Url",
-  "subIds": "Sub Ids"
+  "trackingTemplate": "Template Pelacakan",
+  "finalUrl": "URL Final",
+  "subIds": "Sub ID"
 
 }

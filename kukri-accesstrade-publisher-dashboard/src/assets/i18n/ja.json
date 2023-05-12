@@ -929,12 +929,12 @@
 
   "...CUSTOM_CREATIVE__": "custom-creative.component.html",
   "property": "Property",
-  "affiliateLink": "Affiliate Link",
-  "landingUrl": "Landing Url",
-  "imageUrl": "Image Url",
-  "bannerLinkCode": "Banner Link Code",
-  "anchorText": "Anchor Text",
-  "trackingTemplate": "Tracking Template",
-  "finalUrl": "Final Url",
-  "subIds": "Sub Ids"
+  "affiliateLink": "アフィリエイトリンク",
+  "landingUrl": "ランディングページURL",
+  "imageUrl": "画像URL",
+  "bannerLinkCode": "バナーリンクコード",
+  "anchorText": "アンカーテキスト",
+  "trackingTemplate": "トラッキングテンプレート",
+  "finalUrl": "最終ページURL",
+  "subIds": "サブID"
 }

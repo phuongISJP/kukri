@@ -931,12 +931,12 @@
 
   "...CUSTOM_CREATIVE__": "custom-creative.component.html",
   "property": "Property",
-  "affiliateLink": "Affiliate Link",
-  "landingUrl": "Landing Url",
+  "affiliateLink": "Đường dẫn Affiliate",
+  "landingUrl": "URL hình ảnh",
   "imageUrl": "Image Url",
-  "bannerLinkCode": "Banner Link Code",
+  "bannerLinkCode": "Mã đường dẫn Banner",
   "anchorText": "Anchor Text",
-  "trackingTemplate": "Tracking Template",
-  "finalUrl": "Final Url",
+  "trackingTemplate": "URL mẫu",
+  "finalUrl": "URL sau khi hoàn thiện",
   "subIds": "Sub Ids"
 }

@@ -932,10 +932,10 @@
   "property": "Property",
   "affiliateLink": "Affiliate Link",
   "landingUrl": "Landing Url",
-  "imageUrl": "Image Url",
-  "bannerLinkCode": "Banner Link Code",
+  "imageUrl": "URL รูปภาพ",
+  "bannerLinkCode": "โค้ดลิงค์แบนเนอร์",
   "anchorText": "Anchor Text",
-  "trackingTemplate": "Tracking Template",
-  "finalUrl": "Final Url",
+  "trackingTemplate": "เทมเพลตการติดตาม",
+  "finalUrl": "ลิงก์ไฟนอล",
   "subIds": "Sub Ids"
 }
