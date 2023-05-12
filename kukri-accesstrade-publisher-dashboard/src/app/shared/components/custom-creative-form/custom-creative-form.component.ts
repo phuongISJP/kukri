@@ -142,18 +142,14 @@ export class CustomCreativeFormComponent implements OnInit {
                 .find( item => item.shouldStartWithDomain
                     .some( domain => landingUrls[0]
                         .startsWith( domain ) ) );
-            if (selectedCampaign) {
-                this.selectedCampaign = new Item(selectedCampaign.campaignName, selectedCampaign.campaignId);
-                this.landingUrls = selectedCampaign.shouldStartWithDomain.map(item => new AcceptedUrl(item));
-                if (selectedCampaign.ruleType === LANDING_AND_IMAGE_URL) {
+            if ( selectedCampaign ) {
+                this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
+                this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
+                if ( selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
                     this.acceptedUrls = new AcceptedUrls();
-                    this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map(item => new AcceptedUrl(item));
+                    this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                 }
-            } else {
-                this.landingUrls = shouldStartWithDomainsFlat.map(item => new AcceptedUrl(item));
-                this.acceptedUrls = new AcceptedUrls();
             }
-
             this.invalidLandingUrls = landingUrls.filter( item => !shouldStartWithDomainsFlat
                 .some( domain => item.startsWith( domain ) ) ).map( item => new AcceptedUrl( item ) );
             this.alertAcceptedUrlFormat = !!(this.invalidLandingUrls.length > 0 && this.selectedCampaign);
