@@ -65,7 +65,7 @@ export class CustomCreativeFormComponent implements OnInit {
     invalidLandingUrls: AcceptedUrl[] = [];
     alertAcceptedUrlFormat = false;
     isNotAcceptedlandingUrlsFormat: boolean;
-    campaignAcceptLinkRules: CampaignAcceptLinkRule[] = [];
+    campaignAcceptLinkRules: CampaignAcceptLinkRule[];
     maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
@@ -133,25 +133,25 @@ export class CustomCreativeFormComponent implements OnInit {
         if ( this.validatorMaximumUrls() ) {
             return;
         }
-        const landingUrls = this.textSeparator(this.urls).filter((item, index, self) => self.indexOf(item) === index);
-        this.newCustomCreative.landingUrls = landingUrls;
-        if (this.campaignAcceptLinkRules.length > 0) {
-            const shouldStartWithDomainsFlat = this.campaignAcceptLinkRules.reduce((acc, cur) => acc.concat(cur.shouldStartWithDomain), []);
+        const landingUrls = this.textSeparator( this.urls ).filter( ( item, index, self ) => self.indexOf( item ) === index );
+        if ( landingUrls && landingUrls.length > 0 && this.campaignAcceptLinkRules && this.campaignAcceptLinkRules.length > 0 ) {
+            this.newCustomCreative.landingUrls = landingUrls;
             const selectedCampaign = this.selectedCampaign ? this.campaignAcceptLinkRules
                 .find( item => item.campaignId === this.selectedCampaign.value ) : this.campaignAcceptLinkRules
                 .find( item => item.shouldStartWithDomain
                     .some( domain => landingUrls[0]
                         .startsWith( domain ) ) );
             if ( selectedCampaign ) {
+                const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                 if ( selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
                     this.acceptedUrls = new AcceptedUrls();
                     this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                 }
+                this.invalidLandingUrls = landingUrls.filter( item => !shouldStartWithDomains
+                    .some( domain => item.startsWith( domain ) ) ).map( item => new AcceptedUrl( item ) );
             }
-            this.invalidLandingUrls = landingUrls.filter( item => !shouldStartWithDomainsFlat
-                .some( domain => item.startsWith( domain ) ) ).map( item => new AcceptedUrl( item ) );
             this.alertAcceptedUrlFormat = !!(this.invalidLandingUrls.length > 0 && this.selectedCampaign);
             this.isNotAcceptedlandingUrlsFormat = !this.selectedCampaign && landingUrls.length > 0;
         } else {
@@ -344,6 +344,7 @@ export class CustomCreativeFormComponent implements OnInit {
             this.newCustomCreative.campaignId = Number( selectedCampaign.value );
             this.campaignId = Number( selectedCampaign.value );
             this.getCustomCreativeAcceptedUrls();
+            this.landingUrlsChanged();
         } else {
             this.selectedCampaign = null;
             this.newCustomCreative.campaignName = null;
