@@ -311,7 +311,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         const customCreatives = this.groupedCustomCreatives.reduce( ( acc, val ) => acc.concat( val ), [] );
         const fromDate = this.datePipe.transform( this.conditions.fromDate, 'yyyy-MM-dd' );
         const toDate = this.datePipe.transform( this.conditions.toDate, 'yyyy-MM-dd' );
-        const fileName = 'CustomCreatives_' + fromDate + '_' + toDate + '.csv';
+        const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
         const csv = customCreatives.map( ( creative ) => {
             const subIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
                 return subId.name + '=' + subId.value;
