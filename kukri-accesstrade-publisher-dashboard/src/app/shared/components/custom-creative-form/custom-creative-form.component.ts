@@ -138,19 +138,18 @@ export class CustomCreativeFormComponent implements OnInit {
             this.newCustomCreative.landingUrls = landingUrls;
             const selectedCampaign = this.selectedCampaign ? this.campaignAcceptLinkRules
                 .find( item => item.campaignId === this.selectedCampaign.value ) : this.campaignAcceptLinkRules
-                .find( item => item.shouldStartWithDomain
-                    .some( domain => landingUrls[0]
-                        .startsWith( domain ) ) );
+                .find( item => this.validateUrl(landingUrls[0], item.shouldStartWithDomain) );
             if ( selectedCampaign ) {
                 const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
+                this.invalidLandingUrls = landingUrls.filter( item =>
+                    !this.validateUrl( item, shouldStartWithDomains ) )
+                    .map( item => new AcceptedUrl( item ) );
                 if ( selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
                     this.acceptedUrls = new AcceptedUrls();
                     this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                 }
-                this.invalidLandingUrls = landingUrls.filter( item => !shouldStartWithDomains
-                    .some( domain => item.startsWith( domain ) ) ).map( item => new AcceptedUrl( item ) );
             }
             this.alertAcceptedUrlFormat = !!(this.invalidLandingUrls.length > 0 && this.selectedCampaign);
             this.isNotAcceptedlandingUrlsFormat = !this.selectedCampaign && landingUrls.length > 0;
@@ -433,4 +432,18 @@ export class CustomCreativeFormComponent implements OnInit {
             .filter( item => item )
             .map( item => item.trim() );
     }
+    validateUrl( url, domains ) {
+        return domains.some( ( domain ) => {
+            if ( domain.includes( '*' ) ) {
+                if ( url.includes( '*' ) ) {
+                    return false;
+                }
+                const regex = new RegExp( `^${domain.replace(/\./g, '\\.').replace(/\*/g, '.*')}` );
+                return regex.test( url );
+            } else {
+                return url.startsWith( domain );
+            }
+        } );
+    }
+
 }
