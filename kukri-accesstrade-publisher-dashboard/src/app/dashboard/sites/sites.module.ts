@@ -7,6 +7,7 @@ import { BaseModule  } from '../../shared/modules';
 import { AiOptimizerModule } from './ai-optimizer/ai-optimizer.module';
 import { CreativesModule } from './creatives/creatives.module';
 import { SmartLinkTagModule } from "./smart-link-tag/smart-link-tag.module";
+import { CustomCreativeModule } from './custom-creative/custom-creative.module';
 @NgModule({
     imports: [
         BaseModule,
@@ -14,7 +15,8 @@ import { SmartLinkTagModule } from "./smart-link-tag/smart-link-tag.module";
         ReportsModule,
         AiOptimizerModule,
         CreativesModule,
-        SmartLinkTagModule
+        SmartLinkTagModule,
+        CustomCreativeModule
     ],
     declarations: [SitesComponent],
     exports: [SitesComponent]
