@@ -135,7 +135,6 @@
 
   "__SHOW BANK ACCOUNT__": "show-bank-account.component.html",
   "Bank Account": "Bank Account",
-  "Details": "Details",
   "Failed to show the bank account.": "Failed to show the bank account.",
   "Bank Name": "Bank Name",
   "Branch Name": "Branch Name",
@@ -432,10 +431,18 @@
   "Landing URL": "Landing URL",
   "Accepted URL Formats": "Accepted URL Formats",
   "URL is not in accepted URL formats": "URL is not in accepted URL formats",
+  "Landing URL is not in accepted URL formats": "Landing URL is not in accepted URL formats",
+  "Custom Creative Generator": "Custom Creative Generator",
+  "You can input multiple links here": "You can input multiple links here\nhttps://doubleapaper.com/\nhttps://*.doubleapaper.com/",
   "Anchor Text": "Anchor Text",
+  "Advanced": "Advanced",
+  "Hide": "Hide",
+  "Details": "Details",
+  "Failed to generate affiliate link": "Failed to generate affiliate link",
   "Image URL": "Image URL",
   "Creative Name": "Creative Name",
   "Generate": "Generate",
+  "Maximum 100 URLs": "Maximum 100 URLs",
   "My Custom Creatives": "My Custom Creatives",
   "You don't have any custom creatives at the moment.": "You don't have any custom creatives at the moment.",
   "The creatives below will be available in 3 minutes.": "The creatives below will be available in 3 minutes.",
@@ -926,5 +933,16 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Sizes",
-  "Download Image":"Download Image"
+  "Download Image":"Download Image",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "Property",
+  "affiliateLink": "Affiliate Link",
+  "landingUrl": "Landing Url",
+  "imageUrl": "Image Url",
+  "bannerLinkCode": "Banner Link Code",
+  "anchorText": "Anchor Text",
+  "trackingTemplate": "Tracking Template",
+  "finalUrl": "Final Url",
+  "subIds": "Sub Ids"
 }

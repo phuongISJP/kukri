@@ -431,10 +431,17 @@
   "Landing URL": "ランディングページURL",
   "Accepted URL Formats": "受け入れ可能なURL形式",
   "URL is not in accepted URL formats": "URLが受け入れ可能なURL形式ではありません。",
+  "Landing URL is not in accepted URL formats": "ランディングページURLが受け入れ可能なURL形式ではありません。",
   "Anchor Text": "アンカーテキスト",
+  "Advanced": "詳細設定",
+  "Hide": "隠す",
+  "Failed to generate affiliate link": "カスタムクリエイティの生成は失敗しました。",
+  "Custom Creative Generator": "カスタムクリエイティブ生成",
+  "You can input multiple links here": "複数のリンクを入力することができます。\nhttps://doubleapaper.com/\nhttps://*.doubleapaper.com/",
   "Image URL": "画像URL",
   "Creative Name": "クリエイティブ名",
   "Generate": "生成",
+  "Maximum 100 URLs": "最大100 URLまで",
   "My Custom Creatives": "カスタムクリエイティブ",
   "You don't have any custom creatives at the moment.": "カスタムクリエイティブはありません。",
   "The creatives below will be available in 3 minutes.": "下記クリエイティブは約三分で利用可能です。",
@@ -921,5 +928,16 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "サイズ",
-  "Download Image":"画像をダウンロードする"
+  "Download Image":"画像をダウンロードする",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "プロパティ",
+  "affiliateLink": "アフィリエイトリンク",
+  "landingUrl": "ランディングページURL",
+  "imageUrl": "画像URL",
+  "bannerLinkCode": "バナーリンクコード",
+  "anchorText": "アンカーテキスト",
+  "trackingTemplate": "トラッキングテンプレート",
+  "finalUrl": "最終ページURL",
+  "subIds": "サブID"
 }
