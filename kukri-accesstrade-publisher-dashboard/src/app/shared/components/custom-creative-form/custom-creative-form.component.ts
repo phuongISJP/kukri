@@ -149,6 +149,9 @@ export class CustomCreativeFormComponent implements OnInit {
                 if ( selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
                     this.acceptedUrls = new AcceptedUrls();
                     this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
+                    const acceptedImageUrlsPatterns: string[] = [];
+                    selectedCampaign.shouldStartWithDomain.forEach( item => acceptedImageUrlsPatterns.push(this.createRegexByDomain(item)));
+                    this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
                 }
             }
             this.alertAcceptedUrlFormat = !!(this.invalidLandingUrls.length > 0 && this.selectedCampaign);
@@ -430,6 +433,7 @@ export class CustomCreativeFormComponent implements OnInit {
             .filter( item => item )
             .map( item => item.trim() );
     }
+
     validateUrl( url, domains ) {
         return domains.some( ( domain ) => {
             if ( domain.includes( '*' ) ) {
@@ -442,6 +446,10 @@ export class CustomCreativeFormComponent implements OnInit {
                 return url.startsWith( domain );
             }
         } );
+    }
+
+    private createRegexByDomain( domain: string ): string {
+        return domain.replace( /\./g, '\\.' ).replace( /\*/g, '.*' )
     }
 
 }
