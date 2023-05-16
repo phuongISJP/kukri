@@ -390,7 +390,6 @@ export class CustomCreativeFormComponent implements OnInit {
     openFormatIsNotAcceptedUrl() {
         this.isVisibleAcceptedUrlFormat = true;
     }
-
     validFields( inValidCreativeName: any, invalidLandingUrl: any, invalidImageUrl: any ): boolean {
         if ( this.isUtmSubIdTabValid
             && this.isTargetSubIdTabValid
@@ -425,7 +424,6 @@ export class CustomCreativeFormComponent implements OnInit {
         const urls = this.textSeparator( this.urls );
         return urls.length > INPUT_MAX_URL;
     }
-
     textSeparator( text: string ): string[] {
         return text.replace( /\n/gi, commaSeparator )
             .split( commaSeparator )
