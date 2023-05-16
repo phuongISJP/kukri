@@ -392,6 +392,66 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.hasDuplicates).toBeTruthy();
     });
 
+    it( 'Method validateUrl SHOULD return true when url in accepted domains', () => {
+        // given
+        const url = 'https://example.com';
+        const domains = ['https://example.com'];
+
+        // when
+        const result = underTest.validateUrl( url, domains );
+
+        // then
+        expect( result ).toBe( true );
+    } );
+
+    it( 'Method validateUrl SHOULD return false when url not in accepted domains', () => {
+        // given
+        const url = 'https://example.com';
+        const domains = ['https://example1.com'];
+
+        // when
+        const result = underTest.validateUrl( url, domains );
+
+        // then
+        expect( result ).toBe( false );
+    } );
+
+    it( 'Method validateUrl SHOULD return false WHEN url does not start with domain and does not match domain with wildcard character', () => {
+        // given
+        const url = 'https://www.example.com/path/to/page';
+        const domains = ['*.example.org'];
+
+        // when
+        const result = underTest.validateUrl( url, domains );
+
+        // then
+        expect( result ).toBe( false );
+    } );
+
+    it( 'Method validateUrl SHOULD return true WHEN url has a query parameter and matches domain with wildcard character', () => {
+        // given
+        const url = 'https://subdomain.example.com/path/to/page?param=value';
+        const domains = ['*.example.com'];
+
+        // when
+        const result = underTest.validateUrl( url, domains );
+
+        // then
+        expect(result).toBe(true);
+    } );
+
+    it('Method validateUrl SHOULD return true WHEN url has a fragment and matches domain with wildcard character', () => {
+        // given
+        const url = 'https://subdomain.example.com/path/to/page#fragment';
+        const domains = ['*.example.com'];
+
+        // when
+        const result = underTest.validateUrl( url, domains );
+
+        // then
+        expect(result).toBe(true);
+    });
+
     function initSubIds(): Array<SubId> {
         return Array(
             { "label": "", "name": "name1", "value": "value1" },
