@@ -427,6 +427,7 @@ export class CustomCreativeFormComponent implements OnInit {
         const urls = this.textSeparator( this.urls );
         return urls.length > INPUT_MAX_URL;
     }
+
     textSeparator( text: string ): string[] {
         return text.replace( /\n/gi, commaSeparator )
             .split( commaSeparator )
@@ -440,7 +441,7 @@ export class CustomCreativeFormComponent implements OnInit {
                 if ( url.includes( '*' ) ) {
                     return false;
                 }
-                const regex = new RegExp( `^${domain.replace(/\./g, '\\.').replace(/\*/g, '.*')}` );
+                const regex = new RegExp( `^${this.createRegexByDomain(domain)}` );
                 return regex.test( url );
             } else {
                 return url.startsWith( domain );
@@ -449,7 +450,6 @@ export class CustomCreativeFormComponent implements OnInit {
     }
 
     private createRegexByDomain( domain: string ): string {
-        return domain.replace( /\./g, '\\.' ).replace( /\*/g, '.*' )
+        return domain.replace( /\./g, '\\.' ).replace( /\*/g, '.*' );
     }
-
 }
