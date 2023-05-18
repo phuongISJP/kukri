@@ -127,26 +127,35 @@
     <div >
       <div class ="col-md-4 col-xs-6">
         <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
-         <div *ngIf="isShowBrandBiddingDetection" class="traffic-restriction-options">
-          <button type="button"
-            class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-            title="{{brandBiddingDetection.value}}"></button>
-          <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]" target="_blank" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
+        <div class="all-traffic-details" [class.expand]="showFullCountries">
+          <div *ngIf="isShowBrandBiddingDetection" class="traffic-restriction-options">
+            <button type="button"
+              class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
+              title="{{brandBiddingDetection.value}}"></button>
+            <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]" target="_blank" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
+          </div>
+          <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions" class="traffic-restriction-options">
+            <button type="button"
+              class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
+              title="REJECTED"></button><div class="pl6">{{invalidTrafficRestriction | translate}}</div><br>
+          </div>
+          <div *ngIf="!isShowBrandBiddingDetection" class="traffic-restriction-options">
+            <button type="button"
+              class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
+              title="{{brandBiddingDetection.value}}"></button><div class="pl6">{{brandBiddingDetection.name | translate}}</div>
+          </div>
+          <div *ngFor="let validTrafficRestriction of campaign.validTrafficRestrictions" class="traffic-restriction-options">
+            <button type="button"
+              class="btn ion btn-icon-circle icon {{'APPROVED' | siteStatusIconClass}}"
+              title="APPROVED"></button><div class="pl6">{{validTrafficRestriction | translate}}</div><br>
+          </div>
         </div>
-        <div *ngIf="!isShowBrandBiddingDetection" class="traffic-restriction-options">
-          <button type="button"
-          class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-          title="{{brandBiddingDetection.value}}"></button><div class="pl6">{{brandBiddingDetection.name | translate}}</div>
-        </div>
-        <div *ngFor="let validTrafficRestriction of campaign.validTrafficRestrictions" class="traffic-restriction-options">
-          <button type="button"
-            class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
-            title="REJECTED"></button><div class="pl6">{{validTrafficRestriction | translate}}</div><br>
-        </div>
-        <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions" class="traffic-restriction-options">
-          <button type="button"
-            class="btn ion btn-icon-circle icon {{'APPROVED' | siteStatusIconClass}}"
-            title="APPROVED"></button><div class="pl6">{{invalidTrafficRestriction | translate}}</div><br>
+        <div class="pd4  text-font-normal">
+          <a href="javascript:;"
+            (click)="showFullCountries = !showFullCountries">
+          <div *ngIf="showFullCountries">{{"Show less" | translate}}</div>
+          <div *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
+          </a>
         </div>
       </div>
 <div class ="col-md-4 col-xs-6">
@@ -169,13 +178,6 @@
             <div class="" *ngFor="let targetCountry of campaign.customerCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
             </div>
           </div>
-        </div>
-        <div *ngIf="campaign.customerCountries.length > 5" class="pd4  text-font-normal">
-          <a href="javascript:;"
-            (click)="showFullCountries = !showFullCountries">
-          <div *ngIf="showFullCountries">{{"Show less" | translate}}</div>
-          <div *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
-          </a>
         </div>
       </div>
       </div>
