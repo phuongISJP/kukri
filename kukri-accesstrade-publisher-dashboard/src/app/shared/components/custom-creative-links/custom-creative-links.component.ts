@@ -256,7 +256,8 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
             const toDate = this.conditions.toDate;
             if (this.conditions.keyword) {
                 this.customCreativesFilter = this.customCreatives.filter(item => {
-                    return item.name.toLowerCase().includes(this.conditions.keyword.toLowerCase()) &&
+                    const creativeName = item.name ? item.name.toLowerCase() : '';
+                    return creativeName.includes(this.conditions.keyword.toLowerCase()) &&
                         this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
                 });
             } else {
