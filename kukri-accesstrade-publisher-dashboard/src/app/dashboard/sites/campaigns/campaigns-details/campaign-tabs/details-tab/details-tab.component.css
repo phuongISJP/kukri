@@ -237,6 +237,7 @@ u {
     overflow: hidden;
     padding-left: 20px;
      color: #777777;
+    padding-bottom: 10px;
 }
 
 .all-category-reawrd {
@@ -262,6 +263,10 @@ u {
     white-space: -pre-wrap;
     white-space: -o-pre-wrap;
     white-space: pre-wrap;
+}
+
+.pt-10 {
+    padding-top: 10px;
 }
 
 @media screen and (max-width: 768px) {
