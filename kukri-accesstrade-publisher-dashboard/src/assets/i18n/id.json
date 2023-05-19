@@ -432,10 +432,17 @@
   "Landing URL": "URL Tujuan",
   "Accepted URL Formats": "Format URL diterima",
   "URL is not in accepted URL formats": "Format URL tidak tepat",
+  "Landing URL is not in accepted URL formats": "URL yang digunakan tidak sesuai dengan format.",
   "Anchor Text": "Anchor Text",
+  "Advanced": "Lanjutan",
+  "Hide": "Sembunyikan",
+  "Failed to generate affiliate link": "Gagal membuat tautan afiliasi",
+  "Custom Creative Generator": "Pembuat Kustom Kreatif",
+  "You can input multiple links here": "Anda dapat memasukkan banyak tautan di sini\nhttps://doubleapaper.com/\nhttps://*.doubleapaper.com/",
   "Image URL": "URL gambar",
   "Creative Name": "Nama Kreasi",
   "Generate": "Hasilkan",
+  "Maximum 100 URLs": "Maksimum 100 URL",
   "My Custom Creatives": "Kreasi custom saya",
   "You don't have any custom creatives at the moment.": "Anda belum memiliki kreasi custom untuk saat ini",
   "The creatives below will be available in 3 minutes.": "Kreasi dibawah akan tersedia dalam waktu 3 menit",
@@ -569,6 +576,9 @@
   "Postback Error Count": "Hitungan Error Postback",
   "Postback Time": "Waktu Postback",
   "Postback URL": "URL Postback",
+  "entries": "Item",
+  "All Status": "Semua Status",
+  "Showing {} to {} of {} entries": "Menampilkan {{showFrom}} sampai {{showTo}} dari {{allItemsCount}} entri",
 
   "__CREATIVE REPORT__": "creative-report.component.html",
   "Creative Report": "Laporan Kreasi",
@@ -909,7 +919,7 @@
   "Brand Bidding": "Brand Bidding",
   "Incentive Traffic": "Traffic Insentif",
 
-  "PaginationMessage {}": "Menampilkan {{creativeStartIndex}} sampai {{creativeEndIndex}} dari {{totalCreativeCount}} entri",
+  "PaginationMessage {}": " {{creativeStartIndex}} - {{creativeEndIndex}} dari {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Apakah anda setuju dengan semua syarat dan ketentuan untuk promosi campaign berikut ini?",
   "Yes, I accept": "Iya, saya setuju",
   "No more campaign to load!" : "Tidak ada lagi kampanye untuk ditampilkan",
@@ -920,5 +930,17 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "Ukuran",
-  "Download Image":"Unduh Gambar"
+  "Download Image":"Unduh Gambar",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "Sumber Traffic",
+  "affiliateLink": "Link Afiliasi",
+  "landingUrl": "URL Tujuan",
+  "imageUrl": "URL gambar",
+  "bannerLinkCode": "Kode link banner",
+  "anchorText": "Anchor Text",
+  "trackingTemplate": "Template Pelacakan",
+  "finalUrl": "URL Final",
+  "subIds": "Sub ID"
+
 }

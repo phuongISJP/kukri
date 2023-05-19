@@ -98,6 +98,8 @@ export module campaignStatus {
     export const running: string = 'RUNNING';
 };
 
+export const campaignPlaceHolder = "Campaigns";
+
 export module campaignTabName {
     export const recommended: string = 'Recommended';
     export const available: string = 'Available';

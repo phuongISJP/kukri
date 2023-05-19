@@ -62,3 +62,7 @@ export const facebookDomains: string[] = [
     'http://www.facebook.com/',
     'www.facebook.com/'
 ];
+export const MAX_URL_LENGTH_ERROR_MESSAGE = 'Maximum 100 URLs';
+export const INPUT_MAX_URL = 100;
+
+export const commaSeparator = ',';

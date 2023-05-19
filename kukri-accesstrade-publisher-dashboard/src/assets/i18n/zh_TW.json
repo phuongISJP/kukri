@@ -431,10 +431,17 @@
   "Landing URL": "商品頁面的網址",
   "Accepted URL Formats": "網址限制",
   "URL is not in accepted URL formats": "網址無效",
+  "Landing URL is not in accepted URL formats": "商品頁面的網址無效",
   "Anchor Text": "文案",
+  "Advanced": "高級設定",
+  "Hide": "隱藏",
+  "Failed to generate affiliate link": "無法建立訂製素材",
+  "Custom Creative Generator": "建立訂製素材",
+  "You can input multiple links here": "可以輸入多個網址\nhttps://doubleapaper.com/\nhttps://*.doubleapaper.com/",
   "Image URL": "圖像網址",
   "Creative Name": "素材名稱",
   "Generate": "建立",
+  "Maximum 100 URLs": "上限是100個網址",
   "My Custom Creatives": "我的訂製素材",
   "You don't have any custom creatives at the moment.": "無訂製素材",
   "The creatives below will be available in 3 minutes.": "此素材在3分鐘後可以使用",
@@ -564,6 +571,9 @@
   "Postback Error Count": "Postback錯誤數",
   "Postback Time": "Postback日期",
   "Postback URL": "Postback網址",
+  "entries": "商品",
+  "All Status": "所有狀態",
+  "Showing {} to {} of {} entries": "共{{allItemsCount}}項　顯示第{{showFrom}}至{{showTo}}項結果",
   "APPROVED AND PENDING FOR MERCHANT'S PAYMENT": "已確認 / 等待廣告商發款",
 
    "__CREATIVE REPORT__": "creative-report.component.html",
@@ -904,7 +914,7 @@
   "Brand Bidding": "包含商標名的關鍵字廣告競價",
   "Incentive Traffic": "返利網站",
 
-  "PaginationMessage {}": "共{{totalCreativeCount}}項　顯示第{{creativeStartIndex}}至{{creativeEndIndex}}項結果",
+  "PaginationMessage {}": " 共{{totalCreativeCount}}項　{{creativeStartIndex}} - {{creativeEndIndex}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "您已詳細閱讀並同意所選品牌活動的推廣規範與限制了嗎？",
   "Yes, I accept": "是，我同意",
   "No more campaign to load!" : "沒有更多的廣告推廣啦！",
@@ -915,5 +925,16 @@
 
   "__CREATIVES_DETAILS__": "creatives-tab.component.html",
   "Sizes": "尺寸",
-  "Download Image":"下載圖像"
+  "Download Image":"下載圖像",
+
+  "...CUSTOM_CREATIVE__": "custom-creative.component.html",
+  "property": "資源",
+  "affiliateLink": "推廣網址",
+  "landingUrl": "商品頁面的網址",
+  "imageUrl": "圖像網址",
+  "bannerLinkCode": "圖片推廣碼",
+  "anchorText": "文案",
+  "trackingTemplate": "追蹤範本",
+  "finalUrl": "最終到達網址",
+  "subIds": "追蹤標籤"
 }

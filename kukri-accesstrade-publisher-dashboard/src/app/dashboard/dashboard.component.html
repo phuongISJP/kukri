@@ -229,7 +229,7 @@
               <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
             </a>
           </li>
-          <li class="dropdown" *ngIf="isToolsMenuEnabled || isSmartLinkTagMenuEnabled">
+          <li class="dropdown">
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-wand"></i>
               <span class="text">{{"TOOLS" | translate}}</span>
@@ -246,6 +246,12 @@
                 <a [href]="inpageLink" target="_blank">
                   <i class="ion ion-link"></i>
                   {{"inpage.es" | translate}}
+                </a>
+              </li>
+              <li>
+                <a routerLink="/dashboard/sites/custom-creative">
+                  <i class="fa fa-link creatives-icon-link"></i>
+                  {{"Custom Creatives" | translate}}
                 </a>
               </li>
             </ul>

@@ -1,7 +1,10 @@
+import { ItemGroup } from "../../models/common/item-group.model";
+
+
 export module conversionStatusIconClass {
-    export const approved: string = 'btn-info ion-checkmark';
-    export const pending: string = 'btn-primary ion-ios-clock';
-    export const rejected: string = 'btn-danger ion-close';
+    export const approved: string = 'badge-success';
+    export const pending: string = 'badge-warning';
+    export const rejected: string = 'badge-danger';
 };
 
 export enum exportConversionHeaderKeys {
@@ -192,3 +195,13 @@ export module conversionLocalizationMessages {
     export const informationPopupTitle: string = "InformationPopupTitle";
     export const informationPopupMessage: string = "InformationPopupMessage";
 }
+
+export const csvFileMIMEType: string = "text/csv";
+
+export const pageSizes: ItemGroup[] = [
+    new ItemGroup('10', 10),
+    new ItemGroup('20', 20),
+    new ItemGroup('30', 30),
+    new ItemGroup('50', 50),
+    new ItemGroup('100', 100)
+];

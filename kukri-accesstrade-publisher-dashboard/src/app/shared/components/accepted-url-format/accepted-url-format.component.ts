@@ -1,7 +1,5 @@
 
 import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { LocalStorageService } from "../../services/";
 import { AcceptedUrl } from '../../models';
 
 @Component( {
@@ -18,11 +16,17 @@ export class AcceptedUrlFormatComponent {
     alertCopiedSuccessSwitch: boolean;
     isVisibleAcceptedUrlFormat: boolean = false;
     landingUrls: AcceptedUrl[];
+    invalidLandingUrls: AcceptedUrl[];
     @Output() closeAcceptedUrlFormat = new EventEmitter<boolean>();
 
     @Input( 'landingUrls' )
     set setLandingUrls( landingUrls: AcceptedUrl[] ) {
         this.landingUrls = landingUrls;
+    };
+
+    @Input( 'invalidLandingUrls' )
+    set setInvalidLandingUrls( invalidLandingUrls: AcceptedUrl[] ) {
+        this.invalidLandingUrls = invalidLandingUrls;
     };
 
     @Input( 'isVisibleAcceptedUrlFormat' )

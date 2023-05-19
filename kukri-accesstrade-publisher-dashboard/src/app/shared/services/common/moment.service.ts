@@ -265,7 +265,7 @@ export class MomentService {
      * @param {number} duration of days to add
      * @return the incremented date by days with type 'moment.Moment'.
      */
-    addDaysWithTimezone( date: string, zoneId: string, duration: number ): moment.Moment {
+    addDaysWithTimezone( date: string | any, zoneId: string, duration: number ): moment.Moment {
         return momentTz.tz( date, zoneId ).add( duration, 'days' );
     }
 
@@ -380,5 +380,20 @@ export class MomentService {
      */
     getDateTimeInMinute(): string {
         return this.formatDate( this.getMoment(), this.dateTimeInMinuteFormat );
+    }
+
+    /**
+     * Returns the boolean compare between 'fromMomentDate' and 'toMomentDate'.
+     * @param targetDate target date to compare
+     * @param fromDate from date to be compared with targetDate
+     * @param toDate to date to be compared with targetDate
+     * @return the boolean compare between 'fromMomentDate' and 'toMomentDate'
+     */
+    compareIsBetweenTwoDates(targetDate: any, fromDate: any, toDate: any): boolean {
+        const momentTargetDate = this.getMomentDate(targetDate);
+        const momentFromDate = this.getMomentDate(fromDate);
+        const momentToDate = this.getMomentDate(toDate);
+        return momentTargetDate.isSameOrAfter(momentFromDate, 'day') &&
+            momentTargetDate.isSameOrBefore(momentToDate, 'day');
     }
 }

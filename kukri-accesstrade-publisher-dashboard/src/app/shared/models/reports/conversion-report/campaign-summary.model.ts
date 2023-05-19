@@ -1,0 +1,16 @@
+import { ConversionReport } from "..";
+
+export class CampaignSummary {
+    
+    public completed: boolean;
+    public expanded: boolean;
+    public campaignId: number;
+    public campaignName: string;
+    public customerType: string;
+    public verificationIdCount: number;
+    public clickTimeCount: number;
+    public conversionTimeCount: number;
+    public confirmationTimeCount: number;
+    public totalReward: number;
+    public conversionReports: ConversionReport[] = [];
+}
