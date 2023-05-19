@@ -26,7 +26,6 @@ import { SanitizeHtmlPipe } from "../../../shared/pipes";
 } )
 
 export class EditComponent extends BaseOnboardingEmailComponent {
-
     maxSubjectLength: number = MAX_SUBJECT_LENGTH;
     maxBodyLength: number = MAX_BODY_LENGTH;
     emailTemplateError: any = EmailTemplateError;
@@ -42,23 +41,8 @@ export class EditComponent extends BaseOnboardingEmailComponent {
                  protected sanitizeHtmlPipe: SanitizeHtmlPipe,
                  private externalFileReaderService: ExternalFileReaderService ) {
         super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+        super.isDetailsPage = false;
         this.initializeFormatChangePopupConfiguration();
-    }
-
-    ngOnInit() {
-        this.permissionService.hasPermission( this.isPublisher ? Permissions.publisherOnboardingEmailEdit : Permissions.influencerOnboardingEmailEdit ).subscribe(
-            hasPermission => {
-                this.isPermittedToEdit = hasPermission;
-                if(!this.isPermittedToEdit){
-                    this.redirectToDetailPage();
-                }else{
-                    this.setContents();
-                }
-            },
-            error => {
-                    this.redirectToDetailPage();
-            }
-        );
     }
 
     submitEmailTemplate() {
