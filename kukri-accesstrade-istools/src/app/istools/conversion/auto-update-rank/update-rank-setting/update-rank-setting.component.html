@@ -1,0 +1,86 @@
+<div class="dialog-header flex justify-content-between align-items-center">
+    <h4>{{rankSettingDetail.campaignName}}</h4>
+    <i class="close-icon fa fa-close cursor-pointer text-danger" (click)="closePopup()"></i>
+</div>
+<hr/>
+<form [formGroup]="editForm" (ngSubmit)="updateRankSetting()">
+    <div class="form-fields">
+        <ng-container *ngIf="rankSettingDetail">
+            <div class="form-fields">
+                <div class="pt-3 row  ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Conversion Date" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">2023/01/01 - 2023/01/31</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.campaignId}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Calculation Type" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.calculationType}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Category ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.categoryId}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Target Publisher ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">
+                        <a class="cursor-pointer" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">500 entries</a>
+                    </div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Result ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.resultId}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Exclude Publisher ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left"><a class="cursor-pointer"
+                                                                          (click)="navigation(EXCLUDE_PUBLISHER_IDS_PATH)">20
+                        entries</a></div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Customer Type" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.customerType}}</div>
+                </div>
+                <div class="pt-3 row ">
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Status" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.conversionStatus}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Product ID" | translate}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.productId}}</div>
+                </div>
+                <table style="width: 100%; margin-top: 15px">
+                    <thead>
+                        <tr class="top-border-grey">
+                            <th *ngFor="let header of displayColumns"
+                                style="padding: 10px">{{ header }}</th>
+                        </tr>
+                    </thead>
+                    <tbody formArrayName="settingLevels">
+                    <ng-container *ngFor="let control of settingLevels.controls; let i = index">
+                        <tr [formGroupName]="i">
+                            <ng-container *ngFor="let field of formControlNames">
+                                <td *ngIf="i < maxSettingItems">
+                                    <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                           (input)="onInputChange($event, i)"
+                                           class="form-control ng-untouched ng-pristine ng-valid"/>
+                                </td>
+                            </ng-container>
+                            <td class="text-right">
+                                <i style="font-size: 18px; color: #0b74c7; font-weight: lighter; margin-right: 5px"
+                                   class="fa fa-trash cursor-pointer"
+                                   *ngIf="i > -1 && i !== settingLevels.controls.length-1"
+                                   (click)="removeControl(i)"></i>
+                                <button *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems " mat-stroked-button color="primary" type="button" (click)="addControl(i)"><i
+                                        class="ion ion-plus"></i></button>
+                            </td>
+                        </tr>
+                    </ng-container>
+                    </tbody>
+                </table>
+            </div>
+        </ng-container>
+    </div>
+    <div class="row actions-btn">
+        <div class="control-label">
+            <button class="btn btn-danger" type="button" (click)="cancel()">
+                {{"Cancel" | translate}}</button>
+        </div>
+        <div class="control-label">
+            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid">
+                {{"Create" | translate}}</button>
+        </div>
+    </div>
+</form>

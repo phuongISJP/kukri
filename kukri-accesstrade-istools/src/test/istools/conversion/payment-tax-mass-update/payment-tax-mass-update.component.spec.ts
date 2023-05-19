@@ -9,7 +9,7 @@ import {
     conversionPopupTitleOptions,
     ConversionService,
     conversionUpdateMessages,
-    CountryService,
+    CountryService, DateRangePickerService,
     defaultPopupActionsButtonName,
     LocalizationService,
     MomentService,
@@ -33,8 +33,11 @@ class MockCountryService {
 }
 
 class MockLocalizationService {
-    localizeWithParameters(): Observable<string> {
+    localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         return of('');
+    }
+    localize( localizationString: string ): Observable<string> {
+        return of( "" );
     }
 }
 
@@ -62,6 +65,9 @@ class MockElementRef implements ElementRef {
     nativeElement = { 'value' : '' }
 }
 
+class MockDateRangePickerService {
+}
+
 describe('PaymentTaxMassUpdateComponent Test', () => {
     let underTest: PaymentTaxMassUpdateComponent;
     const mockCampaignService = new MockCampaignService();
@@ -73,6 +79,7 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
     const mockConversionService = new MockConversionService();
     const mockLocalizationService = new MockLocalizationService();
     const localizedString = 'localizedString';
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], {type: 'text/html'});
         blob['lastModifiedDate'] = '';
@@ -91,6 +98,7 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
                 {provide: StaffAccountService, useValue: mockStaffAccountService},
                 {provide: ConversionService, useValue: mockConversionService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: DateRangePickerService, useValue: mockDateRangePickerService},
             ]
         });
     });
@@ -104,9 +112,11 @@ describe('PaymentTaxMassUpdateComponent Test', () => {
          permissionService: PermissionService,
          staffAccountService: StaffAccountService,
          conversionService: ConversionService,
-         localizationService: LocalizationService) => {
+         localizationService: LocalizationService,
+         dateRangePickerService: DateRangePickerService
+         ) => {
             underTest = new PaymentTaxMassUpdateComponent(campaignService, countryService, momentService,
-                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService);
+                monthlyClosureService, permissionService, staffAccountService, conversionService, localizationService, dateRangePickerService);
             underTest.uploadFileInput = new MockElementRef()
         }));
 

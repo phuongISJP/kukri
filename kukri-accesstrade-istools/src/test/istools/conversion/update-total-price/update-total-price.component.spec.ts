@@ -8,7 +8,7 @@ import {
     MonthlyClosureService,
     MomentService,
     PermissionService,
-    StaffAccountService
+    StaffAccountService, DateRangePickerService
 } from '../../../../app';
 import { UpdateTotalPriceComponent } from '../../../../app/istools/conversion/update-total-price/update-total-price.component';
 import { ToastrService } from 'ngx-toastr';
@@ -26,7 +26,11 @@ class MockConversionService {
 
 class MockCountryService { }
 
-class MockLocalizationService { }
+class MockLocalizationService {
+    localize( localizationString: string ): Observable<string> {
+        return of( "" );
+    }
+}
 
 class MockMomentService { }
 
@@ -50,6 +54,9 @@ class MockHttpCancelService {
     }
 }
 
+class MockDateRangePickerService {
+}
+
 describe('UpdateTotalPriceComponent Test', () => {
     let underTest: UpdateTotalPriceComponent;
     const mockCampaignService = new MockCampaignService();
@@ -62,6 +69,7 @@ describe('UpdateTotalPriceComponent Test', () => {
     const mockLocalizationService = new MockLocalizationService();
     const mockHttpCancelService = new MockHttpCancelService();
     const mockToastrService = new MockToastrService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
     const createMockFile = (fileName: string = 'fileName'): File => {
         const blob = new Blob([''], { type: 'text/csv' });
         blob['lastModifiedDate'] = '';
@@ -81,13 +89,14 @@ describe('UpdateTotalPriceComponent Test', () => {
                 { provide: ConversionService, useValue: mockConversionService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: HttpCancelService, useValue: mockHttpCancelService },
-                { provide: ToastrService, useValue: mockToastrService }
+                { provide: ToastrService, useValue: mockToastrService },
+                { provide: DateRangePickerService, useValue: mockDateRangePickerService },
             ]
         });
     });
    
     beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
-        PermissionService, StaffAccountService, ConversionService, LocalizationService, ToastrService, HttpCancelService],
+        PermissionService, StaffAccountService, ConversionService, LocalizationService, ToastrService, HttpCancelService, DateRangePickerService],
         (campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
@@ -97,7 +106,9 @@ describe('UpdateTotalPriceComponent Test', () => {
             conversionService: ConversionService,
             localizationService: LocalizationService,
             toastr: ToastrService,
-            httpCancelService: HttpCancelService) => {
+            httpCancelService: HttpCancelService,
+            dateRangePickerService: DateRangePickerService
+        ) => {
             underTest = new UpdateTotalPriceComponent(
                 campaignService,
                 countryService,
@@ -108,7 +119,9 @@ describe('UpdateTotalPriceComponent Test', () => {
                 conversionService,
                 localizationService,
                 toastr,
-                httpCancelService);
+                httpCancelService,
+                dateRangePickerService
+            );
             underTest.myFileInput = new MockElementRef()
         }));
 

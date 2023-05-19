@@ -1,0 +1,26 @@
+<div class="dialog-header">
+    <h4>{{'Conversion rank histories' | translate}}</h4>
+    <i class="close-icon fa fa-close cursor-pointer" (click)="close()"></i>
+</div>
+<hr/>
+<div class="dialog-container">
+    <h4>Campaign name 1</h4>
+    <table style="width: 100%; margin-top: 15px" class="pt-3">
+        <thead>
+            <tr class="top-border-grey">
+                <th>{{'Date' | translate}}</th>
+                <th>{{'Action' | translate}}</th>
+                <th>{{'Updated by' | translate}}</th>
+                <th>{{'Details' | translate}}</th>
+            </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let item of data">
+            <td>{{item.dateTime}}</td>
+            <td>{{item.action}}</td>
+            <td>{{item.updatedBy}}</td>
+            <td>{{item.details}}</td>
+        </tr>
+        </tbody>
+    </table>
+</div>

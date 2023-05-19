@@ -1,0 +1,161 @@
+<section id="auto-update-rank">
+    <div *ngIf="hasPermission" class="panel background mb20 table-responsive">
+        <div class="panel-heading">
+            <h4 class="mb5 left">{{"Auto Update Conversion Rank" | translate}}</h4>
+        </div>
+        <div class="panel-body">
+            <hr>
+            <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchForm"
+                  (ngSubmit)="handleSearch()">
+                <div class="row">
+                    <label class="col-md-1 control-label">{{"Conversion Date" | translate}}</label>
+                    <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <input daterangepicker name="dateRangePicker"
+                               class="form-control"
+                               [options]="dateRangePicker.options"
+                               (selected)="onDateRangeSelected($event)"/>
+                        <!--                            <span matSuffix class="icon-calendar"></span>-->
+                    </div>
+                    <label class="col-md-1 control-label">{{"Calculation Types" | translate}}</label>
+                    <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <select formControlName="calculationType" class="form-control">
+                            <option *ngFor="let type of calculationTypes" [value]="type.value">
+                                {{type.name | translate}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row pt-3">
+                    <label class="col-md-1 control-label">{{"Publisher IDs" | translate}}</label>
+                    <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator formControlName="publisherId"
+                                      [placeholder]="'Publisher ID' | translate"
+                                      class="form-control resize-v overflow-auto"></textarea>
+                        <mat-error *ngIf="searchForm.get('publisherId').hasError('numericalInvalid')">
+                            {{'Not valid numbers' | translate}}</mat-error>
+                    </div>
+                    <label class="col-md-1 control-label">{{"Campaign IDs" | translate}}</label>
+                    <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                                            <textarea multilineNumberValidator formControlName="campaignId"
+                                                      [placeholder]="'Campaign ID' | translate"
+                                                      class="form-control resize-v overflow-auto"></textarea>
+                        <mat-error *ngIf="searchForm.get('campaignId').hasError('numericalInvalid')">
+                            {{'Not valid numbers' | translate}}
+                        </mat-error>
+                    </div>
+                </div>
+                <div class="row pt-3">
+                    <label class="col-md-1 control-label">{{"Status" | translate}}</label>
+                    <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
+                        <select formControlName="status" class="form-control">
+                            <option *ngFor="let status of statuses" [value]="status.value">
+                                {{status.name | translate}}
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+                <div class="col-md-8 col-xs-12 align-right">
+                    <div class="control-label">
+                        <button class="btn btn-success" type="submit" [disabled]="searchForm.invalid">
+                            {{"Search" | translate}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="report-controller-container">
+            <button class="btn btn-facebook mr5" type="button" (click)="createNew()">
+                {{"Create" | translate}}</button>
+            <button [disabled]="!isCalculationAvailable" class="btn btn-facebook mr10" type="button" (click)="calculation()">
+                {{"Calculator" | translate}}</button>
+            <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
+                <ul class="list-unstyled right-elems ng-scope label-inline-block ">
+                    <li class="floating-sidebar dropdown">
+                        <button title="Change Page Size" data-toggle="dropdown" aria-haspopup="true"
+                                aria-expanded="true" class="btn dropdown-toggle">
+                            {{"Page size" | translate}}: <span class="text" dropdown-toggle aria-haspopup="true"
+                                                               aria-expanded="true"> {{pageSize}} <i
+                                class="fa fa-caret-down" aria-hidden="true"></i></span>
+                        </button>
+                        <ul class="dropdown-menu inner-drop list-unstyled" aria-labelledby="lang">
+                            <li>
+                                <a *ngFor="let size of tablePageSizes" href="javascript:;" class="clickable"
+                                   (click)="setTablePageSize(size)">{{size}}</a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div *ngIf="currentPageData.length > 0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-single-line">
+                        <thead>
+                        <tr class="top-border-grey">
+                            <th class="text-left">
+                                <mat-checkbox (change)="$event ? selectAll($event) : null"
+                                              [checked]="allChecked()"
+                                              [indeterminate]="isIndeterminate()"
+                                              color="primary"
+                                ></mat-checkbox>
+                            </th>
+                            <th class="text-left">{{"Status" | translate}}</th>
+                            <th class="text-left">{{"Campaign ID" | translate}}</th>
+                            <th class="text-left">{{"Campaign Name" | translate}}</th>
+                            <th class="text-left">{{"Conversion Date From" | translate}}</th>
+                            <th class="text-left">{{"Conversion Date To" | translate}}</th>
+                            <th class="text-left">{{"Result ID" | translate}}</th>
+                            <th class="text-left">{{"Category ID" | translate}}</th>
+                            <th class="text-left">{{"Actions" | translate}}</th>
+                        </tr>
+                        </thead>
+                        <tbody style="overflow-y: auto;">
+                        <ng-container>
+                            <tr *ngFor="let item of currentPageData">
+                                <td class="mat-checkbox">
+                                    <mat-checkbox color="primary"
+                                                  (click)="$event.stopPropagation()"
+                                                  (change)="$event ? toggleCheckbox(item, $event) : null"
+                                                  [checked]="existsItems(item)"
+                                    ></mat-checkbox>
+                                </td>
+                                <td class="text-left">
+                                   <at-toggle-switch-button
+                                           [checked]="item.status == ACTIVE"
+                                           (changeStatus)="changeStatus(item, $event)"
+                                   ></at-toggle-switch-button>
+                                </td>
+                                <td class="text-left">{{item.campaignId}}</td>
+                                <td class="text-left"><a href="javascript:void(0);" (click)="openDetail(item.campaignId)"> {{item.campaignName}}</a></td>
+                                <td class="text-left">{{item.conversionDateFrom | date:'yyyy-MM-dd'}}</td>
+                                <td class="text-left">{{item.conversionDateTo | date:'yyyy-MM-dd'}}</td>
+                                <td class="text-left">{{item.resultId}}</td>
+                                <td class="text-left">{{item.categoryId}}</td>
+                                <td class="text-left actions-btn">
+                                    <i class="fa fa-plus cursor-pointer" data-toggle="tooltip" data-placement="right" title="{{'Add more rank setting' | translate}}" (click)="addMoreConversionRankSetting(item)" ></i>
+                                    <i class="fa fa-clock-o cursor-pointer" data-toggle="tooltip" data-placement="right" title="{{'History' | translate}}" (click)="history(item)"></i>
+                                </td>
+                            </tr>
+                        </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+                <app-pagination-group
+                        [currentPageData]="currentPageData"
+                        [fromItem]="fromItem"
+                        [toItem]="toItem"
+                        [totalItems]="totalItems"
+                        [pageSize]="pageSize"
+                        (pageChanged)="pageChanged($event)"
+                ></app-pagination-group>
+            </div>
+        </div>
+    </div>
+    <div *ngIf="!hasPermission">
+        <alert class="col-md-4 control-label" [autoHide]="false" [alertClassName]="'alert-danger'"
+               [messages]="noPermissionMessage"></alert>
+    </div>
+</section>
+<loader [isLoaderVisible]="isLoading"></loader>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)" [isVisible]="isShowConfirmPopup"></at-popup>

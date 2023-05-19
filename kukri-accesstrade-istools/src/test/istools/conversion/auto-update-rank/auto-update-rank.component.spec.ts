@@ -1,0 +1,124 @@
+import {
+    AutoUpdateRankComponent,
+    CampaignService,
+    CountryService, DateRangePickerService,
+    Item,
+    LocalizationService,
+    MomentService,
+    MonthlyClosureService,
+    PermissionService,
+    StaffAccountService
+} from "../../../../app";
+import {inject, TestBed} from "@angular/core/testing";
+import {Observable, of} from "rxjs";
+import {FormBuilder} from "@angular/forms";
+import {MatDialog} from "@angular/material/dialog";
+import {ChangeDetectorRef} from "@angular/core";
+
+class MockCampaignService {
+    getCampaigns(keyword: string, countryCode: string): Item[] {
+        return null;
+    }
+}
+
+class MockCountryService {
+    getActiveCountries() {
+    }
+
+    getStaffCountryCode() {
+    }
+}
+
+class MockMomentService {
+    getEndDateOfMonthByGivenDate(targetMonth: string): string {
+        return '';
+    }
+
+    getDateToday(): string {
+        return '';
+    }
+}
+
+class MockMonthlyClosureService {
+    getClosedMonths() {
+    }
+}
+
+class MockPermissionService {
+    hasPermission() {
+    }
+}
+
+class MockLocalizationService {
+    localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
+        return of("");
+    }
+}
+
+class MockStaffAccountService {
+    getEmail(): Observable<string> {
+        return null;
+    }
+}
+
+class MockDateRangePickerService {
+}
+
+describe('AutoUpdateRankComponent Test', () => {
+    let underTest: AutoUpdateRankComponent;
+    const mockCountryService = new MockCountryService();
+    const mockCampaignService = new MockCampaignService();
+    const mockMonthlyClosureService = new MockMonthlyClosureService();
+    const mockPermissionService = new MockPermissionService();
+    const mockMomentService = new MockMomentService();
+    const mockLocalizationService = new MockLocalizationService();
+    const mockStaffAccountService = new MockStaffAccountService();
+    const mockDateRangePickerService = new MockDateRangePickerService();
+    const localizedString = 'localizedString';
+
+    beforeEach(() => {
+        TestBed.configureTestingModule({
+            providers: [
+                {provide: CampaignService, useValue: mockCampaignService},
+                {provide: CountryService, useValue: mockCountryService},
+                {provide: MomentService, useValue: mockMomentService},
+                {provide: MonthlyClosureService, useValue: mockMonthlyClosureService},
+                {provide: PermissionService, useValue: mockPermissionService},
+                {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: StaffAccountService, useValue: mockStaffAccountService},
+                {provide: DateRangePickerService, useValue: mockDateRangePickerService},
+            ]
+        });
+    });
+
+    beforeEach(inject([CampaignService, CountryService, MomentService,
+            MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService, DateRangePickerService],
+        (
+            campaignService: CampaignService,
+            countryService: CountryService,
+            momentService: MomentService,
+            monthlyClosureService: MonthlyClosureService,
+            permissionService: PermissionService,
+            localizationService: LocalizationService,
+            staffAccountService: StaffAccountService,
+            dateRangePickerService: DateRangePickerService,
+            formBuilder: FormBuilder,
+            dialog: MatDialog,
+            cdr: ChangeDetectorRef
+        ) => {
+            underTest = new AutoUpdateRankComponent(
+                campaignService,
+                countryService,
+                momentService,
+                monthlyClosureService,
+                permissionService,
+                localizationService,
+                staffAccountService,
+                dateRangePickerService,
+                formBuilder,
+                dialog,
+                cdr,
+            );
+        }));
+
+});
