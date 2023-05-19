@@ -176,6 +176,7 @@ describe("CustomCreativeFormComponent Test", () => {
             new AcceptedUrl( 'https://facebook.com/' ),
         ] );
         expect( underTest.acceptedUrls.imageUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
+        expect( underTest.acceptedUrls.landingUrls ).toEqual( [new AcceptedUrl( 'https://facebook.com/' )] );
         expect( underTest.alertAcceptedUrlFormat ).toBe( true );
         expect( underTest.isNotAcceptedlandingUrlsFormat ).toBe( false );
 

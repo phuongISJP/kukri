@@ -17,6 +17,8 @@ export class AcceptedUrlFormatComponent {
     isVisibleAcceptedUrlFormat: boolean = false;
     landingUrls: AcceptedUrl[];
     invalidLandingUrls: AcceptedUrl[];
+    isDomainRule: boolean;
+
     @Output() closeAcceptedUrlFormat = new EventEmitter<boolean>();
 
     @Input( 'landingUrls' )
@@ -30,8 +32,13 @@ export class AcceptedUrlFormatComponent {
     };
 
     @Input( 'isVisibleAcceptedUrlFormat' )
-    set setisVisibleAcceptedUrlFormat( isVisibleAcceptedUrlFormat: boolean ) {
+    set setVisibleAcceptedUrlFormat( isVisibleAcceptedUrlFormat: boolean ) {
         this.isVisibleAcceptedUrlFormat = isVisibleAcceptedUrlFormat;
+    };
+
+    @Input( 'isDomainRule' )
+    set setDomainRule( isDomainRule: boolean ) {
+        this.isDomainRule = isDomainRule;
     };
 
     constructor() {

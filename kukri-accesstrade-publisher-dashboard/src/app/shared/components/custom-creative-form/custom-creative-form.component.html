@@ -14,9 +14,13 @@
         <p *ngIf="!selectedCampaign"></p>
     </div>
     <div *ngIf="isMultipleCustomCreative">
-      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}<i class="text-danger">*</i></label>
+      <label class="col-md-12 col-xs-12 custom-creative-label">{{"Landing URL" | translate}}
+        <a *ngIf="acceptedUrls && acceptedUrls.landingUrls?.length > 0" class="accepted-url-format" routerLink="."
+          (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i
+          class="text-danger"> * </i>
+      </label>
       <textarea type="url" rows="4" class="col-md-12 col-xs-12 form-control height-urls" name="urls"
-        placeholder="{{'You can input multiple links here' | translate}}" [(ngModel)]="urls"
+        placeholder="{{landingUrlsPlaceHolder ? ('Accepted URL Formats' | translate) + ': ' + landingUrlsPlaceHolder : ('You can input multiple links here' | translate)}}" [(ngModel)]="urls"
         #landingUrlsValidation="ngModel"
         [class.has-error]=" validatorMaximumUrls() || isNotAcceptedlandingUrlsFormat"
         (change)="landingUrlsChanged()" required></textarea>
@@ -152,6 +156,7 @@
           </a>
         </div>
         <br>
+        <br>
         <div class="col-xs-12">
           <div class="common-button-area" [class.pt-20]="showOptions">
             <div *ngIf="showOptions" class="col-xs-6 d-inline-xs">
@@ -170,10 +175,12 @@
     <div class="hidden-xs">
       <div class="col-md-12 custom-creative-label form-group display-flex">
         <div class="col-md-6 ">
-          <a href="javascript:;" (click)="showHideOptions()" class="show-more" [class.disabled]="isMultipleCustomCreative && !selectedCampaign">
-            <div *ngIf="showOptions">{{"Hide" | translate}}</div>
-            <div *ngIf="!showOptions">{{"Advanced" | translate}}</div>
-          </a>
+            <div>
+            <a href="javascript:;" (click)="showHideOptions()" class="show-more" [class.disabled]="isMultipleCustomCreative && !selectedCampaign">
+              <div *ngIf="showOptions">{{"Hide" | translate}}</div>
+              <div *ngIf="!showOptions">{{"Advanced" | translate}}</div>
+            </a>
+          </div>
         </div>
         <br>
         <div class="col-md-6">
@@ -195,4 +202,4 @@
 </form>
 <at-accepted-url-format [landingUrls]="landingUrls" (closeAcceptedUrlFormat)="closeAcceptedUrlFormat()"
   [isVisibleAcceptedUrlFormat]="isVisibleAcceptedUrlFormat"
-  [invalidLandingUrls]="invalidLandingUrls"></at-accepted-url-format>
+  [invalidLandingUrls]="invalidLandingUrls" [isDomainRule]="isDomainRule"></at-accepted-url-format>
