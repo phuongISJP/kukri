@@ -1,7 +1,9 @@
-import {Component, OnInit} from "@angular/core";
+import {ChangeDetectorRef, Component, OnInit} from "@angular/core";
 import {
-    autoUpdateRankPopup, calculationType,
-    CampaignService, Checkbox, conversionStatusNames as CONVERSION_STATUS_NAMES, conversionUpdateRankSettingTableHeader,
+    autoUpdateRankPopup,
+    calculationType,
+    CampaignService,
+    conversionUpdateRankSettingTableHeader,
     CountryService,
     DateRangePickerService,
     LocalizationService,
@@ -39,6 +41,8 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         'rank',
     ]
     tempValues = [];
+    isDuplicateRank = false;
+
     constructor(
         protected campaignService: CampaignService,
         protected countryService: CountryService,
@@ -49,14 +53,21 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
         protected formBuilder: FormBuilder,
-        private dialogRef: MatDialogRef<CreateNewSettingComponent>
+        private dialogRef: MatDialogRef<CreateNewSettingComponent>,
+        private cdr: ChangeDetectorRef,
     ) {
-        super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService);
+        super(campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService);
     }
+
     ngOnInit(): void {
         this.initForm();
         this.initConditions();
         this.initDateRangePicker(this.payload.fromDate, this.payload.toDate, maxOneYearPeriod);
+        this.settingLevels.valueChanges.subscribe((values) => {
+            const rankValues = values.map((value) => Number(value.rank));
+            this.isDuplicateRank = rankValues.some((value, index) => rankValues.indexOf(value) !== index && value > 0);
+            this.settingLevels.setErrors(this.isDuplicateRank ? {duplicateRank: true} : null);
+        });
     }
 
     initConditions(): void {
@@ -67,7 +78,10 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             toDate: toDate,
         }
     }
+
     handleCreate() {
+        this.createForm.markAllAsTouched();
+
     }
 
     onInputChange($event: Event, index: number) {
@@ -90,11 +104,12 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
                 this.formBuilder.group({
                     greaterThanEqual: new FormControl(0, [Validators.required]),
                     lessThan: new FormControl(''),
-                    rank: new FormControl(5, [Validators.required]),
+                    rank: new FormControl(5, [Validators.required, Validators.min(5)]),
                 })
             ])
         });
     }
+
     get settingLevels() {
         return this.createForm.get('settingLevels') as FormArray;
     }
@@ -105,7 +120,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
 
     handleCancel() {
         if (this.createForm.dirty) {
-        this.createCancelConfirmConfig();
+            this.createCancelConfirmConfig();
         } else {
             this.close();
         }
@@ -121,8 +136,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
     };
 
 
-
-    createCancelConfirmConfig () {
+    createCancelConfirmConfig() {
         this.isShowConfirmPopup = true;
         this.confirmPopupConfiguration.title = this.localizationService.localize("Confirm Cancel");
         this.confirmPopupConfiguration.message = this.localizationService.localize("Are you sure you want to cancel adding conversion rank setting?");
@@ -145,9 +159,9 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         if (this.settingLevels.length <= this.maxSettingItems) {
             const previousLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value)
             const control = this.formBuilder.group({
-                greaterThanEqual: new FormControl(previousLessThanValue  || 0, [Validators.required]),
+                greaterThanEqual: new FormControl(previousLessThanValue || 0, [Validators.required]),
                 lessThan: new FormControl(''),
-                rank: new FormControl(5, [Validators.required]),
+                rank: new FormControl('', [Validators.required, Validators.min(5)]),
             });
             if (this.settingLevels.length > 0) {
                 this.settingLevels.controls[this.settingLevels.length - 1].markAsPristine();

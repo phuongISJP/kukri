@@ -102,7 +102,7 @@
                             </mat-checkbox>
                         </div>
                     </div>
-                    <table style="width: 100%; margin-top: 15px">
+                    <table style="width: 100%; margin-top: 15px; margin-bottom: 15px">
                         <thead>
                         <ng-container>
                             <tr class="top-border-grey">
@@ -116,9 +116,15 @@
                             <tr [formGroupName]="i">
                                 <ng-container *ngFor="let field of formControlNames">
                                     <td *ngIf="i < maxSettingItems">
-                                        <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                        <input numberValidator formControlName="{{field}}"
                                                (input)="onInputChange($event, i)"
                                                class="form-control ng-untouched ng-pristine ng-valid"/>
+                                        <mat-error *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
+                                            {{'Not valid numbers' | translate}}</mat-error>
+                                        <mat-error *ngIf="settingLevels.controls[i].get(field).hasError('required')">
+                                            {{'This field is required' | translate}}</mat-error>
+                                        <mat-error *ngIf="settingLevels.controls[i].get(field).hasError('min')">
+                                            {{'Min value is 5' | translate}}</mat-error>
                                     </td>
                                 </ng-container>
                                 <td class="text-right">
@@ -126,13 +132,14 @@
                                        class="fa fa-trash cursor-pointer"
                                        *ngIf="i > -1 && i !== settingLevels.controls.length-1"
                                        (click)="removeControl(i)"></i>
-                                    <button *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems " mat-stroked-button color="primary" type="button" (click)="addControl(i)"><i
+                                    <button [disabled]="isDuplicateRank" *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems " mat-stroked-button color="primary" type="button" (click)="addControl(i)"><i
                                             class="ion ion-plus"></i></button>
                                 </td>
                             </tr>
                         </ng-container>
                         </tbody>
                     </table>
+                    <mat-error class="text-right" *ngIf="settingLevels.hasError('duplicateRank')" >{{'Can not duplicate with other rank' | translate}}</mat-error>
                 </div>
                 <div class="row actions-btn">
                     <div class="control-label">

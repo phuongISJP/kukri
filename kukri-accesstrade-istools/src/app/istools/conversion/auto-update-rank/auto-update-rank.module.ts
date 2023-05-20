@@ -6,13 +6,14 @@ import {CommonModule} from "@angular/common";
 import {
     DateRangePickerModule,
     LoaderModule,
-    MultilineNumberValidatorModule,
+    NumberValidatorModule,
     MultiSelectorModule,
     PaginationGroupModule,
     PaginationModule,
     PipesModule,
     PopupModule,
-    ToggleSwitchButtonModule
+    ToggleSwitchButtonModule,
+    MultilineNumberValidatorModule, UniqueValueValidatorModule
 } from "../../../shared";
 import {MatButtonModule} from "@angular/material/button";
 import {MatFormFieldModule} from "@angular/material/form-field";
@@ -37,6 +38,7 @@ import {PublisherIdsComponent} from "./publisher-ids/publisher-ids.component";
         PaginationModule,
         MatButtonModule,
         MatFormFieldModule,
+        NumberValidatorModule,
         MultilineNumberValidatorModule,
         AlertModule,
         LoaderModule,
@@ -52,6 +54,7 @@ import {PublisherIdsComponent} from "./publisher-ids/publisher-ids.component";
         PaginationGroupModule,
         MatInputModule,
         RouterModule,
+        UniqueValueValidatorModule,
     ],
     entryComponents: [CreateNewSettingComponent, SettingDetailComponent, UpdateRankSettingComponent, RankHistoryComponent],
     exports: [AutoUpdateRankComponent]
