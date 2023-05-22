@@ -28,6 +28,7 @@ import { AccountActivationModule } from './account-activation/account-activation
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { MatDialogModule } from '@angular/material';
 import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-bidding-keywords.module';
+import { NgxLoadingModule } from "ngx-loading";
 
 @NgModule({
     imports: [
@@ -47,7 +48,13 @@ import { BrandBiddingKeywordsModule } from './brand-bidding-keywords/brand-biddi
             }
         }),
         BrowserAnimationsModule,
-        MatDialogModule
+        MatDialogModule,
+        NgxLoadingModule.forRoot({
+            backdropBackgroundColour: 'rgba(255,255,255,0.3)',
+            primaryColour: '#dd0031',
+            secondaryColour: '#1976d2',
+            tertiaryColour: '#dd0031'
+        })
     ],
     declarations: [
         AppComponent
