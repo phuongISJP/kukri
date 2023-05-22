@@ -49,12 +49,7 @@ import { NgxLoadingModule } from "ngx-loading";
         }),
         BrowserAnimationsModule,
         MatDialogModule,
-        NgxLoadingModule.forRoot({
-            backdropBackgroundColour: 'rgba(255,255,255,0.3)',
-            primaryColour: '#dd0031',
-            secondaryColour: '#1976d2',
-            tertiaryColour: '#dd0031'
-        })
+        NgxLoadingModule.forRoot({})
     ],
     declarations: [
         AppComponent

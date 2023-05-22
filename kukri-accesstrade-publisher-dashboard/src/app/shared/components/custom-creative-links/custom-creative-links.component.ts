@@ -66,6 +66,12 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     itemPerGroup: number;
     isNoData = true;
     isShowingSearch = false;
+    loadingConfig = {
+        backdropBackgroundColour: 'rgba(255,255,255,0.5)',
+        primaryColour: '#EF6507',
+        secondaryColour: '#EF6507',
+        tertiaryColour: '#EF6507'
+    };
 
     constructor(
         protected creativeService: CreativeService,
