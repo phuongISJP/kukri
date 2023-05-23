@@ -60,24 +60,25 @@ export class UpdatePasswordComponent {
     }
 
     togglePasswordVisibility( type: string ) {
-        let inputElement: HTMLInputElement;
 
         switch ( type ) {
             case CURRENT_PASSWORD:
                 this.isCurrentPasswordVisible = !this.isCurrentPasswordVisible;
-                inputElement = this.currentPasswordInput.nativeElement;
+                this.currentPasswordInput.nativeElement.type
+                    = (this.currentPasswordInput.nativeElement.type === 'password') ? 'text' : 'password';
                 break;
             case NEW_PASSWORD:
                 this.isNewPasswordVisible = !this.isNewPasswordVisible;
-                inputElement = this.newPasswordInput.nativeElement;
+                this.newPasswordInput.nativeElement.type
+                    = (this.newPasswordInput.nativeElement.type === 'password') ? 'text' : 'password';
                 break;
             case NEW_PASSWORD_CONFIRMATION:
                 this.isNewPasswordConfirmationVisible = !this.isNewPasswordConfirmationVisible;
-                inputElement = this.newPasswordConfirmationInput.nativeElement;
+                this.newPasswordConfirmationInput.nativeElement.type
+                    = (this.newPasswordConfirmationInput.nativeElement.type === 'password') ? 'text' : 'password';
                 break;
         }
 
-        inputElement.type = (inputElement.type === 'password') ? 'text' : 'password';
     }
 
 }
