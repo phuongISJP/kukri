@@ -51,6 +51,8 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
     influencerDashboardUrl: string = '';
     publisherCountryCode: string = '';
     isSingleSignOn: boolean = false;
+    shopBonusPageLink: string = '';
+    isShopBonusEnabled : boolean = false;
 
     constructor(
         private siteService: SiteService,
@@ -162,11 +164,21 @@ export class DashboardComponent extends TutorialContainingPageBaseComponent {
             this.coursesLink = `https://academy.accesstrade.global/autologin.php?secret=${aes256Secret}&redirect=courses`;
             this.inpageLink = `https://inpage.es/autologin.php?secret=${aes256Secret}`;
             this.superPointPageLink = this.getSuperPointPageLink() + `${aes256Secret}&country=${this.publisherCountryCode}`;
+            this.shopBonusPageLink = this.getShopBonusPageLink() + `${aes256Secret}`;
+            this.setShopBonusEnabled(this.publisherCountryCode);
         } );
     }
 
     getSuperPointPageLink() {
         return env.superPointPageLink;
+    }
+
+    setShopBonusEnabled(countryCode) {
+        this.isShopBonusEnabled = env.isShopBonusEnabled[countryCode.toLowerCase()];
+    }
+
+    getShopBonusPageLink() {
+        return env.shopBonusPageLink;
     }
 
     setReferralMenu() {
