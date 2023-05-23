@@ -1,7 +1,8 @@
-<div *ngIf="isLoading" style="height: 450px">
-  <ngx-loading [show]="isLoading"></ngx-loading>
-</div>
-<ng-container *ngIf="!isLoading">
+<ng-container>
+  <div *ngIf="isLoading" class="creative-panel loading">
+    <ngx-loading [show]="isLoading" ></ngx-loading>
+  </div>
+</ng-container>
     <div  class="campaign-details" [class.expand]="showFullDescription">
       <div class="details-label text-font-normal">{{"CAMPAIGN" | translate}}</div>
       <div class="pd20 full-width">
@@ -183,4 +184,3 @@
         </div>
       </div>
     </div>
-</ng-container>

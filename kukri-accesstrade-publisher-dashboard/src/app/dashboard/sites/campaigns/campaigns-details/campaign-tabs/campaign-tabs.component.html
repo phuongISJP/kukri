@@ -9,6 +9,7 @@
    <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
     <div *ngIf="isQuickLinkAvailable || isTextLinksAvailable">
       <mat-tab label="{{'Affiliate Links' | translate}}">
+          <ngx-loading [show]="isLoading"></ngx-loading>
       <ng-template matTabContent>
           <div>
             <app-affiliate-link-tab [campaign]="campaign" [isCustomCreativeAvailable]="isCustomCreativeAvailable" (showCreativeDetails)="showDetails($event)"></app-affiliate-link-tab>
@@ -18,6 +19,7 @@
     </div>
     <div *ngIf="isAffiliatedCampaign && isImageCreativeGroupAvailable">
       <mat-tab label="{{'Banners' | translate}}">
+          <ngx-loading [show]="isLoading"></ngx-loading>
         <ng-template matTabContent>
           <div class="col-md-12 col-xs-12 pd0">
             <app-creatives-tab [campaign]="campaign" [isCustomCreativeAvailable]="isCustomCreativeAvailable" (showCreativeDetails)="showDetails($event)"></app-creatives-tab>
@@ -28,6 +30,7 @@
     <div *ngIf="isAffiliatedCampaign && campaign.campaignStatus==='RUNNING' && !campaign.isReferralCampaign">
       <mat-tab label="{{customCreativeTabName | translate}}">
         <ng-template matTabContent>
+            <ngx-loading [show]="isLoading"></ngx-loading>
           <div class="col-md-12 col-xs-12 pd0">
           <app-custom-creatives-tab [campaign]="campaign" [campaignTabAvailable]="isCustomCreativeAvailable"></app-custom-creatives-tab>
           </div>
@@ -37,6 +40,7 @@
     <div *ngIf="isAffiliatedCampaign && isProductFeedAvailable && campaign.campaignStatus==='RUNNING'">
       <mat-tab label="{{'Product Feed' | translate}}">
         <ng-template matTabContent>
+            <ngx-loading [show]="isLoading"></ngx-loading>
           <div>
             <app-product-feed-tab [campaign]="campaign"></app-product-feed-tab>
           </div>
@@ -45,6 +49,3 @@
     </div>
     </div>
   </mat-tab-group>
-  <div *ngIf="isLoading" style="height: 450px">
-      <ngx-loading [show]="isLoading"></ngx-loading>
-  </div>

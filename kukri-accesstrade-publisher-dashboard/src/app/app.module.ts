@@ -53,7 +53,8 @@ import { NgxLoadingModule } from "ngx-loading";
             backdropBackgroundColour: 'rgba(255,255,255,0.5)',
             primaryColour: '#EF6507',
             secondaryColour: '#EF6507',
-            tertiaryColour: '#EF6507'
+            tertiaryColour: '#EF6507',
+            fullScreenBackdrop: false,
         })
     ],
     declarations: [

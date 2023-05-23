@@ -27,6 +27,8 @@
     </a>
   </div>
 </div>
-<div *ngIf="isLoading" style="height: 450px">
-    <ngx-loading [show]="isLoading"></ngx-loading>
-</div>
+<ng-container>
+  <div *ngIf="isLoading" class="creative-panel loading">
+    <ngx-loading [show]="isLoading" ></ngx-loading>
+  </div>
+</ng-container>
