@@ -26,5 +26,7 @@
             {{"No quick link is available for this campaign." | translate}}
     </div>
 </div>
+<div *ngIf="isLoading" style="height: 600px">
+    <ngx-loading [show]="isLoading"></ngx-loading>
+</div>
 <router-outlet></router-outlet>
-<loader [isLoaderVisible]="isLoading"></loader>

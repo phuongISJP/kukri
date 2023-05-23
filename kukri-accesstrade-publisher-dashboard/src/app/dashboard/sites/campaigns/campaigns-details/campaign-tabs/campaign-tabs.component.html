@@ -1,4 +1,3 @@
-<div *ngIf="!isLoading">
   <mat-tab-group class="scroll" animationDuration="2ms" [(selectedIndex)]="selectedTab" dynamicHeight>
    <mat-tab label="{{'Details' | translate}}">
     <ng-template matTabContent>
@@ -46,5 +45,6 @@
     </div>
     </div>
   </mat-tab-group>
-</div>
-<loader [isLoaderVisible]="isLoading"></loader>
+  <div *ngIf="isLoading" style="height: 450px">
+      <ngx-loading [show]="isLoading"></ngx-loading>
+  </div>

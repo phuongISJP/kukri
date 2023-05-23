@@ -14,4 +14,6 @@
     </div>
   </div>
 </div>
-<loader [isLoaderVisible]="isLoading"></loader>
+<div *ngIf="isLoading" style="height: 600px">
+  <ngx-loading [show]="isLoading"></ngx-loading>
+</div>
