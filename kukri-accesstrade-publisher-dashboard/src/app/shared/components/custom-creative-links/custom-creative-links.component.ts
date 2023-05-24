@@ -66,7 +66,6 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     itemPerGroup: number;
     isNoData = true;
     isShowingSearch = false;
-
     constructor(
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,

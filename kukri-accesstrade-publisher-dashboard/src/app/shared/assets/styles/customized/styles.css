@@ -1161,3 +1161,9 @@ p .pr5 {
 .creative-selector .dropdown-select-button {
     min-height: 30px;
 }
+
+.loading {
+    height: 250px;
+    display: flex;
+    position: relative;
+}
