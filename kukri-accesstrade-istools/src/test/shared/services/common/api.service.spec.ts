@@ -650,4 +650,47 @@ describe( 'ApiService Test', () => {
         expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', JSON.stringify( data ), requestOptions );
         expect( underTest.handleError ).toHaveBeenCalled();
     });
+
+    it( 'Method putDataAndGetResponseStatus SHOULD return correct data WHEN no error occurs', () => {
+        // given
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
+        spyOn( http, 'put' ).and.returnValue( of( responseMock ) );
+        spyOn( underTest, 'handleError' );
+
+        // when
+        const actual = underTest.putDataAndGetResponseStatus( path, data );
+
+        // then
+        actual.subscribe( value => {
+            expect( value ).not.toBeNull();
+            expect( value ).toBe( 200 );
+            expect( mockJwtService.generateRequestOptions ).toHaveBeenCalled();
+            expect( http.put ).toHaveBeenCalled();
+            expect( underTest.handleError ).not.toHaveBeenCalled();
+        });
+    });
+
+    it( 'Method putDataAndGetResponseStatus SHOULD return correct data WHEN error occurs', () => {
+        // given
+        const path = '/path';
+        const data = 'data';
+        const requestOptions = { headers: new HttpHeaders(), observe: 'response' };
+        const responseMock: HttpResponse<any> = new HttpResponse( { body: 'json', status: 200 });
+        spyOn( mockJwtService, 'generateRequestOptions' ).and.returnValue( of( requestOptions ) );
+        spyOn( http, 'put' ).and.returnValue( throwError( '' ) );
+        spyOn( underTest, 'handleError' ).and.returnValue(of('error'));
+
+        // when
+        underTest.putDataAndGetResponseStatus( path, data ).subscribe(
+            actual => { }, error => { }
+        );
+
+        // then
+        expect( http.put ).toHaveBeenCalledWith( 'http://localhost:8338/path', JSON.stringify( data ), requestOptions );
+        expect( underTest.handleError ).toHaveBeenCalled();
+    });
 });
