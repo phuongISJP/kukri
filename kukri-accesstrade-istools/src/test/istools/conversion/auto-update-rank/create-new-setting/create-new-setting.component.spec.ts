@@ -117,7 +117,7 @@ describe('CreateNewSettingComponent Test', () => {
                 staffAccountService,
                 dateRangePickerService,
                 formBuilder,
-                dialogRef,
+                dialogRef
             );
         }));
 

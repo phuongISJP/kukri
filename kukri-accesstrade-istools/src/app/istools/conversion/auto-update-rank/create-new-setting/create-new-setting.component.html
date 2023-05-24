@@ -4,9 +4,9 @@
             <h4>{{'Create New Conversion Rank' | translate}}</h4>
             <i class="close-icon fa fa-close cursor-pointer" (click)="close()"></i>
         </div>
-        <div class="panel-body">
-            <hr>
-            <form class="form-horizontal ng-pristine ng-valid" [formGroup]="createForm"
+        <div class="pd0">
+            <hr class="mb0 mt0">
+            <form class="form-horizontal ng-pristine ng-valid pd10" [formGroup]="createForm"
                   (ngSubmit)="handleCreate()">
                 <div class="form-fields">
                     <div class="row">
@@ -61,7 +61,7 @@
                         </div>
                         <label class="col-md-2 control-label">{{"Category ID" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <input multilineNumberValidator formControlName="categoryId"
+                            <input formControlName="categoryId"
                                    [placeholder]="'Category ID' | translate"
                                    class="form-control resize-v overflow-auto"/>
                             <mat-error *ngIf="createForm.get('categoryId').hasError('numericalInvalid')">
@@ -87,7 +87,7 @@
                     <div class="row">
                         <label class="col-md-2 control-label">{{"Product ID" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <input multilineNumberValidator formControlName="excludePublisherId"
+                            <input formControlName="excludePublisherId"
                                    [placeholder]="'Product ID' | translate"
                                    class="form-control resize-v overflow-auto"/>
                             <mat-error *ngIf="createForm.get('productId').hasError('numericalInvalid')">
@@ -115,16 +115,19 @@
                         <ng-container *ngFor="let control of settingLevels.controls; let i = index">
                             <tr [formGroupName]="i">
                                 <ng-container *ngFor="let field of formControlNames">
-                                    <td *ngIf="i < maxSettingItems">
+                                    <td *ngIf="i < maxSettingItems" class="rank">
                                         <input numberValidator formControlName="{{field}}"
                                                (input)="onInputChange($event, i)"
-                                               class="form-control ng-untouched ng-pristine ng-valid"/>
-                                        <mat-error *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
+                                               class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
                                             {{'Not valid numbers' | translate}}</mat-error>
-                                        <mat-error *ngIf="settingLevels.controls[i].get(field).hasError('required')">
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('required')">
                                             {{'This field is required' | translate}}</mat-error>
-                                        <mat-error *ngIf="settingLevels.controls[i].get(field).hasError('min')">
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('min')">
                                             {{'Min value is 5' | translate}}</mat-error>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('duplicateRank')" >
+                                            {{'Can not duplicate with other rank' | translate}}
+                                        </mat-error>
                                     </td>
                                 </ng-container>
                                 <td class="text-right">
@@ -136,10 +139,11 @@
                                             class="ion ion-plus"></i></button>
                                 </td>
                             </tr>
+                            <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('lessThanGreaterThanEqual')" >
+                                {{'Less Than value must be greater than Greater Than Equal' | translate}}</mat-error>
                         </ng-container>
                         </tbody>
                     </table>
-                    <mat-error class="text-right" *ngIf="settingLevels.hasError('duplicateRank')" >{{'Can not duplicate with other rank' | translate}}</mat-error>
                 </div>
                 <div class="row actions-btn">
                     <div class="control-label">
@@ -147,7 +151,7 @@
                             {{"Cancel" | translate}}</button>
                     </div>
                     <div class="control-label">
-                        <button class="btn btn-success" type="submit" [disabled]="createForm.invalid">
+                        <button class="btn btn-success" type="submit" [disabled]="createForm.invalid || !createForm.dirty">
                             {{"Create" | translate}}</button>
                     </div>
                 </div>

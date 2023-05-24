@@ -2,17 +2,17 @@
     <h4>{{rankSettingDetail.campaignName}}</h4>
     <i class="close-icon fa fa-close cursor-pointer" (click)="closePopup()"></i>
 </div>
-<hr/>
+<hr class="mt0 mb0"/>
 <ng-container *ngIf="rankSettingDetail">
     <div class="dialog-container">
         <div class="pt-3 row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Reward Target Month From" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Conversion Date From" | translate}}</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-left">2023/01/01</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.campaignId}}</div>
         </div>
         <div class="pt-3 row flex flex-wrap">
-            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Reward Target Month To" | translate}}</div>
+            <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Date To" | translate}}</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-left">2023/01/31</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Target Publisher ID" | translate}}</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-left"><a class="cursor-pointer" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">500 entries</a></div>

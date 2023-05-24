@@ -6,6 +6,7 @@ import {
     UpdateRankSettingComponent
 } from "../../../../../app/istools/conversion/auto-update-rank/update-rank-setting/update-rank-setting.component";
 import {LocalizationService} from "../../../../../app";
+import {Router} from "@angular/router";
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
@@ -13,14 +14,20 @@ class MockLocalizationService {
     }
 }
 
+class MockRouter {
+    navigate(): void { }
+}
+
 describe('UpdateRankSettingComponent Test', () => {
     let underTest: UpdateRankSettingComponent;
     const mockLocalizationService = new MockLocalizationService();
+    const mockRouter =  new MockRouter()
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 {provide: LocalizationService, useValue: mockLocalizationService},
+                {provide: Router, useValue: mockRouter}
             ]
         });
     });
@@ -30,11 +37,13 @@ describe('UpdateRankSettingComponent Test', () => {
             dialogRef : MatDialogRef<any>,
             localizationService : LocalizationService,
             formBuilder : FormBuilder,
+            router : Router
         ) => {
             underTest = new UpdateRankSettingComponent(
                 dialogRef,
                 localizationService,
                 formBuilder,
+                router
             );
         }));
 

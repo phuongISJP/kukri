@@ -2,8 +2,8 @@
     <h4>{{rankSettingDetail.campaignName}}</h4>
     <i class="close-icon fa fa-close cursor-pointer text-danger" (click)="closePopup()"></i>
 </div>
-<hr/>
-<form [formGroup]="editForm" (ngSubmit)="updateRankSetting()">
+<hr class="mt0 mb0"/>
+<form [formGroup]="editForm" (ngSubmit)="updateRankSetting()" class="pd10">
     <div class="form-fields">
         <ng-container *ngIf="rankSettingDetail">
             <div class="form-fields">
@@ -52,10 +52,19 @@
                     <ng-container *ngFor="let control of settingLevels.controls; let i = index">
                         <tr [formGroupName]="i">
                             <ng-container *ngFor="let field of formControlNames">
-                                <td *ngIf="i < maxSettingItems">
-                                    <input formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                <td *ngIf="i < maxSettingItems" class="rank">
+                                    <input numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
                                            (input)="onInputChange($event, i)"
-                                           class="form-control ng-untouched ng-pristine ng-valid"/>
+                                           class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
+                                        {{'Not valid numbers' | translate}}</mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('required')">
+                                        {{'This field is required' | translate}}</mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('min')">
+                                        {{'Min value is 5' | translate}}</mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('duplicateRank')" >
+                                        {{'Can not duplicate with other rank' | translate}}
+                                    </mat-error>
                                 </td>
                             </ng-container>
                             <td class="text-right">
@@ -67,19 +76,21 @@
                                         class="ion ion-plus"></i></button>
                             </td>
                         </tr>
+                        <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('lessThanGreaterThanEqual')" >
+                            {{'Less Than value must be greater than Greater Than Equal' | translate}}</mat-error>
                     </ng-container>
                     </tbody>
                 </table>
             </div>
         </ng-container>
     </div>
-    <div class="row actions-btn">
+    <div class="row actions-btn mt10">
         <div class="control-label">
             <button class="btn btn-danger" type="button" (click)="cancel()">
                 {{"Cancel" | translate}}</button>
         </div>
         <div class="control-label">
-            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid">
+            <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty">
                 {{"Create" | translate}}</button>
         </div>
     </div>

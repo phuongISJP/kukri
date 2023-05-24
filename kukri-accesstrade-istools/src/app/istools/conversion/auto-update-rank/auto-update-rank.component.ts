@@ -42,6 +42,9 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     DEACTIVE = statuses.DEACTIVE;
     protected readonly tablePageSizes = tablePageSizes;
     isCalculationAvailable = false;
+    publisherIds: number[] = [];
+    campaignIds: number[] = [];
+    maxLines = 100;
 
     constructor(
         protected campaignService: CampaignService,
@@ -73,6 +76,19 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.initForm();
         this.initConditions();
         this.initDateRangePicker(this.conditions.fromDate, this.conditions.toDate, maxOneYearPeriod);
+        this.publisherIdsControl.valueChanges.subscribe((value) => {
+            this.publisherIds = this.processInputValue(value);
+            if (this.publisherIds.length > this.maxLines) {
+                this.publisherIdsControl.setErrors({ maxLines: true });
+            }
+        });
+
+        this.campaignIdsControl.valueChanges.subscribe((value) => {
+            this.campaignIds = this.processInputValue(value);
+            if (this.campaignIds.length > this.maxLines) {
+                this.campaignIdsControl.setErrors({ maxLines: true });
+            }
+        });
     }
 
     initConditions(): void {
@@ -98,11 +114,17 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         return this.searchForm.get('campaignId');
     }
 
+    processInputValue(value: string): number[] {
+        const array = value.split('\n');
+        return array
+            .filter((item) => item !== '0')
+            .map((item) => Number(item));
+    }
+
     pageChanged($event: any) {
         this.fromItem = ($event.currentPage - 1) * this.pageSize + 1;
         this.toItem = this.fromItem + this.pageSize - 1;
     }
-
     handleSearch() {
         this.currentPageData = mockData;
         this.prepareConditions();
@@ -138,7 +160,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
 
     createNew() {
         const dialogRef = this.dialog.open(CreateNewSettingComponent, {
-            width: '920px',
+            width: '980px',
             maxHeight: '90vh',
             data: {},
             disableClose: true,
@@ -177,7 +199,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     }
 
     changeStatus(item: ConversionRank, $event: boolean) {
-        this.setConfirmPopupConfiguration()
+        this.popupConfiguration($event);
     }
 
     selectAll(event: MatCheckboxChange): void {
@@ -218,14 +240,15 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         }
     };
 
-    setConfirmPopupConfiguration() {
+    popupConfiguration(status: boolean) {
+        const message = status ? autoUpdateRankPopup.activeMessage : autoUpdateRankPopup.deactiveMessage;
         this.isShowConfirmPopup = true
         this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.title);
         this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.confirmButton);
         this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelButton);
         this.confirmPopupConfiguration.actionConfirmationButtonClass = autoUpdateRankPopup.xsW30;
         this.confirmPopupConfiguration.isActionConfirmationButtonLeft = autoUpdateRankPopup.isActionConfirmationButtonLeft;
-        this.confirmPopupConfiguration.messageWithInnerHtml = this.localizationService.localize(autoUpdateRankPopup.message);
+        this.confirmPopupConfiguration.messageWithInnerHtml = this.localizationService.localize(message);
     }
 
     openDetail(campaignId: number) {

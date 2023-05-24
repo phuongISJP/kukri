@@ -7,6 +7,7 @@ import {
 } from "../../../../shared";
 import {MatDialogRef} from "@angular/material/dialog";
 import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
+import {Router} from "@angular/router";
 
 @Component({
     selector: "app-update-rank-setting",
@@ -49,16 +50,39 @@ export class UpdateRankSettingComponent implements OnInit {
     ]
     protected readonly TARGET_PUBLISHER_IDS_PATH = TARGET_PUBLISHER_IDS_PATH;
     protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
+    isDuplicateRank: boolean = false;
+    isLessThanGreaterThanEqualValid: boolean = false;
 
     constructor(
         private dialogRef: MatDialogRef<UpdateRankSettingComponent>,
         private localizationService: LocalizationService,
         private formBuilder: FormBuilder,
+        private router: Router,
     ) {
     }
 
     ngOnInit(): void {
         this.initForm();
+        this.settingLevels.valueChanges.subscribe((values) => {
+            const rankValues = values.map((value) => Number(value.rank));
+            rankValues.forEach((value, index) => {
+                if (rankValues.indexOf(value) !== index && value > 0) {
+                    this.isDuplicateRank = true;
+                    this.settingLevels.at(index).get('rank').setErrors({duplicateRank: true});
+                } else {
+                    this.isDuplicateRank = false;
+                }
+            });
+
+            const lessThanValues = values.map((value) => Number(value.lessThan));
+            const greaterThanEqualValues = values.map((value) => Number(value.greaterThanEqual));
+            lessThanValues.forEach((value, index) => {
+                if (value && value <= greaterThanEqualValues[index]) {
+                    this.isLessThanGreaterThanEqualValid = true;
+                    this.settingLevels.at(index).setErrors({lessThanGreaterThanEqual: true});
+                }
+            });
+        });
     }
 
     initForm() {
@@ -83,7 +107,7 @@ export class UpdateRankSettingComponent implements OnInit {
             const control = this.formBuilder.group({
                 greaterThanEqual: new FormControl(previousLessThanValue || 0, [Validators.required]),
                 lessThan: new FormControl(''),
-                rank: new FormControl(5, [Validators.required]),
+                rank: new FormControl('', [Validators.required, Validators.min(5)]),
             });
             if (this.settingLevels.length > 0) {
                 this.settingLevels.controls[this.settingLevels.length - 1].markAsPristine();
@@ -120,8 +144,11 @@ export class UpdateRankSettingComponent implements OnInit {
         this.dialogRef.close(false);
     }
 
-    navigation(path: any) {
-
+    navigation(path: string) {
+        const url = this.router.serializeUrl(
+            this.router.createUrlTree([`istools/conversion/auto-update-rank/${path}/${this.rankSettingDetail.campaignId}`])
+        );
+        window.open('#' + url, '_blank');
     }
 
     onInputChange($event: Event, i: number) {

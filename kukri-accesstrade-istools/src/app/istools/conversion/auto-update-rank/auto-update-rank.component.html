@@ -14,7 +14,7 @@
                                class="form-control"
                                [options]="dateRangePicker.options"
                                (selected)="onDateRangeSelected($event)"/>
-                        <!--                            <span matSuffix class="icon-calendar"></span>-->
+                                                    <span matSuffix class="icon-calendar"></span>
                     </div>
                     <label class="col-md-1 control-label">{{"Calculation Types" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -33,6 +33,8 @@
                                       class="form-control resize-v overflow-auto"></textarea>
                         <mat-error *ngIf="searchForm.get('publisherId').hasError('numericalInvalid')">
                             {{'Not valid numbers' | translate}}</mat-error>
+                        <mat-error *ngIf="searchForm.get('publisherId').hasError('maxLines')">
+                            {{"You can't input more than 100 IDs" | translate}}</mat-error>
                     </div>
                     <label class="col-md-1 control-label">{{"Campaign IDs" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -126,8 +128,15 @@
                                            (changeStatus)="changeStatus(item, $event)"
                                    ></at-toggle-switch-button>
                                 </td>
-                                <td class="text-left">{{item.campaignId}}</td>
-                                <td class="text-left"><a href="javascript:void(0);" (click)="openDetail(item.campaignId)"> {{item.campaignName}}</a></td>
+                                <td class="text-left">
+                                    <p *ngFor="let id of item.campaignId">
+                                        {{id}}</p>
+                                </td>
+                                <td class="text-left max-w200">
+                                    <p *ngFor="let name of item.campaignName, index as i">
+                                        <a href="javascript:void(0);" (click)="openDetail(item.campaignId[i])" class="">{{name}}</a>
+                                    </p>
+                                </td>
                                 <td class="text-left">{{item.conversionDateFrom | date:'yyyy-MM-dd'}}</td>
                                 <td class="text-left">{{item.conversionDateTo | date:'yyyy-MM-dd'}}</td>
                                 <td class="text-left">{{item.resultId}}</td>

@@ -1,6 +1,5 @@
 .form-fields {
-  overflow-x: hidden;
-  overflow-y: auto;
+
 }
 
 .actions-btn {
@@ -12,7 +11,6 @@
 #add-setting-rank {
   table {
     border-collapse: collapse;
-    width: 100%;
   }
 
   td {
@@ -26,13 +24,25 @@
 }
 
 .dialog-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
 }
 
 .close-icon {
   top: 0;
   right: 0;
+}
+
+.rank-setting-input {
+  margin-top: 10px;
+}
+
+.rank {
+  position: relative;
+}
+.error-input{
+  position: absolute;
+  z-index: 99;
 }

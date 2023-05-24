@@ -3,7 +3,7 @@ import {
     CampaignService,
     CountryService, DateRangePickerService,
     Item,
-    LocalizationService,
+    LocalizationService, maxOneYearPeriod,
     MomentService,
     MonthlyClosureService,
     PermissionService,
@@ -11,7 +11,7 @@ import {
 } from "../../../../app";
 import {inject, TestBed} from "@angular/core/testing";
 import {Observable, of} from "rxjs";
-import {FormBuilder} from "@angular/forms";
+import {FormBuilder, FormControl} from "@angular/forms";
 import {MatDialog} from "@angular/material/dialog";
 import {ChangeDetectorRef} from "@angular/core";
 
@@ -53,6 +53,10 @@ class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
         return of("");
     }
+
+    localize( localizationString: string ): Observable<string> {
+        return of( "" );
+    }
 }
 
 class MockStaffAccountService {
@@ -62,6 +66,28 @@ class MockStaffAccountService {
 }
 
 class MockDateRangePickerService {
+}
+
+class MockFormBuilder {
+    group() {
+        return {
+            valueChanges: of({}),
+            patchValue: () => {
+            },
+        };
+    }
+
+    control() {
+        return {
+            valueChanges: of({}),
+            patchValue: () => {
+            },
+        };
+    }
+
+    get () {
+
+    }
 }
 
 describe('AutoUpdateRankComponent Test', () => {
@@ -74,7 +100,8 @@ describe('AutoUpdateRankComponent Test', () => {
     const mockLocalizationService = new MockLocalizationService();
     const mockStaffAccountService = new MockStaffAccountService();
     const mockDateRangePickerService = new MockDateRangePickerService();
-    const localizedString = 'localizedString';
+    const mockFormBuilder = jasmine.createSpyObj('FormGroup', ['get', 'group'])
+
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -87,6 +114,7 @@ describe('AutoUpdateRankComponent Test', () => {
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: StaffAccountService, useValue: mockStaffAccountService},
                 {provide: DateRangePickerService, useValue: mockDateRangePickerService},
+                {provide: FormBuilder, useValue: mockFormBuilder},
             ]
         });
     });
@@ -119,6 +147,56 @@ describe('AutoUpdateRankComponent Test', () => {
                 dialog,
                 cdr,
             );
+
+            underTest.searchForm = jasmine.createSpyObj('FormGroup', ['get', 'group']);
         }));
+
+    it('Method ngOnInit SHOULD call method correct WHEN component initialize', () => {
+        // given
+        const fromDate = '2020-01-01';
+        const toDate = '2020-01-31';
+        const mockProcessedValue = [1,2,3];
+        const mockControl = new FormControl()
+        const subFormGroupMock = jasmine.createSpyObj('FormGroup', ['get']);
+        underTest.maxLines = 5;
+        underTest.conditions.fromDate = fromDate;
+        underTest.conditions.toDate = toDate;
+        underTest.searchForm = new FormBuilder().group({
+            publisherId: subFormGroupMock,
+            campaignId: subFormGroupMock,
+        });
+        underTest.publisherIds = mockProcessedValue;
+        underTest.campaignIds = mockProcessedValue;
+        spyOn(underTest.searchForm, 'get').and.returnValue(mockControl);
+        spyOn(underTest, 'initForm').and.stub();
+        spyOn(underTest, 'initConditions').and.stub();
+        spyOn(underTest, 'initDateRangePicker').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.initForm).toHaveBeenCalled();
+        expect(underTest.searchForm.get).toHaveBeenCalledWith('publisherId');
+        expect(underTest.searchForm.get).toHaveBeenCalledWith('campaignId');
+        expect(underTest.conditions.fromDate).toEqual(fromDate);
+        expect(underTest.conditions.toDate).toEqual(toDate);
+        expect(underTest.initConditions).toHaveBeenCalled();
+        expect(underTest.initDateRangePicker).toHaveBeenCalled();
+        expect(underTest.publisherIds).toEqual(mockProcessedValue);
+        expect(underTest.campaignIds).toEqual(mockProcessedValue);
+    });
+
+
+    it('Method processInputValue SHOULD return array of string WHEN input is not empty', () => {
+        // given
+        const input = '1\n2\n3';
+
+        // when
+        const result = underTest.processInputValue(input);
+
+        // then
+        expect(result).toEqual([1, 2, 3]);
+    });
 
 });

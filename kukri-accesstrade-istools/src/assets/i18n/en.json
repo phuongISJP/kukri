@@ -204,5 +204,10 @@
   "Customer Type": "Customer Type",
   "Calculation Type": "Calculation Type",
   "Create New Conversion Rank": "Create New Conversion Rank",
-  "Conversion rank histories": "Conversion rank histories"
+  "Conversion Rank Histories": "Conversion Rank Histories",
+  "Less Than value must be greater than Greater Than Equal": "Less Than value must be greater than Greater Than Equal",
+  "Details": "Details",
+  "Updated by": "Updated by",
+  "Date": "Date",
+  "Action": "Action"
 }

@@ -1,4 +1,4 @@
-import {ChangeDetectorRef, Component, OnInit} from "@angular/core";
+import {Component, OnInit} from "@angular/core";
 import {
     autoUpdateRankPopup,
     calculationType,
@@ -42,6 +42,8 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
     ]
     tempValues = [];
     isDuplicateRank = false;
+    dateRangePicker: any;
+    isLessThanGreaterThanEqualValid = false;
 
     constructor(
         protected campaignService: CampaignService,
@@ -54,7 +56,6 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         protected dateRangePickerService: DateRangePickerService,
         protected formBuilder: FormBuilder,
         private dialogRef: MatDialogRef<CreateNewSettingComponent>,
-        private cdr: ChangeDetectorRef,
     ) {
         super(campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService);
     }
@@ -65,8 +66,24 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         this.initDateRangePicker(this.payload.fromDate, this.payload.toDate, maxOneYearPeriod);
         this.settingLevels.valueChanges.subscribe((values) => {
             const rankValues = values.map((value) => Number(value.rank));
-            this.isDuplicateRank = rankValues.some((value, index) => rankValues.indexOf(value) !== index && value > 0);
-            this.settingLevels.setErrors(this.isDuplicateRank ? {duplicateRank: true} : null);
+            // this.isDuplicateRank = rankValues.some((value, index) => rankValues.indexOf(value) !== index && value > 0);
+            rankValues.forEach((value, index) => {
+                if (rankValues.indexOf(value) !== index && value > 0) {
+                    this.isDuplicateRank = true;
+                    this.settingLevels.at(index).get('rank').setErrors({duplicateRank: true});
+                } else {
+                    this.isDuplicateRank = false;
+                }
+            });
+
+            const lessThanValues = values.map((value) => Number(value.lessThan));
+            const greaterThanEqualValues = values.map((value) => Number(value.greaterThanEqual));
+            lessThanValues.forEach((value, index) => {
+                if (value && value <= greaterThanEqualValues[index]) {
+                    this.isLessThanGreaterThanEqualValid = true;
+                    this.settingLevels.at(index).setErrors({lessThanGreaterThanEqual: true});
+                }
+            });
         });
     }
 
@@ -77,6 +94,10 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             fromDate: fromDate,
             toDate: toDate,
         }
+    }
+
+    initDateRangePicker(fromDate: string, toDate: string, maxPeriod: number): void {
+        this.dateRangePicker = this.dateRangePickerService.generateDateRangePickerCreateConversionRankSettingOptions(fromDate, toDate, maxPeriod);
     }
 
     handleCreate() {
@@ -170,15 +191,9 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             this.settingLevels.push(control);
         }
     }
-
     removeControl(index) {
         this.settingLevels.removeAt(index);
         this.tempValues.splice(index, 1);
     }
 
-    onTab(event, index) {
-        if (event.keyCode === TAB && index === this.settingLevels.length - 1) {
-            this.addControl();
-        }
-    }
 }

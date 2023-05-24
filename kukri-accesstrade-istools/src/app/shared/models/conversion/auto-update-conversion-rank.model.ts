@@ -13,8 +13,8 @@ export class AutoUpdateConversionCondition {
 
 export class ConversionRank {
     status: string;
-    campaignId: number;
-    campaignName: string;
+    campaignId: number[];
+    campaignName: string[];
     conversionDateFrom: string;
     conversionDateTo: string;
     resultId: number;

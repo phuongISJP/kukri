@@ -23,3 +23,16 @@ th {
   align-items: center;
   position: relative;
 }
+
+.rank-setting-input {
+  margin-top: 10px;
+}
+
+.rank {
+  position: relative;
+}
+
+.error-input{
+  position: absolute;
+  z-index: 99;
+}

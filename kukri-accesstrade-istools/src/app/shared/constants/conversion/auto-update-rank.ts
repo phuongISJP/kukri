@@ -16,7 +16,9 @@ export enum statuses {
 
 export module autoUpdateRankPopup {
     export const title: string = "Change Conversion Status";
-    export const message: string = "Do you want to deactivate/activate this setting?";
+    export const activeMessage: string = "Do you want to activate this setting?";
+
+    export const deactiveMessage: string = "Do you want to deactivate this setting?";
     export const confirmButton: string = "Yes";
     export const cancelButton: string = "No";
     export const isActionConfirmationButtonLeft: boolean = false;
