@@ -55,6 +55,7 @@ export class CustomCreativeFormComponent implements OnInit {
     acceptedImageUrlsPattern: string;
     landingUrls: AcceptedUrl[] = [];
     landingUrlsPlaceHolder = '';
+    landingUrlsPlaceHolderSeparateLine = '';
     imageUrlsPlaceHolder = '';
     originalCreatives: ItemGroup[] = [];
     showOptions = false;
@@ -357,6 +358,7 @@ export class CustomCreativeFormComponent implements OnInit {
             this.showOptions = false;
             this.alertAcceptedUrlFormat = false;
             this.landingUrlsPlaceHolder ='';
+            this.landingUrlsPlaceHolderSeparateLine ='';
             this.acceptedUrls = null;
         }
     }
@@ -381,6 +383,7 @@ export class CustomCreativeFormComponent implements OnInit {
                     this.acceptedUrls.landingUrls.forEach( item => acceptedLandingUrlsPatterns.push( item.validationValue ) );
                     this.acceptedUrls.imageUrls.forEach( item => acceptedImageUrlsPatterns.push( item.validationValue ) );
                     this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map( item => item.displayValue ).join( ', ' );
+                    this.landingUrlsPlaceHolderSeparateLine = this.acceptedUrls.landingUrls.map( item => item.displayValue ).join( '\n' );
                     this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map( item => item.displayValue ).join( ', ' );
                     this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
                     this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
