@@ -21,7 +21,7 @@ import {
 import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
-import { LANDING_AND_IMAGE_URL } from '../../constants/custom-creative/custom-creative';
+import { LANDING_AND_IMAGE_URL, LANDING_URLS_PLACEHOLDER_DEFAULT } from '../../constants/custom-creative/custom-creative';
 
 @Component( {
     selector: 'custom-creative-form',
@@ -71,6 +71,7 @@ export class CustomCreativeFormComponent implements OnInit {
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
     isDomainRule: boolean;
+    landingUrlsPlaceHolderDefault = LANDING_URLS_PLACEHOLDER_DEFAULT;
 
     constructor( private siteService: SiteService, private creativeService: CreativeService ) {
     }

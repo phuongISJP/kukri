@@ -21,7 +21,7 @@
           class="text-danger"> * </i>
       </label>
       <textarea type="url" rows="4" class="col-md-12 col-xs-12 form-control" name="urls"
-        placeholder="{{landingUrlsPlaceHolderSeparateLine ? ('Accepted URL Formats' | translate) + ': ' + landingUrlsPlaceHolderSeparateLine : ('You can input multiple links here' | translate)}}" [(ngModel)]="urls"
+        placeholder="{{('You can input multiple links here' | translate) + (landingUrlsPlaceHolderSeparateLine ? landingUrlsPlaceHolderSeparateLine : landingUrlsPlaceHolderDefault)}}" [(ngModel)]="urls"
         #landingUrlsValidation="ngModel"
         [class.has-error]=" validatorMaximumUrls() || isNotAcceptedlandingUrlsFormat"
         (change)="landingUrlsChanged()" required></textarea>
