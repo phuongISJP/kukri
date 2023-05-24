@@ -20,7 +20,7 @@
           (click)="openAcceptedUrlFormat(acceptedUrls.landingUrls);"> {{ "Accepted URL Formats" | translate}}</a><i
           class="text-danger"> * </i>
       </label>
-      <textarea type="url" rows="4" class="col-md-12 col-xs-12 form-control height-urls" name="urls"
+      <textarea type="url" rows="4" class="col-md-12 col-xs-12 form-control" name="urls"
         placeholder="{{landingUrlsPlaceHolderSeparateLine ? ('Accepted URL Formats' | translate) + ': ' + landingUrlsPlaceHolderSeparateLine : ('You can input multiple links here' | translate)}}" [(ngModel)]="urls"
         #landingUrlsValidation="ngModel"
         [class.has-error]=" validatorMaximumUrls() || isNotAcceptedlandingUrlsFormat"
