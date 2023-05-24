@@ -25,6 +25,7 @@ export class ConversionService {
         formData.append('file', conditions.uploadedFile);
         return this.apiService.putDataDragDrop('/v1/staff/conversion', formData);
     }
+
     registerConversionsCsv( conditions: RegisterConversionCsvConditions ): Observable<boolean> {
         const formData = new FormData();
         formData.append( 'confirmationDate', conditions.selectedConfirmationDate );
@@ -36,5 +37,9 @@ export class ConversionService {
         let formData = new FormData();
         formData.append( 'file', conditions.uploadedFile );
         return this.apiService.postFormDataAndExtractResult( '/v1/staff/payment/tax-mass/csv', formData );
+    }
+
+    updateRankSetting(): Observable<any> {
+        return this.apiService.putDataAndGetResponseStatus( '/v1/staff/conversion/automatic-update-rank-setting/calculate', '' );
     }
 }

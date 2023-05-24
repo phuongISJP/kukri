@@ -186,6 +186,24 @@ export class ApiService {
     }
 
     /**
+     * put data to api and get response status code.
+     * @param {string} path - url path
+     * @param {any} data
+     * @returns {Observable<any>}
+     */
+    putDataAndGetResponseStatus( path: string, data: any ): Observable<any> {
+        const correlationId = this.getCorrelationId();
+        return this.jwtService.generateRequestOptions(correlationId).pipe(
+            mergeMap( (requestOptions: any) => {
+                return this.http.put<any>( this.getBaseApiUrl() + path, JSON.stringify( data ), requestOptions ).pipe(
+                    map( ( response: HttpResponse<any> ) => response.status ),
+                    catchError( response  => this.handleError(response, correlationId) )
+                );
+            } )
+        );
+    }
+
+    /**
      * Send request by PUT method and parse response to json.
      * @param {string} path - API url path.
      * @param {any} data.
@@ -202,6 +220,7 @@ export class ApiService {
             } )
         );
     }
+
     putDataDragDrop(path: string, formData: FormData): Observable<any> {
         const correlationId = this.getCorrelationId();
         let options = {
