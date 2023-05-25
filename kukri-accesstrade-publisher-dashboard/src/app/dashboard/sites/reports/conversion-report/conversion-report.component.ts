@@ -213,7 +213,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     exportConversionReportDataToCSV() {
         this.isLoading = true;
         let conversionCampaignIdsSelected = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
-        let customerTypes = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType);
+        let customerTypes = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY' );
         const localizationParameters: { [key: string]: string } = {};
         localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
         localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
