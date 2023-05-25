@@ -5,6 +5,7 @@ import { SingleAutocompleteModule, BaseModule, DateRangePickerModule, PipesModul
 import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 import { MatCheckboxModule, MatDialogModule } from '@angular/material';
 import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
+import { NgSelectModule } from "@ng-select/ng-select";
 
 @NgModule({
     imports: [
@@ -16,7 +17,9 @@ import { ConversionDetailsComponent } from './conversion-details/conversion-deta
         SingleSelectorModule,
         MultiSelectorModule,
         MatCheckboxModule,
-        MatDialogModule],
+        MatDialogModule,
+        NgSelectModule
+    ],
     entryComponents: [ConversionDetailsComponent],
     declarations: [ConversionReportComponent, ConversionDetailsComponent],
     exports: [ConversionReportComponent],
