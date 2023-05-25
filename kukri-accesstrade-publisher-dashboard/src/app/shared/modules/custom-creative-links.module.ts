@@ -9,6 +9,7 @@ import { CustomCreativeLinksComponent } from '../components';
 import { CustomCreativeFormModule } from './custom-creative-form.module';
 import {BaseModule, CreativeLinksModule, DateRangePickerModule} from '../modules';
 import { FormsModule } from "@angular/forms";
+import { NgxLoadingModule } from "ngx-loading";
 
 
 @NgModule( {
@@ -25,7 +26,8 @@ import { FormsModule } from "@angular/forms";
         MatTabsModule,
         PopupModule,
         CustomCreativeFormModule,
-        DateRangePickerModule
+        DateRangePickerModule,
+        NgxLoadingModule
     ],
     declarations: [ CustomCreativeLinksComponent ],
     exports: [ CustomCreativeLinksComponent ],
