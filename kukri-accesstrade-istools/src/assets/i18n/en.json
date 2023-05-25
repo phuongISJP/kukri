@@ -209,5 +209,8 @@
   "Details": "Details",
   "Updated by": "Updated by",
   "Date": "Date",
-  "Action": "Action"
+  "Action": "Action",
+  "Are you sure?": "Are you sure?",
+  "You will not be able to recover this!" : "You will not be able to recover this!",
+  "Update Conversion Rank Setting" : "Update Conversion Rank Setting"
 }

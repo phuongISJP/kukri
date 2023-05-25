@@ -1,9 +1,10 @@
 <div class="dialog-header flex justify-content-between align-items-center">
-    <h4>{{rankSettingDetail.campaignName}}</h4>
+    <h4 >{{"Update Conversion Rank Setting" | translate}}</h4>
     <i class="close-icon fa fa-close cursor-pointer text-danger" (click)="closePopup()"></i>
 </div>
 <hr class="mt0 mb0"/>
 <form [formGroup]="editForm" (ngSubmit)="updateRankSetting()" class="pd10">
+    <h4>{{rankSettingDetail.campaignName}}</h4>
     <div class="form-fields">
         <ng-container *ngIf="rankSettingDetail">
             <div class="form-fields">
@@ -53,7 +54,7 @@
                         <tr [formGroupName]="i">
                             <ng-container *ngFor="let field of formControlNames">
                                 <td *ngIf="i < maxSettingItems" class="rank">
-                                    <input numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                    <input *ngIf="field !== 'isOldRank'" numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
                                            (input)="onInputChange($event, i)"
                                            class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
                                     <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">

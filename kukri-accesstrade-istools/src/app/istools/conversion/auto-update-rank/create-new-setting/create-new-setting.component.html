@@ -20,11 +20,11 @@
                         </div>
                         <label class="col-md-2 control-label required">{{"Calculation Type" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <select formControlName="calculationType" class="form-control">
-                                <option *ngFor="let type of calculationTypes" [value]="type.value">
+                            <mat-select formControlName="calculationType" class="form-control">
+                                <mat-option *ngFor="let type of calculationTypes" [value]="type.value">
                                     {{type.name | translate}}
-                                </option>
-                            </select>
+                                </mat-option>
+                            </mat-select>
                             <mat-error *ngIf="createForm.get('calculationType').hasError('required')">
                                 {{'Calculation Type is required' | translate}}</mat-error>
                         </div>

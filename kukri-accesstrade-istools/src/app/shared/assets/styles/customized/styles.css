@@ -710,4 +710,30 @@ input.disabled-input[disabled] {
     font-weight: bold;
 }
 
+.swal2-styled.swal2-confirm, .swal2-styled.swal2-cancel {
+    font-size: 14px!important;
+    min-width: 60px;
+    border-radius: 2px!important;
+}
 
+.swal2-html-container {
+    font-size: 14px!important;
+    text-align: left!important;
+    margin-left: 0!important; ;
+}
+
+.swal2-title {
+    padding: 0 0 1em 0!important;
+    font-weight: 400!important;
+    border-bottom: 1px solid #eee;
+    text-align: left!important;
+}
+
+.swal2-popup.swal2-modal.swal2-show {
+    padding: 15px;
+    border-radius: 0;
+}
+
+.swal2-actions {
+    gap: 4rem;
+}
