@@ -66,7 +66,7 @@ describe('DateRangePickerService Test', () => {
       expect(actualOptions.ranges['This Month'][0].format()).toBe(moment('2018-03-01').format());
       expect(actualOptions.ranges['This Month'][1].format()).toBe(moment('2018-03-31T23:59:59').format());
       expect(actualOptions.ranges['Last Month'][0].format()).toBe(moment('2018-02-01').format());
-      expect(actualOptions.ranges['Last Month'][1].format()).toBe(moment('2018-04-30T23:59:59').format());
+      expect(actualOptions.ranges['Last Month'][1].format()).toBe(moment('2018-02-28T23:59:59').format());
       expect(actualOptions.opens).toBe('center');
       expect(actualOptions.buttonClasses).toEqual(['btn']);
       expect(actualOptions.format).toBe('YYYY-MM-DD');

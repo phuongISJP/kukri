@@ -176,9 +176,9 @@ export class MomentService {
      * @param {string} Number of the latest months.
      * @return {any} Date of a day with type 'moment'.
      */
-    getMomentEndDateOfLatestMonths(numberOfNextMonths: number): any {
+    getMomentEndDateOfLatestMonths(numberOfLatestMonths: number): any {
         // get end of next month
-        return this.getMoment().add(numberOfNextMonths, this.month).endOf(this.month);
+        return this.getMoment().subtract(numberOfLatestMonths, this.month).endOf(this.month);
     }
 
     /**
