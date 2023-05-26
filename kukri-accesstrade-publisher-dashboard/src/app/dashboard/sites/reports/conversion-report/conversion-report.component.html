@@ -39,6 +39,8 @@
                                     (change)="onCampaignNameChanged($event)"
                                     [multiple]="true"
                                     [placeholder]="campaignPlaceHolder | translate"
+                                    [clearable]="false"
+                                    class="multi-select-campaign"
                             >
                                 <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
                             </ng-select>

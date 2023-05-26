@@ -130,7 +130,11 @@
 
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
     display: inline-block;
-    padding: 1px 5px
+    padding: 1px 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 145px;
 }
 
 .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-icon {
@@ -282,7 +286,8 @@
 .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
     background-color: #fff;
     color: rgba(0, 0, 0, 0.87);
-    padding: 8px 10px
+    padding: 8px 10px;
+    white-space: pre-wrap!important;
 }
 
 .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected, .ng-dropdown-panel .ng-dropdown-panel-items .ng-option.ng-option-selected.ng-option-marked {
