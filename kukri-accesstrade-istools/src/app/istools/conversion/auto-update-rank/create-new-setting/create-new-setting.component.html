@@ -16,7 +16,6 @@
                                    class="form-control"
                                    [options]="dateRangePicker.options"
                                    (selected)="onDateRangeSelected($event)"/>
-                            <!--                            <span matSuffix class="icon-calendar"></span>-->
                         </div>
                         <label class="col-md-2 control-label required">{{"Calculation Type" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
@@ -87,7 +86,7 @@
                     <div class="row">
                         <label class="col-md-2 control-label">{{"Product ID" | translate}}</label>
                         <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
-                            <input formControlName="excludePublisherId"
+                            <input formControlName="productId"
                                    [placeholder]="'Product ID' | translate"
                                    class="form-control resize-v overflow-auto"/>
                             <mat-error *ngIf="createForm.get('productId').hasError('numericalInvalid')">
