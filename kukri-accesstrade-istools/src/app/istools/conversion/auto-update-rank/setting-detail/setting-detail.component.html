@@ -1,4 +1,4 @@
-<div class="dialog-header">
+<div class="dialog-header" xmlns="http://www.w3.org/1999/html">
     <h4>{{rankSettingDetail.campaignName}}</h4>
     <i class="close-icon fa fa-close cursor-pointer" (click)="closePopup()"></i>
 </div>
@@ -41,22 +41,20 @@
             <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Status" | translate}}</div>
             <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.status}}</div>
         </div>
-        <table style="width: 100%; margin-top: 15px" class="pt-3">
-            <thead>
-            <ng-container>
-                <tr class="top-border-grey">
-                    <th *ngFor="let header of displayColumns"
-                        style="padding: 10px">{{ header }}</th>
-                </tr>
-            </ng-container>
-            </thead>
-            <tbody>
-            <td>500</td>
-            <td>1000</td>
-            <td>10</td>
-            </tbody>
-        </table>
     </div>
+    <table class="pt-3" style="width: 100%; margin-top: 15px; margin-bottom: 15px">
+        <thead>
+            <tr class="top-border-grey">
+                <th *ngFor="let header of displayColumns"
+                    style="padding: 10px; width: 33%">{{ header }}</th>
+            </tr>
+        </thead>
+        <tbody>
+        <td>500</td>
+        <td>1000</td>
+        <td>10</td>
+        </tbody>
+    </table>
 </ng-container>
 <div class="dialog-footer" *ngIf="rankSettingDetail.status === ACTIVE">
     <button class="btn btn-success" (click)="calculate()">{{'Calculate' | translate}}</button>

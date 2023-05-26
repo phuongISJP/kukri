@@ -35,6 +35,8 @@ export class SettingDetailComponent implements OnInit {
     ]
 
     ACTIVE = 'Active';
+    protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
+    protected readonly TARGET_PUBLISHER_IDS_PATH = TARGET_PUBLISHER_IDS_PATH;
 
     constructor(
         private dialogRef: MatDialogRef<SettingDetailComponent>,
@@ -46,13 +48,8 @@ export class SettingDetailComponent implements OnInit {
 
     }
 
-
     closePopup() {
         this.dialogRef.close(false);
-    }
-
-    handleSave() {
-
     }
 
     calculate() {
@@ -65,7 +62,4 @@ export class SettingDetailComponent implements OnInit {
         );
         window.open('#' + url, '_blank');
     }
-
-    protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
-    protected readonly TARGET_PUBLISHER_IDS_PATH = TARGET_PUBLISHER_IDS_PATH;
 }

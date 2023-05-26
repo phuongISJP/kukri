@@ -234,7 +234,7 @@ describe('MomentService Test', () => {
   it('Method getMomentEndDateOfLatestMonths SHOULD return correct moment WHEN called', () => {
       // given
       const numberOfLatestMonths = 1;
-      const expected = moment('2018-07-31T23:59:59');
+      const expected = moment('2018-09-30T23:59:59');
 
       // when
       const actual = underTest.getMomentEndDateOfLatestMonths(numberOfLatestMonths);

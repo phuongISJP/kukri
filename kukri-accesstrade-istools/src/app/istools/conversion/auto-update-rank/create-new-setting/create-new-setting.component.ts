@@ -66,7 +66,6 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         this.initDateRangePicker(this.payload.fromDate, this.payload.toDate, maxOneYearPeriod);
         this.settingLevels.valueChanges.subscribe((values) => {
             const rankValues = values.map((value) => Number(value.rank));
-            // this.isDuplicateRank = rankValues.some((value, index) => rankValues.indexOf(value) !== index && value > 0);
             rankValues.forEach((value, index) => {
                 if (rankValues.indexOf(value) !== index && value > 0) {
                     this.isDuplicateRank = true;
