@@ -136,7 +136,7 @@
                                             (click)="addControl(i)"></button>
                                     <button style="font-size: 18px; font-weight: lighter" type="button"
                                             class="btn btn-default fa fa-trash cursor-pointer text-danger"
-                                            *ngIf="i > -1 && i < settingLevels.controls.length - 1"
+                                            *ngIf="settingLevels.controls.length > 1"
                                             (click)="removeControl(i)"></button>
                                 </td>
                             </tr>
