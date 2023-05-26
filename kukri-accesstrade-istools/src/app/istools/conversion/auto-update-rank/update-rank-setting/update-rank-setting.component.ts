@@ -134,13 +134,6 @@ export class UpdateRankSettingComponent implements OnInit {
                 this.settingLevels.push(control);
             }
         });
-        const previousLessThanValue = Number(this.lastSettingLevel.get('lessThan').value)
-        this.settingLevels.push(this.formBuilder.group({
-            greaterThanEqual: new FormControl(previousLessThanValue || 0, [Validators.required]),
-            lessThan: new FormControl(''),
-            rank: new FormControl('', [Validators.required]),
-            isOldRank: new FormControl(false)
-        }))
     }
 
     get settingLevels() {
@@ -166,7 +159,6 @@ export class UpdateRankSettingComponent implements OnInit {
             }
             this.settingLevels.push(control);
         }
-        console.log(this.settingLevels.value)
     }
 
     removeControl(index) {

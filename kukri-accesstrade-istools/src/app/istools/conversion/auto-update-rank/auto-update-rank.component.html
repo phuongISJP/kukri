@@ -68,9 +68,9 @@
             </form>
         </div>
         <div class="report-controller-container">
-            <button class="btn btn-facebook mr5" type="button" (click)="createNew()">
+            <button class="btn btn-success mr5" type="button" (click)="createNew()">
                 {{"Create" | translate}}</button>
-            <button [disabled]="!isCalculationAvailable" class="btn btn-facebook mr10" type="button" (click)="calculation()">
+            <button [disabled]="!isCalculationAvailable" class="btn btn-success mr10" type="button" (click)="calculation()">
                 {{"Calculator" | translate}}</button>
             <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
@@ -101,7 +101,7 @@
                                 <mat-checkbox (change)="$event ? selectAll($event) : null"
                                               [checked]="allChecked()"
                                               [indeterminate]="isIndeterminate()"
-                                              color="primary"
+                                              color="accent"
                                 ></mat-checkbox>
                             </th>
                             <th class="text-left">{{"Status" | translate}}</th>
@@ -118,7 +118,7 @@
                         <ng-container>
                             <tr *ngFor="let item of currentPageData">
                                 <td class="mat-checkbox">
-                                    <mat-checkbox color="primary"
+                                    <mat-checkbox color="accent"
                                                   (click)="$event.stopPropagation()"
                                                   (change)="$event ? toggleCheckbox(item, $event) : null"
                                                   [checked]="existsItems(item)"
@@ -144,8 +144,8 @@
                                 <td class="text-left">{{item.resultId}}</td>
                                 <td class="text-left">{{item.categoryId}}</td>
                                 <td class="text-left actions-btn">
-                                    <i class="fa fa-plus cursor-pointer" data-toggle="tooltip" data-placement="right" title="{{'Add more rank setting' | translate}}" (click)="addMoreConversionRankSetting(item)" ></i>
-                                    <i class="fa fa-clock-o cursor-pointer" data-toggle="tooltip" data-placement="right" title="{{'History' | translate}}" (click)="history(item)"></i>
+                                    <button class="btn btn-default fa fa-plus cursor-pointer mr5" data-toggle="tooltip" data-placement="right" title="{{'Add more rank setting' | translate}}" (click)="addMoreConversionRankSetting(item)" ></button>
+                                    <button class="btn btn-default fa fa-clock-o cursor-pointer" data-toggle="tooltip" data-placement="right" title="{{'History' | translate}}" (click)="history(item)"></button>
                                 </td>
                             </tr>
                         </ng-container>

@@ -697,8 +697,8 @@ input.disabled-input[disabled] {
     align-items: center;
     background-color: #dc0505;
     border-radius: 4px;
-    top: -10px;
-    right: -10px;
+    top: 10px;
+    right: 0;
 }
 
 .required::after {

@@ -2,7 +2,6 @@
     <div class="table-responsive">
         <div class="dialog-header">
             <h4>{{'Create New Conversion Rank' | translate}}</h4>
-            <i class="close-icon fa fa-close cursor-pointer" (click)="close()"></i>
         </div>
         <div class="pd0">
             <hr class="mb0 mt0">
@@ -130,12 +129,15 @@
                                     </td>
                                 </ng-container>
                                 <td class="text-right">
-                                    <i style="font-size: 18px; color: #0b74c7; font-weight: lighter; margin-right: 5px"
-                                       class="fa fa-trash cursor-pointer"
-                                       *ngIf="i > -1 && i !== settingLevels.controls.length-1"
-                                       (click)="removeControl(i)"></i>
-                                    <button [disabled]="isDuplicateRank" *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems " mat-stroked-button color="primary" type="button" (click)="addControl(i)"><i
-                                            class="ion ion-plus"></i></button>
+                                    <button [disabled]="isDuplicateRank"
+                                            *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems "
+                                            type="button"
+                                            class="btn btn-default fa fa-plus cursor-pointer pd10 pl20 pr20 mr5"
+                                            (click)="addControl(i)"></button>
+                                    <button style="font-size: 18px; font-weight: lighter" type="button"
+                                            class="btn btn-default fa fa-trash cursor-pointer text-danger"
+                                            *ngIf="i > -1 && i < settingLevels.controls.length - 1"
+                                            (click)="removeControl(i)"></button>
                                 </td>
                             </tr>
                             <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('lessThanGreaterThanEqual')" >

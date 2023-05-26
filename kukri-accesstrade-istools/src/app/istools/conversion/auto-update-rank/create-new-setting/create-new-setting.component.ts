@@ -102,7 +102,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
 
     handleCreate() {
         this.createForm.markAllAsTouched();
-
+        console.log(this.createForm.value);
     }
 
     onInputChange($event: Event, index: number) {
