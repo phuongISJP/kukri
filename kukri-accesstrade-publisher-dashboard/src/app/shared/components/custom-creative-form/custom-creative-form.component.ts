@@ -21,7 +21,7 @@ import {
 import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
-import { LANDING_AND_IMAGE_URL } from '../../constants/custom-creative/custom-creative';
+import { LANDING_AND_IMAGE_URL, LANDING_URLS_PLACEHOLDER_DEFAULT } from '../../constants/custom-creative/custom-creative';
 
 @Component( {
     selector: 'custom-creative-form',
@@ -55,6 +55,7 @@ export class CustomCreativeFormComponent implements OnInit {
     acceptedImageUrlsPattern: string;
     landingUrls: AcceptedUrl[] = [];
     landingUrlsPlaceHolder = '';
+    landingUrlsPlaceHolderSeparateLine = '';
     imageUrlsPlaceHolder = '';
     originalCreatives: ItemGroup[] = [];
     showOptions = false;
@@ -69,6 +70,8 @@ export class CustomCreativeFormComponent implements OnInit {
     maxLengthErrorMessage: string = ADDITIONAL_SUB_ID.MAX_LENGTH_ERROR_MESSAGE;
     characterErrorMessage: string = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
     maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
+    isDomainRule: boolean;
+    landingUrlsPlaceHolderDefault = LANDING_URLS_PLACEHOLDER_DEFAULT;
 
     constructor( private siteService: SiteService, private creativeService: CreativeService ) {
     }
@@ -146,8 +149,9 @@ export class CustomCreativeFormComponent implements OnInit {
                 this.invalidLandingUrls = landingUrls.filter( item =>
                     !this.validateUrl( item, shouldStartWithDomains ) )
                     .map( item => new AcceptedUrl( item ) );
+                this.acceptedUrls = new AcceptedUrls();
+                this.acceptedUrls.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                 if ( selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
-                    this.acceptedUrls = new AcceptedUrls();
                     this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                     const acceptedImageUrlsPatterns: string[] = [];
                     selectedCampaign.shouldStartWithDomain.forEach( item => acceptedImageUrlsPatterns.push(this.createRegexByDomain(item)));
@@ -333,6 +337,7 @@ export class CustomCreativeFormComponent implements OnInit {
     openAcceptedUrlFormat( urls: AcceptedUrl[] ) {
         this.isVisibleAcceptedUrlFormat = true;
         this.landingUrls = urls;
+        this.isDomainRule = true;
     }
 
     closeAcceptedUrlFormat() {
@@ -353,6 +358,9 @@ export class CustomCreativeFormComponent implements OnInit {
             this.newCustomCreative.campaignId = null;
             this.showOptions = false;
             this.alertAcceptedUrlFormat = false;
+            this.landingUrlsPlaceHolder ='';
+            this.landingUrlsPlaceHolderSeparateLine ='';
+            this.acceptedUrls = null;
         }
     }
 
@@ -376,6 +384,7 @@ export class CustomCreativeFormComponent implements OnInit {
                     this.acceptedUrls.landingUrls.forEach( item => acceptedLandingUrlsPatterns.push( item.validationValue ) );
                     this.acceptedUrls.imageUrls.forEach( item => acceptedImageUrlsPatterns.push( item.validationValue ) );
                     this.landingUrlsPlaceHolder = this.acceptedUrls.landingUrls.map( item => item.displayValue ).join( ', ' );
+                    this.landingUrlsPlaceHolderSeparateLine = this.acceptedUrls.landingUrls.map( item => item.displayValue ).join( '\n' );
                     this.imageUrlsPlaceHolder = this.acceptedUrls.imageUrls.map( item => item.displayValue ).join( ', ' );
                     this.acceptedLandingUrlsPattern = acceptedLandingUrlsPatterns.join( '|' );
                     this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
@@ -392,6 +401,7 @@ export class CustomCreativeFormComponent implements OnInit {
 
     openFormatIsNotAcceptedUrl() {
         this.isVisibleAcceptedUrlFormat = true;
+        this.isDomainRule = false;
     }
     validFields( inValidCreativeName: any, invalidLandingUrl: any, invalidImageUrl: any ): boolean {
         if ( this.isUtmSubIdTabValid

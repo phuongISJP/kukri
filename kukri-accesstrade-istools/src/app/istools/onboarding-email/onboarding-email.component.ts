@@ -121,11 +121,14 @@ export class OnboardingEmailComponent {
         } else {
             this.componentRef.selectedOnboardingType = this.selectedOnboardingType;
         }
-
         return this.selectedOnboardingType;
     }
 
     get getErrorAlertSwitch() {
         return this.componentRef && this.componentRef.parentErrorAlertSwitch;
+    }
+
+    get getPermission() {
+        return this.componentRef.hasPermission;
     }
 }

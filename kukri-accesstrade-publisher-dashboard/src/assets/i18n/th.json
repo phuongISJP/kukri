@@ -437,7 +437,7 @@
   "Hide": "ซ่อน",
   "Failed to generate affiliate link": "ไม่สามารถสร้าง affiliate link ได้",
   "Custom Creative Generator": "สร้างโฆษณาที่กำหนดเอง",
-  "You can input multiple links here": "คุณสามารถใส่ลิงก์ได้ที่นี่\nhttps://doubleapaper.com/\nhttps://*.doubleapaper.com/",
+  "You can input multiple links here": "คุณสามารถใส่ลิงก์ได้ที่นี่\n",
   "Image URL": "URL รูปภาพ",
   "Creative Name": "ชื่อ Creative",
   "Generate": "Generate",

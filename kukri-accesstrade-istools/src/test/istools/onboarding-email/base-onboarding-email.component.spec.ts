@@ -96,7 +96,7 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit SHOULD not call setContents and call redirectToDetailPage WHEN user does not have permission and is not detail page', () => {
+    it( 'Method ngOnInit SHOULD not call setContents and not call redirectToDetailPage WHEN user does not have permission', () => {
         // given
         spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( new Error() ) );
         spyOn( underTest, 'setContents' ).and.stub();
@@ -109,22 +109,6 @@ describe( 'BaseOnboardingEmailComponent test', () => {
         // then
         expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
         expect( underTest.setContents ).not.toHaveBeenCalled();
-        expect( underTest.redirectToDetailPage ).toHaveBeenCalled();
-    });
-
-    it( 'Method ngOnInit SHOULD call setContents and not call redirectToDetailPage WHEN user does not have permission and is detail page', () => {
-        // given
-        spyOn( mockPermissionService, 'hasPermission' ).and.returnValue( throwError( new Error() ) );
-        spyOn( underTest, 'setContents' ).and.stub();
-        spyOn( underTest, 'redirectToDetailPage' ).and.stub();
-        underTest.isDetailsPage = true;
-
-        // when
-        underTest.ngOnInit();
-
-        // then
-        expect( mockPermissionService.hasPermission ).toHaveBeenCalled();
-        expect( underTest.setContents ).toHaveBeenCalled();
         expect( underTest.redirectToDetailPage ).not.toHaveBeenCalled();
     });
 

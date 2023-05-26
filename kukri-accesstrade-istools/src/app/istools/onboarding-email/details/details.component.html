@@ -1,6 +1,6 @@
 <alert [alertClassName]="'alert-success'" [alertSwitch]="successAlertSwitch" [messages]="successMessage"></alert>
 <alert [alertClassName]="'alert-danger'" [alertSwitch]="errorAlertSwitch" [messages]="errorMessage"></alert>
-<div class="form-horizontal ng-pristine ng-valid">
+<div *ngIf="hasPermission" class="form-horizontal ng-pristine ng-valid">
   <div class="form-group">
     <label class="col-sm-1 control-label text-right"><b>Delivery</b></label>
     <div class="col-sm-1 ui-toggle ui-toggle-sm mb10 padding-top-7 left">
@@ -34,5 +34,9 @@
       <button *ngIf="isPermittedToEdit" class="btn btn-success" routerLink="/istools/{{userType}}/onboarding-email/edit">Edit</button>
     </div>
   </div>
+</div>
+<div *ngIf="!hasPermission && !isLoading">
+  <alert class="" [autoHide]="false" [alertClassName]="'alert-danger'"
+        [messages]="noPermissionMessage"></alert>
 </div>
 <loader [isLoaderVisible]="isLoading"></loader>
