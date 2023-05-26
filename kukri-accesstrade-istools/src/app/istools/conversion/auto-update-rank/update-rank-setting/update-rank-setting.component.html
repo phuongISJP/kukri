@@ -53,8 +53,8 @@
                     <ng-container *ngFor="let control of settingLevels.controls; let i = index">
                         <tr [formGroupName]="i">
                             <ng-container *ngFor="let field of formControlNames">
-                                <td *ngIf="i < maxSettingItems" class="rank">
-                                    <input *ngIf="field !== 'isOldRank'" numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
+                                <td *ngIf="i < maxSettingItems && field !== 'isOldRank'" class="rank" >
+                                    <input numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
                                            (input)="onInputChange($event, i)"
                                            class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
                                     <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">

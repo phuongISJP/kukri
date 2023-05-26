@@ -94,7 +94,7 @@
                                 {{'Not valid numbers' | translate}}</mat-error>
                         </div>
                         <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
-                        <div class="col-md-4">
+                        <div class="col-md-4 mt5">
                             <mat-checkbox class="mr10" *ngFor="let status of conversionStatuses" [value]="status.value"
                                           (change)="selectConversionStatus($event, status.value)"
                             >
