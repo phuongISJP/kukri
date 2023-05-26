@@ -34,7 +34,7 @@
                         <mat-error *ngIf="searchForm.get('publisherId').hasError('numericalInvalid')">
                             {{'Not valid numbers' | translate}}</mat-error>
                         <mat-error *ngIf="searchForm.get('publisherId').hasError('maxLines')">
-                            {{"You can't input more than 100 IDs" | translate}}</mat-error>
+                            {{"Maximum 100 IDs" | translate}}</mat-error>
                     </div>
                     <label class="col-md-1 control-label">{{"Campaign IDs" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -45,7 +45,7 @@
                             {{'Not valid numbers' | translate}}
                         </mat-error>
                         <mat-error *ngIf="searchForm.get('campaignId').hasError('maxLines')">
-                            {{"You can't input more than 100 IDs" | translate}}</mat-error>
+                            {{"Maximum 100 IDs" | translate}}</mat-error>
                     </div>
                 </div>
                 <div class="row pt-3">
