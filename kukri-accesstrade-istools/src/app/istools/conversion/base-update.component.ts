@@ -1,35 +1,32 @@
-import { forkJoin } from "rxjs";
-import { env } from "../../../environments/environment";
+import {forkJoin, Observable} from "rxjs";
+import {env} from "../../../environments/environment";
 import * as moment from 'moment';
 import {
+    calculationType,
     campaignElementId,
-    dateMediumFormat,
-    hasCampaignChildren,
-    Permissions,
+    CampaignService, Checkbox,
+    ClosureTargetMonth,
     conversionPopupActionsButtonClass,
     conversionPopupActionsButtonName,
-    conversionPopupTitleOptions,
+    conversionPopupTitleOptions, conversionStatus, conversionStatusNames,
     conversionUpdateEmailParamNames,
     conversionUpdateFailParamNames,
-    defaultPopupActionsButtonName,
-    conversionPermissions
-} from '../../shared/constants';
-import {
-    CampaignService,
+    Country,
     CountryService,
+    dateMediumFormat,
+    DateRangePickerService,
+    defaultPopupActionsButtonName,
+    hasCampaignChildren,
+    Item,
+    LocalizationService,
     MomentService,
     MonthlyClosureService,
+    Permissions,
     PermissionService,
-    LocalizationService,
-    StaffAccountService
-} from '../../shared/services';
-import {
-    ClosureTargetMonth,
-    Country,
     PopupConfiguration,
-    Item
-} from '../../shared/models';
-import { Observable } from "rxjs";
+    StaffAccountService,
+    statuses,
+} from '../../shared';
 
 export class BaseUpdateComponent {
     campaignElementId: string = campaignElementId;
@@ -49,6 +46,13 @@ export class BaseUpdateComponent {
     selectedCampaignNames: Item[] = [];
     invoiceCount: number = 0;
     files: File[] = [];
+    page: number = 1;
+    pageSize: number = 10;
+    totalItems: number = 1110;
+    firstText: string = 'First';
+    lastText: string = 'Last';
+    fromItem: number = 1;
+    toItem: number = 10;
 
     conditions: any = {};
     isLoading: boolean;
@@ -67,22 +71,62 @@ export class BaseUpdateComponent {
     emailCheckPopupConfiguration = new PopupConfiguration();
     confirmPopupConfiguration = new PopupConfiguration();
     failPopupConfiguration = new PopupConfiguration();
-    successPopupConfiguration = new PopupConfiguration();   
-    
+    successPopupConfiguration = new PopupConfiguration();
+
     staffEmailUrl: string;
     localizationUpdateEmailMessage: string;
     localizationUpdateFailMessage: string;
     updateFailMessage: string;
     hasPermission: boolean;
+    noPermissionMessage: 'You do not have permission to perform this action.'
     errorMessage: string;
+    dateRangePicker: any;
 
-    constructor( protected campaignService: CampaignService,
-        protected countryService: CountryService,
-        protected momentService: MomentService,
-        protected monthlyClosureService: MonthlyClosureService,
-        protected permissionService: PermissionService,
-        protected localizationService: LocalizationService,
-        protected staffAccountService: StaffAccountService) {
+    conversionStatuses: any[] = [
+        {
+            value: conversionStatus.pending,
+            name: this.localizationService.localize(conversionStatusNames.PENDING)
+        },
+        {
+            value: conversionStatus.approved,
+            name: this.localizationService.localize(conversionStatusNames.APPROVED)
+        },
+    ];
+
+    statuses: any[] = [
+        {
+            value: statuses.ACTIVE,
+            name: this.localizationService.localize(statuses.ACTIVE_LABEL)
+        },
+        {
+            value: statuses.DEACTIVE,
+            name: this.localizationService.localize(statuses.DEACTIVE_LABEL)
+        }
+    ];
+    calculationTypes: any[] = [
+        {
+            value: calculationType.NUMBER_OF_CONVERSIONS,
+            name: this.localizationService.localize(calculationType.NUMBER_OF_CONVERSIONS_LABEL)
+        },
+        {
+            value: calculationType.TOTAL_COMMISSION,
+            name: this.localizationService.localize(calculationType.TOTAL_COMMISSION_LABEL)
+        },
+        {
+            value: calculationType.PUBLISHER_COMMISSION,
+            name: this.localizationService.localize(calculationType.PUBLISHER_COMMISSION_LABEL)
+        },
+    ];
+
+    constructor(protected campaignService: CampaignService,
+                protected countryService: CountryService,
+                protected momentService: MomentService,
+                protected monthlyClosureService: MonthlyClosureService,
+                protected permissionService: PermissionService,
+                protected localizationService: LocalizationService,
+                protected staffAccountService: StaffAccountService,
+                protected dateRangePickerService: DateRangePickerService,
+    ) {
     }
 
     init(): void {
@@ -90,9 +134,9 @@ export class BaseUpdateComponent {
         const countriesIndex: number = 0;
         const countryCodeIndex: number = 1;
         const loadClosingMonthIndex: number = 2;
-        forkJoin( [this.countryService.getActiveCountries(), this.countryService.getStaffCountryCode(), this.monthlyClosureService.getClosedMonths()] )
+        forkJoin([this.countryService.getActiveCountries(), this.countryService.getStaffCountryCode(), this.monthlyClosureService.getClosedMonths()])
             .subscribe(
-                ( responseData: any[] ) => {
+                (responseData: any[]) => {
                     this.countries = responseData[countriesIndex];
                     this.selectedCountryCode = responseData[countryCodeIndex];
                     this.closedMonths = responseData[loadClosingMonthIndex];
@@ -108,15 +152,15 @@ export class BaseUpdateComponent {
     }
 
     hasMassActionApproveCsvShowPermission() {
-       this.permissionService.hasPermission( Permissions.confirmedDateUpdateCsv ).subscribe((hasPermission) =>{
+        this.permissionService.hasPermission(Permissions.confirmedDateUpdateCsv).subscribe((hasPermission) => {
             this.hasPermissionOfActionApproveCsv = hasPermission;
         });
     }
 
     setLastDayOfClosedMonth(): void {
         this.monthlyClosureService.getClosedMonths().subscribe(
-            ( closedMonth: ClosureTargetMonth[] ) => {
-                this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate( closedMonth[0].targetMonth );
+            (closedMonth: ClosureTargetMonth[]) => {
+                this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate(closedMonth[0].targetMonth);
             },
             error => {
                 this.isFailed = true;
@@ -124,28 +168,28 @@ export class BaseUpdateComponent {
     }
 
     setLastDayOfClosedMonthBySelectedCountry(): void {
-        const closedTargetMonth = this.closedMonths.filter( entry => entry.countryCode
-            === this.selectedCountryCode );
-        this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate( closedTargetMonth[0].targetMonth );
+        const closedTargetMonth = this.closedMonths.filter(entry => entry.countryCode
+            === this.selectedCountryCode);
+        this.lastDayOfClosedTargetMonth = this.momentService.getEndDateOfMonthByGivenDate(closedTargetMonth[0].targetMonth);
     }
 
     loadCampaigns(): void {
         this.isCampaignLoading = true;
-        this.campaignService.getCampaigns( '', this.selectedCountryCode )
-            .subscribe( campaigns => {
-                this.campaignsForSelector = campaigns;
-                this.isCampaignLoading = false;
-            },
-            error => {
+        this.campaignService.getCampaigns('', this.selectedCountryCode)
+            .subscribe(campaigns => {
+                    this.campaignsForSelector = campaigns;
+                    this.isCampaignLoading = false;
+                },
+                error => {
                     this.isFailed = true;
                     this.isCampaignLoading = false;
-            });
+                });
     }
 
-    onCampaignChanged( selectedCampaign: Item ): void {
-        if ( selectedCampaign ) {
+    onCampaignChanged(selectedCampaign: Item): void {
+        if (selectedCampaign) {
             this.selectedCampaign = selectedCampaign;
-            this.conditions.selectedCampaignId = Number( selectedCampaign.value );
+            this.conditions.selectedCampaignId = Number(selectedCampaign.value);
             this.conditions.selectedCampaignName = selectedCampaign.name;
         } else {
             this.selectedCampaign = null;
@@ -177,7 +221,7 @@ export class BaseUpdateComponent {
         }
     }
 
-    setFailPopupConfiguration( error: any ) {
+    setFailPopupConfiguration(error: any) {
         this.failPopupConfiguration.title = conversionPopupTitleOptions.requestFailedTitle;
         this.failPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.failPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
@@ -186,22 +230,22 @@ export class BaseUpdateComponent {
         const message: { [key: string]: string } = {};
         message[conversionUpdateFailParamNames.errorCode] = error.status;
         message[conversionUpdateFailParamNames.errorMessage] = error.error.errorMessage;
-        return this.localizationService.localizeWithParameters( this.localizationUpdateFailMessage, message ).subscribe(
-            ( localizedString: string ) => {
+        return this.localizationService.localizeWithParameters(this.localizationUpdateFailMessage, message).subscribe(
+            (localizedString: string) => {
                 this.isShowFailPopup = true;
                 this.failPopupConfiguration.message = localizedString;
             }
         );
     }
 
-    setConfirmPopupConfiguration( message: Observable<string> ) {
+    setConfirmPopupConfiguration(message: Observable<string>) {
         this.confirmPopupConfiguration.title = conversionPopupTitleOptions.updateTitle;
         this.confirmPopupConfiguration.actionConfirmationButtonName = conversionPopupActionsButtonName.confirmation;
         this.confirmPopupConfiguration.actionCancellationButtonName = conversionPopupActionsButtonName.cancellation;
         this.confirmPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
         this.confirmPopupConfiguration.isActionConfirmationButtonLeft = false;
         message.subscribe(
-            ( localizedString: string ) => {
+            (localizedString: string) => {
                 this.isShowConfirmPopup = true;
                 this.confirmPopupConfiguration.message = localizedString;
             }
@@ -215,15 +259,15 @@ export class BaseUpdateComponent {
         this.emailCheckPopupConfiguration.isActionConfirmationButtonLeft = false;
         const message: { [key: string]: string } = {};
         message[conversionUpdateEmailParamNames.updateStaffEmailUrl] = env.istoolsUrl + this.staffEmailUrl;
-        return this.localizationService.localizeWithParameters( this.localizationUpdateEmailMessage, message ).subscribe(
-            ( localizedString: string ) => {
+        return this.localizationService.localizeWithParameters(this.localizationUpdateEmailMessage, message).subscribe(
+            (localizedString: string) => {
                 this.isShowEmailCheckPopup = true;
                 this.emailCheckPopupConfiguration.message = localizedString;
             }
         );
     }
 
-    setSuccessPopupConfiguration( updateSuccessMessage: string ) {
+    setSuccessPopupConfiguration(updateSuccessMessage: string) {
         this.successPopupConfiguration.title = conversionPopupTitleOptions.requestAcceptedTitle;
         this.successPopupConfiguration.actionConfirmationButtonName = defaultPopupActionsButtonName.confirmation;
         this.successPopupConfiguration.actionConfirmationButtonClass = conversionPopupActionsButtonClass.xsW30;
@@ -232,26 +276,26 @@ export class BaseUpdateComponent {
         this.isShowSuccessPopup = true;
     }
 
-    confirmUpdateProcessBase<T>( isConfirmed: boolean, updateObservable: Observable<T>, failPopupConfigurationDoNext ) {
-        if ( isConfirmed ) {
+    confirmUpdateProcessBase<T>(isConfirmed: boolean, updateObservable: Observable<T>, failPopupConfigurationDoNext) {
+        if (isConfirmed) {
             this.isShowConfirmPopup = false;
             updateObservable.subscribe(
                 success => {
                     failPopupConfigurationDoNext();
                 },
-                ( error: Response ) => {
+                (error: Response) => {
                     this.isFailed = true;
-                    this.setFailPopupConfiguration( error );
+                    this.setFailPopupConfiguration(error);
                 });
         } else {
             this.isShowConfirmPopup = false;
         }
     }
 
-    updateBase( setConfirmPopupConfigurationDoNext ) {
+    updateBase(setConfirmPopupConfigurationDoNext) {
         this.staffAccountService.getEmail().subscribe(
-            ( email: string ) => {
-                if ( email ) {
+            (email: string) => {
+                if (email) {
                     this.email = email;
                     setConfirmPopupConfigurationDoNext();
                 } else {
@@ -264,21 +308,31 @@ export class BaseUpdateComponent {
     }
 
     formatIds(): void {
-        this.conditions.ids = this.conditions.ids.split( "\n" ).map(id => id.trim()).filter(id => id).join("\n");
+        this.conditions.ids = this.conditions.ids.split("\n").map(id => id.trim()).filter(id => id).join("\n");
     }
 
-    convertToLongDateFormat( date: string ): string {
-        return this.momentService.formatDate( moment( date, moment.defaultFormat ), this.momentService.longDateFormat );
+    convertToLongDateFormat(date: string): string {
+        return this.momentService.formatDate(moment(date, moment.defaultFormat), this.momentService.longDateFormat);
     }
-    formatBytes(bytes : number, decimals = 2): string {
+
+    formatBytes(bytes: number, decimals = 2): string {
         if (bytes === 0) return '0 Bytes';
-    
+
         const k = 1024;
         const dm = decimals < 0 ? 0 : decimals;
         const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB'];
-    
+
         const i = Math.floor(Math.log(bytes) / Math.log(k));
-    
+
         return parseFloat((bytes / Math.pow(k, i)).toFixed(dm)) + ' ' + sizes[i];
+    }
+
+    initDateRangePicker(fromDate: string, toDate: string, dailyReportMaxDays: number): void {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions(fromDate, toDate, dailyReportMaxDays);
+    }
+
+    onDateRangeSelected(momentRange: any): void {
+        this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
+        this.conditions.toDate = this.momentService.formatDate(momentRange.end);
     }
 }

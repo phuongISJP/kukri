@@ -74,7 +74,7 @@ export class MassApprovalComponent extends BaseUpdateComponent {
         private massApprovalService: MassApprovalService,
         protected localizationService: LocalizationService,
         protected dateRangePickerService: DateRangePickerService
-    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService ); }
+    ) { super( campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService ); }
 
     ngOnInit(): void {
         if ( this.isCountrySelectionEnabled ) {

@@ -1,0 +1,164 @@
+<section id="add-setting-rank">
+    <div class="table-responsive">
+        <div class="dialog-header">
+            <h4>{{'Create New Conversion Rank' | translate}}</h4>
+        </div>
+        <div class="pd0">
+            <hr class="mb0 mt0">
+            <form class="form-horizontal ng-pristine ng-valid pd10" [formGroup]="createForm"
+                  (ngSubmit)="handleCreate()">
+                <div class="form-fields">
+                    <div class="row">
+                        <label class="col-md-2 control-label required">{{"Conversion Date" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                            <input daterangepicker name="dateRangePicker"
+                                   class="form-control"
+                                   [options]="dateRangePicker.options"
+                                   (selected)="onDateRangeSelected($event)"/>
+                        </div>
+                        <label class="col-md-2 control-label required">{{"Calculation Type" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                            <mat-select formControlName="calculationType" class="form-control">
+                                <mat-option *ngFor="let type of calculationTypes" [value]="type.value">
+                                    {{type.name | translate}}
+                                </mat-option>
+                            </mat-select>
+                            <mat-error *ngIf="createForm.get('calculationType').hasError('required')">
+                                {{'Calculation Type is required' | translate}}</mat-error>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-md-2 control-label required">{{"Campaign ID" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                                            <textarea multilineNumberValidator formControlName="campaignId"
+                                                      [placeholder]="'Campaign ID' | translate"
+                                                      class="form-control resize-v overflow-auto"></textarea>
+                            <mat-error *ngIf="createForm.get('campaignId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}
+                            </mat-error>
+                            <mat-error *ngIf="createForm.get('campaignId').hasError('required')">
+                                {{'Campaign ID is required' | translate}}</mat-error>
+                        </div>
+                        <label class="col-md-2 control-label">{{"Result ID" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                            <textarea multilineNumberValidator formControlName="resultId"
+                                      [placeholder]="'Result ID' | translate"
+                                      class="form-control resize-v overflow-auto"></textarea>
+                            <mat-error *ngIf="createForm.get('resultId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}</mat-error>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-md-2 control-label">{{"Target Publisher ID" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                        <textarea multilineNumberValidator formControlName="targetPublisherId"
+                                  [placeholder]="'Target Publisher ID' | translate"
+                                  class="form-control resize-v overflow-auto"></textarea>
+                            <mat-error *ngIf="createForm.get('targetPublisherId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}</mat-error>
+                        </div>
+                        <label class="col-md-2 control-label">{{"Category ID" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                            <input formControlName="categoryId"
+                                   [placeholder]="'Category ID' | translate"
+                                   class="form-control resize-v overflow-auto"/>
+                            <mat-error *ngIf="createForm.get('categoryId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}</mat-error>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-md-2 control-label">{{"Exclude Publisher ID" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                        <textarea multilineNumberValidator formControlName="excludePublisherId"
+                                  [placeholder]="'Exclude Publisher ID' | translate"
+                                  class="form-control resize-v overflow-auto"></textarea>
+                            <mat-error *ngIf="createForm.get('excludePublisherId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}</mat-error>
+                        </div>
+                        <label class="col-md-2 control-label">{{"Customer Type" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                            <input formControlName="customerType"
+                                   [placeholder]="'Customer Type' | translate"
+                                   class="form-control resize-v overflow-auto"/>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <label class="col-md-2 control-label">{{"Product ID" | translate}}</label>
+                        <div class="col-md-4 ng-valid ng-dirty ng-valid-parse">
+                            <input formControlName="productId"
+                                   [placeholder]="'Product ID' | translate"
+                                   class="form-control resize-v overflow-auto"/>
+                            <mat-error *ngIf="createForm.get('productId').hasError('numericalInvalid')">
+                                {{'Not valid numbers' | translate}}</mat-error>
+                        </div>
+                        <label class="col-md-2 control-label">{{"Conversion Status" | translate}}</label>
+                        <div class="col-md-4 mt5">
+                            <mat-checkbox class="mr10" *ngFor="let status of conversionStatuses" [value]="status.value"
+                                          (change)="selectConversionStatus($event, status.value)"
+                            >
+                                {{status.name | translate}}
+                            </mat-checkbox>
+                        </div>
+                    </div>
+                    <table style="width: 100%; margin-top: 15px; margin-bottom: 15px">
+                        <thead>
+                        <ng-container>
+                            <tr class="top-border-grey">
+                                <th *ngFor="let header of displayColumns"
+                                    style="padding: 10px">{{ header }}</th>
+                            </tr>
+                        </ng-container>
+                        </thead>
+                        <tbody formArrayName="settingLevels">
+                        <ng-container *ngFor="let control of settingLevels.controls; let i = index">
+                            <tr [formGroupName]="i">
+                                <ng-container *ngFor="let field of formControlNames">
+                                    <td *ngIf="i < maxSettingItems" class="rank">
+                                        <input numberValidator formControlName="{{field}}"
+                                               (input)="onInputChange($event, i)"
+                                               class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
+                                            {{'Not valid numbers' | translate}}</mat-error>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('required')">
+                                            {{'This field is required' | translate}}</mat-error>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('min')">
+                                            {{'Min value is 5' | translate}}</mat-error>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('duplicateRank')" >
+                                            {{'Can not duplicate with other rank' | translate}}
+                                        </mat-error>
+                                    </td>
+                                </ng-container>
+                                <td class="text-right">
+                                    <button [disabled]="isDuplicateRank"
+                                            *ngIf="i >= settingLevels.controls.length - 1 && i < maxSettingItems "
+                                            type="button"
+                                            class="btn btn-default fa fa-plus cursor-pointer pd10 pl20 pr20 mr5"
+                                            (click)="addControl(i)"></button>
+                                    <button style="font-size: 18px; font-weight: lighter" type="button"
+                                            class="btn btn-default fa fa-trash cursor-pointer text-danger"
+                                            *ngIf="settingLevels.controls.length > 1"
+                                            (click)="removeControl(i)"></button>
+                                </td>
+                            </tr>
+                            <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('lessThanGreaterThanEqual')" >
+                                {{'Less Than value must be greater than Greater Than Equal' | translate}}</mat-error>
+                        </ng-container>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row actions-btn">
+                    <div class="control-label">
+                        <button class="btn btn-danger" type="button" (click)="handleCancel()">
+                            {{"Cancel" | translate}}</button>
+                    </div>
+                    <div class="control-label">
+                        <button class="btn btn-success" type="submit" [disabled]="createForm.invalid || !createForm.dirty">
+                            {{"Create" | translate}}</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
+          [isVisible]="isShowConfirmPopup"></at-popup>
