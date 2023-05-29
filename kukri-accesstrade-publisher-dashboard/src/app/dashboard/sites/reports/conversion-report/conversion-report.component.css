@@ -175,4 +175,12 @@ td[colspan="8"] {
     :host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
         max-width: 250px;
     }
+
+    :host >>> .ng-select .ng-arrow-wrapper {
+        right: 5px;
+    }
+
+    .m-xs-5 {
+        margin: 5px;
+    }
 }
