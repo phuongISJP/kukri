@@ -157,3 +157,22 @@ td[colspan="8"] {
     width: 100%;
     display: inline-block;
 }
+
+:host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    width: 100%;
+    display: inline-block;
+    max-width: 190px;
+}
+
+@media screen and (max-width: 768px) {
+    .search-area {
+        flex-direction: column-reverse;
+    }
+
+    :host >>> .ng-select.ng-select-multiple .ng-select-container .ng-value-container .ng-value .ng-value-label {
+        max-width: 250px;
+    }
+}
