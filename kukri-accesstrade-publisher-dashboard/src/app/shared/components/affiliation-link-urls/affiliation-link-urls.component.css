@@ -24,12 +24,6 @@
     overflow: hidden;
 }
 
-.link-header {
-    text-align: left;
-    font-weight: bold;
-    font-size: 14px;
-}
-
 .pd6 {
    padding: 6px;
 }
@@ -63,6 +57,10 @@ code {
 
 code:focus {
     animation: select 100ms step-end forwards;
+    color: #0b74c7;
+    outline: none;
+    font-weight: 400;
+    font-size: 14px;
 }
 
 .center-block {
@@ -77,6 +75,49 @@ code:focus {
     display: block;
     overflow: auto;
     max-height: 500px;
+}
+
+.link-container {
+    position: relative;
+    padding: 8px;
+    border: 1px solid #E0E0E0;
+    text-align: left;
+    left: 8px;
+    border-radius: 2px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.link-container .link {
+    white-space: nowrap !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 14px;
+    font-weight: 400;
+    font-family: 'Roboto', serif;
+    background-color: transparent;
+    color: #3F51B5;
+}
+
+.link-container .sub-id-toggle {
+    border-left: 1px solid #E0E0E0;
+    padding-left: 8px;
+    white-space: nowrap;
+    color: #F29339;
+    font-weight: 400;
+}
+
+.link-container .sub-id-toggle:hover {
+    cursor: pointer;
+    color: #F29339;
+}
+
+.text-500 {
+    font-weight: 500;
+    font-family: 'Roboto', serif;
+    font-style: normal;
+    font-size: 14px;
+    line-height: 20px;
 }
 
 @keyframes select {to { -webkit-user-select:text;

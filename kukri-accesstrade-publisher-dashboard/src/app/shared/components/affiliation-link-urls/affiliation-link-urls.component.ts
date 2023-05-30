@@ -31,6 +31,7 @@ export class AffiliationLinkUrlsComponent {
     alertCopiedFailedSwitch: boolean;
     alertCopiedSuccessSwitch: boolean;
     isVisibleAffiliationLinkUrls: boolean = false;
+    toggleSubIdsVisibleText: string = 'Show Sub ID';
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) {
     }
@@ -68,6 +69,10 @@ export class AffiliationLinkUrlsComponent {
                 console.log( 'Error occurs while sharing in: ' + error );
             });
         }
+    }
+
+    toggleSubIdsVisible(item: any) {
+        console.log(item);
     }
 }
 
