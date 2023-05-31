@@ -105,11 +105,11 @@ describe( 'DetailsTabComponent Test', () => {
 
         // then
         expect( underTest.targetDevices.length ).toEqual( 5 );
-        assertValues( underTest.targetDevices[0], 'Android', approved );
-        assertValues( underTest.targetDevices[1], 'iPhone', approved );
-        assertValues( underTest.targetDevices[2], 'PC', rejected );
-        assertValues( underTest.targetDevices[3], 'Android Tablet', rejected );
-        assertValues( underTest.targetDevices[4], 'iPad', rejected );
+        assertValues( underTest.targetDevices[0], 'PC', rejected );
+        assertValues( underTest.targetDevices[1], 'Android Tablet', rejected );
+        assertValues( underTest.targetDevices[2], 'iPad', rejected );
+        assertValues( underTest.targetDevices[3], 'Android', approved );
+        assertValues( underTest.targetDevices[4], 'iPhone', approved );
     });
 
     it( 'Method setCategories SHOULD should set correct values WHEN campaign has 1 main category', () => {

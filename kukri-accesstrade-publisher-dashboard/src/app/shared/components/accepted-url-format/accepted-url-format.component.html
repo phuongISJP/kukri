@@ -27,7 +27,7 @@
                 (onClip)="onCopy($event, landingUrl.displayValue)"></i>
             </div>
           </div>
-          <ng-template [ngIf]="invalidLandingUrls?.length > 0">
+          <ng-template [ngIf]="!isDomainRule && invalidLandingUrls?.length > 0">
             <h4>{{"Landing URL is not in accepted URL formats" | translate}}</h4>
             <div *ngFor="let invalidLandingUrl of invalidLandingUrls " class="row form-group">
               <div class="col-md-11 col-xs-11">

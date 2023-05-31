@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from "@angular/router";
 import { BaseOnboardingEmailComponent } from "../base-onboarding-email.component";
 import {
@@ -9,6 +9,7 @@ import {
     maxBodyLength as MAX_BODY_LENGTH,
     maxSubjectLength as MAX_SUBJECT_LENGTH,
     parentSpecificEditorClassNames,
+    Permissions
 } from "../../../shared/constants";
 import {
     CountryService,
@@ -17,7 +18,7 @@ import {
     PermissionService
 } from "../../../shared/services";
 import { EmailTemplateError, PopupConfiguration } from "../../../shared/models";
-import { forkJoin } from "rxjs";
+import { Observable, forkJoin } from "rxjs";
 import { SanitizeHtmlPipe } from "../../../shared/pipes";
 
 @Component( {
@@ -25,7 +26,6 @@ import { SanitizeHtmlPipe } from "../../../shared/pipes";
 } )
 
 export class EditComponent extends BaseOnboardingEmailComponent {
-
     maxSubjectLength: number = MAX_SUBJECT_LENGTH;
     maxBodyLength: number = MAX_BODY_LENGTH;
     emailTemplateError: any = EmailTemplateError;
@@ -41,6 +41,7 @@ export class EditComponent extends BaseOnboardingEmailComponent {
                  protected sanitizeHtmlPipe: SanitizeHtmlPipe,
                  private externalFileReaderService: ExternalFileReaderService ) {
         super( countryService, emailTemplateService, permissionService, router, route, sanitizeHtmlPipe );
+        super.isDetailsPage = false;
         this.initializeFormatChangePopupConfiguration();
     }
 

@@ -23,8 +23,8 @@
             <form role="form" class="form-horizontal ng-pristine ng-valid">
                 <div class="search-area">
                     <div>
-                        <button class="btn w100-xs download-all mg10" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
-                        <button class="btn btn-success w100-xs mg10" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
+                        <button class="btn w100-xs download-all mg10 m-xs-5" type="button" (click)="downloadReport()">{{"Download" | translate}}</button>
+                        <button class="btn btn-success w100-xs mg10 m-xs-5" type="button" (click)="showReport()">{{"Show Report" | translate}}</button>
                     </div>
                     <div class="row search-option">
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
@@ -34,7 +34,16 @@
                             <input daterangepicker name="dateRangePicker" class="form-control" [options]="dateRangePicker.options" [ngModel]="dateRangePicker.range" (selected)="onDateRangeSelected($event)" (blur)="refreshPickerRangeValue()" readonly="readonly" />
                         </div>
                         <div class="col-md-3 ng-valid ng-dirty ng-valid-parse campaign-option">
-                            <multi-selector name="campaignName" [selectedItemGroup]="selectedCampaigns.slice()" [itemGroups]="campaignsForSelector" [maxItemNumber]="campaignsForSelector.length" (onItemChanged)="onCampaignNameChanged($event)" [placeHolder]="campaignPlaceHolder | translate"></multi-selector>
+                            <ng-select
+                                    name="campaignName"
+                                    (change)="onCampaignNameChanged($event)"
+                                    [multiple]="true"
+                                    [placeholder]="campaignPlaceHolder | translate"
+                                    [clearable]="false"
+                                    class="multi-select-campaign"
+                            >
+                                <ng-option *ngFor="let campaign of campaignsForSelector" [value]="campaign">{{campaign.name}}</ng-option>
+                            </ng-select>
                         </div>
                         <div *ngIf="conditions.selectedPeriodBase != periodBase.paidDate" class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                             <single-selector name="status" [selectedItem]="selectedConversionStatus" [itemGroups]="conversionStatuses" (onItemChanged)="onStatusChanged($event)"></single-selector>

@@ -242,7 +242,6 @@ describe('CampaignDetailsComponent', () => {
             underTest.findCampaignDetails();
 
             // then
-            console.log(underTest.campaign);
             expect( underTest.campaign.displayDescription ).toEqual( expected );
         });
 
@@ -271,7 +270,6 @@ describe('CampaignDetailsComponent', () => {
             underTest.findCampaignDetails();
 
             // then
-            console.log(underTest.campaign);
             expect( underTest.campaign.displayDescription ).toEqual( 'TODO_EN' );
         });
 

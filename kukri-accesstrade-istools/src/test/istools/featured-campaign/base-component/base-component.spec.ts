@@ -174,6 +174,8 @@ describe( 'BaseComponent Test', () => {
     it( 'Method ngOnInit SHOULD call handleError method WHEN isAllCountryDataAccessPermitted method throws an exception', fakeAsync(() => {
         // given
         underTest.isLoading = true;
+        const urlParams: any = { 'countryCode': countryCode };
+        mockActivatedParameter.queryParams = of( urlParams );
         spyOn( mockPermissionService, 'isAllCountryDataAccessPermitted' ).and.returnValue( throwError( errorResponse ) );
         spyOn( mockCountryService, 'getStaffCountryCode' ).and.returnValue( of(countryCode) );
         spyOn( mockCountryService, 'getActiveCountries' ).and.returnValue( [] );
