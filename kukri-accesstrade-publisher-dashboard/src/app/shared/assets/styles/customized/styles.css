@@ -1249,3 +1249,12 @@ p .pr5 {
 .daterangepicker .drp-calendar {
     max-width: 350px;
 }
+
+.required::after {
+     content: "*";
+     position: relative;
+     font-size: inherit;
+     color: var(--at-error);
+     padding-left: 0.25rem;
+     font-weight: bold;
+}

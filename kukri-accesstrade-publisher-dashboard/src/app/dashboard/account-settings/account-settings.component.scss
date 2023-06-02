@@ -2,6 +2,10 @@
   background: var(--white);
 }
 
+.panel-heading::-webkit-scrollbar {
+  display: none;
+}
+
 .panel-heading[name="account-setting"] {
   padding-bottom: 0;
 
