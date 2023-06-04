@@ -1,24 +1,21 @@
-import { ComponentFactoryResolver, ViewContainerRef } from '@angular/core';
-import { TestBed, inject } from '@angular/core/testing';
+import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import { CampaignsDetailsComponent } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
-import { tutorialStep } from 'src/app/shared/constants';
 import {
-    Campaign,
-    ItemGroup,
-    ShowCreative,
-    QuickLink
-} from 'src/app/shared/models';
+    CampaignsDetailsComponent
+} from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
+import { creativeType, localStorageName } from 'src/app/shared/constants';
+import { Campaign, ItemGroup, QuickLink, ShowCreative } from 'src/app/shared/models';
 import {
     CampaignService,
-    CreativeService,
     CountryService,
+    CreativeService,
     LocalStorageService,
     PublisherAccountService,
     SiteService
 } from 'src/app/shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { Observable, throwError, Subject } from 'rxjs';
+import { Observable } from 'rxjs';
+import quickLink = creativeType.quickLink;
 
 class MockCampaignService {
     getCampaignDetails() {
@@ -55,6 +52,8 @@ class MockCountryService {
 }
 
 class MockLocalStorageService {
+    setItem( key: string, value: string ) {
+    }
     getStringItem( key: string ): string | null {
         return null;
     }
@@ -925,5 +924,73 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         // then
         expect(expected).toEqual(actual);
+    });
+
+    it('Method toggle SHOULD toggle isShowSubIds and update resultUrl WHEN subIds is not null', () => {
+        // given
+        const affiliateLink = 'https://test.com?subIds=1';
+        underTest.quickLink = new QuickLink(affiliateLink);
+        underTest.isShowSubIds = false;
+        underTest.subIds = 'subIds=1';
+        underTest.quickLink.affiliateLink = affiliateLink;
+        underTest.urlWithoutSubIds = 'https://test.com';
+        underTest.urlsShowing = [];
+
+        spyOn(mockLocalStorageService, 'setItem');
+        const expectedUrlsShowing = [affiliateLink];
+        const expectedResultUrl = affiliateLink;
+        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+
+        // when
+        underTest.toggle();
+
+        // then
+        expect(underTest.isShowSubIds).toBe(true);
+        expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(expectedUrlsShowing));
+        expect(underTest.resultUrl).toBe(expectedResultUrl);
+        expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
+    });
+
+    it('Method toggle SHOULD update resultUrl when subIds is null', () => {
+        // given
+        underTest.isShowSubIds = false;
+        underTest.subIds = null;
+        underTest.urlWithoutSubIds = 'https://test.com';
+        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+
+        // when
+        underTest.toggle();
+
+        // then
+        expect(underTest.resultUrl).toBe('https://test.com');
+        expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
+    });
+
+    it('Method prepareAffiliateLink SHOULD prepare affiliate link correctly WHEN called', () => {
+        // given
+        const quickLinkUrl = 'https://test.com?subIds=1';
+        const urlWithoutSubIds = 'https://test.com';
+        underTest.quickLinkUrl = quickLinkUrl;
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify([quickLinkUrl]));
+
+        const expectedSubIds = 'subIds=1';
+        const expectedUrlWithoutSubIds = urlWithoutSubIds;
+        const expectedUrlsShowing = [quickLinkUrl];
+        const expectedIsShowSubIds = true;
+        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+        const expectedResultUrl = quickLinkUrl;
+
+        // when
+        underTest.prepareAffiliateLink();
+
+        // then
+        expect(underTest.subIds).toBe(expectedSubIds);
+        expect(underTest.urlWithoutSubIds).toBe(expectedUrlWithoutSubIds);
+        expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
+        expect(underTest.isShowSubIds).toBe(expectedIsShowSubIds);
+        expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
+        expect(underTest.resultUrl).toBe(expectedResultUrl);
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('urlsShowing');
     });
 } );

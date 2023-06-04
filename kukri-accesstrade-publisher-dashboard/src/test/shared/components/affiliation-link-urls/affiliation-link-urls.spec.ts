@@ -1,8 +1,6 @@
-import {
-    AffiliationLinkUrlsComponent,
-} from "../../../../app";
+import { AffiliationLinkUrlsComponent, } from '../../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { inject, TestBed } from "@angular/core/testing";
+import { inject, TestBed } from '@angular/core/testing';
 
 class MockNgNavigatorShareService {
     canShare(): boolean { return false };
@@ -11,10 +9,10 @@ class MockNgNavigatorShareService {
     }
 };
 
-describe( "AffiliationLinkUrlsComponent Test", () => {
+describe( 'AffiliationLinkUrlsComponent Test', () => {
 
     let underTest: AffiliationLinkUrlsComponent;
-    let mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
+    const mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -31,31 +29,29 @@ describe( "AffiliationLinkUrlsComponent Test", () => {
                 ngNavigatorShareService );
         }) );
 
-    it( "Method onCopy SHOULD call correct method WHEN copied successfully", () => {
+    it( 'Method onCopy SHOULD call correct method WHEN copied successfully', () => {
         // given
-        const isCopied = true;
-        const copiedLink = 'copiedLink';
-        spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
+        const mockEvent = { isCopied: true, affiliateLink: 'copiedLink' };
         spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
+        spyOn( underTest, 'showCopiedSuccessAlert' ).and.callThrough();
 
         // when
-        underTest.onCopy( isCopied, copiedLink );
+        underTest.onCopy( mockEvent );
 
         // then
-        expect( underTest.copiedLink ).toBe( copiedLink );
-        expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
+        expect( underTest.copiedLink ).toEqual( mockEvent.affiliateLink );
         expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
+        expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
     });
 
-    it( "Method onCopy SHOULD call correct method WHEN not copied successfully", () => {
+    it( 'Method onCopy SHOULD call correct method WHEN not copied successfully', () => {
         // given
-        const isCopied = false;
-        const copiedLink = 'copiedLink';
+        const mockEvent = { isCopied : false, affiliateLink: 'copiedLink'};
         spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
         spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
 
         // when
-        underTest.onCopy( isCopied, copiedLink );
+        underTest.onCopy( mockEvent );
 
         // then
         expect( underTest.copiedLink ).toBeUndefined();
@@ -78,5 +74,4 @@ describe( "AffiliationLinkUrlsComponent Test", () => {
             files: []
         } );
     } );
-
 });

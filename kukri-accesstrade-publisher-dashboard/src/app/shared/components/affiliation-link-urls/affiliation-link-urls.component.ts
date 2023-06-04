@@ -1,8 +1,6 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { TextLink, QuickLink } from '../../models';
-
+import { QuickLink, TextLink } from '../../models';
 @Component( {
     selector: "at-affiliation-link-urls",
     templateUrl: "affiliation-link-urls.component.html",
@@ -31,14 +29,13 @@ export class AffiliationLinkUrlsComponent {
     alertCopiedFailedSwitch: boolean;
     alertCopiedSuccessSwitch: boolean;
     isVisibleAffiliationLinkUrls: boolean = false;
-    toggleSubIdsVisibleText: string = 'Show Sub ID';
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) {
     }
 
-    onCopy( isCopied: boolean, copiedLink: string ) {
-        if ( isCopied ) {
-            this.copiedLink = copiedLink;
+    onCopy( event: any ) {
+        if ( event.isCopied ) {
+            this.copiedLink = event.affiliateLink;
             this.showCopiedSuccessAlert();
         } else {
             this.showCopiedFailedAlert();
@@ -69,10 +66,6 @@ export class AffiliationLinkUrlsComponent {
                 console.log( 'Error occurs while sharing in: ' + error );
             });
         }
-    }
-
-    toggleSubIdsVisible(item: any) {
-        console.log(item);
     }
 }
 
