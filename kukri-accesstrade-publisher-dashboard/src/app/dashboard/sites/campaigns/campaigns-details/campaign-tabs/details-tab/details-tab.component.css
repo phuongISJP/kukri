@@ -148,11 +148,6 @@
     margin: 0px 0px;
 }
 
-.traffic-details-label {
-    width: 211px;
-    height: 20px;
-}
-
 .traffic-details-countries {
     width: 211px;
     height: 100px;
@@ -192,7 +187,7 @@ u {
 
 .countries-lable {
     overflow: hidden;
-    height: 120px;
+    height: 160px;
 }
 
 .font-bold {
@@ -243,6 +238,11 @@ u {
 .all-category-reawrd {
     overflow: hidden;
     height: 80px;
+}
+
+.all-traffic-details {
+    overflow: hidden;
+    height: 155px;
 }
 
 .expand {
@@ -311,5 +311,14 @@ u {
     }
     .smartphone-padding {
         padding: 0px;
+    }
+    .countries-lable {
+        height: 150px;
+    }
+    .all-traffic-details {
+        height: 250px;
+    }
+    .expand {
+        height: auto !important;
     }
 }

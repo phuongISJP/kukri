@@ -75,7 +75,6 @@ export class DetailsTabComponent {
 
     setValues() {
         this.localizeConversionWindow(this.campaign.conversionWindow);
-        this.setTrafficRestriction();
         this.campaign.displayDescription = this.getDisplayLanguageValue( this.campaign.description, this.campaign.englishDescription );
         this.validationTerm = this.getDisplayLanguageValue( this.campaign.validationTermLocal, this.campaign.validationTermEnglish );
         this.requiredAction = this.getDisplayLanguageValue( this.campaign.requiredActionLocal, this.campaign.requiredActionEnglish );
@@ -88,12 +87,6 @@ export class DetailsTabComponent {
         this.countCategoryRewards();
     }
 
-    setTrafficRestriction() {
-        const name = this.campaign.selfConversion === 'ALLOWED_ONCE' ? 'Self Conversion (only once)' : 'Self Conversion' ;
-        this.trafficRestrictions.push( new Item( name, this.campaign.selfConversion === 'NOT_ALLOWED' ? statusType.rejected : statusType.approved ) );
-        this.trafficRestrictions.push( new Item( 'Incentive Traffic', this.campaign.pointBack ? statusType.approved : statusType.rejected ) );
-    }
-
     setTargetDevices() {
         this.campaign.deviceTypes.forEach( deviceType => {
             this.targetDevices.forEach( targetDevice => {
@@ -102,6 +95,7 @@ export class DetailsTabComponent {
                 }
             })
         });
+        this.targetDevices.sort((a, b) => b.value.toString().localeCompare(a.value.toString()));
     }
 
     setCategories() {
