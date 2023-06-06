@@ -312,9 +312,12 @@ describe( 'Test DashboardComponent: ', () => {
         const expectedCoursesLink = `https://academy.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&redirect=courses`;
         const expectedinpageLink = `https://inpage.es/autologin.php?secret=${expectedAes256Secret}`;
         const expectedSuperPointPageLink = `https://superpoint.accesstrade.global/autologin.php?secret=${expectedAes256Secret}&country=sg`;
+        const expectedShopBonusPageLink = `https://shop-bonus.accesstrade.global/autologin.php?secret=${expectedAes256Secret}`;
         spyOn( mockPublisherAccountService, 'generateSingleSignOnKey' ).and.returnValue( Observable.of( expectedAes256Secret ) );
         spyOn( mockCountryService, 'getPublisherCountryCode' ).and.returnValue( Observable.of( 'SG' ) );
         spyOn( underTest, 'getSuperPointPageLink' ).and.returnValue( 'https://superpoint.accesstrade.global/autologin.php?secret=' );
+        spyOn( underTest, 'getShopBonusPageLink' ).and.returnValue( 'https://shop-bonus.accesstrade.global/autologin.php?secret=' );
+        spyOn( underTest, 'setShopBonusEnabled' ).and.stub();
 
         // when
         underTest.generateSuperLoginLinks();
@@ -323,6 +326,7 @@ describe( 'Test DashboardComponent: ', () => {
         expect( underTest.coursesLink ).toEqual( expectedCoursesLink );
         expect( underTest.inpageLink ).toEqual( expectedinpageLink );
         expect( underTest.superPointPageLink ).toEqual( expectedSuperPointPageLink );
+        expect( underTest.shopBonusPageLink ).toEqual( expectedShopBonusPageLink );
     });
 
     it( 'Method setReferralMenu SHOULD call setReferralMenuAndInvitationUrlStatus WHEN findReferralCampaignId return valid campaign ID', () => {
