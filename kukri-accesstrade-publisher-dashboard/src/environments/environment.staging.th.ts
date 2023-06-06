@@ -25,6 +25,6 @@ export module env {
     export const influencerDashboardUrl = "https://influencer-staging.accesstrade.global";
     export const shopBonusPageLink = "https://shop-bonus.accesstrade.in.th/autologin.php?secret="
     export const isShopBonusEnabled: any = {
-        th: false
+        th: true
     };
 }
