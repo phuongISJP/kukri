@@ -20,7 +20,6 @@ import {
 } from '../../../dashboard/sites/reports/date-based-report.component';
 import { EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
-import * as moment from 'moment';
 
 @Component( {
     selector: 'app-custom-creative-links',

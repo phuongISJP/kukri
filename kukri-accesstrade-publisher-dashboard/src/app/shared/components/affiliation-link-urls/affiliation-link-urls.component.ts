@@ -29,6 +29,7 @@ export class AffiliationLinkUrlsComponent {
     alertCopiedFailedSwitch: boolean;
     alertCopiedSuccessSwitch: boolean;
     isVisibleAffiliationLinkUrls: boolean = false;
+    notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
 
     constructor(private ngNavigatorShareService: NgNavigatorShareService) {
     }

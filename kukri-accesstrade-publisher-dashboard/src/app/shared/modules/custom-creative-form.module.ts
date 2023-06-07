@@ -1,6 +1,6 @@
 import { NgModule } from "@angular/core";
-import { CommonModule } from '@angular/common'
-import { FormsModule } from '@angular/forms'
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { MatTabsModule } from "@angular/material";
 import { TranslateModule } from "@ngx-translate/core";;
 import { CustomCreativeFormComponent } from "../components";
@@ -10,7 +10,8 @@ import { AlertModule } from "./alert.module";
 import { SingleAutocompleteModule } from "./single-autocomplete.module";
 import { BaseModule } from "./base.module";
 import { CustomFormsModule } from "ng2-validation";
-import { MultiSelectorModule } from "./multi-selector.module";
+import { YourCustomListModule } from "./your-custom-list.module";
+import { NgxLoadingModule } from "ngx-loading";
 
 @NgModule( {
     imports: [
@@ -24,6 +25,8 @@ import { MultiSelectorModule } from "./multi-selector.module";
         AcceptedUrlFormatModule,
         AlertModule,
         SingleAutocompleteModule,
+        YourCustomListModule,
+        NgxLoadingModule,
     ],
     declarations: [ CustomCreativeFormComponent ],
     exports: [ CustomCreativeFormComponent ],

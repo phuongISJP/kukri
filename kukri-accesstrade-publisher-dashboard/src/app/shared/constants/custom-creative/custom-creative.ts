@@ -3,3 +3,5 @@ export const LANDING_URLS_PLACEHOLDER_DEFAULT = 'https://doubleapaper.com/\nhttp
 export const EMPTY_CELL = '--';
 export const SHOW_SUB_ID = 'Show Sub ID';
 export const HIDE_SUB_ID = 'Hide Sub ID';
+
+export const CREATIVE_IDS_KEY = 'creativeIds';

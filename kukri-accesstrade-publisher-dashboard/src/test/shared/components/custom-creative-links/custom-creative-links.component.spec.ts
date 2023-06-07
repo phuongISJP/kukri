@@ -107,40 +107,40 @@ describe( "CustomCreativeLinksComponent Test", () => {
             ]
         } );
     } );
-    
+
     beforeEach(
         inject( [CreativeService, GoogleChartsService, LocalizationService, SiteService, TranslateService, DatePipe, CampaignService, DateRangePickerService, MomentService, ReportService, FileService, CountryService, PublisherAccountService],
-        ( creativeService: CreativeService,
-            googleChartsService: GoogleChartsService,
-            localizationService: LocalizationService,
-            siteService: SiteService,
-            translateService: TranslateService,
-            datePipe: DatePipe,
-            campaignService: CampaignService,
-            dateRangePickerService: DateRangePickerService,
-            momentService: MomentService,
-            reportService: ReportService,
-            fileService: FileService,
-            countryService: CountryService,
-            publisherAccountService: PublisherAccountService ) => {
-            underTest = new CustomCreativeLinksComponent(
-                creativeService,
-                googleChartsService,
-                localizationService,
-                siteService,
-                translateService,
-                datePipe,
-                campaignService,
-                dateRangePickerService,
-                momentService,
-                reportService,
-                fileService,
-                countryService,
-                publisherAccountService );
+            ( creativeService: CreativeService,
+              googleChartsService: GoogleChartsService,
+              localizationService: LocalizationService,
+              siteService: SiteService,
+              translateService: TranslateService,
+              datePipe: DatePipe,
+              campaignService: CampaignService,
+              dateRangePickerService: DateRangePickerService,
+              momentService: MomentService,
+              reportService: ReportService,
+              fileService: FileService,
+              countryService: CountryService,
+              publisherAccountService: PublisherAccountService ) => {
+                underTest = new CustomCreativeLinksComponent(
+                    creativeService,
+                    googleChartsService,
+                    localizationService,
+                    siteService,
+                    translateService,
+                    datePipe,
+                    campaignService,
+                    dateRangePickerService,
+                    momentService,
+                    reportService,
+                    fileService,
+                    countryService,
+                    publisherAccountService );
             }
-        ) 
+        )
     );
-    
+
     it('Method ngOnInit SHOULD work correctly WHEN not occurred error', () => {
         // given
         const customCreatives: CustomCreative[] = [new CustomCreative()];
@@ -156,10 +156,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'setRangePicker').and.stub();
         spyOn(underTest, 'getSortedDates').and.returnValue(createdOns);
-    
+
         // when
         underTest.ngOnInit();
-    
+
         // then
         Assert.assertSame( underTest.siteId, siteId );
         expect( underTest.isLoading ).toBeFalsy();
@@ -171,7 +171,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect(underTest.initConditions).toHaveBeenCalled();
         expect(underTest.setRangePicker).toHaveBeenCalled();
     });
-    
+
     it( 'Method ngOnInit SHOULD set no list custom creative link and set isLoading false WHEN occurred error', () => {
         // given
         const siteId = 101;
@@ -185,10 +185,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'setRangePicker').and.stub();
         spyOn(underTest, 'getSortedDates').and.stub();
-    
+
         // when
         underTest.ngOnInit();
-    
+
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith( siteId, underTest.campaignId );
@@ -196,35 +196,35 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect(underTest.initConditions).not.toHaveBeenCalled();
         expect(underTest.setRangePicker).not.toHaveBeenCalled();
     } );
-    
+
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
         underTest.isMobileView = true;
         spyOn( underTest, 'createGroup').and.stub();
         spyOn( underTest, 'updatePaginationDetails').and.stub();
-    
+
         // when
         underTest.setGroupedCustomCreatives([], 15, 10);
-    
+
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith([], 2);
         expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith(10);
     } );
-    
+
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is false', () => {
         // given
         underTest.isMobileView = false;
         spyOn( underTest, 'createGroup' ).and.stub();
         spyOn( underTest, 'updatePaginationDetails' ).and.stub();
-    
+
         // when
         underTest.setGroupedCustomCreatives( [], 15, 10 );
-    
+
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith([], 3);
         expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith(15);
     } );
-    
+
     it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
         // given
         const customCreative:CustomCreative = new CustomCreative();
@@ -235,17 +235,17 @@ describe( "CustomCreativeLinksComponent Test", () => {
         spyOn( underTest, 'localizePaginationMessage' ).and.stub();
         spyOn( underTest, 'initConditions' ).and.stub();
         spyOn( underTest, 'setRangePicker' ).and.stub();
-    
+
         // when
         underTest.generate(customCreative);
-    
+
         // then
         expect( underTest.customCreatives ).not.toBeNull();
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.setGroupedCustomCreatives ).toHaveBeenCalled( );
         expect( underTest.localizePaginationMessage ).toHaveBeenCalled( );
     } );
-    
+
     it( 'Method goToPreviousPage SHOULD set correct values WHEN previous page is available and called', () => {
         // given
         underTest.pageIndex = 2;
@@ -253,10 +253,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
         spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-    
+
         // when
         underTest.goToPreviousPage();
-    
+
         // then
         Assert.assertSame( underTest.pageIndex, 1 );
         Assert.assertSame( underTest.creativeEndIndex, 14 );
@@ -264,7 +264,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.closeAllCreatives ).toHaveBeenCalled();
         expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
     });
-    
+
     it( 'Method goToPreviousPage SHOULD notupdate any values WHEN previous page is not available and called', () => {
         // given
         underTest.pageIndex = 1;
@@ -272,17 +272,17 @@ describe( "CustomCreativeLinksComponent Test", () => {
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
         spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-    
+
         // when
         underTest.goToPreviousPage();
-    
+
         // then
         Assert.assertSame( underTest.pageIndex, 1 );
         Assert.assertSame( underTest.creativeStartIndex, 0 );
         expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
         expect( underTest.localizePaginationMessage ).not.toHaveBeenCalled();
     });
-    
+
     it( 'Method goToNextPage SHOULD set correct values WHEN next page is available and called', () => {
         // given
         underTest.pageIndex = 1;
@@ -291,10 +291,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
         spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-    
+
         // when
         underTest.goToNextPage();
-    
+
         // then
         Assert.assertSame( underTest.pageIndex, 2 );
         Assert.assertSame( underTest.creativeEndIndex, 29 );
@@ -302,7 +302,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.closeAllCreatives ).toHaveBeenCalled();
         expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
     });
-    
+
     it( 'Method goToNextPage SHOULD set correct values WHEN next page is not available and called', () => {
         // given
         underTest.pageIndex = 1;
@@ -311,10 +311,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         underTest.maximumCreativePerPage = 15;
         spyOn( underTest, 'closeAllCreatives' ).and.stub();
         spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-    
+
         // when
         underTest.goToNextPage();
-    
+
         // then
         Assert.assertSame( underTest.pageIndex, 1 );
         Assert.assertSame( underTest.creativeEndIndex, 15 );
@@ -322,7 +322,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
         expect( underTest.localizePaginationMessage ).not.toHaveBeenCalled();
     });
-    
+
     it('Method isCustomCreativeVisibleForPaging SHOULD return true WHEN the index is in between display creatives ', () => {
         // given
         underTest.pageIndex = 1;
@@ -511,6 +511,31 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect(underTest.isSearchingConditionExpanded).toBeFalsy();
     });
 
+    it('Method resetIndex SHOULD return correctly WHEN called', () => {
+        // given
+        underTest.pageIndex = 3;
+
+        // when
+        underTest.resetIndex();
+
+        // then
+        expect(underTest.pageIndex).toEqual(1);
+        expect(underTest.creativeStartIndex).toEqual(1);
+    });
+
+    it('Method closeAllCreatives SHOULD return correctly WHEN called', () => {
+        // given
+        const customCreative = new CustomCreative();
+        customCreative.isDisplayCreativeLinks = true;
+        underTest.customCreatives = [customCreative];
+
+        // when
+        underTest.closeAllCreatives();
+
+        // then
+        expect(underTest.customCreatives[0].isDisplayCreativeLinks).toBeFalsy();
+    });
+
     it('Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {
         // given
         underTest.isSearchingConditionExpanded = true;
@@ -614,6 +639,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
     });
 
     it( 'Method download SHOULD run correctly WHEN called', () => {
+        // given
         underTest.conditions.fromDate = '2019-01-01';
         underTest.conditions.toDate = '2019-01-01';
         const fromDate = underTest.conditions.fromDate;
@@ -662,17 +688,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         };
 
         const csv = new Angular5Csv( expectedCsv, fileName, expectedOptions );
-
+        // when
         underTest.download();
 
+        // then
         expect( csv ).toBeDefined();
     } );
-    function initSubIds(): Array<SubId> {
-        return Array(
-            { "label": "", "name": "name1", "value": "value1" },
-            { "label": "", "name": "name2", "value": "value2" },
-            { "label": "", "name": "name3", "value": "value3" },
-            { "label": "", "name": "name1", "value": "value1" }
-        );
-}
 } );

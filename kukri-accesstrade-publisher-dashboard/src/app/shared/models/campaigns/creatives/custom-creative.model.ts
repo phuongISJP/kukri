@@ -22,6 +22,7 @@ export class CustomCreative {
     landingUrls: string[];
     siteId: number;
     createdOn: string;
+    isNew?: boolean;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
                  selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,

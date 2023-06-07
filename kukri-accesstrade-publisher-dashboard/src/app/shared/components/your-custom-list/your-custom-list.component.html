@@ -1,0 +1,107 @@
+<div id="your-custom-list" class="mt10 control-label" *ngIf="!isLoading">
+    <div *ngIf="isShowingSearch" class="rm-px">
+        <div class="d-flex align-center justify-content-between mb10">
+            <div class="col-xs-1 display-mobile-only mt5">
+                <a (click)="showHideSearchCondition()" class="icon-font24 ion"
+                   [class.ion-search]="!isSearchingConditionExpanded"
+                   [class.ion-android-close]="isSearchingConditionExpanded"></a>
+            </div>
+        </div>
+
+        <div *ngIf="isSearchingConditionExpanded">
+            <form role="form"
+                  class="form-horizontal ng-pristine ng-valid col-md-12 col-xs-12">
+                <div class="row form-group">
+                    <div class="col-md-12 col-xs-12 p0-xs rm-px">
+                        <div class="col-md-4 col-xs-12 p0-xs download-btn d-flex justify-content-start">
+                            <button [disabled]="groupedCustomCreatives.length===0" class="btn btn-default" type="button"
+                                    (click)="download()"><i class="fa fa-download"></i>{{"Download" | translate}}
+                            </button>
+                        </div>
+                        <div class="col-md-8 col-xs-12 p0-xs d-flex-item-xs">
+                            <div class="col-md-5 col-xs-12 mt-20-xs">
+                                <input type="text" name="keyword" [(ngModel)]="conditions.keyword"
+                                       placeholder="{{'Keyword' | translate}}"
+                                       class="rm-px ui-select-search form-control ng-untouched ng-pristine ng-valid pl-0-desktop pr-0-desktop">
+                            </div>
+                            <div
+                                    class="ng-valid ng-dirty ng-valid-parse d-flex col-md-5 col-xs-12 mt-20-xs">
+                                <input daterangepicker name="dateRangePicker"
+                                       class="form-control rm-px pl-0-desktop pr-0-desktop"
+                                       [options]="dateRangePicker.options"
+                                       [ngModel]="dateRangePicker.range"
+                                       (selected)="onDateRangeSelected($event)"
+                                       (blur)="refreshPickerRangeValue()"
+                                       readonly="readonly"/>
+
+                            </div>
+                            <div class="mt20-xs col-md-2 col-xs-12 mt-20-xs pl-0-desktop">
+                                <button
+                                        class="btn btn-block btn-success btn-generate btn-overflow ng-star-inserted ml5 rm-px rm-mx px-0-desktop"
+                                        type="button"
+                                        (click)="search()">{{"Search" | translate}}</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    <div [class.group-creative]="!isNoData && !isLoading">
+        <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">
+            <div *ngIf="isCustomCreativeVisibleForPaging(index)"
+                 class="row col-md-12 col-xs-12 display-flex flex-wrap rm-pr">
+                <div *ngFor="let customCreative of customCreativeGroup, index as i"
+                     class="display-flex flex-wrap rm-px" [class.col-xs-6]="isMobileView"
+                     [class.col-xs-4]="!isMobileView">
+                    <button type="button" class="btn btn-block btn-creative-name d-inline-block btn-overflow"
+                            [ngClass]="{ 'active' : customCreative.isDisplayCreativeLinks }"
+                            (click)="openOnlySelectedCreative(customCreative.id)">
+                        <i class="fa " [class.fa-plus]="!customCreative.isDisplayCreativeLinks"
+                           [class.fa-minus]="customCreative.isDisplayCreativeLinks"></i>
+                        {{ customCreative.name }}
+                        <i class="green-point" *ngIf="customCreative.isNew"></i>
+                    </button>
+                </div>
+                <div class="text-left col-md-12 col-xs-12">
+                    <div *ngFor="let customCreative of customCreativeGroup">
+                        <app-creative-links [isDisplayCreativeLinks]="customCreative.isDisplayCreativeLinks"
+                                            [customCreative]="customCreative"
+                                            [creativeBoxWidth]="creativeBoxWidth"></app-creative-links>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div *ngIf="isDisplayPagination" class="row col-md-12 col-xs-12">
+        <div class="col-4 pagination mx-auto">
+            <div class="pagination-arrow"><a href="javascript:;" (click)="goToPreviousPage()"><i
+                    class="arrow ion-chevron-left"
+                    [ngClass]="{'enable-arrow-color': creativeStartIndex > 1 ,'disable-arrow-color': creativeStartIndex == 1}"></i></a>
+            </div>
+            <div class="pagination-message">{{"Show" | translate}}
+                <select *ngIf="!isMobileView" (change)="onChange($event)">
+                    <option *ngFor="let page of pages" [value]="page" [defaultSelected]="page === 15">{{page}}</option>
+                </select>
+                <select *ngIf="isMobileView" (change)="onChange($event)">
+                    <option *ngFor="let page of mobilePages" [value]="page"
+                            [defaultSelected]="page === 10">{{page}}</option>
+                </select>
+                {{localizedPaginationMessage}}
+            </div>
+            <div class="pagination-arrow"><a href="javascript:;"
+                                             (click)="goToNextPage()"><i class="arrow ion-chevron-right"
+                                                                         [ngClass]="{'enable-arrow-color': creativeEndIndex < totalCreativeCount ,'disable-arrow-color': creativeEndIndex >= totalCreativeCount}"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+<div *ngIf="isNoData && !isLoading" class="loading empty-data">
+    {{"You don't have any custom creatives at the moment." | translate}}
+</div>
+<div class="loading" *ngIf="isLoading">
+    <ngx-loading [show]="isLoading" [config]="{ backdropBackgroundColour: 'rgba(255,255,255,0)' }"></ngx-loading>
+</div>
+

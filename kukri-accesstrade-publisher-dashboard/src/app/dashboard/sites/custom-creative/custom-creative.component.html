@@ -3,10 +3,12 @@
         <h4>{{"Custom Creative Generator" | translate | uppercase}}</h4>
     </div>
     <custom-creative-form [isMultipleCustomCreative]="isMultipleCustomCreative"
-        [newCustomCreative]="newCustomCreative" (onGenerate)="generate($event)"></custom-creative-form>
+                          [newCustomCreative]="newCustomCreative"
+                          (onGenerate)="generate($event)"
+                          (doneRefresh)="doneRefresh($event)"></custom-creative-form>
 </div>
 
-<div *ngIf="isVisibleGenerator" tabindex="-1" role="dialog" class="modal" [class.center-block]="isVisibleGenerator">
+<div *ngIf="isVisibleGenerator" tabindex="-1" role="dialog" class="modal generator-popup" [class.center-block]="isVisibleGenerator">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-style">
@@ -21,8 +23,11 @@
                 <div *ngIf="isGenerateFailed" class="format-danger w100 mt10 text-left">
                     {{'Failed to generate affiliate link'| translate}}
                 </div>
+                <div *ngIf="!isGenerateFailed" class="format-success w100 mt10 text-left">
+                    {{'Affiliate link is generated successfully!'| translate}}
+                </div>
                 <div class="progress-box">
-                    <img class="file-icon" src="/assets/images/file.svg" alt="" />
+                    <img class="file-icon" src="/assets/images/file.svg" alt=""/>
                     <div class="progress-info">
                         <div class="file-name">{{fileName}}</div>
                         <mat-progress-bar mode="determinate" [value]="progress"></mat-progress-bar>
@@ -30,8 +35,9 @@
                     <span *ngIf="isUploading" class="percent">{{progress}}%</span>
                 </div>
                 <div class="button-download">
-                    <button *ngIf="progress == 100 && !isGenerateFailed && customCreatives?.length > 0" type="button" class="btn btn-primary download-csv"
-                        (click)="download()">{{"Download" | translate}}</button>
+                    <button *ngIf="progress == 100 && !isGenerateFailed && customCreatives?.length > 1" type="button"
+                            class="btn btn-primary download-csv"
+                            (click)="download()">{{"Download" | translate}}</button>
                 </div>
             </div>
         </div>

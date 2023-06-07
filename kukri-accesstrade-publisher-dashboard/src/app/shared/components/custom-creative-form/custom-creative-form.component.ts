@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output } from '@angular/core';
 import {
     AcceptedUrl,
     AcceptedUrls,
@@ -21,7 +21,14 @@ import {
 import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
-import { LANDING_AND_IMAGE_URL, LANDING_URLS_PLACEHOLDER_DEFAULT } from '../../constants/custom-creative/custom-creative';
+import {
+    CREATIVE_IDS_KEY,
+    LANDING_AND_IMAGE_URL,
+    LANDING_URLS_PLACEHOLDER_DEFAULT
+} from '../../constants/custom-creative/custom-creative';
+import { Subscription } from "rxjs/Subscription";
+import * as moment from "moment";
+import { HttpErrorResponse, HttpEvent, HttpEventType } from "@angular/common/http";
 
 @Component( {
     selector: 'custom-creative-form',
@@ -29,12 +36,13 @@ import { LANDING_AND_IMAGE_URL, LANDING_URLS_PLACEHOLDER_DEFAULT } from '../../c
     styleUrls: ['./custom-creative-form.component.scss']
 } )
 
-export class CustomCreativeFormComponent implements OnInit {
+export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     @Input() isCustomCreativeAvailable = false;
     @Input() isMultipleCustomCreative = false;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
     @Input() campaignId: number;
     @Output() onGenerate = new EventEmitter<CustomCreative>();
+    @Output() doneRefresh = new EventEmitter<any>();
     isUtmSubIdTabValid = true;
     isTargetSubIdTabValid = true;
     isOptSubIdTabValid = true;
@@ -72,8 +80,9 @@ export class CustomCreativeFormComponent implements OnInit {
     maximumUrlsErrorMessage: string = MAX_URL_LENGTH_ERROR_MESSAGE;
     isDomainRule: boolean;
     landingUrlsPlaceHolderDefault = LANDING_URLS_PLACEHOLDER_DEFAULT;
-
-    constructor( private siteService: SiteService, private creativeService: CreativeService ) {
+    isLoading = false;
+    customCreativeSubscription: Subscription;
+        constructor( private siteService: SiteService, private creativeService: CreativeService ) {
     }
 
     ngOnInit() {
@@ -113,6 +122,11 @@ export class CustomCreativeFormComponent implements OnInit {
         } );
         this.generateSubIdAdditional();
     }
+    ngOnDestroy() {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+        }
+    }
 
     getCustomCreativeEnabledCampaigns( siteId: number ) {
         this.creativeService.getCustomCreativeEnabledCampaigns( siteId ).subscribe( ( res: any ) => {
@@ -143,6 +157,8 @@ export class CustomCreativeFormComponent implements OnInit {
                 .find( item => item.campaignId === this.selectedCampaign.value ) : this.campaignAcceptLinkRules
                 .find( item => this.validateUrl(landingUrls[0], item.shouldStartWithDomain) );
             if ( selectedCampaign ) {
+                this.campaignId = selectedCampaign.campaignId;
+                if ( !this.selectedCampaign  ) this.refreshCustomCreatives( this.campaignId );
                 const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
@@ -167,13 +183,11 @@ export class CustomCreativeFormComponent implements OnInit {
             this.alertAcceptedUrlFormat = false;
         }
     }
-
     setDefaultLabelCustomSubIds(): void {
         this.subIds.forEach( ( item, index ) => {
             item.label = 'Custom Sub ID ' + ++index;
         } );
     }
-
     private generateSubIdAdditional(): void {
         this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
         this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
@@ -291,7 +305,19 @@ export class CustomCreativeFormComponent implements OnInit {
                 break;
         }
     }
-
+    refreshCustomCreatives(campaignId: number) {
+        this.isLoading = true;
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId )
+            .subscribe( ( customCreatives: CustomCreative[] ) => {
+                    this.creativeService.allCustomCreatives.next( customCreatives );
+                    this.isLoading = false;
+                    this.doneRefresh.emit( { isRefresh: true, customCreatives: customCreatives });
+                },
+                error => {
+                    this.isLoading = false;
+                    this.doneRefresh.emit( false);
+                } );
+    }
     generate() {
         this.setOriginalCreative();
         this.newCustomCreative.subIds = [];
@@ -311,9 +337,9 @@ export class CustomCreativeFormComponent implements OnInit {
         this.showOptions = false;
         this.newCustomCreative = new CustomCreative();
         this.urls = '';
-        this.selectedCampaign = null;
         [...Array( 4 ).keys()].forEach( index => this.cleanUpSubIdFields( index ) );
         this.subIdTabSelected = 0;
+        this.landingUrlsChanged();
     }
 
     setOriginalCreative() {
@@ -350,13 +376,16 @@ export class CustomCreativeFormComponent implements OnInit {
             this.newCustomCreative.campaignName = selectedCampaign.name;
             this.newCustomCreative.campaignId = Number( selectedCampaign.value );
             this.campaignId = Number( selectedCampaign.value );
+            this.refreshCustomCreatives( this.campaignId );
             this.getCustomCreativeAcceptedUrls();
             this.landingUrlsChanged();
         } else {
             this.selectedCampaign = null;
+            this.customCreativeSubscription.unsubscribe();
             this.newCustomCreative.campaignName = null;
             this.newCustomCreative.campaignId = null;
             this.showOptions = false;
+            this.isLoading = false;
             this.alertAcceptedUrlFormat = false;
             this.landingUrlsPlaceHolder ='';
             this.landingUrlsPlaceHolderSeparateLine ='';

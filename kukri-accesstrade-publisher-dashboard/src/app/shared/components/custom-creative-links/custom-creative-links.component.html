@@ -7,8 +7,6 @@
     <div *ngIf="!isLoading" class="mt10 control-label">
      <div *ngIf="isShowingSearch" class="panel col-xs-12 rm-px">
         <div class="d-flex align-center justify-content-between mb10">
-          <div *ngIf="groupedCustomCreatives.length > 0"
-               class="custom-list-label">{{"Your Custom List" | translate}}</div>
           <div class="col-xs-1 display-mobile-only mt5">
             <a (click)="showHideSearchCondition()" class="icon-font24 ion"
                [class.ion-search]="!isSearchingConditionExpanded"
@@ -57,23 +55,28 @@
       </div>
       <hr>
       <div [class.group-creative]="!isNoData">
-      <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">
-        <div *ngIf="isCustomCreativeVisibleForPaging(index)"
-             class="row col-md-12 col-xs-12 display-flex flex-wrap rm-pr">
-          <div *ngFor="let customCreative of customCreativeGroup"
-               class="display-flex flex-wrap rm-px" [class.col-xs-6]="isMobileView"
-               [class.col-xs-4]="!isMobileView">
-            <button type="button" class="btn btn-block btn-creative-name d-inline-block btn-overflow" [ngClass]="{ 'active' : customCreative.isDisplayCreativeLinks }" (click)="openOnlySelectedCreative(customCreative.id)">
-              <i class="fa " [class.fa-plus]="!customCreative.isDisplayCreativeLinks" [class.fa-minus]="customCreative.isDisplayCreativeLinks"></i>
-              {{ customCreative.name }}</button>
+          <div *ngFor="let customCreativeGroup of groupedCustomCreatives; let index = index" role="group">
+              <div *ngIf="isCustomCreativeVisibleForPaging(index)"
+                   class="row col-md-12 col-xs-12 display-flex flex-wrap rm-pr">
+                  <div *ngFor="let customCreative of customCreativeGroup"
+                       class="display-flex flex-wrap rm-px" [class.col-xs-6]="isMobileView"
+                       [class.col-xs-4]="!isMobileView">
+                      <button type="button" class="btn btn-block btn-creative-name d-inline-block btn-overflow"
+                              [ngClass]="{ 'active' : customCreative.isDisplayCreativeLinks }"
+                              (click)="openOnlySelectedCreative(customCreative.id)">
+                          <i class="fa " [class.fa-plus]="!customCreative.isDisplayCreativeLinks"
+                             [class.fa-minus]="customCreative.isDisplayCreativeLinks"></i>
+                          {{ customCreative.name }}</button>
+                  </div>
+                  <div class="row col-md-12 col-xs-12">
+                      <div *ngFor="let customCreative of customCreativeGroup">
+                          <app-creative-links [isDisplayCreativeLinks]="customCreative.isDisplayCreativeLinks"
+                                              [customCreative]="customCreative"
+                                              [creativeBoxWidth]="creativeBoxWidth"></app-creative-links>
+                      </div>
+                  </div>
+              </div>
           </div>
-        </div>
-        <div class="row col-md-12 col-xs-12">
-          <div *ngFor="let customCreative of customCreativeGroup">
-            <app-creative-links [isDisplayCreativeLinks]="customCreative.isDisplayCreativeLinks" [customCreative]="customCreative" [creativeBoxWidth]="creativeBoxWidth"></app-creative-links>
-          </div>
-        </div>
-      </div>
       </div>
 
       <div *ngIf="isDisplayPagination" class="row col-md-12 col-xs-12">
@@ -92,11 +95,12 @@
                                            (click)="goToNextPage()"><i class="arrow ion-chevron-right" [ngClass]="{'enable-arrow-color': creativeEndIndex < totalCreativeCount ,'disable-arrow-color': creativeEndIndex >= totalCreativeCount}"></i></a></div>
         </div>
       </div>
-      <div *ngIf="isNoData">
-        {{"You don't have any custom creatives at the moment." | translate}}
+      <div *ngIf="isNoData" class="empty-message">
+              {{"You don't have any custom creatives at the moment." | translate}}
       </div>
     </div>
   </div>
   </div>
 <ngx-loading [show]="isLoading" ></ngx-loading>
+
 

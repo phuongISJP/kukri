@@ -16,6 +16,7 @@ export class CreativeLinksComponent {
     alertTextLinkCopiedSuccessSwitch: boolean;
     alertTrackingTemplateCopiedSuccessSwitch: boolean;
     copiedLink: string;
+    notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
 
     @Input() creativeBoxWidth: number = 0;
     @Input() customCreative: CustomCreative;
@@ -27,13 +28,9 @@ export class CreativeLinksComponent {
 
     ngOnInit() {
     }
-
-    ngOnChanges() {
-    }
-
-    onCopy( isCopied: boolean, copiedLink: string ) {
-        if ( isCopied ) {
-            this.copiedLink = copiedLink;
+    onCopy( $event ) {
+        if ( $event.isCopied ) {
+            this.copiedLink = $event.affiliateLink;
             this.showCopiedSuccessAlert();
         } else {
             this.showCopiedFailedAlert();

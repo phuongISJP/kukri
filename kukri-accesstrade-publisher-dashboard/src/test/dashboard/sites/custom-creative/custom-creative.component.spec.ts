@@ -1,14 +1,23 @@
-import { CreativeService, CustomCreative, LocalizationService, SiteService } from '../../../../app';
+import {
+    CreativeService,
+    CustomCreative,
+    LocalizationService,
+    LocalStorageService,
+    SiteService
+} from '../../../../app';
 import { CustomCreativeComponent } from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
 import { inject, TestBed } from '@angular/core/testing';
 import { HttpEventType } from '@angular/common/http';
-import { Observable, of } from 'rxjs';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 class MockSiteService {
 
 }
 
 class MockCreativeService {
+
+    reloadCustomCreatives: BehaviorSubject<boolean> = new BehaviorSubject<boolean>( true );
+    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
     generateCustomCreatives(): Observable<any> {
         return null;
     }
@@ -17,12 +26,22 @@ class MockCreativeService {
 class MockLocalizationService {
 }
 
+class MockLocalStorageService {
+    getStringItem( key: string ): string | null {
+        return null;
+    }
+
+    setItem( name, value ) {
+    }
+}
+
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
     const mockCreativeService = new MockCreativeService();
     const customCreatives = Array( new CustomCreative() );
-    const mockLocalizationService =  new MockLocalizationService()
+    const mockLocalizationService =  new MockLocalizationService();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -30,17 +49,19 @@ describe( 'CustomCreativeComponent Test', () => {
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, CreativeService],
+    beforeEach( inject( [SiteService, CreativeService, LocalizationService, LocalStorageService],
         (
             siteService: SiteService,
             creativeService: CreativeService,
             localizationService: LocalizationService,
+            localStorageService: LocalStorageService,
         ) => {
-            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService );
+            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService );
         } ) );
 
     it( 'Method download SHOULD run correctly WHEN called', () => {
@@ -71,9 +92,24 @@ describe( 'CustomCreativeComponent Test', () => {
             'https://test2.com',
             'https://test3.com',
         );
-        underTest.fileName = 'test';
+        const allCustomCreatives = [
+            new CustomCreative(
+                'https://test4.com',
+                'https://test5.com',
+                'https://test6.com',
+            ),
+            new CustomCreative(
+                'https://test7.com',
+                'https://test8.com',
+                'https://test9.com',
+            ),
+        ];
+        underTest.allCustomCreatives = allCustomCreatives;
+        underTest.customCreatives = customCreatives;
+        const expected = [...customCreatives, ...allCustomCreatives];
         const event = { type: HttpEventType.Response, body: customCreatives };
         spyOn( mockCreativeService, 'generateCustomCreatives' ).and.returnValue( of( event ) );
+        spyOn( mockCreativeService.allCustomCreatives, 'next' ).withArgs( expected ).and.stub();
 
         // when
         underTest.generate( data );
@@ -81,5 +117,7 @@ describe( 'CustomCreativeComponent Test', () => {
         // then
         expect( underTest.customCreatives ).toEqual( customCreatives );
         expect( mockCreativeService.generateCustomCreatives ).toHaveBeenCalled();
+        expect( underTest.allCustomCreatives).toEqual( expected );
+        expect( mockCreativeService.allCustomCreatives.next ).toHaveBeenCalledWith( expected );
     } );
 } );
