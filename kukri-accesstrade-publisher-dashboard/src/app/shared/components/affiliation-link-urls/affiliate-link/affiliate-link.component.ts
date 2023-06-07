@@ -41,8 +41,6 @@ export class AffiliateLinkComponent implements OnInit {
     }
 
     onCopy( isCopied: boolean, affiliateLink: string ) {
-        console.log( 'isCopied', isCopied );
-        console.log( 'affiliateLink', affiliateLink );
         this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
     }
 
