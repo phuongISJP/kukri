@@ -25,16 +25,9 @@
   <at-affiliate-link *ngIf="customCreative.affiliateLink"
           [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
           [link]="customCreative.affiliateLink"
-          (copyAffiliateLink)="onCopy($event)"
+          (copyAffiliateLink)="onCopyAffiliateLink($event)"
           (shareAffiliateLink)="share($event)"
   ></at-affiliate-link>
-  <at-affiliate-link *ngIf="customCreative.textLink"
-                     linkTitle="Text Link Code"
-                     [link]="customCreative.textLink"
-                     (copyAffiliateLink)="onCopy($event)"
-                     (shareAffiliateLink)="share($event)"
-  ></at-affiliate-link>
-
   <div *ngIf="customCreative.textLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Text Link Code" | translate}}</label>
     <div class="col-md-11 col-xs-11">

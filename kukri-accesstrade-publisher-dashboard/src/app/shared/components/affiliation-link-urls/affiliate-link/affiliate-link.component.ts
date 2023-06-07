@@ -34,13 +34,15 @@ export class AffiliateLinkComponent implements OnInit {
         const affiliateLink = this.link;
         this.subIds = affiliateLink.split( '?' )[1];
         this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
-        this.urlsShowing = JSON.parse(this.localStorageService.getStringItem(localStorageName.urlsShowing)) || [];
-        this.isShowSubIds = this.urlsShowing.includes(this.link);
+        this.urlsShowing = JSON.parse( this.localStorageService.getStringItem( localStorageName.urlsShowing ) ) || [];
+        this.isShowSubIds = this.urlsShowing.includes( this.link );
         this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
         this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIds : '');
     }
 
-    onCopy( isCopied, affiliateLink: string ) {
+    onCopy( isCopied: boolean, affiliateLink: string ) {
+        console.log( 'isCopied', isCopied );
+        console.log( 'affiliateLink', affiliateLink );
         this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
     }
 
@@ -51,9 +53,9 @@ export class AffiliateLinkComponent implements OnInit {
     toggle() {
         this.isShowSubIds = !this.isShowSubIds;
         if ( this.subIds ) {
-            this.isShowSubIds ? this.urlsShowing.push(this.link) : this.urlsShowing.splice(this.urlsShowing.indexOf(this.link), 1);
-            this.urlsShowing = [...new Set(this.urlsShowing)];
-            this.localStorageService.setItem(localStorageName.urlsShowing, JSON.stringify(this.urlsShowing));
+            this.isShowSubIds ? this.urlsShowing.push( this.link ) : this.urlsShowing.splice( this.urlsShowing.indexOf( this.link ), 1 );
+            this.urlsShowing = [...new Set( this.urlsShowing )];
+            this.localStorageService.setItem( localStorageName.urlsShowing, JSON.stringify( this.urlsShowing ) );
             this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIds : '');
         } else {
             this.resultUrl = this.urlWithoutSubIds;

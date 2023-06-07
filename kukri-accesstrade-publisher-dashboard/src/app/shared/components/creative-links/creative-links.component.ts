@@ -28,7 +28,16 @@ export class CreativeLinksComponent {
 
     ngOnInit() {
     }
-    onCopy( $event ) {
+    onCopy( isCopied: boolean, affiliateLink: string ) {
+        if ( isCopied ) {
+            this.copiedLink = affiliateLink;
+            this.showCopiedSuccessAlert();
+        } else {
+            this.showCopiedFailedAlert();
+        }
+    }
+
+    onCopyAffiliateLink( $event ) {
         if ( $event.isCopied ) {
             this.copiedLink = $event.affiliateLink;
             this.showCopiedSuccessAlert();
@@ -38,6 +47,7 @@ export class CreativeLinksComponent {
     }
 
     showCopiedSuccessAlert() {
+        console.log( 'showCopiedSuccessAlert')
         switch ( this.copiedLink ) {
             case this.customCreative.affiliateLink:
                 this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
@@ -60,6 +70,7 @@ export class CreativeLinksComponent {
     }
 
     showCopiedFailedAlert() {
+        console.log( 'showCopiedFailedAlert')
         this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
     }
 
