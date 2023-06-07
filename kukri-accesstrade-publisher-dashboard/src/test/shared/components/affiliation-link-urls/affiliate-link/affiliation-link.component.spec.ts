@@ -30,7 +30,6 @@ describe( 'AffiliateLinkComponent Test', () => {
     beforeEach( inject( [LocalStorageService],
         ( localStorageService: LocalStorageService ) => {
             underTest = new AffiliateLinkComponent( localStorageService );
-            underTest.item = new QuickLink();
         }
     ) );
 
@@ -38,7 +37,7 @@ describe( 'AffiliateLinkComponent Test', () => {
         // given
         const affiliateLink = 'https://test.com?subIds=1';
         const urlWithoutSubIds = 'https://test.com';
-        underTest.item = new QuickLink(affiliateLink);
+        underTest.link = affiliateLink;
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify([affiliateLink]));
 
         const expectedSubIds = 'subIds=1';
@@ -97,10 +96,9 @@ describe( 'AffiliateLinkComponent Test', () => {
     it('Method toggle SHOULD toggle isShowSubIds and update resultUrl WHEN subIds is not null', () => {
         // given
         const affiliateLink = 'https://test.com?subIds=1';
-        underTest.item = new QuickLink(affiliateLink);
+        underTest.link = affiliateLink;
         underTest.isShowSubIds = false;
         underTest.subIds = 'subIds=1';
-        underTest.item.affiliateLink = affiliateLink;
         underTest.urlWithoutSubIds = 'https://test.com';
         underTest.urlsShowing = [];
 

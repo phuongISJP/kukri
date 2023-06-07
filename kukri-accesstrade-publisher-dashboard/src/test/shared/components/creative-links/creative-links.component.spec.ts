@@ -1,8 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import {
-    CustomCreative,
-    CreativeLinksComponent
-} from "../../../../app";
+import { CreativeLinksComponent, CustomCreative } from "../../../../app";
 
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
@@ -34,15 +31,16 @@ describe( "CreativeLinksComponent Test", () => {
     it( "Method onCopy SHOULD call correct method WHEN copied successfully", () => {
         // given
         const isCopied = true;
-        const copiedLink = 'copiedLink';
+        const affiliateLink = 'affiliateLink';
+        const mockEvent = { isCopied, affiliateLink };
         spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
         spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
     
         // when
-        underTest.onCopy( isCopied, copiedLink );
+        underTest.onCopy( mockEvent );
     
         // then
-        expect( underTest.copiedLink ).toBe( copiedLink );
+        expect( underTest.copiedLink ).toBe( mockEvent.affiliateLink );
         expect( underTest.showCopiedSuccessAlert ).toHaveBeenCalled();
         expect( underTest.showCopiedFailedAlert ).not.toHaveBeenCalled();
     } );
@@ -50,12 +48,13 @@ describe( "CreativeLinksComponent Test", () => {
     it( "Method onCopy SHOULD call correct method WHEN not copied successfully", () => {
         // given
         const isCopied = false;
-        const copiedLink = 'copiedLink';
+        const affiliateLink = 'affiliateLink';
+        const mockEvent = { isCopied, affiliateLink };
         spyOn( underTest, 'showCopiedFailedAlert' ).and.stub();
         spyOn( underTest, 'showCopiedSuccessAlert' ).and.stub();
     
         // when
-        underTest.onCopy( isCopied, copiedLink );
+        underTest.onCopy( mockEvent );
     
         // then
         expect( underTest.copiedLink ).toBeUndefined();
@@ -69,7 +68,7 @@ describe( "CreativeLinksComponent Test", () => {
         const customCreative = new CustomCreative();
         underTest.copiedLink = expectedCopiedLink;
         customCreative.affiliateLink = 'affiliateLink';
-        customCreative.textLink = expectedCopiedLink
+        customCreative.textLink = expectedCopiedLink;
         underTest.customCreative = customCreative;
     
         // when
