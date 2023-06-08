@@ -10,9 +10,6 @@ import {
 import { localStorageName } from "./shared/constants";
 import { Subscription } from 'rxjs/Subscription';
 import { env } from '../environments/environment';
-import { PureChat } from './shared/assets/scripts/purechat/purechat';
-
-declare var ga: Function;
 
 @Component( {
     selector: 'body',
