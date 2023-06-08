@@ -98,10 +98,10 @@
               [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
           </div>
           <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0 && campaign.isRewardsByCategoriesVisible">
-            <div class="reward-details-label text-font-bold" [class.pt5]="campaign.defaultRewards && campaign.defaultRewards.length > 0">
+            <div class="reward-details-label text-font-bold" [class.pd20]="campaign.defaultRewards && campaign.defaultRewards.length > 0">
               {{"Rewards by Categories" | translate}}
             </div>
-            <div class="all-category-reawrd" [class.expand]="showFullRewards" [class.pt5]="campaign.defaultRewards && campaign.defaultRewards.length > 0">
+            <div class="all-category-reawrd" [class.expand]="showFullRewards" [class.pd20]="campaign.defaultRewards && campaign.defaultRewards.length > 0">
               <div *ngFor="let categoryReward of campaign.categoryRewards">
                 <div>
                   <li style="list-style-type: disc">{{getMaxCategoryReward(categoryReward.maxReward, campaign.currency, currencyCode, ('Customer Type' | translate))}}</li>
