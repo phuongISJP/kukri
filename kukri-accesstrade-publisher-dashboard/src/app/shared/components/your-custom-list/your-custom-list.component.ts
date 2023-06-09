@@ -20,6 +20,8 @@ import { DateBasedReportComponent } from '../../../dashboard/sites/reports/date-
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
+import { localStorageName } from "../../constants";
+import subIds = localStorageName.subIds;
 @Component( {
     selector: 'app-your-custom-list',
     templateUrl: './your-custom-list.component.html',
@@ -374,4 +376,7 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         this.isSearchingConditionExpanded = !this.isSearchingConditionExpanded;
         this.isExpanded.emit(this.isSearchingConditionExpanded);
     }
+
+    protected readonly localStorageName = localStorageName;
+    protected readonly subIds = subIds;
 }

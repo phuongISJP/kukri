@@ -1,18 +1,21 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { QuickLink, TextLink } from '../../models';
+import { QuickLink, SubId, SubIdGroup, TextLink } from '../../models';
+import { SiteService } from "../../services";
+
 @Component( {
     selector: "at-affiliation-link-urls",
     templateUrl: "affiliation-link-urls.component.html",
     styleUrls: ['./affiliation-link-urls.component.css']
 } )
 
-export class AffiliationLinkUrlsComponent {
+export class AffiliationLinkUrlsComponent implements OnInit{
 
     @Input() campaignName: string;
     @Input() campaignId: number;
     @Input() quickLink: QuickLink;
     @Input() textLinks: TextLink[];
+    @Input() siteId: number;
 
     @Input( 'isVisibleAffiliationLinkUrls' )
     set setIsVisibleAffiliationLinkUrls( isVisibleAffiliationLinkUrls: boolean ) {
@@ -30,8 +33,19 @@ export class AffiliationLinkUrlsComponent {
     alertCopiedSuccessSwitch: boolean;
     isVisibleAffiliationLinkUrls: boolean = false;
     notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
+    subIds: SubId[];
 
-    constructor(private ngNavigatorShareService: NgNavigatorShareService) {
+    constructor(
+        private ngNavigatorShareService: NgNavigatorShareService,
+        protected siteService: SiteService
+    ) {
+    }
+
+    ngOnInit() {
+        this.siteId = this.siteService.getCurrentSiteId();
+        this.siteService.listSubIds( this.siteId ).subscribe( ( subIdGroup: SubIdGroup ) => {
+            this.subIds = subIdGroup.subIds;
+        } );
     }
 
     onCopy( event: any ) {

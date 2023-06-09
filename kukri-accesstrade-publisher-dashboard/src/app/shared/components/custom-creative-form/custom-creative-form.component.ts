@@ -22,13 +22,10 @@ import { CreativeService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
 import {
-    CREATIVE_IDS_KEY,
     LANDING_AND_IMAGE_URL,
     LANDING_URLS_PLACEHOLDER_DEFAULT
 } from '../../constants/custom-creative/custom-creative';
 import { Subscription } from "rxjs/Subscription";
-import * as moment from "moment";
-import { HttpErrorResponse, HttpEvent, HttpEventType } from "@angular/common/http";
 
 @Component( {
     selector: 'custom-creative-form',
@@ -311,7 +308,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             .subscribe( ( customCreatives: CustomCreative[] ) => {
                     this.creativeService.allCustomCreatives.next( customCreatives );
                     this.isLoading = false;
-                    this.doneRefresh.emit( { isRefresh: true, customCreatives: customCreatives });
+                    this.doneRefresh.emit( { isRefresh: true, customCreatives });
                 },
                 error => {
                     this.isLoading = false;
@@ -326,7 +323,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         this.setAdditionalSubIdsItem( this.opts );
         for ( let i = 0; i < siteSubIdLimit; i++ ) {
             if ( this.subIds[i] && this.subIds[i].name && this.subIds[i].value ) {
-                this.newCustomCreative.subIds.push( new Item( this.subIds[i].name, this.subIds[i].value ) );
+                this.newCustomCreative.subIds.push( new SubId( this.subIds[i].name, this.subIds[i].value ) );
             }
         }
         this.newCustomCreative.campaignId = this.selectedCampaign ? Number( this.selectedCampaign.value ) : null;
@@ -356,7 +353,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
     setAdditionalSubIdsItem( additionalSubIds: AdditionalSubId[] ) {
         additionalSubIds.filter( subId => subId.value ).forEach( subId => {
-            this.newCustomCreative.subIds.push( new Item( subId.label, subId.value ) );
+            this.newCustomCreative.subIds.push( new SubId( subId.label, subId.value ) );
         } );
     }
 

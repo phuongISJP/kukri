@@ -20,7 +20,6 @@ import {
   CampaignsSearchComponent,
 } from "../../../../shared";
 import { TutorialContainingPageBaseComponent } from "../../../tutorial-containing-page-base";
-import { forkJoin } from 'rxjs';
 
 export class BaseCampaignsListingComponent extends TutorialContainingPageBaseComponent {
 

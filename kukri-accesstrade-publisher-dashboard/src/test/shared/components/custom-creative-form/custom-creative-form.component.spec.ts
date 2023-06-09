@@ -17,7 +17,9 @@ import {
     SubIdGroup
 } from '../../../../app';
 import { Assert } from '../../../assert';
-import { CampaignAcceptLinkRule } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
+import {
+    CampaignAcceptLinkRule
+} from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
 import { Subscription } from "rxjs/Subscription";
 
 class MockCreativeService {
@@ -58,7 +60,7 @@ describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
-
+    const siteId: number = 100;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
@@ -88,7 +90,6 @@ describe("CustomCreativeFormComponent Test", () => {
         const landingUrls: AcceptedUrl[] = [{ "displayValue": '', "validationValue": '' }];
         const imageUrls: AcceptedUrl[] = [{ "displayValue": '', "validationValue": '' }];
         const acceptedUrls: AcceptedUrls = { "landingUrls": landingUrls, "imageUrls": imageUrls };
-        const siteId: number = 100;
         const subIdGroups: SubIdGroup = new SubIdGroup();
         underTest.isCustomCreativeAvailable = true;
         underTest.isMultipleCustomCreative = false;
@@ -104,6 +105,7 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.acceptedUrls).not.toBeNull();
         expect(underTest.subIds).not.toBeNull();
+        expect(underTest.siteId).toEqual(siteId);
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockCreativeService.getCustomCreativeEnabledCampaigns).not.toHaveBeenCalledWith(siteId);
@@ -297,8 +299,14 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method cleanUpSubIdFields SHOULD set default value for custom tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        underTest.subIds = Array({ "label": "label1", "name": "name1", "value": "value1" },
-            { "label": "label2", "name": "name2", "value": "value2" });
+        underTest.subIds = [new SubId(), new SubId()];
+        underTest.subIds[0].name = 'name1';
+        underTest.subIds[0].value = 'value1';
+        underTest.subIds[1].name = 'name2';
+        underTest.subIds[1].value = 'value2';
+        underTest.subIds[0].label = '';
+        underTest.subIds[1].label = '';
+        const expectedSubIds = [new SubId('', '', 'Custom Sub ID 1'), new SubId('', '', 'Custom Sub ID 2')];
         spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
         underTest.isCustomSubIdTabValid = false;
 
@@ -308,10 +316,7 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
-        expect(underTest.subIds[0].name).toEqual('');
-        expect(underTest.subIds[0].value).toEqual('');
-        expect(underTest.subIds[1].name).toEqual('');
-        expect(underTest.subIds[1].value).toEqual('');
+        expect(underTest.subIds).toEqual(expectedSubIds);
         expect(underTest.isCustomSubIdTabValid).toBeTruthy();
     });
 

@@ -68,6 +68,7 @@
                     <div *ngFor="let customCreative of customCreativeGroup">
                         <app-creative-links [isDisplayCreativeLinks]="customCreative.isDisplayCreativeLinks"
                                             [customCreative]="customCreative"
+                                            [subIds]="customCreative.subIds"
                                             [creativeBoxWidth]="creativeBoxWidth"></app-creative-links>
                     </div>
                 </div>

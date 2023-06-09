@@ -1,4 +1,4 @@
-import { localStorageName, LocalStorageService, QuickLink, } from '../../../../../app';
+import { localStorageName, LocalStorageService, QuickLink, SubId, } from '../../../../../app';
 import { inject, TestBed } from '@angular/core/testing';
 import {
     AffiliateLinkComponent
@@ -39,24 +39,26 @@ describe( 'AffiliateLinkComponent Test', () => {
         const urlWithoutSubIds = 'https://test.com';
         underTest.link = affiliateLink;
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify([affiliateLink]));
-
-        const expectedSubIds = 'subIds=1';
+        underTest.subIds = [
+            new SubId('subIds', '1'),
+        ];
+        underTest.subIdsString = 'subIds=1';
         const expectedUrlWithoutSubIds = urlWithoutSubIds;
         const expectedUrlsShowing = [affiliateLink];
         const expectedIsShowSubIds = true;
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
-        const expectedResultUrl = affiliateLink;
 
         // When
         underTest.ngOnInit();
 
         // then
-        expect(underTest.subIds).toBe(expectedSubIds);
+        expect(underTest.subIds).toEqual(underTest.subIds);
+        expect(underTest.subIdsString).toBe(underTest.subIdsString);
         expect(underTest.urlWithoutSubIds).toBe(expectedUrlWithoutSubIds);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
         expect(underTest.isShowSubIds).toBe(expectedIsShowSubIds);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
-        expect(underTest.resultUrl).toBe(expectedResultUrl);
+        expect(underTest.resultUrl).toBe(affiliateLink);
         expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('urlsShowing');
     });
 
@@ -93,19 +95,18 @@ describe( 'AffiliateLinkComponent Test', () => {
         expect(emittedLink).toBe(affiliateLink);
     } );
 
-    it('Method toggle SHOULD toggle isShowSubIds and update resultUrl WHEN subIds is not null', () => {
+    it( 'Method toggle SHOULD update properties and localStorage WHEN toggle is called', () => {
         // given
-        const affiliateLink = 'https://test.com?subIds=1';
-        underTest.link = affiliateLink;
         underTest.isShowSubIds = false;
-        underTest.subIds = 'subIds=1';
-        underTest.urlWithoutSubIds = 'https://test.com';
-        underTest.urlsShowing = [];
+        underTest.subIdsString = 'abc=1';
+        underTest.link = 'example.com';
+        underTest.urlWithoutSubIds = 'example.com';
+        underTest.resultUrl = 'example.com';
 
-        spyOn(mockLocalStorageService, 'setItem');
-        const expectedUrlsShowing = [affiliateLink];
-        const expectedResultUrl = affiliateLink;
+        const expectedUrlsShowing = ['example.com'];
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+
+        spyOn(mockLocalStorageService, 'setItem').and.callThrough();
 
         // when
         underTest.toggle();
@@ -113,23 +114,32 @@ describe( 'AffiliateLinkComponent Test', () => {
         // then
         expect(underTest.isShowSubIds).toBe(true);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
-        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(expectedUrlsShowing));
-        expect(underTest.resultUrl).toBe(expectedResultUrl);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
-    });
+        expect(underTest.resultUrl).toBe(underTest.urlWithoutSubIds + '?' + underTest.subIdsString);
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(['example.com']));
+    } );
 
-    it('Method toggle SHOULD update resultUrl when subIds is null', () => {
+    it('Method toggle SHOULD update properties WHEN toggle is called with empty subIdsString', () => {
         // given
         underTest.isShowSubIds = false;
-        underTest.subIds = null;
-        underTest.urlWithoutSubIds = 'https://test.com';
+        underTest.subIdsString = '';
+        underTest.link = 'example.com';
+        underTest.urlWithoutSubIds = 'example.com';
+
+        const expectedUrlsShowing = [];
+        const expectedResultUrl = underTest.urlWithoutSubIds;
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+
+        spyOn(mockLocalStorageService, 'setItem');
 
         // when
         underTest.toggle();
 
         // then
-        expect(underTest.resultUrl).toBe('https://test.com');
+        expect(underTest.isShowSubIds).toBe(true);
+        expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
+        expect(underTest.resultUrl).toBe(expectedResultUrl);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
+        expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
     });
 });

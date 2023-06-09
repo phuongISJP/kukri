@@ -1,5 +1,5 @@
 import { inject, TestBed } from '@angular/core/testing';
-import { CreativeLinksComponent, CustomCreative } from "../../../../app";
+import { CreativeLinksComponent, CustomCreative, SubId } from "../../../../app";
 
 import { NgNavigatorShareService } from 'ng-navigator-share';
 
@@ -96,7 +96,14 @@ describe( "CreativeLinksComponent Test", () => {
     
     it( "Method showCopiedSuccessAlert SHOULD set alertTextLinkCopiedSuccessSwitch alert WHEN text link is copied", () => {
         // given
-        const expectedCopiedLink = 'textLink';
+        underTest.subIds = [
+            new SubId( 'subId1', '1' ),
+            new SubId( 'subId2', '2' )
+        ];
+        const subIdsString = 'subId1=1&subId2=2';
+        underTest.customCreative = new CustomCreative();
+        underTest.customCreative.affiliateLink = 'http://affiliateLink.com';
+        const expectedCopiedLink = underTest.customCreative.affiliateLink + '?' + subIdsString;
         const customCreative = new CustomCreative();
         underTest.copiedLink = expectedCopiedLink;
         customCreative.affiliateLink = 'affiliateLink';

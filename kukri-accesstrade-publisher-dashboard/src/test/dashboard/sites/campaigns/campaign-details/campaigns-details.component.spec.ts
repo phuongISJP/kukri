@@ -4,7 +4,7 @@ import {
     CampaignsDetailsComponent
 } from 'src/app/dashboard/sites/campaigns/campaigns-details/campaigns-details.component';
 import { creativeType, localStorageName } from 'src/app/shared/constants';
-import { Campaign, ItemGroup, QuickLink, ShowCreative } from 'src/app/shared/models';
+import { Campaign, ItemGroup, QuickLink, ShowCreative, SubId, SubIdGroup } from 'src/app/shared/models';
 import {
     CampaignService,
     CountryService,
@@ -14,7 +14,7 @@ import {
     SiteService
 } from 'src/app/shared/services';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { Observable } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import quickLink = creativeType.quickLink;
 
 class MockCampaignService {
@@ -69,7 +69,12 @@ class MockPublisherAccountService {
 }
 
 class MockSiteService {
-    getCurrentSiteId() {};
+    getCurrentSiteId() {
+    };
+
+    listSubIds( siteId: number ): Observable<SubIdGroup> {
+        return of(null);
+    }
 }
 
 class MockActivatedRoute {
@@ -92,11 +97,20 @@ describe( 'CampaignsDetailsComponent Test', () => {
     const mockCreativeService = new MockCreativeService();
     const mockNgNavigatorShareService = new MockNgNavigatorShareService();
     const mockRouter = new MockRouter();
+    const subIdGroups: SubIdGroup = new SubIdGroup();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockPublisherAccountService = new MockPublisherAccountService();
     const mockCountryService = new MockCountryService();
 
     const currentSiteId:number = 10;
+    const subIds: SubId[] = [
+        new SubId('name1', 'subId1'),
+        new SubId('name2', 'subId2'),
+    ];
+    const subIdGroup: SubIdGroup = {
+        subIds,
+        baseTrackingUrl: 'baseTrackingUrl'
+    };
     const referralCampaignId:number = 100;
     const campaignId:number = 123;
     const campaignName: string = 'campaignName';
@@ -148,12 +162,15 @@ describe( 'CampaignsDetailsComponent Test', () => {
                 router,
                 localStorageService,
                 publisherAccountService,
-                countryService )
+                countryService );
+            underTest.subIds = subIds;
+            underTest.siteId = currentSiteId;
         }) );
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN finding campaign is error', () => {
         // given
         mockActivatedRoute.params = Observable.of( { 'id': campaignId, } );
+        underTest.siteId = currentSiteId;
 
         spyOn(underTest, 'setQueryParameters').and.stub();
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
@@ -162,6 +179,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         spyOn(underTest, 'findReferralLinks').and.stub();
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -178,6 +196,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.findReferralLinks).not.toHaveBeenCalled();
         expect(mockCreativeService.listCreativeAvailabilities).not.toHaveBeenCalled();
         expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
     });
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is referral campaign', () => {
@@ -197,6 +216,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -215,6 +235,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.findReferralLinks).toHaveBeenCalled();
         expect(mockCreativeService.listCreativeAvailabilities).not.toHaveBeenCalled();
         expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
     });
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is not approved', () => {
@@ -234,6 +255,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         spyOn(underTest, 'findReferralLinks').and.stub();
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.stub();
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -252,6 +274,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.findReferralLinks).not.toHaveBeenCalled();
         expect(mockCreativeService.listCreativeAvailabilities).not.toHaveBeenCalled();
         expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
     });
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is false', () => {
@@ -274,6 +297,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         spyOn(underTest, 'findReferralLinks').and.stub();
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
         spyOn(mockCreativeService, 'getQuickLink').and.stub();
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -293,6 +317,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.findReferralLinks).not.toHaveBeenCalled();
         expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockCreativeService.getQuickLink).not.toHaveBeenCalled();
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
     });
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is true and finding quick link is error ', () => {
@@ -315,6 +340,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         spyOn(underTest, 'findReferralLinks').and.stub();
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(Observable.throw(error));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -334,6 +360,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.findReferralLinks).not.toHaveBeenCalled();
         expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockCreativeService.getQuickLink).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
     });
 
     it('Method ngOnInit SHOULD set correct data and call correct methods WHEN campaign is not referral campaign and campaign affiliation status is approved quick link available is true and finding quick link is not error ', () => {
@@ -359,6 +386,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         spyOn(underTest, 'findReferralLinks').and.stub();
         spyOn(mockCreativeService, 'listCreativeAvailabilities').and.returnValue(Observable.of(creativeAvailabilityFlags));
         spyOn(mockCreativeService, 'getQuickLink').and.returnValue(Observable.of(quickLink));
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(Observable.of(subIdGroups));
 
         // when
         underTest.ngOnInit();
@@ -380,6 +408,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.findReferralLinks).not.toHaveBeenCalled();
         expect(mockCreativeService.listCreativeAvailabilities).toHaveBeenCalledWith(currentSiteId, campaignId);
         expect(mockCreativeService.getQuickLink).toHaveBeenCalledWith(currentSiteId, campaignId);
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(currentSiteId);
     });
 
     it('Method findReferralLinks SHOULD set correct data WHEN finding enabled influencer referral is error', () => {
@@ -926,20 +955,20 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(expected).toEqual(actual);
     });
 
-    it('Method toggle SHOULD toggle isShowSubIds and update resultUrl WHEN subIds is not null', () => {
+    it( 'Method toggle SHOULD update properties and localStorage WHEN toggle is called', () => {
         // given
-        const affiliateLink = 'https://test.com?subIds=1';
-        underTest.quickLink = new QuickLink(affiliateLink);
         underTest.isShowSubIds = false;
-        underTest.subIds = 'subIds=1';
-        underTest.quickLink.affiliateLink = affiliateLink;
-        underTest.urlWithoutSubIds = 'https://test.com';
-        underTest.urlsShowing = [];
+        underTest.subIdsString = 'abc=1';
+        underTest.quickLink = new QuickLink(
+            'example.com',
+        );
+        underTest.urlWithoutSubIds = 'example.com';
+        underTest.resultUrl = 'example.com';
 
-        spyOn(mockLocalStorageService, 'setItem');
-        const expectedUrlsShowing = [affiliateLink];
-        const expectedResultUrl = affiliateLink;
+        const expectedUrlsShowing = ['example.com'];
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+
+        spyOn(mockLocalStorageService, 'setItem').and.callThrough();
 
         // when
         underTest.toggle();
@@ -947,50 +976,65 @@ describe( 'CampaignsDetailsComponent Test', () => {
         // then
         expect(underTest.isShowSubIds).toBe(true);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
-        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(expectedUrlsShowing));
-        expect(underTest.resultUrl).toBe(expectedResultUrl);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
-    });
+        expect(underTest.resultUrl).toBe(underTest.urlWithoutSubIds + '?' + underTest.subIdsString);
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(['example.com']));
+    } );
 
-    it('Method toggle SHOULD update resultUrl when subIds is null', () => {
+    it('Method toggle SHOULD update properties WHEN toggle is called with empty subIdsString', () => {
         // given
         underTest.isShowSubIds = false;
-        underTest.subIds = null;
-        underTest.urlWithoutSubIds = 'https://test.com';
+        underTest.subIdsString = '';
+        underTest.quickLink = new QuickLink(
+            'example.com',
+        );
+        underTest.urlWithoutSubIds = 'example.com';
+
+        const expectedUrlsShowing = [];
+        const expectedResultUrl = underTest.urlWithoutSubIds;
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
+
+        spyOn(mockLocalStorageService, 'setItem');
 
         // when
         underTest.toggle();
 
         // then
-        expect(underTest.resultUrl).toBe('https://test.com');
+        expect(underTest.isShowSubIds).toBe(true);
+        expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
+        expect(underTest.resultUrl).toBe(expectedResultUrl);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
+        expect(mockLocalStorageService.setItem).not.toHaveBeenCalled();
     });
 
     it('Method prepareAffiliateLink SHOULD prepare affiliate link correctly WHEN called', () => {
-        // given
-        const quickLinkUrl = 'https://test.com?subIds=1';
-        const urlWithoutSubIds = 'https://test.com';
-        underTest.quickLinkUrl = quickLinkUrl;
-        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify([quickLinkUrl]));
+        // Set initial state
+        underTest.quickLinkUrl = 'example.com?param1=value1&param2=value2';
+        underTest.urlWithoutSubIds = '';
+        underTest.urlsShowing = [];
+        underTest.isShowSubIds = false;
+        underTest.subIdsString = 'subId1,subId2';
+        underTest.resultUrl = '';
 
-        const expectedSubIds = 'subIds=1';
-        const expectedUrlWithoutSubIds = urlWithoutSubIds;
-        const expectedUrlsShowing = [quickLinkUrl];
-        const expectedIsShowSubIds = true;
-        const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
-        const expectedResultUrl = quickLinkUrl;
+        const expectedUrlWithoutSubIds = 'example.com';
+        const expectedUrlsShowing = [];
+        const expectedToggleSubIdsVisibleText = 'Show Sub ID';
+        const expectedIsShowSubIds = false;
+        const expectedResultUrl = 'example.com';
 
-        // when
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify(underTest.urlsShowing));
+
+        // Call prepareAffiliateLink
         underTest.prepareAffiliateLink();
 
-        // then
-        expect(underTest.subIds).toBe(expectedSubIds);
+        // Check updated properties
         expect(underTest.urlWithoutSubIds).toBe(expectedUrlWithoutSubIds);
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
-        expect(underTest.isShowSubIds).toBe(expectedIsShowSubIds);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
+        expect(underTest.isShowSubIds).toBe(expectedIsShowSubIds);
         expect(underTest.resultUrl).toBe(expectedResultUrl);
-        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('urlsShowing');
+
+        // Check localStorageService.getStringItem is called with correct parameters
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.urlsShowing);
     });
 } );

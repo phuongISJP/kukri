@@ -1,10 +1,6 @@
-import {
-    Component,
-    Input,
-    OnChanges,
-    OnInit
-} from '@angular/core';
-import { CreativeLinks, CustomCreative } from '../../../../../../../shared/models';
+import { Component, Input, OnChanges, OnInit } from '@angular/core';
+import { CreativeLinks, CustomCreative, SubId } from '../../../../../../../shared/models';
+import { localStorageName, LocalStorageService } from "../../../../../../../shared";
 
 @Component({
     selector: 'app-creative-affiliate-links-tab',
@@ -16,11 +12,15 @@ export class AffiliateLinksTabComponent implements OnInit, OnChanges {
 
     creativeBoxWidth: number;
     creativeLinks: CustomCreative;
+    subIds: SubId[];
 
-    constructor() { }
+    constructor(
+        private localStorageService: LocalStorageService,
+    ) { }
 
     ngOnInit() {
         this.createCustomCreative( this.creative );
+        this.subIds = JSON.parse(this.localStorageService.getStringItem(localStorageName.subIds));
     }
 
     ngOnChanges() {

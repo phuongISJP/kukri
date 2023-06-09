@@ -23,10 +23,11 @@
     <label class="col-md-12 col-xs-12 link-name-normal">{{customCreative.name}}</label>
   </div>
   <at-affiliate-link *ngIf="customCreative.affiliateLink"
-          [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
-          [link]="customCreative.affiliateLink"
-          (copyAffiliateLink)="onCopyAffiliateLink($event)"
-          (shareAffiliateLink)="share($event)"
+                     [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
+                     [link]="customCreative.affiliateLink"
+                     [subIds]="subIds"
+                     (copyAffiliateLink)="onCopyAffiliateLink($event)"
+                     (shareAffiliateLink)="share($event)"
   ></at-affiliate-link>
   <div *ngIf="customCreative.textLink" class="row form-group">
     <label class="col-md-12 col-xs-12 link-name-medium bold-text">{{"Text Link Code" | translate}}</label>

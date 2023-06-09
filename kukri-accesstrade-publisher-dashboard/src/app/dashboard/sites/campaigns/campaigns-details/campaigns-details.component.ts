@@ -21,7 +21,7 @@ import {
     QuickLink,
     referralInvitationURLByCountryCode,
     ShowCreative,
-    SiteService
+    SiteService, SubId, SubIdGroup
 } from '../../../../shared';
 import { TutorialContainingPageBaseComponent } from '../../../tutorial-containing-page-base';
 import { NgNavigatorShareService } from 'ng-navigator-share';
@@ -47,7 +47,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
     quickLink: QuickLink;
     quickLinkUrl: string;
     toggleSubIdsVisibleText = SHOW_SUB_ID;
-    subIds: string;
+    subIdsString: string;
+    subIds: SubId[];
+    siteId: number;
     urlWithoutSubIds: string;
     isShowSubIds = false;
     resultUrl: string;
@@ -103,6 +105,14 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     ngOnInit() {
         this.isLoading = true;
+        this.siteId = this.siteService.getCurrentSiteId();
+        this.siteService.listSubIds(this.siteId).subscribe( ( subIdGroup: SubIdGroup ) => {
+            this.subIds = subIdGroup.subIds;
+            this.localStorageService.setItem( localStorageName.subIds, JSON.stringify( this.subIds ) );
+            if ( this.subIds && this.subIds.length > 0 ) {
+                this.subIdsString = this.subIds.map( subId => subId.name + '=' + subId.value ).join( '&' );
+            }
+        } );
         this.route.params.subscribe( params => {
             this.campaignId = params['id'];
             let originListTab = params['originListTab'];
@@ -152,12 +162,11 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     prepareAffiliateLink() {
         const affiliateLink = this.quickLinkUrl;
-        this.subIds = affiliateLink.split( '?' )[1];
         this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
         this.urlsShowing = JSON.parse(this.localStorageService.getStringItem(localStorageName.urlsShowing)) || [];
         this.isShowSubIds = this.urlsShowing.includes(affiliateLink);
         this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
-        this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIds : '');
+        this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
     }
 
     findReferralLinks() {
@@ -367,11 +376,11 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     toggle() {
         this.isShowSubIds = !this.isShowSubIds;
-        if ( this.subIds ) {
+        if ( this.subIdsString ) {
             this.isShowSubIds ? this.urlsShowing.push( this.quickLink.affiliateLink ) : this.urlsShowing.splice( this.urlsShowing.indexOf( this.quickLink.affiliateLink ), 1 );
             this.urlsShowing = [...new Set( this.urlsShowing )];
             this.localStorageService.setItem( localStorageName.urlsShowing, JSON.stringify( this.urlsShowing ) );
-            this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIds : '');
+            this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
         } else {
             this.resultUrl = this.urlWithoutSubIds;
         }

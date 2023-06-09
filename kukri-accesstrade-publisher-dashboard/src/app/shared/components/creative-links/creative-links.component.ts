@@ -1,6 +1,10 @@
 import { Component, Input } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { CustomCreative } from '../../models';
+import { CustomCreative, Item, SubId, SubIdGroup } from '../../models';
+import { LocalStorageService, SiteService } from "../../services";
+import { campaignTab, localStorageName } from "../../constants";
+import subIds = localStorageName.subIds;
+import affiliateLink = campaignTab.affiliateLink;
 
 @Component( {
     selector: 'app-creative-links',
@@ -9,6 +13,12 @@ import { CustomCreative } from '../../models';
 } )
 
 export class CreativeLinksComponent {
+    @Input() creativeBoxWidth: number = 0;
+    @Input() customCreative: CustomCreative;
+    @Input() isDisplayCreativeLinks: boolean;
+    @Input() isNew: boolean = false;
+    @Input() isAffiliateLink: boolean = false;
+    @Input() subIds: SubId[];
     alertAffiliateCopiedSuccessSwitch: boolean;
     alertBannerCopiedSuccessSwitch: boolean;
     alertCopiedFailedSwitch: boolean;
@@ -18,13 +28,10 @@ export class CreativeLinksComponent {
     copiedLink: string;
     notice = 'Sub IDs will still work even they are hidden in affiliate link URL';
 
-    @Input() creativeBoxWidth: number = 0;
-    @Input() customCreative: CustomCreative;
-    @Input() isDisplayCreativeLinks: boolean;
-    @Input() isNew: boolean = false;
-    @Input() isAffiliateLink: boolean = false;
-
-    constructor(private ngNavigatorShareService: NgNavigatorShareService) { }
+    constructor(
+        private ngNavigatorShareService: NgNavigatorShareService,
+        ) {
+    }
 
     ngOnInit() {
     }
@@ -47,9 +54,12 @@ export class CreativeLinksComponent {
     }
 
     showCopiedSuccessAlert() {
-        console.log( 'showCopiedSuccessAlert')
+        const subIdsString = this.subIds.map( subId => {
+            return subId.name + '=' + subId.value;
+        } ).join( '&' );
+        const currentLink = subIdsString ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
         switch ( this.copiedLink ) {
-            case this.customCreative.affiliateLink:
+            case currentLink:
                 this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
                 break;
             case this.customCreative.textLink:
@@ -70,7 +80,6 @@ export class CreativeLinksComponent {
     }
 
     showCopiedFailedAlert() {
-        console.log( 'showCopiedFailedAlert')
         this.alertCopiedFailedSwitch = !this.alertCopiedFailedSwitch;
     }
 

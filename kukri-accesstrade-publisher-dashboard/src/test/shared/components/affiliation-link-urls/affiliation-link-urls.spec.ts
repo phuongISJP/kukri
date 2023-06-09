@@ -1,6 +1,7 @@
-import { AffiliationLinkUrlsComponent, } from '../../../../app';
+import { AffiliationLinkUrlsComponent, SiteService, SubId, SubIdGroup, } from '../../../../app';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { inject, TestBed } from '@angular/core/testing';
+import { Observable, of } from "rxjs";
 
 class MockNgNavigatorShareService {
     canShare(): boolean { return false };
@@ -9,25 +10,57 @@ class MockNgNavigatorShareService {
     }
 };
 
+class MockSiteService {
+    listSubIds(siteId: number): Observable<SubIdGroup> {
+        return null;
+    }
+    getCurrentSiteId(): any {
+        return null;
+    }
+}
+
 describe( 'AffiliationLinkUrlsComponent Test', () => {
 
     let underTest: AffiliationLinkUrlsComponent;
     const mockNgNavigatorShareService: MockNgNavigatorShareService = new MockNgNavigatorShareService();
+    const mockSiteService: MockSiteService = new MockSiteService();
+    const siteId:number = 100;
 
-    beforeEach(() => {
+    beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
-                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService }
+                { provide: NgNavigatorShareService, useValue: mockNgNavigatorShareService },
+                { provide: SiteService, useValue: mockSiteService }
             ]
         } );
     } );
 
     beforeEach( inject( [NgNavigatorShareService],
-        ( ngNavigatorShareService: NgNavigatorShareService
+        ( ngNavigatorShareService: NgNavigatorShareService,
+          siteService: SiteService
         ) => {
             underTest = new AffiliationLinkUrlsComponent(
-                ngNavigatorShareService );
+                ngNavigatorShareService, siteService );
         }) );
+
+    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
+        // given
+        const subIdGroup = {
+            subIds: [
+                new SubId( 'subId1', 'subId1' ),
+                new SubId( 'subId2', 'subId2' ),
+            ]
+        };
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
+        spyOn(mockSiteService, 'listSubIds').and.returnValue(of(subIdGroup));
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(mockSiteService.listSubIds).toHaveBeenCalledWith(siteId);
+        expect(underTest.subIds).toEqual(subIdGroup.subIds);
+    } );
 
     it( 'Method onCopy SHOULD call correct method WHEN copied successfully', () => {
         // given

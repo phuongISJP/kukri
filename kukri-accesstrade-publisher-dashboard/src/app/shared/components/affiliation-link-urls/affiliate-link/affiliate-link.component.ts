@@ -1,7 +1,7 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { LocalStorageService } from '../../../services';
 import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../constants/custom-creative/custom-creative';
-import { QuickLink } from '../../../models';
+import { SubId } from '../../../models';
 import { localStorageName } from '../../../constants';
 
 @Component( {
@@ -14,32 +14,38 @@ export class AffiliateLinkComponent implements OnInit {
 
     @Input() linkTitle: string;
     @Input() link: string;
+    @Input() subIds: SubId[];
     @Output() copyAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
     @Output() shareAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
 
     toggleSubIdsVisibleText = SHOW_SUB_ID;
-    subIds: string;
     urlWithoutSubIds: string;
     isShowSubIds = false;
+    subIdsString: string;
+    siteId: number;
     resultUrl: string;
     urlsShowing: string[] = [];
+    urlWithSubIds: string;
 
     constructor(
-        private localStorageService: LocalStorageService,
+        private localStorageService: LocalStorageService
     ) {
-
     }
 
     ngOnInit() {
         const affiliateLink = this.link;
-        this.subIds = affiliateLink.split( '?' )[1];
+        if ( this.subIds && this.subIds.length > 0 ) {
+            this.subIdsString = this.subIds.map( ( subId: SubId ) => {
+                return subId.name + '=' + subId.value;
+            } ).join( '&' );
+        }
         this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
         this.urlsShowing = JSON.parse( this.localStorageService.getStringItem( localStorageName.urlsShowing ) ) || [];
         this.isShowSubIds = this.urlsShowing.includes( this.link );
         this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
-        this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIds : '');
+        this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
+        this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }
-
     onCopy( isCopied: boolean, affiliateLink: string ) {
         this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
     }
@@ -50,11 +56,11 @@ export class AffiliateLinkComponent implements OnInit {
 
     toggle() {
         this.isShowSubIds = !this.isShowSubIds;
-        if ( this.subIds ) {
+        if ( this.subIdsString ) {
             this.isShowSubIds ? this.urlsShowing.push( this.link ) : this.urlsShowing.splice( this.urlsShowing.indexOf( this.link ), 1 );
             this.urlsShowing = [...new Set( this.urlsShowing )];
             this.localStorageService.setItem( localStorageName.urlsShowing, JSON.stringify( this.urlsShowing ) );
-            this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIds : '');
+            this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
         } else {
             this.resultUrl = this.urlWithoutSubIds;
         }
