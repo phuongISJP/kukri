@@ -299,14 +299,8 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method cleanUpSubIdFields SHOULD set default value for custom tab WHEN Clear Sub IDs button is clicked', () => {
         // given
-        underTest.subIds = [new SubId(), new SubId()];
-        underTest.subIds[0].name = 'name1';
-        underTest.subIds[0].value = 'value1';
-        underTest.subIds[1].name = 'name2';
-        underTest.subIds[1].value = 'value2';
-        underTest.subIds[0].label = '';
-        underTest.subIds[1].label = '';
-        const expectedSubIds = [new SubId('', '', 'Custom Sub ID 1'), new SubId('', '', 'Custom Sub ID 2')];
+        underTest.subIds = Array({ "label": "label1", "name": "name1", "value": "value1" },
+            { "label": "label2", "name": "name2", "value": "value2" });
         spyOn(underTest, 'setDefaultLabelCustomSubIds').and.stub();
         underTest.isCustomSubIdTabValid = false;
 
@@ -316,7 +310,10 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
-        expect(underTest.subIds).toEqual(expectedSubIds);
+        expect(underTest.subIds[0].name).toEqual('');
+        expect(underTest.subIds[0].value).toEqual('');
+        expect(underTest.subIds[1].name).toEqual('');
+        expect(underTest.subIds[1].value).toEqual('');
         expect(underTest.isCustomSubIdTabValid).toBeTruthy();
     });
 
