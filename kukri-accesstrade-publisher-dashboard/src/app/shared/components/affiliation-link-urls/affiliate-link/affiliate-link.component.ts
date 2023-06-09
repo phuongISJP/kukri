@@ -58,8 +58,6 @@ export class AffiliateLinkComponent implements OnInit {
     toggle() {
         this.isShowSubIds = !this.isShowSubIds;
         if ( this.subIdsString ) {
-            console.log(this.subIdsString);
-            console.log(this.isShowSubIds);
             this.urlsShowing = JSON.parse( this.localStorageService.getStringItem( localStorageName.urlsShowing ) ) || [];
             this.isShowSubIds ? this.urlsShowing.push( this.link ) : this.urlsShowing.splice( this.urlsShowing.indexOf( this.link ), 1 );
             this.urlsShowing = [...new Set( this.urlsShowing )];
