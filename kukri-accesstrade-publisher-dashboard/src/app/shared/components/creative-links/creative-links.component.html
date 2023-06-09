@@ -26,6 +26,7 @@
                      [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
                      [link]="customCreative.affiliateLink"
                      [subIds]="subIds"
+                     [hideButton]="isAffiliateLink"
                      (copyAffiliateLink)="onCopyAffiliateLink($event)"
                      (shareAffiliateLink)="share($event)"
   ></at-affiliate-link>

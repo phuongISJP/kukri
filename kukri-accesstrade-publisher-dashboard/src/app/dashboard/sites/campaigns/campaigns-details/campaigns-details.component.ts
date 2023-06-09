@@ -141,7 +141,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                                             .subscribe(( quickLink: QuickLink ) => {
                                                 this.quickLink = quickLink;
                                                 this.quickLinkUrl = quickLink.affiliateLink;
-                                                this.prepareAffiliateLink();
                                                 this.isLoading = false;
                                             }, error => {
                                                 this.isFailed = true;
@@ -158,15 +157,6 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
                     });
             }
         });
-    }
-
-    prepareAffiliateLink() {
-        const affiliateLink = this.quickLinkUrl;
-        this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
-        this.urlsShowing = JSON.parse(this.localStorageService.getStringItem(localStorageName.urlsShowing)) || [];
-        this.isShowSubIds = this.urlsShowing.includes(affiliateLink);
-        this.toggleSubIdsVisibleText = this.isShowSubIds ? HIDE_SUB_ID : SHOW_SUB_ID;
-        this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
     }
 
     findReferralLinks() {
@@ -372,18 +362,5 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     generateInfluencerInvitationLinkUrl( countryCode: string, encodedHashedPublisherId: string ) {
         return this.getInfluencerDashboardUrl() + '/#/sign-in?' + this.appendParametersForInfluencerReferral( countryCode, encodedHashedPublisherId );
-    }
-
-    toggle() {
-        this.isShowSubIds = !this.isShowSubIds;
-        if ( this.subIdsString ) {
-            this.isShowSubIds ? this.urlsShowing.push( this.quickLink.affiliateLink ) : this.urlsShowing.splice( this.urlsShowing.indexOf( this.quickLink.affiliateLink ), 1 );
-            this.urlsShowing = [...new Set( this.urlsShowing )];
-            this.localStorageService.setItem( localStorageName.urlsShowing, JSON.stringify( this.urlsShowing ) );
-            this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
-        } else {
-            this.resultUrl = this.urlWithoutSubIds;
-        }
-        this.toggleSubIdsVisibleText = this.isShowSubIds ? 'Hide Sub ID' : 'Show Sub ID';
     }
 }

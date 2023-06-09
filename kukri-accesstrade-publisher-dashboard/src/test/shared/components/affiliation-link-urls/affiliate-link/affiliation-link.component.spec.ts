@@ -102,11 +102,12 @@ describe( 'AffiliateLinkComponent Test', () => {
         underTest.link = 'example.com';
         underTest.urlWithoutSubIds = 'example.com';
         underTest.resultUrl = 'example.com';
+        underTest.urlsShowing = [];
 
         const expectedUrlsShowing = ['example.com'];
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
-
-        spyOn(mockLocalStorageService, 'setItem').and.callThrough();
+        spyOn(mockLocalStorageService, 'setItem').and.stub();
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify(expectedUrlsShowing));
 
         // when
         underTest.toggle();
@@ -116,7 +117,8 @@ describe( 'AffiliateLinkComponent Test', () => {
         expect(underTest.urlsShowing).toEqual(expectedUrlsShowing);
         expect(underTest.toggleSubIdsVisibleText).toBe(expectedToggleSubIdsVisibleText);
         expect(underTest.resultUrl).toBe(underTest.urlWithoutSubIds + '?' + underTest.subIdsString);
-        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(['example.com']));
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith(localStorageName.urlsShowing);
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith(localStorageName.urlsShowing, JSON.stringify(expectedUrlsShowing));
     } );
 
     it('Method toggle SHOULD update properties WHEN toggle is called with empty subIdsString', () => {
@@ -129,7 +131,6 @@ describe( 'AffiliateLinkComponent Test', () => {
         const expectedUrlsShowing = [];
         const expectedResultUrl = underTest.urlWithoutSubIds;
         const expectedToggleSubIdsVisibleText = 'Hide Sub ID';
-
         spyOn(mockLocalStorageService, 'setItem');
 
         // when

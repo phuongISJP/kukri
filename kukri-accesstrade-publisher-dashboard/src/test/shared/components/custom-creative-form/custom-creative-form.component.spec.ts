@@ -310,10 +310,10 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
-        expect(underTest.subIds[0].name).toEqual('');
-        expect(underTest.subIds[0].value).toEqual('');
-        expect(underTest.subIds[1].name).toEqual('');
-        expect(underTest.subIds[1].value).toEqual('');
+        expect(underTest.subIds[0].name).toBeUndefined();
+        expect(underTest.subIds[0].value).toBeUndefined();
+        expect(underTest.subIds[1].name).toBeUndefined();
+        expect(underTest.subIds[1].value).toBeUndefined();
         expect(underTest.isCustomSubIdTabValid).toBeTruthy();
     });
 

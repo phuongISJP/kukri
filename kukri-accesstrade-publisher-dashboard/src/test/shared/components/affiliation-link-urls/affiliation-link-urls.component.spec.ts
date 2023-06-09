@@ -35,7 +35,7 @@ describe( 'AffiliationLinkUrlsComponent Test', () => {
         } );
     } );
 
-    beforeEach( inject( [NgNavigatorShareService],
+    beforeEach( inject( [NgNavigatorShareService, SiteService],
         ( ngNavigatorShareService: NgNavigatorShareService,
           siteService: SiteService
         ) => {
@@ -58,6 +58,7 @@ describe( 'AffiliationLinkUrlsComponent Test', () => {
         underTest.ngOnInit();
 
         // then
+        expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
         expect(mockSiteService.listSubIds).toHaveBeenCalledWith(siteId);
         expect(underTest.subIds).toEqual(subIdGroup.subIds);
     } );

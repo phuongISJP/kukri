@@ -1,10 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
-import { CustomCreative, Item, SubId, SubIdGroup } from '../../models';
-import { LocalStorageService, SiteService } from "../../services";
-import { campaignTab, localStorageName } from "../../constants";
-import subIds = localStorageName.subIds;
-import affiliateLink = campaignTab.affiliateLink;
+import { CustomCreative, SubId } from '../../models';
 
 @Component( {
     selector: 'app-creative-links',
@@ -33,8 +29,7 @@ export class CreativeLinksComponent {
         ) {
     }
 
-    ngOnInit() {
-    }
+    ngOnInit() {}
     onCopy( isCopied: boolean, affiliateLink: string ) {
         if ( isCopied ) {
             this.copiedLink = affiliateLink;
