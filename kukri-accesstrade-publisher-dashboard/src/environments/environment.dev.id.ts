@@ -32,8 +32,8 @@ export module env {
     export const influencerDashboardUrl = "https://localhost:5202";
     export const shopBonusPageLink = "https://shop-bonus.accesstrade.global/autologin.php?secret="
     export const isShopBonusEnabled: any = {
-        id: false,
+        id: true,
         my: true,
-        sg: false
+        sg: true
     };
 }
