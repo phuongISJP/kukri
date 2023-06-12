@@ -156,38 +156,53 @@ describe( "CustomCreativeLinksComponent Test", () => {
 
     it('Method ngOnInit SHOULD work correctly WHEN not occurred error', () => {
         // given
+        spyOn(underTest, 'getIdFromStorage').and.stub();
+        spyOn(underTest, 'getCustomCreatives').and.stub();
+        underTest.campaignTabAvailable = true;
+        underTest.isCustomCreativeAvailable = underTest.campaignTabAvailable;
+        underTest.isMobileView = true;
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect( underTest.isMobileView ).toBeFalsy();
+        expect( underTest.getIdFromStorage ).toHaveBeenCalled();
+        expect( underTest.getCustomCreatives).toHaveBeenCalled();
+    });
+
+    it('Method getCustomCreatives SHOULD return correct custom creatives WHEN not occurred error', () => {
+        // given
         const customCreatives: CustomCreative[] = [new CustomCreative()];
         const createdOns = [new Date('2023-03-20 10:06:12'), new Date('2023-04-12 14:01:17')];
-        const siteId: number = 100;
+        const siteId = 100;
+        underTest.siteId = siteId;
         underTest.campaignTabAvailable = true;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( false );
-        const htmlElement: HTMLElement = document.createElement( 'new-creative' );
-        spyOn( document, 'getElementById' ).and.returnValue( htmlElement );
         spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'setRangePicker').and.stub();
         spyOn(underTest, 'getSortedDates').and.returnValue(createdOns);
 
         // when
-        underTest.ngOnInit();
+        underTest.getCustomCreatives();
 
         // then
         Assert.assertSame( underTest.siteId, siteId );
         expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.customCreatives ).not.toBeNull();
-        expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith(siteId, underTest.campaignId );
-        expect( underTest.isMobileView ).toBeFalsy();
+        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith(underTest.siteId, underTest.campaignId);
         expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
         expect(underTest.initConditions).toHaveBeenCalled();
         expect(underTest.setRangePicker).toHaveBeenCalled();
     });
 
-    it( 'Method ngOnInit SHOULD set no list custom creative link and set isLoading false WHEN occurred error', () => {
+    it( 'Method getCustomCreatives SHOULD set no list custom creative link and set isLoading false WHEN occurred error', () => {
         // given
         const siteId = 101;
+        underTest.siteId = siteId;
+        underTest.campaignId = 1;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         const error = new Error();
         underTest.campaignTabAvailable = false;
@@ -200,10 +215,9 @@ describe( "CustomCreativeLinksComponent Test", () => {
         spyOn(underTest, 'getSortedDates').and.stub();
 
         // when
-        underTest.ngOnInit();
+        underTest.getCustomCreatives();
 
         // then
-        expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
         expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith( siteId, underTest.campaignId );
         expect( underTest.isLoading ).toBe( false );
         expect(underTest.initConditions).not.toHaveBeenCalled();
@@ -701,10 +715,36 @@ describe( "CustomCreativeLinksComponent Test", () => {
         };
 
         const csv = new Angular5Csv( expectedCsv, fileName, expectedOptions );
+
         // when
         underTest.download();
 
         // then
         expect( csv ).toBeDefined();
     } );
+
+    it('Method getIdFromStorage SHOULD update lastedCreativeIds with parsed ids from localStorage', () => {
+        // given
+        const ids = '[1, 2, 3]';
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(ids);
+
+        // when
+        underTest.getIdFromStorage();
+
+        // then
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('creativeIds');
+        expect(underTest.lastedCreativeIds).toEqual([1, 2, 3]);
+    });
+
+    it('Method getIdFromStorage SHOULD update lastedCreativeIds to an empty array if localStorage does not have ids', () => {
+        // given
+        spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(null);
+
+        // when
+        underTest.getIdFromStorage();
+
+        // then
+        expect(mockLocalStorageService.getStringItem).toHaveBeenCalledWith('creativeIds');
+        expect(underTest.lastedCreativeIds).toEqual([]);
+    });
 } );

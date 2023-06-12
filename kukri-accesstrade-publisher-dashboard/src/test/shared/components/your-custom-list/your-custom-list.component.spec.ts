@@ -24,8 +24,8 @@ import { Assert } from '../../../assert';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 
 class MockCreativeService {
-    reloadCustomCreatives: BehaviorSubject<boolean> = new BehaviorSubject<boolean>( true );
-    reloadCustomCreatives$: Observable<boolean> = this.reloadCustomCreatives.asObservable();
+    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
+    allCustomCreatives$: Observable<any> = new Observable<any>();
 
     listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
         return null;
@@ -101,6 +101,7 @@ describe( 'YourCustomListComponent Test', () => {
     const mockDatePipe = new MockDatePipe();
     const mockMomentService = new MockMomentService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const customCreatives: CustomCreative[] = [new CustomCreative(), new CustomCreative()];
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -171,6 +172,7 @@ describe( 'YourCustomListComponent Test', () => {
                     publisherAccountService,
                     localStorageService,
                 );
+                mockCreativeService.allCustomCreatives.next([new CustomCreative()]);
             }
         )
     );
@@ -188,10 +190,6 @@ describe( 'YourCustomListComponent Test', () => {
         ];
         underTest.campaignTabAvailable = true;
         underTest.isCustomCreativeAvailable = underTest.campaignTabAvailable;
-        mockCreativeService.reloadCustomCreatives.next( true );
-        mockCreativeService.reloadCustomCreatives$.subscribe( ( value ) => {
-            expect( value ).toBeTruthy();
-        } );
 
         // when
         underTest.ngOnInit();
@@ -204,6 +202,24 @@ describe( 'YourCustomListComponent Test', () => {
         expect( underTest.campaignTabAvailable ).toBeTruthy();
         expect( underTest.isCustomCreativeAvailable ).toBeTruthy();
     } );
+
+    it('Method getCustomCreatives SHOULD return correct custom creatives WHEN not occurred error', () => {
+        // given
+        const siteId = 100;
+        underTest.siteId = siteId;
+        underTest.campaignTabAvailable = true;
+        underTest.isLoading = true;
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
+        spyOn( mockCreativeService.allCustomCreatives$, 'subscribe' ).and.returnValue( of(customCreatives) );
+
+        // when
+        underTest.getCustomCreatives();
+
+        // then
+        Assert.assertSame( underTest.siteId, siteId );
+        expect( mockCreativeService.allCustomCreatives$.subscribe ).toHaveBeenCalled();
+        expect( underTest.customCreatives ).not.toBeNull();
+    });
 
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
