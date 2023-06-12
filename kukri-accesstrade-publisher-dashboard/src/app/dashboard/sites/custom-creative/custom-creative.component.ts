@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
     CreativeService,
-    CustomCreative, customCreativeTabName,
+    CustomCreative,
     DownloadCreative,
     LocalizationService,
     LocalStorageService,
@@ -11,7 +11,6 @@ import {
 } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
-import customCreative = customCreativeTabName.customCreative;
 
 @Component( {
     selector: 'app-custom-creative',

@@ -1,25 +1,25 @@
-import {Component, EventEmitter, Input} from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import {
-    CustomCreative,
-    CustomCreativeLinksSearchCondition, DownloadCreative,
-} from '../../models';
-import { CreativeService, GoogleChartsService, LocalizationService, SiteService } from '../../services';
+import { CustomCreative, CustomCreativeLinksSearchCondition, DownloadCreative, } from '../../models';
 import {
     CampaignService,
     CountryService,
+    CreativeService,
     DateRangePickerService,
     FileService,
+    GoogleChartsService,
+    LocalizationService,
+    LocalStorageService,
     MomentService,
     PublisherAccountService,
-    ReportService
+    ReportService,
+    SiteService
 } from '../../services';
-import {DatePipe} from '@angular/common';
-import {
-    DateBasedReportComponent
-} from '../../../dashboard/sites/reports/date-based-report.component';
-import { EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
+import { DatePipe } from '@angular/common';
+import { DateBasedReportComponent } from '../../../dashboard/sites/reports/date-based-report.component';
+import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { Subscription } from "rxjs/Subscription";
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -27,7 +27,7 @@ import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
     styleUrls: ['./custom-creative-links.component.css']
 } )
 
-export class CustomCreativeLinksComponent extends DateBasedReportComponent {
+export class CustomCreativeLinksComponent extends DateBasedReportComponent implements OnInit, OnDestroy{
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
@@ -46,6 +46,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     customCreatives: CustomCreative[] = [];
     customCreativesFilter: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
+    allCustomCreatives: CustomCreative[] = [];
     conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
 
     createdCustomCreative: CustomCreative = new CustomCreative();
@@ -65,6 +66,8 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     itemPerGroup: number;
     isNoData = true;
     isShowingSearch = false;
+    customCreativeSubscription: Subscription;
+    lastedCreativeIds: any[] = [];
     constructor(
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,
@@ -78,7 +81,8 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
         reportService: ReportService,
         fileService: FileService,
         countryService: CountryService,
-        publisherAccountService: PublisherAccountService
+        publisherAccountService: PublisherAccountService,
+        public localStorageService: LocalStorageService
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService,
             momentService, googleChartsService, reportService, localizationService,
@@ -87,26 +91,54 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
 
     ngOnInit() {
         this.isLoading = true;
+        this.getIdFromStorage();
+        this.getIdFromStorage();
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
-        this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
+        this.getCustomCreatives();
+    }
+
+    ngOnDestroy() {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+        }
+    }
+    getCustomCreatives() {
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .subscribe( ( customCreatives: CustomCreative[] ) => {
-                this.customCreatives = customCreatives;
-                this.conditions.fromDate = this.getSortedDates(this.customCreatives)[0];
-                this.totalCreativeCount = this.customCreatives.length;
-                this.isNoData = this.totalCreativeCount === 0;
-                this.isShowingSearch = !this.isNoData;
-                this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
-                this.initConditions();
-                this.setRangePicker();
-                this.updateOnLanguageChange();
-                this.isLoading = false;
-            },
+                    this.customCreatives = customCreatives.sort( ( a, b ) => {
+                        return b.id - a.id;
+                    } );
+                    this.getIdFromStorage();
+                    if ( this.lastedCreativeIds.length > 0 ) {
+                        const creativeIds = this.lastedCreativeIds.map( ( item ) => {
+                            return item.creativeId;
+                        } );
+                        this.customCreatives.forEach( ( creative: CustomCreative ) => {
+                            if ( creativeIds.indexOf( creative.id ) > -1 ) {
+                                creative.isNew = true;
+                            }
+                        } );
+                    }
+                    this.conditions.fromDate = this.getSortedDates(this.customCreatives)[0];
+                    this.totalCreativeCount = this.customCreatives.length;
+                    this.isNoData = this.totalCreativeCount === 0;
+                    this.isShowingSearch = !this.isNoData;
+                    this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
+                    this.initConditions();
+                    this.setRangePicker();
+                    this.updateOnLanguageChange();
+                    this.isLoading = false;
+                },
                 error => {
                     this.isLoading = false;
                 } );
+    }
 
+    getIdFromStorage() {
+        const ids = this.localStorageService.getStringItem( CREATIVE_IDS_KEY );
+        ids ? this.lastedCreativeIds = JSON.parse( ids ) : this.lastedCreativeIds = [];
     }
 
     setGroupedCustomCreatives(customCreatives: CustomCreative[],
@@ -139,8 +171,23 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
                 if ( response.isStatusOk ) {
+                    this.createdCustomCreative.isNew = true;
+                    this.lastedCreativeIds = this.lastedCreativeIds.filter( ( creativeId ) => {
+                        return creativeId.campaignId !== data.campaignId;
+                    } );
+                    this.lastedCreativeIds.push( {
+                        creativeId: this.createdCustomCreative.id,
+                        campaignId: data.campaignId,
+                    } );
                     this.createdCustomCreative.createdOn = this.momentService.getMoment();
                     this.customCreatives.push( this.createdCustomCreative );
+                    this.customCreatives = this.customCreatives.sort( ( a, b ) => {
+                        return b.id - a.id;
+                    } );
+                    this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify(this.lastedCreativeIds) );
+                    this.customCreatives.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = creative.id === this.createdCustomCreative.id;
+                    } );
                     this.customCreativesFilter = [];
                     this.totalCreativeCount = this.customCreatives.length;
                     this.isNoData = this.totalCreativeCount === 0;
@@ -157,9 +204,14 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent {
     }
 
     openOnlySelectedCreative( i: number ) {
-        var targetCreativeStatus = this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks;
+        const targetCreativeStatus = this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks;
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
-        this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks = !targetCreativeStatus
+        this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks = !targetCreativeStatus;
+        if ( this.customCreatives.find( customCreative => customCreative.id === i ).isNew ) {
+            this.customCreatives.find( customCreative => customCreative.id === i ).isNew = false;
+            this.lastedCreativeIds.splice( this.lastedCreativeIds.indexOf( i ), 1 );
+            this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
+        }
     }
 
     createGroup( customCreatives: CustomCreative[], size: number ) {

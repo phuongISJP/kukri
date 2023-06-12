@@ -253,7 +253,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     }
 
     hasDuplicates( name: string ) {
-        return name !== '' && this.subIds.filter( subId => subId.name === name ).length > 1;
+        return name !== undefined && name !== '' && this.subIds.filter( subId => subId.name === name ).length > 1;
     }
 
     isSelectedSubIdTabEmpty() {

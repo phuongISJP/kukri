@@ -1,11 +1,7 @@
 .campaign-custom-creatives {
-    align-items: flex-start;
-    align-self: stretch;
     background: #FFFFFF;
-    padding: 16px;
-    display: block;
     flex-direction: column;
-    flex: none;
+    display: flex;
     text-overflow: ellipsis;
 }
 
@@ -110,6 +106,18 @@
     padding: 0;
 }
 
+.green-point {
+    width: 8px;
+    height: 8px;
+    background-color: #4CAF50;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 4px;
+    position: absolute;
+    right: 15px;
+    top: 12px;
+}
+
 @media screen and (max-width: 768px) {
     .rm-px {
         padding-left: 0;
@@ -177,8 +185,14 @@
 }
 
 .empty-message {
+    min-height: 250px;
+    padding: 15px;
     text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
 
 @media screen and (min-width: 768px) {
     .download-btn {

@@ -13,7 +13,7 @@ export class AffiliateLinksTabComponent implements OnInit, OnChanges {
     creativeBoxWidth: number;
     creativeLinks: CustomCreative;
     subIds: SubId[];
-    QUICK_LINKS: string = 'Quick Link';
+    QUICK_LINK = 'Quick Link';
 
     constructor(
         private localStorageService: LocalStorageService,

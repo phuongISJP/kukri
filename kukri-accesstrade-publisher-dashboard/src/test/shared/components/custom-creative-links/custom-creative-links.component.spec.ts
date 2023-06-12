@@ -11,7 +11,7 @@ import {
     DateRangePickerService,
     FileService,
     GoogleChartsService,
-    LocalizationService,
+    LocalizationService, LocalStorageService,
     MomentService,
     PublisherAccountService,
     ReportService,
@@ -78,6 +78,14 @@ class MockDatePipe {
     }
 }
 
+class MockLocalStorageService {
+    getStringItem(key: string): string {
+        return null;
+    }
+
+    setItem(key: string, value: string): void {}
+}
+
 describe( "CustomCreativeLinksComponent Test", () => {
     let underTest: CustomCreativeLinksComponent;
     const mockCreativeService = new MockCreativeService();
@@ -87,6 +95,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
     const mockTranslateService = new MockTranslateService();
     const mockDatePipe = new MockDatePipe();
     const mockMomentService = new MockMomentService();
+    const mockLocalStorageService = new MockLocalStorageService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -104,12 +113,13 @@ describe( "CustomCreativeLinksComponent Test", () => {
                 { provide: FileService },
                 { provide: CountryService },
                 { provide: PublisherAccountService },
+                { provide: LocalStorageService, useValue: mockLocalStorageService }
             ]
         } );
     } );
 
     beforeEach(
-        inject( [CreativeService, GoogleChartsService, LocalizationService, SiteService, TranslateService, DatePipe, CampaignService, DateRangePickerService, MomentService, ReportService, FileService, CountryService, PublisherAccountService],
+        inject( [CreativeService, GoogleChartsService, LocalizationService, SiteService, TranslateService, DatePipe, CampaignService, DateRangePickerService, MomentService, ReportService, FileService, CountryService, PublisherAccountService, LocalStorageService],
             ( creativeService: CreativeService,
               googleChartsService: GoogleChartsService,
               localizationService: LocalizationService,
@@ -122,7 +132,9 @@ describe( "CustomCreativeLinksComponent Test", () => {
               reportService: ReportService,
               fileService: FileService,
               countryService: CountryService,
-              publisherAccountService: PublisherAccountService ) => {
+              publisherAccountService: PublisherAccountService,
+              localStorageService: LocalStorageService
+            ) => {
                 underTest = new CustomCreativeLinksComponent(
                     creativeService,
                     googleChartsService,
@@ -136,7 +148,8 @@ describe( "CustomCreativeLinksComponent Test", () => {
                     reportService,
                     fileService,
                     countryService,
-                    publisherAccountService );
+                    publisherAccountService,
+                    localStorageService);
             }
         )
     );
