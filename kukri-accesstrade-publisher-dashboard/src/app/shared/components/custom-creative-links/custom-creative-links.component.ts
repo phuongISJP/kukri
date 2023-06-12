@@ -90,8 +90,6 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
     }
 
     ngOnInit() {
-        this.isLoading = true;
-        this.getIdFromStorage();
         this.getIdFromStorage();
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
@@ -105,6 +103,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
         }
     }
     getCustomCreatives() {
+        this.isLoading = true;
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, this.campaignId )
             .subscribe( ( customCreatives: CustomCreative[] ) => {
                     this.customCreatives = customCreatives.sort( ( a, b ) => {
