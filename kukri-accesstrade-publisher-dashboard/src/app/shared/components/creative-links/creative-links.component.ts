@@ -52,7 +52,7 @@ export class CreativeLinksComponent {
         const subIdsString = this.subIds.map( subId => {
             return subId.name + '=' + subId.value;
         } ).join( '&' );
-        const currentLink = subIdsString ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
+        const currentLink = subIdsString && !this.isAffiliateLink ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
         switch ( this.copiedLink ) {
             case currentLink:
                 this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;

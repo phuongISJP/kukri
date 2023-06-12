@@ -25,7 +25,7 @@ import {
     LANDING_AND_IMAGE_URL,
     LANDING_URLS_PLACEHOLDER_DEFAULT
 } from '../../constants/custom-creative/custom-creative';
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from 'rxjs/Subscription';
 
 @Component( {
     selector: 'custom-creative-form',
@@ -155,7 +155,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
                 .find( item => this.validateUrl(landingUrls[0], item.shouldStartWithDomain) );
             if ( selectedCampaign ) {
                 this.campaignId = selectedCampaign.campaignId;
-                if ( !this.selectedCampaign  ) this.refreshCustomCreatives( this.campaignId );
+                if ( !this.selectedCampaign  ) { this.refreshCustomCreatives( this.campaignId ); }
                 const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
@@ -276,7 +276,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     }
 
     isSubIdsEmpty() {
-        return this.subIds.every( subId => (subId.name.length === 0 && subId.value.length === 0) );
+        return this.subIds.every( subId => !subId.name && !subId.value );
     }
 
     cleanUpSubIdFields( selectedSubIdTab: number ): void {
@@ -384,8 +384,8 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.showOptions = false;
             this.isLoading = false;
             this.alertAcceptedUrlFormat = false;
-            this.landingUrlsPlaceHolder ='';
-            this.landingUrlsPlaceHolderSeparateLine ='';
+            this.landingUrlsPlaceHolder = '';
+            this.landingUrlsPlaceHolderSeparateLine = '';
             this.acceptedUrls = null;
         }
     }
