@@ -90,7 +90,7 @@
       <div class="details-label text-font-normal">{{"REWARD" | translate}}</div>
       <div class="pd20 full-width">
         <div>
-          <div class="reward-details-label text-font-bold">{{"Rewards" | translate}}</div>
+          <div *ngIf="campaign.defaultRewards && campaign.defaultRewards.length > 0" class="reward-details-label text-font-bold">{{"Rewards" | translate}}</div>
           <div *ngIf="campaign.defaultRewards && campaign.defaultRewards.length > 0" >
             <pre
               class="reward-list pre-wrapped text-font-normal roboto-font"
@@ -98,9 +98,10 @@
               [innerHtml]="campaign.defaultRewards | rewards: campaign.currency:currencyCode:('Customer Type' | translate)"></pre>
           </div>
           <div *ngIf="campaign.categoryRewards && campaign.categoryRewards.length > 0 && campaign.isRewardsByCategoriesVisible">
-          <br>
-          <div class="reward-details-label text-font-bold">{{"Rewards by Categories" | translate}}</div>
-            <div class="all-category-reawrd" [class.expand]="showFullRewards">
+            <div class="reward-details-label text-font-bold" [class.pd20]="campaign.defaultRewards && campaign.defaultRewards.length > 0">
+              {{"Rewards by Categories" | translate}}
+            </div>
+            <div class="all-category-reawrd" [class.expand]="showFullRewards" [class.pd20]="campaign.defaultRewards && campaign.defaultRewards.length > 0">
               <div *ngFor="let categoryReward of campaign.categoryRewards">
                 <div>
                   <li style="list-style-type: disc">{{getMaxCategoryReward(categoryReward.maxReward, campaign.currency, currencyCode, ('Customer Type' | translate))}}</li>
@@ -129,7 +130,7 @@
       [class.expand]="showFullCountries">
       <div class="details-label text-font-normal">{{"Traffic" | translate}}</div>
       <div class="pd20 full-width">
-        <div >
+        <div>
           <div class ="col-md-4 col-xs-6">
             <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
             <div class="all-traffic-details" [class.expand]="showFullCountries">
