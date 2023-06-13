@@ -28,8 +28,8 @@ class MockCampaignService {
         return null;
     }
 
-    countCampaignSummariess: BehaviorSubject<CampaignCount> = new BehaviorSubject<CampaignCount>( new CampaignCount());
-    countCampaignSummariess$: Observable<CampaignCount> = new Observable();
+    countCampaignSummary: BehaviorSubject<CampaignCount> = new BehaviorSubject<CampaignCount>( new CampaignCount());
+    countCampaignSummary$: Observable<CampaignCount> = new Observable();
 }
 
 class MockPublisherAccountService {
@@ -162,7 +162,7 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
       spyOn( underTest, 'updateAllSelector' ).and.stub();
-      spyOn( mockCampaignService.countCampaignSummariess, 'next' ).withArgs(campaignCount).and.stub();
+      spyOn( mockCampaignService.countCampaignSummary, 'next' ).withArgs(campaignCount).and.stub();
       spyOn( underTest, 'navigateToFirstTab' ).and.stub();
  
       // when
@@ -270,5 +270,131 @@ describe('CampaignsListingComponent', () => {
     expect( underTest.allSelector ).toEqual( allSelector );
     expect( mockComponent.selectedSelectors ).toEqual( [ new ItemGroup('name1', 'value1'), new ItemGroup('name3', 'value3'),
             new ItemGroup('name4', 'value4'), new ItemGroup('name5', 'value5') ] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to recommended tab WHEN has campaign', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 3;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/recommended'] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to available tab WHEN unaffiliatedCampaignCount greater than zero', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 0;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    underTest.campaignCount.unaffiliatedCampaignCount = 3;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/available'] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to applied tab WHEN appliedCampaignCount greater than zero', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 0;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    underTest.campaignCount.unaffiliatedCampaignCount = 0;
+    underTest.campaignCount.appliedCampaignCount = 3;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/applied'] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to affiliated tab WHEN affiliatedCampaignCount greater than zero', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 0;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    underTest.campaignCount.unaffiliatedCampaignCount = 0;
+    underTest.campaignCount.appliedCampaignCount = 0;
+    underTest.campaignCount.affiliatedCampaignCount = 3;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/affiliated'] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to rejected tab WHEN rejectedCampaignCount greater than zero', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 0;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    underTest.campaignCount.unaffiliatedCampaignCount = 0;
+    underTest.campaignCount.appliedCampaignCount = 0;
+    underTest.campaignCount.affiliatedCampaignCount = 0;
+    underTest.campaignCount.rejectedCampaignCount = 3;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/rejected'] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to paused tab WHEN pausedCampaignCount greater than zero', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 0;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    underTest.campaignCount.unaffiliatedCampaignCount = 0;
+    underTest.campaignCount.appliedCampaignCount = 0;
+    underTest.campaignCount.affiliatedCampaignCount = 0;
+    underTest.campaignCount.rejectedCampaignCount = 0;
+    underTest.campaignCount.pausedCampaignCount = 3;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/paused'] );
+  } );
+
+  it( 'Method navigateToFirstTab SHOULD navigate to terminated tab WHEN terminatedCampaignCount greater than zero', () => {
+    // given
+    underTest.campaignCount = new CampaignCount();
+    underTest.campaignCount.fastestGrowingCampaignCount = 0;
+    underTest.campaignCount.topCampaignCount = 0;
+    underTest.campaignCount.featuredCampaignCount = 0;
+    underTest.campaignCount.unaffiliatedCampaignCount = 0;
+    underTest.campaignCount.appliedCampaignCount = 0;
+    underTest.campaignCount.affiliatedCampaignCount = 0;
+    underTest.campaignCount.rejectedCampaignCount = 0;
+    underTest.campaignCount.pausedCampaignCount = 0;
+    underTest.campaignCount.terminatedCampaignCount = 3;
+    spyOn( underTest, 'navigateCampaignTab' ).and.stub();
+
+    // when
+    underTest.navigateToFirstTab();
+
+    // then
+    expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/terminated'] );
   } );
 });
