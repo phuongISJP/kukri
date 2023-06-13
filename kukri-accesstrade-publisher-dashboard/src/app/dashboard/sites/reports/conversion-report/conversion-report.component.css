@@ -153,9 +153,11 @@ td[colspan="8"] {
     max-width: 100%;
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
     justify-content: space-between;
-    align-items: center;
     padding: 0 22px;
+    margin-top: 20px;
+    min-height: 200px;
 }
 
 .show-content {
@@ -170,7 +172,7 @@ td[colspan="8"] {
 }
 
 .pagination-fix {
-    padding-top: 24px;
+    padding-top: 0;
 }
 
 .show-content,.pagination-content {
