@@ -96,7 +96,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     };
 
     countCampaignSummary() {
-        this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+        this.campaignService.countCampaignSummary$
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
                     this.totalCampaignCount = campaignCount[this.campaignType];

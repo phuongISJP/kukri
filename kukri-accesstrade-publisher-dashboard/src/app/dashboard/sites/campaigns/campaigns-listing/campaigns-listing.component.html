@@ -6,7 +6,7 @@
 
                 <li *ngFor="let tab of campaignTabs" >
                     <a href="javascript:void(0)"
-                       *ngIf="tab.name == campaignTabName.recommended"
+                       *ngIf="tab.name == campaignTabName.recommended && tab.value > 0"
                        [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapRecommended])"
                        [ngClass]="{'active': tab.name === selectedTabName}"
                        (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapLogo])">{{ tab.name | translate | uppercase}}
@@ -23,9 +23,8 @@
                                       [message]="'Tap Recommended'"
                                       [direction]="'top'">
                     </tutorial-tooltip>
-
                     <a href="javascript:void(0)"
-                       *ngIf="tab.name == campaignTabName.affiliated"
+                       *ngIf="tab.name == campaignTabName.affiliated && tab.value > 0"
                        [class.layout-upper-relative]="isTutorialAvailable(tutorialStep[tutorialStep.tapAffiliated])"
                        [ngClass]="{'active': tab.name === selectedTabName}"
                        (click)="changeTab(tab.name); goToStep(tutorialStep[tutorialStep.tapAffiliatedCampaignLogo])">{{ tab.name | translate | uppercase}}
@@ -42,7 +41,7 @@
                                       [message]="'Tap Affiliated'"
                                       [direction]="'top'">
                     </tutorial-tooltip>
-                    <a href="javascript:void(0)" *ngIf="tab.name != campaignTabName.recommended && tab.name != campaignTabName.affiliated" [ngClass]="{'active': tab.name === selectedTabName}" (click)="changeTab(tab.name)">{{ tab.name | translate | uppercase}}<span class="campaign-number">&nbsp;({{tab.value}})</span></a>
+                    <a href="javascript:void(0)" *ngIf="tab.name != campaignTabName.recommended && tab.name != campaignTabName.affiliated && tab.value > 0" [ngClass]="{'active': tab.name === selectedTabName}" (click)="changeTab(tab.name)">{{ tab.name | translate | uppercase}}<span class="campaign-number">&nbsp;({{tab.value}})</span></a>
                 </li>
             </ul>
         </div>

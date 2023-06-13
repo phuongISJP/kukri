@@ -13,10 +13,10 @@ import {
     PublisherAccountService,
     SiteService
 } from 'src/app';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { ItemValuesPipe } from '../../../../../app/shared/pipes';
 import { CampaignCount } from '../../../../../app/shared/models';
-import { campaignTypes } from '../../../../../app/shared/constants';
+import { BehaviorSubject, of } from 'rxjs';
 
 class MockCampaignService {
     findCustomerCountries(): Observable<ItemGroup[]> {
@@ -27,6 +27,9 @@ class MockCampaignService {
             selectedCampaignTypes: string, selectedCountries: string ): Observable<CampaignCount> {
         return null;
     }
+
+    countCampaignSummariess: BehaviorSubject<CampaignCount> = new BehaviorSubject<CampaignCount>( new CampaignCount());
+    countCampaignSummariess$: Observable<CampaignCount> = new Observable();
 }
 
 class MockPublisherAccountService {
@@ -159,7 +162,9 @@ describe('CampaignsListingComponent', () => {
       spyOn( underTest, 'createCampaignTabItems' ).and.stub();
       spyOn( underTest, 'setCurrentTabCount' ).and.stub();
       spyOn( underTest, 'updateAllSelector' ).and.stub();
-
+      spyOn( mockCampaignService.countCampaignSummariess, 'next' ).withArgs(campaignCount).and.stub();
+      spyOn( underTest, 'navigateToFirstTab' ).and.stub();
+ 
       // when
       underTest.ngOnInit();
 
@@ -171,7 +176,7 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.selectedCampaignTypes ).toEqual( [new Item( '', 'CPA' ), new Item( '', 'CPL' )] );
       expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
       expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
-      expect( underTest.campaignCount ).toBe( campaignCount );
+      expect( underTest.campaignCount ).toEqual( campaignCount );
 
       expect( underTest.isLoading ).toBeFalsy();
       expect( underTest.isFailed ).toBeFalsy();

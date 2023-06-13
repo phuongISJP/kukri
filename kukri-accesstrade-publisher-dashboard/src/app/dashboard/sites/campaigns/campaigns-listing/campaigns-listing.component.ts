@@ -98,8 +98,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
             this.campaignService.countCampaignSummaries( this.siteId, this.searchedKeyword, this.searchedCampaignCategories, this.searchedCampaignTypes, this.searchedCountries )
                 .subscribe(( campaignCount : CampaignCount ) => {
                     this.campaignCount = campaignCount;
+                    this.campaignService.countCampaignSummary.next(campaignCount);
                     this.createCampaignTabItems();
                     this.setCurrentTabCount( this.selectedTabName);
+                    if (this.selectedTabCount == 0) {
+                        this.navigateToFirstTab();
+                    }
                     this.isLoading = false;
                 },
                 error => {
@@ -125,7 +129,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     createCampaignTabItems() {
         this.campaignTabs = [
-            new Item( campaignTabName.recommended, this.defaultCampaignCount ),
+            new Item( campaignTabName.recommended, this.campaignCount.featuredCampaignCount + this.campaignCount.fastestGrowingCampaignCount + this.campaignCount.topCampaignCount ),
             new Item( campaignTabName.available, this.campaignCount.unaffiliatedCampaignCount ),
             new Item( campaignTabName.applied, this.campaignCount.appliedCampaignCount ),
             new Item( campaignTabName.affiliated, this.campaignCount.affiliatedCampaignCount ),
@@ -220,5 +224,23 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
 
     shareSelectedSelectors(component: BaseCampaignsListingComponent) {
         this.childComponent = component;
+    }
+
+    navigateToFirstTab() {
+        if (this.campaignCount.topCampaignCount + this.campaignCount.featuredCampaignCount + this.campaignCount.fastestGrowingCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.recommended.toLowerCase()}`]);
+        } else if (this.campaignCount.unaffiliatedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.available.toLowerCase()}`]);
+        } else if (this.campaignCount.appliedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.applied.toLowerCase()}`]);
+        } else if (this.campaignCount.affiliatedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.affiliated.toLowerCase()}`]);
+        } else if (this.campaignCount.rejectedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.rejected.toLowerCase()}`]);
+        } else if (this.campaignCount.pausedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.paused.toLowerCase()}`]);
+        } else if (this.campaignCount.terminatedCampaignCount > 0) {
+            this.navigateCampaignTab([`/dashboard/sites/campaigns/listing/${campaignTabName.terminated.toLowerCase()}`]);
+        }
     }
 }
