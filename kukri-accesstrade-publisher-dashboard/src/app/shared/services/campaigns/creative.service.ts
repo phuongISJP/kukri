@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Http } from '@angular/http';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 import { ApiService } from '../common';
 import { 
@@ -18,6 +18,12 @@ import { OriginalCreativeDetails } from '../../models/campaigns/creatives/origin
 @Injectable()
 export class CreativeService {
     constructor( private http: Http, private apiService: ApiService ) { }
+
+    reloadCustomCreatives: BehaviorSubject<boolean> = new BehaviorSubject<boolean>( true );
+    reloadCustomCreatives$: Observable<boolean> = this.reloadCustomCreatives.asObservable();
+
+    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
+    allCustomCreatives$: Observable<CustomCreative[]> = this.allCustomCreatives.asObservable();
 
     listCreativeSummaries( siteId: number, campaignId: number ): Observable<ItemGroup[]> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/creatives/summaries?siteId=${siteId}` );

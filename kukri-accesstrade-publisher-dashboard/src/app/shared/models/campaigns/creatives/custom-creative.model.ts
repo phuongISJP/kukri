@@ -1,4 +1,5 @@
 import { Item } from '../../common';
+import { SubId } from "../../account-settings";
 
 export class CustomCreative {
     id: number;
@@ -10,7 +11,7 @@ export class CustomCreative {
     affiliateLink: string;
     textLink: string;
     imageLink: string;
-    subIds: Item[] = [];
+    subIds: SubId[] = [];
     trackingTemplate: string;
     finalUrl: string;
     isGoogleAdsUrlsVisible: boolean;
@@ -22,6 +23,7 @@ export class CustomCreative {
     landingUrls: string[];
     siteId: number;
     createdOn: string;
+    isNew?: boolean;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
                  selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,
