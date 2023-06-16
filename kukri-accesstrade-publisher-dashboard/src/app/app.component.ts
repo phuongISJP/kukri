@@ -36,6 +36,7 @@ export class AppComponent {
         this.subscription = scrollService.scroll.subscribe(( isScrollAvailable: boolean ) => {
             this.renderer.setElementClass( this.elementRef.nativeElement, 'modal-open', !isScrollAvailable );
         } );
+        this.insertScriptForGoogleTagMamager();
 
         this.initMetaTag();
     }
@@ -65,5 +66,24 @@ export class AppComponent {
                 this.metaTagDescription = env.globalMetaTagDescription;
             }
         });
+    }
+
+    insertScriptForGoogleTagMamager() {
+        const dataLayer = 'dataLayer';
+        window[dataLayer] = window[dataLayer] || [];
+        window[dataLayer].push({
+            'gtm.start' : new Date().getTime(),
+            event : 'gtm.js'
+        });
+        const s = document.createElement( 'script' );
+        const scriptId = 'gtm_script';
+        s.src = 'https://www.googletagmanager.com/gtm.js?id=' + env.googleTagManagerId;
+        s.async = true;
+        s.id = scriptId;
+        const oldScript = document.getElementById( scriptId );
+        if ( !oldScript ) {
+            const e = document.getElementsByTagName( 'script' )[0];
+            e.parentNode.insertBefore( s, e );
+        }
     }
 }
