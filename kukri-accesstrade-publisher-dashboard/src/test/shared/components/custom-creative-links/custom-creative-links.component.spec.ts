@@ -58,7 +58,7 @@ class MockSiteService {
 }
 
 class MockGoogleChartsService {
-    isSmartPhoneWidth() : boolean {
+    isSmartPhoneWidth(): boolean {
         return false;
     }
 }
@@ -86,7 +86,7 @@ class MockLocalStorageService {
     setItem(key: string, value: string): void {}
 }
 
-describe( "CustomCreativeLinksComponent Test", () => {
+describe( 'CustomCreativeLinksComponent Test', () => {
     let underTest: CustomCreativeLinksComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
@@ -158,8 +158,10 @@ describe( "CustomCreativeLinksComponent Test", () => {
         // given
         const customCreatives: CustomCreative[] = [new CustomCreative()];
         const createdOns = [new Date('2023-03-20 10:06:12'), new Date('2023-04-12 14:01:17')];
-        const siteId: number = 100;
+        const siteId = 100;
         underTest.campaignTabAvailable = true;
+        const conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition(1, 15);
+        underTest.conditions = conditions;
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
         spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( false );
@@ -175,10 +177,9 @@ describe( "CustomCreativeLinksComponent Test", () => {
 
         // then
         Assert.assertSame( underTest.siteId, siteId );
-        expect( underTest.isLoading ).toBeFalsy();
         expect( underTest.customCreatives ).not.toBeNull();
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith(siteId, underTest.campaignId );
+        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith(siteId, underTest.campaignId, conditions );
         expect( underTest.isMobileView ).toBeFalsy();
         expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
         expect(underTest.initConditions).toHaveBeenCalled();
@@ -191,6 +192,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
         const error = new Error();
         underTest.campaignTabAvailable = false;
+        const conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition(1, 15);
         const htmlElement: HTMLElement = document.createElement( 'new-creative' );
         spyOn( document, 'getElementById' ).and.returnValue( htmlElement );
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.throw( error ) );
@@ -204,7 +206,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
 
         // then
         expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
-        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith( siteId, underTest.campaignId );
+        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith( siteId, underTest.campaignId, conditions );
         expect( underTest.isLoading ).toBe( false );
         expect(underTest.initConditions).not.toHaveBeenCalled();
         expect(underTest.setRangePicker).not.toHaveBeenCalled();
@@ -240,9 +242,9 @@ describe( "CustomCreativeLinksComponent Test", () => {
 
     it('Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
         // given
-        const customCreative:CustomCreative = new CustomCreative();
+        const customCreative: CustomCreative = new CustomCreative();
         const customCreatives: CustomCreative[] = [];
-        spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ 'isStatusOk': true, 'data': [customCreative]}));
+        spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of({ isStatusOk: true, data: [customCreative]}));
         spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue(Observable.of(customCreatives));
         spyOn( underTest, 'setGroupedCustomCreatives' ).and.stub();
         spyOn( underTest, 'localizePaginationMessage' ).and.stub();
@@ -422,7 +424,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
     it('Method search SHOULD work correctly data WHEN keyword is empty or null ', () => {
         // given
         underTest.conditions =
-            new CustomCreativeLinksSearchCondition('', '2023-03-01', '2023-03-31');
+            new CustomCreativeLinksSearchCondition(1, 15, '2023-03-01', '2023-03-31');
         const customCreative1: CustomCreative = new CustomCreative('test', 'test1', 'test2',
             null, true, true, true, '2023-03-15');
         const customCreative2: CustomCreative = new CustomCreative('test1', 'test2', 'test3',
@@ -442,14 +444,13 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect(underTest.closeAllCreatives).toHaveBeenCalled();
         expect(mockMomentService.compareIsBetweenTwoDates).toHaveBeenCalled();
         expect(underTest.customCreativesFilter).toEqual(expected);
-        expect(underTest.isNoData).toBeFalsy();
         expect(underTest.isDisplayPagination).toBeFalsy();
     });
 
     it('Method search SHOULD work correctly data WHEN keyword is not null or empty ', () => {
         // given
         underTest.conditions =
-            new CustomCreativeLinksSearchCondition('JOHnnY', '2023-03-01', '2023-03-31');
+            new CustomCreativeLinksSearchCondition(1, 15,  '2023-03-01', '2023-03-31', 'JOHnnY');
         const customCreative1: CustomCreative = new CustomCreative('test', 'test1', 'test2',
             null, true, true, true, '2023-03-15', 'johnny');
         const customCreative2: CustomCreative = new CustomCreative('test1', 'test2', 'test3',
@@ -469,7 +470,6 @@ describe( "CustomCreativeLinksComponent Test", () => {
         expect(underTest.closeAllCreatives).toHaveBeenCalled();
         expect(mockMomentService.compareIsBetweenTwoDates).toHaveBeenCalled();
         expect(underTest.customCreativesFilter).toEqual(expected);
-        expect(underTest.isNoData).toBeFalsy();
         expect(underTest.isDisplayPagination).toBeFalsy();
     });
 
@@ -479,11 +479,11 @@ describe( "CustomCreativeLinksComponent Test", () => {
         const currentDate = new Date().toISOString();
         const fromDate = '2023-03-01';
         underTest.conditions =
-            new CustomCreativeLinksSearchCondition('', fromDate, '');
+            new CustomCreativeLinksSearchCondition(1, 15,  '2023-03-01');
         spyOn(mockMomentService, 'getMoment').and.returnValue(currentDate);
         spyOn(mockDatePipe, 'transform').and.returnValue(fromDate);
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(true);
-        const expected = new CustomCreativeLinksSearchCondition('', fromDate, currentDate);
+        const expected = new CustomCreativeLinksSearchCondition(1, 15, fromDate);
 
         // when
         underTest.initConditions();
@@ -497,11 +497,11 @@ describe( "CustomCreativeLinksComponent Test", () => {
         // given
         underTest.isShowingSearch = true;
         const currentDate = new Date().toISOString();
-        underTest.conditions = new CustomCreativeLinksSearchCondition();
+        underTest.conditions = new CustomCreativeLinksSearchCondition(1, 15);
         spyOn(mockMomentService, 'getMoment').and.returnValue(currentDate);
         spyOn(mockDatePipe, 'transform').and.returnValue(currentDate);
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(true);
-        const expected = new CustomCreativeLinksSearchCondition('', currentDate, currentDate);
+        const expected = new CustomCreativeLinksSearchCondition(1, 15, currentDate, currentDate);
 
         // when
         underTest.initConditions();
@@ -566,7 +566,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
         // given
         const fromDate = '2023-03-01';
         const toDate = '2023-03-22';
-        underTest.conditions = new CustomCreativeLinksSearchCondition('', fromDate, toDate);
+        underTest.conditions = new CustomCreativeLinksSearchCondition(1, 15, fromDate, toDate);
         spyOn(underTest, 'initDateRangePickerWithoutShowCalendar').and.stub();
 
         // when
@@ -608,7 +608,7 @@ describe( "CustomCreativeLinksComponent Test", () => {
 
     it('Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {
         // given
-        underTest.conditions = new CustomCreativeLinksSearchCondition('', '', '');
+        underTest.conditions = new CustomCreativeLinksSearchCondition(1, 15, '', '', '');
         const momentRange: any = {};
         momentRange.start = '2019-05-01';
         momentRange.end = '2019-06-01';

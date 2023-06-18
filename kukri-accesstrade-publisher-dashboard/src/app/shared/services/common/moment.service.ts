@@ -20,6 +20,7 @@ export class MomentService {
     readonly dateTimeFormat: string = 'YYYYMMDDHHmmss';
     readonly dateRangeSeparator: string = ' ~ ';
     readonly dateTimeInMinuteFormat: string = 'HH:00, MMM DD';
+    readonly formatUTC: string = 'YYYY-MM-DDTHH:mm:ss[Z]';
 
     /**
      * Generate a number of unix time in seconds.
@@ -49,6 +50,10 @@ export class MomentService {
      */
     formatDate( momentDate: any, dateFormat: string = this.defaultDateFormat ): string {
         return momentDate.format( dateFormat );
+    }
+
+    formatUTCDateTime( momentDate: any, dateFormat: string = this.formatUTC ): string {
+        return moment( momentDate ).format( dateFormat );
     }
 
     /**
@@ -357,6 +362,12 @@ export class MomentService {
      */
     getDateTimeWithTimezone( zoneId: string ): moment.Moment {
         return this.getMoment().tz( zoneId );
+    }
+
+    setDateTimeWithTimezone(date: string, zoneId: string) {
+        const localDateTime =  moment(date).tz(zoneId);
+        return this.formatDate(
+            localDateTime, this.dateTimeFormat );
     }
 
     /**

@@ -15,9 +15,8 @@ class MockSiteService {
 }
 
 class MockCreativeService {
-
-    reloadCustomCreatives: BehaviorSubject<boolean> = new BehaviorSubject<boolean>( true );
-    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
+    currentPageCustomCreatives = new BehaviorSubject( [] );
+    currentPageCustomCreatives$ = this.currentPageCustomCreatives.asObservable();
     generateCustomCreatives(): Observable<any> {
         return null;
     }
@@ -92,7 +91,7 @@ describe( 'CustomCreativeComponent Test', () => {
             'https://test2.com',
             'https://test3.com',
         );
-        const allCustomCreatives = [
+        const currentPageCustomCreatives = [
             new CustomCreative(
                 'https://test4.com',
                 'https://test5.com',
@@ -104,12 +103,12 @@ describe( 'CustomCreativeComponent Test', () => {
                 'https://test9.com',
             ),
         ];
-        underTest.allCustomCreatives = allCustomCreatives;
+        underTest.currentPageCustomCreatives = currentPageCustomCreatives;
         underTest.customCreatives = customCreatives;
-        const expected = [...customCreatives, ...allCustomCreatives];
+        const expected = [...customCreatives, ...currentPageCustomCreatives];
         const event = { type: HttpEventType.Response, body: customCreatives };
         spyOn( mockCreativeService, 'generateCustomCreatives' ).and.returnValue( of( event ) );
-        spyOn( mockCreativeService.allCustomCreatives, 'next' ).withArgs( expected ).and.stub();
+        spyOn( mockCreativeService.currentPageCustomCreatives, 'next' ).withArgs( expected ).and.stub();
 
         // when
         underTest.generate( data );
@@ -117,7 +116,7 @@ describe( 'CustomCreativeComponent Test', () => {
         // then
         expect( underTest.customCreatives ).toEqual( customCreatives );
         expect( mockCreativeService.generateCustomCreatives ).toHaveBeenCalled();
-        expect( underTest.allCustomCreatives).toEqual( expected );
-        expect( mockCreativeService.allCustomCreatives.next ).toHaveBeenCalledWith( expected );
+        expect( underTest.currentPageCustomCreatives ).toEqual( expected );
+        expect( mockCreativeService.currentPageCustomCreatives.next ).toHaveBeenCalledWith( expected );
     } );
 } );

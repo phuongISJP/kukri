@@ -6,12 +6,12 @@ import {
     ADDITIONAL_SUB_ID,
     AdditionalSubId,
     CreativeService,
-    CustomCreative,
-    CustomCreativeFormComponent,
-    defaultAcceptedLandingUrlsPattern,
+    CustomCreative, CustomCreativeData,
+    CustomCreativeFormComponent, CustomCreativeLinksSearchCondition,
+    defaultAcceptedLandingUrlsPattern, GoogleChartsService,
     INPUT_MAX_URL,
     Item,
-    ItemGroup,
+    ItemGroup, MomentService,
     SiteService,
     SubId,
     SubIdGroup
@@ -20,13 +20,14 @@ import { Assert } from '../../../assert';
 import {
     CampaignAcceptLinkRule
 } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from 'rxjs/Subscription';
 
 class MockCreativeService {
 
-    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>([]);
+    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>({});
+    currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
 
-    listCustomCreatives(siteId: number, campaignId: number): Observable<CustomCreative[]> {
+    listCustomCreatives(siteId: number, campaignId: number, conditions: any): Observable<any> {
         return null;
     }
     getCustomCreativeAcceptedUrls(siteId: number, campaignId: number): Observable<any> {
@@ -56,29 +57,47 @@ class MockSiteService {
     }
 }
 
+class MockGoogleChartsService {
+    isSmartPhoneWidth(): boolean {
+        return false;
+    }
+}
+
+class MockMomentService {
+}
+
 describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
+    const mockGoogleChartsService = new MockGoogleChartsService();
+    const mockMomentService = new MockMomentService();
     const siteId: number = 100;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: GoogleChartsService, useValue: mockGoogleChartsService},
+                { provide: MomentService, useValue: mockMomentService}
             ]
         });
     });
 
     beforeEach(
-        inject([CreativeService, SiteService],
+        inject([CreativeService, SiteService, GoogleChartsService, MomentService],
             (
                 creativeService: CreativeService,
-                siteService: SiteService) => {
+                siteService: SiteService,
+                googleChartsService: GoogleChartsService,
+                momentService: MomentService
+            ) => {
                 underTest = new CustomCreativeFormComponent(
                     siteService,
-                    creativeService
+                    creativeService,
+                    googleChartsService,
+                    momentService,
                 );
                 underTest.customCreativeSubscription = new Subscription();
             }
@@ -93,6 +112,8 @@ describe("CustomCreativeFormComponent Test", () => {
         const subIdGroups: SubIdGroup = new SubIdGroup();
         underTest.isCustomCreativeAvailable = true;
         underTest.isMultipleCustomCreative = false;
+        underTest.isMobileView = false;
+        spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(false);
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(Observable.of([]));
@@ -106,6 +127,7 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).not.toBeNull();
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.siteId).toEqual(siteId);
+        expect(underTest.isMobileView).toBeFalsy();
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockCreativeService.getCustomCreativeEnabledCampaigns).not.toHaveBeenCalledWith(siteId);
@@ -786,6 +808,8 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         const campaignId = 1;
         underTest.siteId = 2;
+        const conditions = new CustomCreativeLinksSearchCondition(1, 15);
+        underTest.conditions = conditions;
         const mockCustomCreatives = [
             new CustomCreative('https://subdomain.example1.com', 'https://test1.com/test.jpg'),
             new CustomCreative('https://subdomain.example2.com', 'https://test2.com/test.jpg'),
@@ -797,7 +821,7 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.refreshCustomCreatives(campaignId);
 
         // then
-        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId);
+        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId, conditions);
     });
 
     function initSubIds(): Array<SubId> {
