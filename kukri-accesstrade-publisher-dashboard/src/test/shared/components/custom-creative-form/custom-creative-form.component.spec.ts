@@ -64,6 +64,28 @@ class MockGoogleChartsService {
 }
 
 class MockMomentService {
+    getMoment() {
+        return null;
+    }
+    formatDate( momentDate: any, dateFormat: string ): string {
+        return null;
+    }
+
+    compareIsBetweenTwoDates( targetDate: any, fromMomentDate: any, toMomentDate: any ): boolean {
+        return false;
+    }
+
+    getDateToday(): any {
+        return null;
+    }
+
+    getDateDaysBefore( days: number ): any {
+        return null;
+    }
+
+    createDateParameter( date: string, mockZoneId: string ): any {
+        return null;
+    }
 }
 
 describe("CustomCreativeFormComponent Test", () => {
@@ -113,6 +135,7 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.isCustomCreativeAvailable = true;
         underTest.isMultipleCustomCreative = false;
         underTest.isMobileView = false;
+        spyOn(underTest, 'initConditions').and.stub();
         spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(false);
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
@@ -732,7 +755,6 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         const expectedSelectedCampaign = new Item('Shopee', 1);
         underTest.campaignId = 1;
-        spyOn(underTest, 'refreshCustomCreatives').withArgs(underTest.campaignId).and.stub();
         spyOn(underTest, 'getCustomCreativeAcceptedUrls').and.stub();
         spyOn(underTest, 'landingUrlsChanged').and.stub();
 
@@ -740,14 +762,12 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.onCampaignChanged(expectedSelectedCampaign);
 
         // then
-        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId);
         expect(underTest.selectedCampaign).toEqual(expectedSelectedCampaign);
         expect(underTest.newCustomCreative.campaignName).toEqual('Shopee');
         expect(underTest.newCustomCreative.campaignId).toEqual(1);
         expect(underTest.campaignId).toEqual(1);
         expect(underTest.getCustomCreativeAcceptedUrls).toHaveBeenCalled();
         expect(underTest.landingUrlsChanged).toHaveBeenCalled();
-        expect(underTest.customCreativeSubscription).toBeDefined();
     });
 
     it('Method onCampaignChanged SHOULD not call getCustomCreativeAcceptedUrls and landingUrlsChanged WHEN is not selectedCampaign', () => {
@@ -755,7 +775,6 @@ describe("CustomCreativeFormComponent Test", () => {
         const expectedSelectedCampaign = undefined;
         spyOn(underTest, 'getCustomCreativeAcceptedUrls').and.stub();
         spyOn(underTest, 'landingUrlsChanged').and.stub();
-        spyOn(underTest.customCreativeSubscription, 'unsubscribe').and.stub();
 
         // when
         underTest.onCampaignChanged(expectedSelectedCampaign);
@@ -771,7 +790,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).toEqual(null);
         expect(underTest.getCustomCreativeAcceptedUrls).not.toHaveBeenCalled();
         expect(underTest.landingUrlsChanged).not.toHaveBeenCalled();
-        expect(underTest.customCreativeSubscription.unsubscribe).toHaveBeenCalled();
     });
 
     it('Method closeAcceptedUrlFormat SHOULD return correct WHEN called', () => {

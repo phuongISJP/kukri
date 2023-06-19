@@ -2,21 +2,13 @@ import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, } from '../../models';
 import {
-    CampaignService,
     CountryService,
     CreativeService,
-    DateRangePickerService,
-    FileService,
     GoogleChartsService,
-    LocalizationService,
     LocalStorageService,
     MomentService,
-    PublisherAccountService,
-    ReportService,
     SiteService
 } from '../../services';
-import { DatePipe } from '@angular/common';
-import { DateBasedReportComponent } from '../../../dashboard/sites/reports/date-based-report.component';
 import { CREATIVE_IDS_KEY } from '../../constants/custom-creative/custom-creative';
 import { Subscription } from "rxjs/Subscription";
 import { defaultPeriodForMonthlyReport } from "../../constants";

@@ -8,7 +8,7 @@ import {
 } from '../../../../app';
 import { CustomCreativeComponent } from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
 import { inject, TestBed } from '@angular/core/testing';
-import { HttpEventType } from '@angular/common/http';
+import { HttpEvent, HttpEventType } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 
 class MockSiteService {
@@ -17,8 +17,12 @@ class MockSiteService {
 
 class MockCreativeService {
     currentPageCustomCreatives = new BehaviorSubject( [] );
-    currentPageCustomCreatives$ = this.currentPageCustomCreatives.asObservable();
+    currentPageCustomCreatives$ = new Observable();
     generateCustomCreatives(): Observable<any> {
+        return null;
+    }
+
+    listCustomCreatives(): Observable<any> {
         return null;
     }
 }
@@ -97,39 +101,56 @@ describe( 'CustomCreativeComponent Test', () => {
         expect( underTest.download ).toHaveBeenCalled();
     } );
 
-    it( 'Method generate SHOULD generate customCreative WHEN called success', () => {
+    it( 'Method generate SHOULD generate custom creatives and update relevant properties WHEN generate is called', () => {
         // given
-        const data: CustomCreative = new CustomCreative(
-            'https://test1.com',
-            'https://test2.com',
-            'https://test3.com',
-        );
-        const currentPageCustomCreatives = [
-            new CustomCreative(
-                'https://test4.com',
-                'https://test5.com',
-                'https://test6.com',
-            ),
-            new CustomCreative(
-                'https://test7.com',
-                'https://test8.com',
-                'https://test9.com',
-            ),
-        ];
-        underTest.currentPageCustomCreatives = currentPageCustomCreatives;
-        underTest.customCreatives = customCreatives;
-        const expected = [...customCreatives, ...currentPageCustomCreatives];
-        const event = { type: HttpEventType.Response, body: customCreatives };
-        spyOn( mockCreativeService, 'generateCustomCreatives' ).and.returnValue( of( event ) );
-        spyOn( mockCreativeService.currentPageCustomCreatives, 'next' ).withArgs( expected ).and.stub();
+        underTest.siteId = 1;
+        underTest.campaignId = 2;
+        underTest.newCustomCreative = new CustomCreative('creative1');
+        underTest.lastedCreativeIds = [];
+        underTest.currentPageCustomCreatives = [];
+        spyOn(underTest, 'refreshCustomCreatives').and.stub();
+        spyOn(mockLocalStorageService, 'setItem').and.stub( );
+
+        const data: CustomCreative = {
+            anchorText: "",
+            campaignName: "",
+            createdOn: "",
+            finalUrl: "",
+            id: 0,
+            imageLink: "",
+            imageUrl: "",
+            isDisplayCreativeLinks: false,
+            isGoogleAdsUrlsVisible: false,
+            isQuickLink: false,
+            landingUrl: "",
+            landingUrls: [],
+            name: "",
+            preview: "",
+            selectedOriginalCreative: undefined,
+            subIds: [],
+            textLink: "",
+            trackingTemplate: "",
+            campaignId: 2,
+            siteId: 1,
+            affiliateLink: 'https://test1.com'
+        };
+        const event: { type: HttpEventType.Response; body: CustomCreative[] } = {
+            type: HttpEventType.Response,
+            body: [new CustomCreative('creative1'), new CustomCreative('creative2')]
+        };
+        spyOn(mockCreativeService, 'generateCustomCreatives').and.returnValue(of(event));
 
         // when
         underTest.generate( data );
 
         // then
-        expect( underTest.customCreatives ).toEqual( customCreatives );
-        expect( mockCreativeService.generateCustomCreatives ).toHaveBeenCalled();
-        expect( underTest.currentPageCustomCreatives ).toEqual( expected );
-        expect( mockCreativeService.currentPageCustomCreatives.next ).toHaveBeenCalledWith( expected );
+        expect(underTest.fileName).toBe('Campaign1-' + jasmine.any(String));
+        expect(underTest.isVisibleGenerator).toBe(true);
+        expect(mockCreativeService.generateCustomCreatives).toHaveBeenCalledWith(underTest.siteId, data.campaignId, data);
+        expect(underTest.customCreatives).toEqual([new CustomCreative('creative1'), new CustomCreative('creative2')]);
+        expect(underTest.lastedCreativeIds).toEqual([{ creativeId: 'creative1', campaignId: data.campaignId }, { creativeId: 'creative2', campaignId: data.campaignId }]);
+        expect(underTest.currentPageCustomCreatives).toEqual([new CustomCreative('creative1'), new CustomCreative('creative2')]);
+        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('CREATIVE_IDS_KEY', JSON.stringify(underTest.lastedCreativeIds));
+        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId);
     } );
 } );

@@ -1,11 +1,11 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import {
     CampaignService,
     CountryService,
     CreativeService,
-    CustomCreative,
+    CustomCreative, CustomCreativeData,
     CustomCreativeLinksComponent,
     CustomCreativeLinksSearchCondition,
     GoogleChartsService,
@@ -19,6 +19,9 @@ import { Assert } from '../../../assert';
 import { DatePipe } from '@angular/common';
 
 class MockCreativeService {
+    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
+    currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
+
     listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
         return null;
     }
@@ -29,6 +32,9 @@ class MockCreativeService {
 }
 
 class MockMomentService {
+    getMoment() {
+        return null;
+    }
     getDateToday(): any {
         return null;
     }
