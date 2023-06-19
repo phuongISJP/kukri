@@ -35,8 +35,10 @@ export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
         this.selectedTabName = campaignTabName.rejected;
         this.campaignTabDescription = campaignTabDescription.rejected;
 
-        
-        this.campaignService.listRejectedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
+        this.campaignService.listRejectedCampaigns( this.siteId, this.keyword,
+                this.selectedCampaignCategories, this.selectedCampaignTypes,
+                this.selectedCampaignApplications, this.selectedCountries,
+                this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
 
@@ -51,5 +53,4 @@ export class RejectedCampaignsComponent extends BaseCampaignsListingComponent {
                 this.isFetchingMoreCampaigns = false;
             } );
     }
-
 }

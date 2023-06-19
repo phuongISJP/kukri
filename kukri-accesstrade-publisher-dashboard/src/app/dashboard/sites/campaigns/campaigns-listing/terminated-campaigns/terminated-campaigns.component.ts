@@ -35,7 +35,10 @@ export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent 
         this.selectedTabName = campaignTabName.terminated;
         this.campaignTabDescription = campaignTabDescription.terminated;
 
-        this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries, this.startIndex, this.loadMoreCampaignCount )
+        this.campaignService.listTerminatedCampaigns( this.siteId, this.keyword,
+                this.selectedCampaignCategories, this.selectedCampaignTypes,
+                this.selectedCampaignApplications, this.selectedCountries,
+                this.startIndex, this.loadMoreCampaignCount )
             .subscribe( campaigns => {
                 this.campaigns = this.campaigns.concat( campaigns );
 
@@ -50,5 +53,4 @@ export class TerminatedCampaignsComponent extends BaseCampaignsListingComponent 
                 this.isFetchingMoreCampaigns = false;
             } );
     }
-
 }

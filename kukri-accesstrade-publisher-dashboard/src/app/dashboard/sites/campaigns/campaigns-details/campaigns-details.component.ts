@@ -232,7 +232,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
             this.isLoading = true;
             this.similarCategory = categories[0].name;
             this.similarCategoryValue = categories[0].value.toString();
-            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(), '', this.similarCategoryValue, '', '', this.defaultStartIndex, this.defaultCampaignCount )
+            this.campaignService.listUnaffiliatedCampaigns( this.siteService.getCurrentSiteId(),
+                    '', this.similarCategoryValue, '', '', '', this.defaultStartIndex,
+                    this.defaultCampaignCount )
                 .subscribe( campaigns => {
                     this.campaigns = this.campaigns.concat( campaigns );
                     this.campaigns = this.campaigns.filter( campiagn => campiagn.id != this.campaign.id );
@@ -302,7 +304,9 @@ export class CampaignsDetailsComponent extends TutorialContainingPageBaseCompone
 
     setQueryParameters(){
         this.route.queryParams.subscribe( params => {
-            this.campaignSearchCondition = new CampaignSearchCondition( params['keyword'], params['categories'], params['campaignTypes'], params['customerCountries'] );
+            this.campaignSearchCondition = new CampaignSearchCondition( params['keyword'],
+                    params['categories'], params['campaignTypes'], params['campaignApplications'],
+                    params['customerCountries'] );
         });
     }
 

@@ -10,9 +10,8 @@
         <hr>
         <div *ngIf="isSearchingConditionExpanded">
             <form role="form" class="form-horizontal ng-pristine ng-valid">
-                <div class="row form-group">
+                <div class="form-group">
                     <div class="col-md-11 p0-xs">
-                        <div class="col-md-11 p0-xs">
                             <div class="col-md-3">
                                 <div class="ui-select-container ui-select-multiple ui-select-bootstrap dropdown form-control">
                                     <div class="input-group" style="width: 100%">
@@ -20,19 +19,22 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
                                         [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-2">
                                 <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"
                                         [selectorName]="'Types'" [itemGroups]="campaignTypes" [placeHolder]="'All Types'" (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
+                            </div>
+                            <div class="col-md-2">
+                                <search-checkbox name="campaignApplications" [selectedItemGroup]="selectedCampaignApplications.slice()" [elementId]="'campaignApplications'"
+                                        [selectorName]="'Applications'" [itemGroups]="campaignApplications" [placeHolder]="'All Applications'" (onItemChanged)="onCampaignApplicationChanged($event)"></search-checkbox>
                             </div>
                             <div class="col-md-3">
                                 <search-checkbox name="countries" [selectedItemGroup]="selectedCountries.slice()" [elementId]="'countries'"
                                         [selectorName]="'Countries'" [itemGroups]="countries" [placeHolder]="'All Countries'" (onItemChanged)="onCountryChanged($event)"></search-checkbox>
                             </div>
-                        </div>
                     </div>
                     <div class="col-md-1 mt20-xs">
                         <button class="btn btn-success w100-xs search-button" type="button" (click)="search()">{{"Search" | translate}}</button>

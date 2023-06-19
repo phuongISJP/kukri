@@ -618,7 +618,8 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.similarCategoryValue).toEqual('11');
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeTruthy();
-        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(currentSiteId, '', categoryValueCharacter, '', '', 0, 18);
+        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(
+                currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
     });
 
     it( 'Method findSimilarCategoryCampaigns SHOULD set correct data WHEN given categories is not null and categories size is not zero and finding unaffiliated campaigns is success', () => {
@@ -643,7 +644,8 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.campaigns[0]).toEqual(unAffiliatedCampaign2);
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.isFailed).toBeFalsy();
-        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(currentSiteId, '', categoryValueCharacter, '', '', 0, 18);
+        expect(mockCampaignService.listUnaffiliatedCampaigns).toHaveBeenCalledWith(
+                currentSiteId, '', categoryValueCharacter, '', '', '', 0, 18);
         expect(underTest.createSimilarCategoryCampaignsBy).toHaveBeenCalledWith([unAffiliatedCampaign2]);
     });
 
@@ -817,11 +819,15 @@ describe( 'CampaignsDetailsComponent Test', () => {
 
     it( 'Method setQueryParameters SHOULD set correct data method WHEN called', () => {
         // given
-        const keyword:string = 'keyword';
-        const categories:string = 'categories';
-        const campaignTypes:string = 'campaignTypes';
-        const customerCountries:string = 'customerCountries';
-        mockActivatedRoute.queryParams = Observable.of({'keyword': keyword, 'categories': categories, 'campaignTypes': campaignTypes, 'customerCountries': customerCountries});
+        const keyword: string = 'keyword';
+        const categories: string = 'categories';
+        const campaignTypes: string = 'campaignTypes';
+        const customerCountries: string = 'customerCountries';
+        const campaignApplications: string = 'campaignApplications';
+        mockActivatedRoute.queryParams = Observable.of({'keyword': keyword,
+                'categories': categories, 'campaignTypes': campaignTypes,
+                'campaignApplications': campaignApplications,
+                'customerCountries': customerCountries});
 
         // when
         underTest.setQueryParameters();
@@ -831,6 +837,7 @@ describe( 'CampaignsDetailsComponent Test', () => {
         expect(underTest.campaignSearchCondition.keyword).toEqual(keyword);
         expect(underTest.campaignSearchCondition.campaignCategories).toEqual(categories);
         expect(underTest.campaignSearchCondition.campaignTypes).toEqual(campaignTypes);
+        expect(underTest.campaignSearchCondition.campaignApplications).toEqual(campaignApplications);
         expect(underTest.campaignSearchCondition.countries).toEqual(customerCountries);
     });
 

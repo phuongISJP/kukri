@@ -45,6 +45,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     selectedCampaignCategories: string;
     selectedCampaignTypes: string;
     selectedCountries: string;
+    selectedCampaignApplications: string;
     selectedSelectors: Item[] = [];
 
     datePipeDateFormat: string = campaignDateFormat;
@@ -86,6 +87,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.selectedCampaignCategories = params['categories'];
             this.selectedCampaignTypes = params['campaignTypes'];
             this.selectedCountries = params['customerCountries'];
+            this.selectedCampaignApplications = params['campaignApplications'];
             this.selectedCampaigns = {};
             this.countSelectedCampaign = 0;
             this.startIndex = 0;
@@ -96,7 +98,9 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     };
 
     countCampaignSummary() {
-        this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+        this.campaignService.countCampaignSummaries( this.siteId, this.keyword,
+                this.selectedCampaignCategories, this.selectedCampaignTypes,
+                this.selectedCampaignApplications, this.selectedCountries )
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
                     this.totalCampaignCount = campaignCount[this.campaignType];
@@ -167,6 +171,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
                             categories: this.selectedCampaignCategories,
                             campaignTypes: this.selectedCampaignTypes,
                             customerCountries: this.selectedCountries,
+                            campaignApplications: this.selectedCampaignApplications,
                             dataReload: new Date().getTime()
                         }, replaceUrl: true
                     }).then(()=>{
@@ -252,16 +257,23 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         if (this.selectedCampaignTypes && this.selectedCampaignTypes.includes( value )) {
             this.selectedCampaignTypes = this.selectedCampaignTypes.split('|').filter(item => item != value).join('|');
         }
+        if (this.selectedCampaignApplications && this.selectedCampaignApplications.includes( value )) {
+            this.selectedCampaignApplications = this.selectedCampaignApplications.split('|').filter(item => item != value).join('|');
+        }
         if (this.selectedCountries && this.selectedCountries.includes( value )) {
             this.selectedCountries = this.selectedCountries.split('|').filter(item => item != value).join('|');
         }
-        const queryParams: Params = { keyword: this.keyword, categories: this.selectedCampaignCategories, campaignTypes: this.selectedCampaignTypes, customerCountries: this.selectedCountries };
+        const queryParams: Params = { keyword: this.keyword, categories: this.selectedCampaignCategories,
+                campaignTypes: this.selectedCampaignTypes, campaignApplications: this.selectedCampaignApplications,
+                customerCountries: this.selectedCountries };
         this.navigate(queryParams);
     }
 
     navigate(queryParams) {
         this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
-            this.searchComponent.campaignSearchCondition = new CampaignSearchCondition( this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries );
+            this.searchComponent.campaignSearchCondition = new CampaignSearchCondition(
+                    this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes,
+                    this.selectedCampaignApplications, this.selectedCountries);
             this.searchComponent.ngOnInit();
         });
     }

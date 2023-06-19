@@ -23,8 +23,9 @@ class MockCampaignService {
         return null;
     }
 
-    countCampaignSummaries( siteId: number, keyword: string, selectedCategories: string,
-            selectedCampaignTypes: string, selectedCountries: string ): Observable<CampaignCount> {
+    countCampaignSummaries(siteId: number, keyword: string, selectedCategories: string,
+            selectedCampaignTypes: string, selectedCampaignApplications: string,
+            selectedCountries: string): Observable<CampaignCount> {
         return null;
     }
 }
@@ -94,6 +95,7 @@ describe('CampaignsListingComponent', () => {
   const searchedCategories = "0|1";
   const searchedCampaignTypes = "CPA|CPL";
   const searchedCustomerCountries = "IDN|JPN";
+  const searchedCampaignApplications = "WEB_ONLY|MOBILE_APP_ONLY";
 
   const currentSiteId: number = 2;
   const campaignCategories: ItemGroup[] = [new ItemGroup( 'AUTOMOTIVE', 26 )];
@@ -148,6 +150,7 @@ describe('CampaignsListingComponent', () => {
           'keyword': searchedKeyword,
           'categories': searchedCategories,
           'campaignTypes': searchedCampaignTypes,
+          'campaignApplications': searchedCampaignApplications,
           'customerCountries': searchedCustomerCountries
       }] );
 
@@ -170,7 +173,10 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
       expect( underTest.selectedCampaignTypes ).toEqual( [new Item( '', 'CPA' ), new Item( '', 'CPL' )] );
       expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
-      expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
+      expect( underTest.selectedCampaignApplications ).toEqual( [new Item( '', 'WEB_ONLY' ), new Item( '', 'MOBILE_APP_ONLY' )] );
+      expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith(
+              currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes,
+              searchedCampaignApplications, searchedCustomerCountries);
       expect( underTest.campaignCount ).toBe( campaignCount );
 
       expect( underTest.isLoading ).toBeFalsy();
@@ -187,14 +193,16 @@ describe('CampaignsListingComponent', () => {
           'keyword': searchedKeyword,
           'categories': searchedCategories,
           'campaignTypes': searchedCampaignTypes,
-          'customerCountries': searchedCustomerCountries
+          'campaignApplications': searchedCampaignApplications
+          'customerCountries': searchedCustomerCountries,
       }] );
 
       underTest.searchedKeyword = searchedKeyword;
       underTest.searchedCampaignCategories = searchedCategories;
       underTest.searchedCampaignTypes = searchedCampaignTypes;
       underTest.searchedCountries = searchedCustomerCountries;
-  
+      underTest.searchedCampaignApplications = searchedCampaignApplications;
+
       spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( currentSiteId );
       spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( Observable.of( true ) );
       spyOn( underTest, 'setCurrency' ).and.stub();
@@ -216,7 +224,9 @@ describe('CampaignsListingComponent', () => {
       expect( underTest.selectedCampaignCategories ).toEqual( [new Item( '', '0' ), new Item( '', '1' )] );
       expect( underTest.selectedCampaignTypes ).toEqual( [new Item( '', 'CPA' ), new Item( '', 'CPL' )] );
       expect( underTest.selectedCountries ).toEqual( [new Item( '', 'IDN' ), new Item( '', 'JPN' )] );
-      expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith( currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes, searchedCustomerCountries );
+      expect( mockCampaignService.countCampaignSummaries ).toHaveBeenCalledWith(
+              currentSiteId, searchedKeyword, searchedCategories, searchedCampaignTypes,
+              searchedCampaignApplications, searchedCustomerCountries);
       expect( underTest.createCampaignTabItems ).not.toHaveBeenCalled();
       expect( underTest.setCurrentTabCount ).not.toHaveBeenCalled();
 
