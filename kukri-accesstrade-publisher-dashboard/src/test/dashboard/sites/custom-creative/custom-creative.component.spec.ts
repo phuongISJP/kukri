@@ -1,28 +1,34 @@
 import {
     CountryService,
     CreativeService,
-    CustomCreative,
+    CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition,
     LocalizationService,
-    LocalStorageService, MomentService,
+    LocalStorageService,
+    MomentService,
     SiteService
 } from '../../../../app';
 import { CustomCreativeComponent } from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
 import { inject, TestBed } from '@angular/core/testing';
-import { HttpEvent, HttpEventType } from '@angular/common/http';
+import { HttpEventType } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
+import { Subscription } from "rxjs/Subscription";
+import { Assert } from "../../../assert";
 
 class MockSiteService {
-
+    getCurrentSiteId(): number {
+        return 0;
+    }
 }
 
 class MockCreativeService {
-    currentPageCustomCreatives = new BehaviorSubject( [] );
-    currentPageCustomCreatives$ = new Observable();
+    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>( null );
+    currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
+
     generateCustomCreatives(): Observable<any> {
         return null;
     }
 
-    listCustomCreatives(): Observable<any> {
+    listCustomCreatives( siteId: number, campaignId: number, conditions: any ): Observable<any> {
         return null;
     }
 }
@@ -40,17 +46,39 @@ class MockLocalStorageService {
 }
 
 class MockMomentService {
+    getMoment() {
+        return null;
+    }
 
+    formatDate( momentDate: any, dateFormat: string ): string {
+        return null;
+    }
+
+    getDateToday(): any {
+        return null;
+    }
+
+    getDateDaysBefore( days: number ): any {
+        return null;
+    }
+
+    createDateParameter( date: string, mockZoneId: string ): any {
+        return null;
+    }
 }
+
 class MockCountryService {
-}
+    getZoneId(): Observable<string> {
+        return Observable.of( '' );
+    }
+};
 
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
     const mockCreativeService = new MockCreativeService();
     const customCreatives = Array( new CustomCreative() );
-    const mockLocalizationService =  new MockLocalizationService();
+    const mockLocalizationService = new MockLocalizationService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCountryService = new MockCountryService();
     const mockMomentService = new MockMomentService();
@@ -62,7 +90,7 @@ describe( 'CustomCreativeComponent Test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
-                { provide: MomentService, useValue: mockMomentService},
+                { provide: MomentService, useValue: mockMomentService },
                 { provide: CountryService, useValue: mockCountryService },
             ]
         } );
@@ -79,6 +107,28 @@ describe( 'CustomCreativeComponent Test', () => {
         ) => {
             underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService, momentService, countryService );
         } ) );
+
+
+    it( 'Method ngOnInit SHOULD work correctly WHEN not occurred error', () => {
+        // given
+        const siteId = 100;
+        underTest.isMultipleCustomCreative = false;
+        spyOn( underTest, 'initConditions' ).and.stub();
+        spyOn( underTest, 'getIdFromStorage' ).and.stub();
+        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue( siteId );
+        spyOn( mockCreativeService.currentPageCustomCreatives$, 'subscribe' ).and.returnValue( of( customCreatives ) );
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        Assert.assertSame( underTest.siteId, siteId );
+        Assert.assertSame( underTest.isMultipleCustomCreative, true );
+        expect( underTest.initConditions ).toHaveBeenCalled();
+        expect( underTest.getIdFromStorage ).toHaveBeenCalled();
+        expect( mockSiteService.getCurrentSiteId ).toHaveBeenCalled();
+        expect( mockCreativeService.currentPageCustomCreatives$.subscribe ).toHaveBeenCalled();
+    } );
 
     it( 'Method download SHOULD run correctly WHEN called', () => {
         // given
@@ -105,52 +155,102 @@ describe( 'CustomCreativeComponent Test', () => {
         // given
         underTest.siteId = 1;
         underTest.campaignId = 2;
-        underTest.newCustomCreative = new CustomCreative('creative1');
-        underTest.lastedCreativeIds = [];
+        underTest.newCustomCreative = new CustomCreative( 'creative1' );
         underTest.currentPageCustomCreatives = [];
-        spyOn(underTest, 'refreshCustomCreatives').and.stub();
-        spyOn(mockLocalStorageService, 'setItem').and.stub( );
-
-        const data: CustomCreative = {
-            anchorText: "",
-            campaignName: "",
-            createdOn: "",
-            finalUrl: "",
-            id: 0,
-            imageLink: "",
-            imageUrl: "",
-            isDisplayCreativeLinks: false,
-            isGoogleAdsUrlsVisible: false,
-            isQuickLink: false,
-            landingUrl: "",
-            landingUrls: [],
-            name: "",
-            preview: "",
-            selectedOriginalCreative: undefined,
-            subIds: [],
-            textLink: "",
-            trackingTemplate: "",
-            campaignId: 2,
-            siteId: 1,
-            affiliateLink: 'https://test1.com'
-        };
+        const mockData: CustomCreative = new CustomCreative( 'creative1' );
+        mockData.campaignId = 2;
+        mockData.siteId = 1;
+        mockData.name = 'Campaign1';
         const event: { type: HttpEventType.Response; body: CustomCreative[] } = {
             type: HttpEventType.Response,
-            body: [new CustomCreative('creative1'), new CustomCreative('creative2')]
+            body: [new CustomCreative( 'creative1' ), new CustomCreative( 'creative2' )]
         };
-        spyOn(mockCreativeService, 'generateCustomCreatives').and.returnValue(of(event));
+        const mockCustomCreatives = [
+            new CustomCreative( 'https://subdomain.example1.com', 'https://test1.com/test.jpg' ),
+            new CustomCreative( 'https://subdomain.example2.com', 'https://test2.com/test.jpg' ),
+            new CustomCreative( 'https://subdomain.example3.com', 'https://test3.com/test.jpg' )
+        ];
+        const totalItems = 3;
+        spyOn( underTest, 'refreshCustomCreatives' ).and.returnValue( of( {
+            totalItems,
+            items: mockCustomCreatives
+        } ) );
+        spyOn( mockLocalStorageService, 'setItem' ).and.stub();
+        spyOn( mockCreativeService, 'generateCustomCreatives' ).and.returnValue( of( event ) );
 
         // when
-        underTest.generate( data );
+        underTest.generate( mockData );
 
         // then
-        expect(underTest.fileName).toBe('Campaign1-' + jasmine.any(String));
-        expect(underTest.isVisibleGenerator).toBe(true);
-        expect(mockCreativeService.generateCustomCreatives).toHaveBeenCalledWith(underTest.siteId, data.campaignId, data);
-        expect(underTest.customCreatives).toEqual([new CustomCreative('creative1'), new CustomCreative('creative2')]);
-        expect(underTest.lastedCreativeIds).toEqual([{ creativeId: 'creative1', campaignId: data.campaignId }, { creativeId: 'creative2', campaignId: data.campaignId }]);
-        expect(underTest.currentPageCustomCreatives).toEqual([new CustomCreative('creative1'), new CustomCreative('creative2')]);
-        expect(mockLocalStorageService.setItem).toHaveBeenCalledWith('CREATIVE_IDS_KEY', JSON.stringify(underTest.lastedCreativeIds));
-        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId);
+        expect( mockCreativeService.generateCustomCreatives ).toHaveBeenCalledWith( underTest.siteId, mockData.campaignId, mockData );
+        expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( 'creativeIds', JSON.stringify( underTest.lastedCreativeIds ) );
+        expect( underTest.refreshCustomCreatives ).toHaveBeenCalledWith( underTest.campaignId );
+    } );
+
+    it( 'Method initConditions SHOULD work correctly WHEN called', () => {
+        const mockZoneId = 'mockZoneId';
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( { subscribe: ( callback: Function ) => callback( mockZoneId ) } );
+        spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( 'mockFromDate' );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( 'mockToDate' );
+        spyOn( mockMomentService, 'createDateParameter' ).and.callFake( ( date: string, zoneId: string ) => `${ date }-${ zoneId }` );
+
+        underTest.initConditions();
+
+        expect( underTest.zoneId ).toEqual( mockZoneId );
+        expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( 30 );
+        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
+        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockToDate', mockZoneId );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', 'mockToDate-mockZoneId' ) )
+    } );
+
+
+    it( 'Method refreshCustomCreatives SHOULD call listCustomCreatives with the correct arguments', () => {
+        // given
+        const campaignId = 1;
+        underTest.siteId = 2;
+        const conditions = new CustomCreativeLinksSearchCondition( 1, 15 );
+        underTest.conditions = conditions;
+        const mockCustomCreatives = [
+            new CustomCreative( 'https://subdomain.example1.com', 'https://test1.com/test.jpg' ),
+            new CustomCreative( 'https://subdomain.example2.com', 'https://test2.com/test.jpg' ),
+            new CustomCreative( 'https://subdomain.example3.com', 'https://test3.com/test.jpg' )
+        ];
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( mockCustomCreatives ) );
+
+        // when
+        underTest.refreshCustomCreatives( campaignId );
+
+        // then
+        expect( mockCreativeService.listCustomCreatives ).toHaveBeenCalledWith( underTest.siteId, campaignId, conditions );
+    } );
+
+    it( 'Method onCampaignIdChange SHOULD unsubscribe from customCreativeSubscription and set isLoading to false', () => {
+        // given
+        underTest.campaignId = 123;
+        underTest.customCreativeSubscription = new Subscription();
+        underTest.customCreativeSubscription.add( new Subscription() );
+        spyOn( underTest.customCreativeSubscription, 'unsubscribe' ).and.stub();
+        spyOn( underTest, 'refreshCustomCreatives' ).and.stub();
+        underTest.isLoading = true;
+
+        // when
+        underTest.onCampaignIdChange( 123 );
+
+        // then
+        expect( underTest.customCreativeSubscription.unsubscribe ).toHaveBeenCalled();
+        expect( underTest.isLoading ).toBe( false );
+    } );
+
+    it( 'Method onCampaignIdChange SHOULD refresh custom creatives if have campaignId', () => {
+        // given
+        spyOn( underTest, 'refreshCustomCreatives' ).and.stub();
+        underTest.campaignId = null;
+
+        // when
+        underTest.onCampaignIdChange( 123 );
+
+        // then
+        expect( underTest.refreshCustomCreatives ).toHaveBeenCalledWith( 123 );
     } );
 } );

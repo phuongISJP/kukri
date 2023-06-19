@@ -34,14 +34,6 @@ class MockCreativeService {
         return null;
     }
 
-    generateCustomCreative(siteId: number, campaignId: number, newCustomCreative: CustomCreative): Observable<any> {
-        return null;
-    }
-
-    listOriginalCreatives(siteId: number, campaignId: number): Observable<any> {
-        return of([]);
-    }
-
     getCustomCreativeEnabledCampaigns( siteId: number ): Observable<any> {
         return null;
     }
@@ -71,19 +63,11 @@ class MockMomentService {
         return null;
     }
 
-    compareIsBetweenTwoDates( targetDate: any, fromMomentDate: any, toMomentDate: any ): boolean {
-        return false;
-    }
-
     getDateToday(): any {
         return null;
     }
 
     getDateDaysBefore( days: number ): any {
-        return null;
-    }
-
-    createDateParameter( date: string, mockZoneId: string ): any {
         return null;
     }
 }
