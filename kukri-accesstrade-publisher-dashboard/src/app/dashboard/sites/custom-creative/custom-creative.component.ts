@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/htt
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
+    CountryService,
     CreativeService,
     CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, defaultPeriodForMonthlyReport,
     DownloadCreative,
@@ -36,13 +37,16 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
     isMobileView: boolean;
     conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
     customCreativeSubscription: Subscription;
-
+    fromDate: string;
+    toDate: string;
+    zoneId: string;
     constructor(
         private siteService: SiteService,
         private creativeService: CreativeService,
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService,
         private momentService: MomentService,
+        private countryService: CountryService,
     ) {
     }
 
@@ -189,12 +193,17 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
     }
 
     initConditions() {
+        this.countryService.getZoneId().subscribe(
+            ( res: string ) => {
+                this.zoneId = res;
+            }
+        );
         const page = 1;
         const limit = 15;
-        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
-        fromDate = moment( fromDate + ' 00:00:00' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
-        let toDate: string = this.momentService.getDateToday();
-        toDate = moment( toDate + ' 23:59:59' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
     }
 }

@@ -181,7 +181,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
                 .find( item => this.validateUrl( landingUrls[0], item.shouldStartWithDomain ) );
             if ( selectedCampaign ) {
                 this.campaignId = selectedCampaign.campaignId;
-                this.campaignIdChange.emit( this.campaignId );
+                if ( !this.selectedCampaign ) { this.campaignIdChange.emit( this.campaignId ); }
                 const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );

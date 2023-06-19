@@ -1,8 +1,9 @@
 import {
+    CountryService,
     CreativeService,
     CustomCreative,
     LocalizationService,
-    LocalStorageService,
+    LocalStorageService, MomentService,
     SiteService
 } from '../../../../app';
 import { CustomCreativeComponent } from '../../../../app/dashboard/sites/custom-creative/custom-creative.component';
@@ -34,6 +35,12 @@ class MockLocalStorageService {
     }
 }
 
+class MockMomentService {
+
+}
+class MockCountryService {
+}
+
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
@@ -41,6 +48,8 @@ describe( 'CustomCreativeComponent Test', () => {
     const customCreatives = Array( new CustomCreative() );
     const mockLocalizationService =  new MockLocalizationService();
     const mockLocalStorageService = new MockLocalStorageService();
+    const mockCountryService = new MockCountryService();
+    const mockMomentService = new MockMomentService();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -49,18 +58,22 @@ describe( 'CustomCreativeComponent Test', () => {
                 { provide: CreativeService, useValue: mockCreativeService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: MomentService, useValue: mockMomentService},
+                { provide: CountryService, useValue: mockCountryService },
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, CreativeService, LocalizationService, LocalStorageService],
+    beforeEach( inject( [SiteService, CreativeService, LocalizationService, LocalStorageService, MomentService, CountryService],
         (
             siteService: SiteService,
             creativeService: CreativeService,
             localizationService: LocalizationService,
             localStorageService: LocalStorageService,
+            momentService: MomentService,
+            countryService: CountryService,
         ) => {
-            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService );
+            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService, momentService, countryService );
         } ) );
 
     it( 'Method download SHOULD run correctly WHEN called', () => {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
+import { Component, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, } from '../../models';
 import {
@@ -20,7 +20,6 @@ import { DateBasedReportComponent } from '../../../dashboard/sites/reports/date-
 import { CREATIVE_IDS_KEY } from '../../constants/custom-creative/custom-creative';
 import { Subscription } from "rxjs/Subscription";
 import { defaultPeriodForMonthlyReport } from "../../constants";
-import * as moment from "moment";
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -28,7 +27,7 @@ import * as moment from "moment";
     styleUrls: ['./custom-creative-links.component.scss']
 } )
 
-export class CustomCreativeLinksComponent extends DateBasedReportComponent implements OnInit, OnDestroy {
+export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
 
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
@@ -39,49 +38,30 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
     isCustomCreativeAvailable: boolean = false;
 
     isSearchingConditionExpanded: boolean;
-    pickerRangeSwitch = false;
-    isExpanded = new EventEmitter<boolean>();
     createdCustomCreative: CustomCreative = new CustomCreative();
     isDisplayCreatedCreative: boolean = false;
     isMobileView: boolean;
     creativeBoxWidth: number;
 
-    allowedCreativeGroupPerPage: number;
-    isDisplayPagination: boolean = false;
-    creativeStartIndex: number = 1;
-    creativeEndIndex: number;
-    totalCreativeCount: number;
-    pageIndex: number = 1;
-    maximumCreativePerPage: number;
-    localizedPaginationMessage = '';
-    itemPerGroup: number;
     isShowingSearch = false;
     customCreativeSubscription: Subscription;
     lastedCreativeIds: any[] = [];
-    currentPageCustomCreatives: CustomCreative[];
     totalItems: number;
     customCreatives: CustomCreative[];
     conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
+    fromDate: string;
+    toDate: string;
+    zoneId: string;
 
     constructor(
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
         protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        campaignService: CampaignService,
-        dateRangePickerService: DateRangePickerService,
-        momentService: MomentService,
-        reportService: ReportService,
-        fileService: FileService,
-        countryService: CountryService,
-        publisherAccountService: PublisherAccountService,
+        protected translate: TranslateService,
+        protected momentService: MomentService,
+        protected countryService: CountryService,
         public localStorageService: LocalStorageService
     ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService,
-            momentService, googleChartsService, reportService, localizationService,
-            fileService, countryService, publisherAccountService );
     }
 
     ngOnInit() {
@@ -141,16 +121,22 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
                     this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                     this.refreshCustomCreatives( this.campaignId );
                     this.isShowingSearch = true;
+                    this.isDisplayCreatedCreative = true;
                 }
             } );
     }
     initConditions() {
+        this.countryService.getZoneId().subscribe(
+            ( res: string ) => {
+                this.zoneId = res;
+            }
+        );
         const page = 1;
         const limit = 15;
-        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
-        fromDate = moment( fromDate + ' 00:00:00' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
-        let toDate: string = this.momentService.getDateToday();
-        toDate = moment( toDate + ' 23:59:59' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
     }
 }

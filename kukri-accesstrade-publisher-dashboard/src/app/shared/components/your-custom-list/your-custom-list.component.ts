@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import {
     CustomCreative,
@@ -7,26 +7,22 @@ import {
     DownloadCreative,
 } from '../../models';
 import {
-    CampaignService,
     CountryService,
     CreativeService,
     DateRangePickerService,
-    FileService,
     GoogleChartsService,
     LocalizationService,
     LocalStorageService,
     MomentService,
-    PublisherAccountService,
-    ReportService,
     SiteService
 } from '../../services';
 import { DatePipe } from '@angular/common';
-import { DateBasedReportComponent } from '../../../dashboard/sites/reports/date-based-report.component';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import subIds = localStorageName.subIds;
+import zoneId = localStorageName.zoneId;
 
 @Component( {
     selector: 'app-your-custom-list',
@@ -34,37 +30,15 @@ import subIds = localStorageName.subIds;
     styleUrls: ['./your-custom-list.component.scss']
 } )
 
-export class YourCustomListComponent extends DateBasedReportComponent implements OnDestroy {
-
-    constructor(
-        protected creativeService: CreativeService,
-        protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
-        protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        protected campaignService: CampaignService,
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected reportService: ReportService,
-        protected fileService: FileService,
-        protected countryService: CountryService,
-        protected publisherAccountService: PublisherAccountService,
-        protected localStorageService: LocalStorageService,
-    ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService,
-            momentService, googleChartsService, reportService, localizationService,
-            fileService, countryService, publisherAccountService );
-    }
-
+export class YourCustomListComponent implements OnInit, OnDestroy {
+    dateRangePicker: any;
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
-    @Output() pageChange: EventEmitter<number> = new EventEmitter<number>();
-    @Output() changePageSize: EventEmitter<number> = new EventEmitter<number>();
 
     siteId: number;
     isCustomCreativeAvailable = false;
+    zoneId: string;
 
     isSearchingConditionExpanded: boolean;
     pickerRangeSwitch = false;
@@ -95,21 +69,39 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     lastedCreativeIds: any[] = [];
     isExpanded = new EventEmitter<boolean>();
     customCreativeSubscription: Subscription;
-
+    isLoading = false;
     protected readonly localStorageName = localStorageName;
     protected readonly subIds = subIds;
+    fromDate: string;
+    toDate: string;
+
+    constructor(
+        protected creativeService: CreativeService,
+        protected countryService: CountryService,
+        protected googleChartsService: GoogleChartsService,
+        protected localizationService: LocalizationService,
+        protected siteService: SiteService,
+        private translate: TranslateService,
+        private datePipe: DatePipe,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected localStorageService: LocalStorageService,
+    ) {
+
+    }
+
     ngOnInit(): void {
         this.getIdFromStorage();
         this.initConditions();
-        this.setRangePicker(this.conditions.fromDate, this.conditions.toDate);
+        this.initDateRangePicker( this.fromDate, this.toDate );
         this.updateOnLanguageChange();
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.customCreativeSubscription = this.creativeService.currentPageCustomCreatives$
             .subscribe( ( data: CustomCreativeData ) => {
                 this.customCreatives = data.content;
-                if( this.customCreatives.length > this.conditions.limit) {
-                    this.customCreatives = this.customCreatives.slice(0, this.conditions.limit);
+                if ( this.customCreatives.length > this.conditions.limit ) {
+                    this.customCreatives = this.customCreatives.slice( 0, this.conditions.limit );
                 }
                 this.getIdFromStorage();
                 if ( this.lastedCreativeIds.length > 0 ) {
@@ -140,10 +132,12 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         ids ? this.lastedCreativeIds = JSON.parse( ids ) : this.lastedCreativeIds = [];
     }
 
-    refreshCustomCreatives(campaignId: number, pageLimit?: number) {
+    refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
         this.isLoading = true;
         this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
-        if ( pageLimit ) { this.conditions.limit = pageLimit ; }
+        if ( pageLimit ) {
+            this.conditions.limit = pageLimit;
+        }
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
                     this.creativeService.currentPageCustomCreatives.next( response );
@@ -155,7 +149,7 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     }
 
     setGroupedCustomCreatives( customCreatives: CustomCreative[],
-                               maximumCreativePerPage: number) {
+                               maximumCreativePerPage: number ) {
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( customCreatives, 2 );
             this.updatePaginationDetails( maximumCreativePerPage );
@@ -185,9 +179,9 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
                     this.isNoData = this.totalCreativeCount === 0;
                     this.isShowingSearch = true;
                     this.newCustomCreative = new CustomCreative();
-                    this.setGroupedCustomCreatives(this.customCreatives, this.maximumCreativePerPage);
+                    this.setGroupedCustomCreatives( this.customCreatives, this.maximumCreativePerPage );
                     this.initConditions();
-                    this.setRangePicker(this.conditions.fromDate, this.conditions.toDate);
+                    this.setRangePicker( this.conditions.fromDate, this.conditions.toDate );
                 }
                 this.localizePaginationMessage();
                 this.isDisplayCreatedCreative = true;
@@ -223,7 +217,7 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
             this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
             this.conditions.page = this.pageIndex;
             this.localizePaginationMessage();
-            this.refreshCustomCreatives( this.campaignId, this.conditions.limit);
+            this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
         }
     }
 
@@ -237,16 +231,12 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
             this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
             this.conditions.page = this.pageIndex;
             this.localizePaginationMessage();
-            this.refreshCustomCreatives( this.campaignId, this.conditions.limit);
+            this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
         }
     }
 
     closeAllCreatives() {
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
-    }
-
-    isCustomCreativeVisibleForPaging(  ): boolean {
-        return this.totalCreativeCount > this.maximumCreativePerPage;
     }
 
     localizePaginationMessage() {
@@ -270,8 +260,8 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         this.resetIndex();
         this.closeAllCreatives();
         const limit = Number( value.target.value );
-        this.updatePaginationDetails( limit );
         this.conditions.limit = limit;
+        this.updatePaginationDetails(limit);
         this.localizePaginationMessage();
         this.refreshCustomCreatives( this.campaignId, limit );
     }
@@ -285,35 +275,40 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     }
 
     initConditions() {
+        this.countryService.getZoneId().subscribe(
+            ( res: string ) => {
+                this.zoneId = res;
+            }
+        );
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
         this.isMobileView ? this.maximumCreativePerPage = 10 : this.maximumCreativePerPage = 15;
-        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
-        let toDate: string = this.momentService.getDateToday();
-        fromDate = this.momentService.formatUTCDateTime( fromDate + ' 00:00:00' );
-        toDate = this.momentService.formatUTCDateTime( toDate + ' 23:59:59' );
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( this.pageIndex || 1, this.maximumCreativePerPage, fromDate, toDate );
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     search() {
-        const fromDate = this.momentService.formatUTCDateTime( this.dateRangePicker.startDate + ' 00:00:00' );
-        const toDate = this.momentService.formatUTCDateTime( this.dateRangePicker.endDate + ' 23:59:59' );
+        const fromDate = this.momentService.createDateParameter( this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
         this.conditions.fromDate = fromDate;
         this.conditions.toDate = toDate;
-        this.refreshCustomCreatives( this.campaignId );
         this.closeAllCreatives();
         this.resetIndex();
         this.isShowingSearch = true;
+        this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
     }
 
     onDateRangeSelected( momentRange: any ) {
-        const fromDate = this.momentService.formatDate( momentRange.start );
-        const toDate = this.momentService.formatDate( momentRange.end );
-        this.setRangePicker(fromDate, toDate);
+        this.fromDate = this.momentService.formatDate( momentRange.start );
+        this.toDate = this.momentService.formatDate( momentRange.end );
+        this.setRangePicker( this.fromDate, this.toDate );
     }
 
-    setRangePicker(fromDate: string, toDate: string) {
-        this.initDateRangePickerWithoutShowCalendar( fromDate, toDate );
+    initDateRangePickerWithoutShowCalendar( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptionsForCustomCreativeSearch( fromDate, toDate, false );
     }
 
     refreshPickerRangeValue() {
@@ -325,6 +320,7 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         }
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
+
     download() {
         if ( this.customCreatives.length === 0 ) {
             return;
@@ -375,6 +371,14 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
 
     showHideSearchCondition() {
         this.isSearchingConditionExpanded = !this.isSearchingConditionExpanded;
-        this.isExpanded.emit(this.isSearchingConditionExpanded);
+        this.isExpanded.emit( this.isSearchingConditionExpanded );
+    }
+
+    initDateRangePicker( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+    }
+
+    setRangePicker( fromDate: string, toDate: string ) {
+        this.initDateRangePickerWithoutShowCalendar( fromDate, toDate );
     }
 }

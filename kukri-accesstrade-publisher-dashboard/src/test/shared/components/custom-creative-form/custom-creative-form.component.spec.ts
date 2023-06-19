@@ -24,7 +24,7 @@ import { Subscription } from 'rxjs/Subscription';
 
 class MockCreativeService {
 
-    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>({});
+    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
     currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
 
     listCustomCreatives(siteId: number, campaignId: number, conditions: any): Observable<any> {

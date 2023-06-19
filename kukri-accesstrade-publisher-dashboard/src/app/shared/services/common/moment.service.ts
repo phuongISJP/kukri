@@ -407,4 +407,27 @@ export class MomentService {
         return momentTargetDate.isSameOrAfter(momentFromDate, 'day') &&
             momentTargetDate.isSameOrBefore(momentToDate, 'day');
     }
+
+    /**
+     * Returns date parameter for day.
+     * @param {string} date - the raw date.
+     * @param {string} zoneId of publisher's country.
+     * @param {number} numberOfDays - number of days need to be added.
+     * @return encoded date with timezone
+     */
+    createDateParameter(date: string | any, zoneId: string, numberOfDays: number = 0) {
+        const dateTime = this.addDaysWithTimezone(date, zoneId, numberOfDays);
+        return this.encodeURIComponent(dateTime.format());
+    }
+
+    /**
+     * Returns encoded string.
+     * @param {string} str - the string to encode
+     * @return encoded string
+     */
+    encodeURIComponent(str: string) {
+        return encodeURIComponent(str).replace(/[- _.!~*'()]/g, function (c) {
+            return '%' + c.charCodeAt(0).toString(16);
+        });
+    }
 }
