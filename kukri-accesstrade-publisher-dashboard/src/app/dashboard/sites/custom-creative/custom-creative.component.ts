@@ -11,6 +11,7 @@ import {
 } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
+import { Subscription } from "rxjs/Subscription";
 
 @Component( {
     selector: 'app-custom-creative',
@@ -32,6 +33,9 @@ export class CustomCreativeComponent implements OnInit {
     lastedCreativeIds: any[] = [];
     campaignId: number;
     isLoading = false;
+    isMobileView: boolean;
+    conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
+    customCreativeSubscription: Subscription;
 
     constructor(
         private siteService: SiteService,
@@ -49,6 +53,25 @@ export class CustomCreativeComponent implements OnInit {
             this.currentPageCustomCreatives = customCreatives.content;
             this.totalItems = customCreatives.totalItems;
         } );
+    }
+
+    refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
+        this.isLoading = true;
+        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        if ( pageLimit ) {
+            this.conditions.limit = pageLimit;
+        }
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
+            .subscribe( ( response: CustomCreativeData ) => {
+                    this.isLoading = false;
+                    response.content.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
+                    } );
+                    this.creativeService.currentPageCustomCreatives.next( response );
+                },
+                error => {
+                    this.isLoading = false;
+                } );
     }
 
     generate( data: CustomCreative ) {
@@ -80,8 +103,7 @@ export class CustomCreativeComponent implements OnInit {
                             } );
                         }
                         this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
-                        const customCreativeData = new CustomCreativeData( this.currentPageCustomCreatives, this.totalItems );
-                        this.prepareData( customCreativeData );
+                        this.refreshCustomCreatives( this.campaignId );
                         break;
                 }
             },
@@ -145,38 +167,6 @@ export class CustomCreativeComponent implements OnInit {
 
         new Angular5Csv( csv, this.fileName, options );
     }
-
-    doneRefresh( $event: any ) {
-        if ( $event.isRefresh ) {
-            this.prepareData( $event.data );
-        }
-        this.isLoading = false;
-    }
-
-    prepareData( data: CustomCreativeData ) {
-        const refreshCreative: CustomCreative[] = data.content;
-        console.log( 'prepareData', data );
-        const totalCreativeCount = data.totalItems;
-        console.log( 'totalCreativeCount', totalCreativeCount )
-        const pageSize = refreshCreative.length > this.customCreatives.length
-            ? refreshCreative.length : this.customCreatives.length;
-        if ( this.customCreatives.length > 0 && this.customCreatives.length < refreshCreative.length ) {
-            this.customCreatives.forEach( ( creative, index ) => {
-                refreshCreative[index] = creative;
-            } );
-            this.currentPageCustomCreatives = refreshCreative;
-        } else if ( this.customCreatives.length > 0 && this.customCreatives.length > refreshCreative.length ) {
-            this.currentPageCustomCreatives = this.customCreatives.slice( 0, pageSize );
-        } else {
-            this.currentPageCustomCreatives = refreshCreative;
-        }
-        this.totalItems += this.customCreatives.length;
-        this.creativeService.currentPageCustomCreatives.next( {
-            content: this.currentPageCustomCreatives,
-            totalItems: totalCreativeCount + this.customCreatives.length
-        } );
-    }
-
     onCampaignIdChange( $event: number ) {
         this.campaignId = $event;
         if ( this.campaignId ) {

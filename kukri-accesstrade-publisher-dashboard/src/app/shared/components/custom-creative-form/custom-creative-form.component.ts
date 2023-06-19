@@ -43,7 +43,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
     @Input() campaignId: number;
     @Output() onGenerate = new EventEmitter<CustomCreative>();
-    @Output() doneRefresh = new EventEmitter<any>();
     @Output() campaignIdChange = new EventEmitter<number>();
     isUtmSubIdTabValid = true;
     isTargetSubIdTabValid = true;
@@ -182,9 +181,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
                 .find( item => this.validateUrl( landingUrls[0], item.shouldStartWithDomain ) );
             if ( selectedCampaign ) {
                 this.campaignId = selectedCampaign.campaignId;
-                if ( !this.selectedCampaign ) {
-                    this.refreshCustomCreatives( this.campaignId );
-                }
+                this.campaignIdChange.emit( this.campaignId );
                 const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
@@ -343,11 +340,9 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
                     this.isLoading = false;
-                    this.doneRefresh.emit( { isRefresh: true, data: response } );
                 },
                 error => {
                     this.isLoading = false;
-                    this.doneRefresh.emit( { isRefresh: false } );
                 } );
     }
 
@@ -409,7 +404,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.newCustomCreative.campaignName = selectedCampaign.name;
             this.newCustomCreative.campaignId = Number( selectedCampaign.value );
             this.campaignId = Number( selectedCampaign.value );
-            this.refreshCustomCreatives( this.campaignId );
             this.getCustomCreativeAcceptedUrls();
             this.landingUrlsChanged();
             this.campaignIdChange.emit( this.campaignId );
@@ -527,14 +521,5 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
     private createRegexByDomain( domain: string ): string {
         return domain.replace( /\./g, '\\.' ).replace( /\*/g, '.*' );
-    }
-
-    pageChange( event: number ) {
-        this.conditions.page = event;
-        this.refreshCustomCreatives( this.campaignId );
-    }
-
-    changePageSize( event: number ) {
-        this.refreshCustomCreatives( this.campaignId, event );
     }
 }

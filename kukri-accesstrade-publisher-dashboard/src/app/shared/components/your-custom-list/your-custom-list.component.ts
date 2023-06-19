@@ -107,8 +107,10 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.customCreativeSubscription = this.creativeService.currentPageCustomCreatives$
             .subscribe( ( data: CustomCreativeData ) => {
-                console.log('data refresh', data);
                 this.customCreatives = data.content;
+                if( this.customCreatives.length > this.conditions.limit) {
+                    this.customCreatives = this.customCreatives.slice(0, this.conditions.limit);
+                }
                 this.getIdFromStorage();
                 if ( this.lastedCreativeIds.length > 0 ) {
                     const creativeIds = this.lastedCreativeIds.map( ( item ) => {
@@ -122,7 +124,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
                 }
                 this.totalCreativeCount = data.totalItems;
                 this.isNoData = this.totalCreativeCount === 0;
-                console.log('isNoData', this.isNoData);
                 this.isShowingSearch = !this.isNoData;
                 this.setGroupedCustomCreatives( this.customCreatives, this.maximumCreativePerPage );
             } );
@@ -155,14 +156,12 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
 
     setGroupedCustomCreatives( customCreatives: CustomCreative[],
                                maximumCreativePerPage: number) {
-        console.log('setGroupedCustomCreatives', customCreatives, maximumCreativePerPage);
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( customCreatives, 2 );
             this.updatePaginationDetails( maximumCreativePerPage );
         } else {
             this.groupedCustomCreatives = this.createGroup( customCreatives, 3 );
             this.updatePaginationDetails( maximumCreativePerPage );
-            console.log('groupedCustomCreatives', this.groupedCustomCreatives);
         }
     }
 
@@ -218,8 +217,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
 
     goToPreviousPage() {
         if ( this.pageIndex > 1 ) {
-            console.log( 'goToPreviousPage');
-            console.log( 'goToPreviousPage', this.groupedCustomCreatives);
             this.closeAllCreatives();
             this.pageIndex = this.pageIndex - 1;
             this.creativeEndIndex = this.creativeStartIndex - 1;
@@ -231,7 +228,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     }
 
     goToNextPage() {
-        console.log('goToPreviousPage', this.groupedCustomCreatives )
         if ( this.totalCreativeCount > this.maximumCreativePerPage &&
             this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
             this.closeAllCreatives();
@@ -254,7 +250,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     }
 
     localizePaginationMessage() {
-        console.log('localizePaginationMessage', this.creativeStartIndex, this.creativeEndIndex, this.totalCreativeCount);
         const localizationParameters: { [key: string]: string } = {};
         localizationParameters.creativeStartIndex = this.creativeStartIndex.toString();
         localizationParameters.creativeEndIndex = this.creativeEndIndex.toString();
@@ -290,7 +285,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     }
 
     initConditions() {
-        console.log('initConditions run');
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
         this.isMobileView ? this.maximumCreativePerPage = 10 : this.maximumCreativePerPage = 15;
         let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
@@ -306,7 +300,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         const toDate = this.momentService.formatUTCDateTime( this.dateRangePicker.endDate + ' 23:59:59' );
         this.conditions.fromDate = fromDate;
         this.conditions.toDate = toDate;
-        console.log( 'search', this.conditions.fromDate, this.conditions.toDate );
         this.refreshCustomCreatives( this.campaignId );
         this.closeAllCreatives();
         this.resetIndex();

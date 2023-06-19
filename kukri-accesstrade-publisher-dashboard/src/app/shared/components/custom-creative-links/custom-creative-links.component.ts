@@ -91,11 +91,7 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
         this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
         this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
-        this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
-        this.creativeService.currentPageCustomCreatives$.subscribe( ( response: CustomCreativeData ) => {
-            this.currentPageCustomCreatives = response.content;
-            this.totalItems = response.totalItems;
-        } );
+        this.refreshCustomCreatives( this.campaignId );
     }
 
     ngOnDestroy() {
@@ -112,8 +108,11 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
         }
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
-                    this.isLoading = false;
+                    response.content.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = creative.id === this.createdCustomCreative.id;
+                    } );
                     this.creativeService.currentPageCustomCreatives.next( response );
+                    this.isLoading = false;
                 },
                 error => {
                     this.isLoading = false;
@@ -131,7 +130,6 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
             .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
                 this.createdCustomCreative = response.data;
                 if ( response.isStatusOk ) {
-                    this.createdCustomCreative.isNew = true;
                     this.lastedCreativeIds = this.lastedCreativeIds.filter( ( creativeId ) => {
                         return creativeId.campaignId !== data.campaignId;
                     } );
@@ -140,17 +138,9 @@ export class CustomCreativeLinksComponent extends DateBasedReportComponent imple
                         campaignId: data.campaignId,
                     } );
                     this.createdCustomCreative.createdOn = this.momentService.getMoment();
-                    this.customCreatives.push( this.createdCustomCreative );
-                    this.customCreatives = this.customCreatives.sort( ( a, b ) => {
-                        return b.id - a.id;
-                    } );
                     this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
-                    this.customCreatives.forEach( ( creative: CustomCreative ) => {
-                        creative.isNew = creative.id === this.createdCustomCreative.id;
-                    } );
-                    this.totalCreativeCount = this.customCreatives.length;
+                    this.refreshCustomCreatives( this.campaignId );
                     this.isShowingSearch = true;
-                    this.newCustomCreative = new CustomCreative();
                 }
             } );
     }
