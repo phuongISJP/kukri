@@ -340,6 +340,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
                     this.isLoading = false;
+                    this.creativeService.currentPageCustomCreatives.next( response );
                 },
                 error => {
                     this.isLoading = false;
@@ -410,7 +411,6 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         } else {
             this.selectedCampaign = null;
             this.campaignId = null;
-            this.customCreativeSubscription.unsubscribe();
             this.newCustomCreative.campaignName = null;
             this.newCustomCreative.campaignId = null;
             this.showOptions = false;

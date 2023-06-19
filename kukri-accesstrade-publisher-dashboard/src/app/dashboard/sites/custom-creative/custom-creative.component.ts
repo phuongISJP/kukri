@@ -18,7 +18,7 @@ import { Subscription } from "rxjs/Subscription";
     templateUrl: './custom-creative.component.html',
     styleUrls: ['./custom-creative.component.scss']
 } )
-export class CustomCreativeComponent implements OnInit {
+export class CustomCreativeComponent implements OnInit, OnDestroy {
     isMultipleCustomCreative: boolean;
     newCustomCreative: CustomCreative = new CustomCreative();
     siteId: number;
@@ -42,10 +42,12 @@ export class CustomCreativeComponent implements OnInit {
         private creativeService: CreativeService,
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService,
+        private momentService: MomentService,
     ) {
     }
 
     ngOnInit() {
+        this.initConditions();
         this.isMultipleCustomCreative = true;
         this.siteId = this.siteService.getCurrentSiteId();
         this.getIdFromStorage();
@@ -53,6 +55,13 @@ export class CustomCreativeComponent implements OnInit {
             this.currentPageCustomCreatives = customCreatives.content;
             this.totalItems = customCreatives.totalItems;
         } );
+
+    }
+
+    ngOnDestroy() {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+        }
     }
 
     refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
@@ -167,10 +176,25 @@ export class CustomCreativeComponent implements OnInit {
 
         new Angular5Csv( csv, this.fileName, options );
     }
+
     onCampaignIdChange( $event: number ) {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+            this.isLoading = false;
+        }
         this.campaignId = $event;
         if ( this.campaignId ) {
-            this.isLoading = true;
+            this.refreshCustomCreatives( this.campaignId );
         }
+    }
+
+    initConditions() {
+        const page = 1;
+        const limit = 15;
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        fromDate = moment( fromDate + ' 00:00:00' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
+        let toDate: string = this.momentService.getDateToday();
+        toDate = moment( toDate + ' 23:59:59' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
+        this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
     }
 }
