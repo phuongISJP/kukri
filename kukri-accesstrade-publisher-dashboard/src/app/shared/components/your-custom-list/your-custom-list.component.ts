@@ -22,7 +22,6 @@ import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import subIds = localStorageName.subIds;
-import zoneId = localStorageName.zoneId;
 
 @Component( {
     selector: 'app-your-custom-list',
@@ -105,15 +104,12 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                 if ( this.customCreatives.length > this.conditions.limit ) {
                     this.customCreatives = this.customCreatives.slice( 0, this.conditions.limit );
                 }
-                this.getIdFromStorage();
                 if ( this.lastedCreativeIds.length > 0 ) {
                     const creativeIds = this.lastedCreativeIds.map( ( item ) => {
                         return item.creativeId;
                     } );
                     this.customCreatives.forEach( ( creative: CustomCreative ) => {
-                        if ( creativeIds.indexOf( creative.id ) > -1 ) {
-                            creative.isNew = true;
-                        }
+                        creative.isNew = creativeIds.indexOf( creative.id ) > -1;
                     } );
                 }
                 this.totalCreativeCount = data.totalItems;
