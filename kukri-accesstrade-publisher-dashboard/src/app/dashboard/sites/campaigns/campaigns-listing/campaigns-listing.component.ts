@@ -1,12 +1,7 @@
 import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
-import {
-    apiParamValueSeparator,
-    campaignTabName,
-    localStorageName,
-    isSiteChange
-} from '../../../../shared/constants';
+import { apiParamValueSeparator, campaignTabName, isSiteChange, localStorageName } from '../../../../shared/constants';
 import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
 import { CampaignSearchBaseComponent } from "../campaign-base";
 import {
@@ -27,6 +22,8 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
     styleUrls: ['./campaigns-listing.component.css']
 } )
 export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+    @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
+    @ViewChild('search', {static: false}) searchComponent;
 
     keyword: string;
     isLoading: boolean;
@@ -139,6 +136,16 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         ]
     }
 
+    isNoCampaign() {
+        const campaignCount = Object.keys(this.campaignCount).map(key => this.campaignCount[key]).reduce((a, b) => a + b, 0);
+        if (campaignCount === 0) {
+            document.getElementsByClassName('panel-campaign-tab')[0].classList.add('no-campaign');
+        } else {
+            document.getElementsByClassName('panel-campaign-tab')[0].classList.remove('no-campaign');
+        }
+        return campaignCount === 0;
+    }
+
     navigateCampaignTab( path: string[] ) {
         this.router.navigate( path, {
             queryParams: {
@@ -172,18 +179,6 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         }
         return '';
     }
-    @ViewChild("tabMessage", { static: false }) tabMessage: ElementRef;
-    @ViewChild('search', {static: false}) searchComponent;
-    ngAfterViewInit() {
-        this.position = this.tabMessage.nativeElement.getBoundingClientRect().top;
-    }
-
-    ngAfterViewChecked() {
-        if (!this.childComponent.searchComponent) {
-            this.childComponent.searchComponent = this.searchComponent;
-        }
-    }
-
     @HostListener("window:scroll", [])
     onWindowScroll() {
         const panelSelectorElements = document.getElementsByClassName('panel-selector');
