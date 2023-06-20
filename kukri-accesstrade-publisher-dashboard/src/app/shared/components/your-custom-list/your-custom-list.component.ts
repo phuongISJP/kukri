@@ -285,12 +285,13 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
         this.toDate = this.momentService.getDateToday();
         const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
-        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
+        const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( this.pageIndex || 1, this.maximumCreativePerPage, fromDate, toDate );
         this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     search() {
+        this.toDate = this.momentService.addDays( this.toDate, 1 );
         const fromDate = this.momentService.createDateParameter( this.fromDate, this.zoneId);
         const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
         this.conditions.fromDate = fromDate;

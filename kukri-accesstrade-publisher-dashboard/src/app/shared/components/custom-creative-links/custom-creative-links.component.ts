@@ -128,7 +128,7 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
         this.toDate = this.momentService.getDateToday();
         const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
-        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
+        const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
     }
 }
