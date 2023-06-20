@@ -7,7 +7,6 @@
             <custom-creative-form [isMultipleCustomCreative]="isMultipleCustomCreative"
                                   [newCustomCreative]="newCustomCreative"
                                   (onGenerate)="generate($event)"
-                                  (doneRefresh)="doneRefresh($event)"
                                   (campaignIdChange)="onCampaignIdChange($event)"
             ></custom-creative-form>
         </div>
@@ -22,7 +21,7 @@
                 {{"Your Custom List" | translate}}
                 <hr>
             </div>
-            <div *ngIf="campaignId && !isLoading" class="pd15 pt0">
+            <div *ngIf="campaignId && !isLoading" class="custom-list">
                 <app-your-custom-list [campaignId]="campaignId"></app-your-custom-list>
             </div>
         </div>

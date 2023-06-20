@@ -34,6 +34,10 @@ class MockCreativeService {
 }
 
 class MockMomentService {
+
+    addDays( date: any, days: number ): any {
+        return null;
+    }
     getMoment() {
         return null;
     }
@@ -427,7 +431,8 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.campaignId = 1;
         underTest.conditions = { page: 1, limit: 5, fromDate: null, toDate: null };
         const fromDate = '2022-01-01';
-        const toDate = '2022-01-31';
+        let toDate = '2022-01-31';
+        toDate = mockMomentService.addDays(toDate, 1);
         underTest.fromDate = fromDate;
         underTest.toDate = toDate;
         underTest.zoneId = 'Zone1';
@@ -456,7 +461,8 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.isShowingSearch = false;
         underTest.campaignId = 1;
         const fromDate = '2022-01-01';
-        const toDate = '2022-01-31';
+        let toDate = '2022-01-31';
+        toDate = mockMomentService.addDays(toDate, 1);
         underTest.fromDate = fromDate;
         underTest.toDate = toDate;
         underTest.zoneId = 'Zone1';
@@ -484,9 +490,10 @@ describe( 'YourCustomListComponent Test', () => {
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
         const mockZoneId = 'mockZoneId';
+        const mockTodate = mockMomentService.addDays( mockMomentService.getDateToday(), 1 );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( { subscribe: ( callback: Function ) => callback( mockZoneId ) } );
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( 'mockFromDate' );
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( 'mockToDate' );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( mockTodate );
         spyOn( mockMomentService, 'createDateParameter' ).and.callFake( ( date: string, zoneId: string ) => `${ date }-${ zoneId }` );
 
         underTest.initConditions();
@@ -495,8 +502,8 @@ describe( 'YourCustomListComponent Test', () => {
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( 30 );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
-        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockToDate', mockZoneId );
-        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', 'mockToDate-mockZoneId' ) )
+        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
     } );
 
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {

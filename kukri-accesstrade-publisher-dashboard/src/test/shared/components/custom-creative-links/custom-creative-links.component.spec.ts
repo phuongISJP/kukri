@@ -32,6 +32,7 @@ class MockCreativeService {
 }
 
 class MockMomentService {
+    addDays( date: any, days: number ): any {}
     getMoment() {
         return null;
     }
@@ -206,9 +207,10 @@ describe( 'CustomCreativeLinksComponent Test', () => {
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {
         const mockZoneId = 'mockZoneId';
+        const mockTodate = mockMomentService.addDays( mockMomentService.getDateToday(), 1 );
         spyOn( mockCountryService, 'getZoneId' ).and.returnValue( { subscribe: ( callback: Function ) => callback( mockZoneId ) } );
         spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( 'mockFromDate' );
-        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( 'mockToDate' );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( mockTodate );
         spyOn( mockMomentService, 'createDateParameter' ).and.callFake( ( date: string, zoneId: string ) => `${ date }-${ zoneId }` );
 
         underTest.initConditions();
@@ -217,10 +219,9 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( 30 );
         expect( mockMomentService.getDateToday ).toHaveBeenCalled();
         expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
-        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockToDate', mockZoneId );
-        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', 'mockToDate-mockZoneId' ) )
+        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) )
     } );
-
 
 
     it( 'Method refreshCustomCreatives SHOULD call listCustomCreatives with the correct arguments', () => {
@@ -229,12 +230,13 @@ describe( 'CustomCreativeLinksComponent Test', () => {
         underTest.siteId = 2;
         const conditions = new CustomCreativeLinksSearchCondition( 1, 15 );
         underTest.conditions = conditions;
-        const mockCustomCreatives = [
+        const customCreatives = [
             new CustomCreative( 'https://subdomain.example1.com', 'https://test1.com/test.jpg' ),
             new CustomCreative( 'https://subdomain.example2.com', 'https://test2.com/test.jpg' ),
             new CustomCreative( 'https://subdomain.example3.com', 'https://test3.com/test.jpg' )
         ];
-        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( mockCustomCreatives ) );
+        const expected = new CustomCreativeData( customCreatives, 15);
+        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( expected ) );
 
         // when
         underTest.refreshCustomCreatives( campaignId );

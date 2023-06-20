@@ -74,6 +74,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     protected readonly subIds = subIds;
     fromDate: string;
     toDate: string;
+    fromDateForDownload: string;
+    toDateForDownload: string;
 
     constructor(
         protected creativeService: CreativeService,
@@ -141,6 +143,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
                     this.creativeService.currentPageCustomCreatives.next( response );
+                    this.fromDateForDownload = this.fromDate;
+                    this.toDateForDownload = this.toDate;
                     this.isLoading = false;
                 },
                 error => {
@@ -162,6 +166,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     updatePaginationDetails( maximumCreativePerPage: number ): void {
         this.maximumCreativePerPage = maximumCreativePerPage;
         this.creativeEndIndex = (this.creativeStartIndex + maximumCreativePerPage) - 1;
+        if ( this.creativeEndIndex > this.totalCreativeCount ) {
+            this.creativeEndIndex = this.totalCreativeCount;
+        }
         this.allowedCreativeGroupPerPage = this.maximumCreativePerPage / this.itemPerGroup;
         this.localizePaginationMessage();
     }
@@ -284,6 +291,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.isMobileView ? this.maximumCreativePerPage = 10 : this.maximumCreativePerPage = 15;
         this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
         this.toDate = this.momentService.getDateToday();
+        this.fromDateForDownload = this.fromDate;
+        this.toDateForDownload = this.toDate;
         const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
         const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( this.pageIndex || 1, this.maximumCreativePerPage, fromDate, toDate );
@@ -291,9 +300,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     }
 
     search() {
-        this.toDate = this.momentService.addDays( this.toDate, 1 );
         const fromDate = this.momentService.createDateParameter( this.fromDate, this.zoneId);
-        const toDate = this.momentService.createDateParameter( this.toDate, this.zoneId );
+        const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions.fromDate = fromDate;
         this.conditions.toDate = toDate;
         this.closeAllCreatives();
@@ -327,8 +335,8 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             return;
         }
         const customCreatives = this.customCreatives;
-        const fromDate = this.datePipe.transform( this.conditions.fromDate, 'yyyy-MM-dd' );
-        const toDate = this.datePipe.transform( this.conditions.toDate, 'yyyy-MM-dd' );
+        const fromDate = this.datePipe.transform( this.fromDateForDownload, 'yyyy-MM-dd' );
+        const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
         const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
         const csv = customCreatives.map( ( creative ) => {
             const subIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
