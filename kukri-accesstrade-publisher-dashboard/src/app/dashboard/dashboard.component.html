@@ -74,12 +74,18 @@
 
             </a>
           </li>
+          <li *ngIf="isShopBonusEnabled">
+            <a [href]="shopBonusPageLink" target="_blank">
+              <i class="ion ion-cash"></i>
+              <span class="text">SHOP BONUS</span>
+              <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
+            </a>
+          </li>
           <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapCampaigns]"></tutorial-overlay>
           <li *ngIf="hasApprovedSite" class="dropdown">
             <a href="javascript:;" data-toggle="dropdown">
               <i class="fa fa-link creatives-icon-link"></i>
                 <span class="text">{{"Creatives Menu" | translate}}</span>
-                <span class="badge badge-xs badge-success" style="margin-left:110px">new</span> 
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
@@ -87,6 +93,33 @@
                 <a routerLink="/dashboard/sites/creatives/vouchers">
                   <i class="ion ion-ios-pricetag"></i>
                   {{"Vouchers" | translate}}
+                </a>
+              </li>
+              <li>
+                <a routerLink="/dashboard/sites/custom-creative">
+                  <i class="fa fa-link creatives-icon-link"></i>
+                  {{"Custom Creatives" | translate}}
+                </a>
+              </li>
+            </ul>
+          </li>
+          <li class="dropdown">
+            <a href="#" data-toggle="dropdown">
+              <i class="ion ion-wand"></i>
+              <span class="text">{{"TOOLS" | translate}}</span>
+              <i class="arrow ion-chevron-left"></i>
+            </a>
+            <ul class="inner-drop list-unstyled">
+              <li *ngIf="isSmartLinkTagMenuEnabled">
+                <a routerLink="/dashboard/sites/smart-link-tag">
+                  <i class="ion ion-code"></i>
+                  {{"Smart Link Tag" | translate}}
+                </a>
+              </li>
+              <li *ngIf="isToolsMenuEnabled">
+                <a [href]="inpageLink" target="_blank">
+                  <i class="ion ion-link"></i>
+                  {{"inpage.es" | translate}}
                 </a>
               </li>
             </ul>
@@ -198,7 +231,6 @@
             <a href="#" data-toggle="dropdown">
               <i class="ion ion-person-stalker"></i>
               <span class="text">{{"Referral" | translate}}</span>
-              <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
               <i class="arrow ion-chevron-left"></i>
             </a>
             <ul class="inner-drop list-unstyled">
@@ -226,35 +258,7 @@
             <a [href]="superPointPageLink" target="_blank">
               <i class="ion ion-star"></i>
               <span class="text">SUPER POINT</span>
-              <span class="badge badge-xs badge-success" style="margin-left:110px">new</span>
             </a>
-          </li>
-          <li class="dropdown">
-            <a href="#" data-toggle="dropdown">
-              <i class="ion ion-wand"></i>
-              <span class="text">{{"TOOLS" | translate}}</span>
-              <i class="arrow ion-chevron-left"></i>
-            </a>
-            <ul class="inner-drop list-unstyled">
-              <li *ngIf="isSmartLinkTagMenuEnabled">
-                <a routerLink="/dashboard/sites/smart-link-tag">
-                  <i class="ion ion-code"></i>
-                  {{"Smart Link Tag" | translate}}
-                </a>
-              </li>
-              <li *ngIf="isToolsMenuEnabled">
-                <a [href]="inpageLink" target="_blank">
-                  <i class="ion ion-link"></i>
-                  {{"inpage.es" | translate}}
-                </a>
-              </li>
-              <li>
-                <a routerLink="/dashboard/sites/custom-creative">
-                  <i class="fa fa-link creatives-icon-link"></i>
-                  {{"Custom Creatives" | translate}}
-                </a>
-              </li>
-            </ul>
           </li>
           <li>
             <a routerLink="/dashboard/support">
