@@ -89,7 +89,7 @@
         <section class="ecommerce" *ngIf="ecommerceBrands.length > 0">
             <div class="slide-padding py-3">
                 <h3 class="heading text-center mb-3">{{categoryTypeValue.ECOMMERCE | translate}}</h3>
-                <a *ngIf="ecommerceBrands.length === 1 && theFirstEcommerceCampaigns"
+                <a *ngIf="ecommerceBrands.length === 1 && theFirstEcommerceCampaigns && theFirstEcommerceCampaigns.length > 0"
                    (click)="redirectTo(theFirstEcommerceCampaigns[0].documentId, theFirstEcommerceCampaigns, ecommerceBrands)"
                    class="card h-100 d-block mb-10">
                     <div class="imgCont rounded mb-3"><img src="{{theFirstEcommerceCampaigns[0].imageUrl}}" alt=""
@@ -115,7 +115,7 @@
         <section class="finance" *ngIf="financialBrands.length > 0">
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">{{categoryTypeValue.FINANCIAL | translate}}</h3>
-                <a *ngIf="financialBrands.length === 1 && theFirstFinancialCampaigns"
+                <a *ngIf="financialBrands.length === 1 && theFirstFinancialCampaigns && theFirstFinancialCampaigns.length > 0"
                    (click)="redirectTo(theFirstFinancialCampaigns[0].documentId, theFirstFinancialCampaigns, financialBrands)"
                    class="card h-100 d-block mb-10">
                     <div class="imgCont rounded mb-3"><img src="{{theFirstFinancialCampaigns[0].imageUrl}}" alt=""
@@ -141,7 +141,7 @@
         <section class="home-other" *ngIf="othersBrands.length > 0" >
             <div class="slide-small-grid slide-padding py-3">
                 <h3 class="heading text-center mb-3">{{categoryTypeValue.OTHERS | translate}}</h3>
-                <a *ngIf="othersBrands.length === 1 && theFirstOthersCampaigns"
+                <a *ngIf="othersBrands.length === 1 && theFirstOthersCampaigns && theFirstOthersCampaigns.length > 0"
                    (click)="redirectTo(theFirstOthersCampaigns[0].documentId, theFirstOthersCampaigns, othersBrands)"
                    class="card h-100 d-block mb-10">
                     <div class="imgCont rounded mb-3"><img src="{{theFirstOthersCampaigns[0].imageUrl}}" alt=""
