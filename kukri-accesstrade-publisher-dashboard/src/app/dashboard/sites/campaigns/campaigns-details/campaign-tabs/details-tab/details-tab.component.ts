@@ -14,7 +14,6 @@ import {
     Reward 
 } from '../../../../../../shared/models';
 import {
-    CampaignService,
     LocalizationService,
     LocalStorageService,
     PublisherAccountService
@@ -61,7 +60,6 @@ export class DetailsTabComponent {
     allCategoryRewardsCount: number;
 
     constructor(
-        private campaignService: CampaignService,
         private localStorageService: LocalStorageService,
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
@@ -83,7 +81,6 @@ export class DetailsTabComponent {
         this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
         this.setTargetDevices();
         this.setCategories();
-        this.setBrandBiddingDetection();
         this.countCategoryRewards();
     }
 
@@ -101,26 +98,6 @@ export class DetailsTabComponent {
     setCategories() {
         if ( this.campaign.categories.length == 1 ) {
             this.subCategories = this.campaign.categories[0].items;
-        }
-    }
-
-    setBrandBiddingDetection() {
-        this.isLoading = true;
-        if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
-            this.campaignService.isBrandBiddingKeywordsAllowedBy( this.campaign.id )
-                .subscribe(( isBrandBiddingKeywordsAllowed: boolean ) => {
-                    if(isBrandBiddingKeywordsAllowed){
-                        this.isShowBrandBiddingDetection = true;
-                        this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
-                    }
-                    this.isLoading = false;
-                }, error => {
-                    this.isLoading = false;
-                    this.isFailed = true;
-                });
-        }
-        else {
-            this.isLoading = false;
         }
     }
 

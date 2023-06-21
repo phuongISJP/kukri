@@ -203,8 +203,4 @@ export class CampaignService {
     getBrandBiddingKeywordsBy( campaignId: number ): Observable<BrandBidding> {
         return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/brand-bidding/keywords` );
     }
-
-    isBrandBiddingKeywordsAllowedBy( campaignId: number ): Observable<boolean> {
-        return this.apiService.getData( `/v1/publishers/me/campaigns/${campaignId}/is-brand-bidding-keywords-allowed` );
-    }
 }
