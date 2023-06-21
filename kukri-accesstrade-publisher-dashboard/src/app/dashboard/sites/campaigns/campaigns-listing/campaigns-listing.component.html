@@ -48,11 +48,6 @@
     </div>
 </div>
 <router-outlet (activate)="shareSelectedSelectors($event)"></router-outlet>
-<div *ngIf="!isLoading && selectedTabCount == '0' && selectedTabName != campaignTabName.recommended" class="col-md-12 mt10">
-    <div class="panel pd10 mh-100px">
-        {{"No campaigns found at the moment." | translate}}
-    </div>
-</div>
 <loader [isLoaderVisible]="isLoading"></loader>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapRecommended]"></tutorial-overlay>
 <tutorial-overlay [switchStatus]="switchTutorial" [step]="tutorialStep[tutorialStep.tapAffiliated]"></tutorial-overlay>

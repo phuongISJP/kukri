@@ -264,4 +264,12 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
             this.searchComponent.ngOnInit();
         });
     }
+
+    removeDuplicateData(campaigns: Campaign[]): Campaign[] {
+        return campaigns.filter((campaign, index, self) => {
+            return index === self.findIndex((t) => (
+                t.id === campaign.id
+            ));
+        });
+    }
 }
