@@ -232,6 +232,10 @@
   display: inline-block;
 }
 
+.d-block {
+  display: block;
+}
+
 .bg-white {
     background-color: white !important;
 }

@@ -57,3 +57,13 @@ export class DownloadCreative {
     ) {
     }
 }
+
+export class CustomCreativeData {
+    content: CustomCreative[];
+    totalItems: number;
+
+    constructor( content: CustomCreative[], totalItems: number ) {
+        this.content = content;
+        this.totalItems = totalItems;
+    }
+}

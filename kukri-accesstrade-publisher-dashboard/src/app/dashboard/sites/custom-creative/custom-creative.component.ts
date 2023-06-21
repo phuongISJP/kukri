@@ -1,23 +1,25 @@
 import { HttpErrorResponse, HttpEvent, HttpEventType } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import * as moment from 'moment';
 import {
+    CountryService,
     CreativeService,
-    CustomCreative,
+    CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, defaultPeriodForMonthlyReport,
     DownloadCreative,
     LocalizationService,
-    LocalStorageService,
+    LocalStorageService, MomentService,
     SiteService
 } from 'src/app/shared';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
+import { Subscription } from "rxjs/Subscription";
 
 @Component( {
     selector: 'app-custom-creative',
     templateUrl: './custom-creative.component.html',
     styleUrls: ['./custom-creative.component.scss']
 } )
-export class CustomCreativeComponent implements OnInit {
+export class CustomCreativeComponent implements OnInit, OnDestroy {
     isMultipleCustomCreative: boolean;
     newCustomCreative: CustomCreative = new CustomCreative();
     siteId: number;
@@ -26,26 +28,65 @@ export class CustomCreativeComponent implements OnInit {
     isUploading = false;
     fileName = '';
     customCreatives: CustomCreative[] = [];
-    allCustomCreatives: CustomCreative[] = [];
+    currentPageCustomCreatives: CustomCreative[] = [];
+    totalItems: number;
     isVisibleGenerator: boolean;
     lastedCreativeIds: any[] = [];
-
+    campaignId: number;
+    isLoading = false;
+    isMobileView: boolean;
+    conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
+    customCreativeSubscription: Subscription;
+    fromDate: string;
+    toDate: string;
+    zoneId: string;
     constructor(
         private siteService: SiteService,
         private creativeService: CreativeService,
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService,
+        private momentService: MomentService,
+        private countryService: CountryService,
     ) {
     }
 
     ngOnInit() {
+        this.initConditions();
         this.isMultipleCustomCreative = true;
         this.siteId = this.siteService.getCurrentSiteId();
         this.getIdFromStorage();
-        this.creativeService.allCustomCreatives$.subscribe( ( customCreatives: CustomCreative[] ) => {
-            this.allCustomCreatives = customCreatives;
+        this.creativeService.currentPageCustomCreatives$.subscribe( ( customCreatives ) => {
+            this.currentPageCustomCreatives = customCreatives.content;
+            this.totalItems = customCreatives.totalItems;
         } );
+
     }
+
+    ngOnDestroy() {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+        }
+    }
+
+    refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
+        this.isLoading = true;
+        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        if ( pageLimit ) {
+            this.conditions.limit = pageLimit;
+        }
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
+            .subscribe( ( response: CustomCreativeData ) => {
+                    this.isLoading = false;
+                    response.content.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
+                    } );
+                    this.creativeService.currentPageCustomCreatives.next( response );
+                },
+                error => {
+                    this.isLoading = false;
+                } );
+    }
+
     generate( data: CustomCreative ) {
         this.fileName = this.newCustomCreative.campaignName + '-' + moment().format( 'MM-DD-YYYY' );
         this.creativeService.generateCustomCreatives( this.siteId, data.campaignId, data ).subscribe(
@@ -70,13 +111,12 @@ export class CustomCreativeComponent implements OnInit {
                                     campaignId: data.campaignId,
                                 } );
                             } );
-                            this.allCustomCreatives.forEach( item => {
+                            this.currentPageCustomCreatives.forEach( item => {
                                 item.isNew = false;
                             } );
                         }
-                        this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify(this.lastedCreativeIds) );
-                        this.allCustomCreatives = [...this.customCreatives, ...this.allCustomCreatives];
-                        this.creativeService.allCustomCreatives.next( this.allCustomCreatives );
+                        this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
+                        this.refreshCustomCreatives( this.campaignId );
                         break;
                 }
             },
@@ -141,10 +181,29 @@ export class CustomCreativeComponent implements OnInit {
         new Angular5Csv( csv, this.fileName, options );
     }
 
-    doneRefresh( $event: any) {
-        if ( $event.isRefresh ) {
-            this.allCustomCreatives = [...this.customCreatives, ...$event.customCreatives];
-            this.creativeService.allCustomCreatives.next( this.allCustomCreatives );
+    onCampaignIdChange( $event: number ) {
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+            this.isLoading = false;
         }
+        this.campaignId = $event;
+        if ( this.campaignId ) {
+            this.refreshCustomCreatives( this.campaignId );
+        }
+    }
+
+    initConditions() {
+        this.countryService.getZoneId().subscribe(
+            ( res: string ) => {
+                this.zoneId = res;
+            }
+        );
+        const page = 1;
+        const limit = 15;
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter(this.momentService.addDays( this.toDate, 1 ), this.zoneId );
+        this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
     }
 }

@@ -201,16 +201,6 @@
     </div>
   </div>
   <hr class="end-line">
-  <div class="custom-list-label">{{"Your Custom List" | translate}}</div>
-  <hr class="mt15">
-  <ng-container *ngIf="selectedCampaign && campaignId && !isLoading">
-    <app-your-custom-list [campaignTabAvailable]="true" [campaignId]="campaignId"></app-your-custom-list>
-  </ng-container>
-  <div class="loading" *ngIf="!selectedCampaign && !campaignId">
-  </div>
-  <div class="loading" *ngIf="isLoading">
-    <ngx-loading [show]="isLoading" [config]="{ backdropBackgroundColour: 'rgba(255,255,255,0)' }"></ngx-loading>
-  </div>
 </form>
 <at-accepted-url-format [landingUrls]="landingUrls" (closeAcceptedUrlFormat)="closeAcceptedUrlFormat()"
   [isVisibleAcceptedUrlFormat]="isVisibleAcceptedUrlFormat"

@@ -1,133 +1,144 @@
 .campaign-custom-creatives {
-    align-items: flex-start;
-    align-self: stretch;
-    background: #FFFFFF;
-    padding: 16px;
-    display: block;
+  background: #FFFFFF;
+  display: flex;
     flex-direction: column;
-    flex: none;
-    text-overflow: ellipsis;
-}
-.progress-box {
-    display: flex;
-    align-items: center;
+  .custom-creative-form {
     position: relative;
-    gap: 1em;
-    border-radius: 2px;
-    padding: 16px;
-    margin-top: 16px;
-    transition: all 1s ease-in-out;
-    animation: fadeInDown 1s ease-in-out;
+  }
+  .custom-creative-list {
+    position: relative;
+    min-height: 250px;
+    .loading-refresh {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(255, 255, 255, 0.5);
+    }
+  }
+}
 
-    .close-icon {
-        right: 16px;
-        top: 16px;
-        position: absolute;
-        cursor: pointer;
+.progress-box {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 1em;
+  border-radius: 2px;
+  padding: 16px;
+  margin-top: 16px;
+  transition: all 1s ease-in-out;
+  animation: fadeInDown 1s ease-in-out;
+
+  .close-icon {
+    right: 16px;
+    top: 16px;
+    position: absolute;
+    cursor: pointer;
+  }
+
+  .file-icon {
+    width: 45px;
+    height: auto;
+  }
+
+  .progress-info {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+
+    .file-name {
+      font-weight: 500;
+      font-size: 14px;
+      line-height: 20px;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.5px;
+      color: #464646
     }
 
-    .file-icon {
-        width: 45px;
-        height: auto;
+    .file-size {
+      font-weight: 400;
+      font-size: 12px;
+      line-height: 14px;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.5px;
+      color: #777777
     }
+  }
 
-    .progress-info {
-        display: flex;
-        flex-direction: column;
-        width: 100%;
-
-        .file-name {
-            font-weight: 500;
-            font-size: 14px;
-            line-height: 20px;
-            display: flex;
-            align-items: center;
-            letter-spacing: 0.5px;
-            color: #464646
-        }
-
-        .file-size {
-            font-weight: 400;
-            font-size: 12px;
-            line-height: 14px;
-            display: flex;
-            align-items: center;
-            letter-spacing: 0.5px;
-            color: #777777
-        }
-    }
-
-    .center-block {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        text-align: center;
-        min-height: 100vh;
-    }
+  .center-block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+  }
 }
 
 .button-download {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 
-    .download-csv {
-        background: #EF6507;
-        border: none;
-        margin-top: 20px;
-    }
+  .download-csv {
+    background: #EF6507;
+    border: none;
+    margin-top: 20px;
+  }
 }
 
 @media screen and (max-width: 768px) {
-    .modal-body {
-        overflow-y: scroll;
-        height: 50%;
-    }
+  .modal-body {
+    overflow-y: scroll;
+    height: 50%;
+  }
 }
 
 .modal-backdrop.fade {
-    opacity: 0;
-    filter: alpha(opacity=0);
+  opacity: 0;
+  filter: alpha(opacity=0);
 }
 
 .modal-backdrop.in {
-    opacity: 0.5;
-    filter: alpha(opacity=50);
+  opacity: 0.5;
+  filter: alpha(opacity=50);
 }
 
 .modal-header {
-    padding: 1rem 1rem;
-    border-bottom: 1px solid #dee2e6;
-    border-top-left-radius: calc(0.3rem - 1px);
-    border-top-right-radius: calc(0.3rem - 1px);
-    position: relative;
+  padding: 1rem 1rem;
+  border-bottom: 1px solid #dee2e6;
+  border-top-left-radius: calc(0.3rem - 1px);
+  border-top-right-radius: calc(0.3rem - 1px);
+  position: relative;
 
-    .modal-title {
-        text-align: left;
-    }
+  .modal-title {
+    text-align: left;
+  }
 }
 
 .center-block {
-    display: block;
-    margin-left: auto;
-    margin-right: auto;
-    top: 25%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  top: 25%;
 }
 
 .modal-backdrop {
-    z-index: 1030;
+  z-index: 1030;
 }
 
 .format-danger {
-    background-color: #FDE0DF;
-    padding: 10px;
+  background-color: #FDE0DF;
+  padding: 10px;
 }
 
 .format-success {
-    background-color: #E6F4EA;
-    padding: 10px;
+  background-color: #E6F4EA;
+  padding: 10px;
 }
 
 .generator-popup {
-    z-index: 99999;
+  z-index: 99999;
 }
