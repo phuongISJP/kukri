@@ -95,7 +95,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     };
 
     countCampaignSummary() {
-        this.campaignService.countCampaignSummaries( this.siteId, this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries )
+        this.campaignService.countCampaignSummary$
             .subscribe(
                 ( campaignCount: CampaignCount ) => {
                     this.totalCampaignCount = campaignCount[this.campaignType];
@@ -262,6 +262,14 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
         this.router.navigate([], { relativeTo: this.route, queryParams: queryParams }).then(() => {
             this.searchComponent.campaignSearchCondition = new CampaignSearchCondition( this.keyword, this.selectedCampaignCategories, this.selectedCampaignTypes, this.selectedCountries );
             this.searchComponent.ngOnInit();
+        });
+    }
+
+    removeDuplicateData(campaigns: Campaign[]): Campaign[] {
+        return campaigns.filter((campaign, index, self) => {
+            return index === self.findIndex((t) => (
+                t.id === campaign.id
+            ));
         });
     }
 }
