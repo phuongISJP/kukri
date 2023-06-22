@@ -225,8 +225,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     }
 
     goToNextPage() {
+        const totalPage = Math.ceil( this.totalCreativeCount / this.maximumCreativePerPage );
         if ( this.totalCreativeCount > this.maximumCreativePerPage &&
-            this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
+            this.pageIndex < totalPage) {
             this.closeAllCreatives();
             this.pageIndex = this.pageIndex + 1;
             this.creativeStartIndex = this.creativeEndIndex + 1;
@@ -234,7 +235,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
             this.conditions.page = this.pageIndex;
             this.localizePaginationMessage();
-            this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
+            if ( this.pageIndex <= totalPage ) this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
         }
     }
 
