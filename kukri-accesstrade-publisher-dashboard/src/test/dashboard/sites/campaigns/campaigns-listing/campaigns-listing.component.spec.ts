@@ -402,7 +402,7 @@ describe( 'CampaignsListingComponent', () => {
         expect( underTest.navigateCampaignTab ).toHaveBeenCalledWith( ['/dashboard/sites/campaigns/listing/terminated'] );
     } );
 
-    it( 'Method isNoCampaigns SHOULD return true WHEN all campaign counts are zero', () => {
+    it( 'Method isNotExistingCampaigns SHOULD return true WHEN all campaign counts are zero', () => {
         // given
         const campaignCount = 0;
         underTest.campaignCount = new CampaignCount();
@@ -415,16 +415,16 @@ describe( 'CampaignsListingComponent', () => {
         underTest.campaignCount.rejectedCampaignCount = 0;
         underTest.campaignCount.pausedCampaignCount = 0;
         underTest.campaignCount.terminatedCampaignCount = 0;
-        spyOn( underTest, 'isNoCampaign' ).and.returnValue( campaignCount === 0);
+        spyOn( underTest, 'isNotExistingCampaign' ).and.returnValue( campaignCount === 0);
 
         // when
-        const result = underTest.isNoCampaign();
+        const result = underTest.isNotExistingCampaign();
 
         // then
         expect( result ).toBeTruthy();
     } );
 
-    it( 'Method isNoCampaigns SHOULD return false WHEN all campaign counts are greater than zero', () => {
+    it( 'Method isNotExistingCampaigns SHOULD return false WHEN all campaign counts are greater than zero', () => {
         // given
         underTest.campaignCount = new CampaignCount();
         underTest.campaignCount.fastestGrowingCampaignCount = 1;
@@ -436,10 +436,10 @@ describe( 'CampaignsListingComponent', () => {
         underTest.campaignCount.rejectedCampaignCount = 1;
         underTest.campaignCount.pausedCampaignCount = 1;
         underTest.campaignCount.terminatedCampaignCount = 1;
-        spyOn( underTest, 'isNoCampaign' ).and.stub();
+        spyOn( underTest, 'isNotExistingCampaign' ).and.stub();
 
         // when
-        const result = underTest.isNoCampaign();
+        const result = underTest.isNotExistingCampaign();
 
         // then
         expect( result ).toBeFalsy();
