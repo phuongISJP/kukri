@@ -197,8 +197,6 @@ export class HomeComponent extends BaseComponent implements OnInit {
             (brandDetails) => {
                 if (brandDetails && brandDetails.length > 0) {
                     creatives = brandDetails[0].creatives;
-                } else {
-                    creatives = [];
                 }
                 switch (category) {
                     case CategoryTypeValue.ecommerce:
