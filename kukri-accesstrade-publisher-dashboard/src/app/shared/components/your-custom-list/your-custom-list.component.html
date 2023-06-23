@@ -91,7 +91,7 @@
         </div>
         <div class="right-group d-flex justify-content-end">
             <ngb-pagination
-                    *ngIf="totalPages > 1"
+                    *ngIf="totalCreativeCount > maximumCreativePerPage"
                     [collectionSize]="totalCreativeCount"
                     [pageSize]="maximumCreativePerPage"
                     [maxSize]="5"
