@@ -1,7 +1,7 @@
 <div id="your-custom-list">
     <div class="loading-refresh" *ngIf="isLoading">
         <ngx-loading [show]="isLoading" [config]="{
-    backdropBackgroundColour: 'rgba(255,255,255,0)',
+    backdropBackgroundColour: 'rgba(255,255,255,0.3)',
     fullScreenBackdrop: false
     }"></ngx-loading>
     </div>
@@ -76,12 +76,8 @@
             </div>
         </div>
     </div>
-    <div *ngIf="!isNoData" class="row col-md-12 col-xs-12">
-        <div class="col-4 pagination mx-auto">
-            <div class="pagination-arrow"><a href="javascript:;" (click)="goToPreviousPage()"><i
-                    class="arrow ion-chevron-left"
-                    [ngClass]="{'enable-arrow-color': creativeStartIndex > 1 ,'disable-arrow-color': creativeStartIndex == 1}"></i></a>
-            </div>
+    <div *ngIf="!isNoData" class="row col-md-12 col-xs-12 d-flex align-item-start pagination-group">
+        <div class="left-group p0-xs">
             <div class="pagination-message">{{"Show" | translate}}
                 <select *ngIf="!isMobileView" (change)="onChange($event)">
                     <option *ngFor="let page of pages" [value]="page" [defaultSelected]="page === 15">{{page}}</option>
@@ -92,10 +88,21 @@
                 </select>
                 {{localizedPaginationMessage}}
             </div>
-            <div class="pagination-arrow"><a href="javascript:;"
-                                             (click)="goToNextPage()"><i class="arrow ion-chevron-right"
-                                                                         [ngClass]="{'enable-arrow-color': creativeEndIndex < totalCreativeCount ,'disable-arrow-color': creativeEndIndex >= totalCreativeCount}"></i></a>
-            </div>
+        </div>
+        <div class="right-group d-flex justify-content-end">
+            <ngb-pagination
+                    [collectionSize]="totalCreativeCount"
+                    [pageSize]="maximumCreativePerPage"
+                    [maxSize]="5"
+                    [rotate]="true"
+                    [boundaryLinks]="true"
+                    [(page)]="pageIndex"
+                    (pageChange)="pageChanged($event)">
+                <ng-template ngbPaginationFirst><p class="direction-text">{{'First' | translate}}</p></ng-template>
+                <ng-template ngbPaginationLast><p class="direction-text">{{'Last' | translate}}</p></ng-template>
+                <ng-template ngbPaginationPrevious><i class="ion ion-chevron-left"></i></ng-template>
+                <ng-template ngbPaginationNext><i class="ion ion-chevron-right"></i></ng-template>
+            </ngb-pagination>
         </div>
     </div>
     <div *ngIf="isNoData && !isLoading" class="loading empty-data">
