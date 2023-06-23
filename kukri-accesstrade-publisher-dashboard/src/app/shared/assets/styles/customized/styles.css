@@ -1205,3 +1205,30 @@ p .pr5 {
     font-size: 14px;
     line-height: 20px;
 }
+
+.align-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    -ms-flex-pack: justify;
+    justify-content: space-between
+}
+
+.justify-content-end {
+    -ms-flex-pack: end;
+    justify-content: flex-end
+}
+
+.justify-content-start {
+    -ms-flex-pack: start;
+    justify-content: flex-start
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+.align-start {
+    align-items: flex-start;
+}

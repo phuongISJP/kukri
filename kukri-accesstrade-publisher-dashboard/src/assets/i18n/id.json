@@ -959,6 +959,9 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "Template Pelacakan",
   "finalUrl": "URL Final",
-  "subIds": "Sub ID"
+  "subIds": "Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 
 }

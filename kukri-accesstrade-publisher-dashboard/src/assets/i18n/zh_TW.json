@@ -954,5 +954,9 @@
   "anchorText": "文案",
   "trackingTemplate": "追蹤範本",
   "finalUrl": "最終到達網址",
-  "subIds": "追蹤標籤"
+  "subIds": "追蹤標籤",
+
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

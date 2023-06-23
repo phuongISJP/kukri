@@ -959,5 +959,9 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "URL mẫu",
   "finalUrl": "URL sau khi hoàn thiện",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }
