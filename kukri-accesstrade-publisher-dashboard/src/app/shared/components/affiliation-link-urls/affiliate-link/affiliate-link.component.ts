@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { LocalStorageService } from '../../../services';
 import { HIDE_SUB_ID, SHOW_SUB_ID } from '../../../constants/custom-creative/custom-creative';
 import { SubId } from '../../../models';
@@ -11,6 +11,11 @@ import { localStorageName } from '../../../constants';
 } )
 
 export class AffiliateLinkComponent implements OnInit {
+
+    constructor(
+        private localStorageService: LocalStorageService
+    ) {
+    }
 
     @Input() linkTitle: string;
     @Input() link: string;
@@ -27,18 +32,14 @@ export class AffiliateLinkComponent implements OnInit {
     resultUrl: string;
     urlsShowing: string[] = [];
     urlWithSubIds: string;
-
-    constructor(
-        private localStorageService: LocalStorageService
-    ) {
-    }
-
+    protected readonly decodeURIComponent = decodeURIComponent;
     ngOnInit() {
         const affiliateLink = this.link;
         if ( this.subIds && this.subIds.length > 0 ) {
             this.subIdsString = this.subIds.map( ( subId: SubId ) => {
                 return subId.name + '=' + subId.value;
             } ).join( '&' );
+            console.log(decodeURIComponent( this.subIdsString));
         }
         this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
         this.urlsShowing = JSON.parse( this.localStorageService.getStringItem( localStorageName.urlsShowing ) ) || [];
