@@ -58,6 +58,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     creativeEndIndex: number;
     totalCreativeCount: number;
     pageIndex = 1;
+    totalPages: number;
     maximumCreativePerPage: number;
     paginationMessage = 'PaginationMessage {}';
     localizedPaginationMessage = '';
@@ -103,6 +104,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                 this.customCreatives = data.content;
                 if ( this.customCreatives.length > this.conditions.limit ) {
                     this.customCreatives = this.customCreatives.slice( 0, this.conditions.limit );
+                    this.totalPages = Math.ceil( data.totalItems / this.conditions.limit );
                 }
                 if ( this.lastedCreativeIds.length > 0 ) {
                     const creativeIds = this.lastedCreativeIds.map( ( item ) => {
@@ -211,33 +213,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             } )
             .filter( x => x );
     }
-
-    goToPreviousPage() {
-        if ( this.pageIndex > 1 ) {
-            this.closeAllCreatives();
-            this.pageIndex = this.pageIndex - 1;
-            this.creativeEndIndex = this.creativeStartIndex - 1;
-            this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
-            this.conditions.page = this.pageIndex;
-            this.localizePaginationMessage();
-            this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
-        }
-    }
-
-    goToNextPage() {
-        if ( this.totalCreativeCount > this.maximumCreativePerPage &&
-            this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
-            this.closeAllCreatives();
-            this.pageIndex = this.pageIndex + 1;
-            this.creativeStartIndex = this.creativeEndIndex + 1;
-            const maximumCreativesCount = this.creativeEndIndex + this.maximumCreativePerPage;
-            this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
-            this.conditions.page = this.pageIndex;
-            this.localizePaginationMessage();
-            this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
-        }
-    }
-
     closeAllCreatives() {
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
     }
@@ -385,5 +360,13 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     setRangePicker( fromDate: string, toDate: string ) {
         this.initDateRangePickerWithoutShowCalendar( fromDate, toDate );
+    }
+
+    pageChanged( $event: any ) {
+        this.pageIndex = $event;
+        this.conditions.page = this.pageIndex;
+        this.creativeStartIndex = ( this.pageIndex - 1 ) * this.conditions.limit + 1;
+        this.creativeEndIndex = this.pageIndex * this.conditions.limit;
+        this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
     }
 }

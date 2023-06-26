@@ -958,5 +958,9 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "เทมเพลตการติดตาม",
   "finalUrl": "ลิงก์ไฟนอล",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+
+ "PAGINATION": "PAGINATION",
+ "Last": "Last",
+ "First": "First"
 }

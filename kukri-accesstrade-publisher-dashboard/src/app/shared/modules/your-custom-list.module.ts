@@ -6,6 +6,8 @@ import { DateRangePickerModule } from './date-range-picker.module';
 import { NgxLoadingModule } from 'ngx-loading';
 import { TranslateModule } from '@ngx-translate/core';
 import { CreativeLinksModule } from './creative-links.module';
+import { PaginationModule } from "./pagination.module";
+import { NgbPaginationModule } from "@ng-bootstrap/ng-bootstrap";
 
 
 @NgModule( {
@@ -15,7 +17,9 @@ import { CreativeLinksModule } from './creative-links.module';
         DateRangePickerModule,
         NgxLoadingModule,
         TranslateModule,
-        CreativeLinksModule
+        CreativeLinksModule,
+        PaginationModule,
+        NgbPaginationModule
     ],
     declarations: [YourCustomListComponent],
     exports: [YourCustomListComponent],

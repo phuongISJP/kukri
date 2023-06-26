@@ -957,5 +957,9 @@
   "anchorText": "アンカーテキスト",
   "trackingTemplate": "トラッキングテンプレート",
   "finalUrl": "最終ページURL",
-  "subIds": "サブID"
+  "subIds": "サブID",
+
+ "PAGINATION": "PAGINATION",
+ "Last": "Last",
+ "First": "First"
 }

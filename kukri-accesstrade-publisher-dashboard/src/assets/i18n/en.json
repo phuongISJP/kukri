@@ -962,5 +962,8 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "Tracking Template",
   "finalUrl": "Final Url",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

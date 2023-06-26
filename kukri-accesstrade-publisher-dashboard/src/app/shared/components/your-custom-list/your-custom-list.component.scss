@@ -68,13 +68,49 @@
     flex-wrap: wrap;
   }
 
-  .pagination {
-    height: 24px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 22px 0px 22px 0px;
-    cursor: default;
+  ::ng-deep .pagination {
+    a {
+      border: none;
+      color: #1E2021;
+      background-color: #FFFFFF;
+    }
+
+    i {
+      &:hover,
+      &:focus {
+        color: #FFB522 !important;
+      }
+    }
+
+    .direction-text {
+      &:hover,
+      &:focus {
+        color: #FFB522 !important;
+      }
+    }
+
+    & > .active {
+      & > a,
+      & > span {
+        color: #FFB522;
+        background-color: transparent;
+
+        &[aria-disabled="true"] {
+          p {
+            color: rgba(255, 255, 255, 0.31);
+            background-color: transparent;
+          }
+        }
+      }
+
+      & > a:hover,
+      & > span:hover,
+      & > a:focus,
+      & > span:focus {
+        color: #FFB522;
+        background-color: transparent;
+      }
+    }
   }
 
   .pagination-arrow {
@@ -83,7 +119,7 @@
   }
 
   .pagination-message {
-    margin: 0px 16px 0px 16px;
+    margin: 5px 16px 0 16px;
   }
 
   .enable-arrow-color {
@@ -154,7 +190,7 @@
       margin-right: 0;
     }
 
-    .pl-0-desktop, pr-0-desktop, px-0-desktop {
+    .pl-0-desktop, .pr-0-desktop, .px-0-desktop {
       padding-right: initial;
       padding-left: initial;
     }
@@ -181,14 +217,36 @@
     cursor: pointer;
   }
 
-  .align-center {
-    align-items: center;
+  .pagination-group {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .right-group {
+      display: flex;
+      justify-content: flex-end;
+      width: 60%;
+      @media screen and (max-width: 768px) {
+        width: 100%;
+      }
+    }
+
+    .left-group {
+      display: flex;
+      justify-content: flex-start;
+      width: 40%;
+      @media screen and (max-width: 768px) {
+        width: 100%;
+      }
+    }
   }
 
-  .justify-content-between {
-    -ms-flex-pack: justify;
-    justify-content: space-between
-  }
 
   @media screen and (min-width: 768px) {
     .download-btn {
