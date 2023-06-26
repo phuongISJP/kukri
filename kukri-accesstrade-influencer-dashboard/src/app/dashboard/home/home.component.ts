@@ -25,7 +25,7 @@ import {
     ReportService,
     RewardSummaryReport,
     ScrollCacheData,
-    SummaryReportConditions,
+    SummaryReportConditions
 } from '../../shared';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs';
