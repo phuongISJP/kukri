@@ -1,21 +1,31 @@
-import {CampaignService, NotificationService, SiteService} from 'src/app/shared/services';
+import {
+    CacheService,
+    CampaignService,
+    CreativeService,
+    NotificationService,
+    SiteService
+} from 'src/app/shared/services';
 import {Component, OnInit} from '@angular/core';
 import {
     AcademyPost,
     BaseComponent,
     Brand,
+    BrandCacheData,
+    cacheName,
+    CategoryTypeValue,
     CountryService,
+    CreativeDetails,
     EngagementSummaryReport,
     localStorageName,
     LocalStorageService,
     MomentService,
     Notification,
     notificationStyle,
-    notificationType,
     PublisherAccountService,
     ReportService,
     RewardSummaryReport,
-    SummaryReportConditions
+    ScrollCacheData,
+    SummaryReportConditions,
 } from '../../shared';
 import {Router} from '@angular/router';
 import {forkJoin} from 'rxjs';
@@ -29,14 +39,6 @@ import {MatDialog} from '@angular/material/dialog';
 })
 
 export class HomeComponent extends BaseComponent implements OnInit {
-    readonly blogSlideConfig: any = {
-        infinite: true,
-        speed: 300,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        centerMode: true,
-        centerPadding: '20%'
-    };
     academySeeMoreUrl = '';
     shareSponsoredAdLinkPost = new AcademyPost('assets/images/accesstrade-academy.png', '', 'How to share sponsored ad link in Facebook?');
     academyData = [this.shareSponsoredAdLinkPost];
@@ -48,15 +50,21 @@ export class HomeComponent extends BaseComponent implements OnInit {
     ecommerceBrands: Brand[] = [];
     financialBrands: Brand[] = [];
     othersBrands: Brand[] = [];
+
     keyword = '';
     inpageLink = '';
     hasPageLink = false;
-    notifications: Notification[];
     popUpNotifications: Notification[];
-    notificationStyle = notificationStyle;
-    notificationType = notificationType;
     activePopupNotificationId: number;
     openModalEvent: boolean = false;
+    siteId: string = '';
+    theFirstEcommerceCampaigns:  CreativeDetails[];
+    theFirstFinancialCampaigns:  CreativeDetails[];
+    theFirstOthersCampaigns:  CreativeDetails[];
+    limitToBreakRows = 10;
+    shouldBeRows = 2;
+    defaultRows = 1;
+    protected readonly categoryTypeValue = CategoryTypeValue;
 
     constructor(private router: Router,
                 private publisherAccountService: PublisherAccountService,
@@ -67,11 +75,14 @@ export class HomeComponent extends BaseComponent implements OnInit {
                 private campaignService: CampaignService,
                 private siteService: SiteService,
                 private notificationService: NotificationService,
+                private creativeService: CreativeService,
+                private cacheService: CacheService,
                 public dialog: MatDialog) {
         super();
     }
 
     ngOnInit() {
+        this.siteId = this.siteService.getCurrentSiteId();
         this.handleHomeComponent();
         this.openNotificationDialog();
     }
@@ -106,17 +117,31 @@ export class HomeComponent extends BaseComponent implements OnInit {
     }
 
     getCategoryCampaigns() {
-        const siteId = this.siteService.getCurrentSiteId();
-        this.campaignService.getCampaignsAvailableForInfluencer(siteId).subscribe((brandMap: any) => {
+        this.campaignService.getCampaignsAvailableForInfluencer(this.siteId).subscribe((brandMap: any) => {
             this.ecommerceBrands = this.sortBrands(brandMap['E-Commerce']);
             this.financialBrands = this.sortBrands(brandMap['Financial']);
             this.othersBrands = this.sortBrands(brandMap['Others']);
-            this.initScript();
+            let ecommerceRows, financialRows, othersRows;
+            if (this.ecommerceBrands.length === 1) {
+                this.getBrandData(CategoryTypeValue.ecommerce, this.ecommerceBrands[0].name);
+            }
+            if (this.financialBrands.length === 1) {
+                this.getBrandData(CategoryTypeValue.financial, this.financialBrands[0].name);
+            }
+            if (this.othersBrands.length === 1) {
+                this.getBrandData(CategoryTypeValue.others, this.othersBrands[0].name);
+            }
+            this.ecommerceBrands.length > this.limitToBreakRows ? ecommerceRows = this.shouldBeRows : ecommerceRows = this.defaultRows;
+            this.financialBrands.length > this.limitToBreakRows ? financialRows = this.shouldBeRows : financialRows = this.defaultRows;
+            this.othersBrands.length > this.limitToBreakRows ? othersRows = this.shouldBeRows : othersRows = this.defaultRows;
+            this.initScript(ecommerceRows, financialRows, othersRows);
         });
     }
 
-    initScript() {
-        initializeScript();
+
+
+    initScript(ecommerceRows, financialRows, othersRows) {
+        initializeScript(ecommerceRows, financialRows, othersRows);
     }
 
     redirectSearch(keyword: string) {
@@ -124,7 +149,6 @@ export class HomeComponent extends BaseComponent implements OnInit {
             this.router.navigateByUrl(`/dashboard/search?keyword=${keyword}`);
         }
     }
-
     redirectBrand(categoryName: string, brandName: string) {
         this.router.navigate(['dashboard', categoryName, 'brand-details'], {queryParams: {brand: this.encodeURIComponent(brandName)}});
     }
@@ -154,7 +178,7 @@ export class HomeComponent extends BaseComponent implements OnInit {
                     this.popUpNotifications = res.filter(notification => {
                         return ((notification.style == notificationStyle.carousel_popup_onece) && !notification.isViewed) ||
                             ((notification.style == notificationStyle.carousel_popup_every_time)
-                            && this.localStorageService.getBooleanItem(localStorageName.isReloaded))
+                                && this.localStorageService.getBooleanItem(localStorageName.isReloaded))
                     });
                     if (this.popUpNotifications.length > 0) {
                         this.activePopupNotificationId = this.popUpNotifications[0].id;
@@ -165,5 +189,37 @@ export class HomeComponent extends BaseComponent implements OnInit {
                 }
             }
         );
+    }
+    getBrandData(category : string, currentBrandName: string) {
+        let creatives = [];
+            this.creativeService.findCreatives(this.siteId, null, currentBrandName, null, null, null, 1)
+        .subscribe(
+            (brandDetails) => {
+                if (brandDetails && brandDetails.length > 0) {
+                    creatives = brandDetails[0].creatives;
+                }
+                switch (category) {
+                    case CategoryTypeValue.ecommerce:
+                        this.theFirstEcommerceCampaigns = creatives
+                        break;
+                    case CategoryTypeValue.financial:
+                        this.theFirstFinancialCampaigns = creatives
+                        break;
+                    case CategoryTypeValue.others:
+                        this.theFirstOthersCampaigns = creatives
+                }
+            },
+            error => {
+
+            });
+    }
+    redirectTo(id: string, creatives: CreativeDetails[], brands: Brand[]) {
+        const searchCacheData: BrandCacheData = new BrandCacheData(creatives, brands);
+        const scrollCacheData: ScrollCacheData = new ScrollCacheData(searchCacheData, this.getScrollY());
+        this.cacheService.set(cacheName.brand, scrollCacheData);
+        this.router.navigate(['/dashboard/details/', id]);
+    }
+    getScrollY() {
+        return window.scrollY;
     }
 }
