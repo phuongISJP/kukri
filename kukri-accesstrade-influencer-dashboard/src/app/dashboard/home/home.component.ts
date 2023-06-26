@@ -1,30 +1,27 @@
 import {CampaignService, NotificationService, SiteService} from 'src/app/shared/services';
 import {Component, OnInit} from '@angular/core';
-import {BaseComponent} from '../../shared/components/base.component';
-import {
-    PublisherAccountService,
-    ReportService,
-    CountryService,
-    LocalStorageService,
-    MomentService
-} from '../../shared/services';
 import {
     AcademyPost,
-    RewardSummaryReport,
-    EngagementSummaryReport,
-    SummaryReportConditions,
+    BaseComponent,
     Brand,
+    CountryService,
+    EngagementSummaryReport,
+    localStorageName,
+    LocalStorageService,
+    MomentService,
     Notification,
-} from '../../shared/models';
+    notificationStyle,
+    notificationType,
+    PublisherAccountService,
+    ReportService,
+    RewardSummaryReport,
+    SummaryReportConditions
+} from '../../shared';
 import {Router} from '@angular/router';
-import {
-    localStorageName, notificationStyle, notificationType
-} from '../../shared/constants';
 import {forkJoin} from 'rxjs';
 import {initialize as initializeScript} from './home-initial-script';
 import {env} from 'src/environments/environment';
-import { MatDialog } from '@angular/material/dialog';
-import { NotificationComponent } from 'src/app/shared';
+import {MatDialog} from '@angular/material/dialog';
 
 @Component({
     templateUrl: 'home.component.html',

@@ -1,0 +1,24 @@
+<div class="search-modal" [id]="elementId" aria-hidden="true" aria-labelledby="searchModalLabel">
+    <div class="modal-content border-0 rounded-0 bg-white" data-dismiss="modal">
+        <div class="modal-header slide-in-top align-items-center border-bottom-0 py-0 px-2 px-md-3">
+            <div class="inner w-100 align-items-center d-flex">
+                    <span class="back-btn mr-2" data-dismiss="modal" aria-label="Close">
+                        <i class="fa fa-arrow-left"></i>
+                    </span>
+                <form method="POST" name="" class="w-100">
+                    <div class="custom-search-cont w-100 rounded-circle">
+                        <div class="search-side w-100 align-items-center px-3 d-flex">
+                            <input autofocus type="text" name="searchResult" #searchInput [(ngModel)]="keyword"
+                                   (keyup.enter)="clickButton.click()"
+                                   [placeholder]="placeholder" class="form-control pl-0">
+                            <i #clickButton class="ico fas fa-search ml-auto" (click)="redirectSearch(keyword)"
+                               data-dismiss="modal"></i>
+                            <i id="clearSearch" class="clearTyping ion ion-close pointer ml-auto"
+                               (click)="clearSearch()"></i>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

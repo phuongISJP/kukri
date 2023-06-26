@@ -11,6 +11,7 @@ import { SortDropDownModule } from './sort-drop-down.module';
 import { FooterModule } from './footer.module';
 import { SocialMediaSelectorModule } from './social-media-selector.module';
 import { ReactiveFormsModule } from '@angular/forms';
+import {SearchModalModule} from "./search-modal.module";
 
 @NgModule( {
     exports: [
@@ -25,7 +26,8 @@ import { ReactiveFormsModule } from '@angular/forms';
         SortDropDownModule,
         FooterModule,
         SocialMediaSelectorModule,
-        ReactiveFormsModule
+        ReactiveFormsModule,
+        SearchModalModule
     ]
 })
 
