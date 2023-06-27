@@ -80,9 +80,10 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         }
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
-                    response.content.forEach( ( creative: CustomCreative ) => {
+                    if (response.content.length > 0) { response.content.forEach( ( creative: CustomCreative ) => {
                         creative.isNew = creative.id === this.createdCustomCreative.id;
                     } );
+                    }
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.isLoading = false;
                 },

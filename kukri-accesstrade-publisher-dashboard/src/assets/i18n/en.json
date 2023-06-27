@@ -963,7 +963,11 @@
   "trackingTemplate": "Tracking Template",
   "finalUrl": "Final Url",
   "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub IDs will still work even they are hidden in affiliate link URL",
+  "Show Sub ID" : "Show Sub ID",
+  "Hide Sub ID" : "Hide Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
   "First": "First"
+
 }

@@ -960,6 +960,9 @@
   "trackingTemplate": "Template Pelacakan",
   "finalUrl": "URL Final",
   "subIds": "Sub ID",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub ID akan tetap berfungsi meskipun tidak terlihat di link afiliasi",
+  "Show Sub ID" : "Tampilkan Sub ID",
+  "Hide Sub ID" : "Sembunyikan Sub ID",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
   "First": "First"

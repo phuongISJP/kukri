@@ -959,8 +959,10 @@
   "trackingTemplate": "เทมเพลตการติดตาม",
   "finalUrl": "ลิงก์ไฟนอล",
   "subIds": "Sub Ids",
-
- "PAGINATION": "PAGINATION",
- "Last": "Last",
- "First": "First"
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub IDs ยังสามารถใช้งานได้ถึงแม้ว่าจะถูกซ้อนใน affiliate link URL",
+  "Show Sub ID" : "แสดง Sub ID",
+  "Hide Sub ID" : "ซ่อน Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

@@ -77,9 +77,10 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
                     this.isLoading = false;
-                    response.content.forEach( ( creative: CustomCreative ) => {
+                    if (response.content.length > 0) {  response.content.forEach( ( creative: CustomCreative ) => {
                         creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
                     } );
+                    }
                     this.creativeService.currentPageCustomCreatives.next( response );
                 },
                 error => {

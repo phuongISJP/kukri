@@ -955,7 +955,9 @@
   "trackingTemplate": "追蹤範本",
   "finalUrl": "最終到達網址",
   "subIds": "追蹤標籤",
-
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "即使網址內的追蹤標籤被設置為隱藏狀態，系統仍然能夠照常追蹤數據",
+  "Show Sub ID" : "查看追蹤標籤",
+  "Hide Sub ID" : "隱藏追蹤標籤",
   "PAGINATION": "PAGINATION",
   "Last": "Last",
   "First": "First"
