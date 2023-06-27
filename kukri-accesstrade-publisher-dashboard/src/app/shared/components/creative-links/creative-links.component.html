@@ -6,7 +6,7 @@
     </div>
     <hr>
   </div>
-  <affiliate-notice *ngIf="subIds.length > 0" [notice]="notice | translate" className="mb10"></affiliate-notice>
+  <affiliate-notice *ngIf="subIds.length > 0 && !isAffiliateLink" [notice]="notice | translate" className="mb10"></affiliate-notice>
   <div class="col-md-12 col-xs-12 text-center">
     <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
       messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
