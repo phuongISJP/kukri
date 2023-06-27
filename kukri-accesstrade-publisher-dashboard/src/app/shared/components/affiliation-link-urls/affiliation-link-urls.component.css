@@ -95,11 +95,9 @@ code:focus {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 14px;
-    font-weight: 400;
-    font-family: 'Roboto', serif;
     background-color: transparent;
     color: #3F51B5;
+    font-size: 14px;
 }
 
 .link-container .sub-id-toggle {

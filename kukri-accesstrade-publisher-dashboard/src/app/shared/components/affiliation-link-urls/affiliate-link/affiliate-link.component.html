@@ -8,10 +8,10 @@
             <a *ngIf="!hideButton" href="javascript:void(0)" class="sub-id-toggle" [ngClass]="{ 'd-none' : !subIdsString }" (click)="toggle()">{{toggleSubIdsVisibleText | translate}}</a>
         </div>
         <div class="col-md-1 col-xs-1 pd0 mt5">
-            <i class="ion ion-ios-copy copy-icon link-copy-icon" title="{{'Copy link' | translate}}" [clip]="decodeURIComponent(urlWithSubIds)"
-               (onClip)="onCopy($event, decodeURIComponent(urlWithSubIds) )"></i>
+            <i class="ion ion-ios-copy copy-icon link-copy-icon" title="{{'Copy link' | translate}}" [clip]="hideButton? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)"
+               (onClip)="onCopy($event, hideButton? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl) )"></i>
         </div>
         <div class="col-md-1 col-xs-1 pd0 mt5">
-            <i class="ion ion-android-share-alt copy-icon link-copy-icon " (click)="share(decodeURIComponent(urlWithSubIds))"></i>
+            <i class="ion ion-android-share-alt copy-icon link-copy-icon " (click)="share(decodeURIComponent(resultUrl))"></i>
         </div>
     </div>

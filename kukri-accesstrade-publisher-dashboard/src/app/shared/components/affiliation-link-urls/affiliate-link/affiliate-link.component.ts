@@ -39,7 +39,6 @@ export class AffiliateLinkComponent implements OnInit {
             this.subIdsString = this.subIds.map( ( subId: SubId ) => {
                 return subId.name + '=' + subId.value;
             } ).join( '&' );
-            console.log(decodeURIComponent( this.subIdsString));
         }
         this.urlWithoutSubIds = affiliateLink.split( '?' )[0];
         this.urlsShowing = JSON.parse( this.localStorageService.getStringItem( localStorageName.urlsShowing ) ) || [];
@@ -49,6 +48,7 @@ export class AffiliateLinkComponent implements OnInit {
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }
     onCopy( isCopied: boolean, affiliateLink: string ) {
+        console.log(this.resultUrl);
         this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
     }
 
