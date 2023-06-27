@@ -67,6 +67,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   latestCampaigns: Campaign[];
   notifications: Notification[];
   popUpNotifications: Notification[];
+  carouselNotifications: Notification[] = [];
+  defaultNotifications: Notification[] = [];
   notificationType: any = notificationType;
   notificationStyle: any = notificationStyle;
   popupConfiguration: PopupConfiguration;
@@ -133,7 +135,11 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             if (this.notifications.length > 0) {
                 this.activeNotificationId = this.notifications[0].id;
             }
-            this.hasCarouselStyle = this.notifications.filter( notification => notification.style.startsWith(notificationStyle.carousel)).length > 0;
+            this.carouselNotifications = this.notifications.filter( notification => notification.style.startsWith(notificationStyle.carousel));
+            this.defaultNotifications = this.notifications.filter( notification => !notification.style.startsWith(notificationStyle.carousel));
+            console.log('default', this.defaultNotifications);
+            console.log('carousel', this.carouselNotifications);
+            this.notifications = this.notifications.filter( notification => !notification.style.startsWith(notificationStyle.carousel));
             this.popUpNotifications = data[0];
             this.popUpNotifications = this.popUpNotifications.filter( notification => {
                 return ( (notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece )
@@ -238,7 +244,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.siteService.listSites().subscribe(
       (sites: Site[]) => {
         if (sites.length) {
-          for (let i: number = 0; i < sites.length; i++) {
+          for (let i = 0; i < sites.length; i++) {
             if (sites[i].status != siteStatus.rejected) {
               this.allSitesHaveBeenRejected = false;
             }
@@ -283,7 +289,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setDateKeyToLocalStorage( momentRange: any ) {
       const ranges = this.dateRangePickerService.getDateRanges();
-      for (var key in ranges) {
+      for (const key in ranges) {
           const startDate = ranges[key][0];
           const endDate = ranges[key][1];
           if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
@@ -300,7 +306,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
             return checkState ? this.checkAccountActivated() : this.checkOnboardingTaskProgress();
         })
-    )
+    );
 }
 
   checkAccountActivated(): Observable<any> {
@@ -311,7 +317,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                   this.setEmailVerificationPopupConfiguration();
               }
           } )
-      )
+      );
   }
 
   checkOnboardingTaskProgress(): Observable<any> {
@@ -354,9 +360,9 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   }
 
   setEmailVerificationPopupConfiguration() {
-      this.emailVerificationPopupConfiguration.title = "Please confirm your email";
-      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
-      let message: { [key: string]: string } = {};
+      this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
+      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
+      const message: { [key: string]: string } = {};
       message[localizationEmailVerificationSupportPageParameterName] = supportPage;
       this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
           ( localizedString: string ) => {
@@ -392,10 +398,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setPublisherOnboardingPopupConfiguration() {
       this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
-      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = 'yes-dialog';
+      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = 'no-dialog';
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
-      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
+      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize('Do you want to skip onboarding guides?');
   }
 
   confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
@@ -441,7 +447,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       const dialogRef = this.dialog.open(NotificationComponent, {
           data: {
               notifications: this.popUpNotifications,
-              activePopupNotificationId: this.activePopupNotificationId 
+              activePopupNotificationId: this.activePopupNotificationId
           }
         });
 
@@ -463,7 +469,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           return !notification.isViewed && notification.style == notificationStyle.popup_onece;
       } ).map( notification => {
           return notification.id;
-      } )
+      } );
   }
 
   setEmail() {
