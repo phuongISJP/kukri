@@ -5,7 +5,7 @@
         </div>
         <div class="col-md-10 col-xs-10 link-container d-flex justify-content-between">
             <code data-toggle="tooltip" [title]="hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)" class="link text-no-wrap">{{hideButton ? decodeURIComponent(urlWithSubIds) : decodeURIComponent(resultUrl)}}</code>
-            <a *ngIf="!hideButton" href="javascript:void(0)" class="sub-id-toggle" [ngClass]="{ 'd-none' : !subIdsString }" (click)="toggle()">{{toggleSubIdsVisibleText}}</a>
+            <a *ngIf="!hideButton" href="javascript:void(0)" class="sub-id-toggle" [ngClass]="{ 'd-none' : !subIdsString }" (click)="toggle()">{{toggleSubIdsVisibleText | translate}}</a>
         </div>
         <div class="col-md-1 col-xs-1 pd0 mt5">
             <i class="ion ion-ios-copy copy-icon link-copy-icon" title="{{'Copy link' | translate}}" [clip]="decodeURIComponent(urlWithSubIds)"
