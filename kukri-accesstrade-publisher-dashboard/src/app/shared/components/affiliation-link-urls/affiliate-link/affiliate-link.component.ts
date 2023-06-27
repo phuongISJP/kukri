@@ -48,7 +48,6 @@ export class AffiliateLinkComponent implements OnInit {
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }
     onCopy( isCopied: boolean, affiliateLink: string ) {
-        console.log(this.resultUrl);
         this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
     }
 

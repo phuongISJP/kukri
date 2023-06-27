@@ -53,10 +53,10 @@ export class CreativeLinksComponent {
             return subId.name + '=' + subId.value;
         } ).join( '&' );
         const currentLink = subIdsString && !this.isAffiliateLink ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
+        if (currentLink.includes(this.copiedLink)) {
+            this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+        }
         switch ( this.copiedLink ) {
-            case currentLink:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-                break;
             case this.customCreative.textLink:
                 this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
                 break;
