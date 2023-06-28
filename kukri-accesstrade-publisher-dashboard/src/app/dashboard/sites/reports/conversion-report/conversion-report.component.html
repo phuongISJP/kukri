@@ -70,9 +70,6 @@
     </div>
 </ng-container>
 <router-outlet></router-outlet>
-<div class="col-md-12">
-    <div *ngIf="!isLoading" class="no-data">{{"No report data is available for these criteria at the moment."| translate}}</div>
-</div>
 <at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="resendActivationLinkEmail($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>

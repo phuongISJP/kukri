@@ -4,11 +4,8 @@
     <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
     <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
         <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
-            <div class="show-option">
-                {{"Show" | translate}} <single-selector class="page-size-selector" name="pageSize" [selectedItem]="selectedPageSize" [itemGroups]="pageSizes" (onItemChanged)="onPageSizeChanged($event)"></single-selector> {{"entries" | translate}}
-            </div>
             <div class="download">
-                <button [disabled]="!isChecked" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
+                <button (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
             </div>
         </div>
         <div class="panel-body table-responsive">
@@ -23,13 +20,12 @@
                     <th class="text-left">{{"Conversion" | translate}}</th>
                     <th class="text-right">{{"Reward" | translate}}</th>
                     <th class="text-right"></th>
-                    
                   </tr>
                 </thead>
                 <ng-container *ngIf="currentPageData && currentPageData.length > 0">
                     <tbody>
                     <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
-                        <tr class="clickable" (click)="redirectConversionPage(campaignSummary)">
+                        <tr class="clickable" (click)="toggleConversion(campaignSummary)">
                         <td class="text-left">
                             <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
                             </mat-checkbox>
@@ -38,28 +34,36 @@
                         <td class="text-left">{{campaignSummary.counversionCount}}</td>
                         <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
                         <td class="text-left">
-                            <a [routerLink]="['./campaign']">
+                            <a [routerLink]="['./details']">
                                 <i class="fa fa-arrow-right"></i>
                             </a>
                         </td>
                         </tr>
                     </ng-container>
                     </tbody>
-                    <tr class="report-bottom">
-                        <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
-                        <td colspan="6">
-                            <div class="pagination">
-                                <ng-pagination [totalItems]="allItemsCount"
-                                        [maxSize]="currentPageSize"
-                                        (pageChanged)="pageChanged($event)"
-                                        first-text="{{ 'firstText' | translate }}"
-                                        last-text="{{ 'lastText' | translate }}">
-                                </ng-pagination>
-                            </div>
-                        </td>
-                    </tr>
                 </ng-container>
             </table>
+        </div>
+        <div class="report-bottom" *ngIf="currentPageData && currentPageData.length > 0">
+            <div class="show-content">
+                <div class="show-option">
+                    {{"Show" | translate}}
+                    <single-selector class="page-size-selector" name="pageSize"
+                                     [selectedItem]="selectedPageSize" [itemGroups]="pageSizes"
+                                     (onItemChanged)="onPageSizeChanged($event)"></single-selector>
+                </div>
+                <p class="showing-text">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</p>
+            </div>
+            <div class="pagination-content">
+                <div class="pagination pagination-fix">
+                    <ng-pagination [totalItems]="allItemsCount"
+                                   [maxSize]="currentPageSize"
+                                   (pageChanged)="pageChanged($event)"
+                                   first-text="{{ 'First' | translate }}"
+                                   last-text="{{ 'Last' | translate }}">
+                    </ng-pagination>
+                </div>
+            </div>
         </div>
     </div>
 </div>
