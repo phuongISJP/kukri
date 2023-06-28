@@ -69,89 +69,10 @@
         </div>
     </div>
 </ng-container>
+<router-outlet></router-outlet>
 <div class="col-md-12">
-    <div *ngIf="!isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
-    <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-    <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
-        <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
-            <div class="show-option">
-                {{"Show" | translate}} <single-selector class="page-size-selector" name="pageSize" [selectedItem]="selectedPageSize" [itemGroups]="pageSizes" (onItemChanged)="onPageSizeChanged($event)"></single-selector> {{"entries" | translate}}
-            </div>
-            <div class="download">
-                <button [disabled]="!isChecked" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
-            </div>
-        </div>
-        <div class="panel-body table-responsive">
-            <table class="table table-hover">
-                <thead>
-                  <tr>
-                    <th class="text-left">
-                        <mat-checkbox [checked]="allComplete" [indeterminate]="someComplete()" (change)="setAll($event.checked)">
-                        </mat-checkbox>
-                    </th>
-                    <th class="text-left">{{"Campaign Name" | translate}}</th>
-                    <th class="text-left">{{"Transaction ID" | translate}}</th>
-                    <th class="text-left">{{"Customer Type" | translate}}</th>
-                    <th class="text-left">{{"Click Time" | translate}}</th>
-                    <th class="text-left">{{"Conversion Time" | translate}}</th>
-                    <th class="text-left">{{"Validated Time" | translate}}</th>
-                    <th class="text-right">{{"Reward" | translate}}</th>
-                    <th class="text-left">{{"Status" | translate}}</th>
-                  </tr>
-                </thead>
-                <ng-container *ngIf="currentPageData && currentPageData.length > 0">
-                    <tbody>
-                    <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
-                        <tr class="clickable" (click)="toggleConversion(campaignSummary)">
-                        <td class="text-left">
-                            <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
-                            </mat-checkbox>
-                        </td>
-                        <td class="text-left">{{campaignSummary.campaignName}}</td>
-                        <td class="text-left">{{campaignSummary.verificationIdCount}}</td>
-                        <td class="text-left">{{campaignSummary.customerType}}</td>
-                        <td class="text-left"></td>
-                        <td class="text-left"></td>
-                        <td class="text-left"></td>
-                        <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
-                        <td class="text-left"></td>
-                        </tr>
-                        <ng-container *ngFor="let conversionReport of campaignSummary.conversionReports; let conversionReportIndex = index">
-                            <tr *ngIf="campaignSummary.expanded">
-                                <td class="text-left"></td>
-                                <td class="text-left"></td>
-                                <td class="text-left"><a href="javascript:void(0);" (click)="showConversionDetails(campaignSummary.campaignName, conversionReport)">{{conversionReport.verificationId}}</a></td>
-                                <td class="text-left">{{conversionReport.customerType}}</td>
-                                <td class="text-left">{{conversionReport.clickTime}}</td>
-                                <td class="text-left">{{conversionReport.conversionTime}}</td>
-                                <td class="text-left">{{conversionReport.confirmationTime}}</td>
-                                <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
-                                <td class="text-left">
-                                    <button type="button" class="btn-status {{conversionReport.status | conversionStatusIconClass}}">{{conversionReport.status | translate}}</button>
-                                </td>
-                            </tr>
-                        </ng-container>
-                    </ng-container>
-                    </tbody>
-                    <tr class="report-bottom">
-                        <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
-                        <td colspan="6">
-                            <div class="pagination">
-                                <ng-pagination [totalItems]="allItemsCount"
-                                        [maxSize]="currentPageSize"
-                                        (pageChanged)="pageChanged($event)"
-                                        first-text="{{ 'firstText' | translate }}"
-                                        last-text="{{ 'lastText' | translate }}">
-                                </ng-pagination>
-                            </div>
-                        </td>
-                    </tr>
-                </ng-container>
-            </table>
-        </div>
-    </div>
+    <div *ngIf="!isLoading" class="no-data">{{"No report data is available for these criteria at the moment."| translate}}</div>
 </div>
-
 <at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="resendActivationLinkEmail($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>

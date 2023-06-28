@@ -11,7 +11,7 @@ import {
     ItemGroup,
     PopupConfiguration
 } from '../../../../shared/models';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import {
     campaignPlaceHolder,
     conversionStatus,
@@ -54,37 +54,31 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
 })
 
 export class ConversionReportComponent extends DateBasedReportComponent implements OnInit {
-    conversionCampaignSummaries: CampaignSummary[];
+
     conditions: ConversionReportConditions;
     periodBase = periodBase;
     conversionSummary: ConversionSummary;
     selectedConversionIndex: string = "";
-    currentPageSize: number = this.tablePageSizes[0];
-    currentPage: number;
-    currentPageData: CampaignSummary[];
     totalConversionsCount: number = 0;
-    firstText: string = 'First';
-    lastText: string = 'Last';
     indexPrefix: string = 'indexPrefix';
-    totalReward: number = 0;
+
     currencyCode: string = '';
     pickerRangeSwitch: boolean = false;
     refreshPickerRangeCharacter: string = ' ';
     paymentDate: string = '';
     paramValue: string = '';
-    isPostbackEnabled: boolean = false;
+
     emailVerificationPopupConfiguration: PopupConfiguration;
     isShowEmailVerificationPopup: boolean = false;
     emailToResend = new Email();
     isIncorrectEmail: boolean;
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
-    showFrom: number = 0;
-    showTo: number = 0;
+   
     isDefaultResult: boolean = true;
-    allItemsCount: number;
+
     campaignPlaceHolder = campaignPlaceHolder;
-    isChecked: boolean = false;
+   
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup(periodBase.conversionDate),
         new ItemGroup(periodBase.confirmationDate),
@@ -94,9 +88,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
-    pageSizes = pageSizes;
-    selectedPageSize: ItemGroup = this.pageSizes[0];
-    allComplete: boolean = false;
+   
 
     constructor(
         creativeService: CreativeService,
@@ -114,7 +106,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         private authService: AuthService,
         private route: ActivatedRoute,
         private dialog: MatDialog,
-        private itemValuesPipe: ItemValuesPipe
+        private itemValuesPipe: ItemValuesPipe,
+        private router: Router
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService);
         this.selectedConversionStatus = new Item(this.conversionStatus.approved);
@@ -186,48 +179,23 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     showReport() {
-        this.isLoading = true;
-        this.isFailed = false;
         this.isDefaultResult = false;
-        this.allComplete = false;
-        this.isChecked = false;
-        this.setPage(1);
+        this.reportService.condition$.next(this.conditions);
+        console.log("click sjow report");
+        this.router.navigate(['/dashboard/sites/reports/conversion/campaign-summary']);
     }
 
-    toggleConversion(campaignConversionSummary: CampaignSummary) {
-        if (campaignConversionSummary.expanded != true) {
-            this.isLoading = true;
-            this.conversionCampaignSummaries.forEach(conversion => conversion.expanded = false);
-            campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
-            this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
-                    this.conditions, this.zoneId, campaignConversionSummary.campaignId,
-                    campaignConversionSummary.customerType).subscribe((conversionReportDetails: ConversionReport[]) => {
-            campaignConversionSummary.conversionReports = conversionReportDetails;
-            this.isLoading = false;
-            })
-        } else {
-            campaignConversionSummary.expanded = !campaignConversionSummary.expanded;
-        }
-    }
-
-    exportConversionReportDataToCSV() {
+    redirectConversionPage(campaignConversionSummary: CampaignSummary) {
         this.isLoading = true;
-        let conversionCampaignIdsSelected = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
-        let customerTypes = this.conversionCampaignSummaries.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY' );
-        const localizationParameters: { [key: string]: string } = {};
-        localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
-        localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
-        this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
-            fileName => {
-                this.reportService.exportConversionReportData(this.siteService.getCurrentSiteId(), this.conditions, conversionCampaignIdsSelected.join(apiParamValueSeparator), customerTypes.join(apiParamValueSeparator), this.zoneId, localStorage.getItem(localStorageName.locale), fileName).subscribe(
-                    success => {
-                        this.isLoading = false;
-                    },
-                    error => {
-                        this.isLoading = false;
-                    })
-            });
+        this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
+            this.conditions, this.zoneId, campaignConversionSummary.campaignId,
+            null).subscribe((conversionReportDetails: ConversionReport[]) => {
+                campaignConversionSummary.conversionReports = conversionReportDetails;
+                this.isLoading = false;
+            })
     }
+
+    
 
     changePendingStatusToAll() {
         if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
@@ -279,35 +247,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 
-    setTablePageSize(size: number): void {
-        this.currentPageSize = size;
-    }
-
-    setPage(pageNo: number): void {
-        this.currentPage = pageNo;
-        this.setCurrentPageData();
-    };
-
-    setCurrentPageData() {
-        this.reportService.getConversionCampaignSummaryReport(this.siteService.getCurrentSiteId(), this.conditions, this.zoneId, this.currentPage, this.currentPageSize).subscribe(
-            (conversionReportDetails: ConversionReportDetails) => {
-                localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
-                this.conversionCampaignSummaries = conversionReportDetails.campaignSummaries;
-                this.currentPageData = this.conversionCampaignSummaries;
-                this.totalReward = conversionReportDetails.totalReward;
-                this.totalConversionsCount = conversionReportDetails.conversionCount;
-                this.allItemsCount = conversionReportDetails.campaignCount;
-                this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
-                this.setPagination();
-                this.isLoading = false;
-            },
-            error => {
-                this.isFailed = true;
-                this.isLoading = false;
-            }
-        );
-    }
-
+  
     setCurrency() {
         this.publisherAccountService.getCurrency().subscribe(
             (currency: string) => {
@@ -316,19 +256,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         );
     }
 
-    pageChanged(event: any): void {
-        if(this.currentPage != event.currentPage){
-            this.setPage(event.currentPage);
-        }
-    };
+  
 
-    setPagination() {
-        let pageSize = this.selectedPageSize.value as number;
-        this.showFrom = (this.currentPage - 1) * pageSize + 1;
-        this.showTo = (this.showFrom + pageSize - 1) > this.allItemsCount ? this.allItemsCount : (this.showFrom + pageSize - 1);
-        this.allComplete = false;
-        this.isChecked = false;
-    }
 
     getInvoiceNumberAndPaymentDate() {
         this.route.params.subscribe(params => {
@@ -442,35 +371,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.conditions.selectedConversionStatus = selectedStatus.name;
     }
 
-    onPageSizeChanged(selectedPageSize: ItemGroup) {
-        this.selectedPageSize = selectedPageSize;
-        let pageSize = this.selectedPageSize.value as number;
-        this.setTablePageSize(pageSize);
-    }
-
-    someComplete() {
-        if (this.conversionCampaignSummaries == null) {
-            return false;
-        }
-
-        return (
-            this.conversionCampaignSummaries.filter((t) => t.completed).length > 0 && !this.allComplete
-        );
-    }
-
-    setAll(completed: boolean) {
-        this.allComplete = completed;
-        this.isChecked = completed;
-        if (this.conversionCampaignSummaries == null) {
-            return;
-        }
-        this.conversionCampaignSummaries.forEach((t) => t.completed = completed);
-    }
-
-    updateAllComplete() {
-        this.allComplete = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.every((t) => t.completed);
-        this.isChecked = this.conversionCampaignSummaries != null && this.conversionCampaignSummaries.some(summary => summary.completed);
-    }
 
     showConversionDetails(campaignName: string, conversionReport: ConversionReport) {
         this.reportService.getConversionProducts(conversionReport.verificationId, conversionReport.status, conversionReport.confirmationTime, this.zoneId).subscribe((conversionProducts: ConversionProduct[]) => {

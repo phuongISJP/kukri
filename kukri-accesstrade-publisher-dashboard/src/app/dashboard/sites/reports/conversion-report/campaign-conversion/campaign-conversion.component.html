@@ -1,0 +1,55 @@
+<div class="col-md-12">
+    <div>
+        <a (click)="back()" class="back-btn mr-2">
+            <i class="fa fa-arrow-left"></i>
+        </a>
+        campaignSummary.campaignName
+    </div>
+    <div class="panel-body table-responsive">
+        <table class="table">
+            <thead>
+              <tr>
+                <th class="text-left">{{"Transaction ID" | translate}}</th>
+                <th class="text-left">{{"Customer Type" | translate}}</th>
+                <th class="text-left">{{"Click Time" | translate}}</th>
+                <th class="text-left">{{"Conversion Time" | translate}}</th>
+                <th class="text-left">{{"Validated Time" | translate}}</th>
+                <th class="text-right">{{"Reward" | translate}}</th>
+                <th class="text-left">{{"Status" | translate}}</th>
+              </tr>
+            </thead>
+            <ng-container>
+                <tbody>
+                    <ng-container *ngFor="let conversionReport of campaignSummary.conversionReports; let conversionReportIndex = index">
+                        <tr>
+                            <td class="text-left"></td>
+                            <td class="text-left"></td>
+                            <td class="text-left"><a href="javascript:void(0);" (click)="showConversionDetails(campaignSummary.campaignName, conversionReport)">{{conversionReport.verificationId}}</a></td>
+                            <td class="text-left">{{conversionReport.customerType}}</td>
+                            <td class="text-left">{{conversionReport.clickTime}}</td>
+                            <td class="text-left">{{conversionReport.conversionTime}}</td>
+                            <td class="text-left">{{conversionReport.confirmationTime}}</td>
+                            <td class="text-right">{{conversionReport.reward | thousandsSeparator}}</td>
+                            <td class="text-left">
+                                <button type="button" class="btn-status {{conversionReport.status | conversionStatusIconClass}}">{{conversionReport.status | translate}}</button>
+                            </td>
+                        </tr>
+                    </ng-container>
+                </tbody>
+                <tr class="report-bottom">
+                    <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
+                    <td colspan="6">
+                        <div class="pagination">
+                            <ng-pagination [totalItems]="allItemsCount"
+                                    [maxSize]="currentPageSize"
+                                    (pageChanged)="pageChanged($event)"
+                                    first-text="{{ 'firstText' | translate }}"
+                                    last-text="{{ 'lastText' | translate }}">
+                            </ng-pagination>
+                        </div>
+                    </td>
+                </tr>
+            </ng-container>
+        </table>
+    </div>
+</div>

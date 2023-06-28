@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
 import {
     CampaignReport,
@@ -46,7 +46,8 @@ import { ItemValuesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
-
+    condition$ = new BehaviorSubject<any>({});
+    conditionObservable$ = this.condition$.asObservable();
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,

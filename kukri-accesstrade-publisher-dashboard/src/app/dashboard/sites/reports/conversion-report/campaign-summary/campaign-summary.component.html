@@ -1,0 +1,65 @@
+<span>YTUTRUTRT</span>
+<div class="col-md-12">
+    <div *ngIf="!isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
+    <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
+        <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
+            <div class="show-option">
+                {{"Show" | translate}} <single-selector class="page-size-selector" name="pageSize" [selectedItem]="selectedPageSize" [itemGroups]="pageSizes" (onItemChanged)="onPageSizeChanged($event)"></single-selector> {{"entries" | translate}}
+            </div>
+            <div class="download">
+                <button [disabled]="!isChecked" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
+            </div>
+        </div>
+        <div class="panel-body table-responsive">
+            <table class="table table-hover">
+                <thead>
+                  <tr>
+                    <th class="text-left">
+                        <mat-checkbox [checked]="allComplete" [indeterminate]="someComplete()" (change)="setAll($event.checked)">
+                        </mat-checkbox>
+                    </th>
+                    <th class="text-left">{{"Campaign Name" | translate}}</th>
+                    <th class="text-left">{{"Conversion" | translate}}</th>
+                    <th class="text-right">{{"Reward" | translate}}</th>
+                    <th class="text-right"></th>
+                    
+                  </tr>
+                </thead>
+                <ng-container *ngIf="currentPageData && currentPageData.length > 0">
+                    <tbody>
+                    <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
+                        <tr class="clickable" (click)="redirectConversionPage(campaignSummary)">
+                        <td class="text-left">
+                            <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
+                            </mat-checkbox>
+                        </td>
+                        <td class="text-left">{{campaignSummary.campaignName}}</td>
+                        <td class="text-left">{{campaignSummary.counversionCount}}</td>
+                        <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
+                        <td class="text-left">
+                            <a [routerLink]="['./campaign']">
+                                <i class="fa fa-arrow-right"></i>
+                            </a>
+                        </td>
+                        </tr>
+                    </ng-container>
+                    </tbody>
+                    <tr class="report-bottom">
+                        <td colspan="3">{{ "Showing {} to {} of {} entries" | translate:{'showFrom':showFrom, 'showTo': showTo, 'allItemsCount': allItemsCount} }}</td>
+                        <td colspan="6">
+                            <div class="pagination">
+                                <ng-pagination [totalItems]="allItemsCount"
+                                        [maxSize]="currentPageSize"
+                                        (pageChanged)="pageChanged($event)"
+                                        first-text="{{ 'firstText' | translate }}"
+                                        last-text="{{ 'lastText' | translate }}">
+                                </ng-pagination>
+                            </div>
+                        </td>
+                    </tr>
+                </ng-container>
+            </table>
+        </div>
+    </div>
+</div>
