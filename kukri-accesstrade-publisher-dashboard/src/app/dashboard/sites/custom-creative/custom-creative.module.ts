@@ -6,6 +6,8 @@ import {
 import { CustomCreativeComponent } from './custom-creative.component';
 import { MatProgressBarModule } from '@angular/material';
 import { AlertModule } from 'src/app/shared/modules/alert.module';
+import { YourCustomListModule } from '../../../shared/modules/your-custom-list.module';
+import { NgxLoadingModule } from "ngx-loading";
 
 
 @NgModule({
@@ -13,7 +15,9 @@ import { AlertModule } from 'src/app/shared/modules/alert.module';
         BaseModule,
         CustomCreativeFormModule,
         MatProgressBarModule,
-        AlertModule
+        AlertModule,
+        YourCustomListModule,
+        NgxLoadingModule
     ],
     declarations: [CustomCreativeComponent],
     exports: [CustomCreativeComponent],

@@ -24,7 +24,6 @@ import {
 
 export class BaseReportComponent {
 
-    // Select
     conversionStatus = conversionStatus;
     deviceTypeForSelector: ItemGroup[] = [];
     selectedSubIdType: Item;
@@ -35,7 +34,6 @@ export class BaseReportComponent {
     selectedDateType: Item;
     selectedDeviceType: Item;
     selectedCampaigns: ItemGroup[] = [];
-    // Autocomplete inputs
     campaignsForSelector: ItemGroup[] = [];
     hasCampaignChildren: boolean = false;
     selectedCampaign: Item;
