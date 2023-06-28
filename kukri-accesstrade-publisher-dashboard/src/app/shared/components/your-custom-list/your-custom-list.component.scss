@@ -277,8 +277,14 @@
 
 
 ::ng-deep {
+  .pagination > li > a {
+    padding: 6px 10px;
+    .direction-text {
+      margin: 0 -5px;
+    }
+  }
   .pagination > .disabled > span, .pagination > .disabled > span:hover, .pagination > .disabled > span:focus, .pagination > .disabled > a, .pagination > .disabled > a:hover, .pagination > .disabled > a:focus {
-    .direction-text, i.ion {
+    .direction-text{
       display: none;
     }
   }

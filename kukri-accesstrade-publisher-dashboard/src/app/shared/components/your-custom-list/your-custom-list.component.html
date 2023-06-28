@@ -99,10 +99,10 @@
                     [boundaryLinks]="true"
                     [(page)]="pageIndex"
                     (pageChange)="pageChanged($event)">
-                <ng-template ngbPaginationFirst><p class="direction-text">{{'First' | translate}}</p></ng-template>
-                <ng-template ngbPaginationLast><p class="direction-text">{{'Last' | translate}}</p></ng-template>
-                <ng-template ngbPaginationPrevious><i class="ion ion-chevron-left"></i></ng-template>
-                <ng-template ngbPaginationNext><i class="ion ion-chevron-right"></i></ng-template>
+                <ng-template ngbPaginationFirst><span class="material-symbols-outlined direction-text">first_page</span></ng-template>
+                <ng-template ngbPaginationLast><span class="material-symbols-outlined direction-text">last_page</span></ng-template>
+                <ng-template ngbPaginationPrevious><span class="material-symbols-outlined direction-text">chevron_left</span></ng-template>
+                <ng-template ngbPaginationNext><span class="material-symbols-outlined direction-text">chevron_right</span></ng-template>
             </ngb-pagination>
         </div>
     </div>
