@@ -888,6 +888,10 @@
   "The campaigns which have been terminated":"The campaigns which have been terminated",
   "Terminated on":"Terminated on",
   "Results from":"Results from",
+  "All Applications":"All Applications",
+  "Web only":"Web only",
+  "Moblile App only":"Moblile App only",
+  "Web and Moblile App":"Web and Moblile App",
 
     "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
    "Show More":"Show More",
