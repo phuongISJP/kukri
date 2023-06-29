@@ -14,7 +14,6 @@ import {
 import { StringService } from './string.service';
 import { ApiService } from './api.service';
 import { env } from '../../../../environments/environment';
-import * as uuid from 'uuid';
 
 @Injectable()
 export class AuthService {
@@ -110,6 +109,7 @@ export class AuthService {
         localStorage.removeItem( localStorageName.dailyDeviceReport );
         localStorage.removeItem( localStorageName.summaryReport );
         localStorage.removeItem( localStorageName.refereeReport );
+        localStorage.removeItem( localStorageName.urlsShowing );
     }
 
     /**

@@ -165,8 +165,8 @@
                 [disabled]="isSelectedSubIdTabEmpty()" (click)="cleanUpSubIdFields(subIdTabSelected)">{{"Clear Sub IDs" | translate}}</button>
             </div>
             <div class="d-inline-xs" [class.col-xs-12]="!showOptions" [class.col-xs-6]="showOptions">
-              <button class="btn btn-block btn-success btn-generate btn-overflow" type="button" 
-              [disabled]="!validFields(creativeNameValidation.errors, landingUrlValidation.errors, imageUrlValidation.errors)"
+              <button class="btn btn-block btn-success btn-generate btn-overflow" type="button"
+              [disabled]="!validFields(creativeNameValidation.errors, landingUrlValidation.errors, imageUrlValidation.errors) || isLoading"
                 (click)="generate()">{{"Generate" | translate}}</button>
             </div>
           </div>
@@ -200,6 +200,7 @@
       </div>
     </div>
   </div>
+  <hr class="end-line">
 </form>
 <at-accepted-url-format [landingUrls]="landingUrls" (closeAcceptedUrlFormat)="closeAcceptedUrlFormat()"
   [isVisibleAcceptedUrlFormat]="isVisibleAcceptedUrlFormat"
