@@ -137,8 +137,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             }
             this.carouselNotifications = this.notifications.filter( notification => notification.style.startsWith(notificationStyle.carousel));
             this.defaultNotifications = this.notifications.filter( notification => !notification.style.startsWith(notificationStyle.carousel));
-            console.log('default', this.defaultNotifications);
-            console.log('carousel', this.carouselNotifications);
             this.notifications = this.notifications.filter( notification => !notification.style.startsWith(notificationStyle.carousel));
             this.popUpNotifications = data[0];
             this.popUpNotifications = this.popUpNotifications.filter( notification => {
@@ -456,21 +454,19 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       });
   }
 
-  onCloseNotifications() {
-      this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
-      const viewedNotificationIds = this.createViewedNotificationIds();
-      if ( viewedNotificationIds.length > 0 ) {
-          this.notificationService.insertViewedNotifications( viewedNotificationIds ).subscribe();
-      }
-  }
+    onCloseNotifications() {
+        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
+        const uniqueViewedNotificationIds = this.createViewedNotificationIds().filter((id, index, self) => self.indexOf(id) === index);
+        if (uniqueViewedNotificationIds.length > 0) {
+            this.notificationService.insertViewedNotifications(uniqueViewedNotificationIds).subscribe();
+        }
+    }
 
-  createViewedNotificationIds() {
-      return this.notifications.filter( notification => {
-          return !notification.isViewed && notification.style == notificationStyle.popup_onece;
-      } ).map( notification => {
-          return notification.id;
-      } );
-  }
+    createViewedNotificationIds() {
+        return [...this.carouselNotifications, ...this.popUpNotifications]
+            .filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
+            .map(notification => notification.id);
+    }
 
   setEmail() {
       this.publisherAccountService.getEmail().subscribe(

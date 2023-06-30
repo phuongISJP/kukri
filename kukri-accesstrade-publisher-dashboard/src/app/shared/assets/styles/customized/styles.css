@@ -1205,3 +1205,8 @@ p .pr5 {
     font-size: 14px;
     line-height: 20px;
 }
+
+.list-group-item-text img {
+    width: 100%;
+    object-fit: contain!important;
+}
