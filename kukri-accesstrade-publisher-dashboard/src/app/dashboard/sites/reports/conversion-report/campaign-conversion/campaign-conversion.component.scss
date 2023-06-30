@@ -1,0 +1,69 @@
+.conversion-report {
+    .panel-heading {
+        padding-bottom: 0;
+        font-size: 16px;
+        text-transform: none;
+        font-weight: 400;
+
+        i {
+            color: #464646;
+        }
+    }
+}
+
+.btn-status {
+    color: white;
+    border: none;
+    border-radius: 2px;
+    width: 80px;
+} 
+
+.show-option {
+    display: flex;
+    align-items: baseline;
+    font-weight: bold;
+    display: absolute;
+}
+
+.page-size-selector {
+    width: 75px;
+}
+
+.show-content {
+    width: 50%;
+}
+.report-bottom {
+    max-width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 0 22px;
+    margin-top: 20px;
+    min-height: 200px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 20px;
+}
+.show-content {
+    justify-content: flex-start;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.show-option {
+    margin-top: -20px;
+}
+
+.pagination-fix {
+    padding-top: 0;
+}
+
+.show-content,.pagination-content {
+    width: 50%;
+}
+

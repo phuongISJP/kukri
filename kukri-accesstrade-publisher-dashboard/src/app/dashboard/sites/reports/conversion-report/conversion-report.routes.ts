@@ -7,18 +7,26 @@ export const ConversionReportRoutes: Routes = [
         path: 'conversion',
         component: ConversionReportComponent,
         children: [
-            
             {
                 path: 'campaign-summary',
                 component: CampaignSummaryComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
             },
             {
-                path: 'details',
+                path: 'campaign/:campaignId',
                 component: CampaignConversionComponent,
-                pathMatch: 'full'
+                pathMatch: 'full',
             }
-        ],
-
-    }
+            
+        ]
+    },
+    {
+        path: 'conversion/:invoiceNumber/:paymentDate',
+        component: ConversionReportComponent,
+        pathMatch: 'full'
+    },
+    {
+        path: 'conversion/:target',
+        component: ConversionReportComponent,
+    },
 ];

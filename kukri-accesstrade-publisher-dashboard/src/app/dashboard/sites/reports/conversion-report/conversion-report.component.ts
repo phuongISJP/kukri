@@ -1,10 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {
-    CampaignSummary,
-    ConversionProduct,
-    ConversionReport,
     ConversionReportConditions,
-    ConversionReportDetails,
     ConversionSummary,
     Email,
     Item,
@@ -16,14 +12,11 @@ import {
     campaignPlaceHolder,
     conversionStatus,
     defaultPeriodForDailyReport,
-    exportFileLocalizationNames,
     localStorageName,
     periodBase,
-    periodExportLocalizationNames,
     ResponseStatusCodes,
     supportPage,
     apiParamValueSeparator,
-    pageSizes
 } from '../../../../shared/constants';
 import {
     AuthService,
@@ -41,8 +34,6 @@ import {
     SiteService
 } from '../../../../shared/services';
 import { DateBasedReportComponent } from '../date-based-report.component';
-import { MatDialog } from '@angular/material';
-import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
 import { ItemValuesPipe } from 'src/app/shared';
 
 const localizationStringEmailVerificationMessage: string = "emailVerificationMessage";
@@ -50,7 +41,7 @@ const localizationEmailVerificationSupportPageParameterName: string = "supportPa
 
 @Component({
     templateUrl: 'conversion-report.component.html',
-    styleUrls: ['./conversion-report.component.css']
+    styleUrls: ['./conversion-report.component.css'],
 })
 
 export class ConversionReportComponent extends DateBasedReportComponent implements OnInit {
@@ -75,8 +66,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isResendActivationLinkSuccess: boolean;
     isBadRequest: boolean;
    
-    isDefaultResult: boolean = true;
-
     campaignPlaceHolder = campaignPlaceHolder;
    
     readonly dateTypes: ItemGroup[] = [
@@ -105,7 +94,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         protected publisherAccountService: PublisherAccountService,
         private authService: AuthService,
         private route: ActivatedRoute,
-        private dialog: MatDialog,
         private itemValuesPipe: ItemValuesPipe,
         private router: Router
     ) {
@@ -139,7 +127,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             }
         );
     }
-
+  
     setEmailVerificationPopupConfiguration() {
         this.emailVerificationPopupConfiguration.title = "Please confirm your email";
         this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
@@ -179,23 +167,20 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     showReport() {
-        this.isDefaultResult = false;
-        this.reportService.condition$.next(this.conditions);
-        console.log("click sjow report");
-        this.router.navigate(['/dashboard/sites/reports/conversion/campaign-summary']);
+        this.router.navigate(['/dashboard/sites/reports/conversion/campaign-summary'],{
+            queryParams: {
+                status: this.conditions.selectedConversionStatus,
+                fromDate: this.conditions.fromDate,
+                toDate: this.conditions.toDate,
+                campaignIds: this.conditions.selectedCampaignIds,
+                campaignNames: this.conditions.selectedCampaignNames,
+                periodBase: this.conditions.selectedPeriodBase,
+                invoiceNumber: this.conditions.invoiceNumber,
+                page: 1,
+                limit: 15
+            }
+        });
     }
-
-    redirectConversionPage(campaignConversionSummary: CampaignSummary) {
-        this.isLoading = true;
-        this.reportService.getConversionReportDetails(this.siteService.getCurrentSiteId(),
-            this.conditions, this.zoneId, campaignConversionSummary.campaignId,
-            null).subscribe((conversionReportDetails: ConversionReport[]) => {
-                campaignConversionSummary.conversionReports = conversionReportDetails;
-                this.isLoading = false;
-            })
-    }
-
-    
 
     changePendingStatusToAll() {
         if (this.conditions.selectedConversionStatus == conversionStatus.pending) {
@@ -255,9 +240,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
             }
         );
     }
-
-  
-
 
     getInvoiceNumberAndPaymentDate() {
         this.route.params.subscribe(params => {
@@ -369,19 +351,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     onStatusChanged(selectedStatus: Item) {
         this.selectedConversionStatus = selectedStatus;
         this.conditions.selectedConversionStatus = selectedStatus.name;
-    }
-
-
-    showConversionDetails(campaignName: string, conversionReport: ConversionReport) {
-        this.reportService.getConversionProducts(conversionReport.verificationId, conversionReport.status, conversionReport.confirmationTime, this.zoneId).subscribe((conversionProducts: ConversionProduct[]) => {
-            this.dialog.open(ConversionDetailsComponent, {
-                data: {
-                    campaignName: campaignName,
-                    transactionId: conversionReport.verificationId,
-                    conversionProducts: conversionProducts
-                }
-            });
-        })
     }
 
     initConversionData() {

@@ -1,8 +1,12 @@
-<span>YTUTRUTRT</span>
 <div class="col-md-12">
-    <div *ngIf="!isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <ng-container>
+        <div *ngIf="isLoading" class="loading">
+            <ngx-loading [show]="isLoading" ></ngx-loading>
+        </div>
+    </ng-container>
+    <div *ngIf="!isLoading && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
     <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-    <div *ngIf="isDefaultResult || (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
+    <div *ngIf="!isLoading && (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
         <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
             <div class="download">
                 <button (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
@@ -25,7 +29,7 @@
                 <ng-container *ngIf="currentPageData && currentPageData.length > 0">
                     <tbody>
                     <ng-container *ngFor="let campaignSummary of currentPageData; let conversionIndex = index">
-                        <tr class="clickable" (click)="toggleConversion(campaignSummary)">
+                        <tr class="clickable" (click)="redirectTo(campaignSummary.campaignId, campaignSummary.customerType)">
                         <td class="text-left">
                             <mat-checkbox [(ngModel)]="campaignSummary.completed" (ngModelChange)="updateAllComplete()" (click)="$event.stopPropagation()">
                             </mat-checkbox>
@@ -34,10 +38,8 @@
                         <td class="text-left">{{campaignSummary.counversionCount}}</td>
                         <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
                         <td class="text-left">
-                            <a [routerLink]="['./details']">
                                 <i class="fa fa-arrow-right"></i>
-                            </a>
-                        </td>
+                            </td>
                         </tr>
                     </ng-container>
                     </tbody>

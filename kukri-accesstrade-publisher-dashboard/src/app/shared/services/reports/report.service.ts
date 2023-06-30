@@ -46,8 +46,6 @@ import { ItemValuesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
-    condition$ = new BehaviorSubject<any>({});
-    conditionObservable$ = this.condition$.asObservable();
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,

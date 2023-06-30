@@ -7,10 +7,10 @@ import { MatCheckboxModule, MatDialogModule } from '@angular/material';
 import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
 import { NgSelectModule } from "@ng-select/ng-select";
 import { CampaignConversionComponent } from './campaign-conversion/campaign-conversion.component';
-import { CampaignSummaryComponent } from './campaign-summary/campaign-summary.component';
 import { RouterModule } from '@angular/router';
 import { CampaignSummaryModule } from './campaign-summary/campaign-summary.module';
 import { BrowserModule } from '@angular/platform-browser';
+import { NgxLoadingModule } from 'ngx-loading';
 
 @NgModule({
     imports: [
@@ -26,7 +26,8 @@ import { BrowserModule } from '@angular/platform-browser';
         NgSelectModule,
         RouterModule,
         CampaignSummaryModule,
-        BrowserModule
+        BrowserModule,
+        NgxLoadingModule
     ],
     entryComponents: [ConversionDetailsComponent],
     declarations: [ConversionReportComponent, ConversionDetailsComponent, CampaignConversionComponent],

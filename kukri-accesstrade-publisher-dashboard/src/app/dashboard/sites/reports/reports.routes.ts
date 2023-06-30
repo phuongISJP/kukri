@@ -11,7 +11,6 @@ import { CreativeReportComponent } from './creative-report/creative-report.compo
 import { DailyCreativeReportComponent } from './creative-report/daily-creative-report.component';
 import { SubIdReportComponent } from './sub-id-report/sub-id-report.component';
 import { ConversionReportRoutes } from './conversion-report/conversion-report.routes';
-import { CampaignSummaryComponent } from './conversion-report/campaign-summary/campaign-summary.component';
 export const ReportsRoutes: Routes = [
     {
         path: 'reports',
@@ -65,16 +64,6 @@ export const ReportsRoutes: Routes = [
             {
                 path: 'custom',
                 component: CustomReportComponent,
-                pathMatch: 'full'
-            },
-            {
-                path: 'conversion/:invoiceNumber/:paymentDate',
-                component: ConversionReportComponent,
-                pathMatch: 'full'
-            },
-            {
-                path: 'conversion/:target',
-                component: ConversionReportComponent,
                 pathMatch: 'full'
             },
             {
