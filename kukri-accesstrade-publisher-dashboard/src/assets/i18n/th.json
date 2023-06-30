@@ -884,6 +884,10 @@
   "The campaigns which have been terminated":"แคมเปญที่ถูกยกเลิก",
   "Terminated on":"สิ้นสุดเมื่อ",
   "Results from":"ผลการค้นหา",
+  "All Applications":"แอพพลิเคชันทั้งหมด",
+  "Web only":"เว็บเท่านั้น",
+  "Moblile App only":"แอพมือถือเท่านั้น",
+  "Web and Moblile App":"เว็บและแอพมือถือ",
 
   "__CAMPAIGNS_DETAILS__": "campaigns-details.component.html",
   "Show More":"แสดงเพิ่มเติม",

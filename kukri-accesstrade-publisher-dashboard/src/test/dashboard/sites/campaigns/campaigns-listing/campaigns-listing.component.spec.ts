@@ -193,7 +193,7 @@ describe('CampaignsListingComponent', () => {
           'keyword': searchedKeyword,
           'categories': searchedCategories,
           'campaignTypes': searchedCampaignTypes,
-          'campaignApplications': searchedCampaignApplications
+          'campaignApplications': searchedCampaignApplications,
           'customerCountries': searchedCustomerCountries,
       }] );
 

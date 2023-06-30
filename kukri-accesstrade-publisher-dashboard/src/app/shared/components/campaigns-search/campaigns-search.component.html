@@ -23,11 +23,11 @@
                                 <search-checkbox name="campaignCategories" [selectedItemGroup]="selectedCampaignCategories.slice()" [elementId]="'campaignCategories'"
                                         [selectorName]="'Categories'" [itemGroups]="campaignCategories" [placeHolder]="'All Categories'" (onItemChanged)="onCampaignCategoryChanged($event)"></search-checkbox>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-campaign-type">
                                 <search-checkbox name="campaignTypes" [selectedItemGroup]="selectedCampaignTypes.slice()" [elementId]="'campaignTypes'"
                                         [selectorName]="'Types'" [itemGroups]="campaignTypes" [placeHolder]="'All Types'" (onItemChanged)="onCampaignTypeChanged($event)"></search-checkbox>
                             </div>
-                            <div class="col-md-2">
+                            <div class="col-campaign-application">
                                 <search-checkbox name="campaignApplications" [selectedItemGroup]="selectedCampaignApplications.slice()" [elementId]="'campaignApplications'"
                                         [selectorName]="'Applications'" [itemGroups]="campaignApplications" [placeHolder]="'All Applications'" (onItemChanged)="onCampaignApplicationChanged($event)"></search-checkbox>
                             </div>
