@@ -94,7 +94,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   currentOnboardingStatus: string = '';
   activePopupNotificationId: number = 0;
   activeNotificationId: number = 0;
-  hasCarouselStyle: boolean = false;
   email: Email = new Email();
   isIncorrectEmail: boolean;
   isResendActivationLinkSuccess: boolean;
@@ -113,59 +112,62 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private publisherAccountService: PublisherAccountService,
     protected localStorageService: LocalStorageService,
     private authService: AuthService,
-    private dialog: MatDialog,
-    private router: Router) {
+    private dialog: MatDialog) {
       super(localStorageService);
   }
 
-  ngOnInit() {
-    this.isFailed = false;
-    this.isLoading = true;
-    this.popupConfiguration = new PopupConfiguration();
-    this.emailVerificationPopupConfiguration = new PopupConfiguration();
-    this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
-    this.initConditions();
-    this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-    this.checkSite();
-    this.endApplyCampaignTutorial();
-    forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+    ngOnInit() {
+        this.isFailed = false;
+        this.isLoading = true;
+        this.popupConfiguration = new PopupConfiguration();
+        this.emailVerificationPopupConfiguration = new PopupConfiguration();
+        this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
+        this.initConditions();
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.checkSite();
+        this.endApplyCampaignTutorial();
+        forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
+            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
-            if (this.notifications.length > 0) {
+            if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
             }
-            this.carouselNotifications = this.notifications.filter( notification => notification.style.startsWith(notificationStyle.carousel));
-            this.defaultNotifications = this.notifications.filter( notification => !notification.style.startsWith(notificationStyle.carousel));
-            this.notifications = this.notifications.filter( notification => !notification.style.startsWith(notificationStyle.carousel));
+            this.carouselNotifications = this.notifications.filter( notification => notification.style.startsWith( notificationStyle.carousel ) );
+            this.defaultNotifications = this.notifications.filter( notification => !notification.style.startsWith( notificationStyle.carousel ) );
+            this.notifications = this.notifications.filter( notification => !notification.style.startsWith( notificationStyle.carousel ) );
             this.popUpNotifications = data[0];
             this.popUpNotifications = this.popUpNotifications.filter( notification => {
-                return ( (notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece )
-                    && !notification.isViewed ) ||
-                    ( (notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time )
-                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
-            });
+                return ((notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece)
+                        && !notification.isViewed) ||
+                    ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
+                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ));
+            } );
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
-                if (!this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup) {
+                if ( !this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup ) {
                     this.openNotificationDialog();
                 }
             }
+            if ( this.carouselNotifications.length > 0 && (this.isShowPublisherOnboardingTaskPanel || this.isShowEmailVerificationPopup) ) {
+                this.carouselNotifications = this.carouselNotifications.filter( notification => notification.style !== notificationStyle.carousel_popup_onece );
+            }
+
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
-        }).subscribe(( summaryReports: SummaryReports ) => {
+        } ).subscribe( ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
             this.isLoading = false;
         }, error => {
             this.isFailed = true;
             this.isLoading = false;
-        });
+        } );
 
-    this.setCurrency();
-    this.setEmail();
-  }
+        this.setCurrency();
+        this.setEmail();
+    }
 
   initConditions() {
       const key = localStorage.getItem( localStorageName.summaryReport );
@@ -356,7 +358,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           }
       );
   }
-
   setEmailVerificationPopupConfiguration() {
       this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
       this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
@@ -456,15 +457,14 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
     onCloseNotifications() {
         this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
-        const uniqueViewedNotificationIds = this.createViewedNotificationIds().filter((id, index, self) => self.indexOf(id) === index);
-        if (uniqueViewedNotificationIds.length > 0) {
-            this.notificationService.insertViewedNotifications(uniqueViewedNotificationIds).subscribe();
+        const viewedNotificationIds = this.createViewedNotificationIds();
+        if (viewedNotificationIds.length > 0) {
+            this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
         }
     }
 
     createViewedNotificationIds() {
-        return [...this.carouselNotifications, ...this.popUpNotifications]
-            .filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
+        return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
             .map(notification => notification.id);
     }
 

@@ -171,9 +171,6 @@ class MockLocalizationService {
 
 class MockMatDialog { };
 
-class MockRouter {
-    
-}
 describe( "Test TopComponent: ", () => {
     let underTest: TopComponent;
     const mockReportService = new MockReportService;
@@ -190,7 +187,6 @@ describe( "Test TopComponent: ", () => {
     const mockLocalStorageService: MockLocalStorageService = new MockLocalStorageService();
     const mockAuthService: MockAuthService = new MockAuthService();
     const mockMatDialog: MockMatDialog = new MockMatDialog();
-    const mockRouter = new MockRouter();
 
     beforeEach(() => {
         TestBed.configureTestingModule( {
@@ -208,14 +204,13 @@ describe( "Test TopComponent: ", () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: AuthService, useValue: mockAuthService },
                 { provide: MatDialog, useValue: mockMatDialog },
-                { provide: Router, useValue: mockRouter }
             ]
         });
     });
 
     beforeEach( inject( [ReportService, NumberService, CampaignService, NotificationService,
         SiteService, CountryService, MomentService, DateRangePickerService, LocalizationService,
-        PublisherAccountService, LocalStorageService, AuthService, MatDialog, Router], (
+        PublisherAccountService, LocalStorageService, AuthService, MatDialog], (
             reportService: ReportService,
             numberService: NumberService,
             campaignService: CampaignService,
@@ -229,12 +224,11 @@ describe( "Test TopComponent: ", () => {
             localStorageService: LocalStorageService,
             authService: AuthService,
             matDialog: MatDialog,
-            router: Router,
         ) => {
             underTest = new TopComponent( reportService, numberService, campaignService,
                 notificationService, siteService, countryService, momentService,
                 dateRangePickerService, localizationService, publisherAccountService,
-                localStorageService, authService, matDialog, router );
+                localStorageService, authService, matDialog );
             localStorage.clear();
         }) );
 
@@ -838,7 +832,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( notifications );
         expect( underTest.openNotificationDialog ).toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeFalsy();
         expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
@@ -985,7 +978,6 @@ describe( "Test TopComponent: ", () => {
         expect( underTest.popUpNotifications ).toEqual( popupNotifications );
         expect( underTest.openNotificationDialog ).not.toHaveBeenCalled();
         expect( underTest.activePopupNotificationId ).toBe( activePopupNotificationId );
-        expect( underTest.hasCarouselStyle ).toBeFalsy();
         expect( underTest.setEmail ).toHaveBeenCalled();
     }) );
 
@@ -1629,11 +1621,13 @@ describe( "Test TopComponent: ", () => {
         const expectedViewedNotificationIds = [2];
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.returnValue( Observable.of( 1 ) );
         spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
+        spyOn( underTest, 'createViewedNotificationIds').and.returnValue( expectedViewedNotificationIds );
 
         // when
         underTest.onCloseNotifications();
 
         // then
+        expect( mockNotificationService.insertViewedNotifications ).toHaveBeenCalledWith( expectedViewedNotificationIds );
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
     } );
 
@@ -1641,6 +1635,7 @@ describe( "Test TopComponent: ", () => {
         // given
         underTest.notifications = createNotifications( true );
         const expectedViewedNotificationIds = [];
+        spyOn( underTest, 'createViewedNotificationIds').and.returnValue( expectedViewedNotificationIds );
         spyOn( mockNotificationService, "insertViewedNotifications" ).and.stub();
         spyOn( mockLocalStorageService, "setBooleanItem" ).and.stub();
 
@@ -1649,7 +1644,6 @@ describe( "Test TopComponent: ", () => {
 
         // then
         expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalledWith( localStorageName.isReloaded, false );
-        expect( mockLocalStorageService.setBooleanItem ).toHaveBeenCalled();
         expect( mockNotificationService.insertViewedNotifications ).not.toHaveBeenCalled();
     } );
 
@@ -1666,6 +1660,7 @@ describe( "Test TopComponent: ", () => {
                 notificationType.event,
                 false );
         underTest.notifications = [notification1, notification2];
+        underTest.popUpNotifications = [notification1, notification2];
         const expectedViewedNotificationIds = [2];
 
         // when
@@ -1678,6 +1673,7 @@ describe( "Test TopComponent: ", () => {
     it( "Method createViewedNotificationIds SHOULD return expected WHEN there is no unviewed popup once notifications", () => {
         // given
         underTest.notifications = createNotifications( true );
+        underTest.popUpNotifications = underTest.notifications.filter( notification => notification.style === notificationStyle.popup_onece)
         const expectedViewedNotificationIds = [];
 
         // when
