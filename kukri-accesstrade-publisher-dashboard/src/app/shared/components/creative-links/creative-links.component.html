@@ -2,7 +2,7 @@
   <div *ngIf="isNew">
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
-      <a (click)="isDisplayCreativeLinks = !isDisplayCreativeLinks;" class="col-md-1 col-xs-1 ion ion-android-close"></a>
+      <a (click)="onClosePanel()" class="col-md-1 col-xs-1 ion ion-android-close"></a>
     </div>
     <hr>
   </div>

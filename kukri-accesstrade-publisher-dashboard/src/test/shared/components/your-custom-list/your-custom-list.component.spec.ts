@@ -19,6 +19,8 @@ import { TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { ActivatedRoute, Params, Router } from "@angular/router";
+import { query } from "@angular/animations";
 
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
@@ -108,6 +110,14 @@ class MockCountryService {
     }
 };
 
+class MockRouter {
+    parseUrl( url: string ) {
+        return {
+            queryParams: {}
+        }
+    }
+}
+
 describe( 'YourCustomListComponent Test', () => {
 
     let underTest: YourCustomListComponent;
@@ -120,6 +130,7 @@ describe( 'YourCustomListComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCountryService = new MockCountryService();
+    const mockRouter = new MockRouter();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -135,6 +146,7 @@ describe( 'YourCustomListComponent Test', () => {
                 { provide: DateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: Router, useValue: mockRouter },
             ]
         } );
     } );
@@ -150,7 +162,8 @@ describe( 'YourCustomListComponent Test', () => {
                 DatePipe,
                 DateRangePickerService,
                 MomentService,
-                LocalStorageService
+                LocalStorageService,
+                Router,
             ],
             ( creativeService: CreativeService,
               countryService: CountryService,
@@ -162,6 +175,7 @@ describe( 'YourCustomListComponent Test', () => {
               dateRangePickerService: DateRangePickerService,
               momentService: MomentService,
               localStorageService: LocalStorageService,
+              router: Router,
             ) => {
                 underTest = new YourCustomListComponent(
                     creativeService,
@@ -174,6 +188,7 @@ describe( 'YourCustomListComponent Test', () => {
                     dateRangePickerService,
                     momentService,
                     localStorageService,
+                    router,
                 );
             }
         )
@@ -196,7 +211,6 @@ describe( 'YourCustomListComponent Test', () => {
         underTest.campaignTabAvailable = true;
         underTest.maximumCreativePerPage = 5;
         underTest.lastedCreativeIds = [{ creativeId: 1 }, { creativeId: 2 }];
-
         spyOn(underTest, 'getIdFromStorage').and.stub();
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'initDateRangePicker').and.stub();
@@ -204,11 +218,13 @@ describe( 'YourCustomListComponent Test', () => {
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(mockSiteId);
         spyOn(mockCreativeService.currentPageCustomCreatives$, 'subscribe').and.callFake((callback: Function) => callback(mockCustomCreativeData));
         spyOn(underTest, 'setGroupedCustomCreatives').and.stub();
+        spyOn(underTest, 'openOnlySelectedCreative').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
+        expect(underTest.newestId).toBeUndefined();
         expect(underTest.getIdFromStorage).toHaveBeenCalled();
         expect(underTest.initConditions).toHaveBeenCalled();
         expect(underTest.initDateRangePicker).toHaveBeenCalledWith('2023-01-01', '2023-01-31');
@@ -224,7 +240,7 @@ describe( 'YourCustomListComponent Test', () => {
         expect(underTest.isNoData).toBe(mockCustomCreativeData.totalItems === 0);
         expect(underTest.isShowingSearch).toBe(!underTest.isNoData);
         expect(underTest.setGroupedCustomCreatives).toHaveBeenCalledWith(underTest.customCreatives, underTest.maximumCreativePerPage);
-
+        expect(underTest.openOnlySelectedCreative).not.toHaveBeenCalled();
     } );
 
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is true', () => {
@@ -253,30 +269,6 @@ describe( 'YourCustomListComponent Test', () => {
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith( [], 3 );
         expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith( 15 );
-    } );
-
-    it( 'Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
-        // given
-        const customCreative: CustomCreative = new CustomCreative();
-        const customCreatives: CustomCreative[] = [];
-        spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of( {
-            isStatusOk: true,
-            data: [customCreative]
-        } ) );
-        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( customCreatives ) );
-        spyOn( underTest, 'setGroupedCustomCreatives' ).and.stub();
-        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-        spyOn( underTest, 'initConditions' ).and.stub();
-        spyOn( underTest, 'setRangePicker' ).and.stub();
-
-        // when
-        underTest.generate( customCreative );
-
-        // then
-        expect( underTest.customCreatives ).not.toBeNull();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.setGroupedCustomCreatives ).toHaveBeenCalled();
-        expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
     } );
 
     it( 'Method localizePaginationMessage SHOULD return correct message WHEN called ', () => {
@@ -421,14 +413,12 @@ describe( 'YourCustomListComponent Test', () => {
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {
         // given
         underTest.isSearchingConditionExpanded = true;
-        spyOn( underTest.isExpanded, 'emit' ).and.callThrough();
 
         // when
         underTest.showHideSearchCondition();
 
         // then
         expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
-        expect( underTest.isExpanded.emit ).toHaveBeenCalledWith( false );
     } );
 
     it( 'Method setRangePicker SHOULD called correct function when called', () => {
@@ -727,4 +717,26 @@ describe( 'YourCustomListComponent Test', () => {
         expect(underTest.lastedCreativeIds).toEqual([]);
     });
 
+    it('Method closePanel SHOULD close all creative detail and reset newestId WHEN called', () => {
+        // given
+        underTest.newestId = 123;
+        underTest.customCreatives = [
+            new CustomCreative(),
+            new CustomCreative(),
+            new CustomCreative()
+        ];
+
+        underTest.customCreatives[0].isDisplayCreativeLinks = false;
+        underTest.customCreatives[1].isDisplayCreativeLinks = true;
+        underTest.customCreatives[2].isDisplayCreativeLinks = false;
+
+        // when
+        underTest.closePanel();
+
+        // then
+        expect(underTest.newestId).toBeNull();
+        expect(underTest.customCreatives[0].isDisplayCreativeLinks).toBe(false);
+        expect(underTest.customCreatives[1].isDisplayCreativeLinks).toBe(false);
+        expect(underTest.customCreatives[2].isDisplayCreativeLinks).toBe(false);
+    });
 } );

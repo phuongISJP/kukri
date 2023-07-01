@@ -44,7 +44,6 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
     fromDate: string;
     toDate: string;
     zoneId: string;
-
     constructor(
         protected creativeService: CreativeService,
         protected googleChartsService: GoogleChartsService,
@@ -80,10 +79,6 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         }
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
-                    if (response.content.length > 0) { response.content.forEach( ( creative: CustomCreative ) => {
-                        creative.isNew = creative.id === this.createdCustomCreative.id;
-                    } );
-                    }
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.isLoading = false;
                 },
@@ -104,13 +99,12 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
                 this.createdCustomCreative = response.data;
                 if ( response.isStatusOk ) {
                     this.lastedCreativeIds = this.lastedCreativeIds.filter( ( creativeId ) => {
-                        return creativeId.campaignId !== data.campaignId;
+                        return creativeId.campaignId !== this.campaignId;
                     } );
                     this.lastedCreativeIds.push( {
                         creativeId: this.createdCustomCreative.id,
-                        campaignId: data.campaignId,
+                        campaignId: this.campaignId,
                     } );
-                    this.createdCustomCreative.createdOn = this.momentService.getMoment();
                     this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                     this.refreshCustomCreatives( this.campaignId );
                     this.isShowingSearch = true;
@@ -131,5 +125,8 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
         const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
         this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
+    }
+    closePanel( $event: boolean ) {
+        this.isDisplayCreatedCreative = $event;
     }
 }

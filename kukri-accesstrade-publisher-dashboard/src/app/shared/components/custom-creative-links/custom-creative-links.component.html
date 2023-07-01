@@ -9,7 +9,9 @@
             <app-creative-links [subIds]="createdCustomCreative.subIds"
                                 [isDisplayCreativeLinks]="isDisplayCreatedCreative"
                                 [customCreative]="createdCustomCreative" [isNew]="true"
-                                [creativeBoxWidth]="creativeBoxWidth">
+                                [creativeBoxWidth]="creativeBoxWidth"
+                                (closePanel)="closePanel($event)"
+            >
             </app-creative-links>
         </div>
         <div class="custom-creative-list">
