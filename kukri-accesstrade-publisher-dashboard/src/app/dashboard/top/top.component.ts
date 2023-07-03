@@ -143,14 +143,12 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                     ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
                         && this.localStorageService.getBooleanItem( localStorageName.isReloaded ));
             } );
+
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
                 if ( !this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup ) {
                     this.openNotificationDialog();
                 }
-            }
-            if ( this.carouselNotifications.length > 0 && (this.isShowPublisherOnboardingTaskPanel || this.isShowEmailVerificationPopup) ) {
-                this.carouselNotifications = this.carouselNotifications.filter( notification => notification.style !== notificationStyle.carousel_popup_onece );
             }
 
             this.latestCampaigns = data[1];
