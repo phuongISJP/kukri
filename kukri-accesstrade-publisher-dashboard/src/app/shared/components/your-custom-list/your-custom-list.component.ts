@@ -22,7 +22,7 @@ import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import subIds = localStorageName.subIds;
-import { Router } from "@angular/router";
+import { Router } from '@angular/router';
 
 @Component( {
     selector: 'app-your-custom-list',
@@ -31,6 +31,22 @@ import { Router } from "@angular/router";
 } )
 
 export class YourCustomListComponent implements OnInit, OnDestroy {
+
+    constructor(
+        protected creativeService: CreativeService,
+        protected countryService: CountryService,
+        protected googleChartsService: GoogleChartsService,
+        protected localizationService: LocalizationService,
+        protected siteService: SiteService,
+        private translate: TranslateService,
+        private datePipe: DatePipe,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected localStorageService: LocalStorageService,
+        private router: Router,
+    ) {
+
+    }
     dateRangePicker: any;
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
@@ -76,21 +92,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     toDateForDownload: string;
     newestId: number;
 
-    constructor(
-        protected creativeService: CreativeService,
-        protected countryService: CountryService,
-        protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
-        protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected localStorageService: LocalStorageService,
-        private router: Router,
-    ) {
-
-    }
+    protected readonly Number = Number;
 
     ngOnInit(): void {
         this.getIdFromStorage();
@@ -295,7 +297,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
         const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
         const csv = customCreatives.map( ( creative ) => {
-            const subIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
+            const creativeSubIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
                 return subId.name + '=' + subId.value;
             } ).join( ',' ) : EMPTY_CELL;
 
@@ -310,7 +312,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                 creative.anchorText || EMPTY_CELL,
                 creative.trackingTemplate || EMPTY_CELL,
                 creative.finalUrl || EMPTY_CELL,
-                subIds
+                creativeSubIds
             );
         } );
 
@@ -358,6 +360,4 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.newestId = null;
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
     }
-
-    protected readonly Number = Number;
 }

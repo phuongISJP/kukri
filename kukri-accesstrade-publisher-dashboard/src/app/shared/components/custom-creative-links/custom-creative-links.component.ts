@@ -12,6 +12,7 @@ import {
 import { CREATIVE_IDS_KEY } from '../../constants/custom-creative/custom-creative';
 import { Subscription } from "rxjs/Subscription";
 import { defaultPeriodForMonthlyReport } from "../../constants";
+import { ActivatedRoute, Router } from "@angular/router";
 
 @Component( {
     selector: 'app-custom-creative-links',
@@ -51,7 +52,9 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
         protected translate: TranslateService,
         protected momentService: MomentService,
         protected countryService: CountryService,
-        public localStorageService: LocalStorageService
+        public localStorageService: LocalStorageService,
+        private router: Router,
+        private activatedRoute: ActivatedRoute
     ) {
     }
 
@@ -104,6 +107,10 @@ export class CustomCreativeLinksComponent implements OnInit, OnDestroy {
                     this.lastedCreativeIds.push( {
                         creativeId: this.createdCustomCreative.id,
                         campaignId: this.campaignId,
+                    } );
+                    this.router.navigate( [], {
+                        queryParams: { createdId: this.createdCustomCreative.id },
+                        relativeTo: this.activatedRoute
                     } );
                     this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                     this.refreshCustomCreatives( this.campaignId );
