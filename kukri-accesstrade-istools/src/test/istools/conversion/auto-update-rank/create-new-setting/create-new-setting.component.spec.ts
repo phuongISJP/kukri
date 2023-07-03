@@ -1,5 +1,7 @@
 import {
-    CampaignService,
+    AutoUpdateConversionCondition, AutoUpdateConversionRankCreatePayload, AutoUpdateConversionRankSettingDetails,
+    AutoUpdateRankService,
+    CampaignService, ConversionRank, ConversionRankHistories,
     CountryService,
     DateRangePickerService,
     Item,
@@ -53,7 +55,11 @@ class MockPermissionService {
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
-        return of("");
+        return of('');
+    }
+
+    localize(localizationString: string): Observable<string> {
+        return of('');
     }
 }
 
@@ -66,6 +72,14 @@ class MockStaffAccountService {
 class MockDateRangePickerService {
 }
 
+class MockAutoUpdateRankService {
+
+    createConversionRankSettings(payload: AutoUpdateConversionRankCreatePayload, zoneId: string): Observable<number> {
+        return null;
+    }
+
+}
+
 describe('CreateNewSettingComponent Test', () => {
     let underTest: CreateNewSettingComponent;
     const mockCountryService = new MockCountryService();
@@ -73,6 +87,7 @@ describe('CreateNewSettingComponent Test', () => {
     const mockMonthlyClosureService = new MockMonthlyClosureService();
     const mockPermissionService = new MockPermissionService();
     const mockMomentService = new MockMomentService();
+    const mockAutoUpdateRankService = new MockAutoUpdateRankService();
     const mockLocalizationService = new MockLocalizationService();
     const mockStaffAccountService = new MockStaffAccountService();
     const mockDateRangePickerService = new MockDateRangePickerService();
@@ -86,6 +101,7 @@ describe('CreateNewSettingComponent Test', () => {
                 {provide: MomentService, useValue: mockMomentService},
                 {provide: MonthlyClosureService, useValue: mockMonthlyClosureService},
                 {provide: PermissionService, useValue: mockPermissionService},
+                {provide: AutoUpdateRankService, useValue: mockAutoUpdateRankService},
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: StaffAccountService, useValue: mockStaffAccountService},
                 {provide: DateRangePickerService, useValue: mockDateRangePickerService},
@@ -94,13 +110,14 @@ describe('CreateNewSettingComponent Test', () => {
     });
 
     beforeEach(inject([CampaignService, CountryService, MomentService,
-            MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService, DateRangePickerService],
+            MonthlyClosureService, PermissionService, AutoUpdateRankService, LocalizationService, StaffAccountService, DateRangePickerService],
         (
             campaignService: CampaignService,
             countryService: CountryService,
             momentService: MomentService,
             monthlyClosureService: MonthlyClosureService,
             permissionService: PermissionService,
+            autoUpdateRankService: AutoUpdateRankService,
             localizationService: LocalizationService,
             staffAccountService: StaffAccountService,
             dateRangePickerService: DateRangePickerService,
@@ -117,8 +134,8 @@ describe('CreateNewSettingComponent Test', () => {
                 staffAccountService,
                 dateRangePickerService,
                 formBuilder,
+                autoUpdateRankService,
                 dialogRef
             );
         }));
-
 });

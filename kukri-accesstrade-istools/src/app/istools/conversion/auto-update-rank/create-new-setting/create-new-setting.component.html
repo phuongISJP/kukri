@@ -115,7 +115,7 @@
                                 <ng-container *ngFor="let field of formControlNames">
                                     <td *ngIf="i < maxSettingItems" class="rank">
                                         <input numberValidator formControlName="{{field}}"
-                                               (input)="onInputChange($event, i)"
+                                               (input)="onInputChange($event, i, field)"
                                                class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
                                         <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
                                             {{'Not valid numbers' | translate}}</mat-error>
@@ -125,6 +125,9 @@
                                             {{'Min value is 5' | translate}}</mat-error>
                                         <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('duplicateRank')" >
                                             {{'Can not duplicate with other rank' | translate}}
+                                        </mat-error>
+                                        <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('invalidLessThan')" >
+                                            {{'the input value is invalid' | translate}}
                                         </mat-error>
                                     </td>
                                 </ng-container>
@@ -160,5 +163,8 @@
         </div>
     </div>
 </section>
+<loader [isLoaderVisible]="isLoading"></loader>
 <at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
           [isVisible]="isShowConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="inFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()"
+          [isVisible]="isShowInformationPopup"></at-popup>

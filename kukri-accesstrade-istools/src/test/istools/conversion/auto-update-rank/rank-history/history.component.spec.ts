@@ -1,8 +1,9 @@
-import {inject, TestBed} from "@angular/core/testing";
-import {MatDialogRef} from "@angular/material/dialog";
+import {inject, TestBed} from '@angular/core/testing';
+import {MatDialogRef} from '@angular/material/dialog';
 import {
     RankHistoryComponent
-} from "../../../../../app/istools/conversion/auto-update-rank/rank-history/rank-history.component";
+} from '../../../../../app/istools/conversion/auto-update-rank/rank-history/rank-history.component';
+import {ConversionRankHistories} from '../../../../../app';
 
 describe('HistoryComponent Test', () => {
     let underTest: RankHistoryComponent;
@@ -15,10 +16,12 @@ describe('HistoryComponent Test', () => {
 
     beforeEach(inject([],
         (
-            dialogRef: MatDialogRef<any>
+            dialogRef: MatDialogRef<any>,
+            data: ConversionRankHistories
         ) => {
             underTest = new RankHistoryComponent(
-                dialogRef
+                dialogRef,
+                data
             );
         }));
 

@@ -3,19 +3,18 @@
 </div>
 <hr class="mt0 mb0"/>
 <form [formGroup]="editForm" (ngSubmit)="updateRankSetting()" class="pd10">
-    <h4>{{rankSettingDetail.campaignName}}</h4>
     <div class="form-fields">
         <ng-container *ngIf="rankSettingDetail">
             <div class="form-fields">
                 <div class="pt-3 row  ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold flex-wrap">{{"Conversion Date" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">2023/01/01 - 2023/01/31</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionDate}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Campaign ID" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.campaignId}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{campaignIds}}</div>
                 </div>
                 <div class="pt-3 row ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Calculation Type" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.calculationType}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{calculationType}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Category ID" | translate}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.categoryId}}</div>
                 </div>
@@ -25,7 +24,7 @@
                         <a class="cursor-pointer" (click)="navigation(TARGET_PUBLISHER_IDS_PATH)">500 entries</a>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Result ID" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.resultId}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{resultIds}}</div>
                 </div>
                 <div class="pt-3 row ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Exclude Publisher ID" | translate}}</div>
@@ -37,7 +36,7 @@
                 </div>
                 <div class="pt-3 row ">
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left flex-wrap">{{"Conversion Status" | translate}}</div>
-                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.conversionStatus}}</div>
+                    <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{conversionStatus}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-bold text-left">{{"Product ID" | translate}}</div>
                     <div class="col-md-3 col-sm-6 col-xs-12 text-left">{{rankSettingDetail.productId}}</div>
                 </div>
@@ -54,7 +53,7 @@
                             <ng-container *ngFor="let field of formControlNames">
                                 <td *ngIf="i < maxSettingItems && field !== 'isOldRank'" class="rank" >
                                     <input numberValidator formControlName="{{field}}" (keydown.Tab)="onTab($event, i)"
-                                           (input)="onInputChange($event, i)"
+                                           (input)="onInputChange($event, i, field)"
                                            class="form-control ng-untouched ng-pristine ng-valid rank-setting-input"/>
                                     <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('numberValidator')">
                                         {{'Not valid numbers' | translate}}</mat-error>
@@ -64,6 +63,9 @@
                                         {{'Min value is 5' | translate}}</mat-error>
                                     <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('duplicateRank')" >
                                         {{'Can not duplicate with other rank' | translate}}
+                                    </mat-error>
+                                    <mat-error class="error-input" *ngIf="settingLevels.controls[i].get(field).hasError('invalidLessThan')" >
+                                        {{'the input value is invalid' | translate}}
                                     </mat-error>
                                 </td>
                             </ng-container>
@@ -93,7 +95,10 @@
         </div>
         <div class="control-label">
             <button class="btn btn-success" type="submit" [disabled]="editForm.invalid || !editForm.dirty">
-                {{"Create" | translate}}</button>
+                {{"Update" | translate}}</button>
         </div>
     </div>
 </form>
+<at-popup [popupConfiguration]="inFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()" [isVisible]="isShowInformationPopup"></at-popup>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
+          [isVisible]="isShowConfirmPopup"></at-popup>

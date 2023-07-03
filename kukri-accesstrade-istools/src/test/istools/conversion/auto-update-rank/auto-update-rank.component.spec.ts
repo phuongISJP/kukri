@@ -1,19 +1,20 @@
 import {
-    AutoUpdateRankComponent,
-    CampaignService,
+    AutoUpdateConversionCondition, AutoUpdateConversionRankSettingDetails,
+    AutoUpdateRankComponent, AutoUpdateRankService,
+    CampaignService, ConversionRank, ConversionRankHistories,
     CountryService, DateRangePickerService,
     Item,
-    LocalizationService, maxOneYearPeriod,
+    LocalizationService,
     MomentService,
     MonthlyClosureService,
-    PermissionService,
+    PermissionService, RankSetting,
     StaffAccountService
-} from "../../../../app";
-import {inject, TestBed} from "@angular/core/testing";
-import {Observable, of} from "rxjs";
-import {FormBuilder, FormControl} from "@angular/forms";
-import {MatDialog} from "@angular/material/dialog";
-import {ChangeDetectorRef} from "@angular/core";
+} from '../../../../app';
+import {inject, TestBed} from '@angular/core/testing';
+import {Observable, of} from 'rxjs';
+import {FormBuilder, FormControl} from '@angular/forms';
+import {MatDialog} from '@angular/material/dialog';
+import {ChangeDetectorRef} from '@angular/core';
 
 class MockCampaignService {
     getCampaigns(keyword: string, countryCode: string): Item[] {
@@ -51,11 +52,11 @@ class MockPermissionService {
 
 class MockLocalizationService {
     localizeWithParameters(localizationString: string, parameters = {}): Observable<string> {
-        return of("");
+        return of('');
     }
 
-    localize( localizationString: string ): Observable<string> {
-        return of( "" );
+    localize(localizationString: string): Observable<string> {
+        return of('');
     }
 }
 
@@ -85,24 +86,44 @@ class MockFormBuilder {
         };
     }
 
-    get () {
+    get() {
 
     }
 }
 
+class MockAutoUpdateRankService {
+    getRankSettingsHistories(id: string): Observable<ConversionRankHistories[]> {
+        return null;
+    }
+
+    getRankSettings(conditions: AutoUpdateConversionCondition,
+                    zoneId: string): Observable<ConversionRank[]> {
+        return null;
+    }
+
+    getConversionRankSettingDetails(id: string): Observable<AutoUpdateConversionRankSettingDetails> {
+        return null;
+    }
+
+    updateStatusConversionRankSettings(payload: any): Observable<any> {
+        return null;
+    }
+
+}
+
 describe('AutoUpdateRankComponent Test', () => {
+
     let underTest: AutoUpdateRankComponent;
-    const mockCountryService = new MockCountryService();
     const mockCampaignService = new MockCampaignService();
-    const mockMonthlyClosureService = new MockMonthlyClosureService();
-    const mockPermissionService = new MockPermissionService();
+    const mockCountryService = new MockCountryService();
     const mockMomentService = new MockMomentService();
-    const mockLocalizationService = new MockLocalizationService();
+    const mockMonthlyClosureService = new MockMonthlyClosureService();
     const mockStaffAccountService = new MockStaffAccountService();
+    const mockPermissionService = new MockPermissionService();
+    const mockAutoUpdateRankService = new MockAutoUpdateRankService();
+    const mockLocalizationService = new MockLocalizationService();
     const mockDateRangePickerService = new MockDateRangePickerService();
-    const mockFormBuilder = jasmine.createSpyObj('FormGroup', ['get', 'group'])
-
-
+    const mockFormBuilder = jasmine.createSpyObj('FormGroup', ['get', 'group']);
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -111,31 +132,30 @@ describe('AutoUpdateRankComponent Test', () => {
                 {provide: MomentService, useValue: mockMomentService},
                 {provide: MonthlyClosureService, useValue: mockMonthlyClosureService},
                 {provide: PermissionService, useValue: mockPermissionService},
-                {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: StaffAccountService, useValue: mockStaffAccountService},
+                {provide: AutoUpdateRankService, useValue: mockAutoUpdateRankService},
+                {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: DateRangePickerService, useValue: mockDateRangePickerService},
                 {provide: FormBuilder, useValue: mockFormBuilder},
             ]
         });
     });
 
-    beforeEach(inject([CampaignService, CountryService, MomentService,
-            MonthlyClosureService, PermissionService, LocalizationService, StaffAccountService, DateRangePickerService],
-        (
-            campaignService: CampaignService,
-            countryService: CountryService,
-            momentService: MomentService,
-            monthlyClosureService: MonthlyClosureService,
-            permissionService: PermissionService,
-            localizationService: LocalizationService,
-            staffAccountService: StaffAccountService,
-            dateRangePickerService: DateRangePickerService,
-            formBuilder: FormBuilder,
-            dialog: MatDialog,
-            cdr: ChangeDetectorRef
-        ) => {
-            underTest = new AutoUpdateRankComponent(
-                campaignService,
+    beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
+            PermissionService, StaffAccountService, AutoUpdateRankService, LocalizationService, DateRangePickerService],
+        (campaignService: CampaignService,
+         countryService: CountryService,
+         momentService: MomentService,
+         monthlyClosureService: MonthlyClosureService,
+         permissionService: PermissionService,
+         staffAccountService: StaffAccountService,
+         autoUpdateRankService: AutoUpdateRankService,
+         localizationService: LocalizationService,
+         formBuilder: FormBuilder,
+         dialog: MatDialog,
+         cdr: ChangeDetectorRef,
+         dateRangePickerService: DateRangePickerService) => {
+            underTest = new AutoUpdateRankComponent(campaignService,
                 countryService,
                 momentService,
                 monthlyClosureService,
@@ -144,19 +164,17 @@ describe('AutoUpdateRankComponent Test', () => {
                 staffAccountService,
                 dateRangePickerService,
                 formBuilder,
+                autoUpdateRankService,
                 dialog,
-                cdr,
-            );
-
-            underTest.searchForm = jasmine.createSpyObj('FormGroup', ['get', 'group']);
+                cdr);
         }));
 
     it('Method ngOnInit SHOULD call method correct WHEN component initialize', () => {
         // given
         const fromDate = '2020-01-01';
         const toDate = '2020-01-31';
-        const mockProcessedValue = [1,2,3];
-        const mockControl = new FormControl()
+        const mockProcessedValue = [1, 2, 3];
+        const mockControl = new FormControl();
         const subFormGroupMock = jasmine.createSpyObj('FormGroup', ['get']);
         underTest.maxLines = 5;
         underTest.conditions.fromDate = fromDate;
@@ -199,4 +217,133 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(result).toEqual([1, 2, 3]);
     });
 
+    it('Method history SHOULD set correct conversion rank setting data WHEN not occurred error', () => {
+        // given
+        const conversionRank = new ConversionRank();
+        conversionRank.id = '64a122cc27e872108833fe93';
+        const expected: ConversionRankHistories[] = [new ConversionRankHistories('CREATE',
+            'obs-dev@interspace.ne.jp', 'details', '2023-07-02 14:10:04', )];
+        spyOn(underTest, 'openRankHistory').and.stub();
+        spyOn(mockAutoUpdateRankService, 'getRankSettingsHistories').and.returnValue(of(expected));
+
+        // when
+        underTest.history(conversionRank);
+
+        // then
+        expect(underTest.isLoading).toEqual(false);
+        expect(underTest.openRankHistory).toHaveBeenCalledWith(expected);
+    });
+
+    it('Method handleSearch SHOULD set correct conversion rank setting data WHEN not occurred error', () => {
+        // given
+        const conversionRank: ConversionRank[] = [{
+            id: '64a122cc27e872108833fe93',
+            status: true,
+            campaignIds: [30, 39],
+            campaignNames: ['Super Sale 1577- Shop Online', 'iLightPlus - Affiliate campaign'],
+            fromDate: '2023-06-30',
+            toDate: '2023-07-01',
+            resultIds: [33, 66, 99, 11],
+            categoryId: 'laptop',
+        }];
+        const zoneId = 'Asia/Jakarta';
+        spyOn(underTest, 'prepareConditions').and.stub();
+        spyOn(mockAutoUpdateRankService, 'getRankSettings').and.returnValue(of({content: conversionRank}));
+        spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
+
+        // when
+        const result = underTest.handleSearch();
+
+        // then
+        expect(underTest.currentPageData).toEqual(conversionRank);
+        expect(underTest.totalItems).toEqual(conversionRank.length);
+        expect(underTest.isEmptyData).toEqual(underTest.currentPageData.length === 0);
+        expect(underTest.isLoading).toEqual(false);
+    });
+
+    it('Method addMoreConversionRankSetting SHOULD set correct conversion rank setting data WHEN not occurred error', () => {
+        // given
+        const fromDate = '2020-01-01';
+        const toDate = '2020-01-31';
+        const conversionRank = new ConversionRank();
+        conversionRank.id = '64a122cc27e872108833fe93';
+        const rankSettings: RankSetting[] = [new RankSetting(3, 6, 9)];
+        const expected: AutoUpdateConversionRankSettingDetails =
+            new AutoUpdateConversionRankSettingDetails(conversionRank.id, fromDate, toDate, 'Test', rankSettings);
+        spyOn(underTest, 'processUpdate').and.stub();
+        spyOn(mockAutoUpdateRankService, 'getConversionRankSettingDetails').and.returnValue(of(expected));
+
+        // when
+        underTest.addMoreConversionRankSetting(conversionRank);
+
+        // then
+        expect(underTest.isLoading).toEqual(false);
+        expect(underTest.processUpdate).toHaveBeenCalledWith(expected);
+    });
+
+    it('Method changeStatus SHOULD call method popupConfiguration and set param True WHEN change status to Active', () => {
+        // given
+        const conversionRank = new ConversionRank('64a122cc27e872108833fe93');
+        conversionRank.status = false;
+        spyOn(underTest, 'popupConfiguration').and.stub();
+
+        // when
+        underTest.changeStatus(conversionRank, true);
+
+        // then
+        expect(underTest.changedStatusItem).toEqual(conversionRank);
+        expect(underTest.changedStatusItem.status).toEqual(true);
+        expect(underTest.popupConfiguration).toHaveBeenCalledWith(true);
+    });
+
+    it('Method changeStatus SHOULD call method popupConfiguration and set param False WHEN change status to Deactive', () => {
+        // given
+        const conversionRank = new ConversionRank('64a122cc27e872108833fe93');
+        conversionRank.status = true;
+        spyOn(underTest, 'popupConfiguration').and.stub();
+
+        // when
+        underTest.changeStatus(conversionRank, false);
+
+        // then
+        expect(underTest.changedStatusItem).toEqual(conversionRank);
+        expect(underTest.changedStatusItem.status).toEqual(false);
+        expect(underTest.popupConfiguration).toHaveBeenCalledWith(false);
+    });
+
+    it('Method confirmProcess SHOULD call api to update status WHEN isConfirmed is true and not occurred error', () => {
+        // given
+        const conversionRank = new ConversionRank('64a122cc27e872108833fe93');
+        conversionRank.status = true;
+        const response = {status: 200};
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+        underTest.changedStatusItem = conversionRank;
+        spyOn(mockAutoUpdateRankService, 'updateStatusConversionRankSettings').and.returnValue(of(response));
+
+        // when
+        underTest.confirmProcess(true);
+
+        // then
+        expect(underTest.isLoading).toEqual(false);
+        expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith('Update Success',
+            'The status have been updated success');
+    });
+
+    it('Method confirmProcess SHOULD show the error popup WHEN isConfirmed is true and occurred error', () => {
+        // given
+        const conversionRank = new ConversionRank('64a122cc27e872108833fe93');
+        conversionRank.status = true;
+        const response = {status: 500};
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+        underTest.changedStatusItem = conversionRank;
+        spyOn(mockAutoUpdateRankService, 'updateStatusConversionRankSettings').and.returnValue(of(response));
+
+        // when
+        underTest.confirmProcess(true);
+
+        // then
+        expect(underTest.isLoading).toEqual(false);
+        expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith('Update Fail',
+            'Failed to update the status. Please try again.');
+    });
 });

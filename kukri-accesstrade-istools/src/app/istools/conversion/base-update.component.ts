@@ -67,11 +67,13 @@ export class BaseUpdateComponent {
     isShowConfirmPopup: boolean = false;
     isShowFailPopup: boolean = false;
     isShowSuccessPopup: boolean = false;
+    isShowInformationPopup: boolean = false;
 
     emailCheckPopupConfiguration = new PopupConfiguration();
     confirmPopupConfiguration = new PopupConfiguration();
     failPopupConfiguration = new PopupConfiguration();
     successPopupConfiguration = new PopupConfiguration();
+    inFormationPopupConfiguration = new PopupConfiguration();
 
     staffEmailUrl: string;
     localizationUpdateEmailMessage: string;
@@ -334,5 +336,23 @@ export class BaseUpdateComponent {
     onDateRangeSelected(momentRange: any): void {
         this.conditions.fromDate = this.momentService.formatDate(momentRange.start);
         this.conditions.toDate = this.momentService.formatDate(momentRange.end);
+    }
+
+    findZoneId(): string {
+        return this.countries.filter( country => country.code === this.selectedCountryCode )[0].zoneId;
+    }
+
+    closeInformationPopup() {
+        this.isShowInformationPopup = false;
+    }
+
+    setInFormationPopupConfiguration(title: string, message: string) {
+        this.inFormationPopupConfiguration.title = title;
+        this.inFormationPopupConfiguration.actionConfirmationButtonName =
+            defaultPopupActionsButtonName.confirmation;
+        this.inFormationPopupConfiguration.actionConfirmationButtonClass =
+            conversionPopupActionsButtonClass.xsW30;
+        this.inFormationPopupConfiguration.message = message;
+        this.isShowInformationPopup = true;
     }
 }

@@ -30,7 +30,7 @@
         </div>
         <app-pagination-group
                 [currentPageData]="currentPageData"
-                emptyDataMessage="Publisher id does not exist"
+                [emptyDataMessage]="emptyDataMessage"
                 [fromItem]="conditions.fromItem"
                 [toItem]="conditions.toItem"
                 [totalItems]="totalItems"
@@ -39,3 +39,4 @@
         ></app-pagination-group>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

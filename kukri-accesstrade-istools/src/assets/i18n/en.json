@@ -214,5 +214,6 @@
   "You will not be able to recover this!" : "You will not be able to recover this!",
   "Update Conversion Rank Setting" : "Update Conversion Rank Setting",
   "Date time": "Date time",
-  "Maximum 100 IDs": "Maximum 100 IDs"
+  "Maximum 100 IDs": "Maximum 100 IDs",
+  "No rank settings data is available for these criteria at the moment.": "No rank settings is available for these criteria at the moment."
 }

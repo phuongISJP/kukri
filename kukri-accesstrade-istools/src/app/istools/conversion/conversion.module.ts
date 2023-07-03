@@ -16,7 +16,8 @@ import {
     MomentService,
     MonthlyClosureService,
     PaymentMassUpdateService,
-    StaffAccountService
+    StaffAccountService,
+    AutoUpdateRankService
 } from '../../shared';
 import {RegisterConversionCsvModule} from './register-conversion-csv/register-conversion-csv.module';
 import {UpdateTotalPriceModule} from './update-total-price/update-total-price.module';
@@ -32,7 +33,8 @@ import {AutoUpdateRankModule} from "./auto-update-rank/auto-update-rank.module";
         MonthlyClosureService,
         StaffAccountService,
         ConversionService,
-        PaymentMassUpdateService],
+        PaymentMassUpdateService,
+        AutoUpdateRankService],
     imports: [RouterModule, MassApprovalModule, RegisterWithClickIdModule, RegisterConversionCsvModule, PaymentMassUpdateModule, PaymentTaxMassUpdateModule, UpdateTotalPriceModule, MatProgressBarModule, AutoUpdateRankModule],
     declarations: [ConversionComponent],
     exports: [ConversionComponent]
