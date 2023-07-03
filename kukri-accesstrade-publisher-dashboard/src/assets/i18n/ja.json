@@ -213,6 +213,13 @@
   "Status": "ステータス",
   "Tracking setting": "トラッキング設定",
   "Sub IDs": "サブID",
+  "Tracking URL": "Tracking URL",
+  "Click Ref" : "Click Ref",
+  "Sub 1": "Sub 1",
+  "Sub 2": "Sub 2",
+  "Sub 3": "Sub 3",
+  "Sub 4": "Sub 4",
+  "Sub 5": "Sub 5",
   "Postback": "ポストバック",
   "New Site": "新規作成",
   "Confirmation": "確認",
@@ -264,6 +271,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "サブID設定",
+  "Tracking URL Setting": "Tracking URL Setting",
   "Failed to show Sub IDs.": "サブIDの参照に失敗しました。",
   "Affiliate Link Preview": "アフィリエイトリンクのプレビュー",
 

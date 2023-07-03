@@ -1,36 +1,76 @@
 <div class="col-md-12">
     <div class="panel mb20 table-responsive">
         <div class="panel-heading">
-            <h4 class="mb5 left">{{"Sub ID Settings" | translate}} > {{"Edit" | translate}}</h4>
+            <h4 class="mb5 left">{{"Tracking URL Setting" | translate}} > {{"Edit" | translate}}</h4>
         </div>
         <div class="panel-body">
             <hr>
-            <form role="form" class="form-horizontal">
-                <div *ngIf="isFailed" class="alert alert-danger">{{"Failed to update Sub IDs." | translate}} {{"Please try again." | translate}}</div>
-                <div class="form-group" *ngFor="let subId of subIdGroup.subIds; let i = index;">
-                    <label class="col-md-2 control-label">{{i == 0 ? ("Sub IDs" | translate) : ''}}</label>
-                    <div class="col-md-2">
-                        <input type="text" placeholder="name" class="form-control"  [name]="'name' + i" [(ngModel)]="subIdGroup.subIds[i].name">
-                    </div>
-                    <div class="col-md-2">
-                        <input type="text" placeholder="value" class="form-control"  [name]="'value' + i" [(ngModel)]="subIdGroup.subIds[i].value">
-                    </div>
-                    <div class="col-md-2">
-                        <span *ngIf="subIdGroup.subIds[i].name && !subIdGroup.subIds[i].value" class="text-danger medium">{{"Value is required" | translate}}</span><span *ngIf="!subIdGroup.subIds[i].name && subIdGroup.subIds[i].value" class="text-danger medium">{{"Name is required" | translate}}</span>
-                    </div>
-                </div>
+            <form [formGroup]="editTrackingUrlForm" class="form-horizontal" (ngSubmit)="update()">
                 <div class="row">
-                    <div class="form-group">
-                        <label class="col-md-2 control-label">{{"Affiliate Link Preview" | translate}}</label>
-                        <div class="col-md-5 control-label text-left">
-                            <pre class="text-left"><code>{{trackingUrl}}</code></pre>
+                    <div class="form-group d-flex flex-column align-items-start">
+                        <label class="ml20 mb15 text-left control-label">{{"Affiliate Link Preview" | translate}}</label>
+                        <div class="ml10 col-md-8 col-xs-12 control-label text-left pd10">
+                            <pre class="text-left"><code>{{this.subIdGroup.baseTrackingUrl + (this.currentParams ? '&' + this.currentParams : '')}}</code></pre>
                         </div>
                     </div>
                 </div>
+                <div class="row optional-sub-ids">
+                    <div class="form-group d-flex flex-column align-items-start gap10">
+                        <label class="ml20 mb15 text-left control-label">{{"Optional" | translate}}</label>
+                        <div class="d-flex align-items-center" formArrayName="optionalSubIds">
+                            <div *ngFor="let item of optionalSubIdsFormArray.controls, index as i"
+                                 class="ml20 ui-checkbox ui-checkbox-primary mr10 sub-ids-checkbox">
+                                <label class="d-flex align-items-center" [formGroupName]="i">
+                                    <input formControlName="value" type="checkbox">
+                                    <span>{{item.value.label | translate}}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row optional-sub-ids">
+                    <div class="form-group col-md-8 col-xs-12">
+                        <label class="row ml10 mb15 text-left control-label">{{"Customize" | translate}}</label>
+                        <div formArrayName="customSubIds"
+                             *ngFor="let subId of customSubIdsFormArray.controls, let i = index">
+                            <div class="d-flex gap10 mb10 align-items-center ml10" [formGroupName]="i">
+                                <input placeholder="name" class="form-control col-md-2" formControlName="name"/>
+                                <input placeholder="value" class="form-control col-md-2" formControlName="value" />
+                                <ng-container *ngIf="isValueChange(i)">
+                                    <i class="action-icon ion ion-checkmark col-md-1 cursor-pointer fadeInRight"
+                                       [ngClass]="{
+                                        disabled: this.customSubIdsFormArray.controls[i].invalid
+                                       }"
+                                       (click)="updateCustomSubId(i)"></i>
+                                    <i class="action-icon ion ion-ios-undo col-md-1 cursor-pointer fadeInRight"
+                                       (click)="resetCustomSubId(i)"></i>
+                                </ng-container>
+                                <i class="action-icon ion ion-trash-a col-md-1 cursor-pointer"
+                                   (click)="removeCustomSubId(i)"></i>
+                            </div>
+                            <mat-error class="ml10" *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('duplicate')">{{"Parameter already exists" | translate}}</mat-error>
+                            <mat-error class="ml10" *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('required')">{{"Parameter name is required" | translate}}<br></mat-error>
+                            <mat-error class="ml10" *ngIf="customSubIdsFormArray.controls[i].get('value').hasError('required')">{{"Parameter value is required" | translate}}</mat-error>
+                        </div>
+                        <div class="d-flex ml10 gap10 mb10 align-items-center">
+                            <input formControlName="subIdName" class="form-control col-md-2" placeholder="name"/>
+                            <input formControlName="subIdValue" class="form-control col-md-2" placeholder="value"/>
+                            <i [ngClass]="{
+                            disabled: !subIdNameControl.value || !subIdValueControl.value || isDuplicateWhenAddNew
+                            }" class="action-icon ion ion-plus col-md-1 cursor-pointer"
+                               (click)="addCustomSubId()"></i>
+                        </div>
+                            <mat-error class="ml10" *ngIf="isDuplicateWhenAddNew">{{"Parameter already exists" | translate}}</mat-error>
+                    </div>
+                </div>
+                <div *ngIf="isFailed"
+                     class="alert alert-danger">{{"Failed to update Sub IDs." | translate}} {{"Please try again." | translate}}</div>
                 <div class="form-group">
-                    <div class="col-md-7 control-label">
-                        <button type="button" class="btn btn-danger" [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]" >{{"Cancel" | translate}}</button>
-                        <button type="button" class="btn btn-success ml5" [disabled]="hasInvalidSubId" (click)="update()" >{{"Update" | translate}}</button>
+                    <div class="col-md-8 col-xs-12 control-label">
+                        <button type="button" class="btn btn-danger"
+                                [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]">{{"Cancel" | translate}}</button>
+                        <button type="submit" class="btn btn-success ml5"
+                                [disabled]="customSubIdsFormArray.invalid">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>

@@ -1,0 +1,53 @@
+.optional-sub-ids {
+  margin-top: -20px;
+
+  .sub-ids-checkbox:first-child {
+    margin-top: -5px;
+  }
+}
+
+.action-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  border: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: #dedede;
+}
+
+.fadeInRight {
+  visibility: visible;
+  animation: fadeInRight 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+.fadeOutRight {
+  visibility: hidden;
+  animation: fadeOutRight 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
+}
+
+@keyframes fadeOutRight {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+}
+
+@keyframes fadeInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}

@@ -5,7 +5,15 @@ export class SubId {
     public value: string = '';
     public name: string = '';
 
-    constructor() { }
+    constructor(
+        label?: string,
+        value?: string,
+        name?: string,
+    ) {
+        this.label = label || '';
+        this.value = value || '';
+        this.name = name || '';
+    }
 }
 
 export class SubIdGroup {
