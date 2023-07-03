@@ -22,6 +22,7 @@ import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
 import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import subIds = localStorageName.subIds;
+import { Router } from '@angular/router';
 
 @Component( {
     selector: 'app-your-custom-list',
@@ -30,10 +31,27 @@ import subIds = localStorageName.subIds;
 } )
 
 export class YourCustomListComponent implements OnInit, OnDestroy {
+
+    constructor(
+        protected creativeService: CreativeService,
+        protected countryService: CountryService,
+        protected googleChartsService: GoogleChartsService,
+        protected localizationService: LocalizationService,
+        protected siteService: SiteService,
+        private translate: TranslateService,
+        private datePipe: DatePipe,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected localStorageService: LocalStorageService,
+        private router: Router,
+    ) {
+
+    }
     dateRangePicker: any;
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
+    @Input() autoOpenCreated: boolean;
 
     siteId: number;
     isCustomCreativeAvailable = false;
@@ -45,12 +63,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     pages = [15, 30, 60];
     mobilePages = [10, 20, 40];
     customCreatives: CustomCreative[] = [];
-    customCreativesFilter: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
     conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
 
-    createdCustomCreative: CustomCreative = new CustomCreative();
-    isDisplayCreatedCreative = false;
     isMobileView: boolean;
 
     allowedCreativeGroupPerPage: number;
@@ -67,7 +82,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     isShowingSearch = false;
     creativeBoxWidth: any;
     lastedCreativeIds: any[] = [];
-    isExpanded = new EventEmitter<boolean>();
     customCreativeSubscription: Subscription;
     isLoading = false;
     protected readonly localStorageName = localStorageName;
@@ -76,21 +90,9 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
     toDate: string;
     fromDateForDownload: string;
     toDateForDownload: string;
+    newestId: number;
 
-    constructor(
-        protected creativeService: CreativeService,
-        protected countryService: CountryService,
-        protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
-        protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected localStorageService: LocalStorageService,
-    ) {
-
-    }
+    protected readonly Number = Number;
 
     ngOnInit(): void {
         this.getIdFromStorage();
@@ -113,6 +115,11 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                     this.customCreatives.forEach( ( creative: CustomCreative ) => {
                         creative.isNew = creativeIds.indexOf( creative.id ) > -1;
                     } );
+                }
+                this.newestId = this.router.parseUrl( this.router.url ).queryParams['createdId'];
+                if (this.newestId && this.autoOpenCreated) {
+                    const creativeShouldOpen = this.customCreatives.find( ( creative: CustomCreative ) => creative.id === Number(this.newestId) );
+                    if (creativeShouldOpen && creativeShouldOpen.isNew) { this.openOnlySelectedCreative(creativeShouldOpen.id); }
                 }
                 this.totalCreativeCount = data.totalItems;
                 this.isNoData = this.totalCreativeCount === 0;
@@ -140,6 +147,10 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         }
         this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
             .subscribe( ( response: CustomCreativeData ) => {
+                    if (response.content.length > 0) {  response.content.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
+                    } );
+                    }
                     this.creativeService.currentPageCustomCreatives.next( response );
                     this.fromDateForDownload = this.fromDate;
                     this.toDateForDownload = this.toDate;
@@ -171,29 +182,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.localizePaginationMessage();
     }
 
-    generate( data: CustomCreative ) {
-        this.isLoading = true;
-        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, data )
-            .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
-                this.createdCustomCreative = response.data;
-                if ( response.isStatusOk ) {
-                    this.createdCustomCreative.createdOn = this.momentService.getMoment();
-                    this.customCreatives.push( this.createdCustomCreative );
-                    this.customCreativesFilter = [];
-                    this.totalCreativeCount = this.customCreatives.length;
-                    this.isNoData = this.totalCreativeCount === 0;
-                    this.isShowingSearch = true;
-                    this.newCustomCreative = new CustomCreative();
-                    this.setGroupedCustomCreatives( this.customCreatives, this.maximumCreativePerPage );
-                    this.initConditions();
-                    this.setRangePicker( this.conditions.fromDate, this.conditions.toDate );
-                }
-                this.localizePaginationMessage();
-                this.isDisplayCreatedCreative = true;
-                this.isLoading = false;
-            } );
-    }
-
     openOnlySelectedCreative( i: number ) {
         const targetCreativeStatus = this.customCreatives.find( customCreative => customCreative.id === i ).isDisplayCreativeLinks;
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
@@ -204,7 +192,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
             this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
         }
     }
-
     createGroup( customCreatives: CustomCreative[], size: number ) {
         this.itemPerGroup = size;
         return customCreatives
@@ -310,7 +297,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
         const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
         const csv = customCreatives.map( ( creative ) => {
-            const subIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
+            const creativeSubIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
                 return subId.name + '=' + subId.value;
             } ).join( ',' ) : EMPTY_CELL;
 
@@ -325,7 +312,7 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
                 creative.anchorText || EMPTY_CELL,
                 creative.trackingTemplate || EMPTY_CELL,
                 creative.finalUrl || EMPTY_CELL,
-                subIds
+                creativeSubIds
             );
         } );
 
@@ -351,7 +338,6 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
 
     showHideSearchCondition() {
         this.isSearchingConditionExpanded = !this.isSearchingConditionExpanded;
-        this.isExpanded.emit( this.isSearchingConditionExpanded );
     }
 
     initDateRangePicker( fromDate: string, toDate: string ) {
@@ -368,5 +354,10 @@ export class YourCustomListComponent implements OnInit, OnDestroy {
         this.creativeStartIndex = ( this.pageIndex - 1 ) * this.conditions.limit + 1;
         this.creativeEndIndex = this.pageIndex * this.conditions.limit;
         this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
+    }
+
+    closePanel() {
+        this.newestId = null;
+        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
     }
 }

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative, SubId } from '../../models';
 
@@ -15,6 +15,7 @@ export class CreativeLinksComponent {
     @Input() isNew: boolean = false;
     @Input() isAffiliateLink: boolean = false;
     @Input() subIds: SubId[];
+    @Output() closePanel: EventEmitter<boolean> = new EventEmitter();
     alertAffiliateCopiedSuccessSwitch: boolean;
     alertBannerCopiedSuccessSwitch: boolean;
     alertCopiedFailedSwitch: boolean;
@@ -90,5 +91,9 @@ export class CreativeLinksComponent {
                 console.log( 'Error occurs while sharing in: ' + error );
             });
         }
+    }
+    onClosePanel() {
+        this.isDisplayCreativeLinks = !this.isDisplayCreativeLinks;
+        this.closePanel.emit( this.isDisplayCreativeLinks );
     }
 }

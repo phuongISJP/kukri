@@ -5,13 +5,6 @@
                                   [newCustomCreative]="newCustomCreative"
                                   (onGenerate)="generate($event)"></custom-creative-form>
         </div>
-        <div class="mb15" *ngIf="isDisplayCreatedCreative">
-            <app-creative-links [subIds]="createdCustomCreative.subIds"
-                                [isDisplayCreativeLinks]="isDisplayCreatedCreative"
-                                [customCreative]="createdCustomCreative" [isNew]="true"
-                                [creativeBoxWidth]="creativeBoxWidth">
-            </app-creative-links>
-        </div>
         <div class="custom-creative-list">
             <div class="loading-refresh" *ngIf="isLoading">
                 <ngx-loading [show]="isLoading" [config]="{
@@ -24,7 +17,7 @@
                 <hr>
             </div>
             <div *ngIf="campaignId && !isLoading" class="custom-list">
-                <app-your-custom-list [campaignId]="campaignId"></app-your-custom-list>
+                <app-your-custom-list [campaignId]="campaignId" [autoOpenCreated]="true"></app-your-custom-list>
             </div>
         </div>
     </div>

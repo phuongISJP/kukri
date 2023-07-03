@@ -13,6 +13,7 @@ import { HttpEventType } from '@angular/common/http';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { Subscription } from "rxjs/Subscription";
 import { Assert } from "../../../assert";
+import { ActivatedRoute, Router } from "@angular/router";
 
 class MockSiteService {
     getCurrentSiteId(): number {
@@ -74,6 +75,14 @@ class MockCountryService {
     }
 };
 
+class MockRouter {
+    navigate( commands: any[], extras?: any ): Promise<boolean> {
+        return null;
+    }
+}
+class MockActivatedRoute {
+}
+
 describe( 'CustomCreativeComponent Test', () => {
     let underTest: CustomCreativeComponent;
     const mockSiteService = new MockSiteService();
@@ -83,6 +92,8 @@ describe( 'CustomCreativeComponent Test', () => {
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCountryService = new MockCountryService();
     const mockMomentService = new MockMomentService();
+    const mockRouter = new MockRouter();
+    const mockActiveRoute = new MockActivatedRoute();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -93,11 +104,13 @@ describe( 'CustomCreativeComponent Test', () => {
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: CountryService, useValue: mockCountryService },
+                { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActiveRoute },
             ]
         } );
     } );
 
-    beforeEach( inject( [SiteService, CreativeService, LocalizationService, LocalStorageService, MomentService, CountryService],
+    beforeEach( inject( [SiteService, CreativeService, LocalizationService, LocalStorageService, MomentService, CountryService, Router, ActivatedRoute],
         (
             siteService: SiteService,
             creativeService: CreativeService,
@@ -105,8 +118,10 @@ describe( 'CustomCreativeComponent Test', () => {
             localStorageService: LocalStorageService,
             momentService: MomentService,
             countryService: CountryService,
+            router: Router,
+            activeRoute: ActivatedRoute,
         ) => {
-            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService, momentService, countryService );
+            underTest = new CustomCreativeComponent( siteService, creativeService, localizationService, localStorageService, momentService, countryService, router, activeRoute );
         } ) );
 
 
@@ -159,6 +174,7 @@ describe( 'CustomCreativeComponent Test', () => {
         underTest.newCustomCreative = new CustomCreative( 'creative1' );
         underTest.currentPageCustomCreatives = [];
         const mockData: CustomCreative = new CustomCreative( 'creative1' );
+        mockData.landingUrls = ['https://test1.com'];
         mockData.campaignId = 2;
         mockData.siteId = 1;
         mockData.name = 'Campaign1';
@@ -178,6 +194,7 @@ describe( 'CustomCreativeComponent Test', () => {
         } ) );
         spyOn( mockLocalStorageService, 'setItem' ).and.stub();
         spyOn( mockCreativeService, 'generateCustomCreatives' ).and.returnValue( of( event ) );
+        spyOn( mockRouter, 'navigate').and.stub();
 
         // when
         underTest.generate( mockData );
@@ -186,6 +203,7 @@ describe( 'CustomCreativeComponent Test', () => {
         expect( mockCreativeService.generateCustomCreatives ).toHaveBeenCalledWith( underTest.siteId, mockData.campaignId, mockData );
         expect( mockLocalStorageService.setItem ).toHaveBeenCalledWith( 'creativeIds', JSON.stringify( underTest.lastedCreativeIds ) );
         expect( underTest.refreshCustomCreatives ).toHaveBeenCalledWith( underTest.campaignId );
+        expect( mockRouter.navigate).not.toHaveBeenCalled();
     } );
 
     it( 'Method initConditions SHOULD work correctly WHEN called', () => {

@@ -24,6 +24,7 @@ export class CustomCreative {
     siteId: number;
     createdOn: string;
     isNew?: boolean;
+    autoOpenCreated?: boolean;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
                  selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,
@@ -38,6 +39,14 @@ export class CustomCreative {
         this.isDisplayCreativeLinks = isDisplayCreativeLinks;
         this.createdOn = createdOn;
         this.name = name;
+    }
+}
+
+export class LastedCreativeId {
+    constructor(
+        public creativeId?: number,
+        public campaignId?: number,
+    ) {
     }
 }
 

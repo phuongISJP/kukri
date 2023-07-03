@@ -17,6 +17,7 @@ import {
 } from '../../../../app';
 import { Assert } from '../../../assert';
 import { DatePipe } from '@angular/common';
+import { ActivatedRoute, Router } from "@angular/router";
 
 class MockCreativeService {
     currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
@@ -99,6 +100,15 @@ class MockCountryService {
     }
 };
 
+class MockRouter {
+    navigate( commands: any[], extras?: any ): Promise<boolean> {
+        return null;
+    }
+}
+
+class MockActivatedRoute {
+}
+
 describe( 'CustomCreativeLinksComponent Test', () => {
     let underTest: CustomCreativeLinksComponent;
     const mockCreativeService = new MockCreativeService();
@@ -110,6 +120,8 @@ describe( 'CustomCreativeLinksComponent Test', () => {
     const mockMomentService = new MockMomentService();
     const mockLocalStorageService = new MockLocalStorageService();
     const mockCountryService = new MockCountryService();
+    const mockRouter = new MockRouter();
+    const mockActivatedRoute = new MockActivatedRoute();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
@@ -123,7 +135,9 @@ describe( 'CustomCreativeLinksComponent Test', () => {
                 { provide: CampaignService, useValue: mockCreativeService },
                 { provide: MomentService, useValue: mockMomentService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: LocalStorageService, useValue: mockLocalStorageService }
+                { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: Router, useValue: mockRouter },
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
             ]
         } );
     } );
@@ -137,6 +151,8 @@ describe( 'CustomCreativeLinksComponent Test', () => {
                 MomentService,
                 CountryService,
                 LocalStorageService,
+                Router,
+                ActivatedRoute
             ],
             ( creativeService: CreativeService,
               googleChartsService: GoogleChartsService,
@@ -144,7 +160,9 @@ describe( 'CustomCreativeLinksComponent Test', () => {
               translate: TranslateService,
               momentService: MomentService,
               countryService: CountryService,
-              localStorageService: LocalStorageService
+              localStorageService: LocalStorageService,
+              router: Router,
+              activatedRoute: ActivatedRoute
             ) => {
                 underTest = new CustomCreativeLinksComponent(
                     creativeService,
@@ -153,7 +171,9 @@ describe( 'CustomCreativeLinksComponent Test', () => {
                     translate,
                     momentService,
                     countryService,
-                    localStorageService
+                    localStorageService,
+                    router,
+                    activatedRoute
                 );
             }
         )

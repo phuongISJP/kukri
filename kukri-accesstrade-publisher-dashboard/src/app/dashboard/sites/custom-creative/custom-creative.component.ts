@@ -5,7 +5,7 @@ import {
     CountryService,
     CreativeService,
     CustomCreative, CustomCreativeData, CustomCreativeLinksSearchCondition, defaultPeriodForMonthlyReport,
-    DownloadCreative,
+    DownloadCreative, LastedCreativeId,
     LocalizationService,
     LocalStorageService, MomentService,
     SiteService
@@ -13,6 +13,7 @@ import {
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../../shared/constants/custom-creative/custom-creative';
 import { Subscription } from "rxjs/Subscription";
+import { ActivatedRoute, Router } from "@angular/router";
 
 @Component( {
     selector: 'app-custom-creative',
@@ -40,6 +41,7 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
     fromDate: string;
     toDate: string;
     zoneId: string;
+    isPending: boolean;
     constructor(
         private siteService: SiteService,
         private creativeService: CreativeService,
@@ -47,6 +49,8 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
         private localStorageService: LocalStorageService,
         private momentService: MomentService,
         private countryService: CountryService,
+        private router: Router,
+        private activatedRoute: ActivatedRoute
     ) {
     }
 
@@ -89,12 +93,13 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
     }
 
     generate( data: CustomCreative ) {
+        this.isPending = true;
         this.fileName = this.newCustomCreative.campaignName + '-' + moment().format( 'MM-DD-YYYY' );
         this.creativeService.generateCustomCreatives( this.siteId, data.campaignId, data ).subscribe(
             ( event: HttpEvent<any> ) => {
                 switch ( event.type ) {
                     case HttpEventType.Sent:
-                        this.isVisibleGenerator = true;
+                        if (data.landingUrls.length > 1) { this.isVisibleGenerator = true; }
                         break;
                     case HttpEventType.UploadProgress:
                         this.progress = Math.round( (event.loaded / event.total) * 100 );
@@ -103,6 +108,12 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                     case HttpEventType.Response:
                         this.customCreatives = event.body;
                         if ( this.customCreatives.length > 0 ) {
+                            if ( this.customCreatives.length === 1 ) {
+                                this.router.navigate( [], {
+                                    queryParams: { createdId: this.customCreatives[0].id },
+                                    relativeTo: this.activatedRoute
+                                } );
+                            }
                             this.lastedCreativeIds = this.lastedCreativeIds.filter( ( creativeId ) => {
                                 return creativeId.campaignId !== data.campaignId;
                             } );
@@ -118,11 +129,13 @@ export class CustomCreativeComponent implements OnInit, OnDestroy {
                         }
                         this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
                         this.refreshCustomCreatives( this.campaignId );
+                        this.isPending = false;
                         break;
                 }
             },
             ( error: HttpErrorResponse ) => {
                 this.isGenerateFailed = true;
+                this.isPending = false;
             }
         );
     }

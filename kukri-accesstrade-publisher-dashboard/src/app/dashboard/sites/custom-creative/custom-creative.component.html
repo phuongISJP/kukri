@@ -22,7 +22,7 @@
                 <hr>
             </div>
             <div *ngIf="campaignId && !isLoading" class="custom-list">
-                <app-your-custom-list [campaignId]="campaignId"></app-your-custom-list>
+                <app-your-custom-list [campaignId]="campaignId" [autoOpenCreated]="true"></app-your-custom-list>
             </div>
         </div>
     </div>
@@ -55,10 +55,13 @@
                     </div>
                     <span *ngIf="isUploading" class="percent">{{progress}}%</span>
                 </div>
-                <div class="button-download">
+                <div *ngIf="!isPending" class="button-download">
                     <button *ngIf="progress == 100 && !isGenerateFailed && customCreatives?.length > 1" type="button"
                             class="btn btn-primary download-csv"
                             (click)="download()">{{"Download" | translate}}</button>
+                    <button *ngIf="isPending" type="button" disabled class="btn btn-primary download-csv">
+                        <i class="fa fa-spinner fa-spin"></i>
+                    </button>
                 </div>
             </div>
         </div>

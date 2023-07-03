@@ -72,7 +72,10 @@
                 <app-creative-links [isDisplayCreativeLinks]="customCreative.isDisplayCreativeLinks"
                                     [customCreative]="customCreative"
                                     [subIds]="customCreative.subIds"
-                                    [creativeBoxWidth]="creativeBoxWidth"></app-creative-links>
+                                    [isNew]="customCreative.id === Number(newestId)"
+                                    [creativeBoxWidth]="creativeBoxWidth"
+                                    (closePanel)="closePanel()"
+                ></app-creative-links>
             </div>
         </div>
     </div>
