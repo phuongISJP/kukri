@@ -18,10 +18,19 @@ import {
     SiteService
 } from "../../../../../app/shared/services";
 import {
-    ConversionReport,
     ConversionReportConditions,
 } from "../../../../../app/shared/models/reports";
-import { AuthService, CampaignSummary, conversionStatus, ConversionSummary, defaultPeriodForDailyReport, Email, ItemValuesPipe, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
+import {
+    AuthService,
+    conversionStatus,
+    ConversionSummary,
+    defaultPeriodForDailyReport,
+    Email,
+    ItemValuesPipe,
+    localStorageName,
+    periodBase,
+    PopupConfiguration
+} from "../../../../../app/shared/";
 import { Response, ResponseOptions } from "@angular/http";
 class MockCreativeService {
 
@@ -180,7 +189,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, Router, ItemValuesPipe],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, ItemValuesPipe, Router],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -470,7 +479,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( campaignId ) );
         underTest.campaignsForSelector = [new ItemGroup( campaignName, campaignId )];
         underTest.selectedCampaigns = [new ItemGroup( campaignName, campaignId )];
-        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        spyOn( mockItemValuesPipe, 'transform' ).and.returnValue(campaignIds);
 
         // when
         underTest.setSelectedReferralCampaign();
@@ -478,7 +487,6 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( mockReferralService.findReferralCampaignId ).toHaveBeenCalled();
         expect( underTest.selectedCampaign ).toBe( underTest.campaignsForSelector[0] );
-        console.log('logggggggggggggggggg',underTest.conditions);
         expect( underTest.conditions.selectedCampaignIds ).toBe( campaignIds );
         expect( underTest.conditions.selectedCampaignNames ).toEqual( campaignNames );
     });
