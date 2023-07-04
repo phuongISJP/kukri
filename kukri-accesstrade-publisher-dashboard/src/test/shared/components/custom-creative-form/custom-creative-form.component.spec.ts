@@ -414,9 +414,9 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         underTest.newCustomCreative.subIds = [];
         const additionalSubIds: AdditionalSubId[] = Array(
-            { "label": "opt1", "placeHolder": "placeHolder1", "value": "value1" },
-            { "label": "opt2", "placeHolder": "placeHolder2", "value": "" },
-            { "label": "opt3", "placeHolder": "placeHolder3", "value": "value3" });
+            { "label": "Opt Sub ID 1", "subLabel": "opt1", "placeHolder": "placeHolder1", "value": "value1" },
+            { "label": "Opt Sub ID 2", "subLabel": "opt2", "placeHolder": "placeHolder2", "value": "" },
+            { "label": "Opt Sub ID 3", "subLabel": "opt3", "placeHolder": "placeHolder3", "value": "value3" });
 
         // when
         underTest.setAdditionalSubIdsItem(additionalSubIds);
@@ -825,6 +825,106 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId, conditions);
     });
+
+    it( 'Method pushOptAdditionSubId SHOULD add new AdditionalSubId WHEN Opt Sub IDs less than 10 item', () => {
+        // given
+        const opts = Array({ "label" : "Opt Sub ID 1", "subLabel" : "opt_1", "placeHolder": "", "value": "" });
+        underTest.opts = opts;
+
+        // when
+        underTest.pushOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(2);
+        expect(underTest.opts[0].label).toEqual('Opt Sub ID 1');
+        expect(underTest.opts[0].subLabel).toEqual('opt_1');
+        expect(underTest.opts[0].placeHolder).toEqual('');
+        expect(underTest.opts[0].value).toEqual('');
+        expect(underTest.opts[1].label).toEqual('Opt Sub ID 2');
+        expect(underTest.opts[1].subLabel).toEqual('opt_2');
+        expect(underTest.opts[1].placeHolder).toEqual('');
+        expect(underTest.opts[1].value).toEqual('');
+    } );
+
+    it( 'Method pushOptAdditionSubId SHOULD do not add new AdditionalSubId WHEN Opt Sub IDs equal or more than  10 item', () => {
+        // given
+        underTest.opts.length = 10;
+
+        // when
+        underTest.pushOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(10);
+    } );
+
+    it( 'Method popOptAdditionSubId SHOULD delete OptAdditionSubId WHEN Opt Sub IDs more than 1 item', () => {
+        // given
+        underTest.opts.length = 2;
+
+        // when
+        underTest.popOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(1);
+    } );
+
+    it( 'Method popOptAdditionSubId SHOULD do not delete OptAdditionSubId WHEN Opt Sub IDs equal 1 item', () => {
+        // given
+        underTest.opts.length = 1;
+
+        // when
+        underTest.popOptAdditionSubId()
+
+        // then
+        expect(underTest.opts.length).toEqual(1);
+    } );
+
+    it( 'Method pushCustomSubId SHOULD add new  customSubId WHEN Custom Sub IDs less than 8(siteSubIdLimit) item', () => {
+        // given
+        underTest.subIds = Array({ "label": "Custom Sub ID 1", "name": "name1", "value": "value1" })
+
+        // when
+        underTest.pushCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(2);
+        expect(underTest.subIds[0].label).toEqual('Custom Sub ID 1')
+        expect(underTest.subIds[0].name).toEqual('name1')
+        expect(underTest.subIds[1].label).toEqual('Custom Sub ID 2')
+    } );
+
+    it( 'Method pushCustomSubId SHOULD do not add new  customSubId WHEN Custom Sub IDs equal or more than than 8(siteSubIdLimit) item', () => {
+        // given
+        underTest.subIds.length = 8;
+
+        // when
+        underTest.pushCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(8);
+    } );
+
+    it( 'Method popCustomSubId SHOULD delete  customSubId WHEN Custom Sub IDs more than 1 item', () => {
+        // given
+        underTest.subIds.length = 2;
+
+        // when
+        underTest.popCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(1);
+    } );
+
+    it( 'Method popCustomSubId SHOULD delete  customSubId WHEN Custom Sub ID equal 1 item', () => {
+        // given
+        underTest.subIds.length = 1;
+
+        // when
+        underTest.popCustomSubId()
+
+        // then
+        expect(underTest.subIds.length).toEqual(1);
+    } );
 
     function initSubIds(): Array<SubId> {
         return Array(

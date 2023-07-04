@@ -125,12 +125,15 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
         this.siteService.listSubIds( this.siteId ).subscribe( ( subIdGroup: SubIdGroup ) => {
             this.defaultSubId = subIdGroup.subIds;
-            for ( let i = 0; i < siteSubIdLimit; i++ ) {
+            for ( let i = 0; i < subIdGroup.subIds.length; i++ ) {
                 if ( subIdGroup.subIds[i] ) {
                     this.subIds.push( subIdGroup.subIds[i] );
                 } else {
                     this.subIds.push( new SubId() );
                 }
+            }
+            if (this.subIds.length == 0) {
+                this.subIds.push( new SubId() );
             }
             this.setDefaultLabelCustomSubIds();
         } );
@@ -225,7 +228,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     }
 
     initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
-        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.placeHolder ) );
+        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.subLabel,  item.placeHolder ) );
     }
 
     changeTab() {
@@ -526,5 +529,37 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
 
     private createRegexByDomain( domain: string ): string {
         return domain.replace( /\./g, '\\.' ).replace( /\*/g, '.*' );
+    }
+
+    pushOptAdditionSubId() {
+        if (this.opts.length < 10) {
+            const index = this.opts.length + 1;
+            this.opts.push(new AdditionalSubId('Opt Sub ID ' + index, 'opt_' + index, ''));
+        } else {
+            alert("Maximum Opt Sub ID")
+        }
+    }
+
+    popOptAdditionSubId() {
+        if (this.opts.length > 1) {
+            this.opts.pop();
+        }
+    }
+
+    pushCustomSubId() {
+        if (this.subIds.length < siteSubIdLimit) {
+            const index = this.subIds.length + 1;
+            let subId = new SubId();
+            subId.label = 'Custom Sub ID ' + index;
+            this.subIds.push(subId);
+        }else {
+            alert("Maximum Custom Sub ID")
+        }
+    }
+
+    popCustomSubId() {
+        if (this.subIds.length > 1) {
+            this.subIds.pop();
+        }
     }
 }
