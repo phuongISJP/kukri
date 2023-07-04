@@ -21,6 +21,7 @@ export class AffiliateLinkComponent implements OnInit {
     @Input() link: string;
     @Input() subIds: SubId[];
     @Input() hideButton: boolean = false;
+    @Input() isAffiliateLink: boolean = false;
     @Output() copyAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
     @Output() shareAffiliateLink: EventEmitter<any> = new EventEmitter<any>();
 
@@ -32,9 +33,24 @@ export class AffiliateLinkComponent implements OnInit {
     resultUrl: string;
     urlsShowing: string[] = [];
     urlWithSubIds: string;
+    defaultParams = '';
     protected readonly decodeURIComponent = decodeURIComponent;
+
     ngOnInit() {
         const affiliateLink = this.link;
+        if ( this.isAffiliateLink ) {
+            this.defaultParams = affiliateLink.split( '?' )[1];
+        }
+        if ( this.defaultParams ) {
+            const defaultParams: SubId[] = this.defaultParams.split( '&' ).map( ( param: string ) => {
+                const [name, value] = param.split( '=' );
+                return { name, value };
+            } );
+            this.subIds = defaultParams.concat( this.subIds);
+            this.subIds = this.subIds.filter( ( subId: SubId, index: number, self: SubId[] ) => {
+                return self.findIndex( ( subId2: SubId ) => subId.name === subId2.name ) === index;
+            });
+        }
         if ( this.subIds && this.subIds.length > 0 ) {
             this.subIdsString = this.subIds.map( ( subId: SubId ) => {
                 return subId.name + '=' + subId.value;
@@ -47,6 +63,7 @@ export class AffiliateLinkComponent implements OnInit {
         this.resultUrl = this.urlWithoutSubIds + (this.isShowSubIds ? '?' + this.subIdsString : '');
         this.urlWithSubIds = this.urlWithoutSubIds + (this.subIdsString ?  '?' + this.subIdsString : '');
     }
+
     onCopy( isCopied: boolean, affiliateLink: string ) {
         this.copyAffiliateLink.emit( { isCopied, affiliateLink } );
     }
