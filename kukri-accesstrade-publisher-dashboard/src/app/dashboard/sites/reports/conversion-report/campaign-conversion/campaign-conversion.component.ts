@@ -45,12 +45,14 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
 
   ngAfterViewInit() {
     setTimeout(() => {
-    const elementPosition =  this.tableReport.nativeElement.getBoundingClientRect().top;
-            const offsetPosition = elementPosition + 300;
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: 'smooth'
-            });
+      if(this.tableReport){
+        const elementPosition =  this.tableReport.nativeElement.getBoundingClientRect().top;
+                const offsetPosition = elementPosition + 200;
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+      }
     }, 1000);
   }
 
