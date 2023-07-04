@@ -143,7 +143,21 @@ td[colspan="8"] {
     display: inline-block;
     max-width: 190px;
 }
+.switch-table{
+    position: relative;
+    width: 100%;
+    float: left;
+}
 
+.switch-table .campaign-conversion.panel-show{
+    position: absolute;
+    left: 0;
+    width: 100%;
+}
+.switch-table .campaign-summary.panel-hidden{
+    left: 100%;
+    visibility: hidden;
+}
 @media screen and (max-width: 768px) {
     .search-area {
         flex-direction: column-reverse;

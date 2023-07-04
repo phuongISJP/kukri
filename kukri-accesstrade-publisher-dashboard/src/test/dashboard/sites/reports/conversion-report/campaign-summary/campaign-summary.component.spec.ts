@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ActivatedRoute, Router } from "@angular/router";
-import { Observable, of, throwError } from "rxjs";
+import { Observable, of } from "rxjs";
 import { CampaignSummary, ConversionReportDetails, CountryService, LocalizationService, ReportService, SiteService } from "src/app";
 import { CampaignSummaryComponent } from "src/app/dashboard/sites/reports/conversion-report/campaign-summary/campaign-summary.component";
 
@@ -55,36 +55,29 @@ describe('Test CampaignSummayComponent: ', () => {
     let mockLocalizationService: MockLocalizationService = new MockLocalizationService();
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
-    let mockRouter = new MockRouter();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
-                { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: { params: Observable.of({ target: 'referral' }) } },
-                { provide: Router, useValue: mockRouter },
+                { provide: CountryService, useValue: mockCountryService }
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService, ActivatedRoute, Router],
+    beforeEach(inject([SiteService, ReportService, LocalizationService, CountryService],
         (
             siteService: SiteService,
             reportService: ReportService,
             localizationService: LocalizationService,
-            countryService: CountryService,
-            activatedRoute: ActivatedRoute,
-            router: Router
+            countryService: CountryService
         ) => {
             underTest = new CampaignSummaryComponent(
                 reportService,
                 siteService,
                 countryService,
-                localizationService,
-                activatedRoute,
-                router);
+                localizationService);
         }));
 
     it('Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination WHEN get conversions report successfully', () => {

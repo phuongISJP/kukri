@@ -7,7 +7,7 @@ import {
     ItemGroup,
     PopupConfiguration
 } from '../../../../shared/models';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import {
     campaignPlaceHolder,
     conversionStatus,
@@ -16,7 +16,7 @@ import {
     periodBase,
     ResponseStatusCodes,
     supportPage,
-    apiParamValueSeparator,
+    apiParamValueSeparator
 } from '../../../../shared/constants';
 import {
     AuthService,
@@ -67,7 +67,10 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     isBadRequest: boolean;
    
     campaignPlaceHolder = campaignPlaceHolder;
-   
+    campaignId: number;
+    customerType: string;
+    isShowCampaignSummary: boolean= true;
+    isShowCampaignConversion: boolean = false;
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup(periodBase.conversionDate),
         new ItemGroup(periodBase.confirmationDate),
@@ -77,8 +80,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     campaignNames: Item[] = [];
     selectedCampaigns: ItemGroup[] = [];
-   
-
+    isDefaultResult = true;
     constructor(
         creativeService: CreativeService,
         siteService: SiteService,
@@ -94,8 +96,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         protected publisherAccountService: PublisherAccountService,
         private authService: AuthService,
         private route: ActivatedRoute,
-        private itemValuesPipe: ItemValuesPipe,
-        private router: Router
+        private itemValuesPipe: ItemValuesPipe
     ) {
         super(creativeService, siteService, campaignService, dateRangePickerService, momentService, googleChartsService, reportService, localizationService, fileService, countryService, publisherAccountService);
         this.selectedConversionStatus = new Item(this.conversionStatus.approved);
@@ -167,19 +168,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     }
 
     showReport() {
-        this.router.navigate(['/dashboard/sites/reports/conversion/campaign-summary'],{
-            queryParams: {
-                status: this.conditions.selectedConversionStatus,
-                fromDate: this.conditions.fromDate,
-                toDate: this.conditions.toDate,
-                campaignIds: this.conditions.selectedCampaignIds,
-                campaignNames: this.conditions.selectedCampaignNames,
-                periodBase: this.conditions.selectedPeriodBase,
-                invoiceNumber: this.conditions.invoiceNumber,
-                page: 1,
-                limit: 15
-            }
-        });
+        this.isDefaultResult = false;
     }
 
     changePendingStatusToAll() {
@@ -364,4 +353,18 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
                 this.isLoading = false;
             });
     }
+
+    redirectTo($event: any) {
+        this.campaignId = $event.campaignId;
+        this.customerType = $event.customerType;
+        this.isShowCampaignConversion = true;
+        this.isShowCampaignSummary = false;
+
+    }
+
+    back($event: any){
+        this.isShowCampaignConversion = $event;
+        this.isShowCampaignSummary = true;
+    }
+
 }

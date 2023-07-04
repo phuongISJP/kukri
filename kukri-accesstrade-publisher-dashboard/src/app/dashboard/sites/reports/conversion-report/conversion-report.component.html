@@ -63,7 +63,15 @@
         </div>
     </div>
 </ng-container>
-<router-outlet></router-outlet>
+<div class="switch-table">
+    <div class="campaign-summary" [class.panel-hidden]="!isShowCampaignSummary">
+        <app-campaign-summary  [conditions]="conditions" [isDefaultResult]="isDefaultResult" (onDetails)="redirectTo($event)"></app-campaign-summary>
+    </div>
+    <div class="campaign-conversion" [class.panel-show]="isShowCampaignConversion" *ngIf="isShowCampaignConversion">
+        <app-campaign-conversion [conditions]="conditions" [campaignId]="campaignId" [customerType] = "customerType" (backPage) = "back($event)"></app-campaign-conversion>
+    </div>
+</div> 
+
 <at-popup [popupConfiguration]="downloadConfirmationPopupConfiguration" (confirmPopup)="confirmDownloadProcess($event)" [isVisible]="isShowDownloadConfirmationPopup"></at-popup>
 <at-popup [popupConfiguration]="downloadInformationPopupConfiguration" (confirmPopup)="confirmDownloadInformationPopup()" [isVisible]="isShowDownloadInformationPopup"></at-popup>
 <at-popup-email-verification [popupConfiguration]="emailVerificationPopupConfiguration" (confirmPopup)="resendActivationLinkEmail($event)" [isVisible]="isShowEmailVerificationPopup"></at-popup-email-verification>

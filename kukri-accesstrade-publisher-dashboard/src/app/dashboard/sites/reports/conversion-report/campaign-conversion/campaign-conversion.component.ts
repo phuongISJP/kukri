@@ -1,9 +1,9 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ElementRef } from '@angular/core';
 import {
   ConversionProduct,
   ConversionReport,
   ConversionReportConditions,
+  CountryService,
   ReportService,
   SiteService
 } from 'src/app/shared';
@@ -17,41 +17,41 @@ import { MatDialog } from '@angular/material';
   styleUrls: ['./campaign-conversion.component.scss']
 })
 export class CampaignConversionComponent extends BasePaginationComponent<ConversionReport> implements OnInit {
-  campaignId: number;
+  @Input() campaignId: number;
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
-  conditions: ConversionReportConditions = new ConversionReportConditions();
+  @Input() conditions: ConversionReportConditions = new ConversionReportConditions();
   currentPage: number;
-  customerType: string;
+  @Input() customerType: string;
+
+  @Output() backPage = new EventEmitter();
   campaignSummaryPage: number;
   campaignSummaryPageSize: number;
+   @ViewChild('tableReport', {static:false}) tableReport : ElementRef
 
-  constructor(private route: ActivatedRoute,
+  constructor(
+    private countryService: CountryService,
     private reportService: ReportService,
     private siteService: SiteService,
-    private dialog: MatDialog,
-    private router: Router) {
+    private dialog: MatDialog) {
     super();
   }
 
   ngOnInit() {
-    this.route.params.subscribe(params => {
-      this.campaignId = params.campaignId;
-    });
-    this.route.queryParams.subscribe(params => {
-      this.conditions.fromDate = params['fromDate'];
-      this.conditions.toDate = params['toDate'];
-      this.conditions.selectedConversionStatus = params['status'];
-      this.conditions.selectedCampaignIds = params['campaignIds'];
-      this.conditions.selectedPeriodBase = params['periodBase'];
-      this.conditions.selectedCampaignNames = params['campaignNames'];
-      this.conditions.invoiceNumber = params['invoiceNumber'];
-      this.campaignSummaryPage = params['page'];
-      this.campaignSummaryPageSize = params['limit'];
-      this.customerType = params['customerType'];
-      this.setPage(1);
-    });
+    this.loadZoneId();
+    this.setPage(1);
+  }
+
+  ngAfterViewInit() {
+    setTimeout(() => {
+    const elementPosition =  this.tableReport.nativeElement.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + 300;
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+    }, 1000);
   }
 
   setCurrentPageData() {
@@ -81,18 +81,17 @@ export class CampaignConversionComponent extends BasePaginationComponent<Convers
       })
   }
 
+  loadZoneId() {
+    this.countryService.getZoneId().subscribe(
+      (zoneId: string) => {
+        this.zoneId = zoneId;
+      },
+      error => {
+        this.isFailed = true;
+      })
+  }
+
   back() {
-    this.router.navigate(['dashboard/sites/reports/conversion/campaign-summary'], {
-      queryParams: {
-        status: this.conditions.selectedConversionStatus,
-        fromDate: this.conditions.fromDate,
-        toDate: this.conditions.toDate,
-        campaignIds: this.conditions.selectedCampaignIds,
-        campaignNames: this.conditions.selectedCampaignNames,
-        periodBase: this.conditions.selectedPeriodBase,
-        page: this.campaignSummaryPage,
-        limit: this.campaignSummaryPageSize
-      }, replaceUrl: true
-    });
+    this.backPage.emit(false);
   }
 }

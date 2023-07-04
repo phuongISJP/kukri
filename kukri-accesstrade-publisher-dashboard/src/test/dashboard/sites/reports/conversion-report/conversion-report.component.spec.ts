@@ -189,7 +189,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, ItemValuesPipe, Router],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, ItemValuesPipe],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -204,8 +204,7 @@ describe( 'Test ConversionReportComponent: ', () => {
           publisherAccountService: PublisherAccountService,
           authService: AuthService,
           activatedRoute: ActivatedRoute,
-          itemValuesPipe: ItemValuesPipe,
-          router: Router
+          itemValuesPipe: ItemValuesPipe
           ) => {
             underTest = new ConversionReportComponent( creativeService,
                 siteService,
@@ -221,8 +220,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 publisherAccountService,
                 authService,
                 activatedRoute,
-                itemValuesPipe,
-                router );
+                itemValuesPipe );
         } ) );
 
     it( 'Method ngOnInit SHOULD set correct conversion reports WHEN called', () => {
@@ -254,16 +252,12 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.setEmail ).toHaveBeenCalled();
     } );
     
-    it( 'Method showReport SHOULD set correct conversion reports WHEN called', () => {
-        // given
-        underTest.conditions = new ConversionReportConditions();
-        spyOn( mockRouter, 'navigate' ).and.stub();
-        
+    it( 'Method showReport SHOULD set campaign summary reports WHEN called', () => {
         // when
         underTest.showReport();
 
         // then
-        expect( mockRouter.navigate ).toHaveBeenCalled();
+        expect( underTest.isDefaultResult ).toBeFalsy();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {

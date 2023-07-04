@@ -4,7 +4,7 @@ import { ItemGroup } from "../models";
 export class BasePaginationComponent<T> {
     data: T[];
     currentPageSize: number = tablePageSizes[0];
-    currentPage: number;
+    currentPage: number = 1;
     firstText: string = 'First';
     lastText: string = 'Last';
     showFrom: number = 0;

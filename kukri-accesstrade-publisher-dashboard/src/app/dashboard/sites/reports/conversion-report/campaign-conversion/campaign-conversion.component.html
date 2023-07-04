@@ -4,14 +4,14 @@
             <ngx-loading [show]="isLoading" ></ngx-loading>
         </div>
     </ng-container>
-    <div *ngIf="data" class="conversion-report panel background mb20 table-responsive">
-        <div class="panel-heading">
+    <div *ngIf="data" class="conversion-report panel background mb20 table-responsive" >
+        <div class="panel-heading" #tableReport>
             <a (click)="back()" class="back-btn mr-2">
                 <i class=" arrow fa fa-arrow-left"></i>
             </a>
             <span>Perfect Beauty - Solusi Produk Kecantikan Online Terlengkap di Indonesia</span>
         </div>
-        <div class="panel-body table-responsive">
+        <div class="panel-body table-responsive table-overflow">
             <table class="table">
                 <thead>
                     <tr>

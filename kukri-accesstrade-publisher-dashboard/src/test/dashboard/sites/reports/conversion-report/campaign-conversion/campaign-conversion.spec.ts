@@ -2,10 +2,10 @@ import {
     inject,
     TestBed
 } from "@angular/core/testing";
+import {  of } from "rxjs";
 import { MatDialog } from "@angular/material";
 import {
-    ActivatedRoute,
-    Router
+    ActivatedRoute
 } from "@angular/router";
 import {
     ConversionReport,
@@ -17,38 +17,20 @@ import { CampaignConversionComponent } from "src/app/dashboard/sites/reports/con
 
 class MockReportService {
 
-    getConversionReport() {
-    }
-
-    getConversionCampaignSummaryReport() {
-    }
-
-    getConversionSummary() {
+    getConversionReportDetails() {
     }
 
     getConversionProducts() {
     }
-
-    requestConversionReportForAsyncExport() {
-    }
 }
 
 class MockCountryService {
-    isPendingFormerchantPayment() { }
+    getZoneId() { }
 }
 
 class MockSiteService {
 
-    getCurrentSiteId() {
-    }
-}
-
-class MockRouter {
-    navigate(): void { };
-}
-
-class MockActivatedRoute {
-    navigate(): void { }
+    getCurrentSiteId(): number { return 0; };
 }
 
 class MockDialog {
@@ -59,38 +41,65 @@ describe('Test CampaignConversionComponent: ', () => {
     let mockReportService: MockReportService = new MockReportService();
     let mockCountryService: MockCountryService = new MockCountryService();
     let mockSiteService: MockSiteService = new MockSiteService();
-    let mockRouter = new MockRouter();
     let mockDialog = new MockDialog();
-    let mockActivateRoute = new MockActivatedRoute();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: SiteService, useValue: mockSiteService },
                 { provide: ReportService, useValue: mockReportService },
                 { provide: CountryService, useValue: mockCountryService },
-                { provide: ActivatedRoute, useValue: mockActivateRoute },
-                { provide: Router, useValue: mockRouter },
                 { provide: MatDialog, useValue: mockDialog },
             ]
         });
     });
 
-    beforeEach(inject([SiteService, ReportService, MatDialog, ActivatedRoute, Router],
+    beforeEach(inject([CountryService, ReportService, SiteService, MatDialog],
         (
-            siteService: SiteService,
+            countryService: CountryService,
             reportService: ReportService,
+            siteService: SiteService,
             dialog: MatDialog,
-            activatedRoute: ActivatedRoute,
-            router: Router
         ) => {
             underTest = new CampaignConversionComponent(
-                activatedRoute,
+                countryService,
                 reportService,
                 siteService,
-                dialog,
-                router);
+                dialog);
         }));
 
+    it('Method ngOnInit SHOULD set correct campaign conversion reports WHEN called', () => {
+        // given
+        spyOn(underTest, 'loadZoneId').and.stub();
+        spyOn(underTest, 'setPage').and.stub();
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(underTest.loadZoneId).toHaveBeenCalled();
+        expect(underTest.setPage).toHaveBeenCalled();
+    });
+
+    it('Method setCurrentPageData SHOULD set correct campaign conversion reports and call method setPagination WHEN get conversions report successfully', () => {
+        // given
+        const conversion1: ConversionReport = createConversion(123);
+        const conversion2: ConversionReport = createConversion(412);
+        const expected = [conversion1, conversion2];
+        const conversionCount: number = 2;
+
+        spyOn(mockReportService, 'getConversionReportDetails').and.returnValue(of(expected));
+        spyOn(underTest, 'setPagination').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.stub();
+
+        // when
+        underTest.setCurrentPageData();
+
+        // then
+        expect(underTest.data).toBe(expected);
+        expect(underTest.allItemsCount).toBe(conversionCount);
+        expect(underTest.isLoading).toBeFalsy();
+        expect(underTest.setPagination).toHaveBeenCalled();
+    });
 
         
     function createConversion(reward: number): ConversionReport {

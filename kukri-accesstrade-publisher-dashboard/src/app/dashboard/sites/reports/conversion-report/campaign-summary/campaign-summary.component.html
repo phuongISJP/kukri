@@ -4,15 +4,15 @@
             <ngx-loading [show]="isLoading" ></ngx-loading>
         </div>
     </ng-container>
-    <div *ngIf="!isLoading && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div *ngIf="!isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
     <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-    <div *ngIf="!isLoading && (currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
+    <div *ngIf="isDefaultResult || (!isLoading && currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
         <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
             <div class="download">
                 <button (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
             </div>
         </div>
-        <div class="panel-body table-responsive">
+        <div class="panel-body table-responsive table-overflow">
             <table class="table table-hover">
                 <thead>
                   <tr>
@@ -21,7 +21,7 @@
                         </mat-checkbox>
                     </th>
                     <th class="text-left">{{"Campaign Name" | translate}}</th>
-                    <th class="text-left">{{"Conversion" | translate}}</th>
+                    <th class="text-left">{{"Conversions" | translate}}</th>
                     <th class="text-right">{{"Reward" | translate}}</th>
                     <th class="text-right"></th>
                   </tr>

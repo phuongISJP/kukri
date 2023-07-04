@@ -1183,3 +1183,18 @@ p .pr5 {
 .back-btn:active {
     color: #EF6507!important;
 }
+
+.table-overflow{
+  overflow: auto;
+  max-height: 600px;
+}
+.table-overflow::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+  background-color: #DEDEDE;
+}
+
+.table-overflow::-webkit-scrollbar-thumb {
+  border-radius: 5px;
+  background-color: #EF6507;
+}

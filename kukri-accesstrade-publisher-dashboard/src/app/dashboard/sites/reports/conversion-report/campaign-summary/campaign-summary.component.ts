@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
+import { Component, Input, OnInit, Output, EventEmitter, OnChanges } from '@angular/core';
 import {
   CampaignSummary,
   ConversionReportConditions,
   ConversionReportDetails,
   CountryService,
+  ItemGroup,
   LocalizationService,
   ReportService, SiteService,
   apiParamValueSeparator,
@@ -17,10 +17,12 @@ import { BasePaginationComponent } from 'src/app/shared/components/base-paginati
 @Component({
   selector: 'app-campaign-summary',
   templateUrl: './campaign-summary.component.html',
-  styleUrls: ['./campaign-summary.component.scss']
+  styleUrls: ['./campaign-summary.component.scss'],
+
 })
-export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit {
-  conditions: ConversionReportConditions = new ConversionReportConditions();
+export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit, OnChanges {
+  @Input() conditions: ConversionReportConditions;
+  @Input() isDefaultResult: boolean;
   currentPageData: CampaignSummary[];
   totalReward: number = 0;
   totalConversionsCount: number = 0;
@@ -28,29 +30,24 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   isLoading: boolean;
   isFailed: boolean;
   zoneId: string;
+  @Output() onDetails = new EventEmitter<any>();
   constructor(private reportService: ReportService,
     private siteService: SiteService,
     private countryService: CountryService,
-    private localizationService: LocalizationService,
-    private route: ActivatedRoute,
-    private router: Router) {
+    private localizationService: LocalizationService) {
     super();
   }
 
   ngOnInit() {
-    this.route.queryParams.subscribe(params => {
-      this.conditions.fromDate = params['fromDate'];
-      this.conditions.toDate = params['toDate'];
-      this.conditions.selectedConversionStatus = params['status'];
-      this.conditions.selectedCampaignIds = params['campaignIds'];
-      this.conditions.selectedPeriodBase = params['periodBase'];
-      this.conditions.selectedCampaignNames = params['campaignNames'];
-      this.conditions.invoiceNumber = params['invoiceNumber'];
-      this.currentPage =  params['page'];
-      this.currentPageSize =  params['limit'];
+  }
+
+  ngOnChanges() {
+    if(!this.isDefaultResult){
       this.loadZoneId();
       this.setPage(this.currentPage);
-    });
+      this.isDefaultResult = false;
+
+    }
   }
 
   setCurrentPageData() {
@@ -93,6 +90,12 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
       });
   }
 
+  onPageSizeChanged(selectedPageSize: ItemGroup) {
+    this.selectedPageSize = selectedPageSize;
+    let pageSize = this.selectedPageSize.value as number;
+    this.setTablePageSize(pageSize);
+  }
+
   loadZoneId() {
     this.countryService.getZoneId().subscribe(
       (zoneId: string) => {
@@ -104,19 +107,6 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   redirectTo(campaignId: number, customerType: string) {
-    this.router.navigate([`dashboard/sites/reports/conversion/campaign/${campaignId}`], {
-      queryParams: {
-        status: this.conditions.selectedConversionStatus,
-        fromDate: this.conditions.fromDate,
-        toDate: this.conditions.toDate,
-        campaignIds: this.conditions.selectedCampaignIds,
-        campaignNames: this.conditions.selectedCampaignNames,
-        periodBase: this.conditions.selectedPeriodBase,
-        invoiceNumber: this.conditions.invoiceNumber,
-        customerType: customerType,
-        page: this.currentPage,
-        limit:this.currentPageSize
-      }, replaceUrl: true
-    });
+    this.onDetails.emit({ campaignId, customerType });
   }
 }
