@@ -690,6 +690,11 @@ form.form-horizontal {
     cursor: pointer;
 }
 
+.form-control[name='monthRangePicker'][readonly] {
+    background: none;
+    cursor: pointer;
+}
+
 .form-control[name='refereeRegistrationDateRangePicker'][readonly] {
     background: none;
     cursor: pointer;
