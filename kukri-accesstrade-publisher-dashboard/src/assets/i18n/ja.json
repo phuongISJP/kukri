@@ -965,5 +965,11 @@
   "anchorText": "アンカーテキスト",
   "trackingTemplate": "トラッキングテンプレート",
   "finalUrl": "最終ページURL",
-  "subIds": "サブID"
+  "subIds": "サブID",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "サブIDはリンクURL上で隠れていても通常通り機能します。",
+  "Show Sub ID" : "サブIDを表示",
+  "Hide Sub ID" : "サブIDを隠す",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

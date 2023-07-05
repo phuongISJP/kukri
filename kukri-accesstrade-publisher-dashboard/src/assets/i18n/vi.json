@@ -967,5 +967,11 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "URL mẫu",
   "finalUrl": "URL sau khi hoàn thiện",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub ID vẫn hoạt động ngay cả khi bị ẩn trong link affiliate",
+  "Show Sub ID" : "Hiện Sub ID",
+  "Hide Sub ID" : "Ẩn Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

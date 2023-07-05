@@ -18,9 +18,10 @@ export class SubId {
 
 export class SubIdGroup {
     public baseTrackingUrl: string = '';
-    public subIds: SubId[] = []; 
+    public subIds: SubId[] = [];
 
-    constructor() { }
+    constructor() {
+    }
 }
 
 export class PostbackSubId {
