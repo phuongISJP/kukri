@@ -5,6 +5,7 @@ import { BaseModule } from '../../../../shared/modules';
 
 import { UpdateSubIdsComponent } from './update-sub-ids.component';
 import { MatInputModule } from "@angular/material/input";
+import { DirectivesModule } from "../../../../shared/modules/directives.module";
 
 @NgModule( {
     imports: [
@@ -12,7 +13,8 @@ import { MatInputModule } from "@angular/material/input";
         FormsModule,
         CustomFormsModule,
         ReactiveFormsModule,
-        MatInputModule
+        MatInputModule,
+        DirectivesModule
     ],
     declarations: [UpdateSubIdsComponent],
     exports: [UpdateSubIdsComponent]

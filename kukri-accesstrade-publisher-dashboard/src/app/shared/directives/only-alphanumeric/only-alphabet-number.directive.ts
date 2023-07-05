@@ -2,7 +2,7 @@ import { Directive } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, Validator, ValidatorFn } from '@angular/forms';
 
 @Directive( {
-    selector: '[customValidate]',
+    selector: '[appOnlyAlphabetNumber]',
     providers: [
         {
             provide: NG_VALIDATORS,
@@ -22,7 +22,7 @@ export class OnlyAlphabetNumberDirective implements Validator {
             const value = control.value;
             const allowedCharacters = /^[a-zA-Z0-9]*$/;
             const isAllowed = allowedCharacters.test( value );
-            return isAllowed ? null : { customValidate: true };
+            return isAllowed ? null : { onlyAlphabetNumber: true };
         };
     }
 }

@@ -1,9 +1,9 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { optionalSubIds, SiteService, siteSubIdLimit, SubId, SubIdGroup } from '../../../../shared';
+import { optionalSubIds, SiteService, SubId, SubIdGroup } from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
-import { AbstractControl, FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
-import { validate } from "codelyzer/walkerFactory/walkerFn";
+import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
+import { removeError, setControlError } from 'src/app/shared/assets/scripts/customized/custom-validate';
 
 @Component( {
     templateUrl: 'update-sub-ids.component.html',
@@ -11,24 +11,27 @@ import { validate } from "codelyzer/walkerFactory/walkerFn";
 } )
 
 export class UpdateSubIdsComponent {
-    constructor( private route: ActivatedRoute, private router: Router, private siteService: SiteService, private translate: TranslateService, private fb: FormBuilder ) {
+    constructor(
+        private siteService: SiteService,
+        private translate: TranslateService,
+        private router: Router,
+        private route: ActivatedRoute,
+        private fb: FormBuilder ) {
     }
 
     siteId: number;
     subIdGroup: SubIdGroup = new SubIdGroup();
-    tempSubIds: SubId[];
+    tempSubIds: SubId[] = [];
     isLoading: boolean = false;
     isFailed: boolean = false;
-    hasInvalidSubId: boolean = false;
     optionalSubIdsList: SubId[] = optionalSubIds;
     customSubIdsList: SubId[] = [];
     editTrackingUrlForm: FormGroup;
     currentParams: string;
     isDuplicateWhenAddNew = false;
     isDuplicateWhenEdit = false;
-    currentEditItemIndex: number;
     protected JSON = JSON;
-    protected subIdPattern = /^[a-zA-Z0-9_]*$/;
+
     ngOnInit() {
         this.initForm();
         this.isLoading = true;
@@ -49,16 +52,15 @@ export class UpdateSubIdsComponent {
                         if ( this.customSubIdsList.length > 0 ) {
                             this.customSubIdsList.forEach( ( subId: SubId ) => {
                                 this.customSubIdsFormArray.push( this.fb.group( {
-                                    label: [subId.name],
-                                    value: [subId.value, [Validators.required, Validators.pattern( this.subIdPattern )]],
-                                    name: [subId.name, Validators.required],
+                                    label: new FormControl( subId.name ),
+                                    value: new FormControl( subId.value, [Validators.required] ),
+                                    name: new FormControl( subId.name, [Validators.required] ),
                                 } ) );
                             } );
                         }
                         this.tempSubIds = this.customSubIdsList;
                     }
                     this.subIdGroup.baseTrackingUrl = subIdGroup.baseTrackingUrl;
-                    this.validateSubIds();
                     this.isLoading = false;
                 },
                 error => {
@@ -67,21 +69,9 @@ export class UpdateSubIdsComponent {
                 }
             );
         } );
-        this.editTrackingUrlForm.valueChanges.subscribe( ( value ) => {
-            this.optionalSubIdsList = value.optionalSubIds.filter( ( subId: SubId ) => subId.value );
-            this.customSubIdsList = value.customSubIds.map( ( subId: SubId ) => new SubId(subId.label, subId.value, subId.name) );
-            this.prepareTrackingParams( this.optionalSubIdsList, this.customSubIdsList );
-        } );
-        this.customSubIdsFormArray.valueChanges.subscribe((value) => this.nextStepValidates(value));
-        this.subIdNameControl.valueChanges.subscribe( ( value ) => {
-            this.isDuplicateWhenAddNew = this.customSubIdsList.some( ( subId: SubId ) => subId.name === value )
-                || optionalSubIds.some( ( subId: SubId ) => subId.name === value );
-            if (this.isDuplicateWhenAddNew) {
-                this.subIdNameControl.setErrors( { duplicate: true } );
-            } else {
-                this.subIdNameControl.setErrors( null );
-            }
-        } );
+        this.editTrackingUrlForm.valueChanges.subscribe( ( value ) => this.processUpdateFormValue( value ));
+        this.customSubIdsFormArray.valueChanges.subscribe( ( value ) => this.handleCustomSubIdsFormArray( value ) );
+        this.subIdNameControl.valueChanges.subscribe( ( value ) => this.handleSubIdNameControl( value ) );
     }
 
     get optionalSubIdsFormArray() {
@@ -104,8 +94,8 @@ export class UpdateSubIdsComponent {
         this.editTrackingUrlForm = this.fb.group( {
             optionalSubIds: this.fb.array( [] ),
             customSubIds: this.fb.array( [] ),
-            subIdName: this.fb.control( '' ),
-            subIdValue: this.fb.control( '' )
+            subIdName: this.fb.control( '', [] ),
+            subIdValue: this.fb.control( '', [] )
         } );
         this.optionalSubIdsList.forEach( ( subId: SubId ) => {
             this.optionalSubIdsFormArray.push( this.fb.group( {
@@ -139,18 +129,6 @@ export class UpdateSubIdsComponent {
         }
     }
 
-    validateSubIds(): void {
-        for ( let i = 0; i < siteSubIdLimit; i++ ) {
-            if ( this.subIdGroup.subIds[i] && (!this.subIdGroup.subIds[i].name && this.subIdGroup.subIds[i].value
-                || this.subIdGroup.subIds[i].name && !this.subIdGroup.subIds[i].value) ) {
-                this.hasInvalidSubId = true;
-
-                return;
-            }
-        }
-        this.hasInvalidSubId = false;
-    }
-
     addCustomSubId() {
         if ( this.subIdNameControl.value && this.subIdValueControl.value && !this.isDuplicateWhenAddNew ) {
             const data = {
@@ -158,8 +136,12 @@ export class UpdateSubIdsComponent {
                 value: this.subIdValueControl.value,
                 name: this.subIdNameControl.value
             };
-            this.customSubIdsFormArray.push( this.fb.group( new SubId( data.label, data.value, data.name ) ) );
-            this.tempSubIds.push( new SubId( data.label, data.value, data.name ) );
+            this.customSubIdsFormArray.insert( 0, this.fb.group( {
+                label: new FormControl( data.label ),
+                value: new FormControl( data.value, [Validators.required] ),
+                name: new FormControl( data.name, [Validators.required] ),
+            } ) );
+            this.tempSubIds.unshift( new SubId( data.label, data.value, data.name ) );
         }
         this.subIdNameControl.reset();
         this.subIdValueControl.reset();
@@ -180,32 +162,50 @@ export class UpdateSubIdsComponent {
         } ).join( '&' );
     }
 
-    nextStepValidates( value ) {
-        const duplicateItems = value.filter((item: SubId, index: number) => {
-            const isDuplicate = value.findIndex((subId: SubId) => subId.name && subId.name === item.name) !== index;
-            const isDuplicateWithOptionalSubIds = optionalSubIds.some((subId: SubId) => subId.name === item.name);
+    processUpdateFormValue( value: any ) {
+        this.optionalSubIdsList = value.optionalSubIds.filter( ( subId: SubId ) => subId.value );
+        this.customSubIdsList = value.customSubIds.map( ( subId: SubId ) => new SubId( subId.label, subId.value, subId.name ) );
+        this.prepareTrackingParams( this.optionalSubIdsList, this.customSubIdsList );
+    }
+
+    handleSubIdNameControl( value: any ) {
+        this.isDuplicateWhenAddNew = this.customSubIdsList.some( ( subId: SubId ) => subId.name === value )
+            || optionalSubIds.some( ( subId: SubId ) => subId.name === value );
+        if ( this.isDuplicateWhenAddNew ) {
+            setControlError( this.subIdNameControl, 'duplicate' );
+        } else {
+            removeError( this.subIdNameControl, 'duplicate' );
+        }
+    }
+    handleCustomSubIdsFormArray( value ) {
+        const duplicateItems = value.filter( ( item: SubId, index: number ) => {
+            const isDuplicate = value.findIndex( ( subId: SubId ) => subId.name && subId.name === item.name ) !== index;
+            const isDuplicateWithOptionalSubIds = optionalSubIds.some( ( subId: SubId ) => subId.name === item.name );
             return isDuplicate || isDuplicateWithOptionalSubIds;
-        });
+        } );
 
         this.isDuplicateWhenEdit = duplicateItems.length > 0;
 
-        if (this.isDuplicateWhenEdit) {
-            this.customSubIdsFormArray.controls.forEach((control) => {
-                const nameControl = control.get('name');
-                const isDuplicate = duplicateItems.some((item: SubId) => item.name && item.name === nameControl.value);
-                if (isDuplicate) {
-                    nameControl.setErrors({ duplicate: true });
+        if ( this.isDuplicateWhenEdit ) {
+            this.customSubIdsFormArray.controls.forEach( ( control ) => {
+                const nameControl = control.get( 'name' );
+                const isDuplicate = duplicateItems.some( ( item: SubId ) => item.name && item.name === nameControl.value );
+                if ( isDuplicate ) {
+                    setControlError( nameControl, 'duplicate' );
                 }
-            });
+            } );
         } else {
-            this.customSubIdsFormArray.controls.forEach((control) => {
-                control.get('name').setErrors(null);
-            });
+            this.customSubIdsFormArray.controls.forEach( ( control ) => {
+                removeError( control.get( 'name' ), 'duplicate' );
+            } );
         }
     }
+
     isValueChange( i: number ) {
-        return this.customSubIdsFormArray.at( i ).value.name !== this.tempSubIds[i].name
-            ||  this.customSubIdsFormArray.at( i ).value.value !== this.tempSubIds[i].value;
+        if ( i > 0 ) {
+            return this.customSubIdsFormArray.at( i ).value.name !== this.tempSubIds[i].name
+                || this.customSubIdsFormArray.at( i ).value.value !== this.tempSubIds[i].value;
+        }
     }
 
     updateCustomSubId( i: number ) {

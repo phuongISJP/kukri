@@ -31,11 +31,25 @@
                 <div class="row optional-sub-ids">
                     <div class="form-group col-md-8 col-xs-12">
                         <label class="row ml10 mb15 text-left control-label">{{"Customize" | translate}}</label>
+                        <div class="d-flex ml10 gap10 mb10 align-items-center">
+                            <input appOnlyAlphabetNumber formControlName="subIdName" class="form-control col-md-2"
+                                   placeholder="name"/>
+                            <input formControlName="subIdValue" class="form-control col-md-2" placeholder="value"/>
+                            <i [ngClass]="{
+                            disabled: subIdNameControl.invalid || subIdValueControl.invalid || !subIdNameControl.value || !subIdValueControl.value
+                            }" class="action-icon ion ion-plus col-md-1 cursor-pointer"
+                               (click)="addCustomSubId()"></i>
+                        </div>
+                        <mat-error class="ml10"
+                                   *ngIf="isDuplicateWhenAddNew">{{"Parameter already exists" | translate}}</mat-error>
+                        <mat-error class="ml10"
+                                   *ngIf="editTrackingUrlForm.controls['subIdName'].hasError('onlyAlphabetNumber')">{{"Parameter name not valid" | translate}}</mat-error>
                         <div formArrayName="customSubIds"
                              *ngFor="let subId of customSubIdsFormArray.controls, let i = index">
                             <div class="d-flex gap10 mb10 align-items-center ml10" [formGroupName]="i">
-                                <input placeholder="name" class="form-control col-md-2" formControlName="name"/>
-                                <input placeholder="value" class="form-control col-md-2" formControlName="value" />
+                                <input appOnlyAlphabetNumber placeholder="name" class="form-control col-md-2"
+                                       formControlName="name"/>
+                                <input placeholder="value" class="form-control col-md-2" formControlName="value"/>
                                 <ng-container *ngIf="isValueChange(i)">
                                     <i class="action-icon ion ion-checkmark col-md-1 cursor-pointer fadeInRight"
                                        [ngClass]="{
@@ -48,19 +62,16 @@
                                 <i class="action-icon ion ion-trash-a col-md-1 cursor-pointer"
                                    (click)="removeCustomSubId(i)"></i>
                             </div>
-                            <mat-error class="ml10" *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('duplicate')">{{"Parameter already exists" | translate}}</mat-error>
-                            <mat-error class="ml10" *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('required')">{{"Parameter name is required" | translate}}<br></mat-error>
-                            <mat-error class="ml10" *ngIf="customSubIdsFormArray.controls[i].get('value').hasError('required')">{{"Parameter value is required" | translate}}</mat-error>
+                            <mat-error class="ml10"
+                                       *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('onlyAlphabetNumber')">{{"Parameter name not valid" | translate}}</mat-error>
+                            <mat-error class="ml10"
+                                       *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('duplicate')">{{"Parameter already exists" | translate}}</mat-error>
+                            <mat-error class="ml10"
+                                       *ngIf="customSubIdsFormArray.controls[i].get('name').hasError('required')">{{"Parameter name is required" | translate}}
+                                <br></mat-error>
+                            <mat-error class="ml10"
+                                       *ngIf="customSubIdsFormArray.controls[i].get('value').hasError('required')">{{"Parameter value is required" | translate}}</mat-error>
                         </div>
-                        <div class="d-flex ml10 gap10 mb10 align-items-center">
-                            <input formControlName="subIdName" class="form-control col-md-2" placeholder="name"/>
-                            <input formControlName="subIdValue" class="form-control col-md-2" placeholder="value"/>
-                            <i [ngClass]="{
-                            disabled: !subIdNameControl.value || !subIdValueControl.value || isDuplicateWhenAddNew
-                            }" class="action-icon ion ion-plus col-md-1 cursor-pointer"
-                               (click)="addCustomSubId()"></i>
-                        </div>
-                            <mat-error class="ml10" *ngIf="isDuplicateWhenAddNew">{{"Parameter already exists" | translate}}</mat-error>
                     </div>
                 </div>
                 <div *ngIf="isFailed"
@@ -70,7 +81,7 @@
                         <button type="button" class="btn btn-danger"
                                 [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]">{{"Cancel" | translate}}</button>
                         <button type="submit" class="btn btn-success ml5"
-                                [disabled]="customSubIdsFormArray.invalid">{{"Update" | translate}}</button>
+                                [disabled]="editTrackingUrlForm.invalid">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>
