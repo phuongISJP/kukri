@@ -1,9 +1,9 @@
 import { inject, TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { SiteService, SubId, SubIdGroup } from '../../../../../app';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { TranslateService } from "@ngx-translate/core";
-import { FormBuilder, FormControl, FormGroup } from "@angular/forms";
+import { FormBuilder } from "@angular/forms";
 import {
     UpdateSubIdsComponent
 } from '../../../../../app/dashboard/account-settings/sites/update-sub-ids/update-sub-ids.component';
