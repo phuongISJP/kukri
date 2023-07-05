@@ -46,7 +46,6 @@ export class DetailsTabComponent {
     subCategories = [];
 
     isLoading: boolean = false;
-    isFailed: boolean = false;
     isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
@@ -66,7 +65,7 @@ export class DetailsTabComponent {
         private translate: TranslateService) { }
 
     ngOnInit() {
-        this.isLoading = true;
+        this.isLoading = true
         this.setValues();
         this.updateOnLanguageChange();
     }
@@ -117,6 +116,7 @@ export class DetailsTabComponent {
         this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
+                this.isLoading = false;
             }
         );
     }
