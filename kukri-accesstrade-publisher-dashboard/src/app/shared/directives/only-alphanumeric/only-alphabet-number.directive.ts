@@ -1,5 +1,6 @@
 import { Directive } from '@angular/core';
 import { AbstractControl, NG_VALIDATORS, Validator, ValidatorFn } from '@angular/forms';
+import { ADDITIONAL_SUB_ID } from '../../constants';
 
 @Directive( {
     selector: '[appOnlyAlphabetNumber]',
@@ -20,8 +21,7 @@ export class OnlyAlphabetNumberDirective implements Validator {
     customValidator(): ValidatorFn {
         return ( control: AbstractControl ): { [key: string]: any } | null => {
             const value = control.value;
-            const allowedCharacters = /^[a-zA-Z0-9]*$/;
-            const isAllowed = allowedCharacters.test( value );
+            const isAllowed = ADDITIONAL_SUB_ID.CUSTOM_SUB_ID_REGEX.test( value );
             return isAllowed ? null : { onlyAlphabetNumber: true };
         };
     }

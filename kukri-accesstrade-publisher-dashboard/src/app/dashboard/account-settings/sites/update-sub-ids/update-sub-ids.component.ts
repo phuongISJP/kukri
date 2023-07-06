@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { optionalSubIds, SiteService, SubId, SubIdGroup } from '../../../../shared';
+import { ADDITIONAL_SUB_ID, optionalSubIds, SiteService, SubId, SubIdGroup } from '../../../../shared';
 import { TranslateService } from '@ngx-translate/core';
-import { AbstractControl, FormArray, FormBuilder, FormControl, FormGroup, Validators } from "@angular/forms";
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { removeError, setControlError } from 'src/app/shared/assets/scripts/customized/custom-validate';
+import CHARACTER_ERROR_MESSAGE = ADDITIONAL_SUB_ID.CHARACTER_ERROR_MESSAGE;
 
 @Component( {
     templateUrl: 'update-sub-ids.component.html',
@@ -19,6 +20,22 @@ export class UpdateSubIdsComponent {
         private fb: FormBuilder ) {
     }
 
+    get optionalSubIdsFormArray() {
+        return this.editTrackingUrlForm.get( 'optionalSubIds' ) as FormArray;
+    }
+
+    get customSubIdsFormArray() {
+        return this.editTrackingUrlForm.get( 'customSubIds' ) as FormArray;
+    }
+
+    get subIdNameControl() {
+        return this.editTrackingUrlForm.get( 'subIdName' );
+    }
+
+    get subIdValueControl() {
+        return this.editTrackingUrlForm.get( 'subIdValue' );
+    }
+
     siteId: number;
     subIdGroup: SubIdGroup = new SubIdGroup();
     tempSubIds: SubId[] = [];
@@ -31,6 +48,7 @@ export class UpdateSubIdsComponent {
     isDuplicateWhenAddNew = false;
     isDuplicateWhenEdit = false;
     protected JSON = JSON;
+    protected readonly CHARACTER_ERROR_MESSAGE = CHARACTER_ERROR_MESSAGE;
 
     ngOnInit() {
         this.initForm();
@@ -72,22 +90,6 @@ export class UpdateSubIdsComponent {
         this.editTrackingUrlForm.valueChanges.subscribe( ( value ) => this.processUpdateFormValue( value ));
         this.customSubIdsFormArray.valueChanges.subscribe( ( value ) => this.handleCustomSubIdsFormArray( value ) );
         this.subIdNameControl.valueChanges.subscribe( ( value ) => this.handleSubIdNameControl( value ) );
-    }
-
-    get optionalSubIdsFormArray() {
-        return this.editTrackingUrlForm.get( 'optionalSubIds' ) as FormArray;
-    }
-
-    get customSubIdsFormArray() {
-        return this.editTrackingUrlForm.get( 'customSubIds' ) as FormArray;
-    }
-
-    get subIdNameControl() {
-        return this.editTrackingUrlForm.get( 'subIdName' );
-    }
-
-    get subIdValueControl() {
-        return this.editTrackingUrlForm.get( 'subIdValue' );
     }
 
     initForm() {
@@ -202,7 +204,7 @@ export class UpdateSubIdsComponent {
     }
 
     isValueChange( i: number ) {
-        if ( i > 0 ) {
+        if ( i > -1 ) {
             return this.customSubIdsFormArray.at( i ).value.name !== this.tempSubIds[i].name
                 || this.customSubIdsFormArray.at( i ).value.value !== this.tempSubIds[i].value;
         }
