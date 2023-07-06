@@ -91,6 +91,10 @@ class MockReportService {
 
     requestConversionReportForAsyncExport() {
     }
+
+    triggerCampaignSummaryPage(): void {
+        return;
+    }
 }
 
 class MockLocalizationService {
@@ -253,11 +257,15 @@ describe( 'Test ConversionReportComponent: ', () => {
     } );
     
     it( 'Method showReport SHOULD set campaign summary reports WHEN called', () => {
+        // given
+        spyOn(mockReportService, 'triggerCampaignSummaryPage').and.stub();
+
         // when
         underTest.showReport();
 
         // then
         expect( underTest.isDefaultResult ).toBeFalsy();
+        expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {

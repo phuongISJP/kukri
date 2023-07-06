@@ -1198,3 +1198,10 @@ p .pr5 {
   border-radius: 5px;
   background-color: #EF6507;
 }
+
+.sticky-th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+}

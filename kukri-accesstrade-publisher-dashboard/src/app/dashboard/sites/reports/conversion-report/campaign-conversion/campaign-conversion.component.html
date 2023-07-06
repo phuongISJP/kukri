@@ -16,17 +16,17 @@
                 <ngx-loading [show]="isLoading" ></ngx-loading>
             </div>
         </ng-container>
-        <div  *ngIf="!isLoading" class="panel-body table-responsive table-overflow">
+        <div  *ngIf="!isLoading" class="panel-body table-responsive table-overflow pt0">
             <table class="table">
                 <thead>
                     <tr>
-                        <th class="text-left">{{"Transaction ID" | translate}}</th>
-                        <th class="text-left">{{"Customer Type" | translate}}</th>
-                        <th class="text-left">{{"Click Time" | translate}}</th>
-                        <th class="text-left">{{"Conversion Time" | translate}}</th>
-                        <th class="text-left">{{"Validated Time" | translate}}</th>
-                        <th class="text-right">{{"Reward" | translate}}</th>
-                        <th class="text-left">{{"Status" | translate}}</th>
+                        <th class="text-left sticky-th">{{"Transaction ID" | translate}}</th>
+                        <th class="text-left sticky-th">{{"Customer Type" | translate}}</th>
+                        <th class="text-left sticky-th">{{"Click Time" | translate}}</th>
+                        <th class="text-left sticky-th">{{"Conversion Time" | translate}}</th>
+                        <th class="text-left sticky-th">{{"Validated Time" | translate}}</th>
+                        <th class="text-right sticky-th">{{"Reward" | translate}}</th>
+                        <th class="text-left sticky-th">{{"Status" | translate}}</th>
                     </tr>
                 </thead>
                 <ng-container>

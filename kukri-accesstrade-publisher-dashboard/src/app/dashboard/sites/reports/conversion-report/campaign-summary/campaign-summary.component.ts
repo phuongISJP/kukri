@@ -38,7 +38,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   ngOnInit() {
-    this.reportService.triggerCampaignSummary$.subscribe(isTrigger => {
+    this.reportService.onTriggerCampaignSummary().subscribe(isTrigger => {
       if(isTrigger){
         this.currentPageData = [];
         this.loadZoneId();

@@ -151,8 +151,9 @@ td[colspan="8"] {
 
 .switch-table .campaign-conversion.panel-show{
     position: absolute;
-    left: 0;
     width: 100%;
+    left: 0;
+    top: 0;
 }
 .switch-table .campaign-summary.panel-hidden{
     left: 100%;

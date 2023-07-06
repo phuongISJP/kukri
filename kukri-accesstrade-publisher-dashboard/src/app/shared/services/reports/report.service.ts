@@ -595,4 +595,12 @@ export class ReportService {
             return '%' + c.charCodeAt(0).toString(16);
         });
     }
+
+    public triggerCampaignSummaryPage() {
+        this.triggerCampaignSummary.next(true);
+    }
+
+    public onTriggerCampaignSummary() {
+        return this.triggerCampaignSummary.asObservable();
+    }
 }

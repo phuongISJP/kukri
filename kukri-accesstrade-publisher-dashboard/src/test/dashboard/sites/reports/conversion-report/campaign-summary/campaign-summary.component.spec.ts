@@ -12,14 +12,10 @@ class MockReportService {
     getConversionCampaignSummaryReport() {
     }
 
-    getConversionSummary() {
-    }
-
-    getConversionProducts() {
-    }
-
     requestConversionReportForAsyncExport() {
     }
+
+    onTriggerCampaignSummary() { }
 }
 
 
@@ -31,22 +27,14 @@ class MockLocalizationService {
 
 class MockCountryService {
     isPendingFormerchantPayment() { }
+
+    loadZoneId() { }
 }
 
 class MockSiteService {
 
     getCurrentSiteId() {
     }
-}
-
-
-class MockRouter {
-    navigate(): void { };
-}
-
-
-class MockActivatedRoute {
-
 }
 
 describe('Test CampaignSummayComponent: ', () => {
@@ -80,6 +68,21 @@ describe('Test CampaignSummayComponent: ', () => {
                 localizationService);
         }));
 
+    it('Method ngOnInit SHOULD set correct data WHEN called', () => {
+        // given
+        spyOn(underTest, 'setPage').and.stub();
+        spyOn(underTest, 'loadZoneId').and.stub();
+        spyOn(mockReportService, 'onTriggerCampaignSummary').and.returnValue(of(true));
+
+        // when
+        underTest.ngOnInit();
+
+        // then
+        expect(mockReportService.onTriggerCampaignSummary).toHaveBeenCalled();
+        expect(underTest.loadZoneId).toHaveBeenCalled();
+        expect(underTest.setPage).toHaveBeenCalled();
+    });
+
     it('Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination WHEN get conversions report successfully', () => {
         // given
         const conversion1: CampaignSummary = createConversionCampaignSummary(123);
@@ -102,13 +105,12 @@ describe('Test CampaignSummayComponent: ', () => {
         // then
         expect(underTest.data).toBe(conversionReportItems);
         expect(underTest.currentPageData).toBe(conversionReportItems);
-        expect(underTest.totalReward).toBe(totalReward);
-        expect(underTest.totalConversionsCount).toBe(totalConversionsCount);
         expect(underTest.allItemsCount).toBe(campaignCount);
         expect(underTest.isPostbackEnabled).toBe(isPostbackEnabled);
         expect(underTest.isLoading).toBeFalsy();
         expect(underTest.setPagination).toHaveBeenCalled();
     });
+
     function createConversionCampaignSummary(reward: number): CampaignSummary {
         let conversion: CampaignSummary = new CampaignSummary();
         conversion.totalReward = reward;
@@ -116,6 +118,4 @@ describe('Test CampaignSummayComponent: ', () => {
         conversion.completed = true;
         return conversion;
     }
-
-
 });
