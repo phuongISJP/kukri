@@ -61,6 +61,7 @@
     <input type="text" class="form-control" name="name" [(ngModel)]="newCustomCreative.name" #creativeNameValidation="ngModel" required>
     <p *ngIf="creativeNameValidation.errors?.required"></p>
     <div [hidden]="!showOptions">
+      <p class="col-md-12 col-xs-12 advanced-tilte text-uppercase">{{"Advanced" | translate}}</p>
       <div [hidden]="!isCustomCreativeAvailable && !isMultipleCustomCreative">
         <label class="col-md-12 col-xs-12 custom-creative-label">{{"Image URL" | translate}}<label
             *ngIf="acceptedUrls && acceptedUrls.imageUrls?.length > 0" class="dash">-</label><a
