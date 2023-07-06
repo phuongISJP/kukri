@@ -284,7 +284,9 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     }
 
     get conversionStatus() {
-        return this.rankSettingDetail.status ? statuses.ACTIVE_LABEL : statuses.DEACTIVE_LABEL;
+        const conversionStatuses = this.rankSettingDetail.conversionStatuses.map(
+            status => status.charAt(0) + status.slice(1).toLowerCase());
+        return conversionStatuses.join(', ');
     }
 
     get calculationType() {

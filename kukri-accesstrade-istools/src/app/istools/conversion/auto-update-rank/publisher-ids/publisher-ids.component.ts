@@ -62,7 +62,7 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
         protected autoUpdateRankService: AutoUpdateRankService,
         private router: Router,
         private activatedRoute: ActivatedRoute,
-        private cdr: ChangeDetectorRef
+        public cdr: ChangeDetectorRef
     ) {
         super(
             campaignService,
@@ -82,6 +82,7 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
         this.currentPath = this.router.url;
         this.getRankSettingDetail();
     }
+
     init() {
         if (this.currentPath.includes(TARGET_PUBLISHER_IDS_PATH) && this.rankSettingDetail.targetPublisherIds) {
             this.publisherIdsText = this.localizationService.localize(TARGET_PUBLISHER_IDS);
@@ -109,7 +110,6 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
             if (this.conditions.toItem > this.totalItems) {
                 this.conditions.toItem = this.totalItems;
             }
-            console.log(JSON.stringify(this.itemIds))
             this.currentPageData = this.itemIds.slice(0, this.pageSize);
             this.chunkData(this.itemIds.slice(0, this.pageSize)).subscribe((data) => {
                 this.idsData.push(data);
@@ -145,7 +145,6 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
     }
     getRankSettingDetail() {
         this.isLoading = true;
-        console.log(this.activatedRoute.snapshot.params);
         const id = this.activatedRoute.snapshot.params.campaignId;
         this.autoUpdateRankService.getConversionRankSettingDetails(id).subscribe(
             (responseData: AutoUpdateConversionRankSettingDetails) => {

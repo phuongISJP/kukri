@@ -57,7 +57,7 @@ export class AutoUpdateConversionRank {
         public targetPublisherIds?: number[],
         public excludePublisherIds?: number[],
         public resultIds?: number[],
-        public status?: number[]
+        public status?: number
     ) {
     }
 }

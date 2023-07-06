@@ -10,14 +10,14 @@ import {
     MonthlyClosureService,
     PermissionService,
     StaffAccountService
-} from "../../../../../app";
-import {inject, TestBed} from "@angular/core/testing";
-import {Observable, of} from "rxjs";
-import {FormBuilder} from "@angular/forms";
-import {MatDialogRef} from "@angular/material/dialog";
+} from '../../../../../app';
+import {inject, TestBed} from '@angular/core/testing';
+import {Observable, of} from 'rxjs';
+import {FormBuilder, FormGroup} from '@angular/forms';
+import {MatDialogRef} from '@angular/material/dialog';
 import {
     CreateNewSettingComponent
-} from "../../../../../app/istools/conversion/auto-update-rank/create-new-setting/create-new-setting.component";
+} from '../../../../../app/istools/conversion/auto-update-rank/create-new-setting/create-new-setting.component';
 
 class MockCampaignService {
     getCampaigns(keyword: string, countryCode: string): Item[] {
@@ -109,8 +109,8 @@ describe('CreateNewSettingComponent Test', () => {
         });
     });
 
-    beforeEach(inject([CampaignService, CountryService, MomentService,
-            MonthlyClosureService, PermissionService, AutoUpdateRankService, LocalizationService, StaffAccountService, DateRangePickerService],
+    beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService, PermissionService,
+            AutoUpdateRankService, LocalizationService, StaffAccountService, DateRangePickerService],
         (
             campaignService: CampaignService,
             countryService: CountryService,
@@ -137,5 +137,66 @@ describe('CreateNewSettingComponent Test', () => {
                 autoUpdateRankService,
                 dialogRef
             );
+            underTest.createForm = new FormGroup({});
         }));
+    it('Method handleCreate SHOULD call api to crate rank settings and show the success popup when not occurred error', () => {
+        // given
+        const zoneId = 'Asia/Jakarta';
+        spyOn(underTest.createForm, 'markAllAsTouched').and.stub();
+        spyOn(underTest, 'preparePayload').and.stub();
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+        spyOn(underTest, 'initForm').and.stub();
+        spyOn(mockAutoUpdateRankService, 'createConversionRankSettings').and.returnValue(of(200));
+        spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
+        // when
+        underTest.handleCreate();
+
+        // then
+        expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith('Create Success',
+            'The conversion rank settings have been created success');
+        expect(underTest.initForm).toHaveBeenCalled();
+    });
+
+    it('Method handleCreate SHOULD call api to crate rank settings and show the error popup when occurred error', () => {
+        // given
+        const zoneId = 'Asia/Jakarta';
+        spyOn(underTest.createForm, 'markAllAsTouched').and.stub();
+        spyOn(underTest, 'preparePayload').and.stub();
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+        spyOn(underTest, 'initForm').and.stub();
+        spyOn(mockAutoUpdateRankService, 'createConversionRankSettings').and.returnValue(of(500));
+        spyOn(underTest, 'findZoneId').and.returnValue(zoneId);
+        // when
+        underTest.handleCreate();
+
+        // then
+        expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith('Create Fail',
+            'Failed to create the conversion rank settings. Please try again.');
+    });
+
+    it('Method handleCancel SHOULD close the create popup when createForm is not dirty', () => {
+        // given
+        underTest.createForm.markAsPristine();
+        spyOn(underTest, 'close').and.stub();
+        spyOn(underTest, 'createCancelConfirmConfig').and.stub();
+        // when
+        underTest.handleCancel();
+
+        // then
+        expect(underTest.createCancelConfirmConfig).not.toHaveBeenCalled();
+        expect(underTest.close).toHaveBeenCalled();
+    });
+
+    it('Method handleCancel SHOULD show confirm popup when createForm is dirty', () => {
+        // given
+        underTest.createForm.markAsDirty();
+        spyOn(underTest, 'close').and.stub();
+        spyOn(underTest, 'createCancelConfirmConfig').and.stub();
+        // when
+        underTest.handleCancel();
+
+        // then
+        expect(underTest.createCancelConfirmConfig).toHaveBeenCalled();
+        expect(underTest.close).not.toHaveBeenCalled();
+    });
 });

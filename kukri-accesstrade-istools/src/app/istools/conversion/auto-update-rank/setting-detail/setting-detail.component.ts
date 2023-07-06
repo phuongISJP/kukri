@@ -58,12 +58,6 @@ export class SettingDetailComponent implements OnInit {
         return campaignIds && campaignIds.join(', ');
     }
 
-    get conversionDate() {
-        const fromDate = this.momentService.formatDate(moment(this.rankSettingDetail.fromDate, moment.defaultFormat));
-        const toDate = this.momentService.formatDate(moment(this.rankSettingDetail.toDate, moment.defaultFormat));
-        return `${fromDate} - ${toDate}`;
-    }
-
     get resultIds() {
         const resultIds = this.rankSettingDetail.resultIds;
         return resultIds && resultIds.join(', ');

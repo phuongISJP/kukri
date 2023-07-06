@@ -434,8 +434,6 @@ describe('MomentService Test', () => {
 
     // when
     const actual = underTest.getMomentDateStringFormat(date, dateFormat);
-    console.log(expected);
-    console.log(actual);
     // then
     expect(expected).toEqual(actual);
   });
