@@ -71,19 +71,75 @@ describe( 'DetailsTabComponent Test', () => {
     )
     );
 
-    it( 'Method ngOnInit SHOULD call correct method WHEN called', () => {
+    it('Method ngOnInit SHOULD call correct method WHEN called', () => {
         // given
         underTest.campaign = campaign;
-        spyOn( underTest, 'setValues' ).and.stub();
-        spyOn( underTest, 'updateOnLanguageChange' ).and.stub();
+        spyOn(underTest, 'setValues').and.stub();
+        spyOn(underTest, 'updateOnLanguageChange').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.isLoading ).toBeTruthy();
-        expect( underTest.isFailed ).toBeFalsy();
-        expect( underTest.updateOnLanguageChange ).toHaveBeenCalled();
+        expect(underTest.isLoading).toBeTruthy();
+        expect(underTest.updateOnLanguageChange).toHaveBeenCalled();
+    });
+
+    it('Method setValues SHOULD call correct methods and set correct values WHEN called', () => {
+        // given
+        const conversionWindow = 'conversionWindow';
+        const description = 'description';
+        const englishDescription = 'englishDescription';
+        const validationTermLocal = 'validationTermLocal';
+        const validationTermEnglish = 'validationTermEnglish';
+        const requiredActionLocal = 'requiredActionLocal';
+        const requiredActionEnglish = 'requiredActionEnglish';
+        const rejectConditionLocal = 'rejectConditionLocal';
+        const rejectConditionEnglish = 'rejectConditionEnglish';
+
+        const translatedValue = 'translatedValue';
+
+        campaign.conversionWindow = conversionWindow;
+        campaign.description = description;
+        campaign.englishDescription = englishDescription;
+        campaign.validationTermLocal = validationTermLocal;
+        campaign.validationTermEnglish = validationTermEnglish;
+        campaign.requiredActionLocal = requiredActionLocal;
+        campaign.requiredActionEnglish = requiredActionEnglish;
+        campaign.rejectConditionLocal = rejectConditionLocal;
+        campaign.rejectConditionEnglish = rejectConditionEnglish;
+
+        underTest.campaign = campaign;
+
+        spyOn( underTest, 'localizeConversionWindow' ).and.stub();
+        spyOn( underTest, 'getDisplayLanguageValue' ).and.returnValue(translatedValue);
+        spyOn( underTest, 'setCurrency' ).and.stub();
+        spyOn( underTest, 'setTargetDevices' ).and.stub();
+        spyOn( underTest, 'setCategories' ).and.stub();
+        spyOn( underTest, 'countCategoryRewards' ).and.stub();
+
+        // when
+        underTest.setValues();
+
+        // then
+        expect(underTest.localizeConversionWindow).toHaveBeenCalledWith(conversionWindow);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(description, englishDescription);
+        expect(underTest.campaign.displayDescription).toBe(translatedValue);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(validationTermLocal, validationTermEnglish);
+        expect(underTest.validationTerm).toBe(translatedValue);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(requiredActionLocal, requiredActionEnglish);
+        expect(underTest.requiredAction).toBe(translatedValue);
+
+        expect(underTest.getDisplayLanguageValue).toHaveBeenCalledWith(rejectConditionLocal, rejectConditionEnglish);
+        expect(underTest.rejectCondition).toBe(translatedValue);
+
+        expect(underTest.setCurrency).toHaveBeenCalled();
+        expect(underTest.setTargetDevices).toHaveBeenCalled();
+        expect(underTest.setCategories).toHaveBeenCalled();
+        expect(underTest.countCategoryRewards).toHaveBeenCalled();
     });
 
     it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {
@@ -235,14 +291,16 @@ describe( 'DetailsTabComponent Test', () => {
     it( 'Method setCurrency SHOULD set correct CurrencyCode WHEN API call is successful', () => {
         //given
         const expectedCurrencyCode = "THB";
-        spyOn( mockPublisherAccountService, 'getCurrency' ).and.returnValue( Observable.of( expectedCurrencyCode ) );
+        spyOn(mockPublisherAccountService, 'getCurrency').and.returnValue(Observable.of(expectedCurrencyCode));
+        underTest.isLoading = true;
 
         // when
         underTest.setCurrency();
 
         // then
-        expect( mockPublisherAccountService.getCurrency ).toHaveBeenCalled();
-        expect( underTest.currencyCode ).toBe( expectedCurrencyCode );
+        expect(mockPublisherAccountService.getCurrency).toHaveBeenCalled();
+        expect(underTest.currencyCode).toBe(expectedCurrencyCode);
+        expect(underTest.isLoading).toBeFalsy();
     });
 
     it( 'Method localizeConversionWindow SHOULD call set Default value WHEN conversion window is empty', () => {
