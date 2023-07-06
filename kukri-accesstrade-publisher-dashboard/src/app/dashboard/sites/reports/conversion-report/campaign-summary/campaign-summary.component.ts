@@ -1,4 +1,4 @@
-import { Component, Input, OnInit, Output, EventEmitter, OnChanges } from '@angular/core';
+import { Component, Input, OnInit, Output, EventEmitter } from '@angular/core';
 import {
   CampaignSummary,
   ConversionReportConditions,
@@ -20,12 +20,11 @@ import { BasePaginationComponent } from 'src/app/shared/components/base-paginati
   styleUrls: ['./campaign-summary.component.scss'],
 
 })
-export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit, OnChanges {
+export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSummary> implements OnInit{
   @Input() conditions: ConversionReportConditions;
   @Input() isDefaultResult: boolean;
   currentPageData: CampaignSummary[];
-  totalReward: number = 0;
-  totalConversionsCount: number = 0;
+  @Output() onChangeSummaryCount = new EventEmitter<any>();
   isPostbackEnabled: boolean = false;
   isLoading: boolean;
   isFailed: boolean;
@@ -39,15 +38,13 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   ngOnInit() {
-  }
-
-  ngOnChanges() {
-    if(!this.isDefaultResult){
-      this.loadZoneId();
-      this.setPage(this.currentPage);
-      this.isDefaultResult = false;
-
-    }
+    this.reportService.triggerCampaignSummary$.subscribe(isTrigger => {
+      if(isTrigger){
+        this.currentPageData = [];
+        this.loadZoneId();
+        this.setPage(this.currentPage);
+      }
+    })
   }
 
   setCurrentPageData() {
@@ -57,8 +54,7 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
         localStorage.setItem(localStorageName.conversionReport, JSON.stringify(this.conditions));
         this.data = conversionReportDetails.campaignSummaries;
         this.currentPageData = this.data;
-        this.totalReward = conversionReportDetails.totalReward;
-        this.totalConversionsCount = conversionReportDetails.conversionCount;
+        this.onChangeSummaryCount.emit({ totalConversionsCount: conversionReportDetails.conversionCount, totalReward: conversionReportDetails.totalReward });
         this.allItemsCount = conversionReportDetails.campaignCount;
         this.isPostbackEnabled = conversionReportDetails.isPostbackEnabled;
         this.setPagination();
@@ -72,21 +68,24 @@ export class CampaignSummaryComponent extends BasePaginationComponent<CampaignSu
   }
 
   exportConversionReportDataToCSV() {
-    this.isLoading = true;
-    let conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
-    let customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
+    const conversionCampaignIdsSelected = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.campaignId);
+    const customerTypes = this.data.filter(campaignSummary => campaignSummary.completed).map(campaignSummary => campaignSummary.customerType ? campaignSummary.customerType : 'EMPTY');
     const localizationParameters: { [key: string]: string } = {};
     localizationParameters[periodExportLocalizationNames.periodFrom] = this.conditions.fromDate;
     localizationParameters[periodExportLocalizationNames.periodTo] = this.conditions.toDate;
     this.localizationService.localizeWithParameters(exportFileLocalizationNames.conversionReport, localizationParameters).subscribe(
       fileName => {
-        this.reportService.exportConversionReportData(this.siteService.getCurrentSiteId(), this.conditions, conversionCampaignIdsSelected.join(apiParamValueSeparator), customerTypes.join(apiParamValueSeparator), this.zoneId, localStorage.getItem(localStorageName.locale), fileName).subscribe(
-          success => {
-            this.isLoading = false;
-          },
-          error => {
-            this.isLoading = false;
-          })
+        this.reportService.exportConversionReportData(
+          this.siteService.getCurrentSiteId(),
+          this.conditions,
+          conversionCampaignIdsSelected.join(apiParamValueSeparator),
+          customerTypes.join(apiParamValueSeparator),
+          this.zoneId,
+          localStorage.getItem(localStorageName.locale), fileName).subscribe(
+            success => {},
+            error => {
+              this.isFailed = true;
+            })
       });
   }
 

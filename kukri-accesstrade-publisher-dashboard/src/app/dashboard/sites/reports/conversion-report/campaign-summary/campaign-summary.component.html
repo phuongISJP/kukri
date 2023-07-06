@@ -4,15 +4,15 @@
             <ngx-loading [show]="isLoading" ></ngx-loading>
         </div>
     </ng-container>
-    <div *ngIf="!isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
+    <div *ngIf="!isLoading && !isDefaultResult && !isFailed && currentPageData && currentPageData.length == 0" class="no-data">{{"No report data is available for these criteria at the moment." | translate}}</div>
     <div *ngIf="isFailed" class="alert alert-danger no-data">{{"Failed to show conversion report." | translate}} {{"Please try again." | translate}}</div>
-    <div *ngIf="isDefaultResult || (!isLoading && currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
-        <div *ngIf="currentPageData && currentPageData.length > 0" class="table-action">
+    <div *ngIf="isDefaultResult || ( currentPageData && currentPageData.length > 0)" class="panel background mb20 table-responsive">
+        <div *ngIf="!isLoading && currentPageData && currentPageData.length > 0" class="table-action">
             <div class="download">
-                <button (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
+                <button type="button" (click)="exportConversionReportDataToCSV()" class="download-btn"><i class="ion-archive mr5"></i>&nbsp;{{"Download" | translate}}</button>
             </div>
         </div>
-        <div class="panel-body table-responsive table-overflow">
+        <div *ngIf="!isLoading" class="panel-body table-responsive">
             <table class="table table-hover">
                 <thead>
                   <tr>
@@ -21,7 +21,7 @@
                         </mat-checkbox>
                     </th>
                     <th class="text-left">{{"Campaign Name" | translate}}</th>
-                    <th class="text-left">{{"Conversions" | translate}}</th>
+                    <th class="text-left">{{"conversions" | translate}}</th>
                     <th class="text-right">{{"Reward" | translate}}</th>
                     <th class="text-right"></th>
                   </tr>
@@ -35,7 +35,7 @@
                             </mat-checkbox>
                         </td>
                         <td class="text-left">{{campaignSummary.campaignName}}</td>
-                        <td class="text-left">{{campaignSummary.counversionCount}}</td>
+                        <td class="text-left">{{campaignSummary.conversionTimeCount}}</td>
                         <td class="text-right">{{campaignSummary.totalReward | thousandsSeparator}}</td>
                         <td class="text-left">
                                 <i class="fa fa-arrow-right"></i>

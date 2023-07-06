@@ -51,6 +51,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     conversionSummary: ConversionSummary;
     selectedConversionIndex: string = "";
     totalConversionsCount: number = 0;
+    totalReward: number = 0;
     indexPrefix: string = 'indexPrefix';
 
     currencyCode: string = '';
@@ -169,6 +170,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     showReport() {
         this.isDefaultResult = false;
+        this.reportService.triggerCampaignSummary.next(true);
     }
 
     changePendingStatusToAll() {
@@ -367,4 +369,8 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.isShowCampaignSummary = true;
     }
 
+    onChangeSummaryCount($event: any){
+        this.totalConversionsCount = $event.totalConversionsCount;
+        this.totalReward = $event.totalConversionsCount;
+    }
 }

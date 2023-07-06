@@ -25,6 +25,7 @@ export class BasePaginationComponent<T> {
 
     setTablePageSize(size: number): void {
         this.currentPageSize = size;
+        this.setPage(1);
     }
     pageChanged(event: any): void {
         if (this.currentPage != event.currentPage) {

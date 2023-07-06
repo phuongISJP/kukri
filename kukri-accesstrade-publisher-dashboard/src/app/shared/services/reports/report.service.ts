@@ -29,13 +29,11 @@ import {
 } from '../../models';
 import {
     apiParamSeparator,
-    apiParamValueSeparator,
     conversionStatus,
     deviceType,
     exportConversionHeaderKeys,
     periodBase,
     refereeType,
-    excelFileMIMEType,
     csvFileMIMEType
 } from '../../constants';
 import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
@@ -46,6 +44,8 @@ import { ItemValuesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
+    triggerCampaignSummary = new BehaviorSubject<boolean>(false);
+    triggerCampaignSummary$ = this.triggerCampaignSummary.asObservable();
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,
