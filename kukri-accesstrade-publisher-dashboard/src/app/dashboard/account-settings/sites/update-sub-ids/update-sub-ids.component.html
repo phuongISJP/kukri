@@ -97,7 +97,7 @@
                         <button type="button" class="btn btn-danger"
                                 [routerLink]="['/dashboard/account-settings/sites/sub-ids/show', siteId]">{{"Cancel" | translate}}</button>
                         <button type="submit" class="btn btn-success ml5"
-                                [disabled]="editTrackingUrlForm.invalid">{{"Update" | translate}}</button>
+                                [disabled]="isEditing() || editTrackingUrlForm.invalid">{{"Update" | translate}}</button>
                     </div>
                 </div>
             </form>

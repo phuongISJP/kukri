@@ -187,7 +187,6 @@ export class UpdateSubIdsComponent {
         } );
 
         this.isDuplicateWhenEdit = duplicateItems.length > 0;
-
         if ( this.isDuplicateWhenEdit ) {
             this.customSubIdsFormArray.controls.forEach( ( control ) => {
                 const nameControl = control.get( 'name' );
@@ -218,5 +217,9 @@ export class UpdateSubIdsComponent {
     resetCustomSubId( i: number ) {
         this.customSubIdsFormArray.at( i ).patchValue( this.tempSubIds[i] );
         this.customSubIdsFormArray.at( i ).markAsPristine();
+    }
+
+    isEditing() {
+        return (JSON.stringify( this.tempSubIds ) !== JSON.stringify( this.customSubIdsList ));
     }
 }
