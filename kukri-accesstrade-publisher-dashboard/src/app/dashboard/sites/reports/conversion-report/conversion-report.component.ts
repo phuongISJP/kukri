@@ -371,6 +371,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     onChangeSummaryCount($event: any){
         this.totalConversionsCount = $event.totalConversionsCount;
-        this.totalReward = $event.totalConversionsCount;
+        this.totalReward = $event.totalReward;
     }
 }
