@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { ApiService, LocalizationService, MomentService } from '../common';
 import {
     CampaignReport,
@@ -29,13 +29,11 @@ import {
 } from '../../models';
 import {
     apiParamSeparator,
-    apiParamValueSeparator,
     conversionStatus,
     deviceType,
     exportConversionHeaderKeys,
     periodBase,
     refereeType,
-    excelFileMIMEType,
     csvFileMIMEType
 } from '../../constants';
 import { ConversionReportAsyncExport } from '../../models/reports/conversion-report/conversion-report-async-export.model';
@@ -46,7 +44,8 @@ import { ItemValuesPipe } from '../../pipes';
 
 @Injectable()
 export class ReportService {
-
+    triggerCampaignSummary = new BehaviorSubject<boolean>(false);
+    triggerCampaignSummary$ = this.triggerCampaignSummary.asObservable();
     constructor(
         private apiService: ApiService,
         private localizationService: LocalizationService,
@@ -595,5 +594,13 @@ export class ReportService {
         return encodeURIComponent(str).replace(/[- _.!~*'()]/g, function (c) {
             return '%' + c.charCodeAt(0).toString(16);
         });
+    }
+
+    public triggerCampaignSummaryPage() {
+        this.triggerCampaignSummary.next(true);
+    }
+
+    public onTriggerCampaignSummary() {
+        return this.triggerCampaignSummary.asObservable();
     }
 }

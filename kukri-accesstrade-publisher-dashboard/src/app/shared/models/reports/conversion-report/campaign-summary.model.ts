@@ -12,5 +12,6 @@ export class CampaignSummary {
     public conversionTimeCount: number;
     public confirmationTimeCount: number;
     public totalReward: number;
+    public conversionCount: number;
     public conversionReports: ConversionReport[] = [];
 }

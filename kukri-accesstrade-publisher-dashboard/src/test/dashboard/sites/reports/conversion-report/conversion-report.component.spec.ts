@@ -1,6 +1,6 @@
 import { inject, TestBed } from "@angular/core/testing";
 import { ItemGroup, Item } from '../../../../../app/shared/models/common';
-import { ActivatedRoute, Params, Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, of, throwError } from "rxjs";
 import { ConversionReportComponent } from "../../../../../app/dashboard/sites/reports/conversion-report/conversion-report.component";
 import {
@@ -18,15 +18,20 @@ import {
     SiteService
 } from "../../../../../app/shared/services";
 import {
-    ConversionProduct,
-    ConversionReport,
     ConversionReportConditions,
-    ConversionReportDetails
 } from "../../../../../app/shared/models/reports";
-import { AuthService, CampaignSummary, conversionStatus, ConversionSummary, defaultPeriodForDailyReport, Email, ItemValuesPipe, localStorageName, periodBase, PopupConfiguration } from "../../../../../app/shared/";
+import {
+    AuthService,
+    conversionStatus,
+    ConversionSummary,
+    defaultPeriodForDailyReport,
+    Email,
+    ItemValuesPipe,
+    localStorageName,
+    periodBase,
+    PopupConfiguration
+} from "../../../../../app/shared/";
 import { Response, ResponseOptions } from "@angular/http";
-import { MatDialog } from '@angular/material/dialog';
-
 class MockCreativeService {
 
 }
@@ -86,6 +91,10 @@ class MockReportService {
 
     requestConversionReportForAsyncExport() {
     }
+
+    triggerCampaignSummaryPage(): void {
+        return;
+    }
 }
 
 class MockLocalizationService {
@@ -114,9 +123,6 @@ class MockReferralService {
     }
 }
 
-class MockActivatedRoute {
-
-}
 
 class MockPublisherAccountService{
     getCurrency(): Observable<string> {
@@ -132,8 +138,8 @@ class MockPublisherAccountService{
 }
 
 class MockRouter {
-    
-}
+    navigate(): void { };
+};
 
 class MockAuthService {
     resendActivationLinkByEmail( email:Email ) : Observable<number> {
@@ -142,10 +148,8 @@ class MockAuthService {
 };
 
 class MockItemValuesPipe {
-    transform(items: Item[], separator: string): string {
-        return items.map( function( item: Item ) {
-            return item.value.toString();
-        }).join( separator );
+    transform(items: Item[], separator: string): string{
+        return null;
     }
 };
 
@@ -189,7 +193,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         } );
     } );
 
-    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, Router, ItemValuesPipe],
+    beforeEach( inject( [CreativeService, SiteService, CampaignService, DateRangePickerService, MomentService, GoogleChartsService, ReferralService, ReportService, LocalizationService, FileService, CountryService, PublisherAccountService, AuthService, ActivatedRoute, ItemValuesPipe],
         ( creativeService: CreativeService,
           siteService: SiteService,
           campaignService: CampaignService,
@@ -204,7 +208,6 @@ describe( 'Test ConversionReportComponent: ', () => {
           publisherAccountService: PublisherAccountService,
           authService: AuthService,
           activatedRoute: ActivatedRoute,
-          matDialog: MatDialog,
           itemValuesPipe: ItemValuesPipe
           ) => {
             underTest = new ConversionReportComponent( creativeService,
@@ -221,7 +224,6 @@ describe( 'Test ConversionReportComponent: ', () => {
                 publisherAccountService,
                 authService,
                 activatedRoute,
-                matDialog,
                 itemValuesPipe );
         } ) );
 
@@ -254,77 +256,16 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.setEmail ).toHaveBeenCalled();
     } );
     
-    it( 'Method showReport SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
+    it( 'Method showReport SHOULD set campaign summary reports WHEN called', () => {
         // given
-        spyOn( underTest, 'setPage' ).and.stub();
-        underTest.currentPage = 1;
-        
+        spyOn(mockReportService, 'triggerCampaignSummaryPage').and.stub();
+
         // when
         underTest.showReport();
 
         // then
-        expect( underTest.setPage ).toHaveBeenCalled();
-    } );
-
-    it( 'Method setPage SHOULD set correct conversion reports WHEN get conversions report successfully', () => {
-        // given
-        const pageNo = 1; 
-
-        spyOn( underTest, 'setCurrentPageData' ).and.stub();
-
-        // when
-        underTest.setPage(pageNo);
-
-        // then
-        expect( underTest.currentPage ).toBe( pageNo );
-        expect( underTest.setCurrentPageData ).toHaveBeenCalled();
-        expect( underTest.isLoading ).toBeFalsy();
-    } );
-
-    it( 'Method setCurrentPageData SHOULD set correct conversion campaign summary reports and call method setPagination WHEN get conversions report successfully', () => {
-        // given
-        const conversion1: CampaignSummary = createConversionCampaignSummary( 123 );
-        const conversion2: CampaignSummary = createConversionCampaignSummary( 412 );
-        const conversionReportItems: CampaignSummary[] = [conversion1, conversion2];
-        const totalReward: number = 535;
-        const totalConversionsCount: number = 250;
-        const isPostbackEnabled: boolean = false;
-        const campaignCount: number = 2;
-        const expected: ConversionReportDetails = new ConversionReportDetails( conversionReportItems, totalReward, totalConversionsCount, false, 2,'USD');
-
-        const response: Observable<ConversionReportDetails> = Observable.of( expected );
-        spyOn( mockReportService, 'getConversionCampaignSummaryReport' ).and.returnValue( response );
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.stub();
-        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
-        spyOn( underTest, 'setPagination' ).and.stub();
-
-        // when
-        underTest.setCurrentPageData();
-
-        // then
-        expect( underTest.conversionCampaignSummaries ).toBe( conversionReportItems );
-        expect( underTest.currentPageData ).toBe( conversionReportItems );
-        expect( underTest.totalReward ).toBe( totalReward );
-        expect( underTest.totalConversionsCount ).toBe( totalConversionsCount );
-        expect( underTest.allItemsCount ).toBe( campaignCount );
-        expect( underTest.isPostbackEnabled ).toBe( isPostbackEnabled );
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.setPagination ).toHaveBeenCalled();
-    } );
-
-    it( 'Method setPagination SHOULD set correct data WHEN called', () => { 
-        //given
-        underTest.currentPage = 1;
-        underTest.allItemsCount = 12;
-
-        // when
-        underTest.setPagination();
-
-        // then
-        expect(underTest.showFrom).toEqual(1);
-        expect(underTest.showTo).toEqual(10);
-        expect(underTest.allComplete).toBeFalsy;
-        expect(underTest.isChecked).toBeFalsy;
+        expect( underTest.isDefaultResult ).toBeFalsy();
+        expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
@@ -540,7 +481,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( mockReferralService, 'findReferralCampaignId' ).and.returnValue( of( campaignId ) );
         underTest.campaignsForSelector = [new ItemGroup( campaignName, campaignId )];
         underTest.selectedCampaigns = [new ItemGroup( campaignName, campaignId )];
-        spyOn( mockItemValuesPipe, 'transform' ).and.callThrough();
+        spyOn( mockItemValuesPipe, 'transform' ).and.returnValue(campaignIds);
 
         // when
         underTest.setSelectedReferralCampaign();
@@ -1040,18 +981,5 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.isLoading).toBeFalsy();
     });
 
-    function createConversionCampaignSummary( reward: number ): CampaignSummary {
-        let conversion: CampaignSummary = new CampaignSummary();
-        conversion.totalReward = reward;
-        conversion.campaignName = 'campaignName';
-        conversion.completed = true;
-        return conversion;
-    }
 
-    function createConversion( reward: number ): ConversionReport {
-        let conversion: ConversionReport = new ConversionReport();
-        conversion.reward = reward;
-        conversion.campaignName = 'campaignName';
-        return conversion;
-    }
 } );

@@ -6,6 +6,11 @@ import { ThousandsSeparatorPipe } from '../../../../shared/pipes';
 import { MatCheckboxModule, MatDialogModule } from '@angular/material';
 import { ConversionDetailsComponent } from './conversion-details/conversion-details.component';
 import { NgSelectModule } from "@ng-select/ng-select";
+import { CampaignConversionComponent } from './campaign-conversion/campaign-conversion.component';
+import { RouterModule } from '@angular/router';
+import { CampaignSummaryModule } from './campaign-summary/campaign-summary.module';
+import { BrowserModule } from '@angular/platform-browser';
+import { NgxLoadingModule } from 'ngx-loading';
 
 @NgModule({
     imports: [
@@ -18,10 +23,14 @@ import { NgSelectModule } from "@ng-select/ng-select";
         MultiSelectorModule,
         MatCheckboxModule,
         MatDialogModule,
-        NgSelectModule
+        NgSelectModule,
+        RouterModule,
+        CampaignSummaryModule,
+        BrowserModule,
+        NgxLoadingModule
     ],
     entryComponents: [ConversionDetailsComponent],
-    declarations: [ConversionReportComponent, ConversionDetailsComponent],
+    declarations: [ConversionReportComponent, ConversionDetailsComponent, CampaignConversionComponent],
     exports: [ConversionReportComponent],
     providers: [ThousandsSeparatorPipe]
 })
