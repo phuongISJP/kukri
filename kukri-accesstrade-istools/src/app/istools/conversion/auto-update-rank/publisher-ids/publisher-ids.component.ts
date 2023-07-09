@@ -161,4 +161,8 @@ export class PublisherIdsComponent extends BaseUpdateComponent {
    get emptyDataMessage() {
         return !this.isLoading ? 'Publisher id does not exist' : '';
     }
+
+    get campaignIds() {
+        return this.rankSettingDetail.campaignIds.join(', ');
+    }
 }

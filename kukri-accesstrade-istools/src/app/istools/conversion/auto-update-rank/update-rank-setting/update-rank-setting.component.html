@@ -82,6 +82,8 @@
                         </tr>
                         <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('lessThanGreaterThanEqual')" >
                             {{'Less Than value must be greater than Greater Than Equal' | translate}}</mat-error>
+                        <mat-error class="text-right" *ngIf="settingLevels.at(i).hasError('rangeOverlapping')" >
+                            {{'Don\'t allow item inside settings has overlap.' | translate}}</mat-error>
                     </ng-container>
                     </tbody>
                 </table>

@@ -7,15 +7,15 @@ import {
     CampaignService,
     conversionUpdateRankSettingTableHeader,
     CountryService,
-    DateRangePickerService,
+    DateRangePickerService, hasRankSettingError, isRangesOverlap,
     LocalizationService,
     maxOneYearPeriod,
     MomentService,
     MonthlyClosureService,
     PermissionService,
-    RankSetting,
+    RankSetting, reportColumnType,
     ResponseStatusCodes,
-    StaffAccountService,
+    StaffAccountService, STRING_EMPTY,
 } from '../../../../shared';
 import {
     FormArray,
@@ -27,6 +27,8 @@ import {
 import {BaseUpdateComponent} from '../../base-update.component';
 import {MatDialogRef} from '@angular/material/dialog';
 import {MatCheckboxChange} from '@angular/material/checkbox';
+import number = reportColumnType.number;
+import string = reportColumnType.string;
 
 @Component({
     selector: 'app-create-new-setting',
@@ -80,8 +82,8 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         this.initForm();
         this.initConditions();
         this.initDateRangePicker(
-            this.payload.fromDate,
-            this.payload.toDate,
+            this.conditions.fromDate,
+            this.conditions.toDate,
             maxOneYearPeriod
         );
         this.settingLevels.valueChanges.subscribe((values) => {
@@ -98,28 +100,35 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
                 }
             });
 
-            const lessThanValues = values.map((value) => Number(value.lessThan));
-            const greaterThanEqualValues = values.map((value) =>
-                Number(value.greaterThanEqual)
-            );
+            const lessThanValues = values.map((value) => value.lessThan);
+            const greaterThanEqualValues = values.map((value) => value.greaterThanEqual);
+            const settingRanges = [];
             lessThanValues.forEach((value, index) => {
-                if (value && value <= greaterThanEqualValues[index]) {
+                const greaterThan = greaterThanEqualValues[index];
+                if (!hasRankSettingError(this.settingLevels.at(index)) &&
+                    STRING_EMPTY !== value && Number(value) <= Number(greaterThan)) {
                     this.isLessThanGreaterThanEqualValid = true;
                     this.settingLevels
                         .at(index)
                         .setErrors({lessThanGreaterThanEqual: true});
+                } else if (STRING_EMPTY !== greaterThan) {
+                    const maximum = value ? Number(value) : Infinity;
+                    const minimum = Number(greaterThan);
+                    const settingRange = {minimum, maximum};
+                    if (isRangesOverlap(settingRange, settingRanges)) {
+                        this.settingLevels
+                            .at(index)
+                            .setErrors({rangeOverlapping: true});
+                    }
+                    settingRanges.push(settingRange);
                 }
             });
         });
     }
 
     initConditions(): void {
-        const fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
-        const toDate: string = this.momentService.getDateToday();
-        this.payload = {
-            fromDate,
-            toDate,
-        };
+        this.conditions.fromDate = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
+        this.conditions.toDate = this.momentService.getDateToday();
     }
 
     initDateRangePicker(fromDate: string, toDate: string, maxPeriod: number): void {
@@ -138,22 +147,22 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
                     this.isLoading = false;
                     if (responseStatus === ResponseStatusCodes.ok) {
                         this.setInFormationPopupConfiguration(
-                            'Create Success',
-                            'The conversion rank settings have been created success'
+                            autoUpdateRankPopup.createSuccessTitle,
+                            autoUpdateRankPopup.createSuccessMessage
                         );
                         this.initForm();
                     } else {
                         this.setInFormationPopupConfiguration(
-                            'Create Fail',
-                            'Failed to create the conversion rank settings. Please try again.'
+                            autoUpdateRankPopup.createFailTitle,
+                            autoUpdateRankPopup.createFailMessage
                         );
                     }
                 },
                 (error: Response) => {
                     this.isLoading = false;
                     this.setInFormationPopupConfiguration(
-                        'Create Fail',
-                        'Failed to create the conversion rank settings. Please try again.'
+                        autoUpdateRankPopup.createFailTitle,
+                        autoUpdateRankPopup.createFailMessage
                     );
                 }
             );
@@ -166,10 +175,12 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             const currentLessThan = formGroup.value.lessThan;
             const nextLessThan = nextRankSetting.value.lessThan;
 
-            if ('' !== currentLessThan && '' !== nextLessThan) {
+            if (STRING_EMPTY !== currentLessThan && STRING_EMPTY !== nextLessThan) {
                 if (Number(currentLessThan) <= Number(nextLessThan)) {
                     this.settingLevels.controls[index + 1].get('greaterThanEqual').setValue(Number(currentLessThan));
-                } else {
+                } else if (!this.settingLevels
+                    .at(index)
+                    .get('lessThan').errors) {
                     this.settingLevels
                         .at(index)
                         .get('lessThan')
@@ -232,11 +243,11 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
 
     createCancelConfirmConfig() {
         this.isShowConfirmPopup = true;
-        this.confirmPopupConfiguration.title = this.localizationService.localize('Confirm Cancel');
+        this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.confirmCancelTitle);
         this.confirmPopupConfiguration.message = this.localizationService
-            .localize('Are you sure you want to cancel adding conversion rank setting?');
-        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize('No');
-        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize('Yes');
+            .localize(autoUpdateRankPopup.confirmCancelCreateMessage);
+        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelButton);
+        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.confirmButton);
         this.confirmPopupConfiguration.actionConfirmationButtonClass = autoUpdateRankPopup.xsW30;
         this.confirmPopupConfiguration.isActionConfirmationButtonLeft = autoUpdateRankPopup.isActionConfirmationButtonLeft;
     }
@@ -297,8 +308,8 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
                 )
         );
         this.payload = new AutoUpdateConversionRankCreatePayload(
-            this.payload.fromDate,
-            this.payload.toDate,
+            this.conditions.fromDate,
+            this.conditions.toDate,
             this.createForm.value.calculationType,
             rankSettings
         );

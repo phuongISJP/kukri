@@ -143,6 +143,10 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             },
             (error: HttpErrorResponse) => {
                 this.isLoading = false;
+                this.setInFormationPopupConfiguration(
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchRankSettingFailMessage
+                );
             }
         );
     }
@@ -200,8 +204,8 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             (error: HttpErrorResponse) => {
                 this.isLoading = false;
                 this.setInFormationPopupConfiguration(
-                    'Search Fail',
-                    'Failed to search conversion rank setting Details. Please try again.'
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchSettingDetailsFailMessage
                 );
             }
         );
@@ -237,8 +241,8 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             (error: HttpErrorResponse) => {
                 this.isLoading = false;
                 this.setInFormationPopupConfiguration(
-                    'Search Fail',
-                    'Failed to search conversion rank setting Details. Please try again.'
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchSettingDetailsFailMessage
                 );
             }
         );
@@ -254,8 +258,8 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             (error: HttpErrorResponse) => {
                 this.isLoading = false;
                 this.setInFormationPopupConfiguration(
-                    'Search Fail',
-                    'Failed to search rank setting histories. Please try again.'
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchSettingHistoriesFailMessage
                 );
             }
         );
@@ -315,21 +319,21 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
                         this.isLoading = false;
                         if (response.status === ResponseStatusCodes.ok) {
                             this.setInFormationPopupConfiguration(
-                                'Update Success',
-                                'The status have been updated success'
+                                autoUpdateRankPopup.updateSuccessTitle,
+                                autoUpdateRankPopup.updateStatusSuccessMessage
                             );
                         } else {
                             this.setInFormationPopupConfiguration(
-                                'Update Fail',
-                                'Failed to update the status. Please try again.'
+                                autoUpdateRankPopup.updateFailTitle,
+                                autoUpdateRankPopup.updateStatusFailMessage
                             );
                         }
                     },
                     (error: Response) => {
                         this.isLoading = false;
                         this.setInFormationPopupConfiguration(
-                            'Update Fail',
-                            'Failed to update the status. Please try again.'
+                            autoUpdateRankPopup.updateFailTitle,
+                            autoUpdateRankPopup.updateStatusFailMessage
                         );
                     }
                 );

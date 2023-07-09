@@ -4,10 +4,10 @@ import {
     autoUpdateRankPopup, AutoUpdateRankService,
     calculationType, CampaignService,
     conversionUpdateRankSettingTableHeader, CountryService, DateRangePickerService,
-    EXCLUDE_PUBLISHER_IDS_PATH,
+    EXCLUDE_PUBLISHER_IDS_PATH, hasRankSettingError, isRangesOverlap,
     LocalizationService, MomentService, MonthlyClosureService, PermissionService,
     PopupConfiguration, RankSetting, ResponseStatusCodes, StaffAccountService,
-    statuses,
+    statuses, STRING_EMPTY,
     TARGET_PUBLISHER_IDS_PATH
 } from '../../../../shared';
 import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
@@ -86,12 +86,27 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
                 }
             });
 
-            const lessThanValues = values.map((value) => Number(value.lessThan));
-            const greaterThanEqualValues = values.map((value) => Number(value.greaterThanEqual));
+            const lessThanValues = values.map((value) => value.lessThan);
+            const greaterThanEqualValues = values.map((value) => value.greaterThanEqual);
+            const settingRanges = [];
             lessThanValues.forEach((value, index) => {
-                if (value && value <= greaterThanEqualValues[index]) {
+                const greaterThan = greaterThanEqualValues[index];
+                if (!hasRankSettingError(this.settingLevels.at(index)) &&
+                    STRING_EMPTY !== value && Number(value) <= Number(greaterThan)) {
                     this.isLessThanGreaterThanEqualValid = true;
-                    this.settingLevels.at(index).setErrors({lessThanGreaterThanEqual: true});
+                    this.settingLevels
+                        .at(index)
+                        .setErrors({lessThanGreaterThanEqual: true});
+                } else if (STRING_EMPTY !== greaterThan) {
+                    const maximum = value ? Number(value) : Infinity;
+                    const minimum = Number(greaterThan);
+                    const settingRange = {minimum, maximum};
+                    if (isRangesOverlap(settingRange, settingRanges)) {
+                        this.settingLevels
+                            .at(index)
+                            .setErrors({rangeOverlapping: true});
+                    }
+                    settingRanges.push(settingRange);
                 }
             });
         });
@@ -115,9 +130,9 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     initSettingLevels() {
         this.rankSettingDetail.rankSettings.forEach((value, index) => {
             const control = this.formBuilder.group({
-                greaterThanEqual: new FormControl(value.greaterThanEqual),
+                greaterThanEqual: new FormControl(value.greaterThanEqual, [Validators.required]),
                 lessThan: new FormControl(value.lessThan),
-                rank: new FormControl(value.rank),
+                rank: new FormControl(value.rank, [Validators.required, Validators.min(5)]),
                 isOldRank: new FormControl(true)
             });
             if (this.settingLevels.length > 0) {
@@ -160,11 +175,11 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
     removeControl(index) {
         if (this.settingLevels.at(index).get('isOldRank').value) {
             Swal.fire({
-                title: this.localizationService.localize('Are you sure?'),
-                text: this.localizationService.localize('You will not be able to recover this!'),
+                title: this.localizationService.localize(autoUpdateRankPopup.removeRankSettingTitle),
+                text: this.localizationService.localize(autoUpdateRankPopup.removeRankSettingMessage),
                 showCancelButton: true,
-                confirmButtonText: this.localizationService.localize('Yes'),
-                cancelButtonText: this.localizationService.localize('No'),
+                confirmButtonText: this.localizationService.localize(autoUpdateRankPopup.confirmButton),
+                cancelButtonText: this.localizationService.localize(autoUpdateRankPopup.cancelButton),
                 confirmButtonColor: '#4CAF50',
                 cancelButtonColor: '#F44336',
                 reverseButtons: true,
@@ -190,11 +205,11 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
 
     createCancelConfirmConfig() {
         this.isShowConfirmPopup = true;
-        this.confirmPopupConfiguration.title = this.localizationService.localize('Confirm Cancel');
+        this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.confirmCancelTitle);
         this.confirmPopupConfiguration.message = this.localizationService
-            .localize('Are you sure you want to cancel updating conversion rank setting?');
-        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize('No');
-        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize('Yes');
+            .localize(autoUpdateRankPopup.confirmCancelUpdateMessage);
+        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelButton);
+        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.confirmButton);
         this.confirmPopupConfiguration.actionConfirmationButtonClass = autoUpdateRankPopup.xsW30;
         this.confirmPopupConfiguration.isActionConfirmationButtonLeft = autoUpdateRankPopup.isActionConfirmationButtonLeft;
     }
@@ -218,10 +233,12 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
             const currentLessThan = this.settingLevels.at(index).value.lessThan;
             const nextLessThan = nextRankSetting.value.lessThan;
 
-            if ('' !== currentLessThan && '' !== nextLessThan) {
+            if (STRING_EMPTY !== currentLessThan && STRING_EMPTY !== nextLessThan) {
                 if (Number(currentLessThan) <= Number(nextLessThan)) {
                     this.settingLevels.controls[index + 1].get('greaterThanEqual').setValue(Number(currentLessThan));
-                } else {
+                } else if (!this.settingLevels
+                    .at(index)
+                    .get('lessThan').errors) {
                     this.settingLevels
                         .at(index)
                         .get('lessThan')
@@ -251,16 +268,16 @@ export class UpdateRankSettingComponent extends BaseUpdateComponent implements O
                         this.dialogRef.close({id: this.rankSettingDetail.id});
                     } else {
                         this.setInFormationPopupConfiguration(
-                            'Update Fail',
-                            'Failed to update the conversion rank settings. Please try again.'
+                            autoUpdateRankPopup.updateFailTitle,
+                            autoUpdateRankPopup.updateRankSettingFailMessage
                         );
                     }
                 },
                 (error: Response) => {
                     this.isLoading = false;
                     this.setInFormationPopupConfiguration(
-                        'Update Fail',
-                        'Failed to update the conversion rank settings. Please try again.'
+                        autoUpdateRankPopup.updateFailTitle,
+                        autoUpdateRankPopup.updateRankSettingFailMessage
                     );
                 }
             );
