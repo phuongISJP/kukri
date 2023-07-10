@@ -11,10 +11,11 @@ import {
     StaffAccountService
 } from '../../../../app';
 import {inject, TestBed} from '@angular/core/testing';
-import {Observable, of} from 'rxjs';
+import {Observable, of, throwError} from 'rxjs';
 import {FormBuilder, FormControl} from '@angular/forms';
-import {MatDialog} from '@angular/material/dialog';
+import {MatDialog, MatDialogRef} from '@angular/material/dialog';
 import {ChangeDetectorRef} from '@angular/core';
+import {HttpErrorResponse} from '@angular/common/http';
 
 class MockCampaignService {
     getCampaigns(keyword: string, countryCode: string): Item[] {
@@ -111,6 +112,9 @@ class MockAutoUpdateRankService {
 
 }
 
+class MockMatDialog {
+    open() {}
+}
 describe('AutoUpdateRankComponent Test', () => {
 
     let underTest: AutoUpdateRankComponent;
@@ -124,6 +128,7 @@ describe('AutoUpdateRankComponent Test', () => {
     const mockLocalizationService = new MockLocalizationService();
     const mockDateRangePickerService = new MockDateRangePickerService();
     const mockFormBuilder = jasmine.createSpyObj('FormGroup', ['get', 'group']);
+    const mockMatDialog = new MockMatDialog();
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
@@ -137,12 +142,13 @@ describe('AutoUpdateRankComponent Test', () => {
                 {provide: LocalizationService, useValue: mockLocalizationService},
                 {provide: DateRangePickerService, useValue: mockDateRangePickerService},
                 {provide: FormBuilder, useValue: mockFormBuilder},
+                { provide: MatDialog, useValue: mockMatDialog }
             ]
         });
     });
 
     beforeEach(inject([CampaignService, CountryService, MomentService, MonthlyClosureService,
-            PermissionService, StaffAccountService, AutoUpdateRankService, LocalizationService, DateRangePickerService],
+            PermissionService, StaffAccountService, AutoUpdateRankService, LocalizationService, DateRangePickerService, MatDialog],
         (campaignService: CampaignService,
          countryService: CountryService,
          momentService: MomentService,
@@ -189,6 +195,7 @@ describe('AutoUpdateRankComponent Test', () => {
         spyOn(underTest, 'initForm').and.stub();
         spyOn(underTest, 'initConditions').and.stub();
         spyOn(underTest, 'initDateRangePicker').and.stub();
+        spyOn(underTest, 'init').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -203,6 +210,7 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(underTest.initDateRangePicker).toHaveBeenCalled();
         expect(underTest.publisherIds).toEqual(mockProcessedValue);
         expect(underTest.campaignIds).toEqual(mockProcessedValue);
+        expect(underTest.init).toHaveBeenCalled();
     });
 
 
@@ -227,7 +235,7 @@ describe('AutoUpdateRankComponent Test', () => {
         spyOn(mockAutoUpdateRankService, 'getRankSettingsHistories').and.returnValue(of(expected));
 
         // when
-        underTest.history(conversionRank);
+        underTest.showHistory(conversionRank);
 
         // then
         expect(underTest.isLoading).toEqual(false);
@@ -345,5 +353,36 @@ describe('AutoUpdateRankComponent Test', () => {
         expect(underTest.isLoading).toEqual(false);
         expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith('Update Fail',
             'Failed to update the status. Please try again.');
+    });
+
+    it('Method processConversionRankSettingDetails SHOULD show the error popup WHEN occurred error', () => {
+        // given
+        const id = '64a122cc27e872108833fe93';
+        const errorResponse = new HttpErrorResponse({ status: 500 });
+        spyOn(underTest, 'setInFormationPopupConfiguration').and.stub();
+        spyOn(mockAutoUpdateRankService, 'getConversionRankSettingDetails').and.returnValue(throwError(errorResponse));
+
+        // when
+        underTest.processConversionRankSettingDetails(id);
+
+        // then
+        expect(underTest.isLoading).toEqual(false);
+        expect(underTest.setInFormationPopupConfiguration).toHaveBeenCalledWith('Search Fail',
+            'Failed to search conversion rank setting Details. Please try again.');
+    });
+
+    it('Method processConversionRankSettingDetails SHOULD show the details popup WHEN not occurred error', () => {
+        // given
+        const id = '64a122cc27e872108833fe93';
+        const responseData = { details: 'conversion details' };
+        spyOn(mockMatDialog, 'open').and.stub();
+        spyOn(mockAutoUpdateRankService, 'getConversionRankSettingDetails').and.returnValue(of(responseData));
+
+        // when
+        underTest.processConversionRankSettingDetails(id);
+
+        // then
+        expect(underTest.isLoading).toEqual(false);
+        expect(mockMatDialog.open).toHaveBeenCalled();
     });
 });

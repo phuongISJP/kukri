@@ -73,7 +73,7 @@ export class BaseUpdateComponent {
     confirmPopupConfiguration = new PopupConfiguration();
     failPopupConfiguration = new PopupConfiguration();
     successPopupConfiguration = new PopupConfiguration();
-    inFormationPopupConfiguration = new PopupConfiguration();
+    showInFormationPopupConfiguration = new PopupConfiguration();
 
     staffEmailUrl: string;
     localizationUpdateEmailMessage: string;
@@ -347,12 +347,12 @@ export class BaseUpdateComponent {
     }
 
     setInFormationPopupConfiguration(title: string, message: string) {
-        this.inFormationPopupConfiguration.title = title;
-        this.inFormationPopupConfiguration.actionConfirmationButtonName =
+        this.showInFormationPopupConfiguration.title = title;
+        this.showInFormationPopupConfiguration.actionConfirmationButtonName =
             defaultPopupActionsButtonName.confirmation;
-        this.inFormationPopupConfiguration.actionConfirmationButtonClass =
+        this.showInFormationPopupConfiguration.actionConfirmationButtonClass =
             conversionPopupActionsButtonClass.xsW30;
-        this.inFormationPopupConfiguration.message = message;
+        this.showInFormationPopupConfiguration.message = message;
         this.isShowInformationPopup = true;
     }
 }

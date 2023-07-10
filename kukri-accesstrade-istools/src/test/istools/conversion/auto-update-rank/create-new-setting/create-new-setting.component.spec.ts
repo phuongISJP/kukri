@@ -13,7 +13,7 @@ import {
 } from '../../../../../app';
 import {inject, TestBed} from '@angular/core/testing';
 import {Observable, of} from 'rxjs';
-import {FormBuilder, FormGroup} from '@angular/forms';
+import {FormArray, FormBuilder, FormControl, FormGroup} from '@angular/forms';
 import {MatDialogRef} from '@angular/material/dialog';
 import {
     CreateNewSettingComponent
@@ -80,6 +80,18 @@ class MockAutoUpdateRankService {
 
 }
 
+const mockFormArray = new FormArray([
+    new FormGroup({
+        greaterThanEqual: new FormControl(1),
+        lessThan: new FormControl(2),
+        rank: new FormControl(3)
+    }),
+    new FormGroup({
+        greaterThanEqual: new FormControl(3),
+        lessThan: new FormControl(6),
+        rank: new FormControl(9)
+    })
+]);
 describe('CreateNewSettingComponent Test', () => {
     let underTest: CreateNewSettingComponent;
     const mockCountryService = new MockCountryService();
@@ -137,7 +149,9 @@ describe('CreateNewSettingComponent Test', () => {
                 autoUpdateRankService,
                 dialogRef
             );
-            underTest.createForm = new FormGroup({});
+            underTest.createForm = new FormGroup({
+                settingLevels: mockFormArray
+            });
         }));
     it('Method handleCreate SHOULD call api to crate rank settings and show the success popup when not occurred error', () => {
         // given
@@ -198,5 +212,26 @@ describe('CreateNewSettingComponent Test', () => {
         // then
         expect(underTest.createCancelConfirmConfig).toHaveBeenCalled();
         expect(underTest.close).not.toHaveBeenCalled();
+    });
+
+    it('Method onInputChange SHOULD update the next rank setting WHEN changing lessThan field and exists the next rank setting', () => {
+        // given
+        const index = 0;
+        const formControlName = 'lessThan';
+        const formGroup = mockFormArray.at(0);
+
+        const nextRankSetting = mockFormArray.at(1);
+        spyOn(mockFormArray, 'at').and.returnValues(formGroup, nextRankSetting);
+        spyOn(nextRankSetting.get('greaterThanEqual'), 'setValue');
+        spyOn(formGroup, 'markAsDirty');
+
+        // when
+        underTest.onInputChange(null, 0, formControlName);
+
+        // then
+        expect(underTest.settingLevels.at).toHaveBeenCalledWith(index);
+        expect(underTest.settingLevels.at).toHaveBeenCalledWith(index + 1);
+        expect(nextRankSetting.get('greaterThanEqual').setValue).toHaveBeenCalledWith(2);
+        expect(formGroup.markAsDirty).toHaveBeenCalled();
     });
 });

@@ -155,7 +155,7 @@
                                             (click)="addMoreConversionRankSetting(item)"></button>
                                     <button class="btn btn-default fa fa-clock-o cursor-pointer" data-toggle="tooltip"
                                             data-placement="right" title="{{'History' | translate}}"
-                                            (click)="history(item)"></button>
+                                            (click)="showHistory(item)"></button>
                                 </td>
                             </tr>
                         </ng-container>
@@ -181,5 +181,5 @@
 <loader [isLoaderVisible]="isLoading"></loader>
 <at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
           [isVisible]="isShowConfirmPopup"></at-popup>
-<at-popup [popupConfiguration]="inFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()"
+<at-popup [popupConfiguration]="showInFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()"
           [isVisible]="isShowInformationPopup"></at-popup>

@@ -25,12 +25,12 @@ export module autoUpdateRankPopup {
     export const xsW30 = 'text-center-xs buttons-xs w30-xs';
     export const createSuccessTitle = 'Create Success';
     export const createFailTitle = 'Create Fail';
-    export const createFailMessage = 'The conversion rank settings have been created success';
+    export const createFailMessage = 'Failed to create the conversion rank settings. Please try again.';
     export const createSuccessMessage = 'The conversion rank settings have been created success';
     export const updateSuccessTitle = 'Update Success';
     export const updateStatusSuccessMessage = 'The status have been updated success';
     export const updateFailTitle = 'Update Fail';
-    export const updateStatusFailMessage = 'The status have been updated success';
+    export const updateStatusFailMessage = 'Failed to update the status. Please try again.';
     export const searchFailTitle = 'Search Fail';
     export const searchSettingHistoriesFailMessage = 'Failed to search rank setting histories. Please try again.';
     export const searchRankSettingFailMessage = 'Failed to search conversion rank setting . Please try again.';

@@ -22,7 +22,7 @@ export class AutoUpdateRankService {
     /**
      * Returns conversion rank settings.
      * @param {AutoUpdateConversionCondition} conditions - the conversion rank settings search condition
-     * @param {zoneId} zoneId - zoneId of the country
+     * @param {string} zoneID - zoneID of the country
      * @return Conversion rank settings report
      */
     getRankSettings(
@@ -49,7 +49,7 @@ export class AutoUpdateRankService {
 
     /**
      * Returns conversion rank setting histories.
-     * @param {string} id - the id of conversion rank setting
+     * @param {string} ID - the ID of conversion rank setting
      * @return {ConversionRankHistories []} collected of conversion rank histories.
      */
     getRankSettingsHistories(id: string): Observable<ConversionRankHistories[]> {
@@ -60,7 +60,7 @@ export class AutoUpdateRankService {
 
     /**
      * Returns conversion rank setting details.
-     * @param {string} id - the id of conversion rank setting
+     * @param {string} ID - the ID of conversion rank setting
      * @return {AutoUpdateConversionRankSettingDetails} conversion rank details.
      */
     getConversionRankSettingDetails(id: string): Observable<AutoUpdateConversionRankSettingDetails> {
@@ -72,7 +72,7 @@ export class AutoUpdateRankService {
     /**
      * Create new conversion rank settings via Gurkha API
      * @param {AutoUpdateConversionRankCreatePayload} payload - data for create new conversion rank settings
-     * @param {zoneId} zoneId - zoneId of the country
+     * @param {string} zoneID - zoneID of the country
      * @returns {Observable<number>}
      */
     createConversionRankSettings(
@@ -123,7 +123,7 @@ export class AutoUpdateRankService {
 
     /**
      * Create campaign IDs parameter
-     * @param {string} campaignIds - the campaign IDs
+     * @param {string} campaignIDs - the campaign IDs
      * @param {string[]} parameters - the collected parameters
      */
     createCampaignIdsParameter(
@@ -153,9 +153,9 @@ export class AutoUpdateRankService {
     /**
      * Returns date parameter.
      * @param {string} date - the raw date parameter
-     * @param {zoneId} zoneId - zoneId of the country
+     * @param {string} zoneID - zoneID of the country
      * @param {number} numberOfDays - number of days need to be added.
-     * @return encoded date with zoneId
+     * @return encoded date with zoneID
      */
     createDateParameter(date: string, zoneId: string, numberOfDays: number = 0): string {
         const dateTime = this.momentService.addDays(date, zoneId, numberOfDays);

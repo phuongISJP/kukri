@@ -248,7 +248,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         );
     }
 
-    history(item: ConversionRank) {
+    showHistory(item: ConversionRank) {
         this.isLoading = true;
         this.autoUpdateRankService.getRankSettingsHistories(item.id).subscribe(
             (responseData: ConversionRankHistories[]) => {
