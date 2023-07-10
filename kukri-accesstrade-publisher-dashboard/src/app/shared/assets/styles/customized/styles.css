@@ -1210,3 +1210,12 @@ p .pr5 {
   z-index: 1;
   background: white;
 }
+
+.b24-widget-button-position-bottom-right {
+    bottom: 20px!important;
+    right: 20px!important;
+}
+
+.b24-widget-button-inner-container, .bx-touch .b24-widget-button-inner-container {
+    transform: scale(.75) !important;
+}
