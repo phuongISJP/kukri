@@ -71,7 +71,6 @@ code:focus {
     justify-content: center;
     align-items: center;
     text-align: center;
-    min-height: 100vh;
 }
 
 .modal-body {
@@ -120,6 +119,18 @@ code:focus {
     font-style: normal;
     font-size: 14px;
     line-height: 20px;
+}
+
+.affiliate-link-modal {
+    overflow: unset;
+    .modal-dialog {
+        max-width: 90%;
+        max-height: 90%;
+        overflow: auto;
+        .modal-body {
+            overflow: unset;
+        }
+    }
 }
 
 @keyframes select {to { -webkit-user-select:text;

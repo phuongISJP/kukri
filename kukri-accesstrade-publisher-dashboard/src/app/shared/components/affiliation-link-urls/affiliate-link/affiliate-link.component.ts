@@ -7,7 +7,7 @@ import { localStorageName } from '../../../constants';
 @Component( {
     selector: 'at-affiliate-link',
     templateUrl: 'affiliate-link.component.html',
-    styleUrls: ['../affiliation-link-urls.component.css']
+    styleUrls: ['../affiliation-link-urls.component.scss']
 } )
 
 export class AffiliateLinkComponent implements OnInit {
