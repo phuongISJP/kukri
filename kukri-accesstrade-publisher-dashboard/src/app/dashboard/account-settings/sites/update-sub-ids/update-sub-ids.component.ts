@@ -79,7 +79,14 @@ export class UpdateSubIdsComponent {
         this.isLoading = true;
         this.isFailed = false;
         const subIdGroup: SubIdGroup = new SubIdGroup();
-        subIdGroup.subIds = this.optionalSubIdsList.concat( this.customSubIdsList );
+        let convertedOptionalSubIds: SubId[] = [];
+        const optionalSubIdsSelected = this.optionalSubIdsFormArray.value.filter( ( subId: SubId ) => subId.value );
+        if ( optionalSubIdsSelected.length > 0 ) {
+            convertedOptionalSubIds = optionalSubIdsSelected.map( ( subId: SubId ) => {
+                return new SubId( subId.label, '{' + subId.name + '}', subId.name );
+            } );
+        }
+        subIdGroup.subIds = convertedOptionalSubIds.concat( this.customSubIdsList );
         if ( JSON.stringify( this.tempSubIds ) === JSON.stringify( this.customSubIdsList ) && this.editTrackingUrlForm.valid ) {
             this.siteService.updateSubIds( this.siteId, subIdGroup ).subscribe(
                 ( isUpdated: boolean ) => {
@@ -216,12 +223,10 @@ export class UpdateSubIdsComponent {
 
     updateCustomSubId( i: number ) {
         this.tempSubIds[i] = this.customSubIdsFormArray.at( i ).value;
-        this.customSubIdsFormArray.at( i ).markAsPristine();
     }
 
     resetCustomSubId( i: number ) {
         this.customSubIdsFormArray.at( i ).patchValue( this.tempSubIds[i] );
-        this.customSubIdsFormArray.at( i ).markAsPristine();
     }
 
     isEditing() {
