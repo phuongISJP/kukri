@@ -40,7 +40,7 @@ describe( 'AffiliateLinkComponent Test', () => {
         underTest.link = affiliateLink;
         spyOn(mockLocalStorageService, 'getStringItem').and.returnValue(JSON.stringify([affiliateLink]));
         underTest.subIds = [
-            new SubId('subIds', '1'),
+            { name: 'subIds', value: '1' }
         ];
         underTest.subIdsString = 'subIds=1';
         const expectedUrlWithoutSubIds = urlWithoutSubIds;

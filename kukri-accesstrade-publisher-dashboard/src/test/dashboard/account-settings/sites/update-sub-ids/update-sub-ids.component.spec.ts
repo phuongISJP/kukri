@@ -3,17 +3,13 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { SiteService, SubId, SubIdGroup } from '../../../../../app';
 import { Observable, of } from 'rxjs';
 import { TranslateService } from "@ngx-translate/core";
-import { FormBuilder } from "@angular/forms";
+import { FormBuilder, FormsModule, ReactiveFormsModule } from "@angular/forms";
 import {
     UpdateSubIdsComponent
 } from '../../../../../app/dashboard/account-settings/sites/update-sub-ids/update-sub-ids.component';
 
 class MockActivatedRoute {
-    snapshot = {
-        params: {
-            siteId: 123
-        },
-    };
+    params = of( {} );
 }
 
 class MockSiteService {
@@ -39,7 +35,7 @@ class MockRouter {
 class MockFormBuilder {
     group() {
         return {
-            valueChanges: of({}),
+            valueChanges: of( {} ),
             patchValue: () => {
             },
         };
@@ -47,7 +43,7 @@ class MockFormBuilder {
 
     control() {
         return {
-            valueChanges: of({}),
+            valueChanges: of( {} ),
             patchValue: () => {
             },
         };
@@ -55,20 +51,26 @@ class MockFormBuilder {
 
     get() {
         return {
-            valueChanges: of({}),
+            valueChanges: of( {} ),
             patchValue: () => {
             },
         };
     }
+
     array() {
         return {
-            valueChanges: of({}),
+            valueChanges: of( {} ),
             patchValue: () => {
             },
         };
     }
+
     valid() {
         return true;
+    }
+
+    valueChanges() {
+        return of( {} );
     }
 }
 
@@ -97,10 +99,10 @@ describe( 'UpdateSubIdComponent Test', () => {
                 { provide: Router, useValue: mockRouter },
                 { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: FormBuilder, useValue: mockFormBuilder },
-            ]
+            ],
+            imports: [FormsModule, ReactiveFormsModule],
         } );
         mockRouter = jasmine.createSpyObj( 'Router', ['navigate'] );
-        mockActivatedRoute.snapshot.params = { siteId: 123 };
     } );
 
     beforeEach( inject( [SiteService, TranslateService, Router, ActivatedRoute, FormBuilder],
@@ -108,7 +110,7 @@ describe( 'UpdateSubIdComponent Test', () => {
             underTest = new UpdateSubIdsComponent( siteService, translate, router, route, fb );
         } ) );
 
-    it( 'Method prepareTrackingParams SHOULD prepare tracking params correctly', async () => {
+    it( 'Method prepareTrackingParams SHOULD prepare tracking params correctly', () => {
         // given
         const otpSubIds: SubId[] = [
             { label: 'OTP 1', value: 'otp-value-1', name: 'otp-1' },
@@ -120,7 +122,7 @@ describe( 'UpdateSubIdComponent Test', () => {
         ];
 
         // when
-        await underTest.prepareTrackingParams( otpSubIds, customSubIds );
+        underTest.prepareTrackingParams( otpSubIds, customSubIds );
 
         // then
         expect( underTest.currentParams ).toBe( 'otp-1={otp-1}&otp-2={otp-2}&custom-1=custom-value-1&custom-2=custom-value-2' );
