@@ -159,33 +159,33 @@
             <div class="pd4  text-font-normal">
               <a href="javascript:;"
                 (click)="showFullCountries = !showFullCountries">
-              <div *ngIf="showFullCountries">{{"Show less" | translate}}</div>
-              <div *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
+              <div class="mb15" *ngIf="showFullCountries">{{"Show less" | translate}}</div>
+              <div class="mb15" *ngIf="!showFullCountries">{{"Show More" | translate}}</div>
               </a>
             </div>
           </div>
-    <div class ="col-md-4 col-xs-6">
-          <div>
-            <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
-            <div class="pd4 text-font-normal">
-              <div *ngFor="let targetDevice of targetDevices" class="traffic-restriction-options">
-                <button type="button"
-                  class="btn ion btn-icon-circle icon {{targetDevice.value | siteStatusIconClass}}"
-                  title="{{targetDevice.value}}"></button><div class="pl6">{{targetDevice.name}}</div><br>
-              </div>
-            </div>
-          </div>
-          </div>
-    <div class ="col-md-4 col-xs-6">
-          <div>
-            <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
-            <div class="countries-lable" [class.expand]="showFullCountries">
+          <div class="col-md-4 col-xs-6">
+            <div>
+              <div class="traffic-details-label text-font-bold">{{"Target Devices" | translate}}</div>
               <div class="pd4 text-font-normal">
-                <div class="" *ngFor="let targetCountry of campaign.customerCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
+                <div *ngFor="let targetDevice of targetDevices" class="traffic-restriction-options">
+                  <button type="button" class="btn ion btn-icon-circle icon {{targetDevice.value | siteStatusIconClass}}"
+                    title="{{targetDevice.value}}"></button>
+                  <div class="pl6">{{targetDevice.name}}</div><br>
                 </div>
               </div>
             </div>
           </div>
+          <div class ="col-md-4 col-xs-12">
+            <div>
+              <div class="traffic-details-label text-font-bold ">{{"Target Countries" | translate}}</div>
+              <div class="countries-lable" [class.expand]="showFullCountries">
+                <div class="pd4 text-font-normal">
+                  <div class="" *ngFor="let targetCountry of campaign.customerCountries" class="traffic-restriction-options"><div class="pl6"><li>{{targetCountry}}</li></div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
