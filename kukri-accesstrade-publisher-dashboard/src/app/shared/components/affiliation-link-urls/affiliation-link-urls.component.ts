@@ -6,7 +6,7 @@ import { SiteService } from "../../services";
 @Component( {
     selector: "at-affiliation-link-urls",
     templateUrl: "affiliation-link-urls.component.html",
-    styleUrls: ['./affiliation-link-urls.component.css']
+    styleUrls: ['./affiliation-link-urls.component.scss']
 } )
 
 export class AffiliationLinkUrlsComponent implements OnInit{
