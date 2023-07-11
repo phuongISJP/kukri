@@ -2,11 +2,11 @@
   <div *ngIf="isNew">
     <div class="row">
       <h4 class="col-md-11 col-xs-11 d-inline-block">{{"Affiliate link is generated successfully!" | translate}}</h4>
-      <a (click)="isDisplayCreativeLinks = !isDisplayCreativeLinks;" class="col-md-1 col-xs-1 ion ion-android-close"></a>
+      <a (click)="onClosePanel()" class="col-md-1 col-xs-1 ion ion-android-close"></a>
     </div>
     <hr>
   </div>
-  <affiliate-notice [notice]="notice" className="mb10"></affiliate-notice>
+  <affiliate-notice *ngIf="subIds.length > 0 && !isAffiliateLink" [notice]="notice | translate" className="mb10"></affiliate-notice>
   <div class="col-md-12 col-xs-12 text-center">
     <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
       messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
@@ -26,6 +26,7 @@
                      [linkTitle]="isAffiliateLink ? 'Affiliate Link' : 'Quick Link'"
                      [link]="customCreative.affiliateLink"
                      [subIds]="subIds"
+                     [isAffiliateLink]="isAffiliateLink"
                      [hideButton]="isAffiliateLink"
                      (copyAffiliateLink)="onCopyAffiliateLink($event)"
                      (shareAffiliateLink)="share($event)"

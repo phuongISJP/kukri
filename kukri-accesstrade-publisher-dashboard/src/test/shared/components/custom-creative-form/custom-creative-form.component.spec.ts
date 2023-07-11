@@ -6,12 +6,12 @@ import {
     ADDITIONAL_SUB_ID,
     AdditionalSubId,
     CreativeService,
-    CustomCreative,
-    CustomCreativeFormComponent,
-    defaultAcceptedLandingUrlsPattern,
+    CustomCreative, CustomCreativeData,
+    CustomCreativeFormComponent, CustomCreativeLinksSearchCondition,
+    defaultAcceptedLandingUrlsPattern, GoogleChartsService,
     INPUT_MAX_URL,
     Item,
-    ItemGroup,
+    ItemGroup, MomentService,
     SiteService,
     SubId,
     SubIdGroup
@@ -20,25 +20,18 @@ import { Assert } from '../../../assert';
 import {
     CampaignAcceptLinkRule
 } from '../../../../app/shared/models/campaigns/creatives/campaign-accept-link-rule.model';
-import { Subscription } from "rxjs/Subscription";
+import { Subscription } from 'rxjs/Subscription';
 
 class MockCreativeService {
 
-    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>([]);
+    currentPageCustomCreatives: BehaviorSubject<CustomCreativeData> = new BehaviorSubject<CustomCreativeData>(null);
+    currentPageCustomCreatives$: Observable<CustomCreativeData> = this.currentPageCustomCreatives.asObservable();
 
-    listCustomCreatives(siteId: number, campaignId: number): Observable<CustomCreative[]> {
+    listCustomCreatives(siteId: number, campaignId: number, conditions: any): Observable<any> {
         return null;
     }
     getCustomCreativeAcceptedUrls(siteId: number, campaignId: number): Observable<any> {
         return null;
-    }
-
-    generateCustomCreative(siteId: number, campaignId: number, newCustomCreative: CustomCreative): Observable<any> {
-        return null;
-    }
-
-    listOriginalCreatives(siteId: number, campaignId: number): Observable<any> {
-        return of([]);
     }
 
     getCustomCreativeEnabledCampaigns( siteId: number ): Observable<any> {
@@ -56,29 +49,61 @@ class MockSiteService {
     }
 }
 
+class MockGoogleChartsService {
+    isSmartPhoneWidth(): boolean {
+        return false;
+    }
+}
+
+class MockMomentService {
+    getMoment() {
+        return null;
+    }
+    formatDate( momentDate: any, dateFormat: string ): string {
+        return null;
+    }
+
+    getDateToday(): any {
+        return null;
+    }
+
+    getDateDaysBefore( days: number ): any {
+        return null;
+    }
+}
+
 describe("CustomCreativeFormComponent Test", () => {
     let underTest: CustomCreativeFormComponent;
     const mockCreativeService = new MockCreativeService();
     const mockSiteService = new MockSiteService();
+    const mockGoogleChartsService = new MockGoogleChartsService();
+    const mockMomentService = new MockMomentService();
     const siteId: number = 100;
 
     beforeEach(() => {
         TestBed.configureTestingModule({
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
-                { provide: SiteService, useValue: mockSiteService }
+                { provide: SiteService, useValue: mockSiteService },
+                { provide: GoogleChartsService, useValue: mockGoogleChartsService},
+                { provide: MomentService, useValue: mockMomentService}
             ]
         });
     });
 
     beforeEach(
-        inject([CreativeService, SiteService],
+        inject([CreativeService, SiteService, GoogleChartsService, MomentService],
             (
                 creativeService: CreativeService,
-                siteService: SiteService) => {
+                siteService: SiteService,
+                googleChartsService: GoogleChartsService,
+                momentService: MomentService
+            ) => {
                 underTest = new CustomCreativeFormComponent(
                     siteService,
-                    creativeService
+                    creativeService,
+                    googleChartsService,
+                    momentService,
                 );
                 underTest.customCreativeSubscription = new Subscription();
             }
@@ -93,6 +118,9 @@ describe("CustomCreativeFormComponent Test", () => {
         const subIdGroups: SubIdGroup = new SubIdGroup();
         underTest.isCustomCreativeAvailable = true;
         underTest.isMultipleCustomCreative = false;
+        underTest.isMobileView = false;
+        spyOn(underTest, 'initConditions').and.stub();
+        spyOn(mockGoogleChartsService, 'isSmartPhoneWidth').and.returnValue(false);
         spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(siteId);
         spyOn(mockCreativeService, 'getCustomCreativeAcceptedUrls').and.returnValue(Observable.of(acceptedUrls));
         spyOn(mockCreativeService, 'getCustomCreativeEnabledCampaigns').and.returnValue(Observable.of([]));
@@ -106,6 +134,7 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).not.toBeNull();
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.siteId).toEqual(siteId);
+        expect(underTest.isMobileView).toBeFalsy();
         expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
         expect(mockCreativeService.getCustomCreativeAcceptedUrls).toHaveBeenCalledWith(siteId, underTest.campaignId);
         expect(mockCreativeService.getCustomCreativeEnabledCampaigns).not.toHaveBeenCalledWith(siteId);
@@ -710,7 +739,6 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         const expectedSelectedCampaign = new Item('Shopee', 1);
         underTest.campaignId = 1;
-        spyOn(underTest, 'refreshCustomCreatives').withArgs(underTest.campaignId).and.stub();
         spyOn(underTest, 'getCustomCreativeAcceptedUrls').and.stub();
         spyOn(underTest, 'landingUrlsChanged').and.stub();
 
@@ -718,14 +746,12 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.onCampaignChanged(expectedSelectedCampaign);
 
         // then
-        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId);
         expect(underTest.selectedCampaign).toEqual(expectedSelectedCampaign);
         expect(underTest.newCustomCreative.campaignName).toEqual('Shopee');
         expect(underTest.newCustomCreative.campaignId).toEqual(1);
         expect(underTest.campaignId).toEqual(1);
         expect(underTest.getCustomCreativeAcceptedUrls).toHaveBeenCalled();
         expect(underTest.landingUrlsChanged).toHaveBeenCalled();
-        expect(underTest.customCreativeSubscription).toBeDefined();
     });
 
     it('Method onCampaignChanged SHOULD not call getCustomCreativeAcceptedUrls and landingUrlsChanged WHEN is not selectedCampaign', () => {
@@ -733,7 +759,6 @@ describe("CustomCreativeFormComponent Test", () => {
         const expectedSelectedCampaign = undefined;
         spyOn(underTest, 'getCustomCreativeAcceptedUrls').and.stub();
         spyOn(underTest, 'landingUrlsChanged').and.stub();
-        spyOn(underTest.customCreativeSubscription, 'unsubscribe').and.stub();
 
         // when
         underTest.onCampaignChanged(expectedSelectedCampaign);
@@ -749,7 +774,6 @@ describe("CustomCreativeFormComponent Test", () => {
         expect(underTest.acceptedUrls).toEqual(null);
         expect(underTest.getCustomCreativeAcceptedUrls).not.toHaveBeenCalled();
         expect(underTest.landingUrlsChanged).not.toHaveBeenCalled();
-        expect(underTest.customCreativeSubscription.unsubscribe).toHaveBeenCalled();
     });
 
     it('Method closeAcceptedUrlFormat SHOULD return correct WHEN called', () => {
@@ -786,6 +810,8 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         const campaignId = 1;
         underTest.siteId = 2;
+        const conditions = new CustomCreativeLinksSearchCondition(1, 15);
+        underTest.conditions = conditions;
         const mockCustomCreatives = [
             new CustomCreative('https://subdomain.example1.com', 'https://test1.com/test.jpg'),
             new CustomCreative('https://subdomain.example2.com', 'https://test2.com/test.jpg'),
@@ -797,7 +823,7 @@ describe("CustomCreativeFormComponent Test", () => {
         underTest.refreshCustomCreatives(campaignId);
 
         // then
-        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId);
+        expect(mockCreativeService.listCustomCreatives).toHaveBeenCalledWith(underTest.siteId, campaignId, conditions);
     });
 
     function initSubIds(): Array<SubId> {

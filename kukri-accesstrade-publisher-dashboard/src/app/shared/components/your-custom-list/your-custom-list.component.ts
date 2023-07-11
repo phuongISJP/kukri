@@ -1,41 +1,61 @@
-import { Component, EventEmitter, Input, OnDestroy } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit } from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
-import { CustomCreative, CustomCreativeLinksSearchCondition, DownloadCreative, } from '../../models';
 import {
-    CampaignService,
+    CustomCreative,
+    CustomCreativeData,
+    CustomCreativeLinksSearchCondition,
+    DownloadCreative,
+} from '../../models';
+import {
     CountryService,
     CreativeService,
     DateRangePickerService,
-    FileService,
     GoogleChartsService,
     LocalizationService,
     LocalStorageService,
     MomentService,
-    PublisherAccountService,
-    ReportService,
     SiteService
 } from '../../services';
 import { DatePipe } from '@angular/common';
-import { DateBasedReportComponent } from '../../../dashboard/sites/reports/date-based-report.component';
 import { CREATIVE_IDS_KEY, EMPTY_CELL } from '../../constants/custom-creative/custom-creative';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
 import { Subscription } from 'rxjs/Subscription';
-import { localStorageName } from "../../constants";
+import { defaultPeriodForMonthlyReport, localStorageName } from '../../constants';
 import subIds = localStorageName.subIds;
+import { Router } from '@angular/router';
+
 @Component( {
     selector: 'app-your-custom-list',
     templateUrl: './your-custom-list.component.html',
     styleUrls: ['./your-custom-list.component.scss']
 } )
 
-export class YourCustomListComponent extends DateBasedReportComponent implements OnDestroy{
+export class YourCustomListComponent implements OnInit, OnDestroy {
 
+    constructor(
+        protected creativeService: CreativeService,
+        protected countryService: CountryService,
+        protected googleChartsService: GoogleChartsService,
+        protected localizationService: LocalizationService,
+        protected siteService: SiteService,
+        private translate: TranslateService,
+        private datePipe: DatePipe,
+        protected dateRangePickerService: DateRangePickerService,
+        protected momentService: MomentService,
+        protected localStorageService: LocalStorageService,
+        private router: Router,
+    ) {
+
+    }
+    dateRangePicker: any;
     @Input() campaignTabAvailable: boolean;
     @Input() campaignId: number;
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
+    @Input() autoOpenCreated: boolean;
 
     siteId: number;
     isCustomCreativeAvailable = false;
+    zoneId: string;
 
     isSearchingConditionExpanded: boolean;
     pickerRangeSwitch = false;
@@ -43,20 +63,17 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     pages = [15, 30, 60];
     mobilePages = [10, 20, 40];
     customCreatives: CustomCreative[] = [];
-    customCreativesFilter: CustomCreative[] = [];
     groupedCustomCreatives: CustomCreative[][] = [];
     conditions: CustomCreativeLinksSearchCondition = new CustomCreativeLinksSearchCondition();
 
-    createdCustomCreative: CustomCreative = new CustomCreative();
-    isDisplayCreatedCreative = false;
     isMobileView: boolean;
 
     allowedCreativeGroupPerPage: number;
-    isDisplayPagination = false;
     creativeStartIndex = 1;
     creativeEndIndex: number;
     totalCreativeCount: number;
     pageIndex = 1;
+    totalPages: number;
     maximumCreativePerPage: number;
     paginationMessage = 'PaginationMessage {}';
     localizedPaginationMessage = '';
@@ -65,71 +82,78 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     isShowingSearch = false;
     creativeBoxWidth: any;
     lastedCreativeIds: any[] = [];
-    isExpanded = new EventEmitter<boolean>();
     customCreativeSubscription: Subscription;
+    isLoading = false;
+    protected readonly localStorageName = localStorageName;
+    protected readonly subIds = subIds;
+    fromDate: string;
+    toDate: string;
+    fromDateForDownload: string;
+    toDateForDownload: string;
+    newestId: number;
 
-    constructor(
-        protected creativeService: CreativeService,
-        protected googleChartsService: GoogleChartsService,
-        protected localizationService: LocalizationService,
-        protected siteService: SiteService,
-        private translate: TranslateService,
-        private datePipe: DatePipe,
-        protected campaignService: CampaignService,
-        protected dateRangePickerService: DateRangePickerService,
-        protected momentService: MomentService,
-        protected reportService: ReportService,
-        protected fileService: FileService,
-        protected countryService: CountryService,
-        protected publisherAccountService: PublisherAccountService,
-        protected localStorageService: LocalStorageService,
-    ) {
-        super( creativeService, siteService, campaignService, dateRangePickerService,
-            momentService, googleChartsService, reportService, localizationService,
-            fileService, countryService, publisherAccountService );
-    }
+    protected readonly Number = Number;
 
     ngOnInit(): void {
         this.getIdFromStorage();
+        this.initConditions();
+        this.initDateRangePicker( this.fromDate, this.toDate );
+        this.updateOnLanguageChange();
         this.siteId = this.siteService.getCurrentSiteId();
         this.isCustomCreativeAvailable = this.campaignTabAvailable;
-        this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
-        this.getCustomCreatives();
+        this.customCreativeSubscription = this.creativeService.currentPageCustomCreatives$
+            .subscribe( ( data: CustomCreativeData ) => {
+                this.customCreatives = data.content;
+                if ( this.customCreatives.length > this.conditions.limit ) {
+                    this.customCreatives = this.customCreatives.slice( 0, this.conditions.limit );
+                    this.totalPages = Math.ceil( data.totalItems / this.conditions.limit );
+                }
+                if ( this.lastedCreativeIds.length > 0 ) {
+                    const creativeIds = this.lastedCreativeIds.map( ( item ) => {
+                        return item.creativeId;
+                    } );
+                    this.customCreatives.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = creativeIds.indexOf( creative.id ) > -1;
+                    } );
+                }
+                this.newestId = this.router.parseUrl( this.router.url ).queryParams['createdId'];
+                if (this.newestId && this.autoOpenCreated) {
+                    const creativeShouldOpen = this.customCreatives.find( ( creative: CustomCreative ) => creative.id === Number(this.newestId) );
+                    if (creativeShouldOpen && creativeShouldOpen.isNew) { this.openOnlySelectedCreative(creativeShouldOpen.id); }
+                }
+                this.totalCreativeCount = data.totalItems;
+                this.isNoData = this.totalCreativeCount === 0;
+                this.isShowingSearch = !this.isNoData;
+                this.setGroupedCustomCreatives( this.customCreatives, this.maximumCreativePerPage );
+            } );
     }
 
     ngOnDestroy(): void {
-        this.customCreativeSubscription.unsubscribe();
+        if ( this.customCreativeSubscription ) {
+            this.customCreativeSubscription.unsubscribe();
+        }
     }
 
     getIdFromStorage() {
         const ids = this.localStorageService.getStringItem( CREATIVE_IDS_KEY );
         ids ? this.lastedCreativeIds = JSON.parse( ids ) : this.lastedCreativeIds = [];
     }
-    getCustomCreatives() {
+
+    refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
         this.isLoading = true;
-        this.customCreativeSubscription = this.creativeService.allCustomCreatives$
-            .subscribe( ( customCreatives: CustomCreative[] ) => {
-                    this.customCreatives = customCreatives.sort( ( a, b ) => {
-                        return b.id - a.id;
+        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        if ( pageLimit ) {
+            this.conditions.limit = pageLimit;
+        }
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
+            .subscribe( ( response: CustomCreativeData ) => {
+                    if (response.content.length > 0) {  response.content.forEach( ( creative: CustomCreative ) => {
+                        creative.isNew = this.lastedCreativeIds.indexOf( creative.id ) > -1;
                     } );
-                    this.getIdFromStorage();
-                    if ( this.lastedCreativeIds.length > 0 ) {
-                        const creativeIds = this.lastedCreativeIds.map( ( item ) => {
-                            return item.creativeId;
-                        } );
-                        this.customCreatives.forEach( ( creative: CustomCreative ) => {
-                            if ( creativeIds.indexOf( creative.id ) > -1 ) {
-                                creative.isNew = true;
-                            }
-                        } );
                     }
-                    this.totalCreativeCount = this.customCreatives.length;
-                    this.isNoData = this.totalCreativeCount === 0;
-                    this.isShowingSearch = !this.isNoData;
-                    this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
-                    this.initConditions();
-                    this.setRangePicker();
-                    this.updateOnLanguageChange();
+                    this.creativeService.currentPageCustomCreatives.next( response );
+                    this.fromDateForDownload = this.fromDate;
+                    this.toDateForDownload = this.toDate;
                     this.isLoading = false;
                 },
                 error => {
@@ -138,11 +162,10 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     }
 
     setGroupedCustomCreatives( customCreatives: CustomCreative[],
-                               maximumCreativePerPage: number,
-                               maximumCreativePerPageForMobile: number ) {
+                               maximumCreativePerPage: number ) {
         if ( this.isMobileView ) {
             this.groupedCustomCreatives = this.createGroup( customCreatives, 2 );
-            this.updatePaginationDetails( maximumCreativePerPageForMobile );
+            this.updatePaginationDetails( maximumCreativePerPage );
         } else {
             this.groupedCustomCreatives = this.createGroup( customCreatives, 3 );
             this.updatePaginationDetails( maximumCreativePerPage );
@@ -151,37 +174,12 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
 
     updatePaginationDetails( maximumCreativePerPage: number ): void {
         this.maximumCreativePerPage = maximumCreativePerPage;
-        this.creativeEndIndex = maximumCreativePerPage;
-        this.allowedCreativeGroupPerPage = this.maximumCreativePerPage / this.itemPerGroup;
-        this.totalCreativeCount = this.customCreativesFilter.length > 0 ?
-            this.customCreativesFilter.length : this.totalCreativeCount;
-        this.isDisplayPagination = this.totalCreativeCount > this.creativeEndIndex;
-        if ( this.isDisplayPagination ) {
-            this.localizePaginationMessage();
+        this.creativeEndIndex = (this.creativeStartIndex + maximumCreativePerPage) - 1;
+        if ( this.creativeEndIndex > this.totalCreativeCount ) {
+            this.creativeEndIndex = this.totalCreativeCount;
         }
-    }
-
-    generate( data: CustomCreative ) {
-        this.isLoading = true;
-        this.creativeService.generateCustomCreative( this.siteId, this.campaignId, data )
-            .subscribe( ( response: { isStatusOk: boolean, data: CustomCreative } ) => {
-                this.createdCustomCreative = response.data;
-                if ( response.isStatusOk ) {
-                    this.createdCustomCreative.createdOn = this.momentService.getMoment();
-                    this.customCreatives.push( this.createdCustomCreative );
-                    this.customCreativesFilter = [];
-                    this.totalCreativeCount = this.customCreatives.length;
-                    this.isNoData = this.totalCreativeCount === 0;
-                    this.isShowingSearch = true;
-                    this.newCustomCreative = new CustomCreative();
-                    this.setGroupedCustomCreatives(this.customCreatives, 15, 10);
-                    this.initConditions();
-                    this.setRangePicker();
-                }
-                this.localizePaginationMessage();
-                this.isDisplayCreatedCreative = true;
-                this.isLoading = false;
-            } );
+        this.allowedCreativeGroupPerPage = this.maximumCreativePerPage / this.itemPerGroup;
+        this.localizePaginationMessage();
     }
 
     openOnlySelectedCreative( i: number ) {
@@ -194,7 +192,6 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
             this.localStorageService.setItem( CREATIVE_IDS_KEY, JSON.stringify( this.lastedCreativeIds ) );
         }
     }
-
     createGroup( customCreatives: CustomCreative[], size: number ) {
         this.itemPerGroup = size;
         return customCreatives
@@ -203,41 +200,11 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
             } )
             .filter( x => x );
     }
-
-    goToPreviousPage() {
-        if ( this.pageIndex > 1 ) {
-            this.closeAllCreatives();
-            this.pageIndex = this.pageIndex - 1;
-            this.creativeEndIndex = this.creativeStartIndex - 1;
-            this.creativeStartIndex = this.creativeStartIndex - this.maximumCreativePerPage;
-            this.localizePaginationMessage();
-        }
-    }
-
-    goToNextPage() {
-        if ( this.totalCreativeCount > this.maximumCreativePerPage &&
-            this.pageIndex < Math.floor( this.totalCreativeCount / this.maximumCreativePerPage ) + 1 ) {
-            this.closeAllCreatives();
-            this.pageIndex = this.pageIndex + 1;
-            this.creativeStartIndex = this.creativeEndIndex + 1;
-            const maximumCreativesCount = this.creativeEndIndex + this.maximumCreativePerPage;
-            this.creativeEndIndex = maximumCreativesCount > this.totalCreativeCount ? this.totalCreativeCount : maximumCreativesCount;
-            this.localizePaginationMessage();
-        }
-    }
-
     closeAllCreatives() {
         this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
     }
 
-    isCustomCreativeVisibleForPaging( index: number ): boolean {
-        return index >= (this.pageIndex * this.allowedCreativeGroupPerPage) - this.allowedCreativeGroupPerPage &&
-            index < this.pageIndex * this.allowedCreativeGroupPerPage;
-    }
-
     localizePaginationMessage() {
-        this.totalCreativeCount = this.customCreativesFilter.length > 0 ?
-            this.customCreativesFilter.length : this.totalCreativeCount;
         const localizationParameters: { [key: string]: string } = {};
         localizationParameters.creativeStartIndex = this.creativeStartIndex.toString();
         localizationParameters.creativeEndIndex = this.creativeEndIndex.toString();
@@ -257,62 +224,58 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
     onChange( value: any ) {
         this.resetIndex();
         this.closeAllCreatives();
-        this.updatePaginationDetails( Number( value.target.value ) );
-        this.isDisplayPagination = true;
+        const limit = Number( value.target.value );
+        this.conditions.limit = limit;
+        this.updatePaginationDetails(limit);
         this.localizePaginationMessage();
+        this.refreshCustomCreatives( this.campaignId, limit );
     }
 
     resetIndex() {
         if ( this.pageIndex !== 1 ) {
             this.pageIndex = 1;
             this.creativeStartIndex = 1;
+            this.conditions.page = this.pageIndex;
         }
     }
 
     initConditions() {
-        if ( this.isShowingSearch ) {
-            const toDate: string = this.momentService.getMoment();
-            this.conditions.fromDate = this.conditions.fromDate ?
-                this.datePipe.transform( this.conditions.fromDate, 'yyyy-MM-dd' ) : toDate;
-            this.conditions.toDate = toDate;
-            this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
-        }
+        this.countryService.getZoneId().subscribe(
+            ( res: string ) => {
+                this.zoneId = res;
+            }
+        );
+        this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
+        this.isMobileView ? this.maximumCreativePerPage = 10 : this.maximumCreativePerPage = 15;
+        this.fromDate = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        this.toDate = this.momentService.getDateToday();
+        this.fromDateForDownload = this.fromDate;
+        this.toDateForDownload = this.toDate;
+        const fromDate = this.momentService.createDateParameter(this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
+        this.conditions = new CustomCreativeLinksSearchCondition( this.pageIndex || 1, this.maximumCreativePerPage, fromDate, toDate );
+        this.isSearchingConditionExpanded = !this.googleChartsService.isSmartPhoneWidth();
     }
 
     search() {
-        if (this.conditions) {
-            this.closeAllCreatives();
-            this.resetIndex();
-            const fromDate = this.conditions.fromDate;
-            const toDate = this.conditions.toDate;
-            if (this.conditions.keyword) {
-                this.customCreativesFilter = this.customCreatives.filter(item => {
-                    const creativeName = item.name ? item.name.toLowerCase() : '';
-                    return creativeName.includes(this.conditions.keyword.toLowerCase()) &&
-                        this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
-                });
-            } else {
-                this.customCreativesFilter = this.customCreatives.filter(item => {
-                    return this.momentService.compareIsBetweenTwoDates(item.createdOn, fromDate, toDate);
-                });
-            }
-            this.isNoData = this.customCreativesFilter.length === 0;
-            this.isShowingSearch = true;
-            this.setGroupedCustomCreatives(this.customCreativesFilter, 15, 10);
-            if (this.isNoData) {
-                this.isDisplayPagination = false;
-            }
-        }
+        const fromDate = this.momentService.createDateParameter( this.fromDate, this.zoneId);
+        const toDate = this.momentService.createDateParameter( this.momentService.addDays( this.toDate, 1 ), this.zoneId );
+        this.conditions.fromDate = fromDate;
+        this.conditions.toDate = toDate;
+        this.closeAllCreatives();
+        this.resetIndex();
+        this.isShowingSearch = true;
+        this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
     }
 
     onDateRangeSelected( momentRange: any ) {
-        this.conditions.fromDate = this.momentService.formatDate( momentRange.start );
-        this.conditions.toDate = this.momentService.formatDate( momentRange.end );
-        this.setRangePicker();
+        this.fromDate = this.momentService.formatDate( momentRange.start );
+        this.toDate = this.momentService.formatDate( momentRange.end );
+        this.setRangePicker( this.fromDate, this.toDate );
     }
 
-    setRangePicker() {
-        this.initDateRangePickerWithoutShowCalendar( this.conditions.fromDate, this.conditions.toDate );
+    initDateRangePickerWithoutShowCalendar( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptionsForCustomCreativeSearch( fromDate, toDate, false );
     }
 
     refreshPickerRangeValue() {
@@ -324,16 +287,17 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
         }
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
+
     download() {
         if ( this.customCreatives.length === 0 ) {
             return;
         }
-        const customCreatives = this.groupedCustomCreatives.reduce( ( acc, val ) => acc.concat( val ), [] );
-        const fromDate = this.datePipe.transform( this.conditions.fromDate, 'yyyy-MM-dd' );
-        const toDate = this.datePipe.transform( this.conditions.toDate, 'yyyy-MM-dd' );
+        const customCreatives = this.customCreatives;
+        const fromDate = this.datePipe.transform( this.fromDateForDownload, 'yyyy-MM-dd' );
+        const toDate = this.datePipe.transform( this.toDateForDownload, 'yyyy-MM-dd' );
         const fileName = 'CustomCreatives_' + fromDate + '_' + toDate;
         const csv = customCreatives.map( ( creative ) => {
-            const subIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
+            const creativeSubIds = creative.subIds.length > 0 ? creative.subIds.map( ( subId ) => {
                 return subId.name + '=' + subId.value;
             } ).join( ',' ) : EMPTY_CELL;
 
@@ -348,7 +312,7 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
                 creative.anchorText || EMPTY_CELL,
                 creative.trackingTemplate || EMPTY_CELL,
                 creative.finalUrl || EMPTY_CELL,
-                subIds
+                creativeSubIds
             );
         } );
 
@@ -374,9 +338,26 @@ export class YourCustomListComponent extends DateBasedReportComponent implements
 
     showHideSearchCondition() {
         this.isSearchingConditionExpanded = !this.isSearchingConditionExpanded;
-        this.isExpanded.emit(this.isSearchingConditionExpanded);
     }
 
-    protected readonly localStorageName = localStorageName;
-    protected readonly subIds = subIds;
+    initDateRangePicker( fromDate: string, toDate: string ) {
+        this.dateRangePicker = this.dateRangePickerService.generateOptions( fromDate, toDate );
+    }
+
+    setRangePicker( fromDate: string, toDate: string ) {
+        this.initDateRangePickerWithoutShowCalendar( fromDate, toDate );
+    }
+
+    pageChanged( $event: any ) {
+        this.pageIndex = $event;
+        this.conditions.page = this.pageIndex;
+        this.creativeStartIndex = ( this.pageIndex - 1 ) * this.conditions.limit + 1;
+        this.creativeEndIndex = this.pageIndex * this.conditions.limit;
+        this.refreshCustomCreatives( this.campaignId, this.conditions.limit );
+    }
+
+    closePanel() {
+        this.newestId = null;
+        this.customCreatives.forEach( customCreative => customCreative.isDisplayCreativeLinks = false );
+    }
 }

@@ -4,15 +4,13 @@ import {
     CountryService,
     CreativeService,
     CustomCreative,
+    CustomCreativeData,
     CustomCreativeLinksSearchCondition,
     DateRangePickerService,
-    FileService,
     GoogleChartsService,
     LocalizationService,
     LocalStorageService,
     MomentService,
-    PublisherAccountService,
-    ReportService,
     SiteService,
     SubIdGroup,
     YourCustomListComponent
@@ -20,12 +18,13 @@ import {
 import { TranslateService } from '@ngx-translate/core';
 import { DatePipe } from '@angular/common';
 import { BehaviorSubject, Observable, of } from 'rxjs';
-import { Assert } from '../../../assert';
 import { Angular5Csv } from 'angular5-csv/dist/Angular5-csv';
+import { ActivatedRoute, Params, Router } from "@angular/router";
+import { query } from "@angular/animations";
 
 class MockCreativeService {
-    allCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
-    allCustomCreatives$: Observable<any> = new Observable<any>();
+    currentPageCustomCreatives: BehaviorSubject<CustomCreative[]> = new BehaviorSubject<CustomCreative[]>( [] );
+    currentPageCustomCreatives$: Observable<CustomCreative[]> = this.currentPageCustomCreatives.asObservable();
 
     listCustomCreatives( siteId: number, campaignId: number ): Observable<any> {
         return null;
@@ -37,16 +36,31 @@ class MockCreativeService {
 }
 
 class MockMomentService {
+
+    addDays( date: any, days: number ): any {
+        return null;
+    }
     getMoment() {
         return null;
     }
-
     formatDate( momentDate: any, dateFormat: string ): string {
         return null;
     }
 
     compareIsBetweenTwoDates( targetDate: any, fromMomentDate: any, toMomentDate: any ): boolean {
         return false;
+    }
+
+    getDateToday(): any {
+        return null;
+    }
+
+    getDateDaysBefore( days: number ): any {
+        return null;
+    }
+
+    createDateParameter( date: string, mockZoneId: string ): any {
+        return null;
     }
 }
 
@@ -90,6 +104,20 @@ class MockLocalStorageService {
     }
 }
 
+class MockCountryService {
+    getZoneId(): Observable<string> {
+        return Observable.of( '' );
+    }
+};
+
+class MockRouter {
+    parseUrl( url: string ) {
+        return {
+            queryParams: {}
+        }
+    }
+}
+
 describe( 'YourCustomListComponent Test', () => {
 
     let underTest: YourCustomListComponent;
@@ -101,12 +129,14 @@ describe( 'YourCustomListComponent Test', () => {
     const mockDatePipe = new MockDatePipe();
     const mockMomentService = new MockMomentService();
     const mockLocalStorageService = new MockLocalStorageService();
-    const customCreatives: CustomCreative[] = [new CustomCreative(), new CustomCreative()];
+    const mockCountryService = new MockCountryService();
+    const mockRouter = new MockRouter();
 
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
                 { provide: CreativeService, useValue: mockCreativeService },
+                { provide: CountryService, useValue: mockCountryService },
                 { provide: GoogleChartsService, useValue: mockGoogleChartsService },
                 { provide: LocalizationService, useValue: mockLocalizationService },
                 { provide: SiteService, useValue: mockSiteService },
@@ -115,11 +145,8 @@ describe( 'YourCustomListComponent Test', () => {
                 { provide: CampaignService },
                 { provide: DateRangePickerService },
                 { provide: MomentService, useValue: mockMomentService },
-                { provide: ReportService },
-                { provide: FileService },
-                { provide: CountryService },
-                { provide: PublisherAccountService },
                 { provide: LocalStorageService, useValue: mockLocalStorageService },
+                { provide: Router, useValue: mockRouter },
             ]
         } );
     } );
@@ -127,99 +154,94 @@ describe( 'YourCustomListComponent Test', () => {
     beforeEach(
         inject( [
                 CreativeService,
+                CountryService,
                 GoogleChartsService,
                 LocalizationService,
                 SiteService,
                 TranslateService,
                 DatePipe,
-                CampaignService,
                 DateRangePickerService,
                 MomentService,
-                ReportService,
-                FileService,
-                CountryService,
-                PublisherAccountService,
-                LocalStorageService
+                LocalStorageService,
+                Router,
             ],
             ( creativeService: CreativeService,
+              countryService: CountryService,
               googleChartsService: GoogleChartsService,
               localizationService: LocalizationService,
               siteService: SiteService,
-              translateService: TranslateService,
+              translate: TranslateService,
               datePipe: DatePipe,
-              campaignService: CampaignService,
               dateRangePickerService: DateRangePickerService,
               momentService: MomentService,
-              reportService: ReportService,
-              fileService: FileService,
-              countryService: CountryService,
-              publisherAccountService: PublisherAccountService,
-              localStorageService: LocalStorageService
+              localStorageService: LocalStorageService,
+              router: Router,
             ) => {
                 underTest = new YourCustomListComponent(
                     creativeService,
+                    countryService,
                     googleChartsService,
                     localizationService,
                     siteService,
-                    translateService,
+                    translate,
                     datePipe,
-                    campaignService,
                     dateRangePickerService,
                     momentService,
-                    reportService,
-                    fileService,
-                    countryService,
-                    publisherAccountService,
                     localStorageService,
+                    router,
                 );
-                mockCreativeService.allCustomCreatives.next([new CustomCreative()]);
             }
         )
     );
 
     it( 'Method ngOnInit SHOULD call method correctly WHEN component initialize', () => {
         // given
-        spyOn( underTest, 'getIdFromStorage' ).and.stub();
-        spyOn( underTest, 'getCustomCreatives' ).and.stub();
-        underTest.isMobileView = false;
-        underTest.siteId = 1;
-        underTest.customCreatives = [
-            new CustomCreative(),
-            new CustomCreative(),
-            new CustomCreative(),
-        ];
+        const mockSiteId = 1;
+        const mockCustomCreativeData: CustomCreativeData = {
+            content: [
+                new CustomCreative(),
+                new CustomCreative(),
+                new CustomCreative(),
+            ],
+            totalItems: 3
+        };
+        underTest.fromDate = '2023-01-01';
+        underTest.toDate = '2023-01-31';
+        underTest.conditions = { limit: 15 };
         underTest.campaignTabAvailable = true;
-        underTest.isCustomCreativeAvailable = underTest.campaignTabAvailable;
+        underTest.maximumCreativePerPage = 5;
+        underTest.lastedCreativeIds = [{ creativeId: 1 }, { creativeId: 2 }];
+        spyOn(underTest, 'getIdFromStorage').and.stub();
+        spyOn(underTest, 'initConditions').and.stub();
+        spyOn(underTest, 'initDateRangePicker').and.stub();
+        spyOn(underTest, 'updateOnLanguageChange').and.stub();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(mockSiteId);
+        spyOn(mockCreativeService.currentPageCustomCreatives$, 'subscribe').and.callFake((callback: Function) => callback(mockCustomCreativeData));
+        spyOn(underTest, 'setGroupedCustomCreatives').and.stub();
+        spyOn(underTest, 'openOnlySelectedCreative').and.stub();
 
         // when
         underTest.ngOnInit();
 
         // then
-        expect( underTest.getIdFromStorage ).toHaveBeenCalled();
-        expect( underTest.getCustomCreatives ).toHaveBeenCalled();
-        expect( underTest.isMobileView ).toBeFalsy();
-        expect( underTest.customCreatives.length ).toEqual( 3 );
-        expect( underTest.campaignTabAvailable ).toBeTruthy();
-        expect( underTest.isCustomCreativeAvailable ).toBeTruthy();
+        expect(underTest.newestId).toBeUndefined();
+        expect(underTest.getIdFromStorage).toHaveBeenCalled();
+        expect(underTest.initConditions).toHaveBeenCalled();
+        expect(underTest.initDateRangePicker).toHaveBeenCalledWith('2023-01-01', '2023-01-31');
+        expect(underTest.updateOnLanguageChange).toHaveBeenCalled();
+        expect(mockSiteService.getCurrentSiteId).toHaveBeenCalled();
+        expect(underTest.siteId).toBe(mockSiteId);
+        expect(underTest.isCustomCreativeAvailable).toBe(true);
+        expect(mockCreativeService.currentPageCustomCreatives$.subscribe).toHaveBeenCalled();
+        expect(underTest.customCreatives).toEqual(mockCustomCreativeData.content);
+        expect(underTest.customCreatives.length).toBeLessThanOrEqual(underTest.conditions.limit);
+        expect(underTest.lastedCreativeIds.length).toBeGreaterThan(0);
+        expect(underTest.totalCreativeCount).toBe(mockCustomCreativeData.totalItems);
+        expect(underTest.isNoData).toBe(mockCustomCreativeData.totalItems === 0);
+        expect(underTest.isShowingSearch).toBe(!underTest.isNoData);
+        expect(underTest.setGroupedCustomCreatives).toHaveBeenCalledWith(underTest.customCreatives, underTest.maximumCreativePerPage);
+        expect(underTest.openOnlySelectedCreative).not.toHaveBeenCalled();
     } );
-
-    it('Method getCustomCreatives SHOULD return correct custom creatives WHEN not occurred error', () => {
-        // given
-        const siteId = 100;
-        underTest.siteId = siteId;
-        underTest.campaignTabAvailable = true;
-        underTest.isLoading = true;
-        spyOn( mockSiteService, 'getCurrentSiteId' ).and.returnValue(siteId);
-        spyOn( mockCreativeService.allCustomCreatives$, 'subscribe' ).and.returnValue( of(customCreatives) );
-
-        // when
-        underTest.getCustomCreatives();
-
-        // then
-        Assert.assertSame( underTest.siteId, siteId );
-        expect( mockCreativeService.allCustomCreatives$.subscribe ).toHaveBeenCalled();
-        expect( underTest.customCreatives ).not.toBeNull();
-    });
 
     it( 'Method setGroupedCustomCreatives SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
@@ -228,7 +250,7 @@ describe( 'YourCustomListComponent Test', () => {
         spyOn( underTest, 'updatePaginationDetails' ).and.stub();
 
         // when
-        underTest.setGroupedCustomCreatives( [], 15, 10 );
+        underTest.setGroupedCustomCreatives( [], 10 );
 
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith( [], 2 );
@@ -242,135 +264,11 @@ describe( 'YourCustomListComponent Test', () => {
         spyOn( underTest, 'updatePaginationDetails' ).and.stub();
 
         // when
-        underTest.setGroupedCustomCreatives( [], 15, 10 );
+        underTest.setGroupedCustomCreatives( [], 15 );
 
         // then
         expect( underTest.createGroup ).toHaveBeenCalledWith( [], 3 );
         expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith( 15 );
-    } );
-
-    it( 'Method generate SHOULD generate custom creative WHEN have any input parameter is valid', () => {
-        // given
-        const customCreative: CustomCreative = new CustomCreative();
-        const customCreatives: CustomCreative[] = [];
-        spyOn( mockCreativeService, 'generateCustomCreative' ).and.returnValue( Observable.of( {
-            isStatusOk: true,
-            data: [customCreative]
-        } ) );
-        spyOn( mockCreativeService, 'listCustomCreatives' ).and.returnValue( Observable.of( customCreatives ) );
-        spyOn( underTest, 'setGroupedCustomCreatives' ).and.stub();
-        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-        spyOn( underTest, 'initConditions' ).and.stub();
-        spyOn( underTest, 'setRangePicker' ).and.stub();
-
-        // when
-        underTest.generate( customCreative );
-
-        // then
-        expect( underTest.customCreatives ).not.toBeNull();
-        expect( underTest.isLoading ).toBeFalsy();
-        expect( underTest.setGroupedCustomCreatives ).toHaveBeenCalled();
-        expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
-    } );
-
-    it( 'Method goToPreviousPage SHOULD set correct values WHEN previous page is available and called', () => {
-        // given
-        underTest.pageIndex = 2;
-        underTest.creativeStartIndex = 15;
-        underTest.maximumCreativePerPage = 15;
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-
-        // when
-        underTest.goToPreviousPage();
-
-        // then
-        Assert.assertSame( underTest.pageIndex, 1 );
-        Assert.assertSame( underTest.creativeEndIndex, 14 );
-        Assert.assertSame( underTest.creativeStartIndex, 0 );
-        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
-        expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
-    } );
-
-    it( 'Method goToPreviousPage SHOULD notupdate any values WHEN previous page is not available and called', () => {
-        // given
-        underTest.pageIndex = 1;
-        underTest.creativeStartIndex = 0;
-        underTest.maximumCreativePerPage = 15;
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-
-        // when
-        underTest.goToPreviousPage();
-
-        // then
-        Assert.assertSame( underTest.pageIndex, 1 );
-        Assert.assertSame( underTest.creativeStartIndex, 0 );
-        expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
-        expect( underTest.localizePaginationMessage ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method goToNextPage SHOULD set correct values WHEN next page is available and called', () => {
-        // given
-        underTest.pageIndex = 1;
-        underTest.totalCreativeCount = 30;
-        underTest.creativeEndIndex = 14;
-        underTest.maximumCreativePerPage = 15;
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-
-        // when
-        underTest.goToNextPage();
-
-        // then
-        Assert.assertSame( underTest.pageIndex, 2 );
-        Assert.assertSame( underTest.creativeEndIndex, 29 );
-        Assert.assertSame( underTest.creativeStartIndex, 15 );
-        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
-        expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
-    } );
-
-    it( 'Method goToNextPage SHOULD set correct values WHEN next page is not available and called', () => {
-        // given
-        underTest.pageIndex = 1;
-        underTest.totalCreativeCount = 15;
-        underTest.creativeEndIndex = 15;
-        underTest.maximumCreativePerPage = 15;
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( underTest, 'localizePaginationMessage' ).and.stub();
-
-        // when
-        underTest.goToNextPage();
-
-        // then
-        Assert.assertSame( underTest.pageIndex, 1 );
-        Assert.assertSame( underTest.creativeEndIndex, 15 );
-        Assert.assertSame( underTest.creativeStartIndex, 1 );
-        expect( underTest.closeAllCreatives ).not.toHaveBeenCalled();
-        expect( underTest.localizePaginationMessage ).not.toHaveBeenCalled();
-    } );
-
-    it( 'Method isCustomCreativeVisibleForPaging SHOULD return true WHEN the index is in between display creatives ', () => {
-        // given
-        underTest.pageIndex = 1;
-        underTest.allowedCreativeGroupPerPage = 5;
-
-        // when
-        const actual = underTest.isCustomCreativeVisibleForPaging( 1 );
-
-        // then
-        expect( actual ).toBeTruthy();
-    } );
-
-    it( 'Method isCustomCreativeVisibleForPaging SHOULD return false WHEN the index is not in between display creatives ', () => {
-        // given
-        underTest.pageIndex = 1;
-
-        // when
-        const actual = underTest.isCustomCreativeVisibleForPaging( 15 );
-
-        // then
-        expect( actual ).toBeFalsy();
     } );
 
     it( 'Method localizePaginationMessage SHOULD return correct message WHEN called ', () => {
@@ -405,161 +303,133 @@ describe( 'YourCustomListComponent Test', () => {
         expect( underTest.maximumCreativePerPage ).toEqual( maximumCreativePerPage );
         expect( underTest.creativeEndIndex ).toEqual( maximumCreativePerPage );
         expect( underTest.allowedCreativeGroupPerPage ).toEqual( 10 );
-        expect( underTest.isDisplayPagination ).toBeTruthy();
         expect( underTest.localizePaginationMessage ).toHaveBeenCalled();
     } );
 
     it( 'Method onChange SHOULD work correctly data WHEN called ', () => {
         // given
-        const dropDownNumber = { target: { value: '30' } };
-        const expected = 30;
-        underTest.creativeStartIndex = 1;
-        underTest.creativeEndIndex = expected;
-        underTest.totalCreativeCount = 35;
-        spyOn( underTest, 'resetIndex' ).and.stub();
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( underTest, 'updatePaginationDetails' ).and.stub();
-        spyOn( underTest, 'localizedPaginationMessage' ).and.callThrough();
-        spyOn( mockLocalizationService, 'localizeWithParameters' ).and.returnValue( of( 'message' ) );
+        const dropDownValue = { target: { value: '10' } };
+        spyOn(underTest, 'resetIndex').and.stub();
+        spyOn(underTest, 'closeAllCreatives').and.stub();
+        spyOn(underTest, 'localizePaginationMessage').and.stub();
+        spyOn(underTest, 'refreshCustomCreatives').and.stub();
+        underTest.campaignId = 1;
+        underTest.conditions = { page: 1, limit: 5 };
+        underTest.updatePaginationDetails = jasmine.createSpy('updatePaginationDetails');
 
         // when
-        underTest.onChange( dropDownNumber );
+        underTest.onChange( dropDownValue );
 
         // then
-        expect( underTest.resetIndex ).toHaveBeenCalled();
-        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
-        expect( underTest.updatePaginationDetails ).toHaveBeenCalledWith( expected );
-        expect( underTest.isDisplayPagination ).toBeTruthy();
-        expect( mockLocalizationService.localizeWithParameters ).toHaveBeenCalled();
+        expect(underTest.resetIndex).toHaveBeenCalled();
+        expect(underTest.closeAllCreatives).toHaveBeenCalled();
+        expect(underTest.conditions.limit).toBe(10);
+        expect(underTest.updatePaginationDetails).toHaveBeenCalledWith(10);
+        expect(underTest.localizePaginationMessage).toHaveBeenCalled();
+        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, 10);
     } );
 
     it( 'Method search SHOULD work correctly data WHEN keyword is empty or null ', () => {
         // given
-        underTest.conditions =
-            new CustomCreativeLinksSearchCondition( '', '2023-03-01', '2023-03-31' );
-        const customCreative1: CustomCreative = new CustomCreative( 'test', 'test1', 'test2',
-            null, true, true, true, '2023-03-15' );
-        const customCreative2: CustomCreative = new CustomCreative( 'test1', 'test2', 'test3',
-            null, true, true, true, '2023-03-28' );
-        const expected: CustomCreative[] = [customCreative1, customCreative2];
-        underTest.customCreatives = [customCreative1, customCreative2];
-        spyOn( underTest, 'resetIndex' ).and.stub();
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( mockMomentService, 'compareIsBetweenTwoDates' ).and.returnValue( true );
-        spyOn( underTest, 'setGroupedCustomCreatives' ).and.stub();
+        underTest.isShowingSearch = false;
+        underTest.campaignId = 1;
+        underTest.conditions = { page: 1, limit: 5, fromDate: null, toDate: null };
+        const fromDate = '2022-01-01';
+        let toDate = '2022-01-31';
+        toDate = mockMomentService.addDays(toDate, 1);
+        underTest.fromDate = fromDate;
+        underTest.toDate = toDate;
+        underTest.zoneId = 'Zone1';
+        spyOn(underTest, 'closeAllCreatives').and.stub();
+        spyOn(underTest, 'resetIndex').and.stub();
+        spyOn(underTest, 'refreshCustomCreatives').and.stub();
+        spyOn(mockMomentService, 'createDateParameter').and.returnValues(fromDate, toDate);
 
         // when
         underTest.search();
 
         // then
-        expect( underTest.resetIndex ).toHaveBeenCalled();
-        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
-        expect( mockMomentService.compareIsBetweenTwoDates ).toHaveBeenCalled();
-        expect( underTest.customCreativesFilter ).toEqual( expected );
-        expect( underTest.isNoData ).toBeFalsy();
-        expect( underTest.isDisplayPagination ).toBeFalsy();
+        expect(mockMomentService.createDateParameter).toHaveBeenCalledTimes(2);
+        expect(mockMomentService.createDateParameter).toHaveBeenCalledWith(fromDate, 'Zone1');
+        expect(mockMomentService.createDateParameter).toHaveBeenCalledWith(toDate, 'Zone1');
+        expect(underTest.conditions.fromDate).toBe(fromDate);
+        expect(underTest.conditions.toDate).toBe(toDate);
+        expect(underTest.closeAllCreatives).toHaveBeenCalled();
+        expect(underTest.resetIndex).toHaveBeenCalled();
+        expect(underTest.isShowingSearch).toBe(true);
+        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, underTest.conditions.limit);
     } );
 
     it( 'Method search SHOULD work correctly data WHEN keyword is not null or empty ', () => {
         // given
-        underTest.conditions =
-            new CustomCreativeLinksSearchCondition( 'JOHnnY', '2023-03-01', '2023-03-31' );
-        const customCreative1: CustomCreative = new CustomCreative( 'test', 'test1', 'test2',
-            null, true, true, true, '2023-03-15', 'johnny' );
-        const customCreative2: CustomCreative = new CustomCreative( 'test1', 'test2', 'test3',
-            null, true, true, true, '2023-03-18', 'test123' );
-        const expected: CustomCreative[] = [customCreative1];
-        underTest.customCreatives = [customCreative1, customCreative2];
-        spyOn( underTest, 'resetIndex' ).and.stub();
-        spyOn( underTest, 'closeAllCreatives' ).and.stub();
-        spyOn( mockMomentService, 'compareIsBetweenTwoDates' ).and.returnValue( true );
-        spyOn( underTest, 'setGroupedCustomCreatives' ).and.stub();
+        underTest.isShowingSearch = false;
+        underTest.campaignId = 1;
+        const fromDate = '2022-01-01';
+        let toDate = '2022-01-31';
+        toDate = mockMomentService.addDays(toDate, 1);
+        underTest.fromDate = fromDate;
+        underTest.toDate = toDate;
+        underTest.zoneId = 'Zone1';
+        underTest.conditions = { page: 1, limit: 5, fromDate: null, toDate: null, keyword: 'example' };
+        spyOn(underTest, 'closeAllCreatives').and.stub();
+        spyOn(underTest, 'resetIndex').and.stub();
+        spyOn(underTest, 'refreshCustomCreatives').and.stub();
+        spyOn(mockMomentService, 'createDateParameter').and.returnValues(fromDate, toDate);
 
         // when
         underTest.search();
 
         // then
-        expect( underTest.resetIndex ).toHaveBeenCalled();
-        expect( underTest.closeAllCreatives ).toHaveBeenCalled();
-        expect( mockMomentService.compareIsBetweenTwoDates ).toHaveBeenCalled();
-        expect( underTest.customCreativesFilter ).toEqual( expected );
-        expect( underTest.isNoData ).toBeFalsy();
-        expect( underTest.isDisplayPagination ).toBeFalsy();
+        expect(mockMomentService.createDateParameter).toHaveBeenCalledTimes(2);
+        expect(mockMomentService.createDateParameter).toHaveBeenCalledWith(fromDate, 'Zone1');
+        expect(mockMomentService.createDateParameter).toHaveBeenCalledWith(toDate, 'Zone1');
+        expect(underTest.conditions.fromDate).toBe(fromDate);
+        expect(underTest.conditions.toDate).toBe(toDate);
+        expect(underTest.conditions.keyword).toBe('example');
+        expect(underTest.closeAllCreatives).toHaveBeenCalled();
+        expect(underTest.resetIndex).toHaveBeenCalled();
+        expect(underTest.isShowingSearch).toBe(true);
+        expect(underTest.refreshCustomCreatives).toHaveBeenCalledWith(underTest.campaignId, underTest.conditions.limit);
     } );
 
-    it( 'Method initConditions SHOULD work correctly WHEN isShowingSearch is true and fromDate condition is not null or empty', () => {
-        // given
-        underTest.isShowingSearch = true;
-        const currentDate = new Date().toISOString();
-        const fromDate = '2023-03-01';
-        underTest.conditions =
-            new CustomCreativeLinksSearchCondition( '', fromDate, '' );
-        spyOn( mockMomentService, 'getMoment' ).and.returnValue( currentDate );
-        spyOn( mockDatePipe, 'transform' ).and.returnValue( fromDate );
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( true );
-        const expected = new CustomCreativeLinksSearchCondition( '', fromDate, currentDate );
+    it( 'Method initConditions SHOULD work correctly WHEN called', () => {
+        const mockZoneId = 'mockZoneId';
+        const mockTodate = mockMomentService.addDays( mockMomentService.getDateToday(), 1 );
+        spyOn( mockCountryService, 'getZoneId' ).and.returnValue( { subscribe: ( callback: Function ) => callback( mockZoneId ) } );
+        spyOn( mockMomentService, 'getDateDaysBefore' ).and.returnValue( 'mockFromDate' );
+        spyOn( mockMomentService, 'getDateToday' ).and.returnValue( mockTodate );
+        spyOn( mockMomentService, 'createDateParameter' ).and.callFake( ( date: string, zoneId: string ) => `${ date }-${ zoneId }` );
 
-        // when
         underTest.initConditions();
 
-        // then
-        expect( underTest.conditions ).toEqual( expected );
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
-    } );
-
-    it( 'Method initConditions SHOULD work correctly WHEN isShowingSearch is true and fromDate condition is null or empty', () => {
-        // given
-        underTest.isShowingSearch = true;
-        const currentDate = new Date().toISOString();
-        underTest.conditions = new CustomCreativeLinksSearchCondition();
-        spyOn( mockMomentService, 'getMoment' ).and.returnValue( currentDate );
-        spyOn( mockDatePipe, 'transform' ).and.returnValue( currentDate );
-        spyOn( mockGoogleChartsService, 'isSmartPhoneWidth' ).and.returnValue( true );
-        const expected = new CustomCreativeLinksSearchCondition( '', currentDate, currentDate );
-
-        // when
-        underTest.initConditions();
-
-        // then
-        expect( underTest.conditions ).toEqual( expected );
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
-    } );
-
-    it( 'Method initConditions SHOULD do nothing WHEN isShowingSearch is false', () => {
-        // given
-        underTest.isShowingSearch = false;
-
-        // when
-        underTest.initConditions();
-
-        // then
-        expect( underTest.conditions.fromDate ).toBe( '' );
-        expect( underTest.conditions.toDate ).toBe( '' );
-        expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
+        expect( underTest.zoneId ).toEqual( mockZoneId );
+        expect( mockMomentService.getDateDaysBefore ).toHaveBeenCalledWith( 30 );
+        expect( mockMomentService.getDateToday ).toHaveBeenCalled();
+        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( 'mockFromDate', mockZoneId );
+        expect( mockMomentService.createDateParameter ).toHaveBeenCalledWith( mockTodate, mockZoneId );
+        expect( underTest.conditions ).toEqual( new CustomCreativeLinksSearchCondition( 1, 15, 'mockFromDate-mockZoneId', mockTodate + '-mockZoneId' ) );
     } );
 
     it( 'Method showHideSearchCondition SHOULD emits a event with correct data WHEN called', () => {
         // given
         underTest.isSearchingConditionExpanded = true;
-        spyOn( underTest.isExpanded, 'emit' ).and.callThrough();
 
         // when
         underTest.showHideSearchCondition();
 
         // then
         expect( underTest.isSearchingConditionExpanded ).toBeFalsy();
-        expect( underTest.isExpanded.emit ).toHaveBeenCalledWith( false );
     } );
 
     it( 'Method setRangePicker SHOULD called correct function when called', () => {
         // given
         const fromDate = '2023-03-01';
         const toDate = '2023-03-22';
-        underTest.conditions = new CustomCreativeLinksSearchCondition( '', fromDate, toDate );
+        underTest.conditions = new CustomCreativeLinksSearchCondition( 1, 15, fromDate, toDate );
         spyOn( underTest, 'initDateRangePickerWithoutShowCalendar' ).and.stub();
 
         // when
-        underTest.setRangePicker();
+        underTest.setRangePicker(fromDate, toDate);
 
         // then
         expect( underTest.initDateRangePickerWithoutShowCalendar ).toHaveBeenCalledWith( fromDate, toDate );
@@ -597,30 +467,22 @@ describe( 'YourCustomListComponent Test', () => {
 
     it( 'Method onDateRangeSelected SHOULD set correct fromDate and toDate by calling formatDate method WHEN called', () => {
         // given
-        underTest.conditions = new CustomCreativeLinksSearchCondition( '', '', '' );
-        const momentRange: any = {};
-        momentRange.start = '2019-05-01';
-        momentRange.end = '2019-06-01';
-        const expectedFromDate = '2019-05-01';
-        const expectedToDate = '2019-06-01';
-        spyOn( underTest, 'setRangePicker' ).and.stub();
-        spyOn( mockMomentService, 'formatDate' ).and.callFake( ( time: string ) => {
-            if ( time === momentRange.start ) {
-                return expectedFromDate;
-            } else if ( time === momentRange.end ) {
-                return expectedToDate;
-            }
-        } );
+        const start = '2022-01-01';
+        const end = '2022-01-31';
+        const momentRange = { start, end };
+        spyOn( mockMomentService, 'formatDate' ).and.returnValues( start, end );
+        spyOn( underTest, 'setRangePicker' ).withArgs( start, end ).and.stub();
 
         // when
         underTest.onDateRangeSelected( momentRange );
 
         // then
-        expect( momentRange.start ).toBe( underTest.conditions.fromDate );
-        expect( momentRange.end ).toBe( underTest.conditions.toDate );
-        expect( underTest.conditions.fromDate ).toBe( expectedFromDate );
-        expect( underTest.conditions.toDate ).toBe( expectedToDate );
         expect( mockMomentService.formatDate ).toHaveBeenCalledTimes( 2 );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( start );
+        expect( mockMomentService.formatDate ).toHaveBeenCalledWith( end );
+        expect( underTest.fromDate ).toBe( start );
+        expect( underTest.toDate ).toBe( end );
+        expect( underTest.setRangePicker ).toHaveBeenCalledWith( start, end );
     } );
 
     it( 'Method download SHOULD run correctly WHEN called', () => {
@@ -855,4 +717,26 @@ describe( 'YourCustomListComponent Test', () => {
         expect(underTest.lastedCreativeIds).toEqual([]);
     });
 
+    it('Method closePanel SHOULD close all creative detail and reset newestId WHEN called', () => {
+        // given
+        underTest.newestId = 123;
+        underTest.customCreatives = [
+            new CustomCreative(),
+            new CustomCreative(),
+            new CustomCreative()
+        ];
+
+        underTest.customCreatives[0].isDisplayCreativeLinks = false;
+        underTest.customCreatives[1].isDisplayCreativeLinks = true;
+        underTest.customCreatives[2].isDisplayCreativeLinks = false;
+
+        // when
+        underTest.closePanel();
+
+        // then
+        expect(underTest.newestId).toBeNull();
+        expect(underTest.customCreatives[0].isDisplayCreativeLinks).toBe(false);
+        expect(underTest.customCreatives[1].isDisplayCreativeLinks).toBe(false);
+        expect(underTest.customCreatives[2].isDisplayCreativeLinks).toBe(false);
+    });
 } );

@@ -1208,5 +1208,32 @@ p .pr5 {
 
 .list-group-item-text img {
     width: 100%;
-    object-fit: contain!important;
+    object-fit: contain !important;
+}
+
+.align-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    -ms-flex-pack: justify;
+    justify-content: space-between
+}
+
+.justify-content-end {
+    -ms-flex-pack: end;
+    justify-content: flex-end
+}
+
+.justify-content-start {
+    -ms-flex-pack: start;
+    justify-content: flex-start
+}
+
+.align-end {
+    align-items: flex-end;
+}
+
+.align-start {
+    align-items: flex-start;
 }

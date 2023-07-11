@@ -4,6 +4,8 @@ import {
     AcceptedUrls,
     AdditionalSubId,
     CustomCreative,
+    CustomCreativeData,
+    CustomCreativeLinksSearchCondition,
     Item,
     ItemGroup,
     SubId,
@@ -13,12 +15,13 @@ import {
     ADDITIONAL_SUB_ID,
     commaSeparator,
     defaultAcceptedLandingUrlsPattern,
+    defaultPeriodForMonthlyReport,
     INPUT_MAX_URL,
     MAX_URL_LENGTH_ERROR_MESSAGE,
     siteSubIdLimit,
     TAB_VALUE,
 } from '../../constants';
-import { CreativeService, SiteService } from '../../services';
+import { CreativeService, GoogleChartsService, MomentService, SiteService } from '../../services';
 import { OriginalCreativeDetails } from '../../models/campaigns/creatives/original-creative-details.model';
 import { CampaignAcceptLinkRule } from '../../models/campaigns/creatives/campaign-accept-link-rule.model';
 import {
@@ -26,6 +29,7 @@ import {
     LANDING_URLS_PLACEHOLDER_DEFAULT
 } from '../../constants/custom-creative/custom-creative';
 import { Subscription } from 'rxjs/Subscription';
+import * as moment from "moment";
 
 @Component( {
     selector: 'custom-creative-form',
@@ -39,7 +43,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     @Input() newCustomCreative: CustomCreative = new CustomCreative();
     @Input() campaignId: number;
     @Output() onGenerate = new EventEmitter<CustomCreative>();
-    @Output() doneRefresh = new EventEmitter<any>();
+    @Output() campaignIdChange = new EventEmitter<number>();
     isUtmSubIdTabValid = true;
     isTargetSubIdTabValid = true;
     isOptSubIdTabValid = true;
@@ -80,10 +84,21 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     landingUrlsPlaceHolderDefault = LANDING_URLS_PLACEHOLDER_DEFAULT;
     isLoading = false;
     customCreativeSubscription: Subscription;
-        constructor( private siteService: SiteService, private creativeService: CreativeService ) {
+    conditions: CustomCreativeLinksSearchCondition;
+    isMobileView = false;
+    customCreativeData: CustomCreativeData;
+
+    constructor(
+        private siteService: SiteService,
+        private creativeService: CreativeService,
+        private googleChartsService: GoogleChartsService,
+        private momentService: MomentService,
+    ) {
     }
 
     ngOnInit() {
+        this.initConditions();
+        this.isMobileView = this.googleChartsService.isSmartPhoneWidth();
         this.siteId = this.siteService.getCurrentSiteId();
         if ( this.siteId && this.isMultipleCustomCreative ) {
             this.getCustomCreativeEnabledCampaigns( this.siteId );
@@ -121,6 +136,17 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         } );
         this.generateSubIdAdditional();
     }
+
+    initConditions() {
+        const page = 1;
+        const limit = 15;
+        let fromDate: string = this.momentService.getDateDaysBefore( defaultPeriodForMonthlyReport );
+        fromDate = moment( fromDate + ' 00:00:00' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
+        let toDate: string = this.momentService.getDateToday();
+        toDate = moment( toDate + ' 23:59:59' ).format( 'YYYY-MM-DDTHH:mm:ss[Z]' );
+        this.conditions = new CustomCreativeLinksSearchCondition( page, limit, fromDate, toDate );
+    }
+
     ngOnDestroy() {
         if ( this.customCreativeSubscription ) {
             this.customCreativeSubscription.unsubscribe();
@@ -154,10 +180,10 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.newCustomCreative.landingUrls = landingUrls;
             const selectedCampaign = this.selectedCampaign ? this.campaignAcceptLinkRules
                 .find( item => item.campaignId === this.selectedCampaign.value ) : this.campaignAcceptLinkRules
-                .find( item => this.validateUrl(landingUrls[0], item.shouldStartWithDomain) );
+                .find( item => this.validateUrl( landingUrls[0], item.shouldStartWithDomain ) );
             if ( selectedCampaign ) {
                 this.campaignId = selectedCampaign.campaignId;
-                if ( !this.selectedCampaign  ) { this.refreshCustomCreatives( this.campaignId ); }
+                if ( !this.selectedCampaign ) { this.campaignIdChange.emit( this.campaignId ); }
                 const shouldStartWithDomains = selectedCampaign.shouldStartWithDomain;
                 this.selectedCampaign = new Item( selectedCampaign.campaignName, selectedCampaign.campaignId );
                 this.landingUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
@@ -169,7 +195,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
                 if ( selectedCampaign.ruleType === LANDING_AND_IMAGE_URL ) {
                     this.acceptedUrls.imageUrls = selectedCampaign.shouldStartWithDomain.map( item => new AcceptedUrl( item ) );
                     const acceptedImageUrlsPatterns: string[] = [];
-                    selectedCampaign.shouldStartWithDomain.forEach( item => acceptedImageUrlsPatterns.push(this.createRegexByDomain(item)));
+                    selectedCampaign.shouldStartWithDomain.forEach( item => acceptedImageUrlsPatterns.push( this.createRegexByDomain( item ) ) );
                     this.acceptedImageUrlsPattern = acceptedImageUrlsPatterns.join( '|' );
                 }
             }
@@ -182,6 +208,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.alertAcceptedUrlFormat = false;
         }
     }
+
     setDefaultLabelCustomSubIds(): void {
         this.subIds.forEach( ( item, index ) => {
             item.label = 'Custom Sub ID ' + ++index;
@@ -190,6 +217,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.subIds[index] = item;
         } );
     }
+
     private generateSubIdAdditional(): void {
         this.utms = this.initAdditionalSubId( ADDITIONAL_SUB_ID.UTMS );
         this.targets = this.initAdditionalSubId( ADDITIONAL_SUB_ID.TARGETS );
@@ -307,19 +335,23 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
                 break;
         }
     }
-    refreshCustomCreatives(campaignId: number) {
+
+    refreshCustomCreatives( campaignId: number, pageLimit?: number ) {
         this.isLoading = true;
-        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId )
-            .subscribe( ( customCreatives: CustomCreative[] ) => {
-                    this.creativeService.allCustomCreatives.next( customCreatives );
+        this.isMobileView ? this.conditions.limit = 10 : this.conditions.limit = 15;
+        if ( pageLimit ) {
+            this.conditions.limit = pageLimit;
+        }
+        this.customCreativeSubscription = this.creativeService.listCustomCreatives( this.siteId, campaignId, this.conditions )
+            .subscribe( ( response: CustomCreativeData ) => {
                     this.isLoading = false;
-                    this.doneRefresh.emit( { isRefresh: true, customCreatives });
+                    this.creativeService.currentPageCustomCreatives.next( response );
                 },
                 error => {
                     this.isLoading = false;
-                    this.doneRefresh.emit( false);
                 } );
     }
+
     generate() {
         this.setOriginalCreative();
         this.newCustomCreative.subIds = [];
@@ -378,12 +410,12 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.newCustomCreative.campaignName = selectedCampaign.name;
             this.newCustomCreative.campaignId = Number( selectedCampaign.value );
             this.campaignId = Number( selectedCampaign.value );
-            this.refreshCustomCreatives( this.campaignId );
             this.getCustomCreativeAcceptedUrls();
             this.landingUrlsChanged();
+            this.campaignIdChange.emit( this.campaignId );
         } else {
             this.selectedCampaign = null;
-            this.customCreativeSubscription.unsubscribe();
+            this.campaignId = null;
             this.newCustomCreative.campaignName = null;
             this.newCustomCreative.campaignId = null;
             this.showOptions = false;
@@ -392,6 +424,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.landingUrlsPlaceHolder = '';
             this.landingUrlsPlaceHolderSeparateLine = '';
             this.acceptedUrls = null;
+            this.campaignIdChange.emit( this.campaignId );
         }
     }
 
@@ -434,6 +467,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
         this.isVisibleAcceptedUrlFormat = true;
         this.isDomainRule = false;
     }
+
     validFields( inValidCreativeName: any, invalidLandingUrl: any, invalidImageUrl: any ): boolean {
         if ( this.isUtmSubIdTabValid
             && this.isTargetSubIdTabValid

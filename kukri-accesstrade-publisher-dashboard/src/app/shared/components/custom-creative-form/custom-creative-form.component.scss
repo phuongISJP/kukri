@@ -67,3 +67,16 @@
     margin-left: -15px;
     margin-right: -15px;
 }
+
+.multiple-links {
+    overflow: auto;
+    &::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
+        background-color: #dedede;
+    }
+    &::-webkit-scrollbar-thumb {
+        border-radius: 5px;
+        background-color: #EF6507;
+    }
+}

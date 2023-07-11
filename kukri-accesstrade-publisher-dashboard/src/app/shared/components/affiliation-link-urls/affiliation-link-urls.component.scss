@@ -1,3 +1,6 @@
+.d-none {
+    display: none;
+}
 .copy-link {
     border: 1px solid #E0E0E0;
     background-color: #FFFFFF;
@@ -68,7 +71,6 @@ code:focus {
     justify-content: center;
     align-items: center;
     text-align: center;
-    min-height: 100vh;
 }
 
 .modal-body {
@@ -92,11 +94,9 @@ code:focus {
     white-space: nowrap !important;
     overflow: hidden;
     text-overflow: ellipsis;
-    font-size: 14px;
-    font-weight: 400;
-    font-family: 'Roboto', serif;
     background-color: transparent;
     color: #3F51B5;
+    font-size: 14px;
 }
 
 .link-container .sub-id-toggle {
@@ -119,6 +119,18 @@ code:focus {
     font-style: normal;
     font-size: 14px;
     line-height: 20px;
+}
+
+.affiliate-link-modal {
+    overflow: unset;
+    .modal-dialog {
+        max-width: 90%;
+        max-height: 90%;
+        overflow: auto;
+        .modal-body {
+            overflow: unset;
+        }
+    }
 }
 
 @keyframes select {to { -webkit-user-select:text;

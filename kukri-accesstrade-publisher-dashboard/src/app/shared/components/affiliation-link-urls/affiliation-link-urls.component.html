@@ -1,6 +1,6 @@
-<div *ngIf="isVisibleAffiliationLinkUrls" tabindex="-1" role="dialog" class="modal"
+<div *ngIf="isVisibleAffiliationLinkUrls" tabindex="-1" role="dialog" class="modal affiliate-link-modal"
      [class.center-block]="isVisibleAffiliationLinkUrls">
-    <div class="modal-dialog modal-lg">
+    <div class="modal-dialog affiliate-link-modal">
         <div class="modal-content">
             <div class="modal-style">
                 <div class="modal-header clearfix">
@@ -11,19 +11,20 @@
                     <h4 class="modal-title">{{campaignName}}</h4>
                 </div>
                 <div class="underline"></div>
-                <div class="col-md-12 col-xs-12">
-                    <affiliate-notice [notice]="notice"></affiliate-notice>
+                <div class="col-md-12 col-xs-12 mb10">
+                    <affiliate-notice *ngIf="subIds.length > 0 && textLinks?.length > 0" [notice]="notice | translate"></affiliate-notice>
                     <alert [alertClassName]="'alert-danger'" [alertSwitch]="alertCopiedFailedSwitch"
                            messages="{{'Failed to copy the link.' | translate}} {{'Please try again.' | translate}}"></alert>
                     <alert [alertClassName]="'alert-success'" [alertSwitch]="alertCopiedSuccessSwitch"
                            messages="{{'Link copied' | translate}}"></alert>
                 </div>
-                <div class="modal-body">
+                <div class="modal-body mb10">
                     <at-affiliate-link
                         [linkTitle]="'Affiliate Link'"
                         [link]="quickLink.affiliateLink"
                         [subIds]="subIds"
                         [hideButton]="true"
+                        [isAffiliateLink]="true"
                         (copyAffiliateLink)="onCopy($event)"
                         (shareAffiliateLink)="share($event)"
                     ></at-affiliate-link>

@@ -24,6 +24,7 @@ export class CustomCreative {
     siteId: number;
     createdOn: string;
     isNew?: boolean;
+    autoOpenCreated?: boolean;
 
     constructor( landingUrl: string = '', imageUrl: string = '', anchorText: string = '',
                  selectedOriginalCreative: Item = null, isGoogleAdsUrlsVisible: boolean = false,
@@ -41,6 +42,14 @@ export class CustomCreative {
     }
 }
 
+export class LastedCreativeId {
+    constructor(
+        public creativeId?: number,
+        public campaignId?: number,
+    ) {
+    }
+}
+
 export class DownloadCreative {
     constructor(
         public property?: number,
@@ -55,5 +64,15 @@ export class DownloadCreative {
         public finalUrl?: string,
         public subIds?: string,
     ) {
+    }
+}
+
+export class CustomCreativeData {
+    content: CustomCreative[];
+    totalItems: number;
+
+    constructor( content: CustomCreative[], totalItems: number ) {
+        this.content = content;
+        this.totalItems = totalItems;
     }
 }

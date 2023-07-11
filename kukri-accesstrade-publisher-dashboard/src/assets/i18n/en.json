@@ -921,6 +921,24 @@
   "Your Custom List":"YOUR CUSTOM LIST",
   "Brand Bidding": "Brand Bidding",
   "Incentive Traffic": "Incentive Traffic",
+  "Incentive Traffic / Loyalty": "Incentive Traffic / Loyalty",
+  "Self conversion": "Self conversion",
+  "Adult, Pornographic, & Violence": "Adult, Pornographic, & Violence",
+  "Cashback": "Cashback",
+  "Coupon & Discount Codes": "Coupon & Discount Codes",
+  "Deep Linking": "Deep Linking",
+  "Display Banner": "Display Banner",
+  "Email Marketing": "Email Marketing",
+  "Gambling": "Gambling",
+  "Interstitial": "Interstitial",
+  "Pop-Up & Pop-Under": "Pop-Up & Pop-Under",
+  "Push Notification": "Push Notification",
+  "Search Engine Marketing": "Search Engine Marketing",
+  "Social Media Platform": "Social Media Platform",
+  "Social Messager App": "Social Messager App",
+  "Sub-affiliate Network": "Sub-affiliate Network",
+  "Allow": "Allow",
+  "Not Allow": "Not Allow",
 
   "PaginationMessage {}": " {{creativeStartIndex}} - {{creativeEndIndex}} of {{totalCreativeCount}}",
   "Do you accept all terms and conditions for the promotion of selected campaigns?" : "Do you accept all terms and conditions for the promotion of selected campaigns?",
@@ -944,5 +962,12 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "Tracking Template",
   "finalUrl": "Final Url",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub IDs will still work even they are hidden in affiliate link URL",
+  "Show Sub ID" : "Show Sub ID",
+  "Hide Sub ID" : "Hide Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
+
 }

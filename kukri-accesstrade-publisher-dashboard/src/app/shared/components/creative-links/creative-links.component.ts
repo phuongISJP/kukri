@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { NgNavigatorShareService } from 'ng-navigator-share';
 import { CustomCreative, SubId } from '../../models';
 
@@ -15,6 +15,7 @@ export class CreativeLinksComponent {
     @Input() isNew: boolean = false;
     @Input() isAffiliateLink: boolean = false;
     @Input() subIds: SubId[];
+    @Output() closePanel: EventEmitter<boolean> = new EventEmitter();
     alertAffiliateCopiedSuccessSwitch: boolean;
     alertBannerCopiedSuccessSwitch: boolean;
     alertCopiedFailedSwitch: boolean;
@@ -53,10 +54,10 @@ export class CreativeLinksComponent {
             return subId.name + '=' + subId.value;
         } ).join( '&' );
         const currentLink = subIdsString && !this.isAffiliateLink ? this.customCreative.affiliateLink + '?' + subIdsString : this.customCreative.affiliateLink;
+        if (currentLink.includes(this.copiedLink)) {
+            this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
+        }
         switch ( this.copiedLink ) {
-            case currentLink:
-                this.alertAffiliateCopiedSuccessSwitch = !this.alertAffiliateCopiedSuccessSwitch;
-                break;
             case this.customCreative.textLink:
                 this.alertTextLinkCopiedSuccessSwitch = !this.alertTextLinkCopiedSuccessSwitch;
                 break;
@@ -90,5 +91,9 @@ export class CreativeLinksComponent {
                 console.log( 'Error occurs while sharing in: ' + error );
             });
         }
+    }
+    onClosePanel() {
+        this.isDisplayCreativeLinks = !this.isDisplayCreativeLinks;
+        this.closePanel.emit( this.isDisplayCreativeLinks );
     }
 }
