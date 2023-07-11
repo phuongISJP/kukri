@@ -81,10 +81,10 @@
                                         disabled: this.customSubIdsFormArray.controls[i].invalid
                                        }"
                                        (click)="updateCustomSubId(i)"></i>
-                                    <i class="action-icon ion ion-ios-undo col-md-1 cursor-pointer fadeInRight mr10"
+                                    <i class="action-icon ion ion-ios-undo col-md-1 cursor-pointer fadeInRight"
                                        (click)="resetCustomSubId(i)"></i>
                                 </ng-container>
-                                <i class="action-icon ion ion-trash-a col-md-1 cursor-pointer"
+                                <i *ngIf="!isValueChange(i)" class="action-icon ion ion-trash-a col-md-1 cursor-pointer fadeInLeft"
                                    (click)="removeCustomSubId(i)"></i>
                             </div>
                         </div>
