@@ -18,11 +18,29 @@ export module autoUpdateRankPopup {
     export const title: string = "Change Conversion Status";
     export const activeMessage: string = "Do you want to activate this setting?";
 
-    export const deactiveMessage: string = "Do you want to deactivate this setting?";
-    export const confirmButton: string = "Yes";
-    export const cancelButton: string = "No";
-    export const isActionConfirmationButtonLeft: boolean = false;
-    export const xsW30: string = "text-center-xs buttons-xs w30-xs";
+    export const deactiveMessage = 'Do you want to deactivate this setting?';
+    export const confirmButton = 'Yes';
+    export const cancelButton = 'No';
+    export const isActionConfirmationButtonLeft = false;
+    export const xsW30 = 'text-center-xs buttons-xs w30-xs';
+    export const createSuccessTitle = 'Create Success';
+    export const createFailTitle = 'Create Fail';
+    export const createFailMessage = 'Failed to create the conversion rank settings. Please try again.';
+    export const createSuccessMessage = 'The conversion rank settings have been created success';
+    export const updateSuccessTitle = 'Update Success';
+    export const updateStatusSuccessMessage = 'The status have been updated success';
+    export const updateFailTitle = 'Update Fail';
+    export const updateStatusFailMessage = 'Failed to update the status. Please try again.';
+    export const searchFailTitle = 'Search Fail';
+    export const searchSettingHistoriesFailMessage = 'Failed to search rank setting histories. Please try again.';
+    export const searchRankSettingFailMessage = 'Failed to search conversion rank setting . Please try again.';
+    export const searchSettingDetailsFailMessage = 'Failed to search conversion rank setting Details. Please try again.';
+    export const updateRankSettingFailMessage = 'Failed to update the conversion rank settings. Please try again.';
+    export const removeRankSettingTitle = 'Are you sure?';
+    export const removeRankSettingMessage = 'You will not be able to recover this!';
+    export const confirmCancelTitle = 'Confirm Cancel';
+    export const confirmCancelUpdateMessage = 'Are you sure you want to cancel updating conversion rank setting?';
+    export const confirmCancelCreateMessage = 'Are you sure you want to cancel adding conversion rank setting?';
 }
 
 export module conversionUpdateRankSettingTableHeader {
@@ -36,3 +54,16 @@ export const TARGET_PUBLISHER_IDS_PATH = 'target-publisher-ids';
 export const EXCLUDE_PUBLISHER_IDS_PATH = 'exclude-publisher-ids';
 export const TARGET_PUBLISHER_IDS = 'Target Publisher IDs'
 export const EXCLUDE_PUBLISHER_IDS = 'Exclude Pubisher IDs'
+export const STRING_EMPTY = '';
+export const isRangesOverlap = (currentRange, ranges) => {
+    let isOverlap = false;
+    ranges.forEach((range) => {
+        if (currentRange.minimum < range.maximum && range.minimum < currentRange.maximum) {
+            isOverlap = true;
+        }
+    });
+    return isOverlap;
+};
+export const hasRankSettingError = (rankSetting: any) => {
+    return rankSetting.get('lessThan').errors || rankSetting.get('greaterThanEqual').errors;
+};

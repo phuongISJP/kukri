@@ -8,15 +8,15 @@
             <form class="form-horizontal ng-pristine ng-valid" [formGroup]="searchForm"
                   (ngSubmit)="handleSearch()">
                 <div class="row">
-                    <label class="col-md-1 control-label">{{"Conversion Date" | translate}}</label>
+                    <label class="col-md-1 control-label required">{{"Conversion Date" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <input daterangepicker name="dateRangePicker"
                                class="form-control"
                                [options]="dateRangePicker.options"
                                (selected)="onDateRangeSelected($event)"/>
-                                                    <span matSuffix class="icon-calendar"></span>
+                        <span matSuffix class="icon-calendar"></span>
                     </div>
-                    <label class="col-md-1 control-label">{{"Calculation Types" | translate}}</label>
+                    <label class="col-md-1 control-label required">{{"Calculation Types" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                         <mat-select formControlName="calculationType" class="form-control">
                             <mat-option *ngFor="let type of calculationTypes" [value]="type.value">
@@ -36,7 +36,7 @@
                         <mat-error *ngIf="searchForm.get('publisherId').hasError('maxLines')">
                             {{"Maximum 100 IDs" | translate}}</mat-error>
                     </div>
-                    <label class="col-md-1 control-label">{{"Campaign IDs" | translate}}</label>
+                    <label class="col-md-1 control-label required">{{"Campaign IDs" | translate}}</label>
                     <div class="col-md-3 ng-valid ng-dirty ng-valid-parse">
                                             <textarea multilineNumberValidator formControlName="campaignId"
                                                       [placeholder]="'Campaign ID' | translate"
@@ -46,6 +46,8 @@
                         </mat-error>
                         <mat-error *ngIf="searchForm.get('campaignId').hasError('maxLines')">
                             {{"Maximum 100 IDs" | translate}}</mat-error>
+                        <mat-error *ngIf="searchForm.get('campaignId').hasError('required')">
+                            {{'Campaign ID is required' | translate}}</mat-error>
                     </div>
                 </div>
                 <div class="row pt-3">
@@ -70,7 +72,8 @@
         <div class="report-controller-container">
             <button class="btn btn-success mr5" type="button" (click)="createNew()">
                 {{"Create" | translate}}</button>
-            <button [disabled]="!isCalculationAvailable" class="btn btn-success mr10" type="button" (click)="calculation()">
+            <button [disabled]="!isCalculationAvailable" class="btn btn-success mr10" type="button"
+                    (click)="calculation()">
                 {{"Calculator" | translate}}</button>
             <div class="page-size-controller" *ngIf="currentPageData && currentPageData.length > 0">
                 <ul class="list-unstyled right-elems ng-scope label-inline-block ">
@@ -91,6 +94,8 @@
                 </ul>
             </div>
         </div>
+        <div *ngIf="isEmptyData"
+             class="panel-body">{{"No data is available for these criteria at the moment." | translate}}</div>
         <div class="panel-body">
             <div *ngIf="currentPageData.length > 0">
                 <div class="table-responsive">
@@ -125,27 +130,32 @@
                                     ></mat-checkbox>
                                 </td>
                                 <td class="text-left">
-                                   <at-toggle-switch-button
-                                           [checked]="item.status == ACTIVE"
-                                           (changeStatus)="changeStatus(item, $event)"
-                                   ></at-toggle-switch-button>
+                                    <at-toggle-switch-button
+                                            [checked]="item.status"
+                                            (changeStatus)="changeStatus(item, $event)"
+                                    ></at-toggle-switch-button>
                                 </td>
                                 <td class="text-left">
-                                    <p *ngFor="let id of item.campaignId">
-                                        {{id}}</p>
+                                    {{item.campaignIds?.join(', ')}}
                                 </td>
                                 <td class="text-left max-w200">
-                                    <p *ngFor="let name of item.campaignName, index as i">
-                                        <a href="javascript:void(0);" (click)="openDetail(item.campaignId[i])" class="">{{name}}</a>
+                                    <p *ngFor="let name of item.campaignNames, index as i">
+                                        <a href="javascript:void(0);" (click)="openDetail(item)" class="">{{name}}</a>
                                     </p>
                                 </td>
-                                <td class="text-left">{{item.conversionDateFrom | date:'yyyy-MM-dd'}}</td>
-                                <td class="text-left">{{item.conversionDateTo | date:'yyyy-MM-dd'}}</td>
-                                <td class="text-left">{{item.resultId}}</td>
+                                <td class="text-left">{{item.fromDate | date:'yyyy-MM-dd'}}</td>
+                                <td class="text-left">{{item.toDate | date:'yyyy-MM-dd'}}</td>
+                                <td class="text-left">
+                                    {{item.resultIds?.join(', ')}}
+                                </td>
                                 <td class="text-left">{{item.categoryId}}</td>
                                 <td class="text-left actions-btn">
-                                    <button class="btn btn-default fa fa-plus cursor-pointer mr5" data-toggle="tooltip" data-placement="right" title="{{'Add more rank setting' | translate}}" (click)="addMoreConversionRankSetting(item)" ></button>
-                                    <button class="btn btn-default fa fa-clock-o cursor-pointer" data-toggle="tooltip" data-placement="right" title="{{'History' | translate}}" (click)="history(item)"></button>
+                                    <button class="btn btn-default fa fa-plus cursor-pointer mr5" data-toggle="tooltip"
+                                            data-placement="right" title="{{'Add more rank setting' | translate}}"
+                                            (click)="addMoreConversionRankSetting(item)"></button>
+                                    <button class="btn btn-default fa fa-clock-o cursor-pointer" data-toggle="tooltip"
+                                            data-placement="right" title="{{'History' | translate}}"
+                                            (click)="showHistory(item)"></button>
                                 </td>
                             </tr>
                         </ng-container>
@@ -169,4 +179,7 @@
     </div>
 </section>
 <loader [isLoaderVisible]="isLoading"></loader>
-<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)" [isVisible]="isShowConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="confirmPopupConfiguration" (confirmPopup)="confirmProcess($event)"
+          [isVisible]="isShowConfirmPopup"></at-popup>
+<at-popup [popupConfiguration]="showInFormationPopupConfiguration" (confirmPopup)="closeInformationPopup()"
+          [isVisible]="isShowInformationPopup"></at-popup>

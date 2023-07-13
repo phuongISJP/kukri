@@ -1,7 +1,7 @@
 <div class="col-md-12 ">
     <div class="panel background col-md-8 ">
         <div class="panel-heading">
-            <h4 class="left">Lazada Big Sale Promotion 11.11</h4>
+            <h4 class="left">Campaign Ids: {{campaignIds}}</h4>
         </div>
         <div class="pd20 flex align-items-center justify-content-between">
             <div>
@@ -30,7 +30,7 @@
         </div>
         <app-pagination-group
                 [currentPageData]="currentPageData"
-                emptyDataMessage="Publisher id does not exist"
+                [emptyDataMessage]="emptyDataMessage"
                 [fromItem]="conditions.fromItem"
                 [toItem]="conditions.toItem"
                 [totalItems]="totalItems"
@@ -39,3 +39,4 @@
         ></app-pagination-group>
     </div>
 </div>
+<loader [isLoaderVisible]="isLoading"></loader>

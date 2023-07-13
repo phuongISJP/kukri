@@ -1,38 +1,26 @@
-import {Component, OnInit} from "@angular/core";
+import {Component, Inject, OnInit} from '@angular/core';
 import {
+    AutoUpdateConversionRankSettingDetails, calculationType, conversionStatus,
     conversionUpdateRankSettingTableHeader,
-    EXCLUDE_PUBLISHER_IDS_PATH,
+    EXCLUDE_PUBLISHER_IDS_PATH, MomentService, statuses,
     TARGET_PUBLISHER_IDS_PATH
-} from "../../../../shared";
-import {MatDialogRef} from "@angular/material/dialog";
-import {Router} from "@angular/router";
+} from '../../../../shared';
+import {MAT_DIALOG_DATA, MatDialogRef} from '@angular/material/dialog';
+import {Router} from '@angular/router';
+import * as moment from 'moment';
 
 @Component({
-    selector: "app-setting-detail",
-    templateUrl: "./setting-detail.component.html",
-    styleUrls: ["./setting-detail.component.scss"],
+    selector: 'app-setting-detail',
+    templateUrl: './setting-detail.component.html',
+    styleUrls: ['./setting-detail.component.scss'],
 })
 export class SettingDetailComponent implements OnInit {
-    rankSettingDetail = {
-        campaignName: "Campaign 1",
-        campaignId: "1",
-        fromDate: "2021-01-01",
-        toDate: "2021-01-31",
-        conversionStatus: "Approved",
-        targetPublisherIds: [1, 2, 3],
-        calculationType: "Number of conversions",
-        excludePublisherIds: [4, 5, 6],
-        resultId: 112,
-        productId: 'good',
-        status: 'Active',
-        customerType: 'New',
-        categoryId: '1',
-    }
+
     displayColumns = [
         conversionUpdateRankSettingTableHeader.greaterThanEqual,
         conversionUpdateRankSettingTableHeader.lessThan,
         conversionUpdateRankSettingTableHeader.rank,
-    ]
+    ];
 
     ACTIVE = 'Active';
     protected readonly EXCLUDE_PUBLISHER_IDS_PATH = EXCLUDE_PUBLISHER_IDS_PATH;
@@ -41,6 +29,8 @@ export class SettingDetailComponent implements OnInit {
     constructor(
         private dialogRef: MatDialogRef<SettingDetailComponent>,
         private router: Router,
+        protected momentService: MomentService,
+        @Inject(MAT_DIALOG_DATA) public rankSettingDetail: AutoUpdateConversionRankSettingDetails
     ) {
     }
 
@@ -58,8 +48,47 @@ export class SettingDetailComponent implements OnInit {
 
     navigation(path: string) {
         const url = this.router.serializeUrl(
-            this.router.createUrlTree([`istools/conversion/auto-update-rank/${path}/${this.rankSettingDetail.campaignId}`])
+            this.router.createUrlTree([`istools/conversion/auto-update-rank/${path}/${this.rankSettingDetail.id}`])
         );
         window.open('#' + url, '_blank');
+    }
+
+    get campaignIds() {
+        const campaignIds = this.rankSettingDetail.campaignIds;
+        return campaignIds && campaignIds.join(', ');
+    }
+
+    get resultIds() {
+        const resultIds = this.rankSettingDetail.resultIds;
+        return resultIds && resultIds.join(', ');
+    }
+
+    get conversionStatus() {
+        const conversionStatuses = this.rankSettingDetail.conversionStatuses.map(
+            status => status.charAt(0) + status.slice(1).toLowerCase());
+        return conversionStatuses.join(', ');
+    }
+
+    get fromDate() {
+        return this.momentService.formatDate(moment(this.rankSettingDetail.fromDate, moment.defaultFormat));
+    }
+    get toDate() {
+        return this.momentService.formatDate(moment(this.rankSettingDetail.toDate, moment.defaultFormat));
+    }
+
+    get status() {
+        return this.rankSettingDetail.status ? statuses.ACTIVE_LABEL : statuses.DEACTIVE_LABEL;
+    }
+
+    get calculationType() {
+        if (this.rankSettingDetail.calculationType === calculationType.NUMBER_OF_CONVERSIONS) {
+            return calculationType.NUMBER_OF_CONVERSIONS_LABEL;
+        }
+        if (this.rankSettingDetail.calculationType === calculationType.TOTAL_COMMISSION) {
+            return calculationType.TOTAL_COMMISSION_LABEL;
+        }
+        if (this.rankSettingDetail.calculationType === calculationType.PUBLISHER_COMMISSION) {
+            return calculationType.PUBLISHER_COMMISSION_LABEL;
+        }
     }
 }

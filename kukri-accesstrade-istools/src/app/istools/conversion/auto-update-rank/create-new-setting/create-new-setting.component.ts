@@ -1,45 +1,52 @@
-import {Component, OnInit} from "@angular/core";
+import {Component, OnInit} from '@angular/core';
 import {
+    AutoUpdateConversionRankCreatePayload,
     autoUpdateRankPopup,
+    AutoUpdateRankService,
     calculationType,
     CampaignService,
     conversionUpdateRankSettingTableHeader,
     CountryService,
-    DateRangePickerService,
+    DateRangePickerService, hasRankSettingError, isRangesOverlap,
     LocalizationService,
     maxOneYearPeriod,
     MomentService,
     MonthlyClosureService,
     PermissionService,
-    StaffAccountService
-} from "../../../../shared";
-import {FormArray, FormBuilder, FormControl, FormGroup, Validators} from "@angular/forms";
-import {BaseUpdateComponent} from "../../base-update.component";
-import {MatDialogRef} from "@angular/material/dialog";
-import {MatCheckboxChange} from "@angular/material/checkbox";
-import {TAB} from "@angular/cdk/keycodes";
+    RankSetting, reportColumnType,
+    ResponseStatusCodes,
+    StaffAccountService, STRING_EMPTY,
+} from '../../../../shared';
+import {
+    FormArray,
+    FormBuilder,
+    FormControl,
+    FormGroup,
+    Validators,
+} from '@angular/forms';
+import {BaseUpdateComponent} from '../../base-update.component';
+import {MatDialogRef} from '@angular/material/dialog';
+import {MatCheckboxChange} from '@angular/material/checkbox';
+import number = reportColumnType.number;
+import string = reportColumnType.string;
 
 @Component({
-    selector: "app-create-new-setting",
-    templateUrl: "./create-new-setting.component.html",
-    styleUrls: ["./create-new-setting.component.scss"],
+    selector: 'app-create-new-setting',
+    templateUrl: './create-new-setting.component.html',
+    styleUrls: ['./create-new-setting.component.scss'],
 })
 export class CreateNewSettingComponent extends BaseUpdateComponent implements OnInit {
     createForm: FormGroup;
     payload: any;
     selectedStatus: string[] = [];
-    maxSettingItems: number = 20;
+    maxSettingItems = 20;
     displayColumns = [
         conversionUpdateRankSettingTableHeader.greaterThanEqual,
         conversionUpdateRankSettingTableHeader.lessThan,
         conversionUpdateRankSettingTableHeader.rank,
-        conversionUpdateRankSettingTableHeader.actions
-    ]
-    formControlNames = [
-        'greaterThanEqual',
-        'lessThan',
-        'rank',
-    ]
+        conversionUpdateRankSettingTableHeader.actions,
+    ];
+    formControlNames = ['greaterThanEqual', 'lessThan', 'rank'];
     tempValues = [];
     isDuplicateRank = false;
     dateRangePicker: any;
@@ -55,57 +62,133 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
         protected formBuilder: FormBuilder,
-        private dialogRef: MatDialogRef<CreateNewSettingComponent>,
+        protected autoUpdateRankService: AutoUpdateRankService,
+        private dialogRef: MatDialogRef<CreateNewSettingComponent>
     ) {
-        super(campaignService, countryService, momentService, monthlyClosureService, permissionService, localizationService, staffAccountService, dateRangePickerService);
+        super(
+            campaignService,
+            countryService,
+            momentService,
+            monthlyClosureService,
+            permissionService,
+            localizationService,
+            staffAccountService,
+            dateRangePickerService
+        );
     }
 
     ngOnInit(): void {
+        this.init();
         this.initForm();
         this.initConditions();
-        this.initDateRangePicker(this.payload.fromDate, this.payload.toDate, maxOneYearPeriod);
+        this.initDateRangePicker(
+            this.conditions.fromDate,
+            this.conditions.toDate,
+            maxOneYearPeriod
+        );
         this.settingLevels.valueChanges.subscribe((values) => {
             const rankValues = values.map((value) => Number(value.rank));
             rankValues.forEach((value, index) => {
                 if (rankValues.indexOf(value) !== index && value > 0) {
                     this.isDuplicateRank = true;
-                    this.settingLevels.at(index).get('rank').setErrors({duplicateRank: true});
+                    this.settingLevels
+                        .at(index)
+                        .get('rank')
+                        .setErrors({duplicateRank: true});
                 } else {
                     this.isDuplicateRank = false;
                 }
             });
 
-            const lessThanValues = values.map((value) => Number(value.lessThan));
-            const greaterThanEqualValues = values.map((value) => Number(value.greaterThanEqual));
+            const lessThanValues = values.map((value) => value.lessThan);
+            const greaterThanEqualValues = values.map((value) => value.greaterThanEqual);
+            const settingRanges = [];
             lessThanValues.forEach((value, index) => {
-                if (value && value <= greaterThanEqualValues[index]) {
+                const greaterThan = greaterThanEqualValues[index];
+                if (!hasRankSettingError(this.settingLevels.at(index)) &&
+                    STRING_EMPTY !== value && Number(value) <= Number(greaterThan)) {
                     this.isLessThanGreaterThanEqualValid = true;
-                    this.settingLevels.at(index).setErrors({lessThanGreaterThanEqual: true});
+                    this.settingLevels
+                        .at(index)
+                        .setErrors({lessThanGreaterThanEqual: true});
+                } else if (STRING_EMPTY !== greaterThan) {
+                    const maximum = value ? Number(value) : Infinity;
+                    const minimum = Number(greaterThan);
+                    const settingRange = {minimum, maximum};
+                    if (isRangesOverlap(settingRange, settingRanges)) {
+                        this.settingLevels
+                            .at(index)
+                            .setErrors({rangeOverlapping: true});
+                    }
+                    settingRanges.push(settingRange);
                 }
             });
         });
     }
 
     initConditions(): void {
-        let fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
-        let toDate: string = this.momentService.getDateToday();
-        this.payload = {
-            fromDate: fromDate,
-            toDate: toDate,
-        }
+        this.conditions.fromDate = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
+        this.conditions.toDate = this.momentService.getDateToday();
     }
 
     initDateRangePicker(fromDate: string, toDate: string, maxPeriod: number): void {
-        this.dateRangePicker = this.dateRangePickerService.generateDateRangePickerCreateConversionRankSettingOptions(fromDate, toDate, maxPeriod);
+        this.dateRangePicker = this.dateRangePickerService
+            .generateDateRangePickerCreateConversionRankSettingOptions(fromDate, toDate, maxPeriod);
     }
 
     handleCreate() {
         this.createForm.markAllAsTouched();
-        console.log(this.createForm.value);
+        this.preparePayload();
+        this.isLoading = true;
+        this.autoUpdateRankService
+            .createConversionRankSettings(this.payload, this.findZoneId())
+            .subscribe(
+                (responseStatus: number) => {
+                    this.isLoading = false;
+                    if (responseStatus === ResponseStatusCodes.ok) {
+                        this.setInFormationPopupConfiguration(
+                            autoUpdateRankPopup.createSuccessTitle,
+                            autoUpdateRankPopup.createSuccessMessage
+                        );
+                        this.initForm();
+                    } else {
+                        this.setInFormationPopupConfiguration(
+                            autoUpdateRankPopup.createFailTitle,
+                            autoUpdateRankPopup.createFailMessage
+                        );
+                    }
+                },
+                (error: Response) => {
+                    this.isLoading = false;
+                    this.setInFormationPopupConfiguration(
+                        autoUpdateRankPopup.createFailTitle,
+                        autoUpdateRankPopup.createFailMessage
+                    );
+                }
+            );
     }
 
-    onInputChange($event: Event, index: number) {
+    onInputChange($event: Event, index: number, formControlName: string) {
         const formGroup = this.settingLevels.at(index);
+        const nextRankSetting = this.settingLevels.at(index + 1);
+        if (formControlName === 'lessThan' && nextRankSetting) {
+            const currentLessThan = formGroup.value.lessThan;
+            const nextLessThan = nextRankSetting.value.lessThan;
+
+            if (STRING_EMPTY !== currentLessThan && STRING_EMPTY !== nextLessThan) {
+                if (Number(currentLessThan) <= Number(nextLessThan)) {
+                    this.settingLevels.controls[index + 1].get('greaterThanEqual').setValue(Number(currentLessThan));
+                } else if (!this.settingLevels
+                    .at(index)
+                    .get('lessThan').errors) {
+                    this.settingLevels
+                        .at(index)
+                        .get('lessThan')
+                        .setErrors({invalidLessThan: true});
+                }
+            }
+
+        }
         formGroup.markAsDirty();
     }
 
@@ -114,7 +197,9 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             targetPublisherId: new FormControl([]),
             campaignId: new FormControl([], [Validators.required]),
             categoryId: new FormControl(),
-            calculationType: new FormControl(calculationType.NUMBER_OF_CONVERSIONS, [Validators.required]),
+            calculationType: new FormControl(calculationType.NUMBER_OF_CONVERSIONS, [
+                Validators.required,
+            ]),
             resultId: new FormControl([]),
             excludePublisherId: new FormControl([]),
             productId: new FormControl(),
@@ -125,8 +210,8 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
                     greaterThanEqual: new FormControl(0, [Validators.required]),
                     lessThan: new FormControl(''),
                     rank: new FormControl(5, [Validators.required, Validators.min(5)]),
-                })
-            ])
+                }),
+            ]),
         });
     }
 
@@ -153,15 +238,16 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
         } else {
             this.isShowConfirmPopup = false;
         }
-    };
+    }
 
 
     createCancelConfirmConfig() {
         this.isShowConfirmPopup = true;
-        this.confirmPopupConfiguration.title = this.localizationService.localize("Confirm Cancel");
-        this.confirmPopupConfiguration.message = this.localizationService.localize("Are you sure you want to cancel adding conversion rank setting?");
-        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize("No");
-        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize("Yes");
+        this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.confirmCancelTitle);
+        this.confirmPopupConfiguration.message = this.localizationService
+            .localize(autoUpdateRankPopup.confirmCancelCreateMessage);
+        this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelButton);
+        this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.confirmButton);
         this.confirmPopupConfiguration.actionConfirmationButtonClass = autoUpdateRankPopup.xsW30;
         this.confirmPopupConfiguration.isActionConfirmationButtonLeft = autoUpdateRankPopup.isActionConfirmationButtonLeft;
     }
@@ -177,7 +263,7 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
 
     addControl(index?: number) {
         if (this.settingLevels.length <= this.maxSettingItems) {
-            const previousLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value)
+            const previousLessThanValue = Number(this.settingLevels.controls[index].get('lessThan').value);
             const control = this.formBuilder.group({
                 greaterThanEqual: new FormControl(previousLessThanValue || 0, [Validators.required]),
                 lessThan: new FormControl(''),
@@ -190,9 +276,66 @@ export class CreateNewSettingComponent extends BaseUpdateComponent implements On
             this.settingLevels.push(control);
         }
     }
+
     removeControl(index) {
         this.settingLevels.removeAt(index);
         this.tempValues.splice(index, 1);
     }
 
+    get campaignIdsControl() {
+        return this.createForm.get('campaignId');
+    }
+
+    get excludePublisherIdsControl() {
+        return this.createForm.get('excludePublisherId');
+    }
+
+    get targetPublisherIdsControl() {
+        return this.createForm.get('targetPublisherId');
+    }
+
+    get resultIdsControl() {
+        return this.createForm.get('resultId');
+    }
+
+    preparePayload(): void {
+        const rankSettings = this.settingLevels.value.map(
+            (setting) =>
+                new RankSetting(
+                    Number(setting.greaterThanEqual),
+                    setting.lessThan !== '' ? Number(setting.lessThan) : null,
+                    setting.rank
+                )
+        );
+        this.payload = new AutoUpdateConversionRankCreatePayload(
+            this.conditions.fromDate,
+            this.conditions.toDate,
+            this.createForm.value.calculationType,
+            rankSettings
+        );
+        this.payload.productId = this.createForm.value.productId;
+        this.payload.categoryId = this.createForm.value.categoryId;
+        this.payload.conversionStatuses = this.createForm.value.conversionStatuses;
+        this.payload.customerType = this.createForm.value.customerType;
+
+        if (this.campaignIdsControl.value.length > 0) {
+            const ids = this.campaignIdsControl.value.split('\n');
+            this.payload.campaignIds = ids.map((id) => Number(id));
+        }
+
+        if (this.excludePublisherIdsControl.value.length > 0) {
+            const ids = this.excludePublisherIdsControl.value.split('\n');
+            this.payload.excludedPublisherIds = ids.map((id) => Number(id));
+        }
+
+        if (this.targetPublisherIdsControl.value.length > 0) {
+            const ids = this.targetPublisherIdsControl.value.split('\n');
+            this.payload.targetPublisherIds = ids.map((id) => Number(id));
+        }
+
+        if (this.resultIdsControl.value.length > 0) {
+            const ids = this.resultIdsControl.value.split('\n');
+            this.payload.resultIds = ids.map((id) => Number(id));
+        }
+    }
 }

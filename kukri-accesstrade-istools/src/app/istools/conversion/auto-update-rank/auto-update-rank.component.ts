@@ -1,4 +1,5 @@
-import {ChangeDetectorRef, Component, OnInit} from "@angular/core";
+import {ChangeDetectorRef, Component, OnInit} from '@angular/core';
+import {HttpErrorResponse} from '@angular/common/http';
 import {
     AutoUpdateConversionCondition,
     autoUpdateRankPopup,
@@ -13,38 +14,40 @@ import {
     PermissionService,
     StaffAccountService,
     statuses,
-    tablePageSizes
-} from "../../../shared";
-import {FormBuilder, FormControl, FormGroup} from "@angular/forms";
-import {BaseUpdateComponent} from "../base-update.component";
-import {MatCheckboxChange} from "@angular/material/checkbox";
-import {MatDialog} from "@angular/material/dialog";
-import {CreateNewSettingComponent} from "./create-new-setting/create-new-setting.component";
-import mockData from "./mock-data";
+    tablePageSizes,
+    calculationType,
+    AutoUpdateConversionRankSettingDetails,
+    ResponseStatusCodes,
+    AutoUpdateRankService, ConversionRankHistories
+} from '../../../shared';
+import {FormBuilder, FormControl, FormGroup, Validators} from '@angular/forms';
+import {BaseUpdateComponent} from '../base-update.component';
+import {MatCheckboxChange} from '@angular/material/checkbox';
+import {MatDialog} from '@angular/material/dialog';
+import {CreateNewSettingComponent} from './create-new-setting/create-new-setting.component';
 import {
     SettingDetailComponent
-} from "./setting-detail/setting-detail.component";
-import {UpdateRankSettingComponent} from "./update-rank-setting/update-rank-setting.component";
-import {RankHistoryComponent} from "./rank-history/rank-history.component";
+} from './setting-detail/setting-detail.component';
+import {UpdateRankSettingComponent} from './update-rank-setting/update-rank-setting.component';
+import {RankHistoryComponent} from './rank-history/rank-history.component';
 
 @Component({
-    selector: "app-auto-update-rank",
-    templateUrl: "./auto-update-rank.component.html",
-    styleUrls: ["./auto-update-rank.component.scss"],
+    selector: 'app-auto-update-rank',
+    templateUrl: './auto-update-rank.component.html',
+    styleUrls: ['./auto-update-rank.component.scss'],
 })
 export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnInit {
     currentPageData: ConversionRank[] = [];
     selectedItems: ConversionRank[] = [];
-    isLoading = false;
     dateRangePicker: any;
     searchForm: FormGroup;
-    ACTIVE = statuses.ACTIVE;
-    DEACTIVE = statuses.DEACTIVE;
     protected readonly tablePageSizes = tablePageSizes;
     isCalculationAvailable = false;
     publisherIds: number[] = [];
     campaignIds: number[] = [];
     maxLines = 100;
+    isEmptyData = false;
+    changedStatusItem: ConversionRank;
 
     constructor(
         protected campaignService: CampaignService,
@@ -56,6 +59,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         protected staffAccountService: StaffAccountService,
         protected dateRangePickerService: DateRangePickerService,
         protected formBuilder: FormBuilder,
+        protected autoUpdateRankService: AutoUpdateRankService,
         private dialog: MatDialog,
         private cdr: ChangeDetectorRef,
     ) {
@@ -68,10 +72,11 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
             localizationService,
             staffAccountService,
             dateRangePickerService,
-        )
+        );
     }
 
     ngOnInit(): void {
+        this.init();
         this.hasPermission = true;
         this.initForm();
         this.initConditions();
@@ -79,30 +84,30 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.publisherIdsControl.valueChanges.subscribe((value) => {
             this.publisherIds = this.processInputValue(value);
             if (this.publisherIds.length > this.maxLines) {
-                this.publisherIdsControl.setErrors({ maxLines: true });
+                this.publisherIdsControl.setErrors({maxLines: true});
             }
         });
 
         this.campaignIdsControl.valueChanges.subscribe((value) => {
             this.campaignIds = this.processInputValue(value);
             if (this.campaignIds.length > this.maxLines) {
-                this.campaignIdsControl.setErrors({ maxLines: true });
+                this.campaignIdsControl.setErrors({maxLines: true});
             }
         });
     }
 
     initConditions(): void {
-        let fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
-        let toDate: string = this.momentService.getDateToday();
+        const fromDate: string = this.momentService.formatDate(this.momentService.getMomentStartDateOfThisMonth());
+        const toDate: string = this.momentService.getDateToday();
         this.conditions = new AutoUpdateConversionCondition(fromDate, toDate);
     }
 
     initForm() {
         this.searchForm = this.formBuilder.group({
             publisherId: new FormControl([]),
-            campaignId: new FormControl([]),
-            status: new FormControl(),
-            calculationType: new FormControl(),
+            campaignId: new FormControl([], [Validators.required]),
+            status: new FormControl(statuses.ACTIVE),
+            calculationType: new FormControl(calculationType.NUMBER_OF_CONVERSIONS),
         });
     }
 
@@ -125,26 +130,44 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.fromItem = ($event.currentPage - 1) * this.pageSize + 1;
         this.toItem = this.fromItem + this.pageSize - 1;
     }
+
     handleSearch() {
-        this.currentPageData = mockData;
         this.prepareConditions();
+        this.isLoading = true;
+        this.autoUpdateRankService.getRankSettings(this.conditions, this.findZoneId()).subscribe(
+            (responseData: any) => {
+                this.currentPageData = responseData.content;
+                this.totalItems = responseData.content.length;
+                this.isEmptyData = this.currentPageData.length === 0;
+                this.isLoading = false;
+            },
+            (error: HttpErrorResponse) => {
+                this.isLoading = false;
+                this.setInFormationPopupConfiguration(
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchRankSettingFailMessage
+                );
+            }
+        );
     }
 
+
     prepareConditions(): void {
+        const status = this.searchForm.value.status === statuses.ACTIVE;
         this.conditions = new AutoUpdateConversionCondition(
             this.conditions.fromDate,
             this.conditions.toDate,
             this.page,
-            this.searchForm.value.status,
+            status,
             this.searchForm.value.calculationType,
             this.pageSize,
         );
         if (this.publisherIdsControl.value.length > 0) {
-            let ids = this.publisherIdsControl.value.split('\n');
+            const ids = this.publisherIdsControl.value.split('\n');
             this.conditions.publisherIds = ids.map(id => Number(id));
         }
         if (this.campaignIdsControl.value.length > 0) {
-            let ids = this.campaignIdsControl.value.split('\n');
+            const ids = this.campaignIdsControl.value.split('\n');
             this.conditions.campaignIds = ids.map(id => Number(id));
         }
     }
@@ -171,34 +194,87 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     }
 
     addMoreConversionRankSetting(item: ConversionRank) {
+        this.isLoading = true;
+        this.autoUpdateRankService.getConversionRankSettingDetails(item.id).subscribe(
+            (responseData: AutoUpdateConversionRankSettingDetails) => {
+                responseData.id = item.id;
+                this.processUpdate(responseData);
+                this.isLoading = false;
+            },
+            (error: HttpErrorResponse) => {
+                this.isLoading = false;
+                this.setInFormationPopupConfiguration(
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchSettingDetailsFailMessage
+                );
+            }
+        );
+    }
+
+    processUpdate(conversionDetails: AutoUpdateConversionRankSettingDetails) {
         const dialogRef = this.dialog.open(UpdateRankSettingComponent, {
             width: '920px',
             maxHeight: '90vh',
-            data: {},
+            data: {...conversionDetails},
             disableClose: true,
             autoFocus: false,
         });
 
         dialogRef.afterClosed().subscribe(result => {
-            if(result) {
-               this.dialog.open(SettingDetailComponent, {
-                    width: '920px',
-               });
+            if (result) {
+                this.processConversionRankSettingDetails(result.id);
             }
         });
     }
 
-    history(item: ConversionRank) {
-        const dialogRef = this.dialog.open(RankHistoryComponent, {
-            width: '920px',
-            data: {},
-        });
+    processConversionRankSettingDetails(id: string) {
+        this.isLoading = true;
+        this.autoUpdateRankService.getConversionRankSettingDetails(id).subscribe(
+            (responseData: AutoUpdateConversionRankSettingDetails) => {
+                responseData.id = id;
+                this.dialog.open(SettingDetailComponent, {
+                    width: '920px',
+                    data: {...responseData}
+                });
+                this.isLoading = false;
+            },
+            (error: HttpErrorResponse) => {
+                this.isLoading = false;
+                this.setInFormationPopupConfiguration(
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchSettingDetailsFailMessage
+                );
+            }
+        );
+    }
 
-        dialogRef.afterClosed().subscribe(result => {
+    showHistory(item: ConversionRank) {
+        this.isLoading = true;
+        this.autoUpdateRankService.getRankSettingsHistories(item.id).subscribe(
+            (responseData: ConversionRankHistories[]) => {
+                this.openRankHistory(responseData);
+                this.isLoading = false;
+            },
+            (error: HttpErrorResponse) => {
+                this.isLoading = false;
+                this.setInFormationPopupConfiguration(
+                    autoUpdateRankPopup.searchFailTitle,
+                    autoUpdateRankPopup.searchSettingHistoriesFailMessage
+                );
+            }
+        );
+    }
+
+    openRankHistory(rankHistory: any) {
+        this.dialog.open(RankHistoryComponent, {
+            width: '920px',
+            data: [...rankHistory],
         });
     }
 
     changeStatus(item: ConversionRank, $event: boolean) {
+        this.changedStatusItem = item;
+        this.changedStatusItem.status = $event;
         this.popupConfiguration($event);
     }
 
@@ -212,8 +288,8 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         } else {
             this.resetSelectedItems();
         }
-        this.isCalculationAvailable = this.selectedItems.length > 0 && this.selectedItems.every(item => item.status === statuses.ACTIVE)
-    };
+        this.isCalculationAvailable = this.selectedItems.length > 0 && this.selectedItems.every(item => item.status === true);
+    }
 
     toggleCheckbox = (item: ConversionRank, event: MatCheckboxChange): void => {
         if (event.checked) {
@@ -224,8 +300,8 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
                 this.selectedItems.splice(index, 1);
             }
         }
-        this.isCalculationAvailable = this.selectedItems.length > 0 && this.selectedItems.every(item => item.status === statuses.ACTIVE)
-    };
+        this.isCalculationAvailable = this.selectedItems.length > 0 && this.selectedItems.every(item => item.status === true);
+    }
 
     resetSelectedItems = () => this.selectedItems = [];
     allChecked = (): boolean => this.selectedItems.length > 0 && this.selectedItems.length === this.currentPageData.length;
@@ -235,14 +311,41 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
     confirmProcess(isConfirmed: boolean) {
         if (isConfirmed) {
             this.isShowConfirmPopup = false;
+            const payload = {id: this.changedStatusItem.id, status: this.changedStatusItem.status};
+            this.autoUpdateRankService
+                .updateStatusConversionRankSettings(payload)
+                .subscribe(
+                    (response: any) => {
+                        this.isLoading = false;
+                        if (response.status === ResponseStatusCodes.ok) {
+                            this.setInFormationPopupConfiguration(
+                                autoUpdateRankPopup.updateSuccessTitle,
+                                autoUpdateRankPopup.updateStatusSuccessMessage
+                            );
+                        } else {
+                            this.setInFormationPopupConfiguration(
+                                autoUpdateRankPopup.updateFailTitle,
+                                autoUpdateRankPopup.updateStatusFailMessage
+                            );
+                        }
+                    },
+                    (error: Response) => {
+                        this.isLoading = false;
+                        this.setInFormationPopupConfiguration(
+                            autoUpdateRankPopup.updateFailTitle,
+                            autoUpdateRankPopup.updateStatusFailMessage
+                        );
+                    }
+                );
         } else {
+            this.changedStatusItem.status = !this.changedStatusItem.status;
             this.isShowConfirmPopup = false;
         }
-    };
+    }
 
-    popupConfiguration(status: boolean) {
+    popupConfiguration(status) {
         const message = status ? autoUpdateRankPopup.activeMessage : autoUpdateRankPopup.deactiveMessage;
-        this.isShowConfirmPopup = true
+        this.isShowConfirmPopup = true;
         this.confirmPopupConfiguration.title = this.localizationService.localize(autoUpdateRankPopup.title);
         this.confirmPopupConfiguration.actionConfirmationButtonName = this.localizationService.localize(autoUpdateRankPopup.confirmButton);
         this.confirmPopupConfiguration.actionCancellationButtonName = this.localizationService.localize(autoUpdateRankPopup.cancelButton);
@@ -251,10 +354,7 @@ export class AutoUpdateRankComponent extends BaseUpdateComponent implements OnIn
         this.confirmPopupConfiguration.messageWithInnerHtml = this.localizationService.localize(message);
     }
 
-    openDetail(campaignId: number) {
-        this.dialog.open(SettingDetailComponent, {
-            width: '920px',
-            data: {campaignId: campaignId},
-        });
+    openDetail(item: ConversionRank) {
+        this.processConversionRankSettingDetails(item.id);
     }
 }
