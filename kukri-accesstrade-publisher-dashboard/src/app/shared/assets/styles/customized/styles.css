@@ -641,6 +641,26 @@ div.pre-wrapped {
   display: flex;
 }
 
+.justify-content-between {
+  justify-content: space-between;
+}
+
+.justify-content-start {
+  justify-content: flex-start;
+}
+
+.align-items-center {
+  align-items: center;
+}
+
+.align-items-start {
+  align-items: flex-start;
+}
+
+.flex-column {
+    flex-direction: column;
+}
+
 .calendar.left {
   float: none;
 }
@@ -651,6 +671,10 @@ div.pre-wrapped {
 
 .word-wrap-break {
   word-wrap: break-word;
+}
+
+.gap10 {
+    gap: 10px;
 }
 
 .pt0 {
@@ -1166,6 +1190,15 @@ p .pr5 {
     height: 250px;
     display: flex;
     position: relative;
+}
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.disabled {
+    pointer-events: none;
+    opacity: 0.4;
 }
 
 .link-container {
