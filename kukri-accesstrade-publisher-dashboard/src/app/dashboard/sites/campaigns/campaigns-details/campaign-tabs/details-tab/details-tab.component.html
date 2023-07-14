@@ -134,21 +134,20 @@
           <div class ="col-md-4 col-xs-6">
             <div class="traffic-details-label text-font-bold">{{"Traffic Restrictions" | translate}}</div>
             <div class="all-traffic-details" [class.expand]="showFullCountries">
-              <div *ngIf="isShowBrandBiddingDetection" class="traffic-restriction-options">
-                <button type="button"
-                  class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-                  title="{{brandBiddingDetection.value}}"></button>
-                <a href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]" target="_blank" class="pl6"><u>{{brandBiddingDetection.name | translate}} </u></a>
-              </div>
               <div *ngFor="let invalidTrafficRestriction of campaign.invalidTrafficRestrictions" class="traffic-restriction-options">
-              <button type="button"
-                class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
-                title="REJECTED"></button><div class="pl6">{{invalidTrafficRestriction | translate}}</div><br>
-              </div>
-              <div *ngIf="!isShowBrandBiddingDetection" class="traffic-restriction-options">
-                <button type="button"
-                    class="btn ion btn-icon-circle icon {{brandBiddingDetection.value | siteStatusIconClass}}"
-                    title="{{brandBiddingDetection.value}}"></button><div class="pl6">{{brandBiddingDetection.name | translate}}</div>
+                <button
+                  type="button"
+                  class="btn ion btn-icon-circle icon {{'REJECTED' | siteStatusIconClass}}"
+                  title="REJECTED"></button>
+                <div *ngIf="invalidTrafficRestriction != 'Brand Bidding'" class="pl6">
+                  {{invalidTrafficRestriction | translate}}
+                </div>
+                <a *ngIf="invalidTrafficRestriction === 'Brand Bidding'"
+                  href="javascript:;" [routerLink]="['/dashboard/sites/campaigns/brand-bidding/details/', campaign.id]"
+                  target="_blank" class="pl6">
+                  <u>{{invalidTrafficRestriction | translate}} </u>
+                </a>
+                <br>
               </div>
               <div *ngFor="let validTrafficRestriction of campaign.validTrafficRestrictions" class="traffic-restriction-options">
                 <button type="button"

@@ -349,21 +349,6 @@ describe( 'CampaignService Test', () => {
         Assert.assertSame( expected, actual );
     });
 
-    it( 'Method isBrandBiddingKeywordsAllowedBy SHOULD call correct API request and return correct data WHEN called', () => {
-        // given
-        const campaignId = 2222;
-        const expected: BrandBidding = new BrandBidding( ['keyword'] );
-        const url: string = '/v1/publishers/me/campaigns/2222/is-brand-bidding-keywords-allowed';
-        spyOn( mockApiService, 'getData' ).and.returnValue( expected );
-
-        // when
-        const actual = underTest.isBrandBiddingKeywordsAllowedBy( campaignId );
-
-        // then
-        expect( mockApiService.getData ).toHaveBeenCalledWith( url );
-        Assert.assertSame( expected, actual );
-    });
-
     function createCampaign(): Campaign {
         const campaign: Campaign = new Campaign( 1, 'test campaign name' );
         campaign.imageUrl = 'campaign image url';
