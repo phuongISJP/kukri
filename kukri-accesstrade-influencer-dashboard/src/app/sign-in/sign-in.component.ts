@@ -1,7 +1,6 @@
 import { MatDialog } from '@angular/material/dialog';
 import { agencyIdParam } from './../../../../kukri-accesstrade-publisher-dashboard/src/app/shared/constants/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { SocialAuthService, SocialUser } from '@abacritt/angularx-social-login';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BaseComponent } from '../shared/components/base.component';
 import {
@@ -30,6 +29,7 @@ import {
 import { CountrySelectorComponent } from './country-selector/country-selector.component';
 import * as uuid from 'uuid';
 import { ResponseStatusCodes } from '../shared/constants/response';
+import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
 
 declare const $: any;
 
@@ -44,7 +44,6 @@ declare const $: any;
 } )
 
 export class SignInComponent extends BaseComponent implements OnInit, OnDestroy {
-    socialUser: SocialUser;
     isLoggedIn: boolean = false;
     countryCode: string = countryCodes.malaysia;
     photoUrl = 'assets/images/welcome.png';
@@ -53,9 +52,7 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
     shouldShowCountrySelection = false;
     isNotInfluencer: boolean = false;
     isDeniedInfluencer: boolean = false;
-    subscribeGoogleLogin;
-    constructor( private authService: SocialAuthService,
-        private accessTradeAuthService: AccessTradeAuthService,
+    constructor( private accessTradeAuthService: AccessTradeAuthService,
         private jwtService: JwtService,
         private router: Router,
         private activatedRoute: ActivatedRoute,
@@ -65,6 +62,7 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
         private localizationService: LocalizationService,
         private localStorageService: LocalStorageService) {
         super();
+        GoogleAuth.initialize();
     }
 
     ngOnInit() {
@@ -77,16 +75,15 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
                 this.setShouldShowCountrySelection();
             }
         );
+        this.hideLoader();
         if ( this.isInApp() ) {
             this.redirectWithQueryParams( '/user-redirection' );
         }
     }
 
-    ngAfterViewInit() {
-        this.subscribeGoogleLogin?.unsubscribe();
-        this.subscribeGoogleLogin = this.authService.authState.subscribe( ( user ) => {
-            this.signIn( user );
-        } );
+    async googleSignIn() {
+        let googleUser = await GoogleAuth.signIn();
+        this.signIn( googleUser );
     }
 
     ngDoCheck() {
@@ -94,7 +91,6 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
     }
 
     ngOnDestroy() {
-        this.subscribeGoogleLogin?.unsubscribe();
         this.dialog.closeAll();
     }
 
@@ -114,19 +110,16 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
     signIn( user ) {
         this.isNotInfluencer = false;
         this.isDeniedInfluencer = false;
-        this.socialUser = user;
         const correlationId = this.getCorrelationId();
-        this.isLoggedIn = ( this.socialUser != null );
-        if ( this.socialUser != null ) {
+        this.isLoggedIn = ( user != null );
+        if ( this.isLoggedIn ) {
             this.showLoader();
-            this.accessTradeAuthService.authenticateOauth( this.createUser(), correlationId ).subscribe(
+            this.accessTradeAuthService.authenticateOauth( this.createUser( user ), correlationId ).subscribe(
                 success => {
-                    if ( this.socialUser != null ) {
-                        this.photoUrl = this.socialUser.photoUrl;
-                        this.jwtService.loadAuthInfo();
-                        this.saveSingleSignOn();
-                        this.completeSignInAction();
-                    }
+                    this.photoUrl = user.imageUrl;
+                    this.jwtService.loadAuthInfo();
+                    this.saveSingleSignOn();
+                    this.completeSignInAction();
                     this.hideLoader();
                 },
                 ( error: Response ) => {
@@ -137,7 +130,6 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
                     }
                     this.hideLoader();
                     this.isLoggedIn = false;
-                    this.socialUser = null;
                 }
             );
         }
@@ -165,26 +157,23 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
     }
 
     signOut() {
-        this.showLoader();
         this.isLoggedIn = false;
-        this.socialUser = new SocialUser;
-        this.authService.signOut().finally(() => this.hideLoader());
         this.accessTradeAuthService.signOut();
     }
 
-    createUser(): InfluencerUser {
+    createUser( user ): InfluencerUser {
         const influencerUser: InfluencerUser = new InfluencerUser();
-        influencerUser.countryCode = this.selectedCountry.code.toUpperCase();
+        influencerUser.countryCode = localStorage.getItem(localStorageName.countryCode).toUpperCase();
         influencerUser.socialNetworkType = socialNetworkType.google;
-        influencerUser.socialNetworkId = this.socialUser.id;
-        influencerUser.socialNetworkAuthToken = this.socialUser.authToken;
-        influencerUser.firstName = this.socialUser.firstName;
-        influencerUser.lastName = this.socialUser.lastName;
-        influencerUser.middleName = this.getMiddleNameFromName();
-        influencerUser.email = this.socialUser.email;
-        influencerUser.profilePictureUrl = this.socialUser.photoUrl;
+        influencerUser.socialNetworkId = user.id;
+        influencerUser.socialNetworkAuthToken = user.authentication.accessToken;
+        influencerUser.firstName = user.givenName;
+        influencerUser.lastName = user.familyName;
+        influencerUser.middleName = this.getMiddleNameFromName( user.name, user.familyName, user.givenName );
+        influencerUser.email = user.email;
+        influencerUser.profilePictureUrl = user.imageUrl;
         influencerUser.referralId = this.getReferralId();
-        influencerUser.agencyId = this.getParameter( agencyIdParam );
+        influencerUser.agencyId = this.getParameter(agencyIdParam);
         const utmParameters = this.getUtmParameters();
         influencerUser.utmSource = utmParameters.get(utmSource) || null;
         influencerUser.utmMedium = utmParameters.get(utmMedium) || null;
@@ -192,6 +181,10 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
         influencerUser.utmCampaign = utmParameters.get(utmCampaign) || null;
         influencerUser.utmTerm = utmParameters.get(utmTerm) || null;
         return influencerUser;
+    }
+
+    getMiddleNameFromName( name, familyName, givenName ): string {
+        return name.substring(givenName.length, name.length - familyName.length).trim();
     }
 
     get termsOfServiceUrl(): string {
@@ -216,10 +209,6 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
         this.hideLoader();
         this.router.navigate( ['/dashboard'] );
     };
-
-    getMiddleNameFromName(): string {
-        return this.socialUser.name.substring( this.socialUser.firstName.length, this.socialUser.name.length - this.socialUser.lastName.length ).trim();
-    }
 
     getReferralId(): number {
         try {
