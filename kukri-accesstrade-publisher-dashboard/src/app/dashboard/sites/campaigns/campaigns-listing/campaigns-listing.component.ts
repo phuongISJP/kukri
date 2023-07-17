@@ -210,7 +210,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         if (this.allSelector.length > 0 && (this.selectedCampaignCategories.length > 0 || this.selectedCampaignTypes.length > 0 || this.selectedCountries.length > 0)) {
             const selectedSelectors: Item[] = [];
             this.selectedCampaignCategories.concat(this.selectedCampaignTypes).concat(this.selectedCountries).forEach(data => {
-                const item = this.allSelector.find(selector => selector.value === data.value);
+                const item = this.allSelector.find(selector => selector.value == data.value);
                 selectedSelectors.push(item);
             });
             this.childComponent.selectedSelectors = selectedSelectors;
