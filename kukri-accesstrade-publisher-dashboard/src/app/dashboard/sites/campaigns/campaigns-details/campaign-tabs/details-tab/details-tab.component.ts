@@ -14,7 +14,6 @@ import {
     Reward 
 } from '../../../../../../shared/models';
 import {
-    CampaignService,
     LocalizationService,
     LocalStorageService,
     PublisherAccountService
@@ -47,7 +46,6 @@ export class DetailsTabComponent {
     subCategories = [];
 
     isLoading: boolean = false;
-    isFailed: boolean = false;
     isShowBrandBiddingDetection: boolean = false;
     defaultValue = ' - ';
     campaignCategories: ItemGroup[] = [];
@@ -61,14 +59,13 @@ export class DetailsTabComponent {
     allCategoryRewardsCount: number;
 
     constructor(
-        private campaignService: CampaignService,
         private localStorageService: LocalStorageService,
         private publisherAccountService: PublisherAccountService,
         private localizationService: LocalizationService,
         private translate: TranslateService) { }
 
     ngOnInit() {
-        this.isLoading = true;
+        this.isLoading = true
         this.setValues();
         this.updateOnLanguageChange();
     }
@@ -83,7 +80,6 @@ export class DetailsTabComponent {
         this.isTerminatedCampaign = this.campaign.campaignStatus === this.campaignStatus.terminated;
         this.setTargetDevices();
         this.setCategories();
-        this.setBrandBiddingDetection();
         this.countCategoryRewards();
     }
 
@@ -104,26 +100,6 @@ export class DetailsTabComponent {
         }
     }
 
-    setBrandBiddingDetection() {
-        this.isLoading = true;
-        if ( this.campaign.campaignStatus !== campaignStatus.terminated ) {
-            this.campaignService.isBrandBiddingKeywordsAllowedBy( this.campaign.id )
-                .subscribe(( isBrandBiddingKeywordsAllowed: boolean ) => {
-                    if(isBrandBiddingKeywordsAllowed){
-                        this.isShowBrandBiddingDetection = true;
-                        this.brandBiddingDetection = new Item( 'Brand Bidding', 'REJECTED' );
-                    }
-                    this.isLoading = false;
-                }, error => {
-                    this.isLoading = false;
-                    this.isFailed = true;
-                });
-        }
-        else {
-            this.isLoading = false;
-        }
-    }
-
     getDisplayLanguageValue( description: string, englishDescription: string ): string {
         let displayValue = ( ( description && this.getLocalCountryCode().toLowerCase() ==
             this.localStorageService.getStringItem(
@@ -140,6 +116,7 @@ export class DetailsTabComponent {
         this.publisherAccountService.getCurrency().subscribe(
             ( currency: string ) => {
                 this.currencyCode = currency;
+                this.isLoading = false;
             }
         );
     }
