@@ -1,5 +1,5 @@
 import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import { apiParamValueSeparator, campaignTabName, isSiteChange, localStorageName } from '../../../../shared/constants';
 import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
@@ -21,7 +21,7 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
     templateUrl: './campaigns-listing.component.html',
     styleUrls: ['./campaigns-listing.component.css']
 } )
-export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewInit{
     @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
     @ViewChild('search', {static: false}) searchComponent;
 
@@ -108,6 +108,10 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.isFailed = true;
                 });
         });
+    }
+
+    ngAfterViewInit() {
+        this.childComponent.searchComponent = this.searchComponent;
     }
 
     getCurrentTab() {
