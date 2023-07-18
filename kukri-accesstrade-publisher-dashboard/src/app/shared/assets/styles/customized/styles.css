@@ -641,6 +641,30 @@ div.pre-wrapped {
   display: flex;
 }
 
+.align-items-center {
+    align-items: center;
+}
+
+.justify-content-between {
+    justify-content: space-between;
+}
+
+.justify-content-center {
+    justify-content: center;
+}
+
+.justify-content-end {
+    justify-content: flex-end;
+}
+
+.align-items-start {
+    align-items: flex-start;
+}
+
+.align-items-end {
+    align-items: flex-end;
+}
+
 .calendar.left {
   float: none;
 }
@@ -1166,4 +1190,49 @@ p .pr5 {
     height: 250px;
     display: flex;
     position: relative;
+}
+
+.text-wrap {
+    white-space: pre-line;
+}
+
+.text-light {
+    font-weight: 400;
+}
+
+.disabled {
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+.fadeInRight {
+    animation: fadeInRight 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+
+.fadeInLeft {
+    animation: fadeInLeft 0.3s ease-in-out;
+    transition: all 0.3s ease-in-out;
+}
+
+@keyframes fadeInLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInRight {
+    0% {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
