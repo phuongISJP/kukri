@@ -1,5 +1,5 @@
 import { BaseCampaignsListingComponent } from './base-campaigns-listing.component';
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Item, ItemGroup } from 'src/app';
 import { apiParamValueSeparator, campaignTabName, isSiteChange, localStorageName } from '../../../../shared/constants';
 import { CampaignCount, CampaignSearchCondition } from '../../../../shared/models';
@@ -21,7 +21,7 @@ import { ItemValuesPipe } from '../../../../shared/pipes';
     templateUrl: './campaigns-listing.component.html',
     styleUrls: ['./campaigns-listing.component.css']
 } )
-export class CampaignsListingComponent extends CampaignSearchBaseComponent {
+export class CampaignsListingComponent extends CampaignSearchBaseComponent implements AfterViewChecked{
     @ViewChild('tabMessage', { static: false }) tabMessage: ElementRef;
     @ViewChild('search', {static: false}) searchComponent;
 
@@ -108,6 +108,12 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
                     this.isFailed = true;
                 });
         });
+    }
+
+    ngAfterViewChecked() {
+        if (!this.childComponent.searchComponent) {
+            this.childComponent.searchComponent = this.searchComponent;
+        }
     }
 
     getCurrentTab() {
@@ -210,7 +216,7 @@ export class CampaignsListingComponent extends CampaignSearchBaseComponent {
         if (this.allSelector.length > 0 && (this.selectedCampaignCategories.length > 0 || this.selectedCampaignTypes.length > 0 || this.selectedCountries.length > 0)) {
             const selectedSelectors: Item[] = [];
             this.selectedCampaignCategories.concat(this.selectedCampaignTypes).concat(this.selectedCountries).forEach(data => {
-                const item = this.allSelector.find(selector => selector.value === data.value);
+                const item = this.allSelector.find(selector => selector.value == data.value);
                 selectedSelectors.push(item);
             });
             this.childComponent.selectedSelectors = selectedSelectors;
