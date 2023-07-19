@@ -387,4 +387,17 @@ describe('BaseCampaignsListingComponent', () => {
         // then
         expect( underTest.navigate ).toHaveBeenCalledWith( queryParams );
     });
+
+    it('Method removeDuplicateData SHOULD return correctly WHEN called', () => {
+        // given
+        const campaign = new Campaign(12,'abc');
+        const campaigns: Campaign [] = [campaign, campaign];
+
+        // when
+        const actual = underTest.removeDuplicateData( campaigns );
+
+        // then
+        expect( actual.length ).toEqual(1);
+        expect( actual).toEqual([campaign]);
+    });
 });

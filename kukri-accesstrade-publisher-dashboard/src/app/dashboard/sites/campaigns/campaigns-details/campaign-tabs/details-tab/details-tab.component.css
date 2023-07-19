@@ -166,7 +166,8 @@
 .btn-success.icon, .btn-danger.icon {
     width: 12px;
     height: 12px;
-    font-size: 7px
+    font-size: 7px;
+    min-width: 12px;
 }
 
 u {

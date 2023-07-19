@@ -67,6 +67,8 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   latestCampaigns: Campaign[];
   notifications: Notification[];
   popUpNotifications: Notification[];
+  carouselNotifications: Notification[] = [];
+  defaultNotifications: Notification[] = [];
   notificationType: any = notificationType;
   notificationStyle: any = notificationStyle;
   popupConfiguration: PopupConfiguration;
@@ -92,7 +94,6 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
   currentOnboardingStatus: string = '';
   activePopupNotificationId: number = 0;
   activeNotificationId: number = 0;
-  hasCarouselStyle: boolean = false;
   email: Email = new Email();
   isIncorrectEmail: boolean;
   isResendActivationLinkSuccess: boolean;
@@ -111,57 +112,60 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     private publisherAccountService: PublisherAccountService,
     protected localStorageService: LocalStorageService,
     private authService: AuthService,
-    private dialog: MatDialog,
-    private router: Router) {
+    private dialog: MatDialog) {
       super(localStorageService);
   }
 
-  ngOnInit() {
-    this.isFailed = false;
-    this.isLoading = true;
-    this.popupConfiguration = new PopupConfiguration();
-    this.emailVerificationPopupConfiguration = new PopupConfiguration();
-    this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
-    this.initConditions();
-    this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
-    this.checkSite();
-    this.endApplyCampaignTutorial();
-    forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
-                this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
+    ngOnInit() {
+        this.isFailed = false;
+        this.isLoading = true;
+        this.popupConfiguration = new PopupConfiguration();
+        this.emailVerificationPopupConfiguration = new PopupConfiguration();
+        this.publisherOnboardingPopupConfiguration = new PopupConfiguration();
+        this.initConditions();
+        this.initDateRangePicker( this.conditions.fromDate, this.conditions.toDate );
+        this.checkSite();
+        this.endApplyCampaignTutorial();
+        forkJoin( [this.notificationService.listNotifications(), this.campaignService.getLatestCampaigns(),
+            this.campaignService.getPromotedCampaigns(), this.countryService.getZoneId(), this.checkAccount()]
         ).flatMap( data => {
             this.notifications = data[0];
-            if (this.notifications.length > 0) {
+            if ( this.notifications.length > 0 ) {
                 this.activeNotificationId = this.notifications[0].id;
             }
-            this.hasCarouselStyle = this.notifications.filter( notification => notification.style.startsWith(notificationStyle.carousel)).length > 0;
+            this.carouselNotifications = this.notifications.filter( notification => notification.style.startsWith( notificationStyle.carousel ) );
+            this.defaultNotifications = this.notifications.filter( notification => !notification.style.startsWith( notificationStyle.carousel ) );
+            this.notifications = this.notifications.filter( notification => !notification.style.startsWith( notificationStyle.carousel ) );
             this.popUpNotifications = data[0];
             this.popUpNotifications = this.popUpNotifications.filter( notification => {
-                return ( (notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece )
-                    && !notification.isViewed ) ||
-                    ( (notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time )
-                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ) );
-            });
+                return ((notification.style == notificationStyle.popup_onece || notification.style == notificationStyle.carousel_popup_onece)
+                        && !notification.isViewed) ||
+                    ((notification.style == notificationStyle.popup_every_time || notification.style == notificationStyle.carousel_popup_every_time)
+                        && this.localStorageService.getBooleanItem( localStorageName.isReloaded ));
+            } );
+
             if ( this.popUpNotifications.length > 0 ) {
                 this.activePopupNotificationId = this.popUpNotifications[0].id;
-                if (!this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup) {
+                if ( !this.isShowPublisherOnboardingTaskPanel && !this.isShowEmailVerificationPopup ) {
                     this.openNotificationDialog();
                 }
             }
+
             this.latestCampaigns = data[1];
             this.promotedCampaigns = data[2];
             this.zoneId = data[3].toString();
             return this.reportService.getSummaryReport( this.conditions, this.zoneId );
-        }).subscribe(( summaryReports: SummaryReports ) => {
+        } ).subscribe( ( summaryReports: SummaryReports ) => {
             this.summaryReports = summaryReports;
             this.isLoading = false;
         }, error => {
             this.isFailed = true;
             this.isLoading = false;
-        });
+        } );
 
-    this.setCurrency();
-    this.setEmail();
-  }
+        this.setCurrency();
+        this.setEmail();
+    }
 
   initConditions() {
       const key = localStorage.getItem( localStorageName.summaryReport );
@@ -238,7 +242,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
     this.siteService.listSites().subscribe(
       (sites: Site[]) => {
         if (sites.length) {
-          for (let i: number = 0; i < sites.length; i++) {
+          for (let i = 0; i < sites.length; i++) {
             if (sites[i].status != siteStatus.rejected) {
               this.allSitesHaveBeenRejected = false;
             }
@@ -283,7 +287,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setDateKeyToLocalStorage( momentRange: any ) {
       const ranges = this.dateRangePickerService.getDateRanges();
-      for (var key in ranges) {
+      for (const key in ranges) {
           const startDate = ranges[key][0];
           const endDate = ranges[key][1];
           if (momentRange.start.isSame(startDate, this.day) && momentRange.end.isSame(endDate, this.day)) {
@@ -300,7 +304,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
             const checkState = onboardingStatus.taskCompleted === this.currentOnboardingStatus;
             return checkState ? this.checkAccountActivated() : this.checkOnboardingTaskProgress();
         })
-    )
+    );
 }
 
   checkAccountActivated(): Observable<any> {
@@ -311,7 +315,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
                   this.setEmailVerificationPopupConfiguration();
               }
           } )
-      )
+      );
   }
 
   checkOnboardingTaskProgress(): Observable<any> {
@@ -352,11 +356,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
           }
       );
   }
-
   setEmailVerificationPopupConfiguration() {
-      this.emailVerificationPopupConfiguration.title = "Please confirm your email";
-      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = "Resend Activation Link";
-      let message: { [key: string]: string } = {};
+      this.emailVerificationPopupConfiguration.title = 'Please confirm your email';
+      this.emailVerificationPopupConfiguration.actionConfirmationButtonName = 'Resend Activation Link';
+      const message: { [key: string]: string } = {};
       message[localizationEmailVerificationSupportPageParameterName] = supportPage;
       this.localizationService.localizeWithParameters( localizationStringEmailVerificationMessage, message ).subscribe(
           ( localizedString: string ) => {
@@ -392,10 +395,10 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
 
   setPublisherOnboardingPopupConfiguration() {
       this.publisherOnboardingPopupConfiguration.title = defaultPopupOptions.confirmationTitle;
-      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = "yes-dialog";
-      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = "no-dialog";
+      this.publisherOnboardingPopupConfiguration.actionConfirmationButtonName = 'yes-dialog';
+      this.publisherOnboardingPopupConfiguration.actionCancellationButtonName = 'no-dialog';
       this.publisherOnboardingPopupConfiguration.actionConfirmationButtonClass = 'text-center-xs buttons-xs';
-      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize("Do you want to skip onboarding guides?");
+      this.publisherOnboardingPopupConfiguration.messageWithInnerHtml = this.localizationService.localize('Do you want to skip onboarding guides?');
   }
 
   confirmSkippingOfOnboardingGuide( isConfirmed: boolean ) {
@@ -441,7 +444,7 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       const dialogRef = this.dialog.open(NotificationComponent, {
           data: {
               notifications: this.popUpNotifications,
-              activePopupNotificationId: this.activePopupNotificationId 
+              activePopupNotificationId: this.activePopupNotificationId
           }
         });
 
@@ -450,21 +453,18 @@ export class TopComponent extends TutorialContainingPageBaseComponent {
       });
   }
 
-  onCloseNotifications() {
-      this.localStorageService.setBooleanItem( localStorageName.isReloaded, false );
-      const viewedNotificationIds = this.createViewedNotificationIds();
-      if ( viewedNotificationIds.length > 0 ) {
-          this.notificationService.insertViewedNotifications( viewedNotificationIds ).subscribe();
-      }
-  }
+    onCloseNotifications() {
+        this.localStorageService.setBooleanItem(localStorageName.isReloaded, false);
+        const viewedNotificationIds = this.createViewedNotificationIds();
+        if (viewedNotificationIds.length > 0) {
+            this.notificationService.insertViewedNotifications(viewedNotificationIds).subscribe();
+        }
+    }
 
-  createViewedNotificationIds() {
-      return this.notifications.filter( notification => {
-          return !notification.isViewed && notification.style == notificationStyle.popup_onece;
-      } ).map( notification => {
-          return notification.id;
-      } )
-  }
+    createViewedNotificationIds() {
+        return this.popUpNotifications.filter(notification => !notification.isViewed && (notification.style === notificationStyle.popup_onece || notification.style === notificationStyle.carousel_popup_onece))
+            .map(notification => notification.id);
+    }
 
   setEmail() {
       this.publisherAccountService.getEmail().subscribe(
