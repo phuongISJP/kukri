@@ -1,29 +1,19 @@
 import { fakeAsync, inject, TestBed, tick } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
-import {
-    LocalizationService,
-    Postback,
-    PostbackParameter,
-    postbackParameterTypeName,
-    SiteService
-} from '../../../../../app';
-import { Observable, of, Subject, throwError } from 'rxjs';
+import { LocalizationService, PostbackParameter, postbackParameterTypeName, SiteService } from '../../../../../app';
+import { Observable, of } from 'rxjs';
 import {
     UpdatePostbackComponent
 } from '../../../../../app/dashboard/account-settings/sites/update-postback/update-postback.component';
-import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TranslateService } from "@ngx-translate/core";
+import { FormArray, FormBuilder, FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { TranslateService } from '@ngx-translate/core';
 
 class MockRouter {
     navigate(): void {
-    };
+    }
 }
 
 class MockSiteService {
-    listPostbackConversionDataTypes(): Observable<any> {
-        return of( {} );
-    }
-
     updatePostback( siteId: number, postback: any ): Observable<any> {
         return of( {} );
     }
@@ -32,7 +22,7 @@ class MockSiteService {
 class MockTranslateService {
     onLangChange(): Observable<any> {
         return of( {} );
-    };
+    }
 
     translate(): Observable<any> {
         return of( {} );
@@ -51,13 +41,13 @@ class MockActivatedRoute {
 
 class MockFormBuilder {
     group() {
-    };
+    }
 
     array() {
-    };
+    }
 
     control() {
-    };
+    }
 
 }
 
@@ -391,7 +381,7 @@ describe( 'UpdatePostbackComponent Test', () => {
             new PostbackParameter( 'CONV1', 'conversionData3', 'CONVERSION_DATA' ),
             new PostbackParameter( 'CONV2', 'conversionData2', 'CONVERSION_DATA' ),
             new PostbackParameter( 'CONV3', 'conversionData1', 'CONVERSION_DATA' )
-        ]
+        ];
 
         underTest.utmSubIds = [
             new PostbackParameter( 'UTM1', 'utm1', 'SUB_ID_UTM' ),
