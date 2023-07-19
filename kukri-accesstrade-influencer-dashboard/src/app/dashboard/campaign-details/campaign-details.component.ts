@@ -58,7 +58,8 @@ export class CampaignDetailsComponent extends BaseComponent implements OnInit, A
 
   ngAfterViewInit() {
     setTimeout(() => {
-      this.campaignDescriptionDivHeight = this.elementView.nativeElement.offsetHeight;
+      if (this.elementView && this.elementView.nativeElement)
+        this.campaignDescriptionDivHeight = this.elementView.nativeElement.offsetHeight;
     }, 1000);
   }
 

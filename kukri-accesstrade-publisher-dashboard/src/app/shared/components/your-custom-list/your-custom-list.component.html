@@ -57,7 +57,7 @@
          class="row col-md-12 col-xs-12 display-flex flex-wrap rm-pr ml0">
         <div *ngFor="let customCreative of customCreativeGroup, index as i"
              class="display-flex flex-wrap rm-px" [class.col-xs-6]="isMobileView"
-             [class.col-xs-4]="!isMobileView">
+             [class.col-xs-4]="!isMobileView" id="{{customCreative.id}}">
             <button type="button" class="btn btn-block btn-creative-name d-inline-block btn-overflow"
                     [ngClass]="{ 'active' : customCreative.isDisplayCreativeLinks }"
                     (click)="openOnlySelectedCreative(customCreative.id)">

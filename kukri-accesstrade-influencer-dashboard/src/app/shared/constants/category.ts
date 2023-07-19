@@ -1,3 +1,13 @@
+export enum CategoryTypeValue {
+    ecommerce = 'e-commerce',
+    financial = 'financial',
+    others = 'others',
+
+    ECOMMERCE = 'E-Commerce',
+    FINANCIAL = 'Financial',
+    OTHERS = 'Others'
+}
+
 export module mainCategoryType {
     export const ECOMMERCE: string = 'E-Commerce';
     export const FINANCIAL: string = 'Financial';
