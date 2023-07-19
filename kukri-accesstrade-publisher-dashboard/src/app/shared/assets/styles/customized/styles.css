@@ -1232,3 +1232,7 @@ p .pr5 {
 .align-start {
     align-items: flex-start;
 }
+
+code {
+    font-family: Roboto, Helvetica Neue, Helvetica, Arial, sans-serif;
+}
