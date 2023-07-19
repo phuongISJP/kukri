@@ -212,6 +212,13 @@
   "Status": "Status",
   "Tracking setting": "Tracking setting",
   "Sub IDs": "Sub IDs",
+  "Tracking URL": "Tracking URL",
+  "Click Ref" : "Click Ref",
+  "Sub 1": "Sub 1",
+  "Sub 2": "Sub 2",
+  "Sub 3": "Sub 3",
+  "Sub 4": "Sub 4",
+  "Sub 5": "Sub 5",
   "Postback": "Postback",
   "New Site": "New Site",
   "Confirmation": "Confirmation",
@@ -303,6 +310,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "Sub ID Settings",
+  "Tracking URL Setting": "Tracking URL Setting",
   "Failed to show Sub IDs.": "Failed to show Sub IDs.",
   "Affiliate Link Preview": "Affiliate Link Preview",
 
@@ -962,5 +970,12 @@
   "anchorText": "Anchor Text",
   "trackingTemplate": "Tracking Template",
   "finalUrl": "Final Url",
-  "subIds": "Sub Ids"
+  "subIds": "Sub Ids",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "Sub IDs will still work even they are hidden in affiliate link URL",
+  "Show Sub ID" : "Show Sub ID",
+  "Hide Sub ID" : "Hide Sub ID",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
+
 }

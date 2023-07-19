@@ -213,6 +213,13 @@
   "Status": "狀態",
   "Tracking setting": "追蹤設定",
   "Sub IDs": "追蹤標籤",
+  "Tracking URL": "Tracking URL",
+  "Click Ref" : "Click Ref",
+  "Sub 1": "Sub 1",
+  "Sub 2": "Sub 2",
+  "Sub 3": "Sub 3",
+  "Sub 4": "Sub 4",
+  "Sub 5": "Sub 5",
   "Postback": "Postback",
   "New Site": "新增網站",
   "Confirmation": "確認",
@@ -264,6 +271,7 @@
 
   "__SHOW SUB IDS__": "show-sub-ids.component.html",
   "Sub ID Settings": "追蹤標籤設定",
+  "Tracking URL Setting": "Tracking URL Setting",
   "Failed to show Sub IDs.": "無法查看追蹤標籤",
   "Affiliate Link Preview": "預覽推廣網址",
 
@@ -954,5 +962,11 @@
   "anchorText": "文案",
   "trackingTemplate": "追蹤範本",
   "finalUrl": "最終到達網址",
-  "subIds": "追蹤標籤"
+  "subIds": "追蹤標籤",
+  "Sub IDs will still work even they are hidden in affiliate link URL" : "即使網址內的追蹤標籤被設置為隱藏狀態，系統仍然能夠照常追蹤數據",
+  "Show Sub ID" : "查看追蹤標籤",
+  "Hide Sub ID" : "隱藏追蹤標籤",
+  "PAGINATION": "PAGINATION",
+  "Last": "Last",
+  "First": "First"
 }

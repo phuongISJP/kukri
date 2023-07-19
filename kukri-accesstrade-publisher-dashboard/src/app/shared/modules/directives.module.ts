@@ -1,11 +1,12 @@
 import { NgModule } from '@angular/core';
-import { OnlyAlphabetNumberDirective } from '../directives/only-alphabet-numberic/only-alphabet-number.directive';
+import { OnlyAlphabetNumberDirective, } from '../directives/only-alphanumeric/only-alphabet-number.directive';
 
-@NgModule({
+@NgModule( {
     declarations: [OnlyAlphabetNumberDirective],
     exports: [
         OnlyAlphabetNumberDirective
     ]
-})
+} )
 
-export class DirectivesModule { }
+export class DirectivesModule {
+}
