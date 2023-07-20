@@ -75,15 +75,18 @@ export class SignInComponent extends BaseComponent implements OnInit, OnDestroy 
                 this.setShouldShowCountrySelection();
             }
         );
-        this.hideLoader();
         if ( this.isInApp() ) {
             this.redirectWithQueryParams( '/user-redirection' );
         }
     }
 
     async googleSignIn() {
-        let googleUser = await GoogleAuth.signIn();
-        this.signIn( googleUser );
+        try {
+            let googleUser = await GoogleAuth.signIn();
+            this.signIn( googleUser );
+        } catch (e) {
+            // do nothing.
+        }
     }
 
     ngDoCheck() {
