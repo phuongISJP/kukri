@@ -23,6 +23,10 @@ class MockSiteService {
     setCurrentSiteId(...params: any): void {
         return;
     }
+
+    getCurrentSiteId(): string {
+        return null;
+    }
 };
 
 class MockPublisherAccountService {
@@ -210,12 +214,14 @@ describe('Test DashboardComponent: ', () => {
         expect(underTest.setCurrentSite).toHaveBeenCalledWith(site);
     });
 
-    it('Method setCurrentSite SHOULD set correct site number into localStorage WHEN called', () => {
+    it('Method setCurrentSite SHOULD set correct site number into localStorage WHEN current site ID is not null', () => {
         //given 
+        const currentSiteId = "123";
         const site1: Site = new Site();
         site1.id = 1;
         site1.name = 'site 1';
         site1.status = 'APPROVED';
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(currentSiteId);
         spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
 
         // when
@@ -223,6 +229,19 @@ describe('Test DashboardComponent: ', () => {
 
         // then
         expect(mockSiteService.setCurrentSiteId).toHaveBeenCalledTimes(1);
+    });
+
+    it('Method setCurrentSite SHOULD do nothing WHEN current site ID is null', () => {
+        //given 
+        const site1: Site = new Site();
+        spyOn(mockSiteService, 'getCurrentSiteId').and.returnValue(null);
+        spyOn(mockSiteService, 'setCurrentSiteId').and.stub();
+
+        // when
+        underTest.setCurrentSite(site1);
+
+        // then
+        expect(mockSiteService.setCurrentSiteId).not.toHaveBeenCalled();
     });
 
     it('Method saveSingleSignOn SHOULD call correct method WHEN called', () => {
