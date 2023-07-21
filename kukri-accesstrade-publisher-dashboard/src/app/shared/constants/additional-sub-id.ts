@@ -2,28 +2,28 @@ import { AdditionalSubId } from '../models/campaigns/creatives/additional-sub-id
 export module ADDITIONAL_SUB_ID {
 
     export const UTMS = [
-        new AdditionalSubId("UTM Sub ID 1", 'utm_source', 'newsletter1 / myblog2 / facebookpage3'),
-        new AdditionalSubId("UTM Sub ID 2", 'utm_medium', 'email / website / social'),
-        new AdditionalSubId("UTM Sub ID 3", 'utm_content', 'BuyNow / ShopNow / TopBanner'),
-        new AdditionalSubId("UTM Sub ID 4", 'utm_campaign', '11-11 / black-friday / new-customer-10-percent-off'),
-        new AdditionalSubId("UTM Sub ID 5", 'utm_term', 'credit_card_free_annual_fee / shoes_coupon / best_headphone')
+        new AdditionalSubId( 'utm_source', "UTM Sub ID 1", 'newsletter1 / myblog2 / facebookpage3' ),
+        new AdditionalSubId( 'utm_medium', "UTM Sub ID 2", 'email / website / social' ),
+        new AdditionalSubId( 'utm_content', "UTM Sub ID 3", 'BuyNow / ShopNow / TopBanner' ),
+        new AdditionalSubId( 'utm_campaign', "UTM Sub ID 4", '11-11 / black-friday / new-customer-10-percent-off' ),
+        new AdditionalSubId( 'utm_term', "UTM Sub ID 5", 'credit_card_free_annual_fee / shoes_coupon / best_headphone' )
     ];
 
     export const TARGETS = [
-        new AdditionalSubId("Target Sub ID 1", 'target_age', '30-40 / 50+'),
-        new AdditionalSubId("Target Sub ID 2", 'target_gender', 'male / female'),
-        new AdditionalSubId("Target Sub ID 3", 'target_interest', 'movie / organic-food'),
-        new AdditionalSubId("Target Sub ID 4", 'target_marital_status', 'single / married'),
-        new AdditionalSubId("Target Sub ID 5", 'target_parental_status', 'parent / not-a-parent'),
-        new AdditionalSubId("Target Sub ID 6", 'target_education', 'university / highschool'),
-        new AdditionalSubId("Target Sub ID 7", 'target_employment', 'fulltime / parttime'),
-        new AdditionalSubId("Target Sub ID 8", 'target_life_event', 'birthday / wedding'),
-        new AdditionalSubId("Target Sub ID 9", 'target_homeownership', 'homeowner / rental'),
-        new AdditionalSubId("Target Sub ID 10", 'target_income', '3000-4000 / 5000+')
+        new AdditionalSubId( 'target_age', "Target Sub ID 1", '30-40 / 50+' ),
+        new AdditionalSubId( 'target_gender', "Target Sub ID 2", 'male / female' ),
+        new AdditionalSubId( 'target_interest', "Target Sub ID 3", 'movie / organic-food' ),
+        new AdditionalSubId( 'target_marital_status', "Target Sub ID 4", 'single / married' ),
+        new AdditionalSubId( 'target_parental_status', "Target Sub ID 5", 'parent / not-a-parent' ),
+        new AdditionalSubId( 'target_education', "Target Sub ID 6", 'university / highschool' ),
+        new AdditionalSubId( 'target_employment', "Target Sub ID 7", 'fulltime / parttime' ),
+        new AdditionalSubId( 'target_life_event', "Target Sub ID 8", 'birthday / wedding' ),
+        new AdditionalSubId( 'target_homeownership', "Target Sub ID 9", 'homeowner / rental' ),
+        new AdditionalSubId( 'target_income', "Target Sub ID 10", '3000-4000 / 5000+' )
     ];
 
     export const OPTS = [
-        new AdditionalSubId(' Opt Sub ID 1', 'opt_1', ''),
+        new AdditionalSubId( 'opt_1', ' Opt Sub ID 1', '' ),
     ];
 
     export const INPUT_MAX_LENGTH = 64;

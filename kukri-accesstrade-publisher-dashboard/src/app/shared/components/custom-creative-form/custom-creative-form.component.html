@@ -84,8 +84,8 @@
             <i class="text-danger ion-android-alert" [hidden]="isUtmSubIdTabValid"></i>
           </ng-template>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let utm of utms; let i = index;">
-            <label class="col-md-12 col-xs-12 custom-creative-label">{{utm.label}}</label>
-            <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{utm.subLabel}}</label>
+            <label class="col-md-12 col-xs-12 custom-creative-label">{{utm.uiLabel}}</label>
+            <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{utm.label}}</label>
             <div class="col-md-10 col-xs-10">
               <input type="text" placeholder={{utm.placeHolder}} class="form-control" [name]="'utm' + i"
                      [(ngModel)]="utms[i].value" (ngModelChange)="validateUtmSubIds()">
@@ -102,8 +102,8 @@
             <i class="text-danger ion-android-alert" [hidden]="isTargetSubIdTabValid"></i>
           </ng-template>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let target of targets; let i = index;">
-            <label class="col-md-12 col-xs-12 custom-creative-label">{{target.label}}</label>
-            <label class="col-md-3 col-xs-3 custom-creative-sub-label">{{target.subLabel}}</label>
+            <label class="col-md-12 col-xs-12 custom-creative-label">{{target.uiLabel}}</label>
+            <label class="col-md-3 col-xs-3 custom-creative-sub-label">{{target.label}}</label>
             <div class="col-md-9 col-xs-9">
               <input type="text" placeholder={{target.placeHolder}} class="form-control" [name]="'target' + i"
                 [(ngModel)]="targets[i].value" (ngModelChange)="validateTargetSubIds()">
@@ -117,9 +117,10 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>
           </ng-template>
+          <div class="format-danger" [hidden]="!isMaximumOptSubID">{{"Maximum Opt Sub ID"}}.</div>
           <div class="col-md-12 col-xs-12 mat-tab-content  mb-3" *ngFor="let opt of opts; let i = index;">
-            <label class="col-md-12 col-xs-12 custom-creative-label">{{opt.label}}</label>
-            <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.subLabel}}</label>
+            <label class="col-md-12 col-xs-12 custom-creative-label">{{opt.uiLabel}}</label>
+            <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.label}}</label>
             <div class="col-md-10 col-xs-10  input-group">
               <input type="text" class="form-control" [name]="'opt' + i" [(ngModel)]="opts[i].value" (ngModelChange)="validateOptSubIds()">
               <span *ngIf="validatorMaxLengthOfSubId(opts[i].value)" class="text-danger medium">{{maxLengthErrorMessage | translate}}<br></span>
@@ -142,6 +143,7 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>
           </ng-template>
+          <div class="format-danger" [hidden]="!isMaximumCustomSubID">{{"Maximum Custom Sub ID"}}.</div>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
             <label class="col-md-12 col-xs-12 custom-creative-label">{{subIds[i].label}}</label>
             <div class="col-md-6 col-xs-6">
@@ -172,7 +174,6 @@
                   <i class="fa fa-plus"></i>
                 </button>
               </ng-template>
-
             </div>
           </div>
         </mat-tab>

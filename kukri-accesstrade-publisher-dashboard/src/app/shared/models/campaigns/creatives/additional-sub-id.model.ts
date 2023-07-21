@@ -1,12 +1,12 @@
 export class AdditionalSubId {
     public label: string = '';
-    public subLabel: string = '';
+    public uiLabel: string = '';
     public placeHolder: string = '';
     public value: string = '';
 
-    constructor(name: string, subLabel: string, placeHolder: string) {
+    constructor(name: string, uiLabel: string, placeHolder: string) {
         this.label = name;
-        this.subLabel = subLabel;
+        this.uiLabel = uiLabel;
         this.placeHolder = placeHolder;
     }
 }

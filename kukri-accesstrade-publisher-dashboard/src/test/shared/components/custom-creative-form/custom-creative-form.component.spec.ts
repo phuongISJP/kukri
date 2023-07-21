@@ -414,9 +414,9 @@ describe("CustomCreativeFormComponent Test", () => {
         // given
         underTest.newCustomCreative.subIds = [];
         const additionalSubIds: AdditionalSubId[] = Array(
-            { "label": "Opt Sub ID 1", "subLabel": "opt1", "placeHolder": "placeHolder1", "value": "value1" },
-            { "label": "Opt Sub ID 2", "subLabel": "opt2", "placeHolder": "placeHolder2", "value": "" },
-            { "label": "Opt Sub ID 3", "subLabel": "opt3", "placeHolder": "placeHolder3", "value": "value3" });
+            {"label": "opt1", "uiLabel": "Opt Sub ID 1", "placeHolder": "placeHolder1", "value": "value1" },
+            { "label": "opt2", "uiLabel": "Opt Sub ID 2", "placeHolder": "placeHolder2", "value": "" },
+            { "label": "opt3", "uiLabel": "Opt Sub ID 3", "placeHolder": "placeHolder3", "value": "value3" });
 
         // when
         underTest.setAdditionalSubIdsItem(additionalSubIds);
@@ -828,7 +828,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it( 'Method pushOptAdditionSubId SHOULD add new AdditionalSubId WHEN Opt Sub IDs less than 10 item', () => {
         // given
-        const opts = Array({ "label" : "Opt Sub ID 1", "subLabel" : "opt_1", "placeHolder": "", "value": "" });
+        const opts = Array({"label" : "opt_1", "uiLabel" : "Opt Sub ID 1",  "placeHolder": "", "value": "" });
         underTest.opts = opts;
 
         // when
@@ -836,12 +836,12 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.opts.length).toEqual(2);
-        expect(underTest.opts[0].label).toEqual('Opt Sub ID 1');
-        expect(underTest.opts[0].subLabel).toEqual('opt_1');
+        expect(underTest.opts[0].uiLabel).toEqual('Opt Sub ID 1');
+        expect(underTest.opts[0].label).toEqual('opt_1');
         expect(underTest.opts[0].placeHolder).toEqual('');
         expect(underTest.opts[0].value).toEqual('');
-        expect(underTest.opts[1].label).toEqual('Opt Sub ID 2');
-        expect(underTest.opts[1].subLabel).toEqual('opt_2');
+        expect(underTest.opts[1].uiLabel).toEqual('Opt Sub ID 2');
+        expect(underTest.opts[1].label).toEqual('opt_2');
         expect(underTest.opts[1].placeHolder).toEqual('');
         expect(underTest.opts[1].value).toEqual('');
     } );
@@ -855,6 +855,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.opts.length).toEqual(10);
+        expect(underTest.isMaximumOptSubID).toEqual(true);
     } );
 
     it( 'Method popOptAdditionSubId SHOULD delete OptAdditionSubId WHEN Opt Sub IDs more than 1 item', () => {
@@ -866,6 +867,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.opts.length).toEqual(1);
+        expect(underTest.isMaximumOptSubID).toEqual(false);
     } );
 
     it( 'Method popOptAdditionSubId SHOULD do not delete OptAdditionSubId WHEN Opt Sub IDs equal 1 item', () => {
@@ -902,6 +904,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.subIds.length).toEqual(8);
+        expect(underTest.isMaximumCustomSubID).toEqual(true);
     } );
 
     it( 'Method popCustomSubId SHOULD delete  customSubId WHEN Custom Sub IDs more than 1 item', () => {
@@ -913,9 +916,10 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.subIds.length).toEqual(1);
+        expect(underTest.isMaximumCustomSubID).toEqual(false);
     } );
 
-    it( 'Method popCustomSubId SHOULD delete  customSubId WHEN Custom Sub ID equal 1 item', () => {
+    it( 'Method popCustomSubId SHOULD do not delete  customSubId WHEN Custom Sub ID equal 1 item', () => {
         // given
         underTest.subIds.length = 1;
 

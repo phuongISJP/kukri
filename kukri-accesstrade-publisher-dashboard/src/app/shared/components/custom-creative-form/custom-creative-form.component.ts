@@ -49,6 +49,8 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     isOptSubIdTabValid = true;
     isCustomSubIdTabValid = true;
     isVisibleAcceptedUrlFormat = false;
+    isMaximumOptSubID = false;
+    isMaximumCustomSubID = false;
     subIdTabSelected = 0;
     subIds: SubId[] = [];
     defaultSubId: SubId[] = [];
@@ -228,7 +230,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     }
 
     initAdditionalSubId( additionalSubIds: AdditionalSubId[] ) {
-        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.subLabel,  item.placeHolder ) );
+        return additionalSubIds.map( item => new AdditionalSubId( item.label, item.uiLabel,  item.placeHolder ) );
     }
 
     changeTab() {
@@ -534,15 +536,18 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     pushOptAdditionSubId() {
         if (this.opts.length < 10) {
             const index = this.opts.length + 1;
-            this.opts.push(new AdditionalSubId('Opt Sub ID ' + index, 'opt_' + index, ''));
+            this.opts.push(new AdditionalSubId( 'opt_' + index, 'Opt Sub ID ' + index,''));
         } else {
-            alert("Maximum Opt Sub ID")
+            if(!this.isMaximumOptSubID)
+                this.isMaximumOptSubID = true;
         }
     }
 
     popOptAdditionSubId() {
         if (this.opts.length > 1) {
             this.opts.pop();
+            if(this.isMaximumOptSubID)
+                this.isMaximumOptSubID = false;
         }
     }
 
@@ -553,13 +558,16 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             subId.label = 'Custom Sub ID ' + index;
             this.subIds.push(subId);
         }else {
-            alert("Maximum Custom Sub ID")
+            if(!this.isMaximumCustomSubID)
+                this.isMaximumCustomSubID = true;
         }
     }
 
     popCustomSubId() {
         if (this.subIds.length > 1) {
             this.subIds.pop();
+            if(this.isMaximumCustomSubID)
+                this.isMaximumCustomSubID = false;
         }
     }
 }
