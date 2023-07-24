@@ -99,7 +99,7 @@ describe( 'UpdatePostbackComponent Test', () => {
         spyOn( underTest, 'generatePostbackUrl' ).and.stub();
 
         // when
-        const mockValue = []; // Provide mock value if needed
+        const mockValue = [];
         underTest.handlePostbackParametersWhenChanges( mockValue );
 
         // then
@@ -244,7 +244,7 @@ describe( 'UpdatePostbackComponent Test', () => {
             { name: 'name2', value: 'value2', type: 'type2' },
             { name: 'name3', value: 'value3', type: 'type3' }
         ];
-        const index = 1; // Choose an index where name and value are unchanged
+        const index = 1;
         underTest.postbackParametersControl.at( index ).patchValue( { name: 'name2', value: 'value2' } );
 
         // when
