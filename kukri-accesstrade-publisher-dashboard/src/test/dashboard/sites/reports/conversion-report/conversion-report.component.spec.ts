@@ -95,6 +95,9 @@ class MockReportService {
     triggerCampaignSummaryPage(): void {
         return;
     }
+
+    getDatePeriodsBy() {
+    }
 }
 
 class MockLocalizationService {
@@ -153,6 +156,12 @@ class MockItemValuesPipe {
     }
 };
 
+export class MockActivatedRoute {
+    queryParams = {
+    };
+    params =  Observable.of( { target: 'referral' });
+}
+
 describe( 'Test ConversionReportComponent: ', () => {
     let underTest: ConversionReportComponent;
     let mockCreativeService: MockCreativeService = new MockCreativeService();
@@ -170,6 +179,7 @@ describe( 'Test ConversionReportComponent: ', () => {
     let mockAuthService: MockAuthService = new MockAuthService();
     let mockRouter = new MockRouter();
     let mockItemValuesPipe = new MockItemValuesPipe();
+    const mockActivatedRoute = new MockActivatedRoute();
     beforeEach( () => {
         TestBed.configureTestingModule( {
             providers: [
@@ -186,7 +196,7 @@ describe( 'Test ConversionReportComponent: ', () => {
                 { provide: CountryService, useValue: mockCountryService },
                 { provide: PublisherAccountService, useValue: mockPublisherAccountService },
                 { provide: AuthService, useValue: mockAuthService },
-                { provide: ActivatedRoute, useValue: { params: Observable.of( { target: 'referral' }) }},
+                { provide: ActivatedRoute, useValue: mockActivatedRoute },
                 { provide: Router, useValue: mockRouter },
                 { provide: ItemValuesPipe, useValue: mockItemValuesPipe },
             ]
@@ -239,6 +249,7 @@ describe( 'Test ConversionReportComponent: ', () => {
         spyOn( underTest, 'initConversionStatus' ).and.stub();
         spyOn( underTest, 'checkAccountActivated' ).and.stub();
         spyOn( underTest, 'setEmail' ).and.stub();
+        spyOn(underTest, 'findReportByInvoiceAndPeriods').and.stub();
 
         // when
         underTest.ngOnInit();
@@ -256,8 +267,10 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect( underTest.setEmail ).toHaveBeenCalled();
     } );
     
-    it( 'Method showReport SHOULD set campaign summary reports WHEN called', () => {
+    it( 'Method showReport SHOULD set campaign summary reports WHEN invoiceNumber is null', () => {
         // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = null;
         spyOn(mockReportService, 'triggerCampaignSummaryPage').and.stub();
 
         // when
@@ -266,6 +279,20 @@ describe( 'Test ConversionReportComponent: ', () => {
         // then
         expect( underTest.isDefaultResult ).toBeFalsy();
         expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
+    } );
+
+    it( 'Method showReport SHOULD call method findDatePeriodsBy WHEN invoiceNumber not null', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        underTest.conditions.invoiceNumber = 'ATTH202109-9';
+        spyOn(underTest, 'findDatePeriodsBy').and.stub();
+
+        // when
+        underTest.showReport();
+
+        // then
+        expect( underTest.isDefaultResult ).toBeFalsy();
+        expect(underTest.findDatePeriodsBy).toHaveBeenCalledWith('ATTH202109-9');
     } );
 
     it( 'Method setRangePicker SHOULD set range picker by calling initDateRangePicker method and not call generateMonthRangePickerOptions method WHEN called', () => {
@@ -981,5 +1008,60 @@ describe( 'Test ConversionReportComponent: ', () => {
         expect(underTest.isLoading).toBeFalsy();
     });
 
+    it('Method findDatePeriodsBy SHOULD set correct data WHEN it called', () => {
+        // given
+        const invoiceId = 'ATTH202109-9';
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        const expected = {fromDate: '2022-01-01', toDate: '2022-01-31'};
+        spyOn(underTest, 'setRangePicker' ).and.stub();
+        spyOn(mockReportService, 'triggerCampaignSummaryPage').and.stub();
+        spyOn(mockReportService, 'getDatePeriodsBy').and.returnValue(Observable.of(expected));
 
+        // when
+        underTest.findDatePeriodsBy(invoiceId);
+
+        // then
+        expect(mockReportService.getDatePeriodsBy).toHaveBeenCalled();
+        expect(mockReportService.triggerCampaignSummaryPage).toHaveBeenCalled();
+        expect(underTest.conditions.fromDate).toEqual('2022-01-01');
+        expect(underTest.conditions.toDate).toEqual('2022-01-31');
+        expect(underTest.setRangePicker).toHaveBeenCalled();
+        expect(underTest.isLoading).toBeFalsy();
+    });
+
+    it('Method findReportByInvoiceAndPeriods SHOULD set correct data WHEN invoiceId parameter is included in url', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        mockActivatedRoute.queryParams = Observable.of( { invoiceId: 'ATTH202109-9' } );
+        spyOn(underTest, 'setSelectedPeriodBaseToPaidDate').and.stub();
+        spyOn(underTest, 'changeConversionStatusSelector').and.stub();
+        spyOn(underTest, 'findDatePeriodsBy').and.stub();
+
+        // when
+        underTest.findReportByInvoiceAndPeriods();
+
+        // then
+        expect(underTest.conditions.invoiceNumber).toEqual('ATTH202109-9');
+        expect(underTest.setSelectedPeriodBaseToPaidDate).toHaveBeenCalled();
+        expect(underTest.changeConversionStatusSelector).toHaveBeenCalled();
+        expect(underTest.findDatePeriodsBy).toHaveBeenCalledWith('ATTH202109-9');
+    });
+
+    it( 'Method findReportByInvoiceAndPeriods SHOULD not call any methods WHEN invoiceId parameter not included in url', () => {
+        // given
+        underTest.conditions = new ConversionReportConditions( '', '' );
+        mockActivatedRoute.queryParams = Observable.of( { } );
+        spyOn(underTest, 'setSelectedPeriodBaseToPaidDate').and.stub();
+        spyOn(underTest, 'changeStatusToApproved').and.stub();
+        spyOn(underTest, 'findDatePeriodsBy').and.stub();
+
+        // when
+        underTest.findReportByInvoiceAndPeriods();
+
+        // then
+        expect(underTest.conditions.invoiceNumber).toBeUndefined();
+        expect(underTest.setSelectedPeriodBaseToPaidDate).not.toHaveBeenCalled();
+        expect(underTest.changeStatusToApproved).not.toHaveBeenCalled();
+        expect(underTest.findDatePeriodsBy).not.toHaveBeenCalled();
+    } );
 } );

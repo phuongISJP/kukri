@@ -72,6 +72,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     customerType: string;
     isShowCampaignSummary: boolean= true;
     isShowCampaignConversion: boolean = false;
+    isDisablePeriodAndCampaign: boolean = false;
     readonly dateTypes: ItemGroup[] = [
         new ItemGroup(periodBase.conversionDate),
         new ItemGroup(periodBase.confirmationDate),
@@ -111,6 +112,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.loadZoneId();
         this.setCurrency();
         this.findReportByInvoiceAndPaymentDate();
+        this.findReportByInvoiceAndPeriods();
         this.initConversionStatus();
         this.checkAccountActivated();
         this.setEmail();
@@ -170,7 +172,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
 
     showReport() {
         this.isDefaultResult = false;
-        this.reportService.triggerCampaignSummaryPage();
+        if (this.conditions.invoiceNumber) {
+            this.findDatePeriodsBy(this.conditions.invoiceNumber);
+        } else {
+            this.reportService.triggerCampaignSummaryPage();
+        }
     }
 
     changePendingStatusToAll() {
@@ -223,7 +229,6 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.pickerRangeSwitch = !this.pickerRangeSwitch;
     }
 
-  
     setCurrency() {
         this.publisherAccountService.getCurrency().subscribe(
             (currency: string) => {
@@ -236,6 +241,35 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
         this.route.params.subscribe(params => {
             this.conditions.invoiceNumber = params['invoiceNumber'];
             this.paymentDate = params['paymentDate'];
+        });
+    }
+    findDatePeriodsBy(invoiceId: string): void {
+        this.reportService.getDatePeriodsBy(invoiceId).subscribe(
+            (datePeriods: any) => {
+                this.conditions.fromDate = datePeriods.fromDate;
+                this.conditions.toDate = datePeriods.toDate;
+                this.setRangePicker();
+                this.isLoading = false;
+                this.isDisablePeriodAndCampaign = true;
+                this.reportService.triggerCampaignSummaryPage();
+            },
+            error => {
+                this.reportService.triggerCampaignSummaryPage();
+                this.isLoading = false;
+            });
+    }
+
+    findReportByInvoiceAndPeriods() {
+        this.route.queryParams.subscribe(params => {
+            if (params.invoiceId) {
+                this.selectedDateType = this.dateTypes[2];
+                this.conditions.selectedPeriodBase = this.dateTypes[2].name;
+                this.conditions.invoiceNumber = params.invoiceId;
+                this.setSelectedPeriodBaseToPaidDate();
+                this.changeConversionStatusSelectorForPaidDate();
+                this.changeStatusToApproved();
+                this.findDatePeriodsBy(params.invoiceId);
+            }
         });
     }
 
@@ -336,6 +370,7 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     onDateTypeChanged(selectedDateType: Item) {
         this.selectedDateType = selectedDateType;
         this.conditions.selectedPeriodBase = selectedDateType.name;
+        this.isDisablePeriodAndCampaign = false;
         this.changeConversionStatusSelector();
     }
 
@@ -372,5 +407,11 @@ export class ConversionReportComponent extends DateBasedReportComponent implemen
     onChangeSummaryCount($event: any){
         this.totalConversionsCount = $event.totalConversionsCount;
         this.totalReward = $event.totalReward;
+    }
+
+    onInvoiceChanged($event: any): void {
+        if (!$event.target.value) {
+            this.isDisablePeriodAndCampaign = false;
+        }
     }
 }
