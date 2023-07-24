@@ -318,8 +318,6 @@ export class UpdatePostbackComponent implements OnInit {
 
     addSubId = ( index: number, inputControl: FormArray ) => {
         const subId = inputControl.at( index ).value;
-        console.log('params', this.postbackParametersControl.errors);
-        console.log('conv', this.conversionDataInputControl.errors);
         this.postbackParametersControl.push( this.formBuilder.group( {
             type: new FormControl( subId.type ),
             name: new FormControl( subId.name, Validators.required ),
