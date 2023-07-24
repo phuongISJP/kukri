@@ -93,10 +93,9 @@ describe( 'UpdatePostbackComponent Test', () => {
         } ) );
 
 
-    it( 'Method handlePostbackParametersWhenChanges SHOULD call checkDuplicate, refreshParametersForUrl, and generatePostbackUrl', () => {
+    it( 'Method handlePostbackParametersWhenChanges SHOULD call checkDuplicate, and generatePostbackUrl', () => {
         // given
         spyOn( underTest, 'checkDuplicate' ).and.stub();
-        spyOn( underTest, 'refreshParametersForUrl' ).and.stub();
         spyOn( underTest, 'generatePostbackUrl' ).and.stub();
 
         // when
@@ -105,7 +104,6 @@ describe( 'UpdatePostbackComponent Test', () => {
 
         // then
         expect( underTest.checkDuplicate ).toHaveBeenCalledWith( mockValue );
-        expect( underTest.refreshParametersForUrl ).toHaveBeenCalledWith( mockValue );
         expect( underTest.generatePostbackUrl ).toHaveBeenCalled();
     } );
 
@@ -124,59 +122,6 @@ describe( 'UpdatePostbackComponent Test', () => {
 
         // then
         expect( formGroupSpy ).toHaveBeenCalled();
-    } );
-
-    it( 'Method refreshParametersForUrl SHOULD refresh parametersForUrl correctly for fixed parameters', () => {
-        // given
-        const value: PostbackParameter[] = [
-            { type: 'FIXED', name: 'param1', value: 'value1' },
-            { type: 'FIXED', name: 'param2', value: 'value2' }
-        ];
-
-        // when
-        underTest.refreshParametersForUrl( value );
-
-        // then
-        expect( underTest.parametersForUrl ).toBe( 'param1=value1&param2=value2' );
-    } );
-
-    it( 'Method refreshParametersForUrl SHOULD refresh parametersForUrl correctly for dynamic parameters', () => {
-        // given
-        const value: PostbackParameter[] = [
-            { type: 'dynamic', name: 'param1', value: 'value1' },
-            { type: 'dynamic', name: 'param2', value: 'value2' }
-        ];
-
-        // when
-        underTest.refreshParametersForUrl( value );
-
-        // then
-        expect( underTest.parametersForUrl ).toBe( 'param1={value1}&param2={value2}' );
-    } );
-
-    it( 'Method refreshParametersForUrl SHOULD refresh parametersForUrl correctly for mixed parameters', () => {
-        // given
-        const value: PostbackParameter[] = [
-            { type: 'test', name: 'param1', value: 'value1' },
-            { type: 'dynamic', name: 'param2', value: 'value2' }
-        ];
-
-        // when
-        underTest.refreshParametersForUrl( value );
-
-        // then
-        expect( underTest.parametersForUrl ).toBe( 'param1={value1}&param2={value2}' );
-    } );
-
-    it( 'Method refreshParametersForUrl SHOULD refresh parametersForUrl correctly for an empty array', () => {
-        // given
-        const value: PostbackParameter[] = [];
-
-        // when
-        underTest.refreshParametersForUrl( value );
-
-        // then
-        expect( underTest.parametersForUrl ).toBe( '' );
     } );
 
     it( 'Method update SHOULD set isLoading to true and call preparePostback', () => {

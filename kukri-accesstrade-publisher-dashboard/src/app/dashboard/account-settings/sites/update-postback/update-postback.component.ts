@@ -112,7 +112,6 @@ export class UpdatePostbackComponent implements OnInit {
 
     handlePostbackParametersWhenChanges( value: PostbackParameter[] ) {
         this.checkDuplicate( value );
-        this.refreshParametersForUrl( value );
         this.generatePostbackUrl();
     }
 
@@ -212,16 +211,6 @@ export class UpdatePostbackComponent implements OnInit {
                     this.isFailed = true;
                     this.isLoading = false;
                 } );
-    }
-
-    refreshParametersForUrl( value: PostbackParameter[] ) {
-        this.parametersForUrl = value.map( params => {
-            if ( params.type === postbackParameterTypeName.fixed ) {
-                return `${ params.name }=${ params.value }`;
-            } else {
-                return `${ params.name }={${ params.value }}`;
-            }
-        } ).join( '&' );
     }
 
     update() {
@@ -329,6 +318,8 @@ export class UpdatePostbackComponent implements OnInit {
 
     addSubId = ( index: number, inputControl: FormArray ) => {
         const subId = inputControl.at( index ).value;
+        console.log('params', this.postbackParametersControl.errors);
+        console.log('conv', this.conversionDataInputControl.errors);
         this.postbackParametersControl.push( this.formBuilder.group( {
             type: new FormControl( subId.type ),
             name: new FormControl( subId.name, Validators.required ),
