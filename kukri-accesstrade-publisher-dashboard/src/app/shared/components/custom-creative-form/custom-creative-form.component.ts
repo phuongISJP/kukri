@@ -49,8 +49,8 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
     isOptSubIdTabValid = true;
     isCustomSubIdTabValid = true;
     isVisibleAcceptedUrlFormat = false;
-    isMaximumOptSubID = false;
-    isMaximumCustomSubID = false;
+    isMaximumOptSubID: boolean;
+    isMaximumCustomSubID: boolean;
     subIdTabSelected = 0;
     subIds: SubId[] = [];
     defaultSubId: SubId[] = [];
@@ -129,7 +129,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             this.defaultSubId = subIdGroup.subIds;
             for ( let i = 0; i < subIdGroup.subIds.length; i++ ) {
                 if ( subIdGroup.subIds[i] ) {
-                    this.subIds.push( subIdGroup.subIds[i] );
+                    this.subIds.push( subIdGroup.subIds[i]);
                 } else {
                     this.subIds.push( new SubId() );
                 }
@@ -219,7 +219,8 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             item.label = 'Custom Sub ID ' + ++index;
         } );
         this.defaultSubId.forEach( ( item, index ) => {
-            this.subIds[index] = item;
+            item.label = 'Custom Sub ID ' + Number(index + 1);
+            this.subIds[index] = {...item};
         } );
     }
 
@@ -332,7 +333,7 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
                 this.isOptSubIdTabValid = true;
                 break;
             case 3:
-                this.subIds = this.subIds.map( item => new SubId() );
+                this.subIds = [];
                 this.setDefaultLabelCustomSubIds();
                 this.isCustomSubIdTabValid = true;
                 break;
@@ -538,16 +539,13 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             const index = this.opts.length + 1;
             this.opts.push(new AdditionalSubId( 'opt_' + index, 'Opt Sub ID ' + index,''));
         } else {
-            if(!this.isMaximumOptSubID)
-                this.isMaximumOptSubID = true;
+            this.isMaximumOptSubID = !this.isMaximumOptSubID;
         }
     }
 
     popOptAdditionSubId() {
         if (this.opts.length > 1) {
             this.opts.pop();
-            if(this.isMaximumOptSubID)
-                this.isMaximumOptSubID = false;
         }
     }
 
@@ -558,16 +556,13 @@ export class CustomCreativeFormComponent implements OnInit, OnDestroy {
             subId.label = 'Custom Sub ID ' + index;
             this.subIds.push(subId);
         }else {
-            if(!this.isMaximumCustomSubID)
-                this.isMaximumCustomSubID = true;
+            this.isMaximumCustomSubID = !this.isMaximumCustomSubID;
         }
     }
 
     popCustomSubId() {
         if (this.subIds.length > 1) {
             this.subIds.pop();
-            if(this.isMaximumCustomSubID)
-                this.isMaximumCustomSubID = false;
         }
     }
 }

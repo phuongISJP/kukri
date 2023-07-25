@@ -117,8 +117,9 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{optTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isOptSubIdTabValid"></i>
           </ng-template>
-          <div class="format-danger" [hidden]="!isMaximumOptSubID">{{"Maximum Opt Sub ID"}}.</div>
-          <div class="col-md-12 col-xs-12 mat-tab-content  mb-3" *ngFor="let opt of opts; let i = index;">
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="isMaximumOptSubID"
+                 messages="{{'You can add maximum 10 Sub IDs.' | translate}}"></alert>
+          <div class="col-md-12 col-xs-12 mat-tab-content mb-3" *ngFor="let opt of opts; let i = index;">
             <label class="col-md-12 col-xs-12 custom-creative-label">{{opt.uiLabel}}</label>
             <label class="col-md-2 col-xs-2 custom-creative-sub-label">{{opt.label}}</label>
             <div class="col-md-10 col-xs-10  input-group">
@@ -143,7 +144,8 @@
         <mat-tab class="mat-tab-sub-id">
           <ng-template mat-tab-label>{{customTabLabel}}<i class="text-danger ion-android-alert" [hidden]="isCustomSubIdTabValid"></i>
           </ng-template>
-          <div class="format-danger" [hidden]="!isMaximumCustomSubID">{{"Maximum Custom Sub ID"}}.</div>
+          <alert [alertClassName]="'alert-success'" [alertSwitch]="isMaximumCustomSubID"
+                 messages="{{'You can add maximum 8 Sub IDs.' | translate}}"></alert>
           <div class="col-md-12 col-xs-12 mat-tab-content" *ngFor="let subId of subIds; let i = index;">
             <label class="col-md-12 col-xs-12 custom-creative-label">{{subIds[i].label}}</label>
             <div class="col-md-6 col-xs-6">

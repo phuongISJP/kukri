@@ -227,7 +227,7 @@ describe("CustomCreativeFormComponent Test", () => {
 
     it('Method setDefaultLabelCustomSubIds SHOULD call method with correct count WHEN isMobileView is true', () => {
         // given
-        underTest.subIds = [new SubId(), new SubId()];
+        underTest.defaultSubId = [new SubId(), new SubId()];
 
         // when
         underTest.setDefaultLabelCustomSubIds();
@@ -339,10 +339,7 @@ describe("CustomCreativeFormComponent Test", () => {
         // then
         expect(underTest.subIds).not.toBeNull();
         expect(underTest.setDefaultLabelCustomSubIds).toHaveBeenCalled();
-        expect(underTest.subIds[0].name).toBeUndefined();
-        expect(underTest.subIds[0].value).toBeUndefined();
-        expect(underTest.subIds[1].name).toBeUndefined();
-        expect(underTest.subIds[1].value).toBeUndefined();
+        expect(underTest.subIds.length).toEqual(0);
         expect(underTest.isCustomSubIdTabValid).toBeTruthy();
     });
 
@@ -867,7 +864,6 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.opts.length).toEqual(1);
-        expect(underTest.isMaximumOptSubID).toEqual(false);
     } );
 
     it( 'Method popOptAdditionSubId SHOULD do not delete OptAdditionSubId WHEN Opt Sub IDs equal 1 item', () => {
@@ -916,7 +912,6 @@ describe("CustomCreativeFormComponent Test", () => {
 
         // then
         expect(underTest.subIds.length).toEqual(1);
-        expect(underTest.isMaximumCustomSubID).toEqual(false);
     } );
 
     it( 'Method popCustomSubId SHOULD do not delete  customSubId WHEN Custom Sub ID equal 1 item', () => {
