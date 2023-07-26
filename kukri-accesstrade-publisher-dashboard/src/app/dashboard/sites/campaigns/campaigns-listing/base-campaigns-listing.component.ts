@@ -66,7 +66,7 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     recommendedCampaignsCount : number = 0;
     promiseLoadingButton: Promise<boolean> = Promise.resolve(false);
     searchComponent: CampaignsSearchComponent;
-
+    campaignTabName = campaignTabName;
     constructor( protected campaignService: CampaignService,
                  protected siteService: SiteService,
                  protected route: ActivatedRoute,
@@ -222,7 +222,6 @@ export class BaseCampaignsListingComponent extends TutorialContainingPageBaseCom
     onScroll() {
         let currentScrollPosition: number = this.viewportScroller.getScrollPosition()[1] + window.innerHeight;
         let pageHeight: number = document.getElementsByTagName( 'body' )[0].scrollHeight;
-
         if ( this.isCampaignStillAvailable() && this.isScrolledToBottom( currentScrollPosition, pageHeight ) && !this.isFetchingMoreCampaigns ) {
             this.isFetchingMoreCampaigns = true;
             this.loadCampaigns();
