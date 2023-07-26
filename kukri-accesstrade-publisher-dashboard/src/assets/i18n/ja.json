@@ -394,7 +394,7 @@
   "Application": "アプリケーション",
   "WEB_ONLY": "ウェブサイトのみ",
   "MOBILE_APP_ONLY": "モバイルアプリのみ",
-  "WEB_AND_MOBULE_APP": "ウェブサイトとモバイルアプリ",
+  "WEB_AND_MOBILE_APP": "ウェブサイトとモバイルアプリ",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "申請中",

@@ -395,7 +395,7 @@
   "Application": "aplikasi",
   "WEB_ONLY": "Khusus website",
   "MOBILE_APP_ONLY": "Khusus mobile app",
-  "WEB_AND_MOBULE_APP": "Website dan mobile app",
+  "WEB_AND_MOBILE_APP": "Website dan mobile app",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign sudah di daftar",

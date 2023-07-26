@@ -394,7 +394,7 @@
   "Application": "Application",
   "WEB_ONLY": "Web only",
   "MOBILE_APP_ONLY": "Mobile App only",
-  "WEB_AND_MOBULE_APP": "Web and Modile App",
+  "WEB_AND_MOBILE_APP": "Web and Modile App",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Applied Campaigns",

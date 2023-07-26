@@ -395,7 +395,7 @@
   "Application": "ứng dụng",
   "WEB_ONLY": "Website",
   "MOBILE_APP_ONLY": "Ứng dụng điện thoại",
-  "WEB_AND_MOBULE_APP": "Website và ứng dụng điện thoại",
+  "WEB_AND_MOBILE_APP": "Website và ứng dụng điện thoại",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign đã đăng ký",

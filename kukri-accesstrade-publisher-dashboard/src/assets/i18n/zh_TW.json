@@ -394,7 +394,7 @@
   "Application": "應用",
   "WEB_ONLY": "僅限於網站",
   "MOBILE_APP_ONLY": "僅限於手機應用程式",
-  "WEB_AND_MOBULE_APP": "網站和手機應用程式",
+  "WEB_AND_MOBILE_APP": "網站和手機應用程式",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "審核中的品牌活動",

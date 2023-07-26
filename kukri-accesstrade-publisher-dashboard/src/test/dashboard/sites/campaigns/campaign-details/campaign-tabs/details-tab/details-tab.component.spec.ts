@@ -156,7 +156,7 @@ describe( 'DetailsTabComponent Test', () => {
         expect( underTest.campaignApplications.length ).toEqual( 3 );
         assertValues( underTest.campaignApplications[0], 'WEB_ONLY', rejected );
         assertValues( underTest.campaignApplications[1], 'MOBILE_APP_ONLY', approved );
-        assertValues( underTest.campaignApplications[2], 'WEB_AND_MOBULE_APP', rejected );
+        assertValues( underTest.campaignApplications[2], 'WEB_AND_MOBILE_APP', rejected );
     });
 
     it( 'Method setTargetDevices SHOULD should set correct values WHEN called', () => {
