@@ -392,6 +392,10 @@
   "Self Conversion (only once)": "Konversi sendiri (hanya satu kali)",
   "Reward Site": "Website yang mendapat komisi",
   "You don't have any affiliated campaigns at the moment.": "Saat ini anda belum mempunyai campaign yang berafiliasi dengan anda",
+  "Application": "aplikasi",
+  "WEB_ONLY": "Khusus website",
+  "MOBILE_APP_ONLY": "Khusus mobile app",
+  "WEB_AND_MOBULE_APP": "Website dan mobile app",
 
   "__APPLIED CAMPAIGNS__": "applied-campaigns.component.html",
   "Applied Campaigns": "Campaign sudah di daftar",

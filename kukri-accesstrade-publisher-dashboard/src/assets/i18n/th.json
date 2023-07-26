@@ -398,6 +398,10 @@
   "Categories": "ประเภท",
   "Applied On": "สมัครที่",
   "You don't have any campaign applications requiring a review at the moment.": "คุณไม่มีการสมัครแคมเปญที่รอการพิจารณาในขณะนี้",
+  "Application": "แอปพลิเคชัน",
+  "WEB_ONLY": "เว็บเท่านั้น",
+  "MOBILE_APP_ONLY": "แอพมือถือเท่านั้น",
+  "WEB_AND_MOBULE_APP": "เว็บและแอพมือถือ",
 
   "__CAMPAIGNS ADVANCED SEARCH__": "campaign-advanced-search.component.html",
   "Advanced Search": "การค้นหาขั้นสูง",
